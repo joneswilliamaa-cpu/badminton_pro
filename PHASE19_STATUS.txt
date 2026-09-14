@@ -1,0 +1,77 @@
+==========================================================================
+PHASE 19 STATUS
+==========================================================================
+
+DECISION                          = CORPUS_INCOMPLETE
+FIRST_BLOCKING_GATE               = CORPUS_COMPLETE
+
+CORPUS_STATUS                     = SAMPLE_MEASUREMENT
+MATCHES                           = 12 total, 0 processed, 1 partial, 11 not started
+VIDEOS                            = 12 acquired, 12 VERIFIED
+RALLIES                           = 11 / 1058
+SHOTS                             = 71 in processed windows (corpus 11301)
+
+CONTACT_EXACT                     = 7
+CONTACT_WITHIN_WINDOW             = 29
+CONTACT_AMBIGUOUS                 = 6
+TEMPORAL_MISMATCH                 = 23
+NO_NEARBY                         = 3
+SMALL_SAMPLE                      = True
+
+FEATURE_RECORDS                   = 42
+FEATURE_COMPLETE                  = 11
+FEATURE_PARTIAL                   = 20
+FEATURE_UNAVAILABLE               = 11
+
+CLEAR                             = 606
+DROP                              = 905
+SMASH                             = 1354
+DRIVE                             = 868
+LIFT                              = 2098
+NET_SHOT                          = 2875
+BLOCK                             = 919
+DEFENCE                           = NOT_ESTABLISHED
+
+TRAINING_CANDIDATES               = 0
+REQUIRES_REVIEW                   = 2595
+BLOCKED                           = 48
+TRAINING_ELIGIBLE                 = 0
+
+HUMAN_ANNOTATED                   = BLOCKED
+DEFINITIONS_APPROVED              = BLOCKED
+DOMAIN_QUESTIONS_RESOLVED         = BLOCKED
+INTER_RATER_POLICY_APPROVED       = BLOCKED
+GROUND_TRUTH_APPROVED             = BLOCKED
+FEATURE_SCHEMA_COMPATIBLE         = PASS
+FEATURE_VECTOR_IMMUTABLE          = NOT_CHECKED
+PROVENANCE_COMPLETE               = NOT_CHECKED
+SPLIT_ISOLATION_VERIFIED          = PASS
+EVALUATION_POLICY_APPROVED        = BLOCKED
+
+DATASET_FINGERPRINT               = 0197d6e77e4869a7a65612dd155cca2711f3980c1634c067f331bb0f97d4e8fc
+DATASET_NONDETERMINISM            = False
+DUPLICATE_EVENTS                  = 0
+PROJECT_CORPUS_LEAKS              = 0
+
+TRAINING_EXECUTED                 = NO
+FIT_CALLS                         = 0
+ACTIVE_LABELS                     = ('SHOT_CANDIDATE',)
+PRODUCTION_SCHEMA                 = stroke_feature_schema/1, 19 features, UNCHANGED
+
+GATES
+   BLOCKED  CORPUS_COMPLETE
+   PASS     CHECKPOINT_INTEGRITY
+   PASS     NO_DUPLICATE_RECORDS
+   PASS     PROVENANCE_COMPLETE
+   PASS     PRODUCTION_SCHEMA_UNCHANGED
+   PASS     FEATURE_RECORDS_VALID
+   PASS     LABEL_SEPARATION_HELD
+   PASS     PROJECT_CORPUS_ISOLATED
+   PASS     DATASET_DETERMINISTIC
+   BLOCKED  LABEL_MAPPING_APPROVED
+   BLOCKED  GOVERNANCE_PERMITS_TRAINING
+
+NO GATE WAS REMOVED TO REACH A BETTER DECISION.
+NO LABEL WAS MAPPED. block WAS NOT MAPPED TO DEFENCE.
+NO MODEL WAS TRAINED. NOTHING WAS EXTRAPOLATED.
+==========================================================================

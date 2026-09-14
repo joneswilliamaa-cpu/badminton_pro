@@ -1,0 +1,62 @@
+==========================================================================
+PHASE 9 STATUS
+==========================================================================
+
+REVIEWERS_REGISTERED =               0
+AUTHORIZED_DOMAIN_REVIEWERS =        0
+
+DEFINITIONS_TOTAL =                  7
+DEFINITIONS_APPROVED =               0
+DEFINITION_APPROVED =                NO
+
+DOMAIN_QUESTIONS_TOTAL =             12
+DOMAIN_QUESTIONS_RESOLVED =          0
+
+PROJECT_EVENTS_DISCOVERED =          48
+PROJECT_EVENTS_WITH_FEATURES =       14
+ANNOTATION_REQUIRED =                14
+
+FIRST_REVIEW_COMPLETED =             0
+SECOND_REVIEW_COMPLETED =            0
+DOUBLE_ANNOTATED =                   0
+
+LABELED =                            0
+AMBIGUOUS =                          0
+UNOBSERVABLE =                       0
+UNKNOWN =                            0
+REQUIRES_REVIEW =                    0
+CONFLICTED =                         0
+CONFLICTS_RESOLVED =                 0
+
+INTER_RATER_POLICY =                 INTER_RATER_POLICY_NOT_APPROVED
+INTER_RATER_AGREEMENT =              agreement 0 / disagreement 0 / double-annotated 0
+INTER_RATER_MEASURABLE =             False
+
+APPROVED_GROUND_TRUTH =              0
+TRAINING_CANDIDATES =                0
+
+DATASET_READY =                      NO
+MODEL_TRAINED =                      NO
+MODEL_EVALUATED =                    NO
+ACTIVATION_APPROVED =                NO
+PRODUCTION_VALIDATED =               NO
+
+FIT_CALLS =                          0
+ACTIVE_LABELS =                      ('SHOT_CANDIDATE',)
+SERVE_STATUS =                       DECLARED_INACTIVE
+UNDECLARED_SERVE_SUBTYPES =          HIGH_SERVE (NOT_DECLARED), LOW_SERVE (NOT_DECLARED), FLICK_SERVE (NOT_DECLARED)
+VALIDATION_STATUS =                  NOT_VALIDATED
+
+BLOCKERS
+   NO_ELIGIBLE_DOMAIN_REVIEWER_REGISTERED
+   NO_HUMAN_ANNOTATION_EXISTS
+   STROKE_DEFINITION_NOT_APPROVED
+   INTER_RATER_POLICY_NOT_APPROVED
+   INSUFFICIENT_PROJECT_GROUND_TRUTH
+
+FIRST_FAILING_GATE =                 HUMAN_ANNOTATED
+
+NO REVIEWER IDENTITY WAS CREATED.
+NO LABEL, AGREEMENT OR APPROVAL WAS FABRICATED.
+NO ESTIMATOR WAS FIT AND NOTHING WAS ACTIVATED.
+==========================================================================

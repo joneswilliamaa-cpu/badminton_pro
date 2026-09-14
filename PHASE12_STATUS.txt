@@ -1,0 +1,65 @@
+==========================================================================
+PHASE 12 STATUS
+==========================================================================
+
+STATUS                             = BLOCKED
+FIRST_FAILING_GATE                 = HUMAN_ANNOTATED
+TRAINING_EXECUTED                  = NO
+FIT_CALLS                          = 0
+MODEL_TRAINED                      = NO
+TEST_READ_COUNT                    = 0
+
+AUTHORITATIVE STATE
+   REVIEWERS_REGISTERED           = 0
+   AUTHORIZED_REVIEWERS           = 0
+   DEFINITIONS_APPROVED           = 0 / 7
+   DOMAIN_QUESTIONS_RESOLVED      = 0 / 12
+   INTER_RATER_POLICY             = INTER_RATER_POLICY_NOT_APPROVED
+   ANNOTATIONS                    = 0
+   APPROVED_GROUND_TRUTH          = 0
+   TRAINING_CANDIDATES            = 0
+   DATASET_READY                  = NO
+   EVALUATION_POLICY              = NOT_APPROVED
+   FREEZE_DIGEST                  = 8ce0503459095a9e
+
+MANDATORY GATES
+   BLOCKED       HUMAN_ANNOTATED                count=0                        blocking=1
+   BLOCKED       DEFINITIONS_APPROVED           count=0 / 7                    blocking=7
+   BLOCKED       DOMAIN_QUESTIONS_RESOLVED      count=0 / 12                   blocking=12
+   BLOCKED       INTER_RATER_POLICY_APPROVED    count=INTER_RATER_POLICY_NOT   blocking=7
+   BLOCKED       GROUND_TRUTH_APPROVED          count=0                        blocking=1
+   PASS          FEATURE_SCHEMA_COMPATIBLE      count=14 / 14                  blocking=0
+   NOT_CHECKED   FEATURE_VECTOR_IMMUTABLE       count=NOT_CHECKED              blocking=0
+   NOT_CHECKED   PROVENANCE_COMPLETE            count=NOT_CHECKED              blocking=0
+   PASS          SPLIT_ISOLATION_VERIFIED       count=104                      blocking=0
+   BLOCKED       EVALUATION_POLICY_APPROVED     count=NOT_APPROVED             blocking=20
+
+   PASSED      2 / 10
+   BLOCKED     6 / 10
+   NOT_CHECKED 2 / 10
+
+ACTIVATION (unchanged, and separate from training)
+   MODEL_TRAINED                  = NO
+   MODEL_EVALUATED                = NO
+   ACTIVATION_APPROVED            = NO
+   PRODUCTION_VALIDATED           = NO
+   ACTIVE_LABELS                  = ('SHOT_CANDIDATE',)
+
+NO DATASET WAS FROZEN. NO ESTIMATOR WAS FIT.
+NO LABEL WAS FABRICATED AND NO THRESHOLD WAS RELAXED.
+THE PREVIOUS FREEZE DIGEST IS UNCHANGED: 8ce0503459095a9e
+==========================================================================
+
+REGRESSION
+   Phase 11 baseline              = 4717 passed, 18 failed
+   Phase 12                       = 4743 passed, 18 failed
+   NEW FAILURES                   = 0
+   FIXED-WITHOUT-A-FIX            = 0   (failure list byte-identical to baseline)
+   test_final_freeze_gate.py      = 26 passed, 0 failed
+
+HEALTH
+   http://localhost:8501          = 200
+   http://localhost:8502          = 200
+   rally label scan               = candidate_count 0
+   STROKE_DATASET_FREEZE_MANIFEST.json mtime unchanged since Phase 11
+======================================================================

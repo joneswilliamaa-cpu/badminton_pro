@@ -1,0 +1,25 @@
+{
+ "service_version": "bfmd_dataset_service/1",
+ "split_unit": "MATCH",
+ "split_unit_note": "A match is the split unit. Shots are not: two shots from one rally share a player, a camera and a court.",
+ "is_a_proposal_not_a_freeze": true,
+ "usable_matches": [
+  "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+  "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF"
+ ],
+ "plan": {
+  "TRAIN": [
+   "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF"
+  ],
+  "VALIDATION": [],
+  "TEST": []
+ },
+ "match_overlap": [],
+ "match_leakage": false,
+ "player_overlap": {},
+ "player_disjoint": true,
+ "player_disjoint_claim": "Player-disjointness is REPORTED, not claimed. Nine players produce twelve matches and one appears in seven, so a match-level split is very unlikely to be player-disjoint and the overlap above says exactly which names cross.",
+ "insufficient_matches": true,
+ "generated_at": "2026-09-11T15:24:31.772026+00:00"
+}

@@ -1,0 +1,1040 @@
+# Unified perception pipeline configuration.
+#
+# TRACKER / RECOVERY / COURT / PLAYER-FILTER PARAMETERS ARE NOT DUPLICATED HERE.
+# They are read from `base_config` (configs/tracking.yaml), which is the file every
+# measured tracking and recovery result in this project was produced under. Copying
+# those values into a second file is how two entry points silently drift apart, so this
+# file only adds what the unified pipeline needs on top: the racket and shuttle models,
+# the runtime and the output settings.
+#
+# Anything below MAY override the base config, and every override is called out.
+
+base_config: configs/tracking.yaml
+
+runtime:
+  # frames per GPU batch. Measured peak VRAM with all four models resident:
+  #   chunk 4 -> 1529.8 MB   chunk 8 -> 1928.7 MB   (RTX 3060, 12288 MB)
+  # pipeline.py's "12 GB with three models" note predates FP16 tuning and does not hold.
+  chunk: 8
+  fp16: true
+  device: auto              # auto | cuda | cpu
+  # Frame skipping is OFF by default and is recorded in the manifest when enabled.
+  # frame_index always refers to the SOURCE frame number, so a strided run stays
+  # directly comparable to a full one.
+  stride: 1
+  # A component that throws is recorded in diagnostics and the frame continues.
+  # Set false only when debugging: it re-raises instead.
+  isolate_component_failures: true
+
+video:
+  start_sec: 0.0
+  seconds: 0.0              # 0 = whole video
+
+court:
+  # The learned 24-point model is the ONLY court source. Manual four-point calibration
+  # (calibrate.py) is deliberately not wired in: it is per-clip and static, while this
+  # model re-solves the homography every frame and so is pan/zoom compensated.
+  enabled: true
+  # Publish the per-frame keypoints. Off by default - 24 points x every frame roughly
+  # doubles the JSONL size and no current consumer reads them.
+  emit_keypoints: false
+
+players:
+  # Include tracks the player filter rejected (officials, spectators), flagged
+  # is_player=false. Useful for auditing the filter; harmless for consumers that
+  # ignore them.
+  include_non_players: false
+  enable_recovery: true
+  # Lifecycle capture for the FUTURE identity-continuity module. The classifier itself
+  # is never run here - it scores SAME_PLAYER F1 = 0.0 - and global_player_id is
+  # always null.
+  enable_continuity_lifecycle: true
+
+racket:
+  enabled: true
+  weights: runs/racket_medium_1152/checkpoint_best_total.pth
+  resolution: 1152          # model-internal inference size, NOT the input frame size
+  num_queries: 20
+  threshold: 0.45           # unchanged from pipeline.py
+  max_detections: 20
+
+shuttle:
+  enabled: true
+  weights: runs/shuttle_medium_1024/checkpoint_best_total.pth
+  resolution: 1024
+  num_queries: 10
+  # PROMOTED 0.35 -> 0.55 on measured, leakage-free evidence.
+  #
+  # Selected by best F1 on the VALIDATION split, then evaluated ONCE on the held-out
+  # test split (1926 clip-disjoint frames, production 9-tile path):
+  #     precision      0.583 -> 0.728
+  #     recall         0.723 -> 0.677   (-4.6 pp, the accepted cost)
+  #     F1             0.646 -> 0.702
+  #     false positives 0.497 -> 0.243 per frame   (~894 -> ~437 per minute at 30 fps)
+  # Thresholding happens AFTER inference, so this costs nothing on the GPU.
+  # See RACKET_SHUTTLE_PRODUCTION_VALIDATION_REPORT.md and
+  # SHUTTLE_THRESHOLD_055_PRODUCTION_REPORT.md.
+  #
+  # The documented default lives in src/config_validation.py:PRODUCTION_DEFAULTS and is
+  # also 0.55, so omitting this key cannot revert production to 0.35.
+  threshold: 0.55
+  # Tiling is how this checkpoint was trained and validated. tile_origins(640, 256, 64)
+  # gives [0, 192, 384] per axis = 9 tiles, identical to pipeline.py. Full-frame
+  # inference on this model has never been measured; do not switch without evidence.
+  tile: 256
+  overlap: 64
+  nms_iou: 0.45
+  # Tiles from this many frames go to predict() in ONE call (pipeline.py's --tile-frames).
+  # MEASURED on 1080p, shuttle stage only:
+  #   1 -> 208.1 ms/frame, 1273.9 MB     2 -> 198.1 ms/frame, 2131.0 MB
+  #   4 -> 217.1 ms/frame, 3845.1 MB
+  # The model is compute-bound, not launch-bound: batching buys 5% at double the VRAM
+  # and is NEGATIVE at 4. Left at 1 on that evidence.
+  frames_per_batch: 1
+  # Keep only the single highest-confidence shuttle per frame. There is one shuttle.
+  keep_best_only: true
+
+# STEP 3 - top-down player pose estimation. BENCHMARKED, NOT YET PROMOTED.
+#
+# SHIPPED DISABLED. With `enabled: false` the `pose` key is absent from every player
+# record and `pose_status` is absent from diagnostics, so a run is byte-identical to one
+# made before this module existed (pinned by
+# test_pose_integration_contract.test_pose_disabled_leaves_the_record_exactly_as_it_was).
+#
+# MEASURED on 630 frames across four production clips, RTX 3060, fresh process per run:
+#   coverage        871/871 detected players posed = 1.000, on court-valid AND
+#                   court-invalid frames alike (429 court-invalid frames)
+#   correctness     59,228 keypoints = 3,484 poses x 17 exactly; 0 defects;
+#                   0 predicted and 0 recovered records ever carried a pose
+#   cost            +16.37 ms/frame pooled (11.84 ms per posed player, 1.38 players/frame)
+#   VRAM            1938.5 -> 2116.4 MB peak allocated (+177.9 MB), identical at every
+#                   batch size
+#   batch size      1 is measurably slower (paired control, t=2.79); 2/4/8 are
+#                   indistinguishable. 4 selected - see POSE_PRODUCTION_BENCHMARK_REPORT.md
+#
+# PROVENANCE IS THE LOAD-BEARING SETTING. 35.7% of reportable player records are Kalman
+# PREDICTIONS - the detector did not see that player on that frame - and posing them would
+# emit seventeen plausible coordinates for an observation that never happened.
+# `predicted: true` is not merely discouraged, it is a hard ConfigError.
+#
+# `recovered` was MEASURED rather than assumed (scripts/pose_recovered_policy.py, decision
+# rule declared before the run). On the validation split, boxes in the recovery confidence
+# band [0.10, 0.60) reach per-person PCK@0.10 0.848 against 0.883 for stage-1 boxes - a
+# 3.5 pp gap against a 5 pp bar - and are marginally BETTER than the corpus's own
+# annotation boxes for the same 24 persons. The band contains only 24 persons and the
+# bootstrap 95% CI on the gap is [-0.077, 0.171], so the point estimate clears the bar
+# while the interval does not exclude a larger gap; that is why recovered poses are CAPPED
+# at MEDIUM and carry RECOVERED_PROVENANCE_CAP in their reasons rather than being treated
+# as equivalent to a stage-1 detection.
+#
+# ---- STEP 2-16: THE POSE QUALITY GATE ----
+# With quality_gate.enabled the `pose` value becomes an object carrying `status`,
+# `attempted`, `quality` and possibly-null `keypoints`. Everything stays INSIDE `pose`:
+# no player key and no diagnostics key is added or renamed, and SCHEMA_VERSION stays 1.0.
+# Thresholds come from pose_quality_thresholds.json, which is selected on the VALIDATION
+# split only and carries its own decision lock; the file is loaded strictly and an
+# unlocked or test-selected file is refused.
+pose:
+  # PROMOTED. Previously false; enabled at the final step of the quality-gate task on the
+  # evidence in POSE_QUALITY_GATE_DECISION.md - all 17 acceptance criteria pass, 314 tests
+  # pass, and the A/B regression on four clips is field-for-field identical to a pose-off
+  # run except for the additive `pose` key and the `pose_status` diagnostic.
+  #
+  # THE GATE IS WHAT MAKES THIS SAFE TO ENABLE, and it must stay on. With
+  # quality_gate.enabled: false the poses are published ungraded, which means a consumer
+  # sees seventeen coordinates with no statement of what they support - and the measured
+  # answer is "less than they look like they support".
+  enabled: true
+  model: usyd-community/vitpose-base-simple
+  # pinned for reproducibility; model.safetensors sha256
+  # 85375373893ddd3641f3912821073e53f5435f9e966e1dca59d004454bfe4fdf
+  revision: a93ac0c67e0b7e2c55287d21d4c460c8f3c54d45
+  batch_size: 4
+  provenance:
+    detected: true
+    recovered: true      # measured; capped at MEDIUM - see above
+    predicted: false     # true here is a hard error, not an option
+  quality_gate:
+    enabled: true
+    thresholds_file: pose_quality_thresholds.json
+    recovered_max_status: MEDIUM
+  output:
+    # A LOW-quality pose publishes its status and its reasons but WITHHOLDS the keypoints,
+    # so a consumer cannot accidentally use a skeleton the gate rejected. Set true only to
+    # audit what is being withheld.
+    low_quality_pose: false
+    include_quality_metadata: true
+  # ViTPose+ MoE variants need a dataset index; base-simple has one expert and must not
+  # be given one. Left at 1 so the plus variants cannot be selected by accident.
+  num_experts: 1
+
+# STABLE / GLOBAL PLAYER IDENTITY - a layer ABOVE the tracker, never inside it.
+#
+# SHIPPED ENABLED, and what that does and does not claim:
+#   stable_player_id   a persistent id WITHIN this video, assigned when the evidence
+#                      supports that a new track continues an ended one. May be null.
+#   global_player_id   ALWAYS NULL. Not a limitation of the implementation - the frozen
+#                      56-episode corpus contains ZERO cross-shot episodes, so no global
+#                      identity rule has ever been measured. `global_identity.enabled:
+#                      true` is a hard ConfigError and the schema rejects a non-null
+#                      value. See STABLE_GLOBAL_PLAYER_IDENTITY_REPORT.md.
+#
+# THE MODEL IS COURT-GATED, and that was selected, not assumed. On the development split
+# (video1 + video2, leave-one-segment-out) court-plane distance alone reached SAME_PLAYER
+# F1 0.875 against 0.0 for the shipped classifier, and no configuration using temporal,
+# spatial, motion or appearance evidence beat it. The cost is that when the homography
+# does not validate at BOTH ends there is no evidence and the answer is NO DECISION -
+# which resolves to a NEW identity. That is a deliberate false-split-over-false-merge
+# trade: a false merge credits one player's movement to another.
+identity:
+  enabled: true
+  model_file: identity_model.json
+  # Rolling caps. Identity memory is a function of players on court, not video length -
+  # and that is now MEASURED rather than asserted. A 54,000-frame soak
+  # (scripts/benchmark_cross_shot_memory.py) found that a track profile was retained
+  # forever once its track had been given a stable id: 2,344 profiles and +10.4 MB of
+  # identity-layer drift over half an hour. The previous task's bounded-memory claim
+  # rested on 630 frames and did not hold. After the fix: 8 profiles, +10.9 KB.
+  profile_history: 16
+  max_retained_identities: 32
+  # Diagnostic logs (`events`, `cross_shot_events`) are bounded deques of this size. The
+  # TRUE totals are kept in counters and are what `stats()` publishes, so capping the
+  # buffer does not quietly turn a total into a buffer length.
+  event_log_capacity: 512
+  reliability:
+    # A Kalman PREDICTION is never identity evidence: the detector did not see that
+    # player on that frame. Recovered detections are real low-confidence observations and
+    # are admitted, matching the pose module's measured policy.
+    allow_recovered: true
+    allow_tentative: false
+    min_box_height_px: 40.0
+    min_reliable_observations: 3
+    quality_saturation_observations: 10
+  candidates:
+    min_profile_quality: 0.0
+  # ---- STEP 2/25: SAME-SHOT and CROSS-SHOT are separate policies.
+  #
+  # The same-shot policy is the one that was measured and conditionally promoted. It
+  # keeps its own thresholds and its own code path, and nothing in the cross-shot block
+  # can change what it does.
+  same_shot:
+    enabled: true
+  # ---- CROSS-SHOT IDENTITY: NOT_MEASURED. Shipped disabled, thresholds null.
+  #
+  # This is not caution, it is arithmetic. The cross-shot dataset built for this task
+  # (89 mined candidate pairs, 56 sampled, 42 labelled) contains **ZERO** confirmed
+  # SAME_PLAYER episodes, and it comes from ONE video: video2 contains no camera cuts at
+  # all, and video3/4/5 produce no cut-adjacent track pairs inside any plausible
+  # continuity window. So:
+  #   - there is no positive class, so no threshold can be calibrated;
+  #   - there is one video, so validation and frozen test cannot be video-disjoint.
+  # Both are hard preconditions in the promotion rule, and both fail.
+  #
+  # WHY THERE ARE NO POSITIVES, which is the finding that matters. Every cross-shot pair
+  # in this footage is one of two things. Cross-team or cross-role pairs are decisively
+  # DIFFERENT on kit colour. Same-team pairs are two players in identical kit, separated
+  # by several seconds of close-up, whose backs are not legible in the wide shot - a
+  # human reviewer cannot confirm those either way. Court-plane distance separates TEAMS
+  # (opposite halves of a 13.4 m court) and NOT TEAMMATES: measured medians 4.81 m for
+  # different-team pairs (n=27) against 3.38 m for same-team pairs (n=15), with the two
+  # distributions overlapping across almost their whole range - and in four of twelve
+  # candidate groups the top two candidates are within 0.09 m of each other. A CONFIRMED
+  # different-player pair sits at 0.72 m, so no distance threshold has a safe operating
+  # point on this evidence.
+  #
+  # `enabled: true` with any of the three thresholds null is a hard ConfigError, so this
+  # cannot be switched on without someone first measuring the numbers.
+  # See CROSS_SHOT_IDENTITY_REPORT.md and CROSS_SHOT_IDENTITY_MODEL.json.
+  cross_shot:
+    enabled: false
+    max_gap_frames: null                # NOT_MEASURED
+    court_distance_threshold_m: null    # NOT_MEASURED
+    ambiguity_margin: null              # NOT_MEASURED
+    # These three ARE specified, because they are structural rather than calibrated:
+    # they say what evidence must exist before a decision is attempted, not where the
+    # decision boundary sits.
+    min_observations: 3
+    require_valid_court: true
+    allow_dissolve: false
+    player_format: auto                 # singles = 2, doubles = 4, auto = unconstrained
+  across_shot_boundary:
+    # OFF. Replays, crowd shots, graphics and close-ups all arrive as shot boundaries,
+    # and carrying an identity through one without appearance evidence would assert
+    # continuity across footage that may not even show the match.
+    enabled: false
+    max_gap_seconds: 2.0
+    require_appearance: true
+    minimum_match_score: 0.8
+    allow_dissolve: false
+  appearance:
+    # MEASURED AND NOT PROMOTED. An HSV torso histogram separates SAME from DIFFERENT
+    # with ROC-AUC 0.948 (CI [0.849, 1.000]) and an ImageNet ResNet-50 with 0.885 - the
+    # free descriptor beats the expensive one. But when the whole model selection is
+    # re-run with appearance-bearing profiles available, the winner is still COURT_GATED:
+    # delta SAME F1 0.0, delta false merges 0. It has not earned a second network in the
+    # per-frame path. `experimental` computes and reports it without letting it decide.
+    mode: disabled
+    backend: hsv_histogram
+    aggregation: quality_weighted_mean
+    min_box_height_px: 60.0
+  global_identity:
+    enabled: false
+    require_appearance: true
+    minimum_profile_observations: 20
+    minimum_profile_quality: 0.8
+    ambiguity_margin: 0.25
+    max_time_gap_seconds: 10.0
+    cross_video_enabled: false
+
+# PLAYER-RACKET ASSOCIATION - CONDITIONALLY_READY, shipped DISABLED.
+#
+# Answers exactly one question: "which currently visible, currently tracked player is
+# this racket most plausibly associated with?" It does NOT claim who owns the racket
+# globally, which hand holds it, who hit the shuttle, or the stroke. The answer is scoped
+# to one frame and to LOCAL track ids, and `racket_detection_id` indexes THIS frame's
+# `rackets` array - it is meaningless anywhere else.
+#
+# MEASURED (see PLAYER_RACKET_ASSOCIATION_REPORT.md):
+#   frozen test  14 episodes across 2 held-out videos: 9/9 correct associations,
+#                **0 false associations**, 5/5 correct rejections.
+#                precision 1.00 and recall 1.00, Wilson CI **[0.70, 1.00]** - the
+#                interval, not the point estimate, is the honest headline at this n.
+#   negative control  a clip that is not badminton at all produced 0 false associations.
+#   ablation     pose and temporal each TIE geometry-only (7/8 correct, 0 false) on
+#                validation. Enabling pose moves the selected acceptance threshold
+#                0.8625 -> 0.7371 but changes not one decision, so neither is promoted.
+#
+# WHY DISABLED DESPITE A PERFECT FROZEN TEST: 31 labelled episodes is too thin to promote
+# on. Two of the seven source clips have no labels at all, and the test set is 14
+# episodes. The mechanism is measured to be SAFE (no false association anywhere,
+# including on non-badminton footage); it is not yet measured to be BROADLY correct.
+#
+# Enabling it with any threshold null is a hard ConfigError - the numbers below came from
+# a validation split and must be supplied deliberately, never defaulted.
+racket_association:
+  enabled: false
+  # The locked validation-selected operating point, recorded so enabling is a one-line
+  # change and cannot be done on invented numbers.
+  acceptance_threshold: 0.86255
+  ambiguity_margin: 0.2
+  # A racket is held within roughly half a player-height of the body; 0.25 heights is the
+  # measured gate and it is deliberately tight - a candidate outside it is never scored.
+  max_gap_player_heights: 0.25
+  tau_player_heights: 0.6
+  containment_weight: 0.0
+  # NOT PROMOTED - measured to add nothing. See the ablation above.
+  use_pose: false
+  pose_weight: 0.0
+  use_temporal: false
+  temporal_weight: 0.0
+  temporal_expiry_frames: 5
+  # STEP 6, measured before being enforced: the corpus contains 1-4 racket detections per
+  # frame (1976 of 2773 detections are on multi-racket frames), so one-to-one is a real
+  # constraint rather than a formality.
+  one_racket_per_player: true
+  one_player_per_racket: true
+  require_confirmed_track: true
+  # A Kalman PREDICTED record is a box nobody observed. `true` here is a hard error.
+  allow_predicted_players: false
+
+# PLAYER-RACKET-SHUTTLE ASSOCIATION - shipped DISABLED, thresholds NULL until calibrated.
+#
+# Answers exactly one question: "given a detected shuttle and the currently eligible
+# players that already have an ASSOCIATED racket, is there evidence that the shuttle is
+# associated with ONE of those player-racket pairs on THIS frame?"
+#
+# IT MAKES NO CONTACT CLAIM. Not who hit the shuttle, not that the strings touched it, not
+# the stroke. The output is an association hypothesis for one frame, scoped to local track
+# ids, and `associated_racket_id` indexes THIS frame's `rackets` array.
+#
+# The values below are placeholders until STEP 10 writes the calibrated ones; with any of
+# the three required values null and `enabled: true` the config resolver raises. Enabling
+# it while `racket_association.enabled` is false also raises: this layer's only candidates
+# are players the racket layer marked ASSOCIATED, so on its own it would emit
+# NOT_EVALUATED on every frame.
+player_racket_shuttle_association:
+  enabled: false
+  association_threshold: null            # NOT CALIBRATED
+  ambiguity_margin: null                 # NOT CALIBRATED
+  max_shuttle_gap_player_heights: null   # NOT CALIBRATED
+  # WHICH measured distance feeds the score. Both are always computed and published; the
+  # choice is calibrated rather than assumed, because a racket box is where the strings
+  # are but racket box AREA varies 45x across this corpus, so its extent is not a stable
+  # unit. `box` = gap to the nearest racket-box boundary, `centre` = centre-to-centre.
+  racket_metric: box
+  tau_racket_player_heights: 0.25
+  tau_player_player_heights: 0.5
+  player_shuttle_weight: 0.0
+  # EXPERIMENTAL. Both OFF until measured - promotion requires measured benefit, not
+  # availability. The pose quality gate permits NO upper-limb feature at any level, so a
+  # shuttle-near-the-arm signal is unlicensed by the gate and has to earn its place
+  # empirically; in the racket layer the equivalent term earned none.
+  use_pose_evidence: false
+  pose_weight: 0.0
+  tau_pose_player_heights: 0.25
+  pose_min_keypoint_confidence: 0.3
+  use_temporal_evidence: false
+  temporal_weight: 0.0
+  temporal_expiry_frames: 5
+  # MEASURED POLICY, not a guess - see the report's recovered-player stratum.
+  allow_recovered_players: false
+  require_confirmed_track: true
+  # NOTE: there is deliberately no `allow_predicted_players` key. A Kalman prediction is
+  # never an eligible candidate here and that is not configurable; an unknown key is a
+  # hard ConfigError, so writing one is a loud failure rather than a silent no-op.
+
+# SHUTTLE VALIDITY / CONFOUNDER GATE - shipped DISABLED, thresholds NULL, OBSERVE-ONLY.
+#
+# Answers exactly one question: "is this shuttle detection an independent shuttle, or is it
+# the detector firing on a racket head?"
+#
+# WHY IT EXISTS. The shuttle detector runs at measured precision 0.728. A racket head is
+# small, bright and shuttle-coloured in this footage, so it is a natural place for a false
+# positive to land. When that happens the shuttle box sits INSIDE the racket box, the
+# shuttle-to-racket gap is zero, and PLAYER_RACKET_SHUTTLE_ASSOCIATION's evidence term
+# saturates at exactly 1.0 - the same value a genuine contact produces. That failure is
+# MEASURED: five false associations on the association layer's development split were all
+# one incident of this kind, all scoring exactly 1.0. No association threshold separates
+# them, because the geometry is identical.
+#
+# IT MAKES NO HIT OR CONTACT CLAIM and never edits, moves or invents a detection.
+#
+# WHY IT IS NOT PROMOTED. See SHUTTLE_VALIDITY_GATE_REPORT.md. The short version: the
+# racket-confounder class is labelled on ONE clip and is substantially ONE incident, only 5
+# of 8 labelled confounders carry the motion evidence the rule needs, the frozen test
+# contains ZERO labelled racket confounders so the benefit cannot be bounded there, and one
+# labelled confounder inside the tuning incident itself scores 0.0145 - i.e. the signal
+# fails within the very data it was selected on. The thresholds below stay null and out of
+# this file; the values selected on development live in SHUTTLE_VALIDITY_DECISION_LOCK.json
+# where they cannot be reached by a production run.
+#
+# `action: gate` is what actually withholds a detection from the association layers, and it
+# additionally requires `mode: production` - so promotion is one deliberate edit rather
+# than a side effect of enabling an experiment.
+shuttle_validity:
+  enabled: false
+  mode: experimental
+  policy_version: shuttle_validity/1
+  action: observe                  # observe = publish the verdict, change nothing
+  overlap_threshold: null          # NOT CALIBRATED
+  attached_threshold: null         # NOT CALIBRATED
+  ambiguity_margin: null           # NOT CALIBRATED
+  # RELATIVE motion: how far the shuttle moved with respect to the SAME racket. This is
+  # deliberately NOT the global shuttle displacement filter that was measured
+  # non-discriminative and rejected (TRUE p50 10.81 px/frame vs FALSE 10.87) - that
+  # quantity is the shuttle against its own past, this one is the shuttle against a racket.
+  use_relative_motion: true
+  # Appearance is OFF: measured on the labelled crops it does not separate the classes
+  # (best single appearance statistic AUC 0.65). No classifier was trained, because the
+  # baseline evidence did not show appearance carries discriminative information.
+  use_appearance: false
+  appearance_threshold: null       # NOT CALIBRATED
+  # An overlapping detection with no resolving evidence is AMBIGUOUS, never VALID_SHUTTLE.
+  # With no way to tell, "valid" would be the confounder's answer.
+  no_evidence_status: AMBIGUOUS
+  history_frames: 4
+
+# MULTI-FRAME SHUTTLE-RACKET CONTACT CANDIDATE DETECTION
+# shipped DISABLED, experimental, OBSERVE-ONLY, every calibrated value NULL.
+#
+# Answers exactly one question, per EVENT FRAME, from a temporal window and never from one
+# frame: "does the observed multi-frame evidence form a contact candidate, and what is the
+# evidence?"
+#
+# IT MAKES NO HIT CLAIM. Not that a hit occurred, not who hit the shuttle, not the stroke.
+# CONTACT_ACCURACY = NOT_MEASURED: there is NO contact/hit ground truth anywhere in this
+# repository (audited - see MULTI_FRAME_CONTACT_ARCHITECTURE.md section 7), so no contact
+# precision, recall, F1 or AP is reported and the schema rejects the field names that would
+# imply one.
+#
+# WHY SINGLE-FRAME PROXIMITY IS NOT WHAT THIS DOES. `distance(shuttle, racket) < threshold`
+# is not merely insufficient here, it is actively wrong: 169 of 2,384 shuttle detections
+# (7.1%) have their centre INSIDE a racket box and a racket-head false positive produces
+# containment 1.0 and gap 0.0 - the identical geometry a genuine contact produces. So
+# proximity is a NECESSARY TRIGGER and never a sufficient verdict, the confounder guard is
+# consulted BEFORE the trajectory terms, and a detection that stays glued to the same racket
+# across the window is REJECTED rather than promoted.
+#
+# DELAYED CONFIRMATION. A contact candidate needs frames AFTER the event and the JSONL is
+# written once per frame, so the record for event frame `e` is emitted on a LATER frame and
+# names `e` explicitly (`frame_index` = the event, `emitted_on_frame_index` = where the
+# record landed, `latency_frames` = the bounded difference). Nothing is read ahead: `e` is
+# only evaluated once every frame in its window has already been observed.
+#
+# EVERY CALIBRATED VALUE BELOW IS NULL, INCLUDING THE WINDOW SIZES. The window sizes look
+# structural but were chosen from the measured shuttle displacement and detection-gap
+# distributions, so writing them here would put unvalidated selections in the production
+# config. `enabled: true` with any of them null is a hard ConfigError. The measured
+# selections live in CONTACT_DETECTION_MODEL.json, where a production run cannot reach them.
+#
+# There is deliberately NO gating action. `observe` is the only implemented value: this layer
+# publishes a record and removes nothing, so a bug in it cannot delete a detection.
+contact_detection:
+  enabled: false
+  mode: experimental
+  policy_version: contact_detection/1
+  action: observe                    # the ONLY implemented action
+  temporal:
+    pre_frames: null                 # NOT CALIBRATED
+    post_frames: null                # NOT CALIBRATED
+    max_gap_frames: null             # NOT CALIBRATED - counts MISSING detections
+    # Structural rather than calibrated: it says when a prior observation is too old to
+    # constrain anything, not where a decision boundary sits. 1.0 s at 30 fps.
+    reset_gap_frames: 30
+    # The racket detector misses individual frames, so proximity is minimised over a small
+    # window of SAME-FRAME shuttle/racket pairs rather than the event frame alone.
+    proximity_window_frames: 1
+  trajectory:
+    direction_change_threshold: null  # NOT CALIBRATED - degrees between pre/post vectors
+    speed_change_threshold: null      # NOT CALIBRATED - |post-pre|/(post+pre) in [0, 1]
+  proximity:
+    threshold: null                   # NOT CALIBRATED - gap in racket-box diagonals
+  dedup:
+    window_frames: null               # NOT CALIBRATED - selected from measured spacing
+    # Memory bound AND a semantic one: a run of candidates longer than this is not one
+    # contact, so continuing to merge would join distant incidents without evidence.
+    # Truncation is counted and published rather than silent.
+    max_group_frames: 64
+  confounder_guard:
+    # ON, and it is the reason this layer is safe to look at next to the shuttle detector's
+    # measured 0.728 precision. It fires only on POSITIVE evidence: high containment AND a
+    # measured relative motion small enough that the detection travelled WITH the racket
+    # rather than through it. Where the racket correspondence cannot be established the term
+    # is null and the guard does NOT fire - an absence of evidence must never manufacture a
+    # rejection.
+    enabled: true
+    containment_min: null             # NOT CALIBRATED
+    max_relative_motion_norm: null    # NOT CALIBRATED
+  ablation:
+    # These exist so an ablation runs the REAL decision path with a term off, rather than a
+    # parallel reimplementation of it. All three true reproduces the measured path exactly.
+    use_proximity: true
+    use_direction_change: true
+    use_speed_change: true
+  # OPTIONAL player evidence from PLAYER_RACKET_ASSOCIATION / PLAYER_RACKET_SHUTTLE_
+  # ASSOCIATION, both of which are DISABLED. This layer does not depend on either and never
+  # enables either. When present the evidence is recorded WITH ITS PROVENANCE and carries
+  # zero weight; a PREDICTED player is never named at any setting.
+  #
+  # POSE EVIDENCE IS NOT A SETTING AT ALL, and that is the audit's key finding.
+  # `pose_quality.ALWAYS_RESTRICTED` contains `shuttle_contact_determination` and
+  # `wrist_trajectory` at EVERY quality level, including HIGH - wrists measure PCK@0.10
+  # 0.736/0.783 with 64-71 px p90 error, and ~13.5% of persons are whole-person mirrored
+  # without confidence flagging it. The already-shipped pose policy therefore forbids exactly
+  # the feature this layer would want, so `evidence.pose_support` is ALWAYS null with
+  # provenance NOT_PERMITTED, and the schema rejects any other value.
+  association_evidence: false
+  # Debug overlay. OFF by default - the production pipeline must run without it.
+  debug_visualisation: false
+
+# TEMPORAL CONTACT EVENT SEGMENTATION
+# shipped DISABLED, experimental, OBSERVE-ONLY, every required value NULL.
+#
+# Answers exactly one question: "which frame-level contact OBSERVATIONS belong to the same
+# temporal incident, when does it start, peak and end, how much evidence supports it, and does
+# that evidence agree with itself?"
+#
+# IT MAKES NO CONTACT CLAIM AT ALL. The upstream layer's evidence boundary is
+# CONTACT_CANDIDATE_GENERATION = MEASURED, CONTACT_CLASSIFICATION = NOT_MEASURED, and there is
+# no shuttle-contact ground truth in this repository. Segmenting unlabelled candidates into
+# tidier groups produces tidier UNLABELLED groups and creates no evidence about correctness.
+# So the published statuses are CONTACT_EVENT_CANDIDATE / CONTACT_EVENT_AMBIGUOUS /
+# CONTACT_EVENT_REJECTED, and the schema REJECTS `confirmed_contact`, `true_contact`,
+# `hit_confirmed`, `shot_confirmed`, `hit`, `contact`, `probability` and `confidence` as keys.
+#
+# WHY IT IS A SEPARATE LAYER RATHER THAN A CHANGE TO THE CONTACT LAYER.
+# The contact layer already de-duplicates its own windows, and that grouping has a KNOWN
+# defect recorded as failure mode 4 of MULTI_FRAME_CONTACT_IMPLEMENTATION_REPORT.md: its group
+# status is `max` over a status RANK, so a REJECTED observation - the racket-head confounder
+# verdict, the most important negative signal this pipeline has - sits inside a CANDIDATE group
+# and is visible only if a consumer reads `member_status_counts`. That layer is frozen
+# production behaviour and is NOT modified here. This layer consumes the FRAME-LEVEL
+# observations instead and aggregates them by a rule in which contradiction cannot be hidden:
+#
+#     positive + rejected  ->  CONTACT_EVENT_AMBIGUOUS, never CANDIDATE
+#
+# and the schema enforces that at the boundary, so a future caller cannot reintroduce it.
+#
+# PARAMETER EVIDENCE CLASSES. Every value below is labelled, and BOTH classes ship null:
+#   MEASURED_STRUCTURAL  derivable from the upstream layer's own frozen window geometry with no
+#                        accuracy ground truth. Still null here, because a structurally
+#                        derivable number is still a number nobody validated against a contact
+#                        outcome, and writing it in would let an operator enable the layer on
+#                        values that merely look measured.
+#   NOT_CALIBRATED       controls what counts as SUFFICIENT evidence. No contact labels exist.
+# The derivations live in CONTACT_EVENT_SEGMENTATION_DECISION_LOCK.json, where a production run
+# cannot reach them.
+#
+# FPS. The upstream continuation window is in FRAMES and was selected on a corpus containing
+# both 30 fps and 60 fps footage, so it means 0.2 s on one clip and 0.1 s on another. That
+# dependence is INHERITED. This layer measures every gap in both frames and seconds, publishes
+# both, and supports an optional physical-seconds bound - so the dependence is declared and
+# measurable rather than hidden.
+contact_event_segmentation:
+  enabled: false
+  mode: experimental
+  policy_version: contact_event_segmentation/1
+  action: observe                    # the ONLY implemented action
+  grouping:
+    # MEASURED_STRUCTURAL: the span over which two upstream windows still share an observation.
+    max_gap_frames: null
+    # MEASURED_STRUCTURAL, OPTIONAL. null = frames only, and the inherited FPS dependence above
+    # is then a declared limitation. Set it to make the continuation rule physical.
+    max_gap_seconds: null
+    # MEASURED_STRUCTURAL: the span a single incident's candidate windows can cover.
+    max_event_duration_frames: null
+    # THRESHOLD-FREE structural separator, ON by default. Two observations whose candidate
+    # racket boxes do not overlap AT ALL are about different rackets - two players striking in
+    # quick succession - so merging them would fabricate one incident out of two. The test is
+    # IoU > 0, not IoU > x, so there is nothing to calibrate. This is what keeps "a new
+    # incident can still become a separate event even when it occurs close to a previous one"
+    # true rather than aspirational.
+    separate_on_racket_change: true
+  support:
+    # NOT_CALIBRATED. Below this many observations an event is DEMOTED to
+    # CONTACT_EVENT_AMBIGUOUS, never deleted - dropping a thinly supported event would make the
+    # event rate unmeasurable and would hide exactly the weak evidence a reviewer needs to see.
+    min_support_count: null
+  state:
+    # Structural. 1.0 s at 30 fps; beyond this no prior observation constrains anything.
+    reset_gap_frames: 30
+    # Memory bound AND a semantic one: a run of observations longer than this is not one
+    # incident. Reaching it CLOSES the event and says so, rather than silently discarding the
+    # overflow, which would misreport the event's own duration.
+    max_retained_observations: 64
+    # There is at most ONE shuttle per frame, so at most one incident can be accumulating.
+    # Pinned to 1 and range-checked to 1: nothing has measured a case for more.
+    max_active_events: 1
+
+# ============================================================ PLAYER-RACKET ATTRIBUTION
+# ADDITIVE, DISABLED, OBSERVE-ONLY. Enabling it adds one key per player record, so a config
+# that never mentions it keeps the output it had - and ARM A (this block absent) is proven
+# byte-identical to ARM B (this block present, enabled: false).
+#
+# A SEPARATE LAYER FROM `racket_association` ABOVE, deliberately. That layer's own decision lock
+# records NEEDS_IMPROVEMENT after broader revalidation - precision 0.7333, 4 false associations
+# on 32 held-out episodes, racket-id flip-rate upper bound 0.114 - and it is disabled, so its key
+# is absent in production. This layer therefore computes its own single-frame geometry (by
+# importing that layer's audited helpers, not copying them) and reads an association record only
+# as one more evidence channel that never changes a status.
+#
+# EVERY CALIBRATED VALUE SHIPS AS null, WHICH MEANS NOT MEASURED. No attribution ground truth
+# exists in this repository, so with `enabled: true` a null raises ConfigError rather than
+# letting an uncalibrated rule decide which player owns a racket.
+#
+# THERE IS DELIBERATELY NO `allow_predicted_players` KEY. Predicted is not a policy choice: an
+# operator cannot express it, and an unknown key is an error, so no configuration path - not even
+# a wrong one - makes a Kalman box positive attribution evidence.
+#
+# `mode: production` RAISES ConfigError, and `action: emit` requires it. Together they mean there
+# is no one-line path from this file to an enabled, consumable attribution. Promotion requires a
+# measured attribution dataset. See PLAYER_RACKET_ATTRIBUTION_MODEL.json.
+player_racket_attribution:
+  enabled: false
+  mode: experimental
+  action: observe
+  policy_version: player_racket_attribution/1
+  # ---- NOT MEASURED. Requires attribution labels, which do not exist.
+  attribution_threshold: null
+  ambiguity_margin: null
+  max_gap_player_heights: null
+  min_consecutive_support: null
+  # ---- structural, inherited from the audited association geometry
+  tau_player_heights: 0.6
+  containment_weight: 0.0
+  # Recovered players are POLICY-CONTROLLED and off by default: a recovered box is a
+  # low-confidence detection the tracker chose to keep, which is weaker evidence than a
+  # detection and stronger than a prediction. Nothing has measured which side it belongs on.
+  allow_recovered_players: false
+  require_confirmed_track: true
+  # Pose cannot support racket-hand identity: wrist_trajectory is permanently restricted by the
+  # pose quality gate (PCK@0.10 0.736, p90 64-71 px). Off, and weight 0 with use on is an error.
+  use_pose_evidence: false
+  pose_weight: 0.0
+  pose_tau_player_heights: 0.25
+  pose_min_keypoint_confidence: 0.3
+  # Temporal support may REINFORCE a candidate that already exists on this frame; it can never
+  # create one. That rule is what stops the documented racket-id instability from manufacturing
+  # ownership across frames.
+  use_temporal_evidence: false
+  temporal_weight: 0.0
+  temporal_expiry_frames: 5
+  # Bounded state. Both caps are enforced and both are reported in the run manifest.
+  max_retained_profiles: 16
+  max_retained_intervals: 64
+  # Record the existing association layer's opinion as evidence. It never changes a status.
+  use_existing_association_evidence: false
+  # UNAVAILABLE or AMBIGUOUS only. ATTRIBUTED is not offered: resolving "no evidence" into an
+  # attribution is a silent positive and would make the unavailable rate unmeasurable.
+  no_evidence_status: UNAVAILABLE
+
+# ============================================================ CONTACT-EVENT ATTRIBUTION
+# ADDITIVE, DISABLED, OBSERVE-ONLY. A logically SEPARATE layer: it consumes a contact event
+# candidate plus the player-racket layer's temporal evidence and joins them.
+#
+# WHAT IT ATTRIBUTES. A CONTACT EVENT CANDIDATE, not a verified hitter. The upstream event is
+# itself unvalidated - contact_classification is NOT_MEASURED throughout this repository - so this
+# layer inherits that and adds its own unvalidated attribution on top. Every emitted record
+# carries a standing reason code saying exactly that.
+#
+# Enabling this requires player_racket_attribution.enabled: its only evidence is that layer's
+# attribution intervals, so alone it would emit UNAVAILABLE on every frame.
+contact_event_attribution:
+  enabled: false
+  mode: experimental
+  action: observe
+  policy_version: contact_event_attribution/1
+  # ---- NOT MEASURED. How much interval overlap is enough is an empirical question.
+  min_interval_overlap_frames: null
+  # The PRIMARY join reference, declared rather than implied. The peak is the only one of the
+  # three the upstream layer selected on evidence (closest measured approach) and the schema
+  # guarantees it is one of the event's own source observation frames; start and end are
+  # artefacts of the upstream pre/post window. Every frame in [start, end] is still evaluated.
+  primary_join_frame: EVENT_PEAK_FRAME
+  require_attribution_at_primary_join_frame: true
+  # AMBIGUOUS or REJECTED only. Two different players attributed inside one event span is
+  # precisely the case where forcing an identity is wrong.
+  on_conflicting_span: AMBIGUOUS
+  # Joining from a surrounding interval when the peak itself has no attribution is OFF: it would
+  # attribute an event on evidence from frames the event's timing does not rest on.
+  allow_peak_gap_fill: false
+  no_evidence_status: UNAVAILABLE
+
+detector_overrides:
+  # OVERRIDE of base_config detector.min_confidence.
+  #
+  # pipeline.py uses 0.50 for person. The tracking config uses 0.10 because ByteTrack's
+  # SECOND stage recovers lost tracks from low-confidence boxes, and detection recovery
+  # was measured at 85.4% -> 87.2% evidenced availability with that floor. At 0.50 those
+  # boxes never reach the tracker and recovery silently stops working.
+  #
+  # Track CREATION stays gated at new_track_confidence_threshold (0.70), so the low
+  # floor feeds association only and cannot invent players.
+  person_min_confidence: 0.10
+
+output:
+  dir: outputs/perception
+  jsonl: true
+  # summary manifest: video metadata, model versions, stage timings, diagnostics counts
+  summary: true
+  # Debug render. OFF by default - the production pipeline must run without it.
+  annotated_video: false
+  annotated_path: null
+  draw_court: true
+  draw_players: true
+  draw_rackets: true
+  draw_shuttle: true
+
+benchmark:
+  enabled: false
+  # CUDA is synchronised only when this is true. Synchronising in production would
+  # serialise the GPU and inflate every stage timing.
+  cuda_sync: true
+  warmup_frames: 16
+
+# STEP 14 - shuttle temporal consistency filter.
+#
+# SHIPPED DISABLED ON MEASURED EVIDENCE. Do not enable without new measurement.
+#
+# The premise was that isolated shuttle detections are mostly false positives and could
+# be suppressed by motion plausibility. The measured distributions refute it. On the
+# VALIDATION split, displacement between consecutive detections (px/frame):
+#     TRUE  positives  p50 10.81  p90 245.71  p95 349.00  p99 498.63  max 649.04
+#     FALSE positives  p50 10.87  p90 248.55  p95 353.98  p99 471.93  max 639.21
+# The two are indistinguishable - a shuttle can cross a 640 px frame in one frame
+# interval, so "implausible displacement" has almost no discriminative power. Confidence
+# separates no better (TP median 0.63, FP median 0.62).
+#
+# Consequence across the whole validation sweep - every setting that removes a
+# meaningful number of false positives removes MORE true positives:
+#     max_px_per_frame 245.71 (p90) -> 15 FP removed for 64 TP lost
+#     max_px_per_frame 349.00 (p95) ->  9 FP removed for 27 TP lost
+#     max_px_per_frame 443.15 (p98) ->  1 FP removed for 10 TP lost
+#     max_px_per_frame 498.63 (p99) ->  0 FP removed for  1 TP lost
+# Best validation F1 0.6493 vs baseline 0.6491 (+0.0002).
+#
+# FROZEN held-out TEST result with the validation-selected configuration below:
+#     precision 0.7586 -> 0.7582   recall 0.6087 -> 0.6077   F1 0.6754 -> 0.6747
+#     false positives/frame unchanged at 0.1864; REJECTED_TEMPORAL fired twice in
+#     1926 frames.
+# Enabling it costs recall and buys nothing measurable, so `enabled: false` is the
+# honest default. The parameters are retained so the result is reproducible.
+shuttle_temporal_filter:
+  enabled: false
+  # bounded state; the p95 detection gap is 3 frames so 8 observations always span the
+  # usable window
+  history_size: 8
+  # p75 of the measured gap between consecutive detections is 2 frames
+  max_gap_frames: 2
+  # 1.0 s at 30 fps; beyond this no prior observation constrains anything
+  reset_gap_frames: 30
+  # p99 of the measured TRUE-POSITIVE displacement on validation
+  max_px_per_frame: 498.63
+  # candidates at or above this confidence are never rejected on motion alone
+  reject_below_confidence: 0.60
+  # -1.0 disables direction contradiction as a rejection cause. It is one evidence
+  # signal, and the measurement gave it no discriminative power.
+  direction_cos_min: -1.0
+  reset_on_shot_boundary: true
+
+# ============================================================ SHOT FEATURE EXTRACTION
+# ADDITIVE, DISABLED, OBSERVE-ONLY. Enabling it adds one key to `system`, so a config that
+# never mentions it keeps the output it had - and ARM A (this block absent) is proven
+# byte-identical to ARM B (this block present, enabled: false).
+#
+# WHAT IT PRODUCES. Measured geometry around a contact event CANDIDATE: temporal windows,
+# shuttle motion, shuttle-to-racket geometry, racket box geometry, side-agnostic player
+# geometry, quality-gated pose extent and - only with a validated homography - court
+# metres. Every feature carries its own unit and its own state.
+#
+# WHAT IT DOES NOT PRODUCE. A shot. CLEAR, DROP, SMASH, DRIVE, LIFT, NET_SHOT, FOREHAND,
+# BACKHAND and SERVE are not outputs of this layer and a schema check refuses a record
+# containing any of them. There is no `confirmed_contact` key and no code path that adds
+# one: the repository's racket-head false positive produces a shuttle-to-racket gap of
+# exactly zero, indistinguishable from a real strike, so a small distance measured here is
+# a distance and nothing more.
+#
+# EVERY CALIBRATED VALUE SHIPS AS null, WHICH MEANS NOT MEASURED. With `enabled: true` a
+# null raises ConfigError rather than letting an uncalibrated window decide what counts as
+# a shot. `mode: production` raises, and `action: emit` requires it - together they mean
+# there is no one-line path from this file to a consumable feature record.
+shot_feature_extraction:
+  enabled: false
+  mode: experimental
+  action: observe
+  policy_version: shot_feature_extraction/1
+  # ---- NOT MEASURED. No calibrated temporal window exists for this layer.
+  pre_window_seconds: null
+  post_window_seconds: null
+  min_pre_observations: null
+  min_post_observations: null
+  min_temporal_coverage: null
+  # ---- structural. Declared rather than fitted, and both caps are enforced and reported.
+  # The window is derived from SECONDS and the source fps, never from a frame count, so a
+  # 60 fps clip and a 30 fps clip get the same amount of time rather than the same number
+  # of frames.
+  default_fps: 30.0
+  max_retained_frames: 240
+  max_active_events: 8
+  emit_metric_when_court_valid: true
+  # Player features require an attribution. That layer is DISABLED and its accuracy is
+  # NOT_MEASURED, so in the shipped configuration these features are simply unavailable -
+  # which is the correct answer, not a gap to fill.
+  require_attribution_for_player_features: true
+
+# ---------------------------------------------------------------- SHOT CLASSIFICATION
+# ADDITIVE, DISABLED, AND NOT REACHABLE FROM THIS FILE.
+#
+# WHAT IT WOULD DO. Read the shot feature record for a contact event, check it against a
+# declared feature contract and a declared upstream trust matrix, and emit a record saying
+# what it could and could not conclude.
+#
+# WHAT IT DOES NOT DO. Name a shot. The active label set contains exactly ONE label,
+# SHOT_CANDIDATE, whose truth condition is a statement about the RECORD ("the contract was
+# satisfied") and not about the world ("a smash happened"). Every badminton shot name lives
+# in SHOT_LABEL_TAXONOMY.json with status INACTIVE or BLOCKED, and a schema check refuses a
+# record containing one as a value.
+#
+# WHY enabled: true CANNOT BE REACHED FROM THIS FILE.
+#   * mode: production           -> ConfigError. The model state is READY_FOR_MEASUREMENT.
+#   * action: emit               -> ConfigError. It requires mode: production.
+#   * enabled: true              -> ConfigError, unless research_harness is also true.
+#   * inference_contract         -> the two anchored contracts require a VALIDATED contact
+#                                   event and a VALIDATED hitter. Nothing in this
+#                                   repository produces either, so enabling under one is
+#                                   refused at configuration time rather than discovered as
+#                                   an empty result at runtime.
+# research_harness is NOT a bypass: it unlocks no production behaviour, still refuses emit
+# and production, still forbids the anchored contracts, and stamps every record
+# NOT_VALIDATED. It selects the measurement arm, which is the only arm that exists. There
+# is no force, override or ignore flag anywhere in this layer.
+#
+# EVERY LOCK VALUE SHIPS AS null, WHICH MEANS NOT LOCKED. No trained checkpoint exists;
+# SHOT_CLASSIFICATION_MODEL.json records training_status NOT_TRAINED and accuracy
+# NOT_MEASURED.
+shot_classification:
+  enabled: false
+  mode: experimental
+  action: observe
+  research_harness: false
+  # ---- NOT LOCKED. Enabling with any of these null raises ConfigError: a model that
+  # cannot say what it is, which label set it emits from, which decision policy it applies
+  # or what its provenance digest is, is not a locked model.
+  model_version: null
+  label_set_version: null
+  decision_policy_version: null
+  required_feature_policy: null
+  provenance_digest: null
+  # ---- NOT APPROVED. Null is correct while the active label set is candidate-only: with
+  # one label there is no class decision to threshold. If a future label set activates a
+  # real class, null raises rather than defaulting to a number nobody chose.
+  confidence_thresholds: null
+  # ---- structural, declared rather than fitted.
+  # CONTACT_ANCHORED is the default precisely BECAUSE it cannot be satisfied: the safe
+  # default must be the one that refuses, not the one that runs.
+  inference_contract: CONTACT_ANCHORED
+  # Ties are refused, not broken. Two scores within this distance produce AMBIGUOUS rather
+  # than an alphabetical winner, because breaking a tie by label order would report an
+  # ordering accident as a decision.
+  tie_epsilon: 1.0e-6
+  # Bounded by construction: the already-classified event set is a capped OrderedDict, so a
+  # long match cannot grow it.
+  max_tracked_events: 256
+  taxonomy_path: null
+  # Clips used to select a model. Any overlap with the frozen evaluation split raises.
+  selection_clip_ids: null
+
+# ---------------------------------------------------------------- RALLY SEGMENTATION
+# ADDITIVE AND DISABLED.
+#
+# WHAT IT DOES. Segments the video into intervals over which the available evidence stays
+# consistent with a rally being in progress, and tracks each interval through an explicit
+# state machine: NO_RALLY -> RALLY_CANDIDATE -> RALLY_ACTIVE, with RALLY_AMBIGUOUS for
+# contradictory evidence and RALLY_ENDED as a terminal state that never reopens.
+#
+# WHAT IT DOES NOT DO. Decide that a rally happened. It sees a shuttle detection, some
+# player boxes, a court homography and a camera cut - all consistent with a rally, and all
+# equally consistent with a knock-up, a replay, or a player retrieving the shuttle. So the
+# published status is RALLY_CANDIDATE or RALLY_OBSERVATION, never a confirmation, and a
+# schema check refuses a record containing a point, a winner, a score or a shot count.
+#
+# THIS LAYER IS DIFFERENT FROM THE SHOT LAYERS ABOVE IT. Its evidence - court detection,
+# player tracking, shuttle detection at 0.55 and the camera shot-boundary detector - is ALL
+# production-enabled today, so it produces real output when switched on rather than
+# UNAVAILABLE on every frame. Output that looks plausible invites being believed, which is
+# why RALLY_BOUNDARY_ACCURACY is NOT_MEASURED and stays that way: no rally ground truth
+# exists anywhere in this repository.
+#
+# "CONTACT LAYER DISABLED" IS NOT "NO CONTACT". The contact signals resolve to UNAVAILABLE
+# when their layer is off, never to a measured false. A disabled layer is not evidence.
+#
+# A MISSING SHUTTLE IS NOT A RALLY ENDING. Shuttle recall plateaus near 0.68 here, so a
+# rule that closed a rally on the first missed detection would close roughly a third of
+# them mid-flight. Missing shuttle drives RALLY_AMBIGUOUS; only a gap longer than
+# end_gap_seconds drives RALLY_ENDED, and the two remain distinguishable in the output.
+#
+# EVERY BOUND IS IN SECONDS, converted with the source frame rate. The contact segmentation
+# layer carries a documented FPS dependence because its window is in frames; this one does
+# not repeat that, and a test asserts 30 fps and 60 fps behave identically in TIME.
+#
+# ENABLING IS NOT A ONE-LINE CHANGE. All five calibrated values ship null and a null is
+# never given a magic default, so `enabled: true` alone raises ConfigError. Supplying them
+# yields an EXPERIMENTAL observer: `mode: production` is refused because no promotion
+# policy is locked, and `action: emit` requires production.
+rally_segmentation:
+  enabled: false
+  mode: experimental
+  action: observe
+  policy_version: rally_segmentation/1
+  # OBSERVATIONAL uses what is actually available. ANCHORED requires a
+  # VALIDATED_CONTACT_EVENT; CONTACT_EVENT_PROMOTION is REFUSED and nothing produces one,
+  # so enabling under ANCHORED raises rather than running and finding nothing forever.
+  evidence_mode: OBSERVATIONAL
+  # ---- NOT CALIBRATED. No rally ground truth exists to calibrate a start threshold or an
+  # end gap against, so every one of these is null and enabling with a null raises.
+  start_threshold: null
+  end_gap_seconds: null
+  minimum_duration_seconds: null
+  minimum_evidence_frames: null
+  ambiguity_margin: null
+  # ---- structural. Declared rather than fitted, and both caps are enforced and reported.
+  default_fps: 30.0
+  max_retained_observations: 300
+  # A SEPARATE cap: a transition record carries the full evidence provenance for its
+  # frame, so an unbounded list grows about two hundred times faster than the observation
+  # buffer. Dropped entries are COUNTED in the closed record, never silently discarded.
+  max_retained_transitions: 64
+  max_closed_rally_history: 64
+  max_tracked_rally_ids: 4096
+  # A rally cannot span a camera cut. The cut detector is production-enabled and is the one
+  # boundary signal here that does not depend on the shuttle being detected.
+  end_on_camera_cut: true
+
+# ============================================================================
+# PLAYER PERFORMANCE ANALYTICS - downstream, read-only, evidence-aware.
+#
+# The only layer here that is not perception. It consumes finished frame records and
+# aggregates per-player evidence; it never writes to a detection, never re-runs a model,
+# never enables an upstream layer and never changes a threshold.
+#
+# SHIPS DISABLED. `mode: production` is refused outright - metric correctness is
+# NOT_MEASURED, there is no annotated distance, speed or court position anywhere in this
+# repository, and no promotion policy is locked. Movement is not badminton performance.
+player_performance_analytics:
+  enabled: false
+  mode: experimental
+  action: observe
+  policy_version: player_performance_analytics/1
+  schema_version: player_performance/1
+  # DECLARED, NEVER INFERRED. Court validity was measured as a domain discriminator and
+  # FAILED: the football control validated on 1% of frames and real 1080p broadcast
+  # badminton (video1_kff) on 2%. Under NOT_DECLARED every court-dependent and
+  # badminton-semantic metric is UNAVAILABLE rather than computed over the handful of
+  # frames where a homography happened to fit something that is not a badminton court.
+  domain_declaration: NOT_DECLARED
+  # ---- NOT CALIBRATED. All null, and all-or-nothing: supplying some but not all of the
+  # intensity set raises. Fitting "stationary" and "burst" to this dataset and then
+  # reporting intensity against them would measure the thresholds, not the players.
+  stationary_speed_px_per_s: null
+  stationary_speed_m_per_s: null
+  burst_speed_px_per_s: null
+  burst_speed_m_per_s: null
+  minimum_burst_duration_seconds: null
+  # ---- DECLARED STRUCTURAL. Storage shape and refusal bounds only; none of these encodes
+  # an athletic claim, and every one of them is enforced and reported.
+  # The player map is capped and evictions are COUNTED - a truncated analytics set must
+  # never claim to cover the whole video.
+  max_tracked_players: 256
+  # 6 x 12 cells over the 6.1 m x 13.4 m court: roughly 1.0 m x 1.1 m each, which is about
+  # as fine as the homography's own error supports.
+  court_grid_cols: 6
+  court_grid_rows: 12
+  # Quantiles come from fixed-width histograms so per-player memory is O(1) in video
+  # length. The bin width travels with the number, because a quantised quantile reported
+  # as exact would be a precision claim nobody measured.
+  speed_histogram_bin_px_per_s: 25.0
+  speed_histogram_bins: 200
+  court_speed_histogram_bin_m_per_s: 0.25
+  court_speed_histogram_bins: 80
+  # A displacement measured across a longer gap is not a measured path, so the segment is
+  # excluded and COUNTED. A refusal bound, not a movement model.
+  max_displacement_gap_frames: 15
+  max_camera_shots_tracked: 32
+  # Tracks the court-based player filter rejected (officials, spectators) stay out.
+  include_non_players: false
+
+# ============================================================================
+# MATCH ANALYTICS - the TOP of the stack. Downstream, read-only, observe-only.
+#
+# It aggregates match-level STRUCTURE: frames, tracks, court availability, rally
+# CANDIDATES. It never converts an unvalidated upstream signal into a match fact - no
+# score, no winner, no point, no player contact count, no shot distribution, no tactic.
+#
+# SHIPS DISABLED, and there is no path to production: `mode` accepts only `experimental`,
+# `action` only `observe`, and emit / promote / score_match / declare_winner are refused
+# BY NAME so the error explains itself rather than reading as an unsupported value.
+match_analytics:
+  enabled: false
+  mode: experimental
+  action: observe
+  policy_version: match_analytics/1
+  schema_version: match_analytics/1
+  # DOMAIN: BOTH keys required, NEITHER inferred. A sport named without `declared: true`
+  # is a note in a config file; `declared: true` with no sport declares nothing. Setting
+  # one without the other raises, so a sport left in a template can never quietly unlock
+  # badminton court metrics. Court validity was MEASURED as a discriminator and failed -
+  # football 1% of frames, real 1080p broadcast badminton 2% - and racket and shuttle
+  # detectors fire on football too.
+  domain_sport: null
+  domain_declared: false
+  # ---- NOT CALIBRATED. Every value capable of affecting a production decision ships null
+  # and gates its metric off rather than defaulting. No hidden defaults.
+  minimum_observation_frames: null
+  minimum_rally_candidates: null
+  stale_track_seconds: null
+  # ---- DECLARED STRUCTURAL. Map caps and retention limits only: they shape how a
+  # measurement is stored, never what it means, and every eviction is COUNTED so a
+  # truncated summary can never claim to cover the whole video.
+  max_tracked_players: 512
+  max_tracked_rallies: 1024
+  max_retained_rally_durations: 1024

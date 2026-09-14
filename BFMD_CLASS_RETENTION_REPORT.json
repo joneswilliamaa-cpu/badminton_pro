@@ -1,0 +1,109 @@
+{
+ "service_version": "bfmd_dataset_service/1",
+ "rows": [
+  {
+   "SOURCE_LABEL": "clear",
+   "SOURCE_SHOTS": 606,
+   "VIDEO_AVAILABLE": 606,
+   "FRAME_ALIGNED": 7,
+   "PROJECT_CONTACT_EVENT": 0,
+   "PLAYER_ATTRIBUTED": 0,
+   "FEATURE_VECTOR_AVAILABLE": 0,
+   "FEATURE_VECTOR_COMPLETE": 0,
+   "BLOCKED": 7,
+   "REQUIRES_REVIEW": 0
+  },
+  {
+   "SOURCE_LABEL": "drop",
+   "SOURCE_SHOTS": 905,
+   "VIDEO_AVAILABLE": 905,
+   "FRAME_ALIGNED": 7,
+   "PROJECT_CONTACT_EVENT": 0,
+   "PLAYER_ATTRIBUTED": 0,
+   "FEATURE_VECTOR_AVAILABLE": 0,
+   "FEATURE_VECTOR_COMPLETE": 0,
+   "BLOCKED": 7,
+   "REQUIRES_REVIEW": 0
+  },
+  {
+   "SOURCE_LABEL": "smash",
+   "SOURCE_SHOTS": 1354,
+   "VIDEO_AVAILABLE": 1354,
+   "FRAME_ALIGNED": 10,
+   "PROJECT_CONTACT_EVENT": 0,
+   "PLAYER_ATTRIBUTED": 0,
+   "FEATURE_VECTOR_AVAILABLE": 0,
+   "FEATURE_VECTOR_COMPLETE": 0,
+   "BLOCKED": 10,
+   "REQUIRES_REVIEW": 0
+  },
+  {
+   "SOURCE_LABEL": "drive",
+   "SOURCE_SHOTS": 868,
+   "VIDEO_AVAILABLE": 868,
+   "FRAME_ALIGNED": 2,
+   "PROJECT_CONTACT_EVENT": 0,
+   "PLAYER_ATTRIBUTED": 0,
+   "FEATURE_VECTOR_AVAILABLE": 0,
+   "FEATURE_VECTOR_COMPLETE": 0,
+   "BLOCKED": 2,
+   "REQUIRES_REVIEW": 0
+  },
+  {
+   "SOURCE_LABEL": "lift",
+   "SOURCE_SHOTS": 2098,
+   "VIDEO_AVAILABLE": 2098,
+   "FRAME_ALIGNED": 21,
+   "PROJECT_CONTACT_EVENT": 0,
+   "PLAYER_ATTRIBUTED": 0,
+   "FEATURE_VECTOR_AVAILABLE": 0,
+   "FEATURE_VECTOR_COMPLETE": 0,
+   "BLOCKED": 21,
+   "REQUIRES_REVIEW": 0
+  },
+  {
+   "SOURCE_LABEL": "net_shot",
+   "SOURCE_SHOTS": 2875,
+   "VIDEO_AVAILABLE": 2875,
+   "FRAME_ALIGNED": 32,
+   "PROJECT_CONTACT_EVENT": 3,
+   "PLAYER_ATTRIBUTED": 3,
+   "FEATURE_VECTOR_AVAILABLE": 3,
+   "FEATURE_VECTOR_COMPLETE": 2,
+   "BLOCKED": 32,
+   "REQUIRES_REVIEW": 0
+  }
+ ],
+ "block": {
+  "SOURCE_LABEL": "block",
+  "SOURCE_SHOTS": 919,
+  "mapped_to_defence": false
+ },
+ "defence": {
+  "DEFENCE_SOURCE_COVERAGE": "NOT_ESTABLISHED"
+ },
+ "reading_note": "Each column is a subset of the one before it. A drop between two columns is where that class is lost, and the reason is the column heading.",
+ "generated_at": "2026-09-11T15:24:31.772026+00:00",
+ "class_balance": {
+  "service_version": "bfmd_dataset_service/1",
+  "source_distribution": {
+   "net_shot": 2875,
+   "lift": 2098,
+   "smash": 1354,
+   "block": 919,
+   "drop": 905,
+   "drive": 868,
+   "serve": 833,
+   "clear": 606,
+   "push": 510,
+   "press": 155,
+   "net_kill": 93,
+   "flick_serve": 85
+  },
+  "retained_distribution": {
+   "net_shot": 3
+  },
+  "no_resampling": "No oversampling, undersampling, SMOTE, duplication or synthetic augmentation was applied. A natural distribution is a property of the corpus and the first thing a balancing step would destroy.",
+  "imbalance_ratio_source": 33.82
+ }
+}

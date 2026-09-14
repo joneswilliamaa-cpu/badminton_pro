@@ -1,0 +1,1812 @@
+{
+ "provenance_version": "attribution_ground_truth/1",
+ "lineage_id": "attribution_v1",
+ "nodes": {
+  "contact_detection.confounder_guard.containment_min": {
+   "parameter": "contact_detection.confounder_guard.containment_min",
+   "value": null,
+   "provenance_class": "DATA_CALIBRATED",
+   "producing_artefact": "CONTACT_DETECTION_MODEL.json",
+   "selection_stage": "development selection",
+   "direct_source_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "parents": [
+    "shuttle.threshold"
+   ],
+   "note": "calibrated on the contact development split.",
+   "resolved_source_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "resolution_chains": [
+    "contact_detection.confounder_guard.containment_min <- shuttle.threshold"
+   ],
+   "contaminates_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ]
+  },
+  "contact_detection.dedup.window_frames": {
+   "parameter": "contact_detection.dedup.window_frames",
+   "value": null,
+   "provenance_class": "DATA_CALIBRATED",
+   "producing_artefact": "CONTACT_DETECTION_MODEL.json",
+   "selection_stage": "development selection",
+   "direct_source_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "parents": [
+    "shuttle.threshold"
+   ],
+   "note": "calibrated on the contact development split.",
+   "resolved_source_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "resolution_chains": [
+    "contact_detection.dedup.window_frames <- shuttle.threshold"
+   ],
+   "contaminates_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ]
+  },
+  "contact_detection.max_gap_frames": {
+   "parameter": "contact_detection.max_gap_frames",
+   "value": null,
+   "provenance_class": "DATA_CALIBRATED",
+   "producing_artefact": "CONTACT_DETECTION_MODEL.json",
+   "selection_stage": "development selection",
+   "direct_source_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "parents": [
+    "shuttle.threshold"
+   ],
+   "note": "calibrated on the contact development split.",
+   "resolved_source_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "resolution_chains": [
+    "contact_detection.max_gap_frames <- shuttle.threshold"
+   ],
+   "contaminates_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ]
+  },
+  "contact_detection.operating_point": {
+   "parameter": "contact_detection.operating_point",
+   "value": null,
+   "provenance_class": "DATA_CALIBRATED",
+   "producing_artefact": "CONTACT_DETECTION_MODEL.json",
+   "selection_stage": "validation selection",
+   "direct_source_clips": [
+    "video3_usopen",
+    "video4_allindia"
+   ],
+   "parents": [
+    "contact_detection.proximity.threshold"
+   ],
+   "note": "the operating point was chosen against the contact VALIDATION split.",
+   "resolved_source_clips": [
+    "video1_kff",
+    "video2_edwin",
+    "video3_usopen",
+    "video4_allindia"
+   ],
+   "resolution_chains": [
+    "contact_detection.operating_point <- contact_detection.proximity.threshold <- shuttle.threshold"
+   ],
+   "contaminates_clips": [
+    "video1_kff",
+    "video2_edwin",
+    "video3_usopen",
+    "video4_allindia"
+   ]
+  },
+  "contact_detection.pre_frames/post_frames": {
+   "parameter": "contact_detection.pre_frames/post_frames",
+   "value": null,
+   "provenance_class": "DATA_CALIBRATED",
+   "producing_artefact": "CONTACT_DETECTION_MODEL.json",
+   "selection_stage": "development selection",
+   "direct_source_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "parents": [
+    "shuttle.threshold"
+   ],
+   "note": "calibrated on the contact development split.",
+   "resolved_source_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "resolution_chains": [
+    "contact_detection.pre_frames/post_frames <- shuttle.threshold"
+   ],
+   "contaminates_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ]
+  },
+  "contact_detection.proximity.threshold": {
+   "parameter": "contact_detection.proximity.threshold",
+   "value": null,
+   "provenance_class": "DATA_CALIBRATED",
+   "producing_artefact": "CONTACT_DETECTION_MODEL.json",
+   "selection_stage": "development selection",
+   "direct_source_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "parents": [
+    "shuttle.threshold"
+   ],
+   "note": "calibrated on the contact development split.",
+   "resolved_source_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "resolution_chains": [
+    "contact_detection.proximity.threshold <- shuttle.threshold"
+   ],
+   "contaminates_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ]
+  },
+  "contact_detection.trajectory.direction_change_threshold": {
+   "parameter": "contact_detection.trajectory.direction_change_threshold",
+   "value": null,
+   "provenance_class": "DATA_CALIBRATED",
+   "producing_artefact": "CONTACT_DETECTION_MODEL.json",
+   "selection_stage": "development selection",
+   "direct_source_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "parents": [
+    "shuttle.threshold"
+   ],
+   "note": "calibrated on the contact development split.",
+   "resolved_source_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "resolution_chains": [
+    "contact_detection.trajectory.direction_change_threshold <- shuttle.threshold"
+   ],
+   "contaminates_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ]
+  },
+  "contact_detection.trajectory.speed_change_threshold": {
+   "parameter": "contact_detection.trajectory.speed_change_threshold",
+   "value": null,
+   "provenance_class": "DATA_CALIBRATED",
+   "producing_artefact": "CONTACT_DETECTION_MODEL.json",
+   "selection_stage": "development selection",
+   "direct_source_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "parents": [
+    "shuttle.threshold"
+   ],
+   "note": "calibrated on the contact development split.",
+   "resolved_source_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "resolution_chains": [
+    "contact_detection.trajectory.speed_change_threshold <- shuttle.threshold"
+   ],
+   "contaminates_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ]
+  },
+  "contact_event_attribution.min_interval_overlap_frames": {
+   "parameter": "contact_event_attribution.min_interval_overlap_frames",
+   "value": null,
+   "provenance_class": "NOT_CALIBRATED",
+   "producing_artefact": "config/unified_pipeline.yaml",
+   "selection_stage": "none",
+   "direct_source_clips": [],
+   "parents": [],
+   "note": "ships null. No attribution ground truth exists, so there is nothing it could have been calibrated on, and `enabled: true` with a null raises ConfigError.",
+   "resolved_source_clips": [],
+   "resolution_chains": [
+    "contact_event_attribution.min_interval_overlap_frames"
+   ],
+   "contaminates_clips": []
+  },
+  "contact_event_attribution.primary_join_frame": {
+   "parameter": "contact_event_attribution.primary_join_frame",
+   "value": "EVENT_PEAK_FRAME",
+   "provenance_class": "MANUALLY_CONFIGURED",
+   "producing_artefact": "config/unified_pipeline.yaml",
+   "selection_stage": "declared",
+   "direct_source_clips": [],
+   "parents": [],
+   "note": "declared in the config with its rationale, not selected against any outcome.",
+   "resolved_source_clips": [],
+   "resolution_chains": [
+    "contact_event_attribution.primary_join_frame"
+   ],
+   "contaminates_clips": []
+  },
+  "contact_event_segmentation.max_event_duration_frames": {
+   "parameter": "contact_event_segmentation.max_event_duration_frames",
+   "value": null,
+   "provenance_class": "INHERITED_CALIBRATION",
+   "producing_artefact": "CONTACT_EVENT_SEGMENTATION_DECISION_LOCK.json",
+   "selection_stage": "inherited",
+   "direct_source_clips": [],
+   "parents": [
+    "contact_detection.max_gap_frames",
+    "contact_detection.pre_frames/post_frames"
+   ],
+   "note": "derived from the contact detection window; inherits its source clips.",
+   "resolved_source_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "resolution_chains": [
+    "contact_event_segmentation.max_event_duration_frames <- contact_detection.max_gap_frames <- shuttle.threshold",
+    "contact_event_segmentation.max_event_duration_frames <- contact_detection.pre_frames/post_frames <- shuttle.threshold"
+   ],
+   "contaminates_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ]
+  },
+  "contact_event_segmentation.max_gap_frames": {
+   "parameter": "contact_event_segmentation.max_gap_frames",
+   "value": null,
+   "provenance_class": "INHERITED_CALIBRATION",
+   "producing_artefact": "CONTACT_EVENT_SEGMENTATION_DECISION_LOCK.json",
+   "selection_stage": "inherited",
+   "direct_source_clips": [],
+   "parents": [
+    "contact_detection.max_gap_frames",
+    "contact_detection.pre_frames/post_frames"
+   ],
+   "note": "derived from the contact detection window; inherits its source clips.",
+   "resolved_source_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "resolution_chains": [
+    "contact_event_segmentation.max_gap_frames <- contact_detection.max_gap_frames <- shuttle.threshold",
+    "contact_event_segmentation.max_gap_frames <- contact_detection.pre_frames/post_frames <- shuttle.threshold"
+   ],
+   "contaminates_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ]
+  },
+  "contact_event_segmentation.reset_gap_frames": {
+   "parameter": "contact_event_segmentation.reset_gap_frames",
+   "value": null,
+   "provenance_class": "INHERITED_CALIBRATION",
+   "producing_artefact": "CONTACT_EVENT_SEGMENTATION_DECISION_LOCK.json",
+   "selection_stage": "inherited",
+   "direct_source_clips": [],
+   "parents": [
+    "contact_detection.max_gap_frames",
+    "contact_detection.pre_frames/post_frames"
+   ],
+   "note": "derived from the contact detection window; inherits its source clips.",
+   "resolved_source_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "resolution_chains": [
+    "contact_event_segmentation.reset_gap_frames <- contact_detection.max_gap_frames <- shuttle.threshold",
+    "contact_event_segmentation.reset_gap_frames <- contact_detection.pre_frames/post_frames <- shuttle.threshold"
+   ],
+   "contaminates_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ]
+  },
+  "detector_checkpoint.court": {
+   "parameter": "detector_checkpoint.court",
+   "value": null,
+   "provenance_class": "FIXED_EXTERNAL",
+   "producing_artefact": "PLAYER_RACKET_ATTRIBUTION_MODEL.json",
+   "selection_stage": "model training",
+   "direct_source_clips": [],
+   "parents": [],
+   "note": "frozen weights, unchanged by this task and by every task before it. The detector corpus is a different corpus from the seven evaluation clips; whether any evaluation frame also appears in it is UNVERIFIED and recorded as such rather than assumed either way.",
+   "resolved_source_clips": [],
+   "resolution_chains": [
+    "detector_checkpoint.court"
+   ],
+   "contaminates_clips": []
+  },
+  "detector_checkpoint.person": {
+   "parameter": "detector_checkpoint.person",
+   "value": null,
+   "provenance_class": "FIXED_EXTERNAL",
+   "producing_artefact": "PLAYER_RACKET_ATTRIBUTION_MODEL.json",
+   "selection_stage": "model training",
+   "direct_source_clips": [],
+   "parents": [],
+   "note": "frozen weights, unchanged by this task and by every task before it. The detector corpus is a different corpus from the seven evaluation clips; whether any evaluation frame also appears in it is UNVERIFIED and recorded as such rather than assumed either way.",
+   "resolved_source_clips": [],
+   "resolution_chains": [
+    "detector_checkpoint.person"
+   ],
+   "contaminates_clips": []
+  },
+  "detector_checkpoint.racket": {
+   "parameter": "detector_checkpoint.racket",
+   "value": null,
+   "provenance_class": "FIXED_EXTERNAL",
+   "producing_artefact": "PLAYER_RACKET_ATTRIBUTION_MODEL.json",
+   "selection_stage": "model training",
+   "direct_source_clips": [],
+   "parents": [],
+   "note": "frozen weights, unchanged by this task and by every task before it. The detector corpus is a different corpus from the seven evaluation clips; whether any evaluation frame also appears in it is UNVERIFIED and recorded as such rather than assumed either way.",
+   "resolved_source_clips": [],
+   "resolution_chains": [
+    "detector_checkpoint.racket"
+   ],
+   "contaminates_clips": []
+  },
+  "detector_checkpoint.shuttle": {
+   "parameter": "detector_checkpoint.shuttle",
+   "value": null,
+   "provenance_class": "FIXED_EXTERNAL",
+   "producing_artefact": "PLAYER_RACKET_ATTRIBUTION_MODEL.json",
+   "selection_stage": "model training",
+   "direct_source_clips": [],
+   "parents": [],
+   "note": "frozen weights, unchanged by this task and by every task before it. The detector corpus is a different corpus from the seven evaluation clips; whether any evaluation frame also appears in it is UNVERIFIED and recorded as such rather than assumed either way.",
+   "resolved_source_clips": [],
+   "resolution_chains": [
+    "detector_checkpoint.shuttle"
+   ],
+   "contaminates_clips": []
+  },
+  "detector_overrides.person_min_confidence": {
+   "parameter": "detector_overrides.person_min_confidence",
+   "value": 0.1,
+   "provenance_class": "MANUALLY_CONFIGURED",
+   "producing_artefact": "config/unified_pipeline.yaml",
+   "selection_stage": "manual",
+   "direct_source_clips": [],
+   "parents": [],
+   "note": "ByteTrack's second stage needs low-confidence boxes; track CREATION stays gated at 0.70. Chosen structurally, not fitted.",
+   "resolved_source_clips": [],
+   "resolution_chains": [
+    "detector_overrides.person_min_confidence"
+   ],
+   "contaminates_clips": []
+  },
+  "measurement_harness.ambiguity_margin": {
+   "parameter": "measurement_harness.ambiguity_margin",
+   "value": 0.1,
+   "provenance_class": "MEASUREMENT_HARNESS",
+   "producing_artefact": "scripts/eval_player_racket_attribution.py + outputs/player_racket_attribution/population.json",
+   "selection_stage": "harness declaration",
+   "direct_source_clips": [
+    "night_portrait",
+    "video1_kff",
+    "video21_amateur",
+    "video2_edwin",
+    "video3_usopen",
+    "video4_allindia",
+    "video5_lindan"
+   ],
+   "parents": [
+    "racket_association.max_gap_player_heights"
+   ],
+   "note": "not selected against any label - but the values were fixed while this layer's per-clip behaviour was being read off all seven clips, and those per-clip rates are published. Treated as exposing every clip rather than none, because the alternative is to certify independence on the strength of an intention.",
+   "resolved_source_clips": [
+    "night_portrait",
+    "video1_kff",
+    "video21_amateur",
+    "video2_edwin",
+    "video3_usopen",
+    "video4_allindia",
+    "video5_lindan"
+   ],
+   "resolution_chains": [
+    "measurement_harness.ambiguity_margin <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+    "measurement_harness.ambiguity_margin <- racket_association.max_gap_player_heights <- detector_checkpoint.person"
+   ],
+   "contaminates_clips": [
+    "night_portrait",
+    "video1_kff",
+    "video21_amateur",
+    "video2_edwin",
+    "video3_usopen",
+    "video4_allindia",
+    "video5_lindan"
+   ]
+  },
+  "measurement_harness.attribution_threshold": {
+   "parameter": "measurement_harness.attribution_threshold",
+   "value": 0.8,
+   "provenance_class": "MEASUREMENT_HARNESS",
+   "producing_artefact": "scripts/eval_player_racket_attribution.py + outputs/player_racket_attribution/population.json",
+   "selection_stage": "harness declaration",
+   "direct_source_clips": [
+    "night_portrait",
+    "video1_kff",
+    "video21_amateur",
+    "video2_edwin",
+    "video3_usopen",
+    "video4_allindia",
+    "video5_lindan"
+   ],
+   "parents": [
+    "racket_association.max_gap_player_heights"
+   ],
+   "note": "not selected against any label - but the values were fixed while this layer's per-clip behaviour was being read off all seven clips, and those per-clip rates are published. Treated as exposing every clip rather than none, because the alternative is to certify independence on the strength of an intention.",
+   "resolved_source_clips": [
+    "night_portrait",
+    "video1_kff",
+    "video21_amateur",
+    "video2_edwin",
+    "video3_usopen",
+    "video4_allindia",
+    "video5_lindan"
+   ],
+   "resolution_chains": [
+    "measurement_harness.attribution_threshold <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+    "measurement_harness.attribution_threshold <- racket_association.max_gap_player_heights <- detector_checkpoint.person"
+   ],
+   "contaminates_clips": [
+    "night_portrait",
+    "video1_kff",
+    "video21_amateur",
+    "video2_edwin",
+    "video3_usopen",
+    "video4_allindia",
+    "video5_lindan"
+   ]
+  },
+  "measurement_harness.max_gap_player_heights": {
+   "parameter": "measurement_harness.max_gap_player_heights",
+   "value": 0.25,
+   "provenance_class": "MEASUREMENT_HARNESS",
+   "producing_artefact": "scripts/eval_player_racket_attribution.py + outputs/player_racket_attribution/population.json",
+   "selection_stage": "harness declaration",
+   "direct_source_clips": [
+    "night_portrait",
+    "video1_kff",
+    "video21_amateur",
+    "video2_edwin",
+    "video3_usopen",
+    "video4_allindia",
+    "video5_lindan"
+   ],
+   "parents": [
+    "racket_association.max_gap_player_heights"
+   ],
+   "note": "not selected against any label - but the values were fixed while this layer's per-clip behaviour was being read off all seven clips, and those per-clip rates are published. Treated as exposing every clip rather than none, because the alternative is to certify independence on the strength of an intention.",
+   "resolved_source_clips": [
+    "night_portrait",
+    "video1_kff",
+    "video21_amateur",
+    "video2_edwin",
+    "video3_usopen",
+    "video4_allindia",
+    "video5_lindan"
+   ],
+   "resolution_chains": [
+    "measurement_harness.max_gap_player_heights <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+    "measurement_harness.max_gap_player_heights <- racket_association.max_gap_player_heights <- detector_checkpoint.person"
+   ],
+   "contaminates_clips": [
+    "night_portrait",
+    "video1_kff",
+    "video21_amateur",
+    "video2_edwin",
+    "video3_usopen",
+    "video4_allindia",
+    "video5_lindan"
+   ]
+  },
+  "measurement_harness.min_consecutive_support": {
+   "parameter": "measurement_harness.min_consecutive_support",
+   "value": 2,
+   "provenance_class": "MEASUREMENT_HARNESS",
+   "producing_artefact": "scripts/eval_player_racket_attribution.py + outputs/player_racket_attribution/population.json",
+   "selection_stage": "harness declaration",
+   "direct_source_clips": [
+    "night_portrait",
+    "video1_kff",
+    "video21_amateur",
+    "video2_edwin",
+    "video3_usopen",
+    "video4_allindia",
+    "video5_lindan"
+   ],
+   "parents": [
+    "racket_association.max_gap_player_heights"
+   ],
+   "note": "not selected against any label - but the values were fixed while this layer's per-clip behaviour was being read off all seven clips, and those per-clip rates are published. Treated as exposing every clip rather than none, because the alternative is to certify independence on the strength of an intention.",
+   "resolved_source_clips": [
+    "night_portrait",
+    "video1_kff",
+    "video21_amateur",
+    "video2_edwin",
+    "video3_usopen",
+    "video4_allindia",
+    "video5_lindan"
+   ],
+   "resolution_chains": [
+    "measurement_harness.min_consecutive_support <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+    "measurement_harness.min_consecutive_support <- racket_association.max_gap_player_heights <- detector_checkpoint.person"
+   ],
+   "contaminates_clips": [
+    "night_portrait",
+    "video1_kff",
+    "video21_amateur",
+    "video2_edwin",
+    "video3_usopen",
+    "video4_allindia",
+    "video5_lindan"
+   ]
+  },
+  "player_racket_attribution.ambiguity_margin": {
+   "parameter": "player_racket_attribution.ambiguity_margin",
+   "value": null,
+   "provenance_class": "NOT_CALIBRATED",
+   "producing_artefact": "config/unified_pipeline.yaml",
+   "selection_stage": "none",
+   "direct_source_clips": [],
+   "parents": [],
+   "note": "ships null. No attribution ground truth exists, so there is nothing it could have been calibrated on, and `enabled: true` with a null raises ConfigError.",
+   "resolved_source_clips": [],
+   "resolution_chains": [
+    "player_racket_attribution.ambiguity_margin"
+   ],
+   "contaminates_clips": []
+  },
+  "player_racket_attribution.attribution_threshold": {
+   "parameter": "player_racket_attribution.attribution_threshold",
+   "value": null,
+   "provenance_class": "NOT_CALIBRATED",
+   "producing_artefact": "config/unified_pipeline.yaml",
+   "selection_stage": "none",
+   "direct_source_clips": [],
+   "parents": [],
+   "note": "ships null. No attribution ground truth exists, so there is nothing it could have been calibrated on, and `enabled: true` with a null raises ConfigError.",
+   "resolved_source_clips": [],
+   "resolution_chains": [
+    "player_racket_attribution.attribution_threshold"
+   ],
+   "contaminates_clips": []
+  },
+  "player_racket_attribution.containment_weight": {
+   "parameter": "player_racket_attribution.containment_weight",
+   "value": 0.0,
+   "provenance_class": "INHERITED_CALIBRATION",
+   "producing_artefact": "config/unified_pipeline.yaml",
+   "selection_stage": "inherited",
+   "direct_source_clips": [],
+   "parents": [
+    "racket_association.containment_weight"
+   ],
+   "note": "same chain as tau_player_heights.",
+   "resolved_source_clips": [
+    "video1_kff",
+    "video21_amateur",
+    "video2_edwin",
+    "video4_allindia",
+    "video5_lindan"
+   ],
+   "resolution_chains": [
+    "player_racket_attribution.containment_weight <- racket_association.containment_weight <- detector_checkpoint.racket",
+    "player_racket_attribution.containment_weight <- racket_association.containment_weight <- detector_checkpoint.person"
+   ],
+   "contaminates_clips": [
+    "video1_kff",
+    "video21_amateur",
+    "video2_edwin",
+    "video4_allindia",
+    "video5_lindan"
+   ]
+  },
+  "player_racket_attribution.max_gap_player_heights": {
+   "parameter": "player_racket_attribution.max_gap_player_heights",
+   "value": null,
+   "provenance_class": "NOT_CALIBRATED",
+   "producing_artefact": "config/unified_pipeline.yaml",
+   "selection_stage": "none",
+   "direct_source_clips": [],
+   "parents": [],
+   "note": "ships null. No attribution ground truth exists, so there is nothing it could have been calibrated on, and `enabled: true` with a null raises ConfigError.",
+   "resolved_source_clips": [],
+   "resolution_chains": [
+    "player_racket_attribution.max_gap_player_heights"
+   ],
+   "contaminates_clips": []
+  },
+  "player_racket_attribution.min_consecutive_support": {
+   "parameter": "player_racket_attribution.min_consecutive_support",
+   "value": null,
+   "provenance_class": "NOT_CALIBRATED",
+   "producing_artefact": "config/unified_pipeline.yaml",
+   "selection_stage": "none",
+   "direct_source_clips": [],
+   "parents": [],
+   "note": "ships null. No attribution ground truth exists, so there is nothing it could have been calibrated on, and `enabled: true` with a null raises ConfigError.",
+   "resolved_source_clips": [],
+   "resolution_chains": [
+    "player_racket_attribution.min_consecutive_support"
+   ],
+   "contaminates_clips": []
+  },
+  "player_racket_attribution.pose_weight": {
+   "parameter": "player_racket_attribution.pose_weight",
+   "value": 0.0,
+   "provenance_class": "NOT_IN_USE",
+   "producing_artefact": "config/unified_pipeline.yaml",
+   "selection_stage": "none",
+   "direct_source_clips": [],
+   "parents": [],
+   "note": "pose reaches no attribution decision, so the pose quality gate's own selection clips do not contaminate this lineage. Turning it on would import them.",
+   "resolved_source_clips": [],
+   "resolution_chains": [
+    "player_racket_attribution.pose_weight"
+   ],
+   "contaminates_clips": []
+  },
+  "player_racket_attribution.tau_player_heights": {
+   "parameter": "player_racket_attribution.tau_player_heights",
+   "value": 0.6,
+   "provenance_class": "INHERITED_CALIBRATION",
+   "producing_artefact": "config/unified_pipeline.yaml",
+   "selection_stage": "inherited",
+   "direct_source_clips": [],
+   "parents": [
+    "racket_association.tau_player_heights"
+   ],
+   "note": "the config comments call this 'structural, inherited from the audited association geometry'. Structural describes how it got here; it does not erase where the number came from.",
+   "resolved_source_clips": [
+    "video1_kff",
+    "video21_amateur",
+    "video2_edwin",
+    "video4_allindia",
+    "video5_lindan"
+   ],
+   "resolution_chains": [
+    "player_racket_attribution.tau_player_heights <- racket_association.tau_player_heights <- detector_checkpoint.racket",
+    "player_racket_attribution.tau_player_heights <- racket_association.tau_player_heights <- detector_checkpoint.person"
+   ],
+   "contaminates_clips": [
+    "video1_kff",
+    "video21_amateur",
+    "video2_edwin",
+    "video4_allindia",
+    "video5_lindan"
+   ]
+  },
+  "player_racket_attribution.temporal_expiry_frames": {
+   "parameter": "player_racket_attribution.temporal_expiry_frames",
+   "value": 5,
+   "provenance_class": "MANUALLY_CONFIGURED",
+   "producing_artefact": "config/unified_pipeline.yaml",
+   "selection_stage": "manual",
+   "direct_source_clips": [],
+   "parents": [],
+   "note": "a declared horizon, not a fitted one.",
+   "resolved_source_clips": [],
+   "resolution_chains": [
+    "player_racket_attribution.temporal_expiry_frames"
+   ],
+   "contaminates_clips": []
+  },
+  "player_racket_attribution.use_pose_evidence": {
+   "parameter": "player_racket_attribution.use_pose_evidence",
+   "value": false,
+   "provenance_class": "NOT_IN_USE",
+   "producing_artefact": "config/unified_pipeline.yaml",
+   "selection_stage": "none",
+   "direct_source_clips": [],
+   "parents": [],
+   "note": "pose reaches no attribution decision, so the pose quality gate's own selection clips do not contaminate this lineage. Turning it on would import them.",
+   "resolved_source_clips": [],
+   "resolution_chains": [
+    "player_racket_attribution.use_pose_evidence"
+   ],
+   "contaminates_clips": []
+  },
+  "racket_association.acceptance_threshold": {
+   "parameter": "racket_association.acceptance_threshold",
+   "value": 0.86255,
+   "provenance_class": "DATA_CALIBRATED",
+   "producing_artefact": "PLAYER_RACKET_ASSOCIATION_MODEL.json",
+   "selection_stage": "grid search",
+   "direct_source_clips": [
+    "video2_edwin",
+    "video5_lindan",
+    "video4_allindia",
+    "video1_kff",
+    "video21_amateur"
+   ],
+   "parents": [
+    "detector_checkpoint.racket",
+    "detector_checkpoint.person"
+   ],
+   "note": "selected by a grid search whose objective was scored on the VALIDATION clips and whose ablation was run on the DEVELOPMENT clips. Both sets are source clips of this value.",
+   "resolved_source_clips": [
+    "video1_kff",
+    "video21_amateur",
+    "video2_edwin",
+    "video4_allindia",
+    "video5_lindan"
+   ],
+   "resolution_chains": [
+    "racket_association.acceptance_threshold <- detector_checkpoint.racket",
+    "racket_association.acceptance_threshold <- detector_checkpoint.person"
+   ],
+   "contaminates_clips": [
+    "video1_kff",
+    "video21_amateur",
+    "video2_edwin",
+    "video4_allindia",
+    "video5_lindan"
+   ]
+  },
+  "racket_association.ambiguity_margin": {
+   "parameter": "racket_association.ambiguity_margin",
+   "value": 0.2,
+   "provenance_class": "DATA_CALIBRATED",
+   "producing_artefact": "PLAYER_RACKET_ASSOCIATION_MODEL.json",
+   "selection_stage": "grid search",
+   "direct_source_clips": [
+    "video2_edwin",
+    "video5_lindan",
+    "video4_allindia",
+    "video1_kff",
+    "video21_amateur"
+   ],
+   "parents": [
+    "detector_checkpoint.racket",
+    "detector_checkpoint.person"
+   ],
+   "note": "selected by a grid search whose objective was scored on the VALIDATION clips and whose ablation was run on the DEVELOPMENT clips. Both sets are source clips of this value.",
+   "resolved_source_clips": [
+    "video1_kff",
+    "video21_amateur",
+    "video2_edwin",
+    "video4_allindia",
+    "video5_lindan"
+   ],
+   "resolution_chains": [
+    "racket_association.ambiguity_margin <- detector_checkpoint.racket",
+    "racket_association.ambiguity_margin <- detector_checkpoint.person"
+   ],
+   "contaminates_clips": [
+    "video1_kff",
+    "video21_amateur",
+    "video2_edwin",
+    "video4_allindia",
+    "video5_lindan"
+   ]
+  },
+  "racket_association.containment_weight": {
+   "parameter": "racket_association.containment_weight",
+   "value": 0.0,
+   "provenance_class": "DATA_CALIBRATED",
+   "producing_artefact": "PLAYER_RACKET_ASSOCIATION_MODEL.json",
+   "selection_stage": "grid search",
+   "direct_source_clips": [
+    "video2_edwin",
+    "video5_lindan",
+    "video4_allindia",
+    "video1_kff",
+    "video21_amateur"
+   ],
+   "parents": [
+    "detector_checkpoint.racket",
+    "detector_checkpoint.person"
+   ],
+   "note": "selected by a grid search whose objective was scored on the VALIDATION clips and whose ablation was run on the DEVELOPMENT clips. Both sets are source clips of this value.",
+   "resolved_source_clips": [
+    "video1_kff",
+    "video21_amateur",
+    "video2_edwin",
+    "video4_allindia",
+    "video5_lindan"
+   ],
+   "resolution_chains": [
+    "racket_association.containment_weight <- detector_checkpoint.racket",
+    "racket_association.containment_weight <- detector_checkpoint.person"
+   ],
+   "contaminates_clips": [
+    "video1_kff",
+    "video21_amateur",
+    "video2_edwin",
+    "video4_allindia",
+    "video5_lindan"
+   ]
+  },
+  "racket_association.decision": {
+   "parameter": "racket_association.decision",
+   "value": "NEEDS_IMPROVEMENT",
+   "provenance_class": "DATA_CALIBRATED",
+   "producing_artefact": "PLAYER_RACKET_ASSOCIATION_MODEL.json",
+   "selection_stage": "frozen-test confirmation",
+   "direct_source_clips": [
+    "video3_usopen",
+    "night_portrait"
+   ],
+   "parents": [
+    "racket_association.tau_player_heights",
+    "racket_association.containment_weight"
+   ],
+   "note": "the decision to KEEP the operating point above rather than re-tune it was taken after scoring it on these two clips. Retaining a value on the strength of a look is a use of that look.",
+   "resolved_source_clips": [
+    "night_portrait",
+    "video1_kff",
+    "video21_amateur",
+    "video2_edwin",
+    "video3_usopen",
+    "video4_allindia",
+    "video5_lindan"
+   ],
+   "resolution_chains": [
+    "racket_association.decision <- racket_association.tau_player_heights <- detector_checkpoint.racket",
+    "racket_association.decision <- racket_association.tau_player_heights <- detector_checkpoint.person",
+    "racket_association.decision <- racket_association.containment_weight <- detector_checkpoint.racket",
+    "racket_association.decision <- racket_association.containment_weight <- detector_checkpoint.person"
+   ],
+   "contaminates_clips": [
+    "night_portrait",
+    "video1_kff",
+    "video21_amateur",
+    "video2_edwin",
+    "video3_usopen",
+    "video4_allindia",
+    "video5_lindan"
+   ]
+  },
+  "racket_association.max_gap_player_heights": {
+   "parameter": "racket_association.max_gap_player_heights",
+   "value": 0.25,
+   "provenance_class": "DATA_CALIBRATED",
+   "producing_artefact": "PLAYER_RACKET_ASSOCIATION_MODEL.json",
+   "selection_stage": "grid search",
+   "direct_source_clips": [
+    "video2_edwin",
+    "video5_lindan",
+    "video4_allindia",
+    "video1_kff",
+    "video21_amateur"
+   ],
+   "parents": [
+    "detector_checkpoint.racket",
+    "detector_checkpoint.person"
+   ],
+   "note": "selected by a grid search whose objective was scored on the VALIDATION clips and whose ablation was run on the DEVELOPMENT clips. Both sets are source clips of this value.",
+   "resolved_source_clips": [
+    "video1_kff",
+    "video21_amateur",
+    "video2_edwin",
+    "video4_allindia",
+    "video5_lindan"
+   ],
+   "resolution_chains": [
+    "racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+    "racket_association.max_gap_player_heights <- detector_checkpoint.person"
+   ],
+   "contaminates_clips": [
+    "video1_kff",
+    "video21_amateur",
+    "video2_edwin",
+    "video4_allindia",
+    "video5_lindan"
+   ]
+  },
+  "racket_association.tau_player_heights": {
+   "parameter": "racket_association.tau_player_heights",
+   "value": 0.6,
+   "provenance_class": "DATA_CALIBRATED",
+   "producing_artefact": "PLAYER_RACKET_ASSOCIATION_MODEL.json",
+   "selection_stage": "grid search",
+   "direct_source_clips": [
+    "video2_edwin",
+    "video5_lindan",
+    "video4_allindia",
+    "video1_kff",
+    "video21_amateur"
+   ],
+   "parents": [
+    "detector_checkpoint.racket",
+    "detector_checkpoint.person"
+   ],
+   "note": "selected by a grid search whose objective was scored on the VALIDATION clips and whose ablation was run on the DEVELOPMENT clips. Both sets are source clips of this value.",
+   "resolved_source_clips": [
+    "video1_kff",
+    "video21_amateur",
+    "video2_edwin",
+    "video4_allindia",
+    "video5_lindan"
+   ],
+   "resolution_chains": [
+    "racket_association.tau_player_heights <- detector_checkpoint.racket",
+    "racket_association.tau_player_heights <- detector_checkpoint.person"
+   ],
+   "contaminates_clips": [
+    "video1_kff",
+    "video21_amateur",
+    "video2_edwin",
+    "video4_allindia",
+    "video5_lindan"
+   ]
+  },
+  "shuttle.threshold": {
+   "parameter": "shuttle.threshold",
+   "value": 0.55,
+   "provenance_class": "FIXED_EXTERNAL",
+   "producing_artefact": "SHUTTLE_THRESHOLD_055_PRODUCTION_REPORT.md",
+   "selection_stage": "detector threshold selection",
+   "direct_source_clips": [],
+   "parents": [],
+   "note": "selected on the rfdetr shuttle VALIDATION tier, a different corpus from the seven evaluation clips. Unchanged and re-pinned by this task.",
+   "resolved_source_clips": [],
+   "resolution_chains": [
+    "shuttle.threshold"
+   ],
+   "contaminates_clips": []
+  }
+ },
+ "node_count": 38,
+ "clip_contamination": {
+  "night_portrait": [
+   {
+    "parameter": "measurement_harness.ambiguity_margin",
+    "provenance_class": "MEASUREMENT_HARNESS",
+    "chain": "measurement_harness.ambiguity_margin <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "harness declaration"
+   },
+   {
+    "parameter": "measurement_harness.attribution_threshold",
+    "provenance_class": "MEASUREMENT_HARNESS",
+    "chain": "measurement_harness.attribution_threshold <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "harness declaration"
+   },
+   {
+    "parameter": "measurement_harness.max_gap_player_heights",
+    "provenance_class": "MEASUREMENT_HARNESS",
+    "chain": "measurement_harness.max_gap_player_heights <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "harness declaration"
+   },
+   {
+    "parameter": "measurement_harness.min_consecutive_support",
+    "provenance_class": "MEASUREMENT_HARNESS",
+    "chain": "measurement_harness.min_consecutive_support <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "harness declaration"
+   },
+   {
+    "parameter": "racket_association.decision",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "racket_association.decision <- racket_association.tau_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "frozen-test confirmation"
+   }
+  ],
+  "video1_kff": [
+   {
+    "parameter": "contact_detection.confounder_guard.containment_min",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "contact_detection.confounder_guard.containment_min <- shuttle.threshold",
+    "selection_stage": "development selection"
+   },
+   {
+    "parameter": "contact_detection.dedup.window_frames",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "contact_detection.dedup.window_frames <- shuttle.threshold",
+    "selection_stage": "development selection"
+   },
+   {
+    "parameter": "contact_detection.max_gap_frames",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "contact_detection.max_gap_frames <- shuttle.threshold",
+    "selection_stage": "development selection"
+   },
+   {
+    "parameter": "contact_detection.operating_point",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "contact_detection.operating_point <- contact_detection.proximity.threshold <- shuttle.threshold",
+    "selection_stage": "validation selection"
+   },
+   {
+    "parameter": "contact_detection.pre_frames/post_frames",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "contact_detection.pre_frames/post_frames <- shuttle.threshold",
+    "selection_stage": "development selection"
+   },
+   {
+    "parameter": "contact_detection.proximity.threshold",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "contact_detection.proximity.threshold <- shuttle.threshold",
+    "selection_stage": "development selection"
+   },
+   {
+    "parameter": "contact_detection.trajectory.direction_change_threshold",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "contact_detection.trajectory.direction_change_threshold <- shuttle.threshold",
+    "selection_stage": "development selection"
+   },
+   {
+    "parameter": "contact_detection.trajectory.speed_change_threshold",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "contact_detection.trajectory.speed_change_threshold <- shuttle.threshold",
+    "selection_stage": "development selection"
+   },
+   {
+    "parameter": "contact_event_segmentation.max_event_duration_frames",
+    "provenance_class": "INHERITED_CALIBRATION",
+    "chain": "contact_event_segmentation.max_event_duration_frames <- contact_detection.max_gap_frames <- shuttle.threshold",
+    "selection_stage": "inherited"
+   },
+   {
+    "parameter": "contact_event_segmentation.max_gap_frames",
+    "provenance_class": "INHERITED_CALIBRATION",
+    "chain": "contact_event_segmentation.max_gap_frames <- contact_detection.max_gap_frames <- shuttle.threshold",
+    "selection_stage": "inherited"
+   },
+   {
+    "parameter": "contact_event_segmentation.reset_gap_frames",
+    "provenance_class": "INHERITED_CALIBRATION",
+    "chain": "contact_event_segmentation.reset_gap_frames <- contact_detection.max_gap_frames <- shuttle.threshold",
+    "selection_stage": "inherited"
+   },
+   {
+    "parameter": "measurement_harness.ambiguity_margin",
+    "provenance_class": "MEASUREMENT_HARNESS",
+    "chain": "measurement_harness.ambiguity_margin <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "harness declaration"
+   },
+   {
+    "parameter": "measurement_harness.attribution_threshold",
+    "provenance_class": "MEASUREMENT_HARNESS",
+    "chain": "measurement_harness.attribution_threshold <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "harness declaration"
+   },
+   {
+    "parameter": "measurement_harness.max_gap_player_heights",
+    "provenance_class": "MEASUREMENT_HARNESS",
+    "chain": "measurement_harness.max_gap_player_heights <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "harness declaration"
+   },
+   {
+    "parameter": "measurement_harness.min_consecutive_support",
+    "provenance_class": "MEASUREMENT_HARNESS",
+    "chain": "measurement_harness.min_consecutive_support <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "harness declaration"
+   },
+   {
+    "parameter": "player_racket_attribution.containment_weight",
+    "provenance_class": "INHERITED_CALIBRATION",
+    "chain": "player_racket_attribution.containment_weight <- racket_association.containment_weight <- detector_checkpoint.racket",
+    "selection_stage": "inherited"
+   },
+   {
+    "parameter": "player_racket_attribution.tau_player_heights",
+    "provenance_class": "INHERITED_CALIBRATION",
+    "chain": "player_racket_attribution.tau_player_heights <- racket_association.tau_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "inherited"
+   },
+   {
+    "parameter": "racket_association.acceptance_threshold",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "racket_association.acceptance_threshold <- detector_checkpoint.racket",
+    "selection_stage": "grid search"
+   },
+   {
+    "parameter": "racket_association.ambiguity_margin",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "racket_association.ambiguity_margin <- detector_checkpoint.racket",
+    "selection_stage": "grid search"
+   },
+   {
+    "parameter": "racket_association.containment_weight",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "racket_association.containment_weight <- detector_checkpoint.racket",
+    "selection_stage": "grid search"
+   },
+   {
+    "parameter": "racket_association.decision",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "racket_association.decision <- racket_association.tau_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "frozen-test confirmation"
+   },
+   {
+    "parameter": "racket_association.max_gap_player_heights",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "grid search"
+   },
+   {
+    "parameter": "racket_association.tau_player_heights",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "racket_association.tau_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "grid search"
+   }
+  ],
+  "video21_amateur": [
+   {
+    "parameter": "measurement_harness.ambiguity_margin",
+    "provenance_class": "MEASUREMENT_HARNESS",
+    "chain": "measurement_harness.ambiguity_margin <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "harness declaration"
+   },
+   {
+    "parameter": "measurement_harness.attribution_threshold",
+    "provenance_class": "MEASUREMENT_HARNESS",
+    "chain": "measurement_harness.attribution_threshold <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "harness declaration"
+   },
+   {
+    "parameter": "measurement_harness.max_gap_player_heights",
+    "provenance_class": "MEASUREMENT_HARNESS",
+    "chain": "measurement_harness.max_gap_player_heights <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "harness declaration"
+   },
+   {
+    "parameter": "measurement_harness.min_consecutive_support",
+    "provenance_class": "MEASUREMENT_HARNESS",
+    "chain": "measurement_harness.min_consecutive_support <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "harness declaration"
+   },
+   {
+    "parameter": "player_racket_attribution.containment_weight",
+    "provenance_class": "INHERITED_CALIBRATION",
+    "chain": "player_racket_attribution.containment_weight <- racket_association.containment_weight <- detector_checkpoint.racket",
+    "selection_stage": "inherited"
+   },
+   {
+    "parameter": "player_racket_attribution.tau_player_heights",
+    "provenance_class": "INHERITED_CALIBRATION",
+    "chain": "player_racket_attribution.tau_player_heights <- racket_association.tau_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "inherited"
+   },
+   {
+    "parameter": "racket_association.acceptance_threshold",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "racket_association.acceptance_threshold <- detector_checkpoint.racket",
+    "selection_stage": "grid search"
+   },
+   {
+    "parameter": "racket_association.ambiguity_margin",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "racket_association.ambiguity_margin <- detector_checkpoint.racket",
+    "selection_stage": "grid search"
+   },
+   {
+    "parameter": "racket_association.containment_weight",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "racket_association.containment_weight <- detector_checkpoint.racket",
+    "selection_stage": "grid search"
+   },
+   {
+    "parameter": "racket_association.decision",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "racket_association.decision <- racket_association.tau_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "frozen-test confirmation"
+   },
+   {
+    "parameter": "racket_association.max_gap_player_heights",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "grid search"
+   },
+   {
+    "parameter": "racket_association.tau_player_heights",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "racket_association.tau_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "grid search"
+   }
+  ],
+  "video2_edwin": [
+   {
+    "parameter": "contact_detection.confounder_guard.containment_min",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "contact_detection.confounder_guard.containment_min <- shuttle.threshold",
+    "selection_stage": "development selection"
+   },
+   {
+    "parameter": "contact_detection.dedup.window_frames",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "contact_detection.dedup.window_frames <- shuttle.threshold",
+    "selection_stage": "development selection"
+   },
+   {
+    "parameter": "contact_detection.max_gap_frames",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "contact_detection.max_gap_frames <- shuttle.threshold",
+    "selection_stage": "development selection"
+   },
+   {
+    "parameter": "contact_detection.operating_point",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "contact_detection.operating_point <- contact_detection.proximity.threshold <- shuttle.threshold",
+    "selection_stage": "validation selection"
+   },
+   {
+    "parameter": "contact_detection.pre_frames/post_frames",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "contact_detection.pre_frames/post_frames <- shuttle.threshold",
+    "selection_stage": "development selection"
+   },
+   {
+    "parameter": "contact_detection.proximity.threshold",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "contact_detection.proximity.threshold <- shuttle.threshold",
+    "selection_stage": "development selection"
+   },
+   {
+    "parameter": "contact_detection.trajectory.direction_change_threshold",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "contact_detection.trajectory.direction_change_threshold <- shuttle.threshold",
+    "selection_stage": "development selection"
+   },
+   {
+    "parameter": "contact_detection.trajectory.speed_change_threshold",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "contact_detection.trajectory.speed_change_threshold <- shuttle.threshold",
+    "selection_stage": "development selection"
+   },
+   {
+    "parameter": "contact_event_segmentation.max_event_duration_frames",
+    "provenance_class": "INHERITED_CALIBRATION",
+    "chain": "contact_event_segmentation.max_event_duration_frames <- contact_detection.max_gap_frames <- shuttle.threshold",
+    "selection_stage": "inherited"
+   },
+   {
+    "parameter": "contact_event_segmentation.max_gap_frames",
+    "provenance_class": "INHERITED_CALIBRATION",
+    "chain": "contact_event_segmentation.max_gap_frames <- contact_detection.max_gap_frames <- shuttle.threshold",
+    "selection_stage": "inherited"
+   },
+   {
+    "parameter": "contact_event_segmentation.reset_gap_frames",
+    "provenance_class": "INHERITED_CALIBRATION",
+    "chain": "contact_event_segmentation.reset_gap_frames <- contact_detection.max_gap_frames <- shuttle.threshold",
+    "selection_stage": "inherited"
+   },
+   {
+    "parameter": "measurement_harness.ambiguity_margin",
+    "provenance_class": "MEASUREMENT_HARNESS",
+    "chain": "measurement_harness.ambiguity_margin <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "harness declaration"
+   },
+   {
+    "parameter": "measurement_harness.attribution_threshold",
+    "provenance_class": "MEASUREMENT_HARNESS",
+    "chain": "measurement_harness.attribution_threshold <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "harness declaration"
+   },
+   {
+    "parameter": "measurement_harness.max_gap_player_heights",
+    "provenance_class": "MEASUREMENT_HARNESS",
+    "chain": "measurement_harness.max_gap_player_heights <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "harness declaration"
+   },
+   {
+    "parameter": "measurement_harness.min_consecutive_support",
+    "provenance_class": "MEASUREMENT_HARNESS",
+    "chain": "measurement_harness.min_consecutive_support <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "harness declaration"
+   },
+   {
+    "parameter": "player_racket_attribution.containment_weight",
+    "provenance_class": "INHERITED_CALIBRATION",
+    "chain": "player_racket_attribution.containment_weight <- racket_association.containment_weight <- detector_checkpoint.racket",
+    "selection_stage": "inherited"
+   },
+   {
+    "parameter": "player_racket_attribution.tau_player_heights",
+    "provenance_class": "INHERITED_CALIBRATION",
+    "chain": "player_racket_attribution.tau_player_heights <- racket_association.tau_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "inherited"
+   },
+   {
+    "parameter": "racket_association.acceptance_threshold",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "racket_association.acceptance_threshold <- detector_checkpoint.racket",
+    "selection_stage": "grid search"
+   },
+   {
+    "parameter": "racket_association.ambiguity_margin",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "racket_association.ambiguity_margin <- detector_checkpoint.racket",
+    "selection_stage": "grid search"
+   },
+   {
+    "parameter": "racket_association.containment_weight",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "racket_association.containment_weight <- detector_checkpoint.racket",
+    "selection_stage": "grid search"
+   },
+   {
+    "parameter": "racket_association.decision",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "racket_association.decision <- racket_association.tau_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "frozen-test confirmation"
+   },
+   {
+    "parameter": "racket_association.max_gap_player_heights",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "grid search"
+   },
+   {
+    "parameter": "racket_association.tau_player_heights",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "racket_association.tau_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "grid search"
+   }
+  ],
+  "video3_usopen": [
+   {
+    "parameter": "contact_detection.operating_point",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "contact_detection.operating_point <- contact_detection.proximity.threshold <- shuttle.threshold",
+    "selection_stage": "validation selection"
+   },
+   {
+    "parameter": "measurement_harness.ambiguity_margin",
+    "provenance_class": "MEASUREMENT_HARNESS",
+    "chain": "measurement_harness.ambiguity_margin <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "harness declaration"
+   },
+   {
+    "parameter": "measurement_harness.attribution_threshold",
+    "provenance_class": "MEASUREMENT_HARNESS",
+    "chain": "measurement_harness.attribution_threshold <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "harness declaration"
+   },
+   {
+    "parameter": "measurement_harness.max_gap_player_heights",
+    "provenance_class": "MEASUREMENT_HARNESS",
+    "chain": "measurement_harness.max_gap_player_heights <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "harness declaration"
+   },
+   {
+    "parameter": "measurement_harness.min_consecutive_support",
+    "provenance_class": "MEASUREMENT_HARNESS",
+    "chain": "measurement_harness.min_consecutive_support <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "harness declaration"
+   },
+   {
+    "parameter": "racket_association.decision",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "racket_association.decision <- racket_association.tau_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "frozen-test confirmation"
+   }
+  ],
+  "video4_allindia": [
+   {
+    "parameter": "contact_detection.operating_point",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "contact_detection.operating_point <- contact_detection.proximity.threshold <- shuttle.threshold",
+    "selection_stage": "validation selection"
+   },
+   {
+    "parameter": "measurement_harness.ambiguity_margin",
+    "provenance_class": "MEASUREMENT_HARNESS",
+    "chain": "measurement_harness.ambiguity_margin <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "harness declaration"
+   },
+   {
+    "parameter": "measurement_harness.attribution_threshold",
+    "provenance_class": "MEASUREMENT_HARNESS",
+    "chain": "measurement_harness.attribution_threshold <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "harness declaration"
+   },
+   {
+    "parameter": "measurement_harness.max_gap_player_heights",
+    "provenance_class": "MEASUREMENT_HARNESS",
+    "chain": "measurement_harness.max_gap_player_heights <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "harness declaration"
+   },
+   {
+    "parameter": "measurement_harness.min_consecutive_support",
+    "provenance_class": "MEASUREMENT_HARNESS",
+    "chain": "measurement_harness.min_consecutive_support <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "harness declaration"
+   },
+   {
+    "parameter": "player_racket_attribution.containment_weight",
+    "provenance_class": "INHERITED_CALIBRATION",
+    "chain": "player_racket_attribution.containment_weight <- racket_association.containment_weight <- detector_checkpoint.racket",
+    "selection_stage": "inherited"
+   },
+   {
+    "parameter": "player_racket_attribution.tau_player_heights",
+    "provenance_class": "INHERITED_CALIBRATION",
+    "chain": "player_racket_attribution.tau_player_heights <- racket_association.tau_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "inherited"
+   },
+   {
+    "parameter": "racket_association.acceptance_threshold",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "racket_association.acceptance_threshold <- detector_checkpoint.racket",
+    "selection_stage": "grid search"
+   },
+   {
+    "parameter": "racket_association.ambiguity_margin",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "racket_association.ambiguity_margin <- detector_checkpoint.racket",
+    "selection_stage": "grid search"
+   },
+   {
+    "parameter": "racket_association.containment_weight",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "racket_association.containment_weight <- detector_checkpoint.racket",
+    "selection_stage": "grid search"
+   },
+   {
+    "parameter": "racket_association.decision",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "racket_association.decision <- racket_association.tau_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "frozen-test confirmation"
+   },
+   {
+    "parameter": "racket_association.max_gap_player_heights",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "grid search"
+   },
+   {
+    "parameter": "racket_association.tau_player_heights",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "racket_association.tau_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "grid search"
+   }
+  ],
+  "video5_lindan": [
+   {
+    "parameter": "measurement_harness.ambiguity_margin",
+    "provenance_class": "MEASUREMENT_HARNESS",
+    "chain": "measurement_harness.ambiguity_margin <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "harness declaration"
+   },
+   {
+    "parameter": "measurement_harness.attribution_threshold",
+    "provenance_class": "MEASUREMENT_HARNESS",
+    "chain": "measurement_harness.attribution_threshold <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "harness declaration"
+   },
+   {
+    "parameter": "measurement_harness.max_gap_player_heights",
+    "provenance_class": "MEASUREMENT_HARNESS",
+    "chain": "measurement_harness.max_gap_player_heights <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "harness declaration"
+   },
+   {
+    "parameter": "measurement_harness.min_consecutive_support",
+    "provenance_class": "MEASUREMENT_HARNESS",
+    "chain": "measurement_harness.min_consecutive_support <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "harness declaration"
+   },
+   {
+    "parameter": "player_racket_attribution.containment_weight",
+    "provenance_class": "INHERITED_CALIBRATION",
+    "chain": "player_racket_attribution.containment_weight <- racket_association.containment_weight <- detector_checkpoint.racket",
+    "selection_stage": "inherited"
+   },
+   {
+    "parameter": "player_racket_attribution.tau_player_heights",
+    "provenance_class": "INHERITED_CALIBRATION",
+    "chain": "player_racket_attribution.tau_player_heights <- racket_association.tau_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "inherited"
+   },
+   {
+    "parameter": "racket_association.acceptance_threshold",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "racket_association.acceptance_threshold <- detector_checkpoint.racket",
+    "selection_stage": "grid search"
+   },
+   {
+    "parameter": "racket_association.ambiguity_margin",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "racket_association.ambiguity_margin <- detector_checkpoint.racket",
+    "selection_stage": "grid search"
+   },
+   {
+    "parameter": "racket_association.containment_weight",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "racket_association.containment_weight <- detector_checkpoint.racket",
+    "selection_stage": "grid search"
+   },
+   {
+    "parameter": "racket_association.decision",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "racket_association.decision <- racket_association.tau_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "frozen-test confirmation"
+   },
+   {
+    "parameter": "racket_association.max_gap_player_heights",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "grid search"
+   },
+   {
+    "parameter": "racket_association.tau_player_heights",
+    "provenance_class": "DATA_CALIBRATED",
+    "chain": "racket_association.tau_player_heights <- detector_checkpoint.racket",
+    "selection_stage": "grid search"
+   }
+  ]
+ },
+ "contaminated_clips": [
+  "night_portrait",
+  "video1_kff",
+  "video21_amateur",
+  "video2_edwin",
+  "video3_usopen",
+  "video4_allindia",
+  "video5_lindan"
+ ],
+ "unknown_provenance_parameters": [],
+ "UNKNOWN_SELECTION_PROVENANCE": false,
+ "transitive_resolution_note": "every parameter was resolved to its ROOT source clips, not to the configuration file that happens to hold its current value.",
+ "clip_classification": {
+  "lineage_id": "attribution_v1",
+  "clips": {
+   "night_portrait": {
+    "clip_id": "night_portrait",
+    "content_class": "BADMINTON",
+    "selection_states": [
+     "CONTAMINATED_BY_SELECTION",
+     "PREVIOUSLY_OBSERVED",
+     "VALIDATION_EXPOSED"
+    ],
+    "selection_contaminated": true,
+    "contamination_reasons": [
+     "measurement_harness.ambiguity_margin (MEASUREMENT_HARNESS) resolves to this clip. Chain: measurement_harness.ambiguity_margin <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+     "measurement_harness.attribution_threshold (MEASUREMENT_HARNESS) resolves to this clip. Chain: measurement_harness.attribution_threshold <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+     "measurement_harness.max_gap_player_heights (MEASUREMENT_HARNESS) resolves to this clip. Chain: measurement_harness.max_gap_player_heights <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+     "measurement_harness.min_consecutive_support (MEASUREMENT_HARNESS) resolves to this clip. Chain: measurement_harness.min_consecutive_support <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+     "racket_association.decision (DATA_CALIBRATED) resolves to this clip. Chain: racket_association.decision <- racket_association.tau_player_heights <- detector_checkpoint.racket",
+     "per-clip attribution behaviour for this clip is already published in outputs/player_racket_attribution/population.json, so choosing it as a frozen clip would be choosing after inspecting model performance on it"
+    ],
+    "frozen_eligible": false,
+    "counts_toward_badminton_diversity": false,
+    "events": 0,
+    "description": "night, PORTRAIT 720x1280, mostly predicted"
+   },
+   "video1_kff": {
+    "clip_id": "video1_kff",
+    "content_class": "BADMINTON",
+    "selection_states": [
+     "CONTAMINATED_BY_SELECTION",
+     "PREVIOUSLY_OBSERVED",
+     "VALIDATION_EXPOSED"
+    ],
+    "selection_contaminated": true,
+    "contamination_reasons": [
+     "contact_detection.confounder_guard.containment_min (DATA_CALIBRATED) resolves to this clip. Chain: contact_detection.confounder_guard.containment_min <- shuttle.threshold",
+     "contact_detection.dedup.window_frames (DATA_CALIBRATED) resolves to this clip. Chain: contact_detection.dedup.window_frames <- shuttle.threshold",
+     "contact_detection.max_gap_frames (DATA_CALIBRATED) resolves to this clip. Chain: contact_detection.max_gap_frames <- shuttle.threshold",
+     "contact_detection.operating_point (DATA_CALIBRATED) resolves to this clip. Chain: contact_detection.operating_point <- contact_detection.proximity.threshold <- shuttle.threshold",
+     "contact_detection.pre_frames/post_frames (DATA_CALIBRATED) resolves to this clip. Chain: contact_detection.pre_frames/post_frames <- shuttle.threshold",
+     "contact_detection.proximity.threshold (DATA_CALIBRATED) resolves to this clip. Chain: contact_detection.proximity.threshold <- shuttle.threshold",
+     "contact_detection.trajectory.direction_change_threshold (DATA_CALIBRATED) resolves to this clip. Chain: contact_detection.trajectory.direction_change_threshold <- shuttle.threshold",
+     "contact_detection.trajectory.speed_change_threshold (DATA_CALIBRATED) resolves to this clip. Chain: contact_detection.trajectory.speed_change_threshold <- shuttle.threshold",
+     "contact_event_segmentation.max_event_duration_frames (INHERITED_CALIBRATION) resolves to this clip. Chain: contact_event_segmentation.max_event_duration_frames <- contact_detection.max_gap_frames <- shuttle.threshold",
+     "contact_event_segmentation.max_gap_frames (INHERITED_CALIBRATION) resolves to this clip. Chain: contact_event_segmentation.max_gap_frames <- contact_detection.max_gap_frames <- shuttle.threshold",
+     "contact_event_segmentation.reset_gap_frames (INHERITED_CALIBRATION) resolves to this clip. Chain: contact_event_segmentation.reset_gap_frames <- contact_detection.max_gap_frames <- shuttle.threshold",
+     "measurement_harness.ambiguity_margin (MEASUREMENT_HARNESS) resolves to this clip. Chain: measurement_harness.ambiguity_margin <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+     "measurement_harness.attribution_threshold (MEASUREMENT_HARNESS) resolves to this clip. Chain: measurement_harness.attribution_threshold <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+     "measurement_harness.max_gap_player_heights (MEASUREMENT_HARNESS) resolves to this clip. Chain: measurement_harness.max_gap_player_heights <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+     "measurement_harness.min_consecutive_support (MEASUREMENT_HARNESS) resolves to this clip. Chain: measurement_harness.min_consecutive_support <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+     "player_racket_attribution.containment_weight (INHERITED_CALIBRATION) resolves to this clip. Chain: player_racket_attribution.containment_weight <- racket_association.containment_weight <- detector_checkpoint.racket",
+     "player_racket_attribution.tau_player_heights (INHERITED_CALIBRATION) resolves to this clip. Chain: player_racket_attribution.tau_player_heights <- racket_association.tau_player_heights <- detector_checkpoint.racket",
+     "racket_association.acceptance_threshold (DATA_CALIBRATED) resolves to this clip. Chain: racket_association.acceptance_threshold <- detector_checkpoint.racket",
+     "racket_association.ambiguity_margin (DATA_CALIBRATED) resolves to this clip. Chain: racket_association.ambiguity_margin <- detector_checkpoint.racket",
+     "racket_association.containment_weight (DATA_CALIBRATED) resolves to this clip. Chain: racket_association.containment_weight <- detector_checkpoint.racket",
+     "racket_association.decision (DATA_CALIBRATED) resolves to this clip. Chain: racket_association.decision <- racket_association.tau_player_heights <- detector_checkpoint.racket",
+     "racket_association.max_gap_player_heights (DATA_CALIBRATED) resolves to this clip. Chain: racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+     "racket_association.tau_player_heights (DATA_CALIBRATED) resolves to this clip. Chain: racket_association.tau_player_heights <- detector_checkpoint.racket",
+     "per-clip attribution behaviour for this clip is already published in outputs/player_racket_attribution/population.json, so choosing it as a frozen clip would be choosing after inspecting model performance on it"
+    ],
+    "frozen_eligible": false,
+    "counts_toward_badminton_diversity": false,
+    "events": 0,
+    "description": "broadcast 1080p doubles, camera cuts"
+   },
+   "video21_amateur": {
+    "clip_id": "video21_amateur",
+    "content_class": "NEGATIVE_CONTROL",
+    "selection_states": [
+     "CONTAMINATED_BY_SELECTION",
+     "PREVIOUSLY_OBSERVED",
+     "VALIDATION_EXPOSED"
+    ],
+    "selection_contaminated": true,
+    "contamination_reasons": [
+     "measurement_harness.ambiguity_margin (MEASUREMENT_HARNESS) resolves to this clip. Chain: measurement_harness.ambiguity_margin <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+     "measurement_harness.attribution_threshold (MEASUREMENT_HARNESS) resolves to this clip. Chain: measurement_harness.attribution_threshold <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+     "measurement_harness.max_gap_player_heights (MEASUREMENT_HARNESS) resolves to this clip. Chain: measurement_harness.max_gap_player_heights <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+     "measurement_harness.min_consecutive_support (MEASUREMENT_HARNESS) resolves to this clip. Chain: measurement_harness.min_consecutive_support <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+     "player_racket_attribution.containment_weight (INHERITED_CALIBRATION) resolves to this clip. Chain: player_racket_attribution.containment_weight <- racket_association.containment_weight <- detector_checkpoint.racket",
+     "player_racket_attribution.tau_player_heights (INHERITED_CALIBRATION) resolves to this clip. Chain: player_racket_attribution.tau_player_heights <- racket_association.tau_player_heights <- detector_checkpoint.racket",
+     "racket_association.acceptance_threshold (DATA_CALIBRATED) resolves to this clip. Chain: racket_association.acceptance_threshold <- detector_checkpoint.racket",
+     "racket_association.ambiguity_margin (DATA_CALIBRATED) resolves to this clip. Chain: racket_association.ambiguity_margin <- detector_checkpoint.racket",
+     "racket_association.containment_weight (DATA_CALIBRATED) resolves to this clip. Chain: racket_association.containment_weight <- detector_checkpoint.racket",
+     "racket_association.decision (DATA_CALIBRATED) resolves to this clip. Chain: racket_association.decision <- racket_association.tau_player_heights <- detector_checkpoint.racket",
+     "racket_association.max_gap_player_heights (DATA_CALIBRATED) resolves to this clip. Chain: racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+     "racket_association.tau_player_heights (DATA_CALIBRATED) resolves to this clip. Chain: racket_association.tau_player_heights <- detector_checkpoint.racket",
+     "per-clip attribution behaviour for this clip is already published in outputs/player_racket_attribution/population.json, so choosing it as a frozen clip would be choosing after inspecting model performance on it"
+    ],
+    "frozen_eligible": false,
+    "counts_toward_badminton_diversity": false,
+    "events": 0,
+    "description": "amateur 1080p, mostly court-invalid"
+   },
+   "video2_edwin": {
+    "clip_id": "video2_edwin",
+    "content_class": "BADMINTON",
+    "selection_states": [
+     "CONTAMINATED_BY_SELECTION",
+     "PREVIOUSLY_OBSERVED",
+     "VALIDATION_EXPOSED"
+    ],
+    "selection_contaminated": true,
+    "contamination_reasons": [
+     "contact_detection.confounder_guard.containment_min (DATA_CALIBRATED) resolves to this clip. Chain: contact_detection.confounder_guard.containment_min <- shuttle.threshold",
+     "contact_detection.dedup.window_frames (DATA_CALIBRATED) resolves to this clip. Chain: contact_detection.dedup.window_frames <- shuttle.threshold",
+     "contact_detection.max_gap_frames (DATA_CALIBRATED) resolves to this clip. Chain: contact_detection.max_gap_frames <- shuttle.threshold",
+     "contact_detection.operating_point (DATA_CALIBRATED) resolves to this clip. Chain: contact_detection.operating_point <- contact_detection.proximity.threshold <- shuttle.threshold",
+     "contact_detection.pre_frames/post_frames (DATA_CALIBRATED) resolves to this clip. Chain: contact_detection.pre_frames/post_frames <- shuttle.threshold",
+     "contact_detection.proximity.threshold (DATA_CALIBRATED) resolves to this clip. Chain: contact_detection.proximity.threshold <- shuttle.threshold",
+     "contact_detection.trajectory.direction_change_threshold (DATA_CALIBRATED) resolves to this clip. Chain: contact_detection.trajectory.direction_change_threshold <- shuttle.threshold",
+     "contact_detection.trajectory.speed_change_threshold (DATA_CALIBRATED) resolves to this clip. Chain: contact_detection.trajectory.speed_change_threshold <- shuttle.threshold",
+     "contact_event_segmentation.max_event_duration_frames (INHERITED_CALIBRATION) resolves to this clip. Chain: contact_event_segmentation.max_event_duration_frames <- contact_detection.max_gap_frames <- shuttle.threshold",
+     "contact_event_segmentation.max_gap_frames (INHERITED_CALIBRATION) resolves to this clip. Chain: contact_event_segmentation.max_gap_frames <- contact_detection.max_gap_frames <- shuttle.threshold",
+     "contact_event_segmentation.reset_gap_frames (INHERITED_CALIBRATION) resolves to this clip. Chain: contact_event_segmentation.reset_gap_frames <- contact_detection.max_gap_frames <- shuttle.threshold",
+     "measurement_harness.ambiguity_margin (MEASUREMENT_HARNESS) resolves to this clip. Chain: measurement_harness.ambiguity_margin <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+     "measurement_harness.attribution_threshold (MEASUREMENT_HARNESS) resolves to this clip. Chain: measurement_harness.attribution_threshold <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+     "measurement_harness.max_gap_player_heights (MEASUREMENT_HARNESS) resolves to this clip. Chain: measurement_harness.max_gap_player_heights <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+     "measurement_harness.min_consecutive_support (MEASUREMENT_HARNESS) resolves to this clip. Chain: measurement_harness.min_consecutive_support <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+     "player_racket_attribution.containment_weight (INHERITED_CALIBRATION) resolves to this clip. Chain: player_racket_attribution.containment_weight <- racket_association.containment_weight <- detector_checkpoint.racket",
+     "player_racket_attribution.tau_player_heights (INHERITED_CALIBRATION) resolves to this clip. Chain: player_racket_attribution.tau_player_heights <- racket_association.tau_player_heights <- detector_checkpoint.racket",
+     "racket_association.acceptance_threshold (DATA_CALIBRATED) resolves to this clip. Chain: racket_association.acceptance_threshold <- detector_checkpoint.racket",
+     "racket_association.ambiguity_margin (DATA_CALIBRATED) resolves to this clip. Chain: racket_association.ambiguity_margin <- detector_checkpoint.racket",
+     "racket_association.containment_weight (DATA_CALIBRATED) resolves to this clip. Chain: racket_association.containment_weight <- detector_checkpoint.racket",
+     "racket_association.decision (DATA_CALIBRATED) resolves to this clip. Chain: racket_association.decision <- racket_association.tau_player_heights <- detector_checkpoint.racket",
+     "racket_association.max_gap_player_heights (DATA_CALIBRATED) resolves to this clip. Chain: racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+     "racket_association.tau_player_heights (DATA_CALIBRATED) resolves to this clip. Chain: racket_association.tau_player_heights <- detector_checkpoint.racket",
+     "per-clip attribution behaviour for this clip is already published in outputs/player_racket_attribution/population.json, so choosing it as a frozen clip would be choosing after inspecting model performance on it"
+    ],
+    "frozen_eligible": false,
+    "counts_toward_badminton_diversity": false,
+    "events": 0,
+    "description": "720p60 doubles, court valid throughout, no cuts"
+   },
+   "video3_usopen": {
+    "clip_id": "video3_usopen",
+    "content_class": "BADMINTON",
+    "selection_states": [
+     "CONTAMINATED_BY_SELECTION",
+     "PREVIOUSLY_OBSERVED",
+     "VALIDATION_EXPOSED"
+    ],
+    "selection_contaminated": true,
+    "contamination_reasons": [
+     "contact_detection.operating_point (DATA_CALIBRATED) resolves to this clip. Chain: contact_detection.operating_point <- contact_detection.proximity.threshold <- shuttle.threshold",
+     "measurement_harness.ambiguity_margin (MEASUREMENT_HARNESS) resolves to this clip. Chain: measurement_harness.ambiguity_margin <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+     "measurement_harness.attribution_threshold (MEASUREMENT_HARNESS) resolves to this clip. Chain: measurement_harness.attribution_threshold <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+     "measurement_harness.max_gap_player_heights (MEASUREMENT_HARNESS) resolves to this clip. Chain: measurement_harness.max_gap_player_heights <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+     "measurement_harness.min_consecutive_support (MEASUREMENT_HARNESS) resolves to this clip. Chain: measurement_harness.min_consecutive_support <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+     "racket_association.decision (DATA_CALIBRATED) resolves to this clip. Chain: racket_association.decision <- racket_association.tau_player_heights <- detector_checkpoint.racket",
+     "per-clip attribution behaviour for this clip is already published in outputs/player_racket_attribution/population.json, so choosing it as a frozen clip would be choosing after inspecting model performance on it"
+    ],
+    "frozen_eligible": false,
+    "counts_toward_badminton_diversity": false,
+    "events": 0,
+    "description": "broadcast 1080p SINGLES"
+   },
+   "video4_allindia": {
+    "clip_id": "video4_allindia",
+    "content_class": "BADMINTON",
+    "selection_states": [
+     "CONTAMINATED_BY_SELECTION",
+     "PREVIOUSLY_OBSERVED",
+     "VALIDATION_EXPOSED"
+    ],
+    "selection_contaminated": true,
+    "contamination_reasons": [
+     "contact_detection.operating_point (DATA_CALIBRATED) resolves to this clip. Chain: contact_detection.operating_point <- contact_detection.proximity.threshold <- shuttle.threshold",
+     "measurement_harness.ambiguity_margin (MEASUREMENT_HARNESS) resolves to this clip. Chain: measurement_harness.ambiguity_margin <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+     "measurement_harness.attribution_threshold (MEASUREMENT_HARNESS) resolves to this clip. Chain: measurement_harness.attribution_threshold <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+     "measurement_harness.max_gap_player_heights (MEASUREMENT_HARNESS) resolves to this clip. Chain: measurement_harness.max_gap_player_heights <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+     "measurement_harness.min_consecutive_support (MEASUREMENT_HARNESS) resolves to this clip. Chain: measurement_harness.min_consecutive_support <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+     "player_racket_attribution.containment_weight (INHERITED_CALIBRATION) resolves to this clip. Chain: player_racket_attribution.containment_weight <- racket_association.containment_weight <- detector_checkpoint.racket",
+     "player_racket_attribution.tau_player_heights (INHERITED_CALIBRATION) resolves to this clip. Chain: player_racket_attribution.tau_player_heights <- racket_association.tau_player_heights <- detector_checkpoint.racket",
+     "racket_association.acceptance_threshold (DATA_CALIBRATED) resolves to this clip. Chain: racket_association.acceptance_threshold <- detector_checkpoint.racket",
+     "racket_association.ambiguity_margin (DATA_CALIBRATED) resolves to this clip. Chain: racket_association.ambiguity_margin <- detector_checkpoint.racket",
+     "racket_association.containment_weight (DATA_CALIBRATED) resolves to this clip. Chain: racket_association.containment_weight <- detector_checkpoint.racket",
+     "racket_association.decision (DATA_CALIBRATED) resolves to this clip. Chain: racket_association.decision <- racket_association.tau_player_heights <- detector_checkpoint.racket",
+     "racket_association.max_gap_player_heights (DATA_CALIBRATED) resolves to this clip. Chain: racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+     "racket_association.tau_player_heights (DATA_CALIBRATED) resolves to this clip. Chain: racket_association.tau_player_heights <- detector_checkpoint.racket",
+     "per-clip attribution behaviour for this clip is already published in outputs/player_racket_attribution/population.json, so choosing it as a frozen clip would be choosing after inspecting model performance on it"
+    ],
+    "frozen_eligible": false,
+    "counts_toward_badminton_diversity": false,
+    "events": 0,
+    "description": "mixed doubles, few cuts"
+   },
+   "video5_lindan": {
+    "clip_id": "video5_lindan",
+    "content_class": "BADMINTON",
+    "selection_states": [
+     "CONTAMINATED_BY_SELECTION",
+     "PREVIOUSLY_OBSERVED",
+     "VALIDATION_EXPOSED"
+    ],
+    "selection_contaminated": true,
+    "contamination_reasons": [
+     "measurement_harness.ambiguity_margin (MEASUREMENT_HARNESS) resolves to this clip. Chain: measurement_harness.ambiguity_margin <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+     "measurement_harness.attribution_threshold (MEASUREMENT_HARNESS) resolves to this clip. Chain: measurement_harness.attribution_threshold <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+     "measurement_harness.max_gap_player_heights (MEASUREMENT_HARNESS) resolves to this clip. Chain: measurement_harness.max_gap_player_heights <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+     "measurement_harness.min_consecutive_support (MEASUREMENT_HARNESS) resolves to this clip. Chain: measurement_harness.min_consecutive_support <- racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+     "player_racket_attribution.containment_weight (INHERITED_CALIBRATION) resolves to this clip. Chain: player_racket_attribution.containment_weight <- racket_association.containment_weight <- detector_checkpoint.racket",
+     "player_racket_attribution.tau_player_heights (INHERITED_CALIBRATION) resolves to this clip. Chain: player_racket_attribution.tau_player_heights <- racket_association.tau_player_heights <- detector_checkpoint.racket",
+     "racket_association.acceptance_threshold (DATA_CALIBRATED) resolves to this clip. Chain: racket_association.acceptance_threshold <- detector_checkpoint.racket",
+     "racket_association.ambiguity_margin (DATA_CALIBRATED) resolves to this clip. Chain: racket_association.ambiguity_margin <- detector_checkpoint.racket",
+     "racket_association.containment_weight (DATA_CALIBRATED) resolves to this clip. Chain: racket_association.containment_weight <- detector_checkpoint.racket",
+     "racket_association.decision (DATA_CALIBRATED) resolves to this clip. Chain: racket_association.decision <- racket_association.tau_player_heights <- detector_checkpoint.racket",
+     "racket_association.max_gap_player_heights (DATA_CALIBRATED) resolves to this clip. Chain: racket_association.max_gap_player_heights <- detector_checkpoint.racket",
+     "racket_association.tau_player_heights (DATA_CALIBRATED) resolves to this clip. Chain: racket_association.tau_player_heights <- detector_checkpoint.racket",
+     "per-clip attribution behaviour for this clip is already published in outputs/player_racket_attribution/population.json, so choosing it as a frozen clip would be choosing after inspecting model performance on it"
+    ],
+    "frozen_eligible": false,
+    "counts_toward_badminton_diversity": false,
+    "events": 0,
+    "description": "edited highlights, singles"
+   }
+  },
+  "frozen_eligible_clips": [],
+  "frozen_eligible_badminton_clips": [],
+  "contaminated_clips": [
+   "night_portrait",
+   "video1_kff",
+   "video21_amateur",
+   "video2_edwin",
+   "video3_usopen",
+   "video4_allindia",
+   "video5_lindan"
+  ],
+  "negative_control_clips": [
+   "video21_amateur"
+  ],
+  "eligibility_rule": "FROZEN_ELIGIBLE requires absence from the transitive provenance of every parameter that affects attribution AND no prior exposure of this layer's measured performance on the clip. Clip-disjointness alone is not evidence of independence and never confers eligibility.",
+  "negative_control_rule": "a NEGATIVE_CONTROL clip may test false attribution and rejection behaviour and may sit in a frozen split as a control, but it contains no badminton contact and therefore never counts toward badminton frozen diversity."
+ },
+ "measurement_policy": {
+  "enabled": true,
+  "attribution_threshold": 0.8,
+  "ambiguity_margin": 0.1,
+  "max_gap_player_heights": 0.25,
+  "min_consecutive_support": 2,
+  "use_temporal_evidence": true,
+  "temporal_weight": 0.5,
+  "temporal_expiry_frames": 5,
+  "max_retained_profiles": 16,
+  "max_retained_intervals": 64
+ },
+ "measurement_policy_disclosure": "these values are a MEASUREMENT HARNESS policy, not a calibration and not a promotion. They are the smallest values that let the mechanism run so its behaviour can be observed; they were not selected against any label, they are not written to the production configuration, and PLAYER_RACKET_ATTRIBUTION_MODEL.json ships every one of them as null.",
+ "built_at_local_time": "2026-08-27 18:02:14"
+}

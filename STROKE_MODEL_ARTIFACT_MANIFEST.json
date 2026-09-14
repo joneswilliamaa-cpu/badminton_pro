@@ -1,0 +1,103 @@
+{
+ "service_version": "stroke_model_training_service/1",
+ "artifact_manifest_version": "stroke_model_artifact/1",
+ "created_at": "2026-09-10T11:20:09.931610+00:00",
+ "model_name": null,
+ "model_version": null,
+ "model_state": "NO_MODEL",
+ "registry_status": "NO_MODEL",
+ "checkpoint_path": null,
+ "checkpoint_note": "there is no checkpoint. No estimator was fitted, so none exists to point at, and a path here would imply one does.",
+ "dataset_freeze_digest": "8ce0503459095a9e",
+ "taxonomy_version": "shot_taxonomy/1",
+ "mapping_version": "shuttleset_label_mapping/1",
+ "feature_schema_version": "stroke_feature_schema/1",
+ "feature_count": 19,
+ "split_version": "stroke_split/2",
+ "split_unit": "MATCH",
+ "training_configuration": {
+  "LOGISTIC_REGRESSION": {
+   "estimator": "sklearn.linear_model.LogisticRegression",
+   "max_iter": 1000,
+   "multi_class_handling": "library default (multinomial where supported)",
+   "class_weight": null,
+   "random_state": 20260910,
+   "preprocessing": "sklearn.preprocessing.StandardScaler inside a Pipeline, so fit_transform touches TRAIN only",
+   "config_origin": "DECLARED_BASELINE",
+   "why_max_iter": "the library default of 100 does not converge on scaled features and emits a convergence warning; 1000 is a termination bound, not a fitted value"
+  },
+  "RANDOM_FOREST": {
+   "estimator": "sklearn.ensemble.RandomForestClassifier",
+   "n_estimators": 300,
+   "max_depth": null,
+   "min_samples_leaf": 1,
+   "class_weight": null,
+   "n_jobs": 1,
+   "random_state": 20260910,
+   "config_origin": "DECLARED_BASELINE",
+   "why_n_jobs_one": "thread count changes floating-point reduction order, so a parallel forest is not bit-reproducible"
+  },
+  "XGBOOST": {
+   "estimator": "xgboost.XGBClassifier",
+   "n_estimators": 300,
+   "max_depth": 6,
+   "learning_rate": 0.1,
+   "tree_method": "hist",
+   "n_jobs": 1,
+   "class_weight": null,
+   "class_weight_note": "XGBoost takes sample weights rather than a class_weight argument. The field records the DECISION — no weighting — so 'nothing is weighted' is assertable across all three.",
+   "random_state": 20260910,
+   "config_origin": "DECLARED_BASELINE"
+  }
+ },
+ "random_seed": 20260910,
+ "train_group_count": 63,
+ "validation_group_count": 21,
+ "test_group_count": 20,
+ "training_row_count": 0,
+ "validation_row_count": 0,
+ "test_row_count": 0,
+ "validation_metrics": "NOT_EVALUATED",
+ "test_metrics": "NOT_EVALUATED",
+ "environment": {
+  "service_version": "stroke_model_training_service/1",
+  "python_version": "3.13.14",
+  "python_implementation": "CPython",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "library_versions": {
+   "sklearn": "1.9.0",
+   "numpy": "2.4.4",
+   "scipy": "1.18.0",
+   "joblib": "1.5.3",
+   "xgboost": "UNAVAILABLE"
+  },
+  "random_seed": 20260910,
+  "dependency_manifest": "ABSENT — this repository declares no requirements.txt, pyproject.toml or environment.yml, so what counts as an accepted dependency can only be read off the installed interpreter."
+ },
+ "fit_calls": 0,
+ "training_blockers": [
+  "DATASET_NOT_READY",
+  "NO_ELIGIBLE_TRAINING_ROWS",
+  "DOMAIN_MAPPING_NOT_APPROVED",
+  "INSUFFICIENT_SPLIT_DATA",
+  "EVALUATION_POLICY_NOT_APPROVED"
+ ],
+ "first_training_blocker": "DATASET_NOT_READY",
+ "reproducible_from": "STROKE_DATASET_FREEZE_MANIFEST.json at the digest above, plus the seed and library versions recorded here",
+ "registry": {
+  "service_version": "stroke_model_training_service/1",
+  "registry_version": "stroke_model_registry/1",
+  "states": [
+   "TRAINED_NOT_ACTIVATED",
+   "NO_MODEL"
+  ],
+  "entries": [],
+  "current_state": "NO_MODEL",
+  "on_successful_training": "TRAINED_NOT_ACTIVATED",
+  "never_automatic": [
+   "PRODUCTION",
+   "ACTIVE"
+  ],
+  "why": "training establishes that a model fits data. Activation is a claim that its output may be shown to a user, and the two are decided by different evidence."
+ }
+}

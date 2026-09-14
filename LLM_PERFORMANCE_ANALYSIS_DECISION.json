@@ -1,0 +1,70 @@
+{
+  "layer": "LLM_PERFORMANCE_ANALYSIS",
+  "implementation_status": "IMPLEMENTATION_COMPLETE",
+  "production_decision": "DO_NOT_SHIP_ENABLED",
+  "promotion_policy": "REFUSED_NOT_LOCKED",
+  "model_status": "MODEL_ABSENT",
+  "blocking_finding": "the declared model Qwen2.5-1.5B is NOT present on this machine. The only Qwen in the local cache is Qwen3-VL-8B-Instruct, a different model of a different size and modality. It was not substituted, and nothing was downloaded, so every model-dependent measurement is NOT_MEASURED.",
+  "what_was_measured": "the layer around the model: evidence boundary, intent routing, entity resolution, numeric validation, claim grounding, injection refusal, cache, determinism, degradation and memory. All of it is model-independent.",
+  "what_was_not_measured": [
+    "whether Qwen2.5-1.5B produces grounded output",
+    "its JSON validity rate",
+    "its numeric fidelity",
+    "generation latency, tokens and VRAM"
+  ],
+  "gates": [
+    {
+      "gate": "evidence boundary",
+      "result": "PASS"
+    },
+    {
+      "gate": "numeric validation",
+      "result": "PASS"
+    },
+    {
+      "gate": "claim grounding",
+      "result": "PASS"
+    },
+    {
+      "gate": "entity resolution",
+      "result": "PASS"
+    },
+    {
+      "gate": "hallucination detection (synthetic adversarial)",
+      "result": "PASS"
+    },
+    {
+      "gate": "prompt injection resistance",
+      "result": "PASS"
+    },
+    {
+      "gate": "determinism of the validated result",
+      "result": "PASS"
+    },
+    {
+      "gate": "disabled / observe isolation",
+      "result": "PASS"
+    },
+    {
+      "gate": "bounded memory and cache",
+      "result": "PASS"
+    },
+    {
+      "gate": "model grounding behaviour",
+      "result": "NOT_MEASURED"
+    },
+    {
+      "gate": "generation latency and VRAM",
+      "result": "NOT_MEASURED"
+    },
+    {
+      "gate": "frozen evaluation",
+      "result": "NOT_RUN"
+    },
+    {
+      "gate": "promotion policy authority",
+      "result": "REFUSED"
+    }
+  ],
+  "exact_next_action": "obtain Qwen2.5-1.5B locally - the runtime resolves it from the HuggingFace cache and never downloads - then set the four generation parameters and the timeout deliberately, re-run the two-arm corpus with the real model, and only then consider opening the frozen split. Nothing else in this layer is blocked."
+}

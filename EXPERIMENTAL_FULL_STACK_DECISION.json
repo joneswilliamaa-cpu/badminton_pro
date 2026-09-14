@@ -1,0 +1,76 @@
+{
+  "layer": "EXPERIMENTAL_FULL_STACK",
+  "implementation": "IMPLEMENTED",
+  "execution": "END_TO_END_EXECUTABLE",
+  "state": "READY_FOR_MEASUREMENT",
+  "production": "DO_NOT_SHIP_ENABLED",
+  "promotion_policy": "REFUSED_NOT_LOCKED",
+  "three_words_are_distinct": {
+    "READY_FOR_MEASUREMENT": "the layer is structurally complete, runs end to end and degrades safely. This is where the whole stack now is.",
+    "VALIDATED": "its output has been compared to independent ground truth and found correct. No layer in this chain is here, and none moved closer by executing.",
+    "PROMOTED": "a locked promotion policy was satisfied by a frozen evaluation. Nothing in this chain is here and no policy is locked."
+  },
+  "gates": [
+    {
+      "gate": "end-to-end execution",
+      "result": "PASS"
+    },
+    {
+      "gate": "ARM A == B byte identity",
+      "result": "PASS"
+    },
+    {
+      "gate": "ARM C production isolation",
+      "result": "PASS"
+    },
+    {
+      "gate": "determinism",
+      "result": "PASS"
+    },
+    {
+      "gate": "failure injection",
+      "result": "PASS"
+    },
+    {
+      "gate": "memory soak",
+      "result": "PASS"
+    },
+    {
+      "gate": "negative control",
+      "result": "PASS"
+    },
+    {
+      "gate": "status propagation (no upgrades)",
+      "result": "PASS"
+    },
+    {
+      "gate": "schema validation of every record",
+      "result": "PASS"
+    },
+    {
+      "gate": "ground-truth accuracy",
+      "result": "NOT_MEASURED"
+    },
+    {
+      "gate": "independent evaluation corpus",
+      "result": "NOT_MEASURED"
+    },
+    {
+      "gate": "promotion policy authority",
+      "result": "REFUSED"
+    }
+  ],
+  "engineering_gates_all_pass": true,
+  "not_measured_was_not_converted_to_pass": true,
+  "what_running_the_stack_proved": "that nine layers execute in dependency order on real footage, produce records that pass their own schemas, touch no production field, and never strengthen an upstream evidence status.",
+  "what_it_did_not_prove": "that any of their output is correct. Every layer's accuracy is NOT_MEASURED and executing them together does not change that. A pipeline that runs is not a pipeline that is right.",
+  "remaining_blockers": [
+    "no independent ground truth for contact, attribution, shot, rally or match",
+    "no clip- or session-disjoint evaluation split (2 of 7 clips uncontaminated once parameter provenance is resolved transitively)",
+    "no predeclared acceptance criteria for any layer",
+    "no locked promotion policy for any layer",
+    "no frozen evaluation has been opened for any layer",
+    "every declared parameter above is uncalibrated"
+  ],
+  "exact_next_action": "annotate contact events and rally intervals on real match footage with two independent reviewers, and have an authority declare the matching tolerances BEFORE any evaluation. The stack now runs, so the blocker is entirely annotation and authority, not engineering."
+}

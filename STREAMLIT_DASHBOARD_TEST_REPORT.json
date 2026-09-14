@@ -1,0 +1,126 @@
+{
+  "report_version": "streamlit_dashboard_test/1",
+  "generated_at": null,
+  "cases": {
+    "badminton_720p": {
+      "state": "PASS",
+      "video": "s Ashith & Amrutha - ALL INDIA SENIOR RANKING TOURNAMENT - Trim.mp4",
+      "declared_sport": "badminton",
+      "sport_provenance": "DECLARED_BY_OPERATOR_NOT_INFERRED",
+      "video_id": "09675ecf84361f56",
+      "metadata": {
+        "resolution": "1280x720",
+        "fps": 30.003,
+        "duration_seconds": 239.24,
+        "codec": "h264",
+        "frame_count": 7178
+      },
+      "frames": 180,
+      "wall_seconds": 66.3,
+      "fps_end_to_end": 2.86,
+      "players": 4,
+      "rally_candidates": 1,
+      "contact_events": 1,
+      "shot_predictions": 1,
+      "evidence_counts": {
+        "MEASURED": 244,
+        "UNAVAILABLE": 40
+      },
+      "validated_metrics": 0,
+      "llm_permitted_cells": 244,
+      "llm_withheld_cells": 40,
+      "display_rule_violations": [],
+      "quality_flags": [
+        "IMPOSSIBLE_SPEED_SAMPLES",
+        "IMPOSSIBLE_SPEED_SAMPLES"
+      ],
+      "stages_reached": {
+        "court_detection": true,
+        "player_tracking": true,
+        "pose": true,
+        "racket_detection": true,
+        "shuttle_detection": true,
+        "contact_events": true,
+        "attribution": true,
+        "shot_analysis": true,
+        "rally_analysis": true,
+        "player_performance": true,
+        "match_analytics": true
+      }
+    },
+    "negative_control_football": {
+      "state": "PASS",
+      "video": "21_ Video.mp4",
+      "declared_sport": "other_sport",
+      "sport_provenance": "DECLARED_BY_OPERATOR_NOT_INFERRED",
+      "video_id": "77ada341aa6442fa",
+      "metadata": {
+        "resolution": "1920x1080",
+        "fps": 30.0,
+        "duration_seconds": 126.73,
+        "codec": "h264",
+        "frame_count": 3802
+      },
+      "frames": 180,
+      "wall_seconds": 64.5,
+      "fps_end_to_end": 2.942,
+      "players": 3,
+      "rally_candidates": 0,
+      "contact_events": 0,
+      "shot_predictions": 0,
+      "evidence_counts": {
+        "MEASURED": 135,
+        "UNAVAILABLE": 75
+      },
+      "validated_metrics": 0,
+      "llm_permitted_cells": 135,
+      "llm_withheld_cells": 75,
+      "display_rule_violations": [],
+      "quality_flags": [
+        "SPARSE_SHUTTLE"
+      ],
+      "stages_reached": {
+        "court_detection": true,
+        "player_tracking": true,
+        "pose": true,
+        "racket_detection": true,
+        "shuttle_detection": false,
+        "contact_events": false,
+        "attribution": true,
+        "shot_analysis": true,
+        "rally_analysis": false,
+        "player_performance": true,
+        "match_analytics": true
+      },
+      "validated_contacts": 0,
+      "validated_shots": 0,
+      "validated_rallies": 0,
+      "validated_player_performance_claims": 0,
+      "validated_match_claims": 0,
+      "verdict": "PASS",
+      "detections_not_suppressed": "the detectors fire on this footage and their candidates are counted above. The dashboard is safe because nothing turns a detection into a validated claim, not because it went quiet."
+    }
+  },
+  "determinism": {
+    "rendered_identical": true,
+    "evidence_ids_identical": true,
+    "verdict": "PASS"
+  },
+  "cache": {
+    "video_id": "example_video_id",
+    "pipeline_version": "ground_truth_workflow/1",
+    "config_digest": "9af77b44cc4a77e6",
+    "model_digest": "a961db72e75d52b18e6b0c9d379e51a2"
+  },
+  "model": {
+    "declared_model": "Qwen2.5-1.5B",
+    "present": true,
+    "verified": true,
+    "state": "VERIFIED",
+    "parameter_count": 1543714304,
+    "architecture": [
+      "Qwen2ForCausalLM"
+    ],
+    "substitute_used": false
+  }
+}

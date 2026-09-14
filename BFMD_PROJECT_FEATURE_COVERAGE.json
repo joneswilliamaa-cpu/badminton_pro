@@ -1,0 +1,855 @@
+{
+ "generated_at": "2026-09-11T15:24:31.772026+00:00",
+ "production_schema_version": "stroke_feature_schema/1",
+ "production_schema_width": 19,
+ "production_schema_unchanged": true,
+ "pose_feature_schema_version": "pose_feature_schema/1",
+ "feature_status_counts": {
+  "UNAVAILABLE": 21,
+  "PARTIAL": 14,
+  "AVAILABLE": 14
+ },
+ "base_features_complete": 14,
+ "base_features_partial": 14,
+ "base_features_unavailable": 21,
+ "per_feature_measured": {
+  "motion.pre_contact_speed": 28,
+  "motion.pre_contact_direction": 28,
+  "motion.pre_observation_count": 28,
+  "motion.post_contact_speed": 28,
+  "motion.post_contact_direction": 28,
+  "motion.post_observation_count": 28,
+  "motion.direction_change": 28,
+  "motion.curvature_pre": 28,
+  "motion.curvature_post": 28,
+  "court_geometry.shuttle_court_x": 28,
+  "court_geometry.shuttle_court_y": 28,
+  "court_geometry.distance_to_net": 28,
+  "shuttle_geometry.approach_direction": 28,
+  "shuttle_geometry.departure_direction": 28,
+  "court_geometry.player_court_x": 14,
+  "court_geometry.player_court_y": 14,
+  "player_geometry.pose_body_extent_x": 14,
+  "player_geometry.pose_body_extent_y": 14,
+  "player_geometry.pose_coverage": 14
+ },
+ "withheld_reason_counts": {
+  "CONTACT_UNCERTAIN": 49,
+  "ATTRIBUTION_UNCERTAIN": 28
+ },
+ "missing_is_never_zero": "A feature the layer did not measure is absent from the vector. It is never present holding 0, because a zero is a measurement and an absence is not.",
+ "rows": [
+  {
+   "MATCH_ID": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "event_id": "ce_1592a1b0a2c27980",
+   "contact_frame": 15160,
+   "contact_status": "CONTACT_EVENT_REJECTED",
+   "player_track": null,
+   "feature_status": "UNAVAILABLE",
+   "base_feature_count": 0,
+   "features_measured": 0,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "44136fa355b3678a",
+   "withheld_reasons": [
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "event_id": "ce_1592a1b0a2c27980",
+   "contact_frame": 15160,
+   "contact_status": "CONTACT_EVENT_REJECTED",
+   "player_track": null,
+   "feature_status": "UNAVAILABLE",
+   "base_feature_count": 0,
+   "features_measured": 0,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "44136fa355b3678a",
+   "withheld_reasons": [
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "event_id": "ce_1592a1b0a2c27980",
+   "contact_frame": 15160,
+   "contact_status": "CONTACT_EVENT_REJECTED",
+   "player_track": null,
+   "feature_status": "UNAVAILABLE",
+   "base_feature_count": 0,
+   "features_measured": 0,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "44136fa355b3678a",
+   "withheld_reasons": [
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "event_id": "ce_1592a1b0a2c27980",
+   "contact_frame": 15160,
+   "contact_status": "CONTACT_EVENT_REJECTED",
+   "player_track": null,
+   "feature_status": "UNAVAILABLE",
+   "base_feature_count": 0,
+   "features_measured": 0,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "44136fa355b3678a",
+   "withheld_reasons": [
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "event_id": "ce_1592a1b0a2c27980",
+   "contact_frame": 15160,
+   "contact_status": "CONTACT_EVENT_REJECTED",
+   "player_track": null,
+   "feature_status": "UNAVAILABLE",
+   "base_feature_count": 0,
+   "features_measured": 0,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "44136fa355b3678a",
+   "withheld_reasons": [
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "event_id": "ce_1592a1b0a2c27980",
+   "contact_frame": 15160,
+   "contact_status": "CONTACT_EVENT_REJECTED",
+   "player_track": null,
+   "feature_status": "UNAVAILABLE",
+   "base_feature_count": 0,
+   "features_measured": 0,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "44136fa355b3678a",
+   "withheld_reasons": [
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "event_id": "ce_1592a1b0a2c27980",
+   "contact_frame": 15160,
+   "contact_status": "CONTACT_EVENT_REJECTED",
+   "player_track": null,
+   "feature_status": "UNAVAILABLE",
+   "base_feature_count": 0,
+   "features_measured": 0,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "44136fa355b3678a",
+   "withheld_reasons": [
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "event_id": "ce_57462f7db30c06fb",
+   "contact_frame": 15298,
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "player_track": null,
+   "feature_status": "PARTIAL",
+   "base_feature_count": 14,
+   "features_measured": 59,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "1f5df156d809bb78",
+   "withheld_reasons": [
+    "ATTRIBUTION_UNCERTAIN",
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "event_id": "ce_57462f7db30c06fb",
+   "contact_frame": 15298,
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "player_track": null,
+   "feature_status": "PARTIAL",
+   "base_feature_count": 14,
+   "features_measured": 59,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "1f5df156d809bb78",
+   "withheld_reasons": [
+    "ATTRIBUTION_UNCERTAIN",
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "event_id": "ce_57462f7db30c06fb",
+   "contact_frame": 15298,
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "player_track": null,
+   "feature_status": "PARTIAL",
+   "base_feature_count": 14,
+   "features_measured": 59,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "1f5df156d809bb78",
+   "withheld_reasons": [
+    "ATTRIBUTION_UNCERTAIN",
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "event_id": "ce_57462f7db30c06fb",
+   "contact_frame": 15298,
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "player_track": null,
+   "feature_status": "PARTIAL",
+   "base_feature_count": 14,
+   "features_measured": 59,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "1f5df156d809bb78",
+   "withheld_reasons": [
+    "ATTRIBUTION_UNCERTAIN",
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "event_id": "ce_57462f7db30c06fb",
+   "contact_frame": 15298,
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "player_track": null,
+   "feature_status": "PARTIAL",
+   "base_feature_count": 14,
+   "features_measured": 59,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "1f5df156d809bb78",
+   "withheld_reasons": [
+    "ATTRIBUTION_UNCERTAIN",
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "event_id": "ce_57462f7db30c06fb",
+   "contact_frame": 15298,
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "player_track": null,
+   "feature_status": "PARTIAL",
+   "base_feature_count": 14,
+   "features_measured": 59,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "1f5df156d809bb78",
+   "withheld_reasons": [
+    "ATTRIBUTION_UNCERTAIN",
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "event_id": "ce_57462f7db30c06fb",
+   "contact_frame": 15298,
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "player_track": null,
+   "feature_status": "PARTIAL",
+   "base_feature_count": 14,
+   "features_measured": 59,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "1f5df156d809bb78",
+   "withheld_reasons": [
+    "ATTRIBUTION_UNCERTAIN",
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "event_id": "ce_879cc2c73f63866d",
+   "contact_frame": 15323,
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "player_track": 2,
+   "feature_status": "AVAILABLE",
+   "base_feature_count": 19,
+   "features_measured": 74,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "7c2ee8b1397fc51d",
+   "withheld_reasons": [
+    "ATTRIBUTION_UNCERTAIN",
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "event_id": "ce_879cc2c73f63866d",
+   "contact_frame": 15323,
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "player_track": 2,
+   "feature_status": "AVAILABLE",
+   "base_feature_count": 19,
+   "features_measured": 74,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "7c2ee8b1397fc51d",
+   "withheld_reasons": [
+    "ATTRIBUTION_UNCERTAIN",
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "event_id": "ce_879cc2c73f63866d",
+   "contact_frame": 15323,
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "player_track": 2,
+   "feature_status": "AVAILABLE",
+   "base_feature_count": 19,
+   "features_measured": 74,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "7c2ee8b1397fc51d",
+   "withheld_reasons": [
+    "ATTRIBUTION_UNCERTAIN",
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "event_id": "ce_879cc2c73f63866d",
+   "contact_frame": 15323,
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "player_track": 2,
+   "feature_status": "AVAILABLE",
+   "base_feature_count": 19,
+   "features_measured": 74,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "7c2ee8b1397fc51d",
+   "withheld_reasons": [
+    "ATTRIBUTION_UNCERTAIN",
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "event_id": "ce_879cc2c73f63866d",
+   "contact_frame": 15323,
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "player_track": 2,
+   "feature_status": "AVAILABLE",
+   "base_feature_count": 19,
+   "features_measured": 74,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "7c2ee8b1397fc51d",
+   "withheld_reasons": [
+    "ATTRIBUTION_UNCERTAIN",
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "event_id": "ce_879cc2c73f63866d",
+   "contact_frame": 15323,
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "player_track": 2,
+   "feature_status": "AVAILABLE",
+   "base_feature_count": 19,
+   "features_measured": 74,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "7c2ee8b1397fc51d",
+   "withheld_reasons": [
+    "ATTRIBUTION_UNCERTAIN",
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "event_id": "ce_879cc2c73f63866d",
+   "contact_frame": 15323,
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "player_track": 2,
+   "feature_status": "AVAILABLE",
+   "base_feature_count": 19,
+   "features_measured": 74,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "7c2ee8b1397fc51d",
+   "withheld_reasons": [
+    "ATTRIBUTION_UNCERTAIN",
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "event_id": "ce_04496838e5036f91",
+   "contact_frame": 15339,
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "player_track": null,
+   "feature_status": "PARTIAL",
+   "base_feature_count": 14,
+   "features_measured": 49,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "ed63c8419f309de1",
+   "withheld_reasons": [
+    "ATTRIBUTION_UNCERTAIN",
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "event_id": "ce_04496838e5036f91",
+   "contact_frame": 15339,
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "player_track": null,
+   "feature_status": "PARTIAL",
+   "base_feature_count": 14,
+   "features_measured": 49,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "ed63c8419f309de1",
+   "withheld_reasons": [
+    "ATTRIBUTION_UNCERTAIN",
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "event_id": "ce_04496838e5036f91",
+   "contact_frame": 15339,
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "player_track": null,
+   "feature_status": "PARTIAL",
+   "base_feature_count": 14,
+   "features_measured": 49,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "ed63c8419f309de1",
+   "withheld_reasons": [
+    "ATTRIBUTION_UNCERTAIN",
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "event_id": "ce_04496838e5036f91",
+   "contact_frame": 15339,
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "player_track": null,
+   "feature_status": "PARTIAL",
+   "base_feature_count": 14,
+   "features_measured": 49,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "ed63c8419f309de1",
+   "withheld_reasons": [
+    "ATTRIBUTION_UNCERTAIN",
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "event_id": "ce_04496838e5036f91",
+   "contact_frame": 15339,
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "player_track": null,
+   "feature_status": "PARTIAL",
+   "base_feature_count": 14,
+   "features_measured": 49,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "ed63c8419f309de1",
+   "withheld_reasons": [
+    "ATTRIBUTION_UNCERTAIN",
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "event_id": "ce_04496838e5036f91",
+   "contact_frame": 15339,
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "player_track": null,
+   "feature_status": "PARTIAL",
+   "base_feature_count": 14,
+   "features_measured": 49,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "ed63c8419f309de1",
+   "withheld_reasons": [
+    "ATTRIBUTION_UNCERTAIN",
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "event_id": "ce_04496838e5036f91",
+   "contact_frame": 15339,
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "player_track": null,
+   "feature_status": "PARTIAL",
+   "base_feature_count": 14,
+   "features_measured": 49,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "ed63c8419f309de1",
+   "withheld_reasons": [
+    "ATTRIBUTION_UNCERTAIN",
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+   "event_id": "ce_13c9703882f36181",
+   "contact_frame": 15828,
+   "contact_status": "CONTACT_EVENT_AMBIGUOUS",
+   "player_track": null,
+   "feature_status": "UNAVAILABLE",
+   "base_feature_count": 0,
+   "features_measured": 0,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "44136fa355b3678a",
+   "withheld_reasons": [
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+   "event_id": "ce_13c9703882f36181",
+   "contact_frame": 15828,
+   "contact_status": "CONTACT_EVENT_AMBIGUOUS",
+   "player_track": null,
+   "feature_status": "UNAVAILABLE",
+   "base_feature_count": 0,
+   "features_measured": 0,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "44136fa355b3678a",
+   "withheld_reasons": [
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+   "event_id": "ce_13c9703882f36181",
+   "contact_frame": 15828,
+   "contact_status": "CONTACT_EVENT_AMBIGUOUS",
+   "player_track": null,
+   "feature_status": "UNAVAILABLE",
+   "base_feature_count": 0,
+   "features_measured": 0,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "44136fa355b3678a",
+   "withheld_reasons": [
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+   "event_id": "ce_13c9703882f36181",
+   "contact_frame": 15828,
+   "contact_status": "CONTACT_EVENT_AMBIGUOUS",
+   "player_track": null,
+   "feature_status": "UNAVAILABLE",
+   "base_feature_count": 0,
+   "features_measured": 0,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "44136fa355b3678a",
+   "withheld_reasons": [
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+   "event_id": "ce_13c9703882f36181",
+   "contact_frame": 15828,
+   "contact_status": "CONTACT_EVENT_AMBIGUOUS",
+   "player_track": null,
+   "feature_status": "UNAVAILABLE",
+   "base_feature_count": 0,
+   "features_measured": 0,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "44136fa355b3678a",
+   "withheld_reasons": [
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+   "event_id": "ce_13c9703882f36181",
+   "contact_frame": 15828,
+   "contact_status": "CONTACT_EVENT_AMBIGUOUS",
+   "player_track": null,
+   "feature_status": "UNAVAILABLE",
+   "base_feature_count": 0,
+   "features_measured": 0,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "44136fa355b3678a",
+   "withheld_reasons": [
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+   "event_id": "ce_13c9703882f36181",
+   "contact_frame": 15828,
+   "contact_status": "CONTACT_EVENT_AMBIGUOUS",
+   "player_track": null,
+   "feature_status": "UNAVAILABLE",
+   "base_feature_count": 0,
+   "features_measured": 0,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "44136fa355b3678a",
+   "withheld_reasons": [
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+   "event_id": "ce_3c767890f5806b1e",
+   "contact_frame": 15837,
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "player_track": 4,
+   "feature_status": "AVAILABLE",
+   "base_feature_count": 19,
+   "features_measured": 74,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "924c4d8b13e99dc8",
+   "withheld_reasons": [
+    "ATTRIBUTION_UNCERTAIN",
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+   "event_id": "ce_3c767890f5806b1e",
+   "contact_frame": 15837,
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "player_track": 4,
+   "feature_status": "AVAILABLE",
+   "base_feature_count": 19,
+   "features_measured": 74,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "924c4d8b13e99dc8",
+   "withheld_reasons": [
+    "ATTRIBUTION_UNCERTAIN",
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+   "event_id": "ce_3c767890f5806b1e",
+   "contact_frame": 15837,
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "player_track": 4,
+   "feature_status": "AVAILABLE",
+   "base_feature_count": 19,
+   "features_measured": 74,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "924c4d8b13e99dc8",
+   "withheld_reasons": [
+    "ATTRIBUTION_UNCERTAIN",
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+   "event_id": "ce_3c767890f5806b1e",
+   "contact_frame": 15837,
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "player_track": 4,
+   "feature_status": "AVAILABLE",
+   "base_feature_count": 19,
+   "features_measured": 74,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "924c4d8b13e99dc8",
+   "withheld_reasons": [
+    "ATTRIBUTION_UNCERTAIN",
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+   "event_id": "ce_3c767890f5806b1e",
+   "contact_frame": 15837,
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "player_track": 4,
+   "feature_status": "AVAILABLE",
+   "base_feature_count": 19,
+   "features_measured": 74,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "924c4d8b13e99dc8",
+   "withheld_reasons": [
+    "ATTRIBUTION_UNCERTAIN",
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+   "event_id": "ce_3c767890f5806b1e",
+   "contact_frame": 15837,
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "player_track": 4,
+   "feature_status": "AVAILABLE",
+   "base_feature_count": 19,
+   "features_measured": 74,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "924c4d8b13e99dc8",
+   "withheld_reasons": [
+    "ATTRIBUTION_UNCERTAIN",
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+   "event_id": "ce_3c767890f5806b1e",
+   "contact_frame": 15837,
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "player_track": 4,
+   "feature_status": "AVAILABLE",
+   "base_feature_count": 19,
+   "features_measured": 74,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "924c4d8b13e99dc8",
+   "withheld_reasons": [
+    "ATTRIBUTION_UNCERTAIN",
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+   "event_id": "ce_c40f6dd806192bfa",
+   "contact_frame": 15899,
+   "contact_status": "CONTACT_EVENT_AMBIGUOUS",
+   "player_track": null,
+   "feature_status": "UNAVAILABLE",
+   "base_feature_count": 0,
+   "features_measured": 0,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "44136fa355b3678a",
+   "withheld_reasons": [
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+   "event_id": "ce_c40f6dd806192bfa",
+   "contact_frame": 15899,
+   "contact_status": "CONTACT_EVENT_AMBIGUOUS",
+   "player_track": null,
+   "feature_status": "UNAVAILABLE",
+   "base_feature_count": 0,
+   "features_measured": 0,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "44136fa355b3678a",
+   "withheld_reasons": [
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+   "event_id": "ce_c40f6dd806192bfa",
+   "contact_frame": 15899,
+   "contact_status": "CONTACT_EVENT_AMBIGUOUS",
+   "player_track": null,
+   "feature_status": "UNAVAILABLE",
+   "base_feature_count": 0,
+   "features_measured": 0,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "44136fa355b3678a",
+   "withheld_reasons": [
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+   "event_id": "ce_c40f6dd806192bfa",
+   "contact_frame": 15899,
+   "contact_status": "CONTACT_EVENT_AMBIGUOUS",
+   "player_track": null,
+   "feature_status": "UNAVAILABLE",
+   "base_feature_count": 0,
+   "features_measured": 0,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "44136fa355b3678a",
+   "withheld_reasons": [
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+   "event_id": "ce_c40f6dd806192bfa",
+   "contact_frame": 15899,
+   "contact_status": "CONTACT_EVENT_AMBIGUOUS",
+   "player_track": null,
+   "feature_status": "UNAVAILABLE",
+   "base_feature_count": 0,
+   "features_measured": 0,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "44136fa355b3678a",
+   "withheld_reasons": [
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+   "event_id": "ce_c40f6dd806192bfa",
+   "contact_frame": 15899,
+   "contact_status": "CONTACT_EVENT_AMBIGUOUS",
+   "player_track": null,
+   "feature_status": "UNAVAILABLE",
+   "base_feature_count": 0,
+   "features_measured": 0,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "44136fa355b3678a",
+   "withheld_reasons": [
+    "CONTACT_UNCERTAIN"
+   ]
+  },
+  {
+   "MATCH_ID": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+   "event_id": "ce_c40f6dd806192bfa",
+   "contact_frame": 15899,
+   "contact_status": "CONTACT_EVENT_AMBIGUOUS",
+   "player_track": null,
+   "feature_status": "UNAVAILABLE",
+   "base_feature_count": 0,
+   "features_measured": 0,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "feature_fingerprint": "44136fa355b3678a",
+   "withheld_reasons": [
+    "CONTACT_UNCERTAIN"
+   ]
+  }
+ ]
+}

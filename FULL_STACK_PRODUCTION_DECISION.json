@@ -1,0 +1,205 @@
+{
+  "decision_version": "full_stack_production_decision/1",
+  "generated_at": null,
+  "overall": "REFUSED_INSUFFICIENT_EVIDENCE",
+  "overall_reason": "9 of 10 success conditions are unmet. The evaluation could not legally run, so no component has been measured against independent ground truth and none is promoted.",
+  "refused_is_not_failed": "REFUSED means the evaluation could not legally run. It is not a model failure and must not be reported as one. Equally, NOT_MEASURED is not a score of zero.",
+  "success_conditions": {
+    "HUMAN_GROUND_TRUTH": {
+      "required": "COMPLETE",
+      "actual": "EMPTY",
+      "met": false,
+      "blocker": "zero annotations; zero registered human reviewers"
+    },
+    "INDEPENDENT_REVIEW": {
+      "required": "COMPLETE",
+      "actual": "0 reviewers",
+      "met": false,
+      "blocker": "two genuinely independent human reviewers are required"
+    },
+    "INTER_REVIEWER_AGREEMENT": {
+      "required": "MEASURED",
+      "actual": "NOT_MEASURED",
+      "met": false,
+      "blocker": "needs two reviewers over the same material"
+    },
+    "ADJUDICATION": {
+      "required": "COMPLETE",
+      "actual": "NOT_APPLICABLE",
+      "met": false,
+      "blocker": "no disagreements exist to adjudicate, because no labels exist"
+    },
+    "INDEPENDENT_SESSIONS": {
+      "required": ">= 3",
+      "actual": "1 frozen-eligible of 7 badminton",
+      "met": false,
+      "blocker": "1 frozen-eligible independent badminton session(s) registered, 3 required. Contaminated or post-inspection footage does not count towards this total however much of it there is."
+    },
+    "PROVENANCE": {
+      "required": "CLEAN or EXPLICITLY QUALIFIED",
+      "actual": "QUALIFIED: 15 UNVERIFIED, 0 BLOCKING",
+      "met": false,
+      "blocker": "15 checks are UNVERIFIED. Pixel, perceptual and temporal overlap need both sides decoded, which has not been done. An unverified check is not a passed one, and treating it as one is how leakage survives an audit."
+    },
+    "SPLIT": {
+      "required": "CLIP_AND_SESSION_DISJOINT",
+      "actual": "REFUSED",
+      "met": false,
+      "blocker": "no annotated events exist, so no split can carry labels; 0 independent reviewers, 2 required; 1 frozen-eligible independent badminton session(s) registered, 3 required. Contaminated or post-inspection footage does not count towards this total however much of it there is."
+    },
+    "POLICY": {
+      "required": "AUTHORITY_APPROVED and LOCKED",
+      "actual": "approved=False, locked=False",
+      "met": false,
+      "blocker": "no named threshold authority; 20 thresholds unfilled"
+    },
+    "FROZEN": {
+      "required": "EXECUTED_ONCE",
+      "actual": "REFUSED, budget 0/1 spent",
+      "met": false,
+      "blocker": "10 preconditions failed"
+    },
+    "QWEN2_5_1_5B": {
+      "required": "PRESENT, VERIFIED, EVALUATED",
+      "actual": "present=True, verified=True, grounding=PASS",
+      "met": true,
+      "blocker": null
+    }
+  },
+  "conditions_met": [
+    "QWEN2_5_1_5B"
+  ],
+  "conditions_unmet": [
+    "HUMAN_GROUND_TRUTH",
+    "INDEPENDENT_REVIEW",
+    "INTER_REVIEWER_AGREEMENT",
+    "ADJUDICATION",
+    "INDEPENDENT_SESSIONS",
+    "PROVENANCE",
+    "SPLIT",
+    "POLICY",
+    "FROZEN"
+  ],
+  "components": {
+    "court_detection": {
+      "runtime_status": "ENABLED",
+      "evidence_status": "MEASURED",
+      "accuracy": "NOT_MEASURED",
+      "promotion_status": "NOT_PROMOTED",
+      "blocker": "no human-labelled perception ground truth in this repository; perception outputs are MEASURED, never VALIDATED"
+    },
+    "player_tracking": {
+      "runtime_status": "ENABLED",
+      "evidence_status": "MEASURED",
+      "accuracy": "NOT_MEASURED",
+      "promotion_status": "NOT_PROMOTED",
+      "blocker": "no human-labelled perception ground truth in this repository; perception outputs are MEASURED, never VALIDATED"
+    },
+    "pose": {
+      "runtime_status": "ENABLED",
+      "evidence_status": "MEASURED",
+      "accuracy": "NOT_MEASURED",
+      "promotion_status": "NOT_PROMOTED",
+      "blocker": "no human-labelled perception ground truth in this repository; perception outputs are MEASURED, never VALIDATED"
+    },
+    "racket_detection": {
+      "runtime_status": "ENABLED",
+      "evidence_status": "MEASURED",
+      "accuracy": "NOT_MEASURED",
+      "promotion_status": "NOT_PROMOTED",
+      "blocker": "no human-labelled perception ground truth in this repository; perception outputs are MEASURED, never VALIDATED"
+    },
+    "shuttle_detection": {
+      "runtime_status": "ENABLED",
+      "evidence_status": "MEASURED",
+      "accuracy": "NOT_MEASURED",
+      "promotion_status": "NOT_PROMOTED",
+      "blocker": "no human-labelled perception ground truth in this repository; perception outputs are MEASURED, never VALIDATED"
+    },
+    "contact_candidate_detection": {
+      "runtime_status": "ENABLED",
+      "evidence_status": "NOT_VALIDATED",
+      "accuracy": "NOT_MEASURED",
+      "promotion_status": "NOT_PROMOTED",
+      "blocker": "no human contact ground truth; no approved threshold policy"
+    },
+    "temporal_contact_event_segmentation": {
+      "runtime_status": "ENABLED",
+      "evidence_status": "NOT_VALIDATED",
+      "accuracy": "NOT_MEASURED",
+      "promotion_status": "NOT_PROMOTED",
+      "blocker": "no human contact ground truth; no approved threshold policy"
+    },
+    "player_racket_attribution": {
+      "runtime_status": "ENABLED",
+      "evidence_status": "NOT_VALIDATED",
+      "accuracy": "NOT_MEASURED",
+      "promotion_status": "NOT_PROMOTED",
+      "blocker": "no human attribution ground truth; no approved threshold policy"
+    },
+    "contact_event_attribution": {
+      "runtime_status": "ENABLED",
+      "evidence_status": "NOT_VALIDATED",
+      "accuracy": "NOT_MEASURED",
+      "promotion_status": "NOT_PROMOTED",
+      "blocker": "no human attribution ground truth; no approved threshold policy"
+    },
+    "shot_feature_extraction": {
+      "runtime_status": "ENABLED",
+      "evidence_status": "NOT_VALIDATED",
+      "accuracy": "NOT_MEASURED",
+      "promotion_status": "NOT_PROMOTED",
+      "blocker": "no human shot ground truth; no approved threshold policy"
+    },
+    "shot_classification": {
+      "runtime_status": "ENABLED",
+      "evidence_status": "NOT_VALIDATED",
+      "accuracy": "NOT_MEASURED",
+      "promotion_status": "NOT_PROMOTED",
+      "blocker": "no human shot ground truth; no approved threshold policy"
+    },
+    "rally_segmentation": {
+      "runtime_status": "ENABLED",
+      "evidence_status": "NOT_VALIDATED",
+      "accuracy": "NOT_MEASURED",
+      "promotion_status": "NOT_PROMOTED",
+      "blocker": "no human rally ground truth; no approved threshold policy"
+    },
+    "player_performance_analytics": {
+      "runtime_status": "ENABLED",
+      "evidence_status": "NOT_VALIDATED",
+      "accuracy": "NOT_MEASURED",
+      "promotion_status": "NOT_PROMOTED",
+      "blocker": "no human downstream ground truth; no approved threshold policy"
+    },
+    "match_analytics": {
+      "runtime_status": "ENABLED",
+      "evidence_status": "NOT_VALIDATED",
+      "accuracy": "NOT_MEASURED",
+      "promotion_status": "NOT_PROMOTED",
+      "blocker": "no human downstream ground truth; no approved threshold policy"
+    },
+    "llm_performance_analysis": {
+      "runtime_status": "ENABLED",
+      "evidence_status": "NOT_VALIDATED",
+      "accuracy": "NOT_MEASURED",
+      "promotion_status": "NOT_PROMOTED",
+      "blocker": "declared model is a BASE model and does not satisfy the structured evidence contract; no QA ground truth exists"
+    }
+  },
+  "promoted": [],
+  "blockers_resolved_by_this_task": [
+    "EVIDENCE_VALIDATION: framework implemented; VALIDATED is unreachable except through independent ground truth",
+    "QWEN2.5-1.5B: obtained, verified on all six identity checks, generation config locked, grounding measured 8/8"
+  ],
+  "blockers_remaining": [
+    "HUMAN_GROUND_TRUTH: needs people; cannot be synthesised",
+    "THRESHOLD_AUTHORITY: needs a named human owner; this process is refused by name as an authority",
+    "INDEPENDENT_SESSIONS: needs uncontaminated footage from >=3 sessions",
+    "FROZEN_EVALUATION: gated on the three above"
+  ],
+  "regression_tests": {
+    "total": 2201,
+    "failed": 0
+  }
+}

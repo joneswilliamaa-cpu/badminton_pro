@@ -1,0 +1,605 @@
+{
+ "evaluation_version": "stroke_model_evaluation/1",
+ "generated_at": "2026-09-10T11:20:09.931610+00:00",
+ "dataset_freeze_digest": "8ce0503459095a9e",
+ "taxonomy_version": "shot_taxonomy/1",
+ "mapping_version": "shuttleset_label_mapping/1",
+ "feature_schema_version": "stroke_feature_schema/1",
+ "feature_count": 19,
+ "feature_names": [
+  "motion.pre_contact_speed",
+  "motion.pre_contact_direction",
+  "motion.pre_observation_count",
+  "motion.post_contact_speed",
+  "motion.post_contact_direction",
+  "motion.post_observation_count",
+  "motion.direction_change",
+  "motion.curvature_pre",
+  "motion.curvature_post",
+  "court_geometry.shuttle_court_x",
+  "court_geometry.shuttle_court_y",
+  "court_geometry.player_court_x",
+  "court_geometry.player_court_y",
+  "court_geometry.distance_to_net",
+  "player_geometry.pose_body_extent_x",
+  "player_geometry.pose_body_extent_y",
+  "player_geometry.pose_coverage",
+  "shuttle_geometry.approach_direction",
+  "shuttle_geometry.departure_direction"
+ ],
+ "split_version": "stroke_split/2",
+ "split_unit": "MATCH",
+ "target_labels": [],
+ "excluded_from_targets": {
+  "NO_SHOT_DECISION": "declared in the taxonomy with no approved definition",
+  "UNKNOWN_TRAJECTORY_CLASS": "declared in the taxonomy with no approved definition",
+  "SHOT_CANDIDATE": "the existing candidate marker, not a stroke subtype. It asserts an incident, not which stroke it was.",
+  "DEFENSIVE": "declared in the taxonomy with no approved definition",
+  "OFFENSIVE": "declared in the taxonomy with no approved definition",
+  "OVERHEAD": "declared in the taxonomy with no approved definition",
+  "UNDERHAND": "declared in the taxonomy with no approved definition",
+  "NET_AREA": "declared in the taxonomy with no approved definition",
+  "CLEAR": "declared in the taxonomy with no approved definition",
+  "DROP": "declared in the taxonomy with no approved definition",
+  "SMASH": "declared in the taxonomy with no approved definition",
+  "DRIVE": "declared in the taxonomy with no approved definition",
+  "LIFT": "declared in the taxonomy with no approved definition",
+  "NET_SHOT": "declared in the taxonomy with no approved definition",
+  "SERVE": "declared INACTIVE and not approved for this classifier",
+  "DEFENCE": "declared in the taxonomy with no approved definition",
+  "FOREHAND": "declared in the taxonomy with no approved definition",
+  "BACKHAND": "declared in the taxonomy with no approved definition",
+  "HIGH_SERVE": "NOT_DECLARED: absent from the taxonomy, so it is not a class that could be trained even with an approval",
+  "LOW_SERVE": "NOT_DECLARED: absent from the taxonomy, so it is not a class that could be trained even with an approval",
+  "FLICK_SERVE": "NOT_DECLARED: absent from the taxonomy, so it is not a class that could be trained even with an approval"
+ },
+ "class_distribution": {
+  "service_version": "stroke_model_training_service/1",
+  "labels": [
+   {
+    "label": "NO_SHOT_DECISION",
+    "train_count": 0,
+    "validation_count": 0,
+    "test_count": 0,
+    "total_count": 0,
+    "train_percentage": null,
+    "candidate_strokes": 0,
+    "approved_target": false
+   },
+   {
+    "label": "UNKNOWN_TRAJECTORY_CLASS",
+    "train_count": 0,
+    "validation_count": 0,
+    "test_count": 0,
+    "total_count": 0,
+    "train_percentage": null,
+    "candidate_strokes": 0,
+    "approved_target": false
+   },
+   {
+    "label": "SHOT_CANDIDATE",
+    "train_count": 0,
+    "validation_count": 0,
+    "test_count": 0,
+    "total_count": 0,
+    "train_percentage": null,
+    "candidate_strokes": 0,
+    "approved_target": false
+   },
+   {
+    "label": "DEFENSIVE",
+    "train_count": 0,
+    "validation_count": 0,
+    "test_count": 0,
+    "total_count": 0,
+    "train_percentage": null,
+    "candidate_strokes": 0,
+    "approved_target": false
+   },
+   {
+    "label": "OFFENSIVE",
+    "train_count": 0,
+    "validation_count": 0,
+    "test_count": 0,
+    "total_count": 0,
+    "train_percentage": null,
+    "candidate_strokes": 0,
+    "approved_target": false
+   },
+   {
+    "label": "OVERHEAD",
+    "train_count": 0,
+    "validation_count": 0,
+    "test_count": 0,
+    "total_count": 0,
+    "train_percentage": null,
+    "candidate_strokes": 0,
+    "approved_target": false
+   },
+   {
+    "label": "UNDERHAND",
+    "train_count": 0,
+    "validation_count": 0,
+    "test_count": 0,
+    "total_count": 0,
+    "train_percentage": null,
+    "candidate_strokes": 0,
+    "approved_target": false
+   },
+   {
+    "label": "NET_AREA",
+    "train_count": 0,
+    "validation_count": 0,
+    "test_count": 0,
+    "total_count": 0,
+    "train_percentage": null,
+    "candidate_strokes": 0,
+    "approved_target": false
+   },
+   {
+    "label": "CLEAR",
+    "train_count": 0,
+    "validation_count": 0,
+    "test_count": 0,
+    "total_count": 0,
+    "train_percentage": null,
+    "candidate_strokes": 7922,
+    "approved_target": false
+   },
+   {
+    "label": "DROP",
+    "train_count": 0,
+    "validation_count": 0,
+    "test_count": 0,
+    "total_count": 0,
+    "train_percentage": null,
+    "candidate_strokes": 6086,
+    "approved_target": false
+   },
+   {
+    "label": "SMASH",
+    "train_count": 0,
+    "validation_count": 0,
+    "test_count": 0,
+    "total_count": 0,
+    "train_percentage": null,
+    "candidate_strokes": 6618,
+    "approved_target": false
+   },
+   {
+    "label": "DRIVE",
+    "train_count": 0,
+    "validation_count": 0,
+    "test_count": 0,
+    "total_count": 0,
+    "train_percentage": null,
+    "candidate_strokes": 1494,
+    "approved_target": false
+   },
+   {
+    "label": "LIFT",
+    "train_count": 0,
+    "validation_count": 0,
+    "test_count": 0,
+    "total_count": 0,
+    "train_percentage": null,
+    "candidate_strokes": 0,
+    "approved_target": false
+   },
+   {
+    "label": "NET_SHOT",
+    "train_count": 0,
+    "validation_count": 0,
+    "test_count": 0,
+    "total_count": 0,
+    "train_percentage": null,
+    "candidate_strokes": 15552,
+    "approved_target": false
+   },
+   {
+    "label": "SERVE",
+    "train_count": 0,
+    "validation_count": 0,
+    "test_count": 0,
+    "total_count": 0,
+    "train_percentage": null,
+    "candidate_strokes": 0,
+    "approved_target": false
+   },
+   {
+    "label": "DEFENCE",
+    "train_count": 0,
+    "validation_count": 0,
+    "test_count": 0,
+    "total_count": 0,
+    "train_percentage": null,
+    "candidate_strokes": 0,
+    "approved_target": false
+   },
+   {
+    "label": "FOREHAND",
+    "train_count": 0,
+    "validation_count": 0,
+    "test_count": 0,
+    "total_count": 0,
+    "train_percentage": null,
+    "candidate_strokes": 0,
+    "approved_target": false
+   },
+   {
+    "label": "BACKHAND",
+    "train_count": 0,
+    "validation_count": 0,
+    "test_count": 0,
+    "total_count": 0,
+    "train_percentage": null,
+    "candidate_strokes": 0,
+    "approved_target": false
+   }
+  ],
+  "eligible_total": 0,
+  "imbalance_action": "NO_AUGMENTATION",
+  "augmentation_note": "No augmentation policy exists in this repository, so none is applied. No sample is synthesised, perturbed, interpolated or resampled, and no class is weighted: a weighting is a decision about which errors matter and belongs to an approved policy.",
+  "class_weight": null,
+  "class_weight_note": "null, because no approved policy sets one. `balanced` would be a decision that a rare stroke's errors cost more, which nobody has made.",
+  "percentage_is_none_because": "a percentage of an empty partition is undefined, and 0.0 would read as a measurement"
+ },
+ "training_gate": {
+  "service_version": "stroke_model_training_service/1",
+  "training_permitted": false,
+  "requirements": [
+   {
+    "requirement": "FREEZE_MANIFEST_CONSISTENT",
+    "met": true,
+    "needs": "the frozen manifest matches what the services currently produce"
+   },
+   {
+    "requirement": "DATASET_READY",
+    "met": false,
+    "needs": "DATASET_READY is YES in the frozen manifest"
+   },
+   {
+    "requirement": "TRAINING_ELIGIBLE_ROWS",
+    "met": false,
+    "needs": "at least one training-eligible row"
+   },
+   {
+    "requirement": "DOMAIN_APPROVED_ROWS",
+    "met": false,
+    "needs": "at least one row whose label mapping is domain-approved"
+   },
+   {
+    "requirement": "TRAIN_ROWS",
+    "met": false,
+    "needs": "a non-empty TRAIN partition"
+   },
+   {
+    "requirement": "VALIDATION_ROWS",
+    "met": false,
+    "needs": "a non-empty VALIDATION partition"
+   },
+   {
+    "requirement": "TEST_ROWS",
+    "met": false,
+    "needs": "a non-empty TEST partition"
+   },
+   {
+    "requirement": "FEATURE_SCHEMA_COMPATIBLE",
+    "met": true,
+    "needs": "the matrix's feature schema version matches the live schema"
+   },
+   {
+    "requirement": "SPLIT_ISOLATION_VERIFIED",
+    "met": true,
+    "needs": "no group appears in two partitions, on every checked key"
+   },
+   {
+    "requirement": "EVALUATION_POLICY_APPROVED",
+    "met": false,
+    "needs": "an approved evaluation policy, or a policy that permits training without one"
+   }
+  ],
+  "unmet_requirements": [
+   "DATASET_READY",
+   "TRAINING_ELIGIBLE_ROWS",
+   "DOMAIN_APPROVED_ROWS",
+   "TRAIN_ROWS",
+   "VALIDATION_ROWS",
+   "TEST_ROWS",
+   "EVALUATION_POLICY_APPROVED"
+  ],
+  "blockers": [
+   "DATASET_NOT_READY",
+   "NO_ELIGIBLE_TRAINING_ROWS",
+   "DOMAIN_MAPPING_NOT_APPROVED",
+   "INSUFFICIENT_SPLIT_DATA",
+   "EVALUATION_POLICY_NOT_APPROVED"
+  ],
+  "first_blocker": "DATASET_NOT_READY",
+  "counts": {
+   "training_eligible": 0,
+   "domain_approved": 0,
+   "train_rows": 0,
+   "validation_rows": 0,
+   "test_rows": 0,
+   "train_groups": 63,
+   "validation_groups": 21,
+   "test_groups": 20
+  },
+  "split_unit": "MATCH",
+  "split_isolation_checks": {
+   "group_overlaps": 0,
+   "match_overlaps": 0,
+   "match_name_overlaps": 0,
+   "source_video_overlaps": 0,
+   "set_overlaps": 0
+  },
+  "manifest_consistency": {
+   "service_version": "stroke_model_training_service/1",
+   "consistent": true,
+   "stored_digest": "8ce0503459095a9e",
+   "recomputed_digest": "8ce0503459095a9e",
+   "problems": [],
+   "checked_fields": [
+    "reproducibility_digest",
+    "training_eligible_rows",
+    "train_rows",
+    "validation_rows",
+    "test_rows",
+    "feature_schema_version",
+    "taxonomy_version",
+    "mapping_version",
+    "split_version",
+    "split_unit",
+    "dataset_ready"
+   ],
+   "note": "a mismatch is reported and blocks training. It is never repaired by re-freezing, which would make the check unable to fail."
+  },
+  "evaluation_policy": {
+   "service_version": "stroke_model_training_service/1",
+   "policy_id": "badminton_full_stack_v1",
+   "policy_version": "evaluation_policy/1",
+   "approved": false,
+   "load_state": "NOT_APPROVED",
+   "authority": null,
+   "missing_thresholds": [
+    "contact.precision",
+    "contact.recall",
+    "contact.f1",
+    "contact.timing_tolerance_frames",
+    "contact.ambiguity_limit",
+    "rally.precision",
+    "rally.recall",
+    "rally.f1",
+    "rally.boundary_tolerance_frames",
+    "attribution.accuracy",
+    "attribution.false_attribution_rate",
+    "attribution.ambiguity_limit",
+    "shot.macro_f1",
+    "shot.per_class_recall",
+    "shot.ambiguity_handling",
+    "global.minimum_sample_size",
+    "global.minimum_sessions",
+    "global.clip_dominance_limit",
+    "global.frozen_integrity",
+    "global.generalization_requirement"
+   ],
+   "permits_training_without_approval": false,
+   "reason": "The evaluation policy is NOT_APPROVED and names no authority, and it does not declare that training may proceed without it. No threshold is supplied here: a pass mark chosen by the process being marked is not a test."
+  },
+  "dataset_freeze_digest": "8ce0503459095a9e",
+  "upstream_blockers": [
+   "APPROVED_TAXONOMY: an approved stroke definition for at least one target class",
+   "APPROVED_MAPPINGS: a domain-approved source-to-target mapping",
+   "EXACT_FRAME_ALIGNMENT: an annotation frame that maps exactly to a project frame",
+   "APPROVED_COMPLETENESS_POLICY: an approved feature-completeness requirement",
+   "VALID_TARGET_LABELS: at least one approved target class",
+   "AT_LEAST_ONE_ELIGIBLE_ROW: a row that clears all twelve gates"
+  ],
+  "why_a_shut_gate_is_a_result": "a zero-row fit is not a trained model, and reporting one would make every number downstream of it fictional."
+ },
+ "estimator_availability": {
+  "LOGISTIC_REGRESSION": {
+   "state": "AVAILABLE",
+   "package": "sklearn",
+   "package_version": "1.9.0",
+   "reason": null
+  },
+  "RANDOM_FOREST": {
+   "state": "AVAILABLE",
+   "package": "sklearn",
+   "package_version": "1.9.0",
+   "reason": null
+  },
+  "XGBOOST": {
+   "state": "UNAVAILABLE",
+   "package": "xgboost",
+   "package_version": null,
+   "reason": "xgboost is not importable in this interpreter (ModuleNotFoundError), and no dependency manifest exists in the repository that would authorise adding it. Installing it would change a runtime that is pinned to back existing checkpoints.",
+   "how_to_make_available": ".venv313\\Scripts\\python.exe -m pip install xgboost"
+  }
+ },
+ "estimator_results": {
+  "LOGISTIC_REGRESSION": {
+   "model_name": "LOGISTIC_REGRESSION",
+   "package": "sklearn",
+   "package_state": "AVAILABLE",
+   "package_version": "1.9.0",
+   "hyperparameters": {
+    "estimator": "sklearn.linear_model.LogisticRegression",
+    "max_iter": 1000,
+    "multi_class_handling": "library default (multinomial where supported)",
+    "class_weight": null,
+    "random_state": 20260910,
+    "preprocessing": "sklearn.preprocessing.StandardScaler inside a Pipeline, so fit_transform touches TRAIN only",
+    "config_origin": "DECLARED_BASELINE",
+    "why_max_iter": "the library default of 100 does not converge on scaled features and emits a convergence warning; 1000 is a termination bound, not a fitted value"
+   },
+   "feature_schema_version": "stroke_feature_schema/1",
+   "feature_count": 19,
+   "training_rows": 0,
+   "validation_rows": 0,
+   "test_rows": 0,
+   "random_seed": 20260910,
+   "training_time_seconds": null,
+   "trained": false,
+   "evaluated": false,
+   "validation_metrics": "NOT_EVALUATED",
+   "fitted": false,
+   "state": "NOT_ATTEMPTED",
+   "blocker": "DATASET_NOT_READY",
+   "reason": "the training gate is shut; no estimator was constructed and no fit was attempted"
+  },
+  "RANDOM_FOREST": {
+   "model_name": "RANDOM_FOREST",
+   "package": "sklearn",
+   "package_state": "AVAILABLE",
+   "package_version": "1.9.0",
+   "hyperparameters": {
+    "estimator": "sklearn.ensemble.RandomForestClassifier",
+    "n_estimators": 300,
+    "max_depth": null,
+    "min_samples_leaf": 1,
+    "class_weight": null,
+    "n_jobs": 1,
+    "random_state": 20260910,
+    "config_origin": "DECLARED_BASELINE",
+    "why_n_jobs_one": "thread count changes floating-point reduction order, so a parallel forest is not bit-reproducible"
+   },
+   "feature_schema_version": "stroke_feature_schema/1",
+   "feature_count": 19,
+   "training_rows": 0,
+   "validation_rows": 0,
+   "test_rows": 0,
+   "random_seed": 20260910,
+   "training_time_seconds": null,
+   "trained": false,
+   "evaluated": false,
+   "validation_metrics": "NOT_EVALUATED",
+   "fitted": false,
+   "state": "NOT_ATTEMPTED",
+   "blocker": "DATASET_NOT_READY",
+   "reason": "the training gate is shut; no estimator was constructed and no fit was attempted"
+  },
+  "XGBOOST": {
+   "model_name": "XGBOOST",
+   "package": "xgboost",
+   "package_state": "UNAVAILABLE",
+   "package_version": null,
+   "hyperparameters": {
+    "estimator": "xgboost.XGBClassifier",
+    "n_estimators": 300,
+    "max_depth": 6,
+    "learning_rate": 0.1,
+    "tree_method": "hist",
+    "n_jobs": 1,
+    "class_weight": null,
+    "class_weight_note": "XGBoost takes sample weights rather than a class_weight argument. The field records the DECISION — no weighting — so 'nothing is weighted' is assertable across all three.",
+    "random_state": 20260910,
+    "config_origin": "DECLARED_BASELINE"
+   },
+   "feature_schema_version": "stroke_feature_schema/1",
+   "feature_count": 19,
+   "training_rows": 0,
+   "validation_rows": 0,
+   "test_rows": 0,
+   "random_seed": 20260910,
+   "training_time_seconds": null,
+   "trained": false,
+   "evaluated": false,
+   "validation_metrics": "NOT_EVALUATED",
+   "fitted": false,
+   "state": "UNAVAILABLE",
+   "blocker": "XGBOOST_UNAVAILABLE",
+   "reason": "xgboost is not importable in this interpreter (ModuleNotFoundError), and no dependency manifest exists in the repository that would authorise adding it. Installing it would change a runtime that is pinned to back existing checkpoints.",
+   "how_to_make_available": ".venv313\\Scripts\\python.exe -m pip install xgboost"
+  }
+ },
+ "fit_calls": 0,
+ "selection": {
+  "service_version": "stroke_model_training_service/1",
+  "selection_metric": "macro_f1",
+  "selection_partition": "VALIDATION",
+  "test_was_consulted": false,
+  "candidates_considered": [],
+  "validation_scores": {},
+  "ranking": [],
+  "tied_candidates": [],
+  "selected_model": null,
+  "selection_reason": "no estimator was trained, so no validation metric exists to compare",
+  "tie_epsilon": 0.005,
+  "tie_break_policy": "NONE_DECLARED — the evaluation policy declares no tie-breaker, so tied models are both reported rather than separated by a rule invented here",
+  "also_reported": [
+   "weighted_f1",
+   "macro_precision",
+   "macro_recall",
+   "accuracy"
+  ],
+  "accuracy_alone_is_not_used": "a majority-class predictor scores well on accuracy for an imbalanced corpus, and the candidate corpus is imbalanced 15,552 to 1,494"
+ },
+ "test_evaluation": {
+  "service_version": "stroke_model_training_service/1",
+  "state": "NOT_EVALUATED",
+  "selected_model": null,
+  "test_partition_read": false,
+  "metrics": "NOT_EVALUATED",
+  "per_class": "NOT_EVALUATED",
+  "confusion_matrix": "NOT_EVALUATED",
+  "by_dataset": "NOT_EVALUATED",
+  "probabilities": "NOT_EVALUATED",
+  "reason": "no estimator was trained, so no validation metric exists to compare",
+  "zero_is_not_a_metric": "an absent metric is NOT_EVALUATED. 0.0 would say a model was measured and scored nothing."
+ },
+ "feature_leakage_check": {
+  "identifier_fields_watched_count": 25,
+  "identifier_fields_declared_in": "stroke_model_training_service.IDENTIFIER_FIELDS and STROKE_MODEL_TRAINING_REPORT.md",
+  "identifier_leaks": [],
+  "feature_leakage": false,
+  "excluded_identifiers": [],
+  "dataset_identity_is_not_a_feature": "no feature name is `dataset` or any other row identifier, so dataset -> label cannot be learned. The exclusions are listed rather than assumed."
+ },
+ "augmentation": "NO_AUGMENTATION",
+ "augmentation_note": "No augmentation policy exists in this repository, so none is applied. No sample is synthesised, perturbed, interpolated or resampled, and no class is weighted: a weighting is a decision about which errors matter and belongs to an approved policy.",
+ "activation_readiness": {
+  "service_version": "stroke_model_training_service/1",
+  "states": {
+   "DEFINITION_APPROVED": false,
+   "ANNOTATION_AVAILABLE": false,
+   "DATASET_READY": false,
+   "MODEL_TRAINED": false,
+   "MODEL_EVALUATED": false,
+   "ACTIVATION_APPROVED": false,
+   "PRODUCTION_VALIDATED": false
+  },
+  "active_labels": [
+   "SHOT_CANDIDATE"
+  ],
+  "validation_status": "NOT_VALIDATED",
+  "serve_status": "DECLARED_INACTIVE",
+  "training_does_not_activate": "MODEL_TRAINED would become YES on a successful fit and ACTIVATION_APPROVED would stay NO. This module writes neither the taxonomy nor the active label set.",
+  "gates_are_independent": [
+   "DEFINITION_APPROVED",
+   "ANNOTATION_AVAILABLE",
+   "DATASET_READY",
+   "MODEL_TRAINED",
+   "MODEL_EVALUATED",
+   "ACTIVATION_APPROVED",
+   "PRODUCTION_VALIDATED"
+  ]
+ },
+ "environment": {
+  "service_version": "stroke_model_training_service/1",
+  "python_version": "3.13.14",
+  "python_implementation": "CPython",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "library_versions": {
+   "sklearn": "1.9.0",
+   "numpy": "2.4.4",
+   "scipy": "1.18.0",
+   "joblib": "1.5.3",
+   "xgboost": "UNAVAILABLE"
+  },
+  "random_seed": 20260910,
+  "dependency_manifest": "ABSENT — this repository declares no requirements.txt, pyproject.toml or environment.yml, so what counts as an accepted dependency can only be read off the installed interpreter."
+ }
+}

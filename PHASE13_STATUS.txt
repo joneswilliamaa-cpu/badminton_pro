@@ -1,0 +1,83 @@
+==========================================================================
+PHASE 13 STATUS
+==========================================================================
+
+EXISTING_KEYPOINT_DATASET          = YES
+EXISTING_KEYPOINT_MODEL            = YES (third-party pretrained)
+MODEL_IS_PROJECT_TRAINED           = NO
+POSE_MODEL_READY                   = True
+STROKE_CLASSIFIER_TRAINING_READY   = False
+FIT_CALLS                          = 0
+TEST_READ_COUNT                    = 0
+ACTIVE_LABELS                      = ('SHOT_CANDIDATE',)
+
+DATASET
+   NAME                            = Badminton-Pose-Estimation-Keypoints
+   VERSION                         = 1
+   LICENSE                         = CC BY 4.0
+   IMAGES / ANNOTATIONS            = 4157 / 4784
+   KEYPOINTS PER PERSON            = 17 (COCO17)
+   ANNOTATIONS ARE                 = IMAGE_LEVEL (no time, no frame order)
+   USABLE_FOR_EVALUATION           = False
+   BLOCKING                        = ['23 pixel-level near-duplicates span splits']
+   RAW DEFECT 1 keypoint order     = 7 orderings, classes disagree at 17/17 indices -> REPAIRED
+   RAW DEFECT 2 split leakage      = 165/518 clips span splits -> 0 in the copy the code reads
+   VISIBILITY FLAGS                = all v=2; occlusion is NOT MEASURABLE (not 0)
+
+MODEL
+   ARCHITECTURE                    = ViTPose (VitPoseForPoseEstimation), base-simple variant
+   REPO / REVISION                 = usyd-community/vitpose-base-simple @ a93ac0c67e0b7e2c
+   CHECKPOINT_DIGEST               = 85375373893ddd3641f3912821073e53f5435f9e966e1dca59d004454bfe4fdf
+   DIGEST_MATCHES_PIN              = True
+   TRAINING_DATASET                = MS COCO upstream, NOT this corpus
+   ENABLED_IN_PRODUCTION           = True (quality gate True)
+
+INFERENCE (fresh sample)
+   PERSONS / FAILURES              = 40 / 0
+   KEYPOINTS PER PERSON            = 17 on every person
+   CONFIDENCE mean / min           = 0.8955 / 0.0120
+   QUALITY VERDICTS                = {'MEDIUM': 9, 'HIGH': 28, 'LOW': 3}
+   DETERMINISTIC                   = True (max dev 0.0)
+   LEFT_RIGHT_RELIABLE             = 0 of 40
+
+ALIGNMENT
+   CANONICAL CONTACT EVENTS        = 48
+   WITH AN ATTRIBUTED PLAYER       = 7
+   WITH USABLE POSE AT CONTACT     = 7
+   WITH A FULL +/-5 WINDOW         = 7
+   BINDING CONSTRAINT              = ATTRIBUTION, not pose
+
+SCHEMAS
+   BASE   stroke_feature_schema/1                19 features, UNCHANGED
+   POSE   pose_feature_schema/1                  13 computable (19 catalogued)
+   BOTH   experimental_stroke_pose_representation/1 EXPERIMENTAL
+
+LABEL MAPPING
+   STATE                           = NO_AUTHORITATIVE_MAPPING
+   TARGETS WITH NO COUNTERPART     = CLEAR, DROP, DRIVE, DEFENCE
+   CORPUS CLASSES WITH NO TARGET   = BackHand, ForeHand, ReadyPosition, Service
+
+GOVERNANCE (read, not modified)
+   HUMAN_ANNOTATED                 = BLOCKED
+   DEFINITIONS_APPROVED            = BLOCKED
+   DOMAIN_QUESTIONS_RESOLVED       = BLOCKED
+   GROUND_TRUTH_APPROVED           = BLOCKED
+   EVALUATION_POLICY_APPROVED      = BLOCKED
+
+NO MODEL WAS TRAINED. NO LABEL WAS CREATED. NO MAPPING WAS APPLIED.
+THE 19-FEATURE PRODUCTION SCHEMA IS UNCHANGED.
+NO GOVERNANCE GATE WAS MODIFIED.
+==========================================================================
+
+REGRESSION
+   Phase 12 baseline              = 4743 passed, 18 failed
+   Phase 13                       = 4791 passed, 18 failed
+   NEW FAILURES                   = 0
+   FIXED-WITHOUT-A-FIX            = 0   (failure list byte-identical to baseline)
+   test_pose_feature_integration  = 48 passed, 0 failed
+
+HEALTH
+   http://localhost:8501          = 200
+   http://localhost:8502          = 200
+   rally label scan               = candidate_count 0
+======================================================================

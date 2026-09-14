@@ -1,0 +1,81 @@
+{
+ "preconditions": {
+  "split is valid": false,
+  "policy is locked": false,
+  "provenance audit passes": true,
+  "reviewer requirements pass": false,
+  "leakage audit passes": true,
+  "config digest unchanged": false,
+  "checkpoint hashes unchanged": false,
+  "frozen clips free of selection history": true,
+  "frozen access budget unspent": true
+ },
+ "failed": [
+  "split is valid",
+  "policy is locked",
+  "reviewer requirements pass",
+  "config digest unchanged",
+  "checkpoint hashes unchanged"
+ ],
+ "may_open": false,
+ "note": "a refused evaluation consumes nothing. The budget is spent only by an evaluation that actually scores the frozen split.",
+ "lock_check": {
+  "locked_lineage": {
+   "config_digest": "0c4727f1db72ddfbeee3868b93ca36c27471ac338423af6495aa42cacc040091",
+   "base_config_digest": "5248c1a9bb886aa7e670f2bb1edae7c1ad9bc132f202a10bb1c78a30d67b52e5",
+   "checkpoint_hashes": {
+    "racket": "94ce5838f36a5d5a5cef4e7332ff3f10eadec97671ca9616776b8a088bb52811",
+    "shuttle": "f26ba4eb87d5a1f44728396a0f324e3c351c8f7f06b58b0287ed7ce5484f92f2",
+    "person": "3da646f94f979b8d10a4881f8c55fec6b0030c0ebce530cf6c9ddf43433740b4",
+    "court": "13b1db3f245423f20001b1f2ab55e4ac26fc3a8e8979c91ddee19203e3718309"
+   },
+   "attribution_block_digest": "d4f73e2d3df310676115be86689530d6d4da175e3749edea2c667881f88a13b2",
+   "shuttle_threshold": 0.55,
+   "split_digest": "51bb90290bd4430659709497a40d7c518bf9118d061e5763321e85d9f61ce0d0",
+   "labels_digest": null,
+   "annotation_schema_digest": "f90fbeebc63e4d427ae31e3c508bfb0cff167e35f1775c16d5f6ef764f938878",
+   "evaluation_code_digest": "06553da1f3f3af184bfced9445a834c68050177993b9dd83660466e858b1605b",
+   "model_lineage": "player_racket_attribution/1 + contact_event_attribution/1"
+  },
+  "current_lineage": {
+   "config_digest": "0c4727f1db72ddfbeee3868b93ca36c27471ac338423af6495aa42cacc040091",
+   "base_config_digest": "5248c1a9bb886aa7e670f2bb1edae7c1ad9bc132f202a10bb1c78a30d67b52e5",
+   "checkpoint_hashes": {
+    "racket": "94ce5838f36a5d5a5cef4e7332ff3f10eadec97671ca9616776b8a088bb52811",
+    "shuttle": "f26ba4eb87d5a1f44728396a0f324e3c351c8f7f06b58b0287ed7ce5484f92f2",
+    "person": "3da646f94f979b8d10a4881f8c55fec6b0030c0ebce530cf6c9ddf43433740b4",
+    "court": "13b1db3f245423f20001b1f2ab55e4ac26fc3a8e8979c91ddee19203e3718309"
+   },
+   "attribution_block_digest": "d4f73e2d3df310676115be86689530d6d4da175e3749edea2c667881f88a13b2",
+   "shuttle_threshold": 0.55,
+   "split_digest": "3f0fd8f96b68f1c90007c7fa4020cca16040ccefcfdfdc2aa45276024a382585",
+   "labels_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "annotation_schema_digest": "f90fbeebc63e4d427ae31e3c508bfb0cff167e35f1775c16d5f6ef764f938878",
+   "evaluation_code_digest": "8e90c7b8f288cb4fb3b027190ef130ab1cb01783a5d0852b081a861b2240de90",
+   "model_lineage": "player_racket_attribution/1 + contact_event_attribution/1"
+  },
+  "moved_inputs": [],
+  "lock_intact": false,
+  "lock_state": "NO_LOCK_TO_VERIFY",
+  "policy_state": "REFUSED_NOT_LOCKED",
+  "why": "the policy is not locked, so there is nothing to compare against. This is NOT evidence that any input moved - it is the absence of a baseline. Nothing may be inferred from it about the config or the checkpoints."
+ },
+ "lock_state_note": "config/checkpoint gates FAIL because there is no locked baseline to compare against, NOT because anything moved. lock_check.lock_state says which.",
+ "ledger": {
+  "log_a_opened": 0,
+  "log_b_opened": 0,
+  "effective_access_count": 0,
+  "logs_agree": true,
+  "FROZEN_INTEGRITY": "PASS",
+  "rule": "effective count is max(log_A, log_B). If one log records a look, the look happened."
+ },
+ "independent_human_reviewers": 0,
+ "settled_labels": 0,
+ "split_status": "REFUSED_REVIEWER_EVIDENCE",
+ "FROZEN_EVALUATION": "REFUSED",
+ "evaluation_id": "11f04e60374df93d",
+ "frozen_access_count": 0,
+ "budget_spent": false,
+ "why": "a refused evaluation consumes nothing. The single look is spent only by an evaluation that actually scores the frozen split.",
+ "built_at_local_time": "2026-08-27 22:03:22"
+}

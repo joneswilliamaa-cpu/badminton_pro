@@ -1,0 +1,428 @@
+{
+ "checks_run": [
+  "byte_identical",
+  "pixel_duplicate",
+  "perceptual_duplicate",
+  "filename_variant",
+  "same_source_frame_different_export",
+  "overlapping_temporal_window",
+  "same_incident_multiple_strata"
+ ],
+ "packets": 48,
+ "events": 48,
+ "findings": [
+  {
+   "finding_id": "AL001",
+   "type": "FILENAME_VARIANT",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_night_portrait_002_000002",
+    "ai_night_portrait_010_000150",
+    "ai_video1_kff_005_006058",
+    "ai_video1_kff_008_006240",
+    "ai_video1_kff_012_006331",
+    "ai_video1_kff_015_006537",
+    "ai_video1_kff_015_006600",
+    "ai_video1_kff_018_006724",
+    "ai_video1_kff_019_006589",
+    "ai_video1_kff_022_006608",
+    "ai_video1_kff_022_006690",
+    "ai_video2_edwin_001_018412",
+    "ai_video2_edwin_002_018060",
+    "ai_video2_edwin_003_018192",
+    "ai_video2_edwin_005_019230",
+    "ai_video2_edwin_005_019402",
+    "ai_video2_edwin_007_018303",
+    "ai_video2_edwin_007_018470",
+    "ai_video2_edwin_007_018729",
+    "ai_video2_edwin_007_018989",
+    "ai_video2_edwin_008_018750",
+    "ai_video2_edwin_008_018810",
+    "ai_video2_edwin_009_018807",
+    "ai_video2_edwin_009_019333",
+    "ai_video3_usopen_004_006330",
+    "ai_video3_usopen_004_006394",
+    "ai_video3_usopen_004_006510",
+    "ai_video3_usopen_004_006828",
+    "ai_video4_allindia_001_001710",
+    "ai_video4_allindia_001_001846",
+    "ai_video4_allindia_005_001426",
+    "ai_video4_allindia_005_001500",
+    "ai_video4_allindia_005_001755",
+    "ai_video4_allindia_006_001470",
+    "ai_video4_allindia_006_001590",
+    "ai_video4_allindia_006_001620",
+    "ai_video4_allindia_006_001710",
+    "ai_video4_allindia_006_001740",
+    "ai_video4_allindia_006_001770",
+    "ai_video4_allindia_006_001992",
+    "ai_video5_lindan_001_000060",
+    "ai_video5_lindan_002_000030",
+    "ai_video5_lindan_002_000152",
+    "ai_video5_lindan_002_000390",
+    "ai_video5_lindan_003_000210",
+    "ai_video5_lindan_003_000300",
+    "ai_video5_lindan_003_000497",
+    "ai_video5_lindan_004_000660"
+   ],
+   "clip_ids": [
+    "night_portrait",
+    "video1_kff",
+    "video2_edwin",
+    "video3_usopen",
+    "video4_allindia",
+    "video5_lindan"
+   ],
+   "split_locations": [],
+   "detection_method": "normalised stem 'sheet'",
+   "resolution": "shared sheet image - packets are addressed by event id, not by file",
+   "detail": ""
+  },
+  {
+   "finding_id": "AL002",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_video4_allindia_001_001710",
+    "ai_video4_allindia_006_001710"
+   ],
+   "clip_ids": [
+    "video4_allindia"
+   ],
+   "split_locations": [],
+   "detection_method": "temporal window intersection",
+   "resolution": "two different players over one stretch of time - distinct incidents that share a clock, not a duplicate",
+   "detail": ""
+  },
+  {
+   "finding_id": "AL003",
+   "type": "SELECTION_HISTORY_CONTAMINATION",
+   "severity": "CRITICAL",
+   "event_ids": [
+    "ai_night_portrait_002_000002",
+    "ai_night_portrait_010_000150"
+   ],
+   "clip_ids": [
+    "night_portrait"
+   ],
+   "split_locations": [
+    "DEVELOPMENT"
+   ],
+   "detection_method": "transitive parameter provenance resolution",
+   "resolution": "the clip may be used for development and never for a frozen measurement of this lineage",
+   "detail": "measurement_harness.ambiguity_margin; measurement_harness.attribution_threshold; measurement_harness.max_gap_player_heights; measurement_harness.min_consecutive_support; racket_association.decision"
+  },
+  {
+   "finding_id": "AL004",
+   "type": "SELECTION_HISTORY_CONTAMINATION",
+   "severity": "CRITICAL",
+   "event_ids": [
+    "ai_video1_kff_005_006058",
+    "ai_video1_kff_008_006240",
+    "ai_video1_kff_012_006331",
+    "ai_video1_kff_015_006537",
+    "ai_video1_kff_015_006600",
+    "ai_video1_kff_018_006724",
+    "ai_video1_kff_019_006589",
+    "ai_video1_kff_022_006608",
+    "ai_video1_kff_022_006690"
+   ],
+   "clip_ids": [
+    "video1_kff"
+   ],
+   "split_locations": [
+    "DEVELOPMENT"
+   ],
+   "detection_method": "transitive parameter provenance resolution",
+   "resolution": "the clip may be used for development and never for a frozen measurement of this lineage",
+   "detail": "contact_detection.confounder_guard.containment_min; contact_detection.dedup.window_frames; contact_detection.max_gap_frames; contact_detection.operating_point; contact_detection.pre_frames/post_frames; contact_detection.proximity.threshold; contact_detection.trajectory.direction_change_threshold; contact_detection.trajectory.speed_change_threshold; contact_event_segmentation.max_event_duration_fra"
+  },
+  {
+   "finding_id": "AL005",
+   "type": "SELECTION_HISTORY_CONTAMINATION",
+   "severity": "CRITICAL",
+   "event_ids": [],
+   "clip_ids": [
+    "video21_amateur"
+   ],
+   "split_locations": [
+    "DEVELOPMENT"
+   ],
+   "detection_method": "transitive parameter provenance resolution",
+   "resolution": "the clip may be used for development and never for a frozen measurement of this lineage",
+   "detail": "measurement_harness.ambiguity_margin; measurement_harness.attribution_threshold; measurement_harness.max_gap_player_heights; measurement_harness.min_consecutive_support; player_racket_attribution.containment_weight; player_racket_attribution.tau_player_heights; racket_association.acceptance_threshold; racket_association.ambiguity_margin; racket_association.containment_weight; racket_association.de"
+  },
+  {
+   "finding_id": "AL006",
+   "type": "SELECTION_HISTORY_CONTAMINATION",
+   "severity": "CRITICAL",
+   "event_ids": [
+    "ai_video2_edwin_001_018412",
+    "ai_video2_edwin_002_018060",
+    "ai_video2_edwin_003_018192",
+    "ai_video2_edwin_005_019230",
+    "ai_video2_edwin_005_019402",
+    "ai_video2_edwin_007_018303",
+    "ai_video2_edwin_007_018470",
+    "ai_video2_edwin_007_018729",
+    "ai_video2_edwin_007_018989",
+    "ai_video2_edwin_008_018750",
+    "ai_video2_edwin_008_018810",
+    "ai_video2_edwin_009_018807",
+    "ai_video2_edwin_009_019333"
+   ],
+   "clip_ids": [
+    "video2_edwin"
+   ],
+   "split_locations": [
+    "DEVELOPMENT"
+   ],
+   "detection_method": "transitive parameter provenance resolution",
+   "resolution": "the clip may be used for development and never for a frozen measurement of this lineage",
+   "detail": "contact_detection.confounder_guard.containment_min; contact_detection.dedup.window_frames; contact_detection.max_gap_frames; contact_detection.operating_point; contact_detection.pre_frames/post_frames; contact_detection.proximity.threshold; contact_detection.trajectory.direction_change_threshold; contact_detection.trajectory.speed_change_threshold; contact_event_segmentation.max_event_duration_fra"
+  },
+  {
+   "finding_id": "AL007",
+   "type": "SELECTION_HISTORY_CONTAMINATION",
+   "severity": "CRITICAL",
+   "event_ids": [
+    "ai_video3_usopen_004_006330",
+    "ai_video3_usopen_004_006394",
+    "ai_video3_usopen_004_006510",
+    "ai_video3_usopen_004_006828"
+   ],
+   "clip_ids": [
+    "video3_usopen"
+   ],
+   "split_locations": [
+    "DEVELOPMENT"
+   ],
+   "detection_method": "transitive parameter provenance resolution",
+   "resolution": "the clip may be used for development and never for a frozen measurement of this lineage",
+   "detail": "contact_detection.operating_point; measurement_harness.ambiguity_margin; measurement_harness.attribution_threshold; measurement_harness.max_gap_player_heights; measurement_harness.min_consecutive_support; racket_association.decision"
+  },
+  {
+   "finding_id": "AL008",
+   "type": "SELECTION_HISTORY_CONTAMINATION",
+   "severity": "CRITICAL",
+   "event_ids": [
+    "ai_video4_allindia_001_001710",
+    "ai_video4_allindia_001_001846",
+    "ai_video4_allindia_005_001426",
+    "ai_video4_allindia_005_001500",
+    "ai_video4_allindia_005_001755",
+    "ai_video4_allindia_006_001470",
+    "ai_video4_allindia_006_001590",
+    "ai_video4_allindia_006_001620",
+    "ai_video4_allindia_006_001710",
+    "ai_video4_allindia_006_001740",
+    "ai_video4_allindia_006_001770",
+    "ai_video4_allindia_006_001992"
+   ],
+   "clip_ids": [
+    "video4_allindia"
+   ],
+   "split_locations": [
+    "DEVELOPMENT"
+   ],
+   "detection_method": "transitive parameter provenance resolution",
+   "resolution": "the clip may be used for development and never for a frozen measurement of this lineage",
+   "detail": "contact_detection.operating_point; measurement_harness.ambiguity_margin; measurement_harness.attribution_threshold; measurement_harness.max_gap_player_heights; measurement_harness.min_consecutive_support; player_racket_attribution.containment_weight; player_racket_attribution.tau_player_heights; racket_association.acceptance_threshold; racket_association.ambiguity_margin; racket_association.contai"
+  },
+  {
+   "finding_id": "AL009",
+   "type": "SELECTION_HISTORY_CONTAMINATION",
+   "severity": "CRITICAL",
+   "event_ids": [
+    "ai_video5_lindan_001_000060",
+    "ai_video5_lindan_002_000030",
+    "ai_video5_lindan_002_000152",
+    "ai_video5_lindan_002_000390",
+    "ai_video5_lindan_003_000210",
+    "ai_video5_lindan_003_000300",
+    "ai_video5_lindan_003_000497",
+    "ai_video5_lindan_004_000660"
+   ],
+   "clip_ids": [
+    "video5_lindan"
+   ],
+   "split_locations": [
+    "DEVELOPMENT"
+   ],
+   "detection_method": "transitive parameter provenance resolution",
+   "resolution": "the clip may be used for development and never for a frozen measurement of this lineage",
+   "detail": "measurement_harness.ambiguity_margin; measurement_harness.attribution_threshold; measurement_harness.max_gap_player_heights; measurement_harness.min_consecutive_support; player_racket_attribution.containment_weight; player_racket_attribution.tau_player_heights; racket_association.acceptance_threshold; racket_association.ambiguity_margin; racket_association.containment_weight; racket_association.de"
+  }
+ ],
+ "counts_by_severity": {
+  "CRITICAL": 7,
+  "MAJOR": 0,
+  "INFO": 2
+ },
+ "blocking_findings": [
+  {
+   "finding_id": "AL003",
+   "type": "SELECTION_HISTORY_CONTAMINATION",
+   "severity": "CRITICAL",
+   "event_ids": [
+    "ai_night_portrait_002_000002",
+    "ai_night_portrait_010_000150"
+   ],
+   "clip_ids": [
+    "night_portrait"
+   ],
+   "split_locations": [
+    "DEVELOPMENT"
+   ],
+   "detection_method": "transitive parameter provenance resolution",
+   "resolution": "the clip may be used for development and never for a frozen measurement of this lineage",
+   "detail": "measurement_harness.ambiguity_margin; measurement_harness.attribution_threshold; measurement_harness.max_gap_player_heights; measurement_harness.min_consecutive_support; racket_association.decision"
+  },
+  {
+   "finding_id": "AL004",
+   "type": "SELECTION_HISTORY_CONTAMINATION",
+   "severity": "CRITICAL",
+   "event_ids": [
+    "ai_video1_kff_005_006058",
+    "ai_video1_kff_008_006240",
+    "ai_video1_kff_012_006331",
+    "ai_video1_kff_015_006537",
+    "ai_video1_kff_015_006600",
+    "ai_video1_kff_018_006724",
+    "ai_video1_kff_019_006589",
+    "ai_video1_kff_022_006608",
+    "ai_video1_kff_022_006690"
+   ],
+   "clip_ids": [
+    "video1_kff"
+   ],
+   "split_locations": [
+    "DEVELOPMENT"
+   ],
+   "detection_method": "transitive parameter provenance resolution",
+   "resolution": "the clip may be used for development and never for a frozen measurement of this lineage",
+   "detail": "contact_detection.confounder_guard.containment_min; contact_detection.dedup.window_frames; contact_detection.max_gap_frames; contact_detection.operating_point; contact_detection.pre_frames/post_frames; contact_detection.proximity.threshold; contact_detection.trajectory.direction_change_threshold; contact_detection.trajectory.speed_change_threshold; contact_event_segmentation.max_event_duration_fra"
+  },
+  {
+   "finding_id": "AL005",
+   "type": "SELECTION_HISTORY_CONTAMINATION",
+   "severity": "CRITICAL",
+   "event_ids": [],
+   "clip_ids": [
+    "video21_amateur"
+   ],
+   "split_locations": [
+    "DEVELOPMENT"
+   ],
+   "detection_method": "transitive parameter provenance resolution",
+   "resolution": "the clip may be used for development and never for a frozen measurement of this lineage",
+   "detail": "measurement_harness.ambiguity_margin; measurement_harness.attribution_threshold; measurement_harness.max_gap_player_heights; measurement_harness.min_consecutive_support; player_racket_attribution.containment_weight; player_racket_attribution.tau_player_heights; racket_association.acceptance_threshold; racket_association.ambiguity_margin; racket_association.containment_weight; racket_association.de"
+  },
+  {
+   "finding_id": "AL006",
+   "type": "SELECTION_HISTORY_CONTAMINATION",
+   "severity": "CRITICAL",
+   "event_ids": [
+    "ai_video2_edwin_001_018412",
+    "ai_video2_edwin_002_018060",
+    "ai_video2_edwin_003_018192",
+    "ai_video2_edwin_005_019230",
+    "ai_video2_edwin_005_019402",
+    "ai_video2_edwin_007_018303",
+    "ai_video2_edwin_007_018470",
+    "ai_video2_edwin_007_018729",
+    "ai_video2_edwin_007_018989",
+    "ai_video2_edwin_008_018750",
+    "ai_video2_edwin_008_018810",
+    "ai_video2_edwin_009_018807",
+    "ai_video2_edwin_009_019333"
+   ],
+   "clip_ids": [
+    "video2_edwin"
+   ],
+   "split_locations": [
+    "DEVELOPMENT"
+   ],
+   "detection_method": "transitive parameter provenance resolution",
+   "resolution": "the clip may be used for development and never for a frozen measurement of this lineage",
+   "detail": "contact_detection.confounder_guard.containment_min; contact_detection.dedup.window_frames; contact_detection.max_gap_frames; contact_detection.operating_point; contact_detection.pre_frames/post_frames; contact_detection.proximity.threshold; contact_detection.trajectory.direction_change_threshold; contact_detection.trajectory.speed_change_threshold; contact_event_segmentation.max_event_duration_fra"
+  },
+  {
+   "finding_id": "AL007",
+   "type": "SELECTION_HISTORY_CONTAMINATION",
+   "severity": "CRITICAL",
+   "event_ids": [
+    "ai_video3_usopen_004_006330",
+    "ai_video3_usopen_004_006394",
+    "ai_video3_usopen_004_006510",
+    "ai_video3_usopen_004_006828"
+   ],
+   "clip_ids": [
+    "video3_usopen"
+   ],
+   "split_locations": [
+    "DEVELOPMENT"
+   ],
+   "detection_method": "transitive parameter provenance resolution",
+   "resolution": "the clip may be used for development and never for a frozen measurement of this lineage",
+   "detail": "contact_detection.operating_point; measurement_harness.ambiguity_margin; measurement_harness.attribution_threshold; measurement_harness.max_gap_player_heights; measurement_harness.min_consecutive_support; racket_association.decision"
+  },
+  {
+   "finding_id": "AL008",
+   "type": "SELECTION_HISTORY_CONTAMINATION",
+   "severity": "CRITICAL",
+   "event_ids": [
+    "ai_video4_allindia_001_001710",
+    "ai_video4_allindia_001_001846",
+    "ai_video4_allindia_005_001426",
+    "ai_video4_allindia_005_001500",
+    "ai_video4_allindia_005_001755",
+    "ai_video4_allindia_006_001470",
+    "ai_video4_allindia_006_001590",
+    "ai_video4_allindia_006_001620",
+    "ai_video4_allindia_006_001710",
+    "ai_video4_allindia_006_001740",
+    "ai_video4_allindia_006_001770",
+    "ai_video4_allindia_006_001992"
+   ],
+   "clip_ids": [
+    "video4_allindia"
+   ],
+   "split_locations": [
+    "DEVELOPMENT"
+   ],
+   "detection_method": "transitive parameter provenance resolution",
+   "resolution": "the clip may be used for development and never for a frozen measurement of this lineage",
+   "detail": "contact_detection.operating_point; measurement_harness.ambiguity_margin; measurement_harness.attribution_threshold; measurement_harness.max_gap_player_heights; measurement_harness.min_consecutive_support; player_racket_attribution.containment_weight; player_racket_attribution.tau_player_heights; racket_association.acceptance_threshold; racket_association.ambiguity_margin; racket_association.contai"
+  },
+  {
+   "finding_id": "AL009",
+   "type": "SELECTION_HISTORY_CONTAMINATION",
+   "severity": "CRITICAL",
+   "event_ids": [
+    "ai_video5_lindan_001_000060",
+    "ai_video5_lindan_002_000030",
+    "ai_video5_lindan_002_000152",
+    "ai_video5_lindan_002_000390",
+    "ai_video5_lindan_003_000210",
+    "ai_video5_lindan_003_000300",
+    "ai_video5_lindan_003_000497",
+    "ai_video5_lindan_004_000660"
+   ],
+   "clip_ids": [
+    "video5_lindan"
+   ],
+   "split_locations": [
+    "DEVELOPMENT"
+   ],
+   "detection_method": "transitive parameter provenance resolution",
+   "resolution": "the clip may be used for development and never for a frozen measurement of this lineage",
+   "detail": "measurement_harness.ambiguity_margin; measurement_harness.attribution_threshold; measurement_harness.max_gap_player_heights; measurement_harness.min_consecutive_support; player_racket_attribution.containment_weight; player_racket_attribution.tau_player_heights; racket_association.acceptance_threshold; racket_association.ambiguity_margin; racket_association.containment_weight; racket_association.de"
+  }
+ ],
+ "cross_split_findings": [],
+ "LEAKAGE_STATUS": "CONTAMINATED",
+ "duplicate_physical_incidents": 0,
+ "schema_version": "attribution_ground_truth/1",
+ "built_at_local_time": "2026-08-27 18:38:37"
+}

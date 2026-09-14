@@ -1,0 +1,11 @@
+{
+ "adjudication_version": "attribution_independent_annotation/1",
+ "adjudicator": "adj_1",
+ "events": 0,
+ "outcome_counts": {},
+ "settled": 0,
+ "adjudications": [],
+ "rule": "reviewer labels are immutable and are embedded here, so the original disagreement stays recoverable from the adjudication alone. UNRESOLVED and AMBIGUOUS events are excluded from every accuracy numerator AND denominator.",
+ "labels_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+ "built_at_local_time": "2026-08-27 22:02:31"
+}

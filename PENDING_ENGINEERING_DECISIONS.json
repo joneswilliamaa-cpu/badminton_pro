@@ -1,0 +1,68 @@
+{
+ "generated_at": "2026-09-13T20:48:12.515548+00:00",
+ "record_version": "pending_engineering_decisions/1",
+ "purpose": "Engineering decisions that block downstream work and are not domain questions. Domain questions live in BFMD_GOVERNANCE_NEXT_ACTIONS.md.",
+ "open_count": 1,
+ "actions": [
+  {
+   "action_id": "ENG-001-DUPLICATE-CONTACT-OWNERSHIP",
+   "action_title": "Decide duplicate-contact ownership and collision handling",
+   "category": "ENGINEERING_DECISION",
+   "problem_statement": "711 project contact events are each matched by more than one BFMD annotation. In 662 of them the annotations carry different source labels, and in every one of those 662 the colliding annotations are CONSECUTIVE strokes within the same rally (652 pairs and 10 triples). One project contact event therefore stands for two or three separate strokes, and one feature vector cannot carry two different stroke labels. No rule exists in this repository stating which annotation owns a project contact event, or what should happen when more than one claims it.",
+   "owner": "UNASSIGNED",
+   "owner_note": "No owner is recorded anywhere in this repository for contact-event ownership or collision handling. No person, team or reviewer was invented to fill the field.",
+   "required_decision": "Choose and authorise a duplicate-contact policy, and declare an ownership rule for project contact events. Seven options are evaluated in DUPLICATE_CONTACT_ENGINEERING_DECISION.md; none is applied.",
+   "decision_owner_recommended": "the owner of the contact-detection and matching layer",
+   "required_approvers": [
+    "contact-detection / matching layer owner (engineering)",
+    "registered badminton domain reviewer - required only if the chosen option assigns, merges or adjudicates labels"
+   ],
+   "affected_artefacts": [
+    "BFMD_STROKE_CLASSIFICATION_CANDIDATES.jsonl",
+    "BFMD_STROKE_CLASSIFICATION_READINESS.json",
+    "BFMD_STROKE_LABEL_COUNTS.json",
+    "BFMD_STROKE_LABEL_COUNTS.csv",
+    "DUPLICATE_CONTACT_COLLISION_GROUPS.json",
+    "DUPLICATE_LABEL_PAIR_COUNTS.json"
+   ],
+   "blocking_status": "BLOCKING",
+   "blocks": [
+    "any training-label export",
+    "any stroke-classifier training",
+    "leakage_checks_passed becoming true"
+   ],
+   "dependencies": [
+    "none for the engineering decision itself",
+    "a registered badminton domain reviewer, only for options that adjudicate labels"
+   ],
+   "not_a_dependency_of": "This is independent of the governance blockers. Resolving it does not unblock training, and resolving governance does not resolve this.",
+   "acceptance_criteria": [
+    "A written policy names which annotation owns a project contact event when more than one matches.",
+    "The policy states what happens to the other annotation(s): rejected, retained as a separate record, or referred for adjudication.",
+    "The policy is applied deterministically and produces the same result on the same inputs.",
+    "No contradictory-label row can reach a training export under the policy.",
+    "Regression tests cover the chosen behaviour, including the case where a collision is correctly rejected.",
+    "The effect on the 4,158 matched correspondences is measured and published BEFORE the policy is adopted, not after.",
+    "If the policy assigns any label, a registered badminton domain reviewer has approved that assignment."
+   ],
+   "created_at": "2026-09-13T20:48:12.515548+00:00",
+   "created_by_phase": 24,
+   "source_evidence": {
+    "investigation": "DUPLICATE_CONTACT_COLLISION_INVESTIGATION.md",
+    "groups": "DUPLICATE_CONTACT_COLLISION_GROUPS.json",
+    "pairs": "DUPLICATE_LABEL_PAIR_COUNTS.json",
+    "origin_phase": 23,
+    "origin_artefact": "BFMD_STROKE_CLASSIFICATION_READINESS.json",
+    "collision_groups": 711,
+    "contradictory_groups": 662,
+    "involved_rows": 1433,
+    "top_pair": "block + smash",
+    "consecutive_stroke_share": "662 of 662"
+   },
+   "resolution_status": "UNRESOLVED",
+   "resolved_at": null,
+   "resolved_by": null,
+   "chosen_option": null
+  }
+ ]
+}

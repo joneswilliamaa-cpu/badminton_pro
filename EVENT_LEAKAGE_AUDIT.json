@@ -1,0 +1,8 @@
+{
+  "audit_version": "ground_truth_workflow/1",
+  "events_examined": 0,
+  "events_crossing_splits": "NOT_MEASURED",
+  "state": "NOT_MEASURED",
+  "reason": "no split was built and no annotated events exist, so no event could cross a boundary. This is not a pass.",
+  "rule": "no physical event may appear in two splits, and no session may cross a split where session-level correlation exists."
+}

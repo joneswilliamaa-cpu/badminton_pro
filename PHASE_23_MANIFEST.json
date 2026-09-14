@@ -1,0 +1,118 @@
+{
+ "phase": 23,
+ "purpose": "BFMD stroke classification data verification",
+ "status": "COMPLETE",
+ "bfmd_data_reused": true,
+ "new_dataset_downloaded": false,
+ "production_pipeline_modified": false,
+ "production_corpus_modified": false,
+ "training_run": false,
+ "fit_calls": 0,
+ "synthetic_data_used": false,
+ "source_labels_verified": 12,
+ "production_features_verified": 19,
+ "correspondence_verified": 4158,
+ "leakage_checks_passed": false,
+ "governance_state_preserved": true,
+ "training_eligibility_preserved": true,
+ "generated_at": "2026-09-13T20:27:20.413893+00:00",
+ "audit_id": "BFMD_STROKE_CLASSIFICATION_DATA_AUDIT/1",
+ "STROKE_CLASSIFICATION_DATA_VERIFIED": true,
+ "STROKE_CLASSIFIER_TRAINING_APPROVED": false,
+ "TRAINING_ELIGIBLE": 0,
+ "FIT_CALLS": 0,
+ "TEST_PARTITION_READS": 0,
+ "GOVERNANCE_REVIEW_REQUIRED": true,
+ "READINESS_THRESHOLD": "NOT_DEFINED",
+ "DEFENCE": "NOT_ESTABLISHED",
+ "governance": {
+  "LABEL_MAPPING_APPROVED": "BLOCKED",
+  "GOVERNANCE_PERMITS_TRAINING": "BLOCKED",
+  "TRAINING_ELIGIBLE": 0,
+  "FIT_CALLS": 0,
+  "TEST_PARTITION_READS": 0,
+  "DEFENCE": "NOT_ESTABLISHED",
+  "human_ground_truth_gates": {
+   "HUMAN_ANNOTATED": "BLOCKED",
+   "DEFINITIONS_APPROVED": "BLOCKED",
+   "DOMAIN_QUESTIONS_RESOLVED": "BLOCKED",
+   "GROUND_TRUTH_APPROVED": "BLOCKED",
+   "EVALUATION_POLICY_APPROVED": "BLOCKED"
+  },
+  "all_five_human_gates_blocked": true,
+  "all_ten_governance_gates": {
+   "HUMAN_ANNOTATED": "BLOCKED",
+   "DEFINITIONS_APPROVED": "BLOCKED",
+   "DOMAIN_QUESTIONS_RESOLVED": "BLOCKED",
+   "INTER_RATER_POLICY_APPROVED": "BLOCKED",
+   "GROUND_TRUTH_APPROVED": "BLOCKED",
+   "FEATURE_SCHEMA_COMPATIBLE": "PASS",
+   "FEATURE_VECTOR_IMMUTABLE": "NOT_CHECKED",
+   "PROVENANCE_COMPLETE": "NOT_CHECKED",
+   "SPLIT_ISOLATION_VERIFIED": "PASS",
+   "EVALUATION_POLICY_APPROVED": "BLOCKED"
+  },
+  "statements": [
+   "BFMD annotations are EXTERNAL SOURCE ANNOTATIONS.",
+   "They are NOT automatically project ground truth.",
+   "A registered badminton domain reviewer is still required.",
+   "Per-label mapping approval is still required.",
+   "DEFENCE must NOT be inferred from BLOCK, PUSH, PRESS, NET_KILL or any related label."
+  ]
+ },
+ "leakage_checks": {
+  "no_source_video_in_multiple_partitions": "PASS",
+  "no_rally_in_multiple_splits": "PASS",
+  "no_source_annotation_matched_to_a_different_video": "PASS",
+  "no_feature_record_reused_across_conflicting_labels": "BLOCKED",
+  "no_duplicate_candidate_ids": "PASS",
+  "no_output_collision": "PASS",
+  "no_duplicate_event_frames": "PASS",
+  "no_project_corpus_leakage": "PASS",
+  "project_corpus_file_count_at_baseline": "PASS",
+  "dataset_fingerprint_unchanged": "PASS",
+  "immutable_purge_count_is_491": "PASS",
+  "no_missing_provenance_on_a_candidate": "PASS"
+ },
+ "event_collision_audit": {
+  "production_events_matched_by_more_than_one_bfmd_shot": 711,
+  "of_those_all_shots_share_one_label": 49,
+  "of_those_shots_carry_DIFFERENT_labels": 662,
+  "candidate_rows_involved": 1433,
+  "collision_size_distribution": {
+   "2": 700,
+   "3": 11
+  },
+  "top_conflicting_label_pairs": {
+   "block + smash": 249,
+   "drive + smash": 69,
+   "net_shot + serve": 33,
+   "block + drive": 32,
+   "drive + press": 26,
+   "drive + drop": 23,
+   "drive + push": 19,
+   "drop + net_shot": 18,
+   "lift + smash": 12,
+   "drive + net_shot": 12,
+   "lift + serve": 12,
+   "drop + push": 11
+  },
+  "what_it_means": "The project's contact detector produced ONE event where BFMD annotated two separate shots within the 15-frame matching window. The commonest pair is smash + block, which is the physically expected case: a smash and the block that returns it fall inside the window and collapse onto one detected event.",
+  "why_it_matters": "A single feature vector cannot carry two different stroke labels. Every row involved is marked INELIGIBLE_DUPLICATE and excluded from ELIGIBLE_FOR_REVIEW; none is silently resolved, dropped or assigned a label.",
+  "not_repaired_here": "No tie-break was applied and no collision was resolved. Choosing which of two annotations owns a detected contact is a matching-behaviour decision, and this phase is forbidden from changing matching or tie-break behaviour."
+ },
+ "readiness_state_counts": {
+  "READY_FOR_HUMAN_REVIEW": 6,
+  "MAPPING_NOT_APPROVED": 6
+ },
+ "deliverables": [
+  "BFMD_STROKE_CLASSIFICATION_DATA_AUDIT.md",
+  "BFMD_STROKE_LABEL_COUNTS.json",
+  "BFMD_STROKE_LABEL_COUNTS.csv",
+  "BFMD_STROKE_CLASSIFICATION_CANDIDATES.jsonl",
+  "BFMD_STROKE_CLASSIFICATION_READINESS.json",
+  "PHASE_23_MANIFEST.json"
+ ],
+ "closing_audit_artefacts_overwritten": [],
+ "investigation_code_location": "Temporary session scratchpad outside the repository; read-only, not imported by any production module."
+}

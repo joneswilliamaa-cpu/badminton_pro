@@ -1,0 +1,293 @@
+{
+ "audit_version": "contact_promotion_policy/1",
+ "evaluation_unit": "PHYSICAL_EVENT_GROUP",
+ "evaluation_unit_note": "66 review packets correspond to 45 physical incidents. A packet-level count over-states the evidence by 46.7% and a packet-level interval is several times too narrow, so every quantity here is per event group.",
+ "physical_event_groups": 45,
+ "packets": 66,
+ "packets_per_event_group_distribution": {
+  "1": 30,
+  "2": 10,
+  "3": 4,
+  "4": 1
+ },
+ "event_groups_with_more_than_one_packet": 15,
+ "duplicate_event_groups": [
+  "eg_video1_kff_00006025",
+  "eg_video1_kff_00006234",
+  "eg_video1_kff_00006354",
+  "eg_video1_kff_00006415",
+  "eg_video1_kff_00006622",
+  "eg_video2_edwin_00018262",
+  "eg_video2_edwin_00018375",
+  "eg_video2_edwin_00018418",
+  "eg_video4_allindia_00001314",
+  "eg_video4_allindia_00001423",
+  "eg_video4_allindia_00001481",
+  "eg_video4_allindia_00001576",
+  "eg_video5_lindan_00000084",
+  "eg_video5_lindan_00000132",
+  "eg_video5_lindan_00000212"
+ ],
+ "mixed_stratum_event_groups": 15,
+ "mixed_stratum_note": "a mixed-stratum group holds the SAME physical incident as both a model hit and a model miss. Scored per packet it would count as both, which is why scoring is per event group.",
+ "temporal_overlap_between_event_groups": {
+  "span_frames_used": 13,
+  "span_source": "the grouping artefact's own max_event_span_frames, so this check cannot disagree with the grouping it audits",
+  "adjacent_group_pairs_within_span": 0,
+  "pairs": [],
+  "interpretation": "a pair within the span means two DISTINCT groups sit close enough to be one incident, so the grouping may have under-merged and the two groups are not independent samples."
+ },
+ "label_counts_by_event": {
+  "CONTACT": 0,
+  "NO_CONTACT": 0,
+  "UNCERTAIN": 0,
+  "UNRESOLVED_CONFLICTING_LABELS": 0
+ },
+ "settled_labels_by_packet": 0,
+ "labelled_event_groups": 0,
+ "unlabelled_event_groups": 45,
+ "clips": [
+  "night_portrait",
+  "video1_kff",
+  "video2_edwin",
+  "video3_usopen",
+  "video4_allindia",
+  "video5_lindan"
+ ],
+ "clip_count": 6,
+ "per_clip": {
+  "night_portrait": {
+   "events": 1,
+   "CONTACT": 0,
+   "NO_CONTACT": 0,
+   "UNCERTAIN": 0,
+   "UNLABELLED": 1
+  },
+  "video1_kff": {
+   "events": 8,
+   "CONTACT": 0,
+   "NO_CONTACT": 0,
+   "UNCERTAIN": 0,
+   "UNLABELLED": 8
+  },
+  "video2_edwin": {
+   "events": 12,
+   "CONTACT": 0,
+   "NO_CONTACT": 0,
+   "UNCERTAIN": 0,
+   "UNLABELLED": 12
+  },
+  "video3_usopen": {
+   "events": 1,
+   "CONTACT": 0,
+   "NO_CONTACT": 0,
+   "UNCERTAIN": 0,
+   "UNLABELLED": 1
+  },
+  "video4_allindia": {
+   "events": 10,
+   "CONTACT": 0,
+   "NO_CONTACT": 0,
+   "UNCERTAIN": 0,
+   "UNLABELLED": 10
+  },
+  "video5_lindan": {
+   "events": 13,
+   "CONTACT": 0,
+   "NO_CONTACT": 0,
+   "UNCERTAIN": 0,
+   "UNLABELLED": 13
+  }
+ },
+ "positive_event_share_by_clip": {},
+ "max_fraction_of_positives_from_one_clip": null,
+ "negative_events_present_in_clips": [],
+ "reviewers": {
+  "registered": [],
+  "registered_count": 0,
+  "independent_reviewers_with_annotations": 0,
+  "rounds": {
+   "annotation_round_1": {
+    "directory_exists": false,
+    "reviewer_documents": [],
+    "reviewer_count": 0
+   },
+   "annotation_round_2": {
+    "directory_exists": false,
+    "reviewer_documents": [],
+    "reviewer_count": 0
+   }
+  },
+  "at_least_two_independent_reviewers": false
+ },
+ "agreement": {
+  "MULTI_REVIEWER_AGREEMENT": "NOT_MEASURED",
+  "statistic": "Cohen's kappa",
+  "available": false
+ },
+ "adjudication": {
+  "ADJUDICATION": "NOT_APPLICABLE",
+  "adjudicated": 0,
+  "originals_immutable": true,
+  "available": false
+ },
+ "label_provenance": {
+  "rule": "a settled label is an adjudicated label, else a label BOTH independent reviewers gave. Never a single reviewer's opinion and never a default.",
+  "sources_present": {
+   "annotation_round_1": 0,
+   "annotation_round_2": 0,
+   "adjudications": 0
+  },
+  "labels_invented_by_this_workflow": 0,
+  "agreement_fabricated_by_this_workflow": false
+ },
+ "cross_split_leakage": {
+  "event_leakage": 0,
+  "clip_leakage": 0,
+  "leakage_free": true,
+  "clip_disjoint": true
+ },
+ "split_provenance": {
+  "frozen_test_clips": [
+   "video1_kff",
+   "video2_edwin"
+  ],
+  "development_clips": [
+   "night_portrait",
+   "video3_usopen",
+   "video4_allindia",
+   "video5_lindan"
+  ],
+  "selection_clips": [
+   "video1_kff",
+   "video2_edwin"
+  ],
+  "validation_clips": [
+   "video3_usopen",
+   "video4_allindia"
+  ],
+  "upstream_declared_frozen_clips": [
+   "night_portrait",
+   "video21_amateur",
+   "video5_lindan"
+  ],
+  "contaminated_frozen_clips": [
+   "video1_kff",
+   "video2_edwin"
+  ],
+  "validation_clips_inside_the_frozen_test": [],
+  "upstream_parameters_fitted_on_selection_clips": [
+   "confounder_guard.containment_min",
+   "confounder_guard.max_relative_motion_norm",
+   "dedup.max_group_frames",
+   "dedup.window_frames",
+   "max_gap_frames",
+   "pre_frames/post_frames",
+   "proximity.threshold",
+   "trajectory.direction_change_threshold",
+   "trajectory.speed_change_threshold"
+  ],
+  "segmentation_parameters_inheriting_those_numbers": [
+   "max_event_duration_frames",
+   "max_gap_frames",
+   "reset_gap_frames"
+  ],
+  "frozen_split_free_of_selection_history": false,
+  "verdict_note": "THE FROZEN TEST IS CONTAMINATED BY SELECTION HISTORY. The frozen clips ['video1_kff', 'video2_edwin'] are exactly the clips on which the contact-detection operating point was SELECTED (['video1_kff', 'video2_edwin']). Every calibrated threshold in that layer - ['confounder_guard.containment_min', 'confounder_guard.max_relative_motion_norm', 'dedup.max_group_frames', 'dedup.window_frames', 'max_gap_frames', 'pre_frames/post_frames', 'proximity.threshold', 'trajectory.direction_change_threshold', 'trajectory.speed_change_threshold'] - was fitted on them, and the segmentation layer's spans ['max_event_duration_frames', 'max_gap_frames', 'reset_gap_frames'] are derived from those same numbers. Opening this frozen test would measure the operating point on its own fitting data, so the result would be optimistically biased and would not be a held-out measurement.",
+  "second_split_definition_on_disk": {
+   "artefact": "outputs/contact_detection/keys/packet_key.json",
+   "clip_to_split": {
+    "video5_lindan": [
+     "frozen_test"
+    ],
+    "video2_edwin": [
+     "development"
+    ],
+    "video1_kff": [
+     "development"
+    ],
+    "video4_allindia": [
+     "validation"
+    ],
+    "video3_usopen": [
+     "validation"
+    ],
+    "night_portrait": [
+     "frozen_test"
+    ]
+   },
+   "packets_where_the_two_definitions_disagree": 66,
+   "why_it_matters": "two split definitions for one corpus are two different held-out sets. Exactly one may be pinned by the lock, and the pinned one must be the one free of selection history."
+  },
+  "clips_eligible_for_a_frozen_test": [
+   "night_portrait",
+   "video5_lindan"
+  ],
+  "eligible_clip_count": 2,
+  "eligibility_rule": "a clip may serve in the frozen test only if it was used neither to select nor to validate any calibrated parameter of the layers under evaluation."
+ },
+ "annotation_protocol": {
+  "artefact": "outputs/contact_ground_truth/annotation_protocol.json",
+  "exists": false,
+  "temporal_precision_frames": null,
+  "why_it_gates_the_timing_dimension": "the matching tolerance that separates a true positive from a false positive must dominate the annotation's own temporal precision. Without a declared precision, any tolerance chosen could be tighter than the annotation, and the resulting timing figure would describe the annotation rather than the model."
+ },
+ "prerequisites": [
+  {
+   "prerequisite": "settled_labels_present",
+   "requirement": "at least one settled ground-truth label, because a policy whose thresholds are compared against nothing cannot be validated",
+   "satisfied": false,
+   "measured": 0,
+   "note": ""
+  },
+  {
+   "prerequisite": "independent_reviewers",
+   "requirement": "at least two independent human reviewers, because a single opinion is not ground truth and agreement is otherwise unmeasurable",
+   "satisfied": false,
+   "measured": 0,
+   "note": "registry holds 0 registered reviewer(s); an empty registry structurally blocks an automated process from writing labels, which is why it is empty"
+  },
+  {
+   "prerequisite": "annotation_protocol_declares_its_own_precision",
+   "requirement": "the annotation protocol must state the temporal precision it supports, because the event matching tolerance must dominate the annotation's own precision. A tolerance tighter than the annotation measures the annotation, not the model",
+   "satisfied": false,
+   "measured": {
+    "artefact": "outputs/contact_ground_truth/annotation_protocol.json",
+    "exists": false,
+    "temporal_precision_frames": null
+   },
+   "note": "no annotation protocol declares the temporal precision it supports, so the event matching tolerance cannot be set to a value guaranteed to dominate it. A tolerance tighter than the annotation measures the annotation, not the model."
+  },
+  {
+   "prerequisite": "frozen_split_free_of_selection_history",
+   "requirement": "no clip in the frozen test may have been used to select any calibrated parameter of the layers under evaluation, or the frozen test measures the operating point on its own fitting data",
+   "satisfied": false,
+   "measured": {
+    "frozen_test_clips": [
+     "video1_kff",
+     "video2_edwin"
+    ],
+    "clips_used_to_select_parameters": [
+     "video1_kff",
+     "video2_edwin"
+    ],
+    "contaminated_frozen_clips": [
+     "video1_kff",
+     "video2_edwin"
+    ]
+   },
+   "note": "THE FROZEN TEST IS CONTAMINATED BY SELECTION HISTORY. The frozen clips ['video1_kff', 'video2_edwin'] are exactly the clips on which the contact-detection operating point was SELECTED (['video1_kff', 'video2_edwin']). Every calibrated threshold in that layer - ['confounder_guard.containment_min', 'confounder_guard.max_relative_motion_norm', 'dedup.max_group_frames', 'dedup.window_frames', 'max_gap_frames', 'pre_frames/post_frames', 'proximity.threshold', 'trajectory.direction_change_threshold', 'trajectory.speed_change_threshold'] - was fitted on them, and the segmentation layer's spans ['max_event_duration_frames', 'max_gap_frames', 'reset_gap_frames'] are derived from those same numbers. Opening this frozen test would measure the operating point on its own fitting data, so the result would be optimistically biased and would not be a held-out measurement."
+  }
+ ],
+ "unsatisfied_prerequisites": [
+  "settled_labels_present",
+  "independent_reviewers",
+  "annotation_protocol_declares_its_own_precision",
+  "frozen_split_free_of_selection_history"
+ ],
+ "LABEL_EVIDENCE": "INSUFFICIENT",
+ "POLICY_STATE": "REFUSED_INSUFFICIENT_EVIDENCE",
+ "policy_derivation_permitted": false,
+ "refusal_rule": "when the available evidence cannot support a valid policy the correct result is REFUSED_INSUFFICIENT_EVIDENCE. Inventing thresholds to continue would produce a policy whose only property is that it can be written down.",
+ "audited_at_local_time": "2026-08-27 10:23:52"
+}

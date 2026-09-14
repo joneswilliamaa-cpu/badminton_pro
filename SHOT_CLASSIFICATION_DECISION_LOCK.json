@@ -1,0 +1,60 @@
+{
+  "lock_version": "shot_classification_decision_lock/1",
+  "decision": "READY_FOR_MEASUREMENT",
+  "production": "DO_NOT_SHIP_ENABLED",
+  "promotion": "REFUSED",
+  "locked_configuration": {
+    "enabled": false,
+    "mode": "experimental",
+    "action": "observe",
+    "research_harness": false,
+    "model_version": null,
+    "label_set_version": null,
+    "decision_policy_version": null,
+    "confidence_thresholds": null,
+    "required_feature_policy": null,
+    "provenance_digest": null,
+    "inference_contract": "CONTACT_ANCHORED"
+  },
+  "taxonomy_digest": "3216b2ee3367e17b37efbcb4e81ee54cec456fe43dc469af894fb2dbc804a513",
+  "model_contract_digest": "76d5f5ea97c4a5f08761e73d4dcb799442b40c3c9de874476c2c7412c35fe4f8",
+  "frozen_access_count": 0,
+  "frozen_split_exists": false,
+  "enablement_paths_refused": [
+    {
+      "attempt": "mode: production",
+      "refused": true
+    },
+    {
+      "attempt": "action: emit",
+      "refused": true
+    },
+    {
+      "attempt": "enabled without harness",
+      "refused": true
+    },
+    {
+      "attempt": "enabled + production",
+      "refused": true
+    },
+    {
+      "attempt": "enabled + emit",
+      "refused": true
+    },
+    {
+      "attempt": "anchored contract enabled",
+      "refused": true
+    }
+  ],
+  "all_enablement_attempts_refused": true,
+  "upstream_layers_enabled_by_this_task": [],
+  "shuttle_threshold": 0.55,
+  "shuttle_threshold_unchanged": true,
+  "detector_checkpoints_modified": 0,
+  "existing_tests_modified": 0,
+  "tests": {
+    "modules": 30,
+    "passed": 1476,
+    "failed": 0
+  }
+}

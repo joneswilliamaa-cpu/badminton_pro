@@ -1,0 +1,29 @@
+{
+  "domains": {
+    "contact": {
+      "state": "NOT_MEASURED",
+      "reviewers": 0,
+      "reason": "agreement needs two independent reviewers over the same material; there are none",
+      "not_model_accuracy": "inter-reviewer agreement measures how well two people agree about what is in the footage. It is not, and never becomes, a measure of how often the model is right."
+    },
+    "rally": {
+      "state": "NOT_MEASURED",
+      "reviewers": 0,
+      "reason": "agreement needs two independent reviewers over the same material; there are none",
+      "not_model_accuracy": "inter-reviewer agreement measures how well two people agree about what is in the footage. It is not, and never becomes, a measure of how often the model is right."
+    },
+    "attribution": {
+      "state": "NOT_MEASURED",
+      "reviewers": 0,
+      "reason": "agreement needs two independent reviewers over the same material; there are none",
+      "not_model_accuracy": "inter-reviewer agreement measures how well two people agree about what is in the footage. It is not, and never becomes, a measure of how often the model is right."
+    },
+    "shot": {
+      "state": "NOT_MEASURED",
+      "reviewers": 0,
+      "reason": "agreement needs two independent reviewers over the same material; there are none",
+      "not_model_accuracy": "inter-reviewer agreement measures how well two people agree about what is in the footage. It is not, and never becomes, a measure of how often the model is right."
+    }
+  },
+  "overall": "NOT_MEASURED"
+}

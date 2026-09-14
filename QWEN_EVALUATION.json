@@ -1,0 +1,122 @@
+{
+  "verification": {
+    "registry_version": "qwen_model_registry/1",
+    "declared_model": "Qwen2.5-1.5B",
+    "declared_repo": "Qwen/Qwen2.5-1.5B",
+    "substitute_used": false,
+    "forbidden_substitutes": [
+      "Qwen3-VL-8B-Instruct",
+      "Qwen2.5-1.5B-Instruct",
+      "Qwen2.5-7B",
+      "Qwen2-1.5B",
+      "Qwen2.5-0.5B",
+      "Qwen2.5-3B"
+    ],
+    "network_used": false,
+    "checks": {
+      "files": {
+        "weights": [
+          "model.safetensors"
+        ],
+        "tokenizer": [
+          "merges.txt",
+          "tokenizer.json",
+          "vocab.json"
+        ],
+        "has_config": true,
+        "has_generation_config": true,
+        "ok": true
+      },
+      "configuration": {
+        "present": true,
+        "ok": true
+      },
+      "architecture": {
+        "expected": {
+          "architectures": [
+            "Qwen2ForCausalLM"
+          ],
+          "model_type": "qwen2",
+          "hidden_size": 1536,
+          "num_hidden_layers": 28,
+          "num_attention_heads": 12,
+          "vocab_size": 151936
+        },
+        "observed": {
+          "architectures": [
+            "Qwen2ForCausalLM"
+          ],
+          "model_type": "qwen2",
+          "hidden_size": 1536,
+          "num_hidden_layers": 28,
+          "num_attention_heads": 12,
+          "vocab_size": 151936
+        },
+        "mismatches": {},
+        "ok": true
+      },
+      "tokenizer": {
+        "files": [
+          "merges.txt",
+          "tokenizer.json",
+          "vocab.json"
+        ],
+        "vocab_size": 151643,
+        "loads": true,
+        "ok": true
+      },
+      "digest": {
+        "weight_file": "model.safetensors",
+        "weight_sha256_32": "a961db72e75d52b18e6b0c9d379e51a2",
+        "weight_bytes": 3087467144,
+        "config_sha256_32": "0e8c8aa86468aba09c9d32157ff4bc23",
+        "kind": "CONTENT_HASH",
+        "ok": true
+      },
+      "parameter_count": {
+        "expected": 1543714304,
+        "observed": 1543714304,
+        "delta": 0,
+        "ok": true
+      }
+    },
+    "resolved_path": "C:\\Users\\Welcome\\.cache\\huggingface\\hub\\models--Qwen--Qwen2.5-1.5B\\snapshots\\8faed761d45a263340a0528343f099c05c9a4323",
+    "resolved_path_kind": "LOCAL_CACHE",
+    "files": [
+      "config.json",
+      "generation_config.json",
+      "merges.txt",
+      "model.safetensors",
+      "tokenizer.json",
+      "vocab.json"
+    ],
+    "present": true,
+    "failed_checks": [],
+    "verified": true,
+    "state": "VERIFIED"
+  },
+  "generation_lock": {
+    "lock_version": "qwen_generation_lock/1",
+    "model": "Qwen2.5-1.5B",
+    "parameters": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_new_tokens": 512,
+      "repetition_penalty": 1.0,
+      "timeout_seconds": 60.0,
+      "seed": 0,
+      "context_window": 32768
+    },
+    "tuned_on": "DECLARED_NOT_TUNED",
+    "authority": null,
+    "problems": [],
+    "locked": true,
+    "locked_at": "2026-08-29T05:29:26Z",
+    "config_digest": "69b4f73a3c1ec8317a06015ac4b0976e",
+    "note": "DECLARED_NOT_TUNED means these values were set to make execution deterministic and were never selected by comparing outputs. That is an honest provenance, not a substitute for evaluation: it means the settings are untested, not that they are good."
+  },
+  "evaluated_on": "DEVELOPMENT_FIXTURE",
+  "frozen_tuning": "NONE - no generation parameter was selected against frozen data",
+  "accuracy": "NOT_MEASURED",
+  "accuracy_reason": "there is no question-answer ground truth for this layer. Grounding and refusal are measured below; correctness of supported statements is not."
+}

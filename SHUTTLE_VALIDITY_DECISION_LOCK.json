@@ -1,0 +1,442 @@
+{
+ "locked": true,
+ "locked_before_frozen_test_was_read": true,
+ "component": "SHUTTLE_VALIDITY_CONFOUNDER_GATE",
+ "policy_version": "shuttle_validity/1",
+ "selection_split": "development (video2_edwin) ONLY",
+ "frozen_test_never_used_for_selection": true,
+ "validation_split_had_zero_labels": true,
+ "why_that_matters": "the brief requires thresholds to be selected on development/validation data. The validation split of this corpus carries 40 sampled but ZERO labelled episodes, so selection used development alone. That is a real weakness of this task and is reported as one; it is NOT resolved by relabelling development as validation, and it is NOT resolved by opening the frozen test.",
+ "chosen_arm": "E_geometry_plus_motion",
+ "arm_selection": {
+  "rule": "apply ADMISSIBILITY first, then rank admissible arms by development confounder rejections, tie-broken by fewest falsely rejected real shuttles",
+  "why_admissibility_comes_first": "the best-scoring arm on development (F, geometry + appearance: 6/8 confounders rejected, 11/11 real shuttles kept) is excluded, because its evidence was shown - without opening the frozen test - to be a property of one venue's lighting rather than of racket heads. Ranking by score first and sanity-checking afterwards is how an artefact gets promoted.",
+  "admissibility": {
+   "declared_before_the_frozen_test_was_read": true,
+   "criteria": [
+    "the signal must be about the SHUTTLE-versus-RACKET question, not about some other property that happens to correlate inside one incident",
+    "the signal's scale must transfer off the clip it was fitted on",
+    "the signal must not be flagged REJECTED_AS_SPURIOUS by the STEP 4 audit",
+    "the signal must show discriminative power beyond the detector's own score"
+   ],
+   "relative_motion_admissible": true,
+   "relative_motion_why": "it is a stated mechanism about the shuttle's position relative to the same racket, it is scale-normalised by the racket diagonal so it carries no absolute pixel units, and it is a DIFFERENT quantity from the previously rejected global displacement filter",
+   "geometry_admissible": true,
+   "geometry_why": "it scopes the question and never rejects on its own; measured identical between the classes, which is why it cannot decide",
+   "confidence_admissible": false,
+   "confidence_why": "AUC 0.6549 with 85% range overlap, and corpus-wide dynamic range of only 0.551-0.689. Ablation A confirms it: 0/8 confounders rejected while losing 9 of 11 real shuttles.",
+   "appearance_admissible": false,
+   "appearance_why": "transform transfer audit verdict 'TRANSFORM_DOES_NOT_TRANSFER': the development-selected statistic is 'mean_value' with development AUC 0.2386 (i.e. pointing the OPPOSITE way to the stated hypothesis - darker crops are called racket-like), and 0.3636 of crops on the worst other split fall outside the range it was scaled on. A threshold on it would decide by venue lighting.",
+   "racket_motion_admissible": false,
+   "racket_motion_why": "REJECTED_AS_SPURIOUS",
+   "racket_motion_detail": [
+    "it measures the RACKET's motion, not anything about the shuttle, so the rule it implies is 'reject a shuttle whenever the nearby racket is stationary'",
+    "all 8 labelled RACKET_CONFOUNDERs come from ONE incident in which the racket is held still beside a player's head, so the separation is a property of that incident and not of the class",
+    "the separating boundary is 1.58 px at a 640 px working resolution - sub-pixel, i.e. below the detector's own box jitter",
+    "the nearest real shuttle sits only 0.21 px away from the nearest confounder, so the margin is noise"
+   ]
+  },
+  "ranking": [
+   {
+    "arm": "E_geometry_plus_motion",
+    "admissible": true,
+    "excluded_because": [],
+    "confounder_rejected": 4,
+    "n_racket_confounder": 8,
+    "real_kept": 10,
+    "n_real_shuttle": 11,
+    "real_falsely_rejected": 0,
+    "ambiguous_rate": 0.2
+   },
+   {
+    "arm": "C_relative_motion_only",
+    "admissible": true,
+    "excluded_because": [],
+    "confounder_rejected": 4,
+    "n_racket_confounder": 8,
+    "real_kept": 7,
+    "n_real_shuttle": 11,
+    "real_falsely_rejected": 0,
+    "ambiguous_rate": 0.35
+   },
+   {
+    "arm": "B_geometry_only",
+    "admissible": true,
+    "excluded_because": [],
+    "confounder_rejected": 0,
+    "n_racket_confounder": 8,
+    "real_kept": 9,
+    "n_real_shuttle": 11,
+    "real_falsely_rejected": 0,
+    "ambiguous_rate": 0.5
+   },
+   {
+    "arm": "D_appearance_only",
+    "admissible": false,
+    "excluded_because": [
+     "uses appearance, which failed the transform transfer audit"
+    ],
+    "confounder_rejected": 6,
+    "n_racket_confounder": 8,
+    "real_kept": 11,
+    "n_real_shuttle": 11,
+    "real_falsely_rejected": 0,
+    "ambiguous_rate": 0.0
+   },
+   {
+    "arm": "F_geometry_plus_appearance",
+    "admissible": false,
+    "excluded_because": [
+     "uses appearance, which failed the transform transfer audit"
+    ],
+    "confounder_rejected": 6,
+    "n_racket_confounder": 8,
+    "real_kept": 11,
+    "n_real_shuttle": 11,
+    "real_falsely_rejected": 0,
+    "ambiguous_rate": 0.0
+   },
+   {
+    "arm": "G_motion_plus_appearance",
+    "admissible": false,
+    "excluded_because": [
+     "uses appearance, which failed the transform transfer audit"
+    ],
+    "confounder_rejected": 6,
+    "n_racket_confounder": 8,
+    "real_kept": 11,
+    "n_real_shuttle": 11,
+    "real_falsely_rejected": 0,
+    "ambiguous_rate": 0.0
+   }
+  ]
+ },
+ "selection_rule": {
+  "objective": "maximise RACKET_CONFOUNDER rejections on development",
+  "tie_breaks": [
+   "fewest falsely rejected REAL_SHUTTLE",
+   "most conservative (highest) attachment threshold",
+   "largest ambiguity margin"
+  ],
+  "threshold_candidates": "midpoints between adjacent observed scores",
+  "why_highest_threshold_on_a_tie": "every threshold that rejects the same number of confounders is equally good on development, and the highest one rejects the fewest real shuttles anywhere else. With one real-shuttle score in scope on development, the conservative tie-break is doing most of the work here and that is stated rather than hidden."
+ },
+ "selected_config": {
+  "enabled": true,
+  "mode": "production",
+  "action": "gate",
+  "policy_version": "shuttle_validity/1",
+  "overlap_threshold": 0.999,
+  "attached_threshold": 0.9697,
+  "ambiguity_margin": 0.01,
+  "use_geometry": true,
+  "use_relative_motion": true,
+  "use_confidence": false,
+  "use_appearance": false,
+  "no_evidence_status": "AMBIGUOUS",
+  "history_frames": 4
+ },
+ "development_result": {
+  "real_kept": 10,
+  "real_ambiguous": 1,
+  "real_not_evaluated": 0,
+  "real_falsely_rejected": 0,
+  "confounder_rejected": 4,
+  "confounder_ambiguous": 3,
+  "confounder_not_evaluated": 0,
+  "confounder_falsely_accepted": 1,
+  "other_rejected": 0,
+  "other_ambiguous": 0,
+  "other_accepted": 0,
+  "uncertain_valid_shuttle": 1,
+  "n_real_shuttle": 11,
+  "n_racket_confounder": 8,
+  "real_shuttle_recall": 0.9091,
+  "false_rejection_rate": 0.0,
+  "confounder_rejection_rate": 0.5,
+  "ambiguous_rate": 0.2,
+  "rejection_precision": 1.0,
+  "n_rejections_emitted": 4,
+  "kept_precision": 0.8333,
+  "n_kept": 12
+ },
+ "development_per_episode": [
+  {
+   "episode_id": "sv_046",
+   "label": "REAL_SHUTTLE",
+   "status": "AMBIGUOUS",
+   "reason": "OVERLAPS_A_RACKET_AND_EVIDENCE_DOES_NOT_RESOLVE_IT",
+   "score": null,
+   "terms": {
+    "geometry": 1.0,
+    "relative_motion": null
+   }
+  },
+  {
+   "episode_id": "sv_047",
+   "label": "RACKET_CONFOUNDER",
+   "status": "AMBIGUOUS",
+   "reason": "OVERLAPS_A_RACKET_AND_EVIDENCE_DOES_NOT_RESOLVE_IT",
+   "score": null,
+   "terms": {
+    "geometry": 1.0,
+    "relative_motion": null
+   }
+  },
+  {
+   "episode_id": "sv_048",
+   "label": "UNCERTAIN",
+   "status": "VALID_SHUTTLE",
+   "reason": "NO_MEANINGFUL_RACKET_OVERLAP",
+   "score": null,
+   "terms": {
+    "geometry": 0.829,
+    "relative_motion": null
+   }
+  },
+  {
+   "episode_id": "sv_049",
+   "label": "RACKET_CONFOUNDER",
+   "status": "AMBIGUOUS",
+   "reason": "OVERLAPS_A_RACKET_AND_EVIDENCE_DOES_NOT_RESOLVE_IT",
+   "score": null,
+   "terms": {
+    "geometry": 1.0,
+    "relative_motion": null
+   }
+  },
+  {
+   "episode_id": "sv_050",
+   "label": "RACKET_CONFOUNDER",
+   "status": "AMBIGUOUS",
+   "reason": "OVERLAPS_A_RACKET_AND_EVIDENCE_DOES_NOT_RESOLVE_IT",
+   "score": null,
+   "terms": {
+    "geometry": 1.0,
+    "relative_motion": null
+   }
+  },
+  {
+   "episode_id": "sv_051",
+   "label": "RACKET_CONFOUNDER",
+   "status": "REJECTED_RACKET_CONFOUNDER",
+   "reason": "OVERLAPS_A_RACKET_AND_MOVES_WITH_IT",
+   "score": 0.9971,
+   "terms": {
+    "geometry": 1.0,
+    "relative_motion": 0.9971
+   }
+  },
+  {
+   "episode_id": "sv_052",
+   "label": "RACKET_CONFOUNDER",
+   "status": "REJECTED_RACKET_CONFOUNDER",
+   "reason": "OVERLAPS_A_RACKET_AND_MOVES_WITH_IT",
+   "score": 0.9901,
+   "terms": {
+    "geometry": 1.0,
+    "relative_motion": 0.9901
+   }
+  },
+  {
+   "episode_id": "sv_053",
+   "label": "RACKET_CONFOUNDER",
+   "status": "REJECTED_RACKET_CONFOUNDER",
+   "reason": "OVERLAPS_A_RACKET_AND_MOVES_WITH_IT",
+   "score": 0.991,
+   "terms": {
+    "geometry": 1.0,
+    "relative_motion": 0.991
+   }
+  },
+  {
+   "episode_id": "sv_054",
+   "label": "RACKET_CONFOUNDER",
+   "status": "VALID_SHUTTLE",
+   "reason": "OVERLAPS_A_RACKET_BUT_MOVES_INDEPENDENTLY",
+   "score": 0.0145,
+   "terms": {
+    "geometry": 1.0,
+    "relative_motion": 0.0145
+   }
+  },
+  {
+   "episode_id": "sv_055",
+   "label": "REAL_SHUTTLE",
+   "status": "VALID_SHUTTLE",
+   "reason": "NO_MEANINGFUL_RACKET_OVERLAP",
+   "score": null,
+   "terms": {
+    "geometry": 0.8959,
+    "relative_motion": null
+   }
+  },
+  {
+   "episode_id": "sv_056",
+   "label": "REAL_SHUTTLE",
+   "status": "VALID_SHUTTLE",
+   "reason": "NO_MEANINGFUL_RACKET_OVERLAP",
+   "score": null,
+   "terms": {
+    "geometry": 0.3591,
+    "relative_motion": null
+   }
+  },
+  {
+   "episode_id": "sv_057",
+   "label": "REAL_SHUTTLE",
+   "status": "VALID_SHUTTLE",
+   "reason": "NO_MEANINGFUL_RACKET_OVERLAP",
+   "score": null,
+   "terms": {
+    "geometry": 0.0,
+    "relative_motion": null
+   }
+  },
+  {
+   "episode_id": "sv_058",
+   "label": "REAL_SHUTTLE",
+   "status": "VALID_SHUTTLE",
+   "reason": "NO_MEANINGFUL_RACKET_OVERLAP",
+   "score": null,
+   "terms": {
+    "geometry": 0.0,
+    "relative_motion": null
+   }
+  },
+  {
+   "episode_id": "sv_059",
+   "label": "REAL_SHUTTLE",
+   "status": "VALID_SHUTTLE",
+   "reason": "NO_MEANINGFUL_RACKET_OVERLAP",
+   "score": null,
+   "terms": {
+    "geometry": 0.9039,
+    "relative_motion": null
+   }
+  },
+  {
+   "episode_id": "sv_060",
+   "label": "REAL_SHUTTLE",
+   "status": "VALID_SHUTTLE",
+   "reason": "NO_RACKET_IN_FRAME_SO_NO_CONFOUNDER_EVIDENCE",
+   "score": null,
+   "terms": {
+    "geometry": null,
+    "relative_motion": null
+   }
+  },
+  {
+   "episode_id": "sv_061",
+   "label": "REAL_SHUTTLE",
+   "status": "VALID_SHUTTLE",
+   "reason": "OVERLAPS_A_RACKET_BUT_MOVES_INDEPENDENTLY",
+   "score": 0.5876,
+   "terms": {
+    "geometry": 1.0,
+    "relative_motion": 0.5876
+   }
+  },
+  {
+   "episode_id": "sv_062",
+   "label": "REAL_SHUTTLE",
+   "status": "VALID_SHUTTLE",
+   "reason": "NO_MEANINGFUL_RACKET_OVERLAP",
+   "score": null,
+   "terms": {
+    "geometry": 0.0,
+    "relative_motion": null
+   }
+  },
+  {
+   "episode_id": "sv_063",
+   "label": "RACKET_CONFOUNDER",
+   "status": "REJECTED_RACKET_CONFOUNDER",
+   "reason": "OVERLAPS_A_RACKET_AND_MOVES_WITH_IT",
+   "score": 0.989,
+   "terms": {
+    "geometry": 1.0,
+    "relative_motion": 0.989
+   }
+  },
+  {
+   "episode_id": "sv_064",
+   "label": "REAL_SHUTTLE",
+   "status": "VALID_SHUTTLE",
+   "reason": "NO_MEANINGFUL_RACKET_OVERLAP",
+   "score": null,
+   "terms": {
+    "geometry": 0.9873,
+    "relative_motion": null
+   }
+  },
+  {
+   "episode_id": "sv_065",
+   "label": "REAL_SHUTTLE",
+   "status": "VALID_SHUTTLE",
+   "reason": "NO_RACKET_IN_FRAME_SO_NO_CONFOUNDER_EVIDENCE",
+   "score": null,
+   "terms": {
+    "geometry": null,
+    "relative_motion": null
+   }
+  }
+ ],
+ "reachability": {
+  "terms_enabled": {
+   "geometry": 20,
+   "relative_motion": 20
+  },
+  "terms_reached": {
+   "geometry": 18,
+   "relative_motion": 10
+  },
+  "starved_terms": []
+ },
+ "acceptance_criteria": {
+  "declared_before_the_frozen_test_was_read": true,
+  "criteria": [
+   {
+    "id": 1,
+    "criterion": "REAL_SHUTTLE recall on the frozen test >= 0.95",
+    "why": "the gate can only remove detections, and the shuttle detector already emits at most one per frame at recall 0.6087. Any real loss here is unrecoverable downstream."
+   },
+   {
+    "id": 2,
+    "criterion": "zero falsely rejected REAL_SHUTTLE on the frozen test",
+    "why": "at this sample size a non-zero count cannot be estimated as a rate, so the only defensible bar is that none occur."
+   },
+   {
+    "id": 3,
+    "criterion": "RACKET_CONFOUNDER rejection rate on the frozen test >= 0.50 with a clip-level interval",
+    "why": "the failure this component exists to prevent must be shown to be reduced on data that did not select the threshold."
+   },
+   {
+    "id": 4,
+    "criterion": "at least 2 clips contribute RACKET_CONFOUNDER labels to the frozen test",
+    "why": "one clip cannot distinguish a property of the method from a property of one incident."
+   },
+   {
+    "id": 5,
+    "criterion": "end-to-end: PLAYER_RACKET_SHUTTLE_ASSOCIATION false associations strictly decrease, and correct associations do not decrease",
+    "why": "a gate that improves its own classification metric while reducing association recall must not be promoted."
+   },
+   {
+    "id": 6,
+    "criterion": "PLAYER_RACKET_ASSOCIATION unchanged",
+    "why": "that layer consumes no shuttle; any change would mean the gate reached somewhere it must not."
+   },
+   {
+    "id": 7,
+    "criterion": "AMBIGUOUS rate is reported and is not silently consumed as VALID"
+   },
+   {
+    "id": 8,
+    "criterion": "disabled pipeline output field-for-field identical"
+   }
+  ],
+  "promotion_requires": "ALL of the above"
+ },
+ "these_values_are_NOT_in_the_production_config": true,
+ "where_they_live": "this file only. config/unified_pipeline.yaml keeps enabled: false and all three thresholds null, so a production run cannot reach these numbers."
+}

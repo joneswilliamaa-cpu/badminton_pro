@@ -1,0 +1,57 @@
+==========================================================================
+PHASE 5 - SOURCE VIDEO ACQUISITION + ANNOTATION/VIDEO ALIGNMENT - STATUS
+==========================================================================
+
+DATASETS_DISCOVERED              3   ShuttleSet, ShuttleSet22, BadmintonDB
+  ShuttleSet                      44 matches   36484 annotations  43 video refs  0 eligible
+  ShuttleSet22                    58 matches   52356 annotations   0 video refs  0 eligible
+  BadmintonDB                    INTEGRATED = NO   not in the video manifest
+
+ANNOTATED_MATCHES                102
+SOURCE_ANNOTATIONS               88,840
+VIDEO_REFERENCES_PRESENT         43
+VIDEO_REFERENCES_MISSING         59
+VIDEOS_ACCESSIBLE                43   measured, oEmbed http 200
+VIDEOS_INACCESSIBLE              0
+VIDEOS_NOT_CHECKED               0
+LOCAL_VIDEOS_MATCHED             0
+EXACT_VIDEO_IDENTITIES           0
+POSSIBLE_VIDEO_IDENTITIES        0
+REJECTED_VIDEO_IDENTITIES        102
+ACQUISITION_STATUS               ACQUISITION_NOT_ATTEMPTED   all 102
+
+EXACT_FRAME_ALIGNMENTS           0
+NEARBY_ALIGNMENTS                0
+AMBIGUOUS_ALIGNMENTS             0
+UNRESOLVED_ALIGNMENTS            0
+VIDEO_UNAVAILABLE                88,840
+CONTACT_EVENT_EXACT_MATCHES      0
+CONTACT_EVENT_UNRESOLVED         88,840
+FEATURE_EXTRACTION_POSSIBLE      0
+DOMAIN_APPROVED                  0
+TRAINING_ELIGIBLE                0
+BLOCKED                          88,840
+
+THE SEVEN GATES
+  VIDEO_AVAILABLE                  NO
+  VIDEO_IDENTITY_VERIFIED          NO
+  FRAME_ALIGNMENT_EXACT            NO
+  CONTACT_EVENT_MATCHED            NO
+  FEATURE_EXTRACTION_POSSIBLE      NO
+  DOMAIN_MAPPING_APPROVED          NO
+  TRAINING_ELIGIBLE                NO
+  FIRST_FAILING_GATE               VIDEO_AVAILABLE
+
+ACTIVE_LABELS                    ('SHOT_CANDIDATE',)
+SERVE_STATUS                     DECLARED_INACTIVE
+UNDECLARED_SERVE_SUBTYPES        HIGH_SERVE (NOT_DECLARED), LOW_SERVE (NOT_DECLARED), FLICK_SERVE (NOT_DECLARED)
+VALIDATION_STATUS                NOT_VALIDATED   the gate token in stroke_service.GATES
+TRAINING_PERMITTED               False
+MATRIX_ROWS                      0
+SPLIT_UNIT                       MATCH   102 matches / 94 partition keys
+
+SUITE                            4385 passed, 18 failed, 0 skipped
+NEW_TESTS                        50   test_source_video_alignment.py, all passing
+NEW_FAILURES                     0
+DASHBOARDS                       8501 http 200 . 8502 http 200
+==========================================================================

@@ -1,0 +1,19 @@
+{
+  "state": "EMPTY",
+  "domains": {
+    "contact": 0,
+    "rally": 0,
+    "attribution": 0,
+    "shot": 0
+  },
+  "total_annotations": 0,
+  "protocol_version": "annotation_protocol/1",
+  "protocols_written": [
+    "ANNOTATION_PROTOCOL_CONTACT.md",
+    "ANNOTATION_PROTOCOL_RALLY.md",
+    "ANNOTATION_PROTOCOL_ATTRIBUTION.md",
+    "ANNOTATION_PROTOCOL_SHOT.md"
+  ],
+  "blocker": "zero registered human reviewers",
+  "why_this_cannot_be_synthesised": "a label produced by this system, or by any model, is a prediction. Using it as ground truth would measure the system's agreement with itself, which is high by construction and means nothing."
+}

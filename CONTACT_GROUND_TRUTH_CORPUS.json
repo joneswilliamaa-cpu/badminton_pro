@@ -1,0 +1,19 @@
+{
+  "corpus_version": "ground_truth_workflow/1",
+  "domain": "contact",
+  "unit": "physical contact incident",
+  "label_vocabulary": [
+    "CONTACT",
+    "NO_CONTACT",
+    "AMBIGUOUS",
+    "UNAVAILABLE"
+  ],
+  "protocol_version": "annotation_protocol/1",
+  "events": [],
+  "annotated_events": 0,
+  "candidate_events_awaiting_review": 45,
+  "candidate_note": "candidate events are model-proposed incidents queued for human review. They are NOT labels and are never counted as ground truth.",
+  "reviewers": [],
+  "state": "EMPTY",
+  "why_empty": "no independent human reviewer has produced a label for this domain."
+}

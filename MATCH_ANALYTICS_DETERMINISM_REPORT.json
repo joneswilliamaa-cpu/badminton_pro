@@ -1,0 +1,67 @@
+{
+  "MATCH_ANALYTICS_ACCURACY": "NOT_MEASURED",
+  "comparison": "json.dumps WITHOUT sort_keys - key order is part of the check",
+  "checks": [
+    {
+      "check": "disabled node",
+      "identical": true,
+      "bytes": 563
+    },
+    {
+      "check": "frame nodes, 60 frames",
+      "identical": true,
+      "bytes": 31440
+    },
+    {
+      "check": "match record, no upstream",
+      "identical": true,
+      "bytes": 19996
+    },
+    {
+      "check": "match record with rally candidates",
+      "identical": true,
+      "bytes": 20559
+    },
+    {
+      "check": "match record with movement",
+      "identical": true,
+      "bytes": 20462
+    },
+    {
+      "check": "court-invalid record",
+      "identical": true,
+      "bytes": 20056
+    },
+    {
+      "check": "non-badminton declaration",
+      "identical": true,
+      "bytes": 20078
+    },
+    {
+      "check": "analysis id over four ranges",
+      "identical": true,
+      "bytes": 104
+    },
+    {
+      "check": "finalize called twice",
+      "identical": true,
+      "bytes": 41122
+    },
+    {
+      "check": "stats block",
+      "identical": true,
+      "bytes": 1526
+    },
+    {
+      "check": "rally ordering ties",
+      "identical": true,
+      "bytes": 180
+    },
+    {
+      "check": "cross-video query",
+      "identical": true,
+      "bytes": 530
+    }
+  ],
+  "verdict": "PASS"
+}

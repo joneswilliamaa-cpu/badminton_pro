@@ -1,0 +1,10 @@
+{
+  "reviewers": {},
+  "count": 0,
+  "independent_human_reviewers": 0,
+  "independent_human_count": 0,
+  "minimum_required": 2,
+  "met": false,
+  "identity_rule": "each reviewer needs a distinct identity_key. One person cannot register twice, and this process cannot register as a reviewer at all: agreement between two runs of one procedure measures determinism, not agreement.",
+  "blocker": "no human reviewer has been registered"
+}

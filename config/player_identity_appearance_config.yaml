@@ -1,0 +1,126 @@
+# =============================================================================
+# PLAYER_IDENTITY_APPEARANCE
+#
+# DEFAULT OFF. Enabling it turns on observation, not production semantics:
+# `mode: production` is refused outright by the resolver, because production
+# would present a read jersey number as an established identity and this
+# repository has no independent ground truth for any identity attribute.
+#
+# There is no key here that reaches production without the validation
+# contract. `assume_identity`, `force`, `override`, `skip_validation` and
+# `trust_extractor` are refused BY NAME.
+# =============================================================================
+
+player_identity_appearance:
+  enabled: false
+  mode: experimental
+  action: observe
+
+  # Track ids are scoped `<video_id>:<track_id>`. Associating across videos is
+  # refused by default: two people in the same kit are far more likely than one
+  # person in two clips, and a colour descriptor cannot tell them apart.
+  allow_cross_video: false
+
+  # Hard caps. These bound memory regardless of match length; a per-track
+  # history without a cap is a memory leak with a respectable name.
+  limits:
+    max_tracks: 64
+    max_observations_per_track: 120
+    max_embeddings_per_track: 32
+    max_crops_retained_per_track: 4
+    # Appearance changes far more slowly than motion. Running OCR on every frame
+    # multiplies cost without adding evidence.
+    sample_every_n_frames: 5
+
+# -----------------------------------------------------------------------------
+# Every numeric below is DECLARED so extraction can be attempted. None was
+# selected by looking at a result, and none may be tuned against an evaluation.
+# -----------------------------------------------------------------------------
+declared_thresholds:
+  crop_quality:
+    min_width_px: 24
+    min_height_px: 48
+    good_width_px: 48
+    good_height_px: 120
+    min_blur_variance: 15.0
+    good_blur_variance: 60.0
+    min_box_confidence: 0.30
+    max_truncation: 0.25
+    min_keypoint_confidence: 0.30
+
+  jersey_number:
+    min_crop_width: 32
+    min_crop_height: 32
+    min_ocr_confidence: 0.40
+    min_observations: 3        # never a number from one frame
+    agreement: 0.60
+    max_digits: 2
+
+  garment_color:
+    min_pixels: 60
+    min_surviving_fraction: 0.15
+    plurality: 0.45
+    multicolor_second: 0.25
+    min_observations: 3
+    agreement: 0.60
+
+  # Shoes are small, fast, occluded and sit against the court. Every axis is
+  # stricter, and there is deliberately no box-fraction fallback region.
+  shoe_color:
+    min_pixels: 120
+    min_surviving_fraction: 0.30
+    plurality: 0.60
+    min_observations: 5
+    agreement: 0.70
+
+threshold_provenance: DECLARED_FOR_EXTRACTION_NOT_CALIBRATED
+
+# -----------------------------------------------------------------------------
+# The appearance descriptor is NOT a learned re-identification model. Calling a
+# colour histogram an "embedding" without saying so lets a reader assume a
+# capability that does not exist here.
+# -----------------------------------------------------------------------------
+appearance_embedding:
+  kind: COLOR_HISTOGRAM_NOT_LEARNED_REID
+  version: appearance_color_histogram/1
+  bands: 4
+  hue_bins: 12
+  saturation_bins: 3
+  value_bins: 3
+  prohibited_uses:
+    - identity proof
+    - biometric identification
+    - recognising a person outside this match
+    - cross-video association without explicit authorisation
+
+# -----------------------------------------------------------------------------
+# The LLM for this subsystem. Declared explicitly as the INSTRUCT variant,
+# which is a different model from the pipeline-wide declared base model. It is
+# named here rather than substituted silently: a run whose provenance said
+# Qwen2.5-1.5B while the instruct model produced the text would be false.
+# -----------------------------------------------------------------------------
+llm:
+  declared_model: Qwen2.5-1.5B-Instruct
+  no_fallback: true
+  refused_models:
+    - Qwen3-VL
+    - Qwen3-VL-8B-Instruct
+    - Qwen2.5-7B
+    - Qwen2.5-3B
+    - Llama
+    - Mistral
+  on_absent: MODEL_ABSENT
+  on_digest_mismatch: MODEL_IDENTITY_MISMATCH
+  # Qwen explains evidence. It never infers a visual attribute the CV did not
+  # extract, and an attribute absent from the bundle stays absent from the answer.
+  may_infer_visual_attributes: false
+
+promotion:
+  state: IMPLEMENTED
+  # Not VALIDATED, and not promotable by passing tests. Requires independent
+  # human annotation of jersey numbers, colours and identity mapping.
+  requires:
+    - independent human ground truth for every attribute
+    - at least two registered reviewers with adjudication
+    - a locked evaluation policy with authority-approved thresholds
+    - a measured evaluation against that policy

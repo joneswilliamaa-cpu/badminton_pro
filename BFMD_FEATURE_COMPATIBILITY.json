@@ -1,0 +1,270 @@
+{
+ "service_version": "bfmd_audit_service/1",
+ "states": [
+  "AVAILABLE",
+  "PARTIAL",
+  "UNAVAILABLE",
+  "NOT_MEASURED",
+  "NOT_APPLICABLE"
+ ],
+ "base_stroke_feature_schema": {
+  "version": "stroke_feature_schema/1",
+  "count": 19,
+  "unchanged_by_this_phase": true
+ },
+ "pose_feature_schema": {
+  "version": "pose_feature_schema/1",
+  "computable_count": 13,
+  "unchanged_by_this_phase": true
+ },
+ "combined_experimental_schema": {
+  "version": "experimental_stroke_pose_representation/1",
+  "status": "EXPERIMENTAL"
+ },
+ "rows": [
+  {
+   "target_class": "SMASH",
+   "events_available": "AVAILABLE",
+   "events": 1354,
+   "pose_available": "AVAILABLE",
+   "trajectory_available": "AVAILABLE",
+   "contact_available": "UNAVAILABLE",
+   "player_available": "PARTIAL",
+   "feature_vector_possible": false,
+   "blocked_by": [
+    "no project contact event exists on BFMD footage",
+    "no approved label mapping"
+   ]
+  },
+  {
+   "target_class": "CLEAR",
+   "events_available": "AVAILABLE",
+   "events": 606,
+   "pose_available": "AVAILABLE",
+   "trajectory_available": "AVAILABLE",
+   "contact_available": "UNAVAILABLE",
+   "player_available": "PARTIAL",
+   "feature_vector_possible": false,
+   "blocked_by": [
+    "no project contact event exists on BFMD footage",
+    "no approved label mapping"
+   ]
+  },
+  {
+   "target_class": "DROP",
+   "events_available": "AVAILABLE",
+   "events": 905,
+   "pose_available": "AVAILABLE",
+   "trajectory_available": "AVAILABLE",
+   "contact_available": "UNAVAILABLE",
+   "player_available": "PARTIAL",
+   "feature_vector_possible": false,
+   "blocked_by": [
+    "no project contact event exists on BFMD footage",
+    "no approved label mapping"
+   ]
+  },
+  {
+   "target_class": "DRIVE",
+   "events_available": "AVAILABLE",
+   "events": 868,
+   "pose_available": "AVAILABLE",
+   "trajectory_available": "AVAILABLE",
+   "contact_available": "UNAVAILABLE",
+   "player_available": "PARTIAL",
+   "feature_vector_possible": false,
+   "blocked_by": [
+    "no project contact event exists on BFMD footage",
+    "no approved label mapping"
+   ]
+  },
+  {
+   "target_class": "LIFT",
+   "events_available": "AVAILABLE",
+   "events": 2098,
+   "pose_available": "AVAILABLE",
+   "trajectory_available": "AVAILABLE",
+   "contact_available": "UNAVAILABLE",
+   "player_available": "PARTIAL",
+   "feature_vector_possible": false,
+   "blocked_by": [
+    "no project contact event exists on BFMD footage",
+    "no approved label mapping"
+   ]
+  },
+  {
+   "target_class": "NET_SHOT",
+   "events_available": "AVAILABLE",
+   "events": 2875,
+   "pose_available": "AVAILABLE",
+   "trajectory_available": "AVAILABLE",
+   "contact_available": "UNAVAILABLE",
+   "player_available": "PARTIAL",
+   "feature_vector_possible": false,
+   "blocked_by": [
+    "no project contact event exists on BFMD footage",
+    "no approved label mapping"
+   ]
+  },
+  {
+   "target_class": "DEFENCE",
+   "events_available": "UNAVAILABLE",
+   "events": null,
+   "pose_available": "NOT_APPLICABLE",
+   "trajectory_available": "NOT_APPLICABLE",
+   "contact_available": "NOT_APPLICABLE",
+   "player_available": "NOT_APPLICABLE",
+   "feature_vector_possible": false,
+   "blocked_by": [
+    "no BFMD label corresponds to DEFENCE"
+   ]
+  }
+ ],
+ "feature_vector_possible_anywhere": false,
+ "the_blocking_layer": "CONTACT_EVENTS",
+ "the_blocking_layer_note": "BFMD supplies events, pose and trajectory for every class it labels. What it cannot supply is a PROJECT contact event, because the project has never seen this footage. The 19 production features are computed from project measurements of a project analysis; they are not fields to be copied out of someone else's annotation file.",
+ "what_would_have_to_happen": [
+  "download the BFMD videos under their licence terms",
+  "run them through this pipeline to produce project contact events",
+  "obtain an approved label mapping from a domain reviewer",
+  "only then join BFMD labels to project feature vectors"
+ ],
+ "generated_at": "2026-09-11T12:58:36.114300+00:00",
+ "trajectory": {
+  "service_version": "bfmd_audit_service/1",
+  "files": 12,
+  "points": 314533,
+  "enabled_points": 314533,
+  "enabled_share": 1.0,
+  "per_match_points": {
+   "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F": 26028,
+   "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF": 26227,
+   "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF": 29269,
+   "PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF": 36076,
+   "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F": 21055,
+   "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF": 32045,
+   "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF": 17123,
+   "VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F": 25559,
+   "VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF": 18185,
+   "YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF": 24540,
+   "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F": 22135,
+   "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-6-SF": 36291
+  },
+  "producer": "TrackNet predictions, not human annotation",
+  "producer_note": "This is a MODEL's output shipped as an annotation layer. It carries no confidence and no human verification, so it is evidence of what TrackNet saw, not ground truth about where the shuttle was.",
+  "coordinate_system": "percent 0-100 of frame width/height",
+  "coordinate_conversion": "x*W/100, y*H/100; centre = (x+width/2, y+height/2)",
+  "out_of_range_points": {
+   "x": 0,
+   "y": 0
+  },
+  "confidence_field": {
+   "present": false,
+   "state": "NOT_MEASURED"
+  },
+  "missingness": {
+   "state": "NOT_MEASURED",
+   "note": "Every published point is enabled, but the sequence only covers frames TrackNet emitted. Frames with no entry are absent rather than marked missing, so a miss rate cannot be read off this layer without the full frame range to compare against."
+  },
+  "hit_frame_relation": "Shuttle points are keyed to the same frame numbering as the hit records, so a trajectory window around a hit frame is a lookup, not an inference.",
+  "player_relation": "NOT PRESENT - the shuttle layer names no player",
+  "canonical_implementation_unchanged": true,
+  "compatibility": "The project's trajectory features are computed from ITS OWN shuttle detections. Feeding BFMD's TrackNet output in would substitute one detector's output for another's, which is a change to the measurement and not merely a change of input. Out of scope for this audit."
+ },
+ "readiness": {
+  "service_version": "bfmd_audit_service/1",
+  "answers": {
+   "BFMD_ANNOTATIONS_READY": true,
+   "BFMD_VIDEO_READY": false,
+   "BFMD_POSE_READY": false,
+   "BFMD_ALIGNMENT_READY": true,
+   "BFMD_FEATURE_READY": false,
+   "BFMD_LABEL_MAPPING_READY": false,
+   "BFMD_TRAINING_READY": false
+  },
+  "reasons": {
+   "BFMD_ANNOTATIONS_READY": "The package is present and 11,301 labelled shot records parse.",
+   "BFMD_VIDEO_READY": "No video was downloaded. BFMD redistributes none and this audit needed none.",
+   "BFMD_POSE_READY": "The pose layer is uniform and complete, but its keypoint ORDER is declared nowhere in the data. Until the order is established by something other than a README sentence, importing these joints means assuming a permutation rather than reading one.",
+   "BFMD_ALIGNMENT_READY": "10,871 of 11,301 shots sit exactly on a frame that has pose.",
+   "BFMD_FEATURE_READY": "No feature vector is possible for any class: the project has no contact event on BFMD footage.",
+   "BFMD_LABEL_MAPPING_READY": "No mapping is authorised. This project's own seven definitions are still PENDING, so there is nothing for a BFMD label to be checked against.",
+   "BFMD_TRAINING_READY": "Every one of the six above must hold. Four do not."
+  },
+  "STROKE_CLASSIFIER_TRAINING_READY": false,
+  "why_six_matching_labels_do_not_make_it_ready": "BFMD contains six labels spelled like six of this project's targets. That is a fact about spelling. Training on them would require an approved mapping, project feature vectors for BFMD footage, and a governance decision that an external corpus may serve as ground truth. None of the three exists, and the count of matching labels has no bearing on any of them.",
+  "governance_untouched": true,
+  "governance_gates": {
+   "HUMAN_ANNOTATED": "BLOCKED",
+   "DEFINITIONS_APPROVED": "BLOCKED",
+   "DOMAIN_QUESTIONS_RESOLVED": "BLOCKED",
+   "INTER_RATER_POLICY_APPROVED": "BLOCKED",
+   "GROUND_TRUTH_APPROVED": "BLOCKED",
+   "FEATURE_SCHEMA_COMPATIBLE": "PASS",
+   "FEATURE_VECTOR_IMMUTABLE": "NOT_CHECKED",
+   "PROVENANCE_COMPLETE": "NOT_CHECKED",
+   "SPLIT_ISOLATION_VERIFIED": "PASS",
+   "EVALUATION_POLICY_APPROVED": "BLOCKED"
+  },
+  "governance_note": "Read from the Phase 12 freeze gate and not modified. BFMD changes none of them: they ask about HUMAN annotation of PROJECT footage, and an external corpus is not an answer to that question.",
+  "defence_state": "NOT_ESTABLISHED"
+ },
+ "size_report": {
+  "service_version": "bfmd_audit_service/1",
+  "measured": {
+   "DATASET": "BFMD",
+   "RAW_RECORDS": 11301,
+   "UNIQUE_MATCHES": 12,
+   "UNIQUE_RALLIES": 1053,
+   "UNIQUE_SHOTS": 11301,
+   "SMASH": 1354,
+   "CLEAR": 606,
+   "DROP": 905,
+   "DRIVE": 868,
+   "LIFT": 2098,
+   "NET_SHOT": 2875,
+   "BLOCK": 919,
+   "OTHER": 1676,
+   "UNRESOLVED": 1676,
+   "DEFENCE": "NOT_ESTABLISHED"
+  },
+  "authoritative_measurement": "annotations/hit_inferred, counted by this module at audit time",
+  "readme_claims": {
+   "overview": {
+    "matches": 19,
+    "rallies": 1687,
+    "hit_events": 16751,
+    "scope": "all 19 matches, singles and doubles"
+   },
+   "data_package": {
+    "singles_matches": 12,
+    "doubles_matches": 7,
+    "rallies": 1058,
+    "shots": 11301,
+    "scope": "the released package"
+   }
+  },
+  "reconciliation": {
+   "hit_events": {
+    "readme": 16751,
+    "measured": 16751,
+    "measured_singles": 11301,
+    "measured_doubles": 5450,
+    "agrees": true,
+    "how": "11,301 singles hit records plus the generic `hit` markers in the 7 doubles files"
+   },
+   "rallies": {
+    "readme_overview": 1687,
+    "readme_package_singles": 1058,
+    "measured_metadata_singles": 1058,
+    "measured_timeline_singles": 1054,
+    "measured_rallies_containing_a_hit": 1053,
+    "measured_doubles_timeline": 634,
+    "agrees": false,
+    "note": "Four defensible rally counts exist and they differ: metadata lists 1058, the manual timeline marks 1054, and only 1053 actually contain a hit record. The README's 1,687 matches none of them exactly. Rallies are counted here as (match, game, rally) triples that carry a hit, and that choice is stated rather than hidden."
+   }
+  },
+  "doubles_contribute_no_typed_labels": true,
+  "doubles_note": "The 7 doubles matches carry generic hit markers only. They add 5,450 hit events and ZERO typed shot labels, so they cannot contribute a single training row for a stroke classifier."
+ }
+}

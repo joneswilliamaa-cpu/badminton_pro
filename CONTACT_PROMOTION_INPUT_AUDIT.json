@@ -1,0 +1,220 @@
+{
+ "promotion_version": "contact_promotion/1",
+ "artefacts": {
+  "event_groups": {
+   "path": "CONTACT_EVENT_GROUPS.json",
+   "purpose": "the physical-event grouping. Promotion metrics are event level, so without this there is no denominator.",
+   "exists": true,
+   "required": true,
+   "sha256": "d65db912c9d8336043d743bb839335f01746df57cf157dfab23b8e3294b5555d",
+   "parsed": true,
+   "parse_error": null
+  },
+  "split_manifest": {
+   "path": "CONTACT_SPLIT_MANIFEST.json",
+   "purpose": "the clip-disjoint split. Without it there is no frozen test.",
+   "exists": true,
+   "required": true,
+   "sha256": "fa64533dbde352748ed6b20cae0db94cc9a26b4a8498c6e281e82f0fdd4737d7",
+   "parsed": true,
+   "parse_error": null
+  },
+  "decision_lock": {
+   "path": "CONTACT_EVALUATION_DECISION_LOCK.json",
+   "purpose": "the locked evaluation policy and the pinned input digests.",
+   "exists": true,
+   "required": true,
+   "sha256": "b564964e43c5d4413c1ebd522d3e0bee6288b5c3a21b1935ea63e811fde79862",
+   "parsed": true,
+   "parse_error": null
+  },
+  "frozen_metrics": {
+   "path": "CONTACT_FROZEN_METRICS.json",
+   "purpose": "the frozen result, read only.",
+   "exists": true,
+   "required": true,
+   "sha256": "cf004b179b547480168b88639473b9c1b3fc64b9f93a0d7181de65632d87ef62",
+   "parsed": true,
+   "parse_error": null
+  },
+  "error_analysis": {
+   "path": "CONTACT_ERROR_ANALYSIS.md",
+   "purpose": "the failure analysis this promotion decision must cite.",
+   "exists": true,
+   "required": true,
+   "sha256": "fc8270ba1a7eeae07d7f2367f0fe0dec8cd15c8fb01205c71dbf0ca1fa882f14",
+   "parsed": "NOT_APPLICABLE",
+   "parse_error": null
+  },
+  "agreement": {
+   "path": "CONTACT_INTER_REVIEWER_AGREEMENT.json",
+   "purpose": "inter-reviewer agreement. A single reviewer's label is not ground truth.",
+   "exists": true,
+   "required": true,
+   "sha256": "2e32d1df51707cbfaef3224110c6c87e47598aad9767af7336a708cc1caa4744",
+   "parsed": true,
+   "parse_error": null
+  },
+  "adjudication": {
+   "path": "CONTACT_ADJUDICATION.json",
+   "purpose": "the adjudication store and the originals-immutable proof.",
+   "exists": true,
+   "required": true,
+   "sha256": "475847abbf11a2fa7a7b6d0f8f941ee880c0b1caa073d1435e4ff8a0e4c6a1ec",
+   "parsed": true,
+   "parse_error": null
+  },
+  "packet_manifest": {
+   "path": "CONTACT_PACKET_MANIFEST.json",
+   "purpose": "the leakage audit over the reviewer-facing artefacts.",
+   "exists": true,
+   "required": true,
+   "sha256": "a2f556e28732a1b99e5e8b5f8baca05b3cb822c7d9f312ffaf38f7260bbc3d88",
+   "parsed": true,
+   "parse_error": null
+  },
+  "ground_truth_final": {
+   "path": "CONTACT_GROUND_TRUTH_FINAL.json",
+   "purpose": "the ground-truth workflow's own final state.",
+   "exists": true,
+   "required": true,
+   "sha256": "a75d0d9a4f32300721024608c52393d1a22ca17948441957375de5c697752a9a",
+   "parsed": true,
+   "parse_error": null
+  },
+  "segmentation_lock": {
+   "path": "CONTACT_EVENT_SEGMENTATION_DECISION_LOCK.json",
+   "purpose": "the segmentation operating point under evaluation.",
+   "exists": true,
+   "required": true,
+   "sha256": "f34afe3c2bb24f2703c8e34054e6e218f76c0766fa41b747db93467cb1c56418",
+   "parsed": true,
+   "parse_error": null
+  },
+  "detection_model": {
+   "path": "CONTACT_DETECTION_MODEL.json",
+   "purpose": "the candidate-detection operating point under evaluation.",
+   "exists": true,
+   "required": true,
+   "sha256": "166020cd09d86fbc087b3567e98aa6b321258fd8a791ee9f91b2c68cfd75fab2",
+   "parsed": true,
+   "parse_error": null
+  },
+  "frozen_access_log": {
+   "path": "outputs/contact_ground_truth/frozen_evaluation_access_log.json",
+   "purpose": "the frozen access budget and every refusal.",
+   "exists": true,
+   "required": true,
+   "sha256": "b58736ba4d160f09b8681c316f71cc6dcd10f028d7286a911b82753e16f1be5e",
+   "parsed": true,
+   "parse_error": null
+  },
+  "reviewer_registry": {
+   "path": "outputs/contact_ground_truth/reviewer_registry.json",
+   "purpose": "who is permitted to produce a label.",
+   "exists": true,
+   "required": true,
+   "sha256": "479bd341ce446649cd845893f5bc7a865507caee6e28a4f12dd66da46805f2af",
+   "parsed": true,
+   "parse_error": null
+  }
+ },
+ "artefact_count": 13,
+ "artefacts_present": 13,
+ "artefacts_missing": [],
+ "consistency_checks": [
+  {
+   "check": "event group count agrees between grouping and split",
+   "consistent": true,
+   "detail": "grouping says 45, split manifest says 45",
+   "fatal": true
+  },
+  {
+   "check": "packet count agrees between grouping and split",
+   "consistent": true,
+   "detail": "grouping says 66, split halves sum to 66",
+   "fatal": true
+  },
+  {
+   "check": "packet count agrees between manifest and grouping",
+   "consistent": true,
+   "detail": "manifest 66, grouping 66",
+   "fatal": true
+  },
+  {
+   "check": "final artefact agrees on the physical event count",
+   "consistent": true,
+   "detail": "final 45, grouping 45",
+   "fatal": true
+  },
+  {
+   "check": "split manifest digest matches the value pinned in the decision lock",
+   "consistent": true,
+   "detail": "lock pinned fa64533dbde352748ed6b20cae0db94cc9a26b4a8498c6e281e82f0fdd4737d7, file is now fa64533dbde352748ed6b20cae0db94cc9a26b4a8498c6e281e82f0fdd4737d7",
+   "fatal": true
+  },
+  {
+   "check": "the decision lock and the frozen artefact agree that no selection ran",
+   "consistent": true,
+   "detail": "lock selection_state='NOT_PERFORMED', frozen FROZEN_EVALUATION='REFUSED_NOT_OPENED'",
+   "fatal": true
+  },
+  {
+   "check": "frozen access count agrees between the frozen artefact and the access log",
+   "consistent": true,
+   "detail": "frozen artefact 0, access log 0",
+   "fatal": true
+  },
+  {
+   "check": "reviewer count agrees between the agreement artefact and the registry",
+   "consistent": true,
+   "detail": "agreement lists 0, registry holds 0",
+   "fatal": true
+  },
+  {
+   "check": "adjudication count agrees between the adjudication store and the final artefact",
+   "consistent": true,
+   "detail": "adjudication 0, final 0",
+   "fatal": true
+  }
+ ],
+ "consistency_checks_run": 9,
+ "consistency_failures": [],
+ "non_finite_values": {},
+ "reviewer_annotation_store": {
+  "annotation_round_1": {
+   "directory": "outputs/contact_ground_truth/annotation_round_1",
+   "directory_exists": false,
+   "annotation_documents": [],
+   "reviewer_count": 0
+  },
+  "annotation_round_2": {
+   "directory": "outputs/contact_ground_truth/annotation_round_2",
+   "directory_exists": false,
+   "annotation_documents": [],
+   "reviewer_count": 0
+  },
+  "total_reviewer_documents": 0,
+  "state": "ABSENT",
+  "note": "reviewer annotations are a required promotion input. The store holds 0 reviewer document(s). An empty store is reported here and blocks the decision at the GROUND_TRUTH_MEASURED gate; it does not make the artefact audit fail, because there is nothing corrupt about it."
+ },
+ "label_version": {
+  "label_store_digest_pinned_in_lock": "f650bd803b1b5233cab21d2c8b89e5b2b557cee5f9554f60ebaf2a12fde93957",
+  "labels_settled": 0,
+  "registered_reviewers": 0,
+  "label_version_note": "the label store digest is a digest over an EMPTY store. It pins 'no labels' rather than pinning a label set, and it must not be read as evidence that labels exist."
+ },
+ "pinned_digests": {
+  "split_manifest_digest": "fa64533dbde352748ed6b20cae0db94cc9a26b4a8498c6e281e82f0fdd4737d7",
+  "label_store_digest": "f650bd803b1b5233cab21d2c8b89e5b2b557cee5f9554f60ebaf2a12fde93957",
+  "event_groups_sha256": "d65db912c9d8336043d743bb839335f01746df57cf157dfab23b8e3294b5555d",
+  "decision_lock_sha256": "b564964e43c5d4413c1ebd522d3e0bee6288b5c3a21b1935ea63e811fde79862",
+  "frozen_metrics_sha256": "cf004b179b547480168b88639473b9c1b3fc64b9f93a0d7181de65632d87ef62",
+  "detection_model_sha256": "166020cd09d86fbc087b3567e98aa6b321258fd8a791ee9f91b2c68cfd75fab2",
+  "segmentation_lock_sha256": "f34afe3c2bb24f2703c8e34054e6e218f76c0766fa41b747db93467cb1c56418"
+ },
+ "blockers": [],
+ "warnings": [],
+ "INPUT_AUDIT": "PASS",
+ "audited_at_local_time": "2026-08-27 09:07:55"
+}

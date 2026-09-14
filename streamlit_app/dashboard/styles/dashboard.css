@@ -1,0 +1,122 @@
+/*
+ * Base surface: light, calm, and quiet enough that the numbers are the loudest thing
+ * on the page. Every colour is a token so a card, a badge and a chart legend cannot
+ * drift apart.
+ */
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-2: #f1f4f9;
+  --ink: #0f172a;
+  --ink-2: #475569;
+  --ink-3: #94a3b8;
+  --line: #e2e8f0;
+  --brand: #16a34a;
+  --brand-soft: #dcfce7;
+  --accent: #2563eb;
+  --accent-soft: #dbeafe;
+  --warn: #d97706;
+  --warn-soft: #fef3c7;
+  --mute: #94a3b8;
+  --mute-soft: #f1f5f9;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 8px 24px rgba(15, 23, 42, .05);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, .06);
+}
+
+.stApp { background: var(--bg); }
+
+/* Streamlit's own page list is hidden: this dashboard routes itself, and two
+   navigations disagreeing about where you are is worse than one that is plain. */
+[data-testid="stSidebarNav"] { display: none !important; }
+
+.block-container {
+  padding-top: 1.6rem !important;
+  padding-bottom: 5.5rem !important;
+  max-width: 1280px;
+}
+
+h1, h2, h3, h4 { color: var(--ink); letter-spacing: -.015em; }
+
+.bd-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap; margin-bottom: 4px;
+}
+.bd-title { font-size: 1.6rem; font-weight: 750; margin: 0; color: var(--ink); }
+.bd-sub { color: var(--ink-2); font-size: .92rem; margin: 2px 0 0; }
+
+.bd-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--brand-soft); color: #14532d;
+  border-radius: 999px; padding: 5px 12px;
+  font-size: .8rem; font-weight: 650; white-space: nowrap;
+}
+.bd-pill.mute { background: var(--mute-soft); color: var(--ink-2); }
+.bd-pill.warn { background: var(--warn-soft); color: #7c2d12; }
+
+.bd-section {
+  font-size: .78rem; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--ink-3);
+  margin: 22px 0 10px;
+}
+
+.bd-note { color: var(--ink-2); font-size: .84rem; line-height: 1.5; }
+.bd-dim  { color: var(--ink-3); font-size: .8rem; }
+
+hr { border-color: var(--line) !important; }
+
+/* ------------------------------------------------------------------ controls
+ * Streamlit's primary colour is its own red. The active navigation item and the
+ * primary action are re-tinted to the brand green so the accent on screen matches the
+ * one in the cards and the charts.
+ */
+.stButton > button[kind="primary"],
+.stFormSubmitButton > button[kind="primary"] {
+  background: var(--brand) !important;
+  border-color: var(--brand) !important;
+  color: #fff !important;
+}
+.stButton > button[kind="primary"]:hover { filter: brightness(.94); }
+
+[data-testid="stSidebar"] { background: var(--surface); border-right: 1px solid var(--line); }
+[data-testid="stSidebar"] .stButton > button {
+  justify-content: flex-start;
+  border-radius: 12px;
+  font-weight: 620;
+  border-color: transparent;
+  background: transparent;
+}
+[data-testid="stSidebar"] .stButton > button:hover { background: var(--surface-2); }
+[data-testid="stSidebar"] .stButton > button[kind="primary"]:hover { background: var(--brand) !important; }
+
+.stButton > button {
+  border-radius: 12px;
+  border-color: var(--line);
+  font-weight: 600;
+}
+
+/* Tighten the default vertical rhythm: Streamlit's block gap is generous enough to
+   push a four-card row below the fold on a laptop. */
+[data-testid="stVerticalBlock"] { gap: .7rem; }
+
+/* A section whose pillar owns the title keeps only a breadcrumb here. */
+.bd-head-compact { align-items: center; margin-bottom: 2px; }
+.bd-crumb {
+  font-size: .8rem; font-weight: 650; letter-spacing: .05em;
+  text-transform: uppercase; color: var(--ink-3);
+}
+
+/* Streamlit's selection marks are its own red (#ff4b4b). Match the brand instead.
+   Both selectors were read off the live DOM rather than guessed: the radio's coloured
+   dot is the 16px circle three levels inside the selected option, and a multiselect
+   chip is a `span[data-tag]`. Streamlit's own class names are generated and would not
+   survive an upgrade; these are structural. */
+[data-testid="stRadioOption"][data-selected="true"] > div > div > div:first-child {
+  background-color: var(--brand) !important;
+}
+[data-testid="stMultiSelect"] span[data-tag] {
+  background-color: var(--brand) !important;
+}
+[data-testid="stCheckbox"] input:checked + div,
+[data-testid="stSlider"] [role="slider"] { background-color: var(--brand) !important; }

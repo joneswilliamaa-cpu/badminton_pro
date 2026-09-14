@@ -1,0 +1,185 @@
+{
+ "schema_version": "contact_evaluation_corpus/1",
+ "split_builder_version": "independent_clip_disjoint_split_builder/1",
+ "lineage_id": "v1_current",
+ "development_clips": [
+  "video1_kff",
+  "video2_edwin"
+ ],
+ "validation_clips": [
+  "video3_usopen",
+  "video4_allindia"
+ ],
+ "frozen_clips": [],
+ "frozen_eligible_clips": [
+  "night_portrait",
+  "video21_amateur",
+  "video5_lindan"
+ ],
+ "meaningful_frozen_clips": [
+  "video5_lindan"
+ ],
+ "near_empty_frozen_clips": [
+  "night_portrait"
+ ],
+ "events_per_clip": {
+  "night_portrait": 1,
+  "video1_kff": 8,
+  "video2_edwin": 12,
+  "video3_usopen": 1,
+  "video4_allindia": 10,
+  "video5_lindan": 13
+ },
+ "clip_digests": {
+  "night_portrait": "1f1ea59f47d5093acc4727ff90bc827ff22ec96205de80f8343b6891240d45fd",
+  "video1_kff": "32396fc97faa850e746c10b0e78d03a42d079c89ea8bfa6b61b1df8a4830e73b",
+  "video21_amateur": "579a570fe8e6f084a81bea5441d1d37797b98c5ea43e7c29b2609f7ddec3aecd",
+  "video2_edwin": "218c026591d3af1763b2592b2d271d7408d2440834ce214c4f7f73b0abcd8d43",
+  "video3_usopen": "63528ffdc6a1a43df334e647c7560c82cd44bb67cd778aae5ff48956ae3bacf8",
+  "video4_allindia": "810b22e58b3374f499f8d06a003729b76312409639b0b2dbefed375a183182ca",
+  "video5_lindan": "7c4c97adbd74d335afb6d0af3a53d30bb3a19817de4165fa0aa6d6c9e6069735"
+ },
+ "event_group_digest": "4668c13b2478f25f00c3197d83c22583021621a0b05c383a648b84fc590e186c",
+ "provenance_registry_digest": "bebbcc43828c104155b4130419fa5ecea1575460658f2e862c8d4828f1a3b9ff",
+ "selection_provenance_digest": "c2cacde58648ee9cf21ae6621ffd6f53f91b2d814398694f20fb3db9397b534a",
+ "leakage_audit_digest": "31da4487f95e38471d427c31f517d82f8978b91ac4b8558ed09cc17a0850c94a",
+ "split_discovery_digest": "0db4d63ef3208200f4d123830c7036b3da94af1e4d5866abc4b4348b7d41f7d5",
+ "clip_inventory_digest": "e374588a969913c8bd92c0c4b9595924f6c9c339d4212882c3493f0134b5880b",
+ "lineage_digest": "07759f9e9cbfc8cf54454d24840bfbbf8a5cb20db990b3e5d8a25d94567e7dd1",
+ "created_at_local_time": "2026-08-27 14:19:02",
+ "frozen_access_count": 0,
+ "structural_checks": [
+  {
+   "requirement": "development_validation_clip_disjoint",
+   "required": true,
+   "measured": {
+    "development": [
+     "video1_kff",
+     "video2_edwin"
+    ],
+    "validation": [
+     "video3_usopen",
+     "video4_allindia"
+    ]
+   },
+   "result": "PASS",
+   "why_it_matters": "selecting on a clip and then measuring stability on the same clip reports the selection back to itself."
+  },
+  {
+   "requirement": "minimum_frozen_clips_with_events",
+   "required": 2,
+   "measured": {
+    "eligible_with_events": [
+     "night_portrait",
+     "video5_lindan"
+    ],
+    "count": 2
+   },
+   "result": "PASS",
+   "why_it_matters": "one clip is one observation. A frozen result from a single clip cannot separate the system's behaviour from that clip's conditions, so no generalization claim is available from it at any accuracy level."
+  },
+  {
+   "requirement": "minimum_events_per_meaningful_frozen_clip",
+   "required": 2,
+   "measured": {
+    "events_per_eligible_clip": {
+     "night_portrait": 1,
+     "video5_lindan": 13
+    },
+    "meaningful_clips": [
+     "video5_lindan"
+    ],
+    "near_empty_clips": [
+     "night_portrait"
+    ]
+   },
+   "result": "FAIL",
+   "why_it_matters": "a clip contributing a single physical event is near-empty: it adds a clip to the count without adding a second independent observation of behaviour. Counting it toward clip diversity would satisfy the clip minimum without satisfying its purpose."
+  },
+  {
+   "requirement": "frozen_absent_from_selection_provenance",
+   "required": true,
+   "measured": {
+    "eligible": [
+     "night_portrait",
+     "video21_amateur",
+     "video5_lindan"
+    ],
+    "any_contaminated": []
+   },
+   "result": "PASS",
+   "why_it_matters": "the failure this whole workflow exists to prevent."
+  },
+  {
+   "requirement": "no_physical_event_crosses_splits",
+   "required": true,
+   "measured": {
+    "critical_leakage_findings": 0
+   },
+   "result": "PASS",
+   "why_it_matters": "an incident present on both sides is the same real-world event scored twice."
+  },
+  {
+   "requirement": "no_unresolved_split_conflict",
+   "required": true,
+   "measured": {
+    "unresolved": []
+   },
+   "result": "PASS",
+   "why_it_matters": "two split definitions are two different held-out sets; exactly one may be in force."
+  },
+  {
+   "requirement": "every_frozen_clip_has_known_provenance",
+   "required": true,
+   "measured": {
+    "unknown_provenance_parameters": []
+   },
+   "result": "PASS",
+   "why_it_matters": "an unknown source could be any clip, so it blocks every certification"
+  },
+  {
+   "requirement": "frozen_access_count",
+   "required": 0,
+   "measured": 0,
+   "result": "PASS",
+   "why_it_matters": "the single-look budget must still be unspent when the split is proposed."
+  },
+  {
+   "requirement": "event_grouping_validation_passes",
+   "required": "PASS",
+   "measured": "PASS",
+   "result": "PASS",
+   "why_it_matters": "an unvalidated grouping means the unit of evaluation is undefined"
+  }
+ ],
+ "SPLIT_STATE": "REFUSED_INSUFFICIENT_EVIDENCE",
+ "FROZEN_SPLIT_STATUS": "REFUSED_INSUFFICIENT_CLIP_DIVERSITY",
+ "CORPUS_DECISION": "REFUSED_INSUFFICIENT_CLIP_DIVERSITY",
+ "failed_requirements": [
+  "minimum_events_per_meaningful_frozen_clip"
+ ],
+ "refusal_reasons": [
+  {
+   "requirement": "minimum_events_per_meaningful_frozen_clip",
+   "required": 2,
+   "measured": {
+    "events_per_eligible_clip": {
+     "night_portrait": 1,
+     "video5_lindan": 13
+    },
+    "meaningful_clips": [
+     "video5_lindan"
+    ],
+    "near_empty_clips": [
+     "night_portrait"
+    ]
+   },
+   "result": "FAIL",
+   "why_it_matters": "a clip contributing a single physical event is near-empty: it adds a clip to the count without adding a second independent observation of behaviour. Counting it toward clip diversity would satisfy the clip minimum without satisfying its purpose."
+  }
+ ],
+ "generalization_claim_available": false,
+ "generalization_note": "1 clip(s) carry at least 2 physical events. A frozen result from one meaningful clip plus a near-empty one cannot separate the system's behaviour from that clip's conditions, so no cross-clip generalization claim is available from it at any accuracy level.",
+ "no_fake_manifest_written": true,
+ "note": "no CONTACT_EVALUATION_SPLIT_MANIFEST.json was written, because a manifest naming a frozen split that does not structurally exist would be a fake manifest."
+}

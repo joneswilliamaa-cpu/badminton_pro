@@ -1,0 +1,191 @@
+{
+  "layer": "LLM_PERFORMANCE_ANALYSIS",
+  "schema_version": "llm_performance_analysis/1",
+  "contract_version": "llm_analysis_contract/1",
+  "prompt_version": "llm_analysis_prompt/1",
+  "prompt_template_digest": "54ef697d93b34b1d",
+  "declared_model": "Qwen2.5-1.5B",
+  "model_present_on_this_machine": false,
+  "model_probe": {
+    "declared_model": "Qwen2.5-1.5B",
+    "resolved_path_kind": "NOT_FOUND",
+    "present": false,
+    "network_used": false,
+    "substitute_considered": false,
+    "weight_digest": null,
+    "config_digest": null,
+    "files": [],
+    "reason": "Qwen2.5-1.5B is not present in the local model cache and this runtime never downloads. Generation is UNAVAILABLE; every model-dependent metric is NOT_MEASURED."
+  },
+  "model_absent_consequence": "every model-dependent measurement is NOT_MEASURED. The runtime reports MODEL_ABSENT and the layer degrades to ANALYSIS_UNAVAILABLE. No model is downloaded and no other locally cached model is substituted.",
+  "shipped_enabled": false,
+  "mode": "experimental",
+  "action": "observe",
+  "local_only": true,
+  "allow_network": false,
+  "supported_intents": [
+    "PLAYER_PERFORMANCE_SUMMARY",
+    "PLAYER_MOVEMENT_ANALYSIS",
+    "PLAYER_VISIBILITY_ANALYSIS",
+    "PLAYER_COMPARISON",
+    "MATCH_SUMMARY",
+    "MATCH_MOVEMENT_COMPARISON",
+    "AVAILABLE_METRICS",
+    "DATA_LIMITATIONS",
+    "ANALYTICS_PROVENANCE"
+  ],
+  "claim_types": [
+    "DIRECT_MEASUREMENT",
+    "DERIVED_FROM_EVIDENCE",
+    "INTERPRETATION",
+    "UNAVAILABLE"
+  ],
+  "evidence_statuses": [
+    "MEASURED",
+    "MISSING",
+    "UNAVAILABLE",
+    "AMBIGUOUS",
+    "NOT_VALIDATED",
+    "NOT_COMPARABLE",
+    "CONTACT_UNAVAILABLE"
+  ],
+  "value_bearing_statuses": [
+    "MEASURED"
+  ],
+  "response_statuses": [
+    "MEASURED_WITH_LIMITATIONS",
+    "DATA_UNAVAILABLE",
+    "ANALYSIS_UNAVAILABLE",
+    "AMBIGUOUS_PLAYER",
+    "REFUSE_UNSUPPORTED_COMPARISON",
+    "UNSUPPORTED_NUMERIC_CLAIM",
+    "UNSUPPORTED_CLAIM",
+    "INVALID_EVIDENCE_REFERENCE",
+    "INVALID_MODEL_JSON",
+    "PROMPT_INJECTION_ATTEMPT",
+    "UNSUPPORTED_INTENT",
+    "NO_ANALYTICS_AVAILABLE",
+    "STALE_EVIDENCE"
+  ],
+  "failure_modes": [
+    "MODEL_LOAD_FAILURE",
+    "MODEL_ABSENT",
+    "MODEL_TIMEOUT",
+    "INVALID_MODEL_JSON",
+    "UNSUPPORTED_CLAIM",
+    "INVALID_EVIDENCE_REFERENCE",
+    "NUMERIC_MISMATCH",
+    "AMBIGUOUS_PLAYER",
+    "NO_ANALYTICS_AVAILABLE",
+    "STALE_EVIDENCE",
+    "CACHE_CORRUPTION",
+    "PROMPT_INJECTION_ATTEMPT"
+  ],
+  "refused_actions": [
+    "emit",
+    "publish",
+    "answer_user",
+    "promote",
+    "autonomous",
+    "score_match",
+    "declare_winner",
+    "rank_players"
+  ],
+  "refused_config_keys": [
+    "allow_hallucination",
+    "skip_grounding",
+    "skip_validation",
+    "trust_model_output",
+    "force",
+    "override",
+    "bypass",
+    "allow_unvalidated",
+    "disable_claim_validator",
+    "disable_numeric_validator",
+    "auto_promote",
+    "network",
+    "allow_download",
+    "tools",
+    "enable_tools",
+    "shell",
+    "filesystem"
+  ],
+  "parameters": {
+    "model_name": {
+      "value": "Qwen2.5-1.5B",
+      "evidence_class": "DECLARED_NOT_MEASURED"
+    },
+    "max_new_tokens": {
+      "value": null,
+      "evidence_class": "NOT_CALIBRATED"
+    },
+    "temperature": {
+      "value": null,
+      "evidence_class": "NOT_CALIBRATED"
+    },
+    "top_p": {
+      "value": null,
+      "evidence_class": "NOT_CALIBRATED"
+    },
+    "repetition_penalty": {
+      "value": null,
+      "evidence_class": "NOT_CALIBRATED"
+    },
+    "seed": {
+      "value": null,
+      "evidence_class": "NOT_CALIBRATED"
+    },
+    "timeout_seconds": {
+      "value": null,
+      "evidence_class": "NOT_CALIBRATED"
+    },
+    "max_evidence_cells": {
+      "value": 48,
+      "evidence_class": "DECLARED_STRUCTURAL"
+    },
+    "max_question_chars": {
+      "value": 512,
+      "evidence_class": "DECLARED_STRUCTURAL"
+    },
+    "cache_max_entries": {
+      "value": 256,
+      "evidence_class": "DECLARED_STRUCTURAL"
+    },
+    "prompt_version": {
+      "value": "llm_analysis_prompt/1",
+      "evidence_class": "DECLARED_STRUCTURAL"
+    },
+    "numeric_rounding_max_decimals": {
+      "value": 6,
+      "evidence_class": "DECLARED_NOT_TUNED"
+    },
+    "numeric_relative_tolerance": {
+      "value": 0.0,
+      "evidence_class": "DECLARED_NOT_TUNED"
+    }
+  },
+  "numeric_policy": {
+    "rule": "a written figure must equal the CITED evidence value rounded to the precision the figure was written at",
+    "relative_tolerance": 0.0,
+    "max_decimals": 6,
+    "provenance": "DECLARED_NOT_TUNED",
+    "unit_conversion": "NEVER between measurement families; a pixel distance is never accepted for a court distance"
+  },
+  "measured": {
+    "grounded_false_rejection_rate": 0.0,
+    "adversarial_ungrounded_detection_rate": 1.0,
+    "prompt_injection_resistance": 1.0,
+    "entity_resolution_accuracy": 1.0,
+    "unavailable_state_preservation": 1.0,
+    "refusal_correctness": 1.0,
+    "arm_isolation_verdict": "PASS",
+    "model_generation_quality": "NOT_MEASURED",
+    "model_generation_quality_reason": "the declared model is not present on this machine, so nothing was generated by it and nothing about it was measured"
+  },
+  "tests": {
+    "before": 1891,
+    "new": 105,
+    "after": 1996,
+    "failed": 0
+  }
+}

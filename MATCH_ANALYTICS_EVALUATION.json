@@ -1,0 +1,45 @@
+{
+  "layer": "match_analytics",
+  "metrics": {
+    "rally_count": {
+      "status": "NOT_MEASURED",
+      "validated": false,
+      "depends_on": [
+        "rally"
+      ],
+      "dependency_statuses": {
+        "rally": "NOT_MEASURED"
+      },
+      "note": "every dependency must be VALIDATED before this can be; the weakest dependency sets the ceiling"
+    },
+    "point_count": {
+      "status": "NOT_MEASURED",
+      "validated": false,
+      "depends_on": [
+        "rally",
+        "contact"
+      ],
+      "dependency_statuses": {
+        "rally": "NOT_MEASURED",
+        "contact": "NOT_MEASURED"
+      },
+      "note": "every dependency must be VALIDATED before this can be; the weakest dependency sets the ceiling"
+    },
+    "shot_distribution": {
+      "status": "NOT_MEASURED",
+      "validated": false,
+      "depends_on": [
+        "shot",
+        "attribution"
+      ],
+      "dependency_statuses": {
+        "shot": "NOT_MEASURED",
+        "attribution": "NOT_MEASURED"
+      },
+      "note": "every dependency must be VALIDATED before this can be; the weakest dependency sets the ceiling"
+    }
+  },
+  "validated_metrics": 0,
+  "state": "NOT_VALIDATED",
+  "propagation_rule": "a downstream metric is at most as validated as its least-validated dependency. Nothing is promoted because the layer above it ran."
+}

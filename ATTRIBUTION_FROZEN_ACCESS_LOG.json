@@ -1,0 +1,23 @@
+{
+ "log_version": "attribution_frozen_access_log/1",
+ "lineage_id": "attribution_v1",
+ "opened": 0,
+ "history": [],
+ "refusals": [
+  {
+   "at_local_time": "2026-08-27 18:38:46",
+   "evaluation_id": "c18f36fc1a72bca4",
+   "action": "REFUSED_NOT_OPENED",
+   "failed_checks": [
+    "policy locked",
+    "split manifest locked",
+    "selection provenance independent",
+    "leakage audit clean",
+    "reviewer agreement measured"
+   ],
+   "access_count_before": 0,
+   "access_count_after": 0
+  }
+ ],
+ "append_only": true
+}

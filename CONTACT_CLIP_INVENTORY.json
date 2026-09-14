@@ -1,0 +1,476 @@
+{
+ "inventory_version": "contact_evaluation_corpus/1",
+ "clips": {
+  "night_portrait": {
+   "clip_id": "night_portrait",
+   "source_video": "C:\\Users\\Welcome\\Downloads\\Pixel 6 Night video test Badminton Gameplay.mp4",
+   "source_path_exists_on_this_machine": true,
+   "source_file_sha256": "7dde9c2032fcfdcdbcecd74d1f7e1a95210c4482718f0d93dfaf1e11a11d651e",
+   "immutable_identifier": "1f1ea59f47d5093acc4727ff90bc827ff22ec96205de80f8343b6891240d45fd",
+   "identifier_basis": "content digest of the immutable source descriptor: absolute source path, start second, duration, resolution, fps and frame count. Filenames are NOT the identity: these clips are 30-second windows into longer videos, so several share one file.",
+   "source_descriptor": {
+    "source": "C:\\Users\\Welcome\\Downloads\\Pixel 6 Night video test Badminton Gameplay.mp4",
+    "start_sec": 0.0,
+    "seconds": 30.0,
+    "width": 720,
+    "height": 1280,
+    "fps": 30.0,
+    "frames": 319
+   },
+   "duration_seconds": 30.0,
+   "frame_rate": 30.0,
+   "resolution": "720x1280",
+   "frames": 319,
+   "packets": 1,
+   "packet_ids": [
+    "cp_0047"
+   ],
+   "physical_event_groups": 1,
+   "candidate_events_emitted": 1,
+   "labelled_events": 0,
+   "label_class_counts": {
+    "CONTACT": 0,
+    "NO_CONTACT": 0,
+    "UNCERTAIN": 0
+   },
+   "label_status": "UNLABELLED",
+   "source_corpus": "contact_evaluation_capture (outputs/shuttle_association/capture)",
+   "content_class": "BADMINTON",
+   "content_class_sources": {
+    "negative_control": [],
+    "not_marked_negative": [
+     "outputs/contact_detection/evaluation/step11_frozen_test.json",
+     "outputs/shuttle_association/capture/manifest.json"
+    ]
+   },
+   "content_class_attestation": null,
+   "content_class_disagreement": false,
+   "descriptions_by_artefact": {
+    "outputs/shuttle_association/capture/manifest.json": "night, PORTRAIT 720x1280, mostly predicted",
+    "outputs/contact_detection/evaluation/step11_frozen_test.json": "night, PORTRAIT 720x1280, mostly predicted"
+   },
+   "description": "night, PORTRAIT 720x1280, mostly predicted",
+   "has_packet_duplicated_elsewhere": false,
+   "has_event_duplicated_elsewhere": false,
+   "duplicate_note": "a group holding more than one packet is ONE incident sampled twice, which is duplication WITHIN the clip. No incident is shared across clips: the grouping key is clip-scoped."
+  },
+  "video1_kff": {
+   "clip_id": "video1_kff",
+   "source_video": "C:\\Users\\Welcome\\Downloads\\KFF Singapore Badminton Open 2026  Rankireddy_Shetty (IND) [4] vs Lee_Yang (TPE)  R16 - BWF TV (1080p, h264) - Trim.mp4",
+   "source_path_exists_on_this_machine": true,
+   "source_file_sha256": "c3b748e38dc38936826b72f159feb1db303f90b6ea4343181014076657923c43",
+   "immutable_identifier": "32396fc97faa850e746c10b0e78d03a42d079c89ea8bfa6b61b1df8a4830e73b",
+   "identifier_basis": "content digest of the immutable source descriptor: absolute source path, start second, duration, resolution, fps and frame count. Filenames are NOT the identity: these clips are 30-second windows into longer videos, so several share one file.",
+   "source_descriptor": {
+    "source": "C:\\Users\\Welcome\\Downloads\\KFF Singapore Badminton Open 2026  Rankireddy_Shetty (IND) [4] vs Lee_Yang (TPE)  R16 - BWF TV (1080p, h264) - Trim.mp4",
+    "start_sec": 200.0,
+    "seconds": 30.0,
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.001408695585962,
+    "frames": 900
+   },
+   "duration_seconds": 30.0,
+   "frame_rate": 30.001408695585962,
+   "resolution": "1920x1080",
+   "frames": 900,
+   "packets": 16,
+   "packet_ids": [
+    "cp_0005",
+    "cp_0006",
+    "cp_0010",
+    "cp_0011",
+    "cp_0014",
+    "cp_0017",
+    "cp_0022",
+    "cp_0024",
+    "cp_0029",
+    "cp_0031",
+    "cp_0032",
+    "cp_0036",
+    "cp_0039",
+    "cp_0043",
+    "cp_0056",
+    "cp_0062"
+   ],
+   "physical_event_groups": 8,
+   "candidate_events_emitted": 12,
+   "labelled_events": 0,
+   "label_class_counts": {
+    "CONTACT": 0,
+    "NO_CONTACT": 0,
+    "UNCERTAIN": 0
+   },
+   "label_status": "UNLABELLED",
+   "source_corpus": "contact_evaluation_capture (outputs/shuttle_association/capture)",
+   "content_class": "BADMINTON",
+   "content_class_sources": {
+    "negative_control": [],
+    "not_marked_negative": [
+     "outputs/contact_detection/evaluation/step9_disabled_byte_identity.json",
+     "outputs/contact_event_segmentation/evaluation/disabled_byte_identity.json",
+     "outputs/shuttle_association/capture/manifest.json"
+    ]
+   },
+   "content_class_attestation": null,
+   "content_class_disagreement": false,
+   "descriptions_by_artefact": {
+    "outputs/shuttle_association/capture/manifest.json": "broadcast 1080p doubles, camera cuts",
+    "outputs/contact_event_segmentation/evaluation/disabled_byte_identity.json": "broadcast 1080p, multi-racket, camera cuts",
+    "outputs/contact_detection/evaluation/step9_disabled_byte_identity.json": "broadcast 1080p, multi-racket, camera cuts"
+   },
+   "description": "broadcast 1080p doubles, camera cuts",
+   "has_packet_duplicated_elsewhere": true,
+   "has_event_duplicated_elsewhere": true,
+   "duplicate_note": "a group holding more than one packet is ONE incident sampled twice, which is duplication WITHIN the clip. No incident is shared across clips: the grouping key is clip-scoped."
+  },
+  "video21_amateur": {
+   "clip_id": "video21_amateur",
+   "source_video": "C:\\Users\\Welcome\\Downloads\\21_ Video.mp4",
+   "source_path_exists_on_this_machine": true,
+   "source_file_sha256": "77ada341aa6442fa06178d12839647ef122e879d2a098495250455b5064e41a6",
+   "immutable_identifier": "579a570fe8e6f084a81bea5441d1d37797b98c5ea43e7c29b2609f7ddec3aecd",
+   "identifier_basis": "content digest of the immutable source descriptor: absolute source path, start second, duration, resolution, fps and frame count. Filenames are NOT the identity: these clips are 30-second windows into longer videos, so several share one file.",
+   "source_descriptor": {
+    "source": "C:\\Users\\Welcome\\Downloads\\21_ Video.mp4",
+    "start_sec": 30.0,
+    "seconds": 30.0,
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.0,
+    "frames": 900
+   },
+   "duration_seconds": 30.0,
+   "frame_rate": 30.0,
+   "resolution": "1920x1080",
+   "frames": 900,
+   "packets": 0,
+   "packet_ids": [],
+   "physical_event_groups": 0,
+   "candidate_events_emitted": 0,
+   "labelled_events": 0,
+   "label_class_counts": {
+    "CONTACT": 0,
+    "NO_CONTACT": 0,
+    "UNCERTAIN": 0
+   },
+   "label_status": "UNLABELLED",
+   "source_corpus": "contact_evaluation_capture (outputs/shuttle_association/capture)",
+   "content_class": "NEGATIVE_CONTROL",
+   "content_class_sources": {
+    "negative_control": [
+     "ATTESTATION",
+     "outputs/contact_detection/evaluation/step9_disabled_byte_identity.json",
+     "outputs/contact_event_segmentation/evaluation/disabled_byte_identity.json"
+    ],
+    "not_marked_negative": [
+     "outputs/contact_detection/evaluation/step11_frozen_test.json",
+     "outputs/shuttle_association/capture/manifest.json"
+    ]
+   },
+   "content_class_attestation": {
+    "content_class": "NEGATIVE_CONTROL",
+    "content": "football",
+    "attested_by": "repository owner, direct statement",
+    "corroborated_by": [
+     "PLAYER_RACKET_ASSOCIATION_MODEL.json broader_revalidation_2026_08_26: episodes rv_015 and rv_016 describe racket false positives on empty football-pitch dirt and beside a running footballer",
+     "outputs/contact_event_segmentation/evaluation/disabled_byte_identity.json describes the clip as 'NEGATIVE CONTROL - not badminton'"
+    ],
+    "supersedes": "outputs/shuttle_association/capture/manifest.json, which describes it as 'amateur 1080p, mostly court-invalid' - a description of the COURT detector's output on the clip, not of the sport in it",
+    "why_it_still_is_not_frozen_eligible": "resolving the content class does not create evidence. The clip carries 0 review packets and 0 physical contact events, so it contributes nothing to either side of a contact split. Its value is as a NEGATIVE CONTROL: a layer that attributes rackets to footballers is broken, and this clip is where that shows."
+   },
+   "content_class_disagreement": false,
+   "descriptions_by_artefact": {
+    "outputs/shuttle_association/capture/manifest.json": "amateur 1080p, mostly court-invalid",
+    "outputs/contact_event_segmentation/evaluation/disabled_byte_identity.json": "NEGATIVE CONTROL - not badminton, court-invalid, mostly predicted tracks",
+    "outputs/contact_detection/evaluation/step9_disabled_byte_identity.json": "NEGATIVE CONTROL - court-invalid, mostly predicted tracks",
+    "outputs/contact_detection/evaluation/step11_frozen_test.json": "amateur 1080p, mostly court-invalid"
+   },
+   "description": "amateur 1080p, mostly court-invalid",
+   "has_packet_duplicated_elsewhere": false,
+   "has_event_duplicated_elsewhere": false,
+   "duplicate_note": "a group holding more than one packet is ONE incident sampled twice, which is duplication WITHIN the clip. No incident is shared across clips: the grouping key is clip-scoped."
+  },
+  "video2_edwin": {
+   "clip_id": "video2_edwin",
+   "source_video": "C:\\Users\\Welcome\\Desktop\\EDWIN JOY _ KERALA STATE SENIOR RANKING BADMINTON 2026.mp4",
+   "source_path_exists_on_this_machine": true,
+   "source_file_sha256": "4998bd329c80f0d419befa8693da9d1b2c86d52b3577495f9ee8f7e98facdcd3",
+   "immutable_identifier": "218c026591d3af1763b2592b2d271d7408d2440834ce214c4f7f73b0abcd8d43",
+   "identifier_basis": "content digest of the immutable source descriptor: absolute source path, start second, duration, resolution, fps and frame count. Filenames are NOT the identity: these clips are 30-second windows into longer videos, so several share one file.",
+   "source_descriptor": {
+    "source": "C:\\Users\\Welcome\\Desktop\\EDWIN JOY _ KERALA STATE SENIOR RANKING BADMINTON 2026.mp4",
+    "start_sec": 300.0,
+    "seconds": 30.0,
+    "width": 1280,
+    "height": 720,
+    "fps": 60.0,
+    "frames": 1800
+   },
+   "duration_seconds": 30.0,
+   "frame_rate": 60.0,
+   "resolution": "1280x720",
+   "frames": 1800,
+   "packets": 16,
+   "packet_ids": [
+    "cp_0002",
+    "cp_0004",
+    "cp_0007",
+    "cp_0015",
+    "cp_0033",
+    "cp_0034",
+    "cp_0042",
+    "cp_0051",
+    "cp_0053",
+    "cp_0054",
+    "cp_0055",
+    "cp_0057",
+    "cp_0058",
+    "cp_0059",
+    "cp_0064",
+    "cp_0065"
+   ],
+   "physical_event_groups": 12,
+   "candidate_events_emitted": 17,
+   "labelled_events": 0,
+   "label_class_counts": {
+    "CONTACT": 0,
+    "NO_CONTACT": 0,
+    "UNCERTAIN": 0
+   },
+   "label_status": "UNLABELLED",
+   "source_corpus": "contact_evaluation_capture (outputs/shuttle_association/capture)",
+   "content_class": "BADMINTON",
+   "content_class_sources": {
+    "negative_control": [],
+    "not_marked_negative": [
+     "outputs/contact_detection/evaluation/step9_disabled_byte_identity.json",
+     "outputs/contact_event_segmentation/evaluation/disabled_byte_identity.json",
+     "outputs/shuttle_association/capture/manifest.json"
+    ]
+   },
+   "content_class_attestation": null,
+   "content_class_disagreement": false,
+   "descriptions_by_artefact": {
+    "outputs/shuttle_association/capture/manifest.json": "720p60 doubles, court valid throughout, no cuts",
+    "outputs/contact_event_segmentation/evaluation/disabled_byte_identity.json": "720p60, court valid throughout - difficult detection footage",
+    "outputs/contact_detection/evaluation/step9_disabled_byte_identity.json": "720p60, court valid throughout, pose-rich"
+   },
+   "description": "720p60 doubles, court valid throughout, no cuts",
+   "has_packet_duplicated_elsewhere": true,
+   "has_event_duplicated_elsewhere": true,
+   "duplicate_note": "a group holding more than one packet is ONE incident sampled twice, which is duplication WITHIN the clip. No incident is shared across clips: the grouping key is clip-scoped."
+  },
+  "video3_usopen": {
+   "clip_id": "video3_usopen",
+   "source_video": "C:\\Users\\Welcome\\Downloads\\YONEX US Open 2026  Su Li Yang (TPE) [8] vs Kidambi Srikanth (IND) [5]  F - BWF TV (1080p, h264) - Trim.mp4",
+   "source_path_exists_on_this_machine": true,
+   "source_file_sha256": "ca977719a32e772c614db60437a626deb902a1b9a5cda198572b5a1f01128675",
+   "immutable_identifier": "63528ffdc6a1a43df334e647c7560c82cd44bb67cd778aae5ff48956ae3bacf8",
+   "identifier_basis": "content digest of the immutable source descriptor: absolute source path, start second, duration, resolution, fps and frame count. Filenames are NOT the identity: these clips are 30-second windows into longer videos, so several share one file.",
+   "source_descriptor": {
+    "source": "C:\\Users\\Welcome\\Downloads\\YONEX US Open 2026  Su Li Yang (TPE) [8] vs Kidambi Srikanth (IND) [5]  F - BWF TV (1080p, h264) - Trim.mp4",
+    "start_sec": 200.0,
+    "seconds": 30.0,
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.000400036105823,
+    "frames": 900
+   },
+   "duration_seconds": 30.0,
+   "frame_rate": 30.000400036105823,
+   "resolution": "1920x1080",
+   "frames": 900,
+   "packets": 1,
+   "packet_ids": [
+    "cp_0041"
+   ],
+   "physical_event_groups": 1,
+   "candidate_events_emitted": 1,
+   "labelled_events": 0,
+   "label_class_counts": {
+    "CONTACT": 0,
+    "NO_CONTACT": 0,
+    "UNCERTAIN": 0
+   },
+   "label_status": "UNLABELLED",
+   "source_corpus": "contact_evaluation_capture (outputs/shuttle_association/capture)",
+   "content_class": "BADMINTON",
+   "content_class_sources": {
+    "negative_control": [],
+    "not_marked_negative": [
+     "outputs/shuttle_association/capture/manifest.json"
+    ]
+   },
+   "content_class_attestation": null,
+   "content_class_disagreement": false,
+   "descriptions_by_artefact": {
+    "outputs/shuttle_association/capture/manifest.json": "broadcast 1080p SINGLES"
+   },
+   "description": "broadcast 1080p SINGLES",
+   "has_packet_duplicated_elsewhere": false,
+   "has_event_duplicated_elsewhere": false,
+   "duplicate_note": "a group holding more than one packet is ONE incident sampled twice, which is duplication WITHIN the clip. No incident is shared across clips: the grouping key is clip-scoped."
+  },
+  "video4_allindia": {
+   "clip_id": "video4_allindia",
+   "source_video": "C:\\Users\\Welcome\\Downloads\\s Ashith & Amrutha - ALL INDIA SENIOR RANKING TOURNAMENT - Trim.mp4",
+   "source_path_exists_on_this_machine": true,
+   "source_file_sha256": "09675ecf84361f561c80f615f2b943b4bb33019c8436fd6cbc5f2a4f8150c221",
+   "immutable_identifier": "810b22e58b3374f499f8d06a003729b76312409639b0b2dbefed375a183182ca",
+   "identifier_basis": "content digest of the immutable source descriptor: absolute source path, start second, duration, resolution, fps and frame count. Filenames are NOT the identity: these clips are 30-second windows into longer videos, so several share one file.",
+   "source_descriptor": {
+    "source": "C:\\Users\\Welcome\\Downloads\\s Ashith & Amrutha - ALL INDIA SENIOR RANKING TOURNAMENT - Trim.mp4",
+    "start_sec": 40.0,
+    "seconds": 30.0,
+    "width": 1280,
+    "height": 720,
+    "fps": 30.00288408888567,
+    "frames": 900
+   },
+   "duration_seconds": 30.0,
+   "frame_rate": 30.00288408888567,
+   "resolution": "1280x720",
+   "frames": 900,
+   "packets": 16,
+   "packet_ids": [
+    "cp_0009",
+    "cp_0013",
+    "cp_0016",
+    "cp_0018",
+    "cp_0020",
+    "cp_0026",
+    "cp_0027",
+    "cp_0028",
+    "cp_0030",
+    "cp_0035",
+    "cp_0038",
+    "cp_0040",
+    "cp_0045",
+    "cp_0052",
+    "cp_0060",
+    "cp_0063"
+   ],
+   "physical_event_groups": 10,
+   "candidate_events_emitted": 17,
+   "labelled_events": 0,
+   "label_class_counts": {
+    "CONTACT": 0,
+    "NO_CONTACT": 0,
+    "UNCERTAIN": 0
+   },
+   "label_status": "UNLABELLED",
+   "source_corpus": "contact_evaluation_capture (outputs/shuttle_association/capture)",
+   "content_class": "BADMINTON",
+   "content_class_sources": {
+    "negative_control": [],
+    "not_marked_negative": [
+     "outputs/shuttle_association/capture/manifest.json"
+    ]
+   },
+   "content_class_attestation": null,
+   "content_class_disagreement": false,
+   "descriptions_by_artefact": {
+    "outputs/shuttle_association/capture/manifest.json": "mixed doubles, few cuts"
+   },
+   "description": "mixed doubles, few cuts",
+   "has_packet_duplicated_elsewhere": true,
+   "has_event_duplicated_elsewhere": true,
+   "duplicate_note": "a group holding more than one packet is ONE incident sampled twice, which is duplication WITHIN the clip. No incident is shared across clips: the grouping key is clip-scoped."
+  },
+  "video5_lindan": {
+   "clip_id": "video5_lindan",
+   "source_video": "C:\\Users\\Welcome\\Downloads\\Lin Dan Vs. Lee Chong Wei - best rallies and highlights from Asian Championship - Trim.mp4",
+   "source_path_exists_on_this_machine": true,
+   "source_file_sha256": "ea675ebaca6c1b955b6d18eb74f7d5ca0fe833207800bd669074e65ef427578a",
+   "immutable_identifier": "7c4c97adbd74d335afb6d0af3a53d30bb3a19817de4165fa0aa6d6c9e6069735",
+   "identifier_basis": "content digest of the immutable source descriptor: absolute source path, start second, duration, resolution, fps and frame count. Filenames are NOT the identity: these clips are 30-second windows into longer videos, so several share one file.",
+   "source_descriptor": {
+    "source": "C:\\Users\\Welcome\\Downloads\\Lin Dan Vs. Lee Chong Wei - best rallies and highlights from Asian Championship - Trim.mp4",
+    "start_sec": 0.0,
+    "seconds": 30.0,
+    "width": 1280,
+    "height": 720,
+    "fps": 30.000933605116156,
+    "frames": 772
+   },
+   "duration_seconds": 30.0,
+   "frame_rate": 30.000933605116156,
+   "resolution": "1280x720",
+   "frames": 772,
+   "packets": 16,
+   "packet_ids": [
+    "cp_0001",
+    "cp_0003",
+    "cp_0008",
+    "cp_0012",
+    "cp_0019",
+    "cp_0021",
+    "cp_0023",
+    "cp_0025",
+    "cp_0037",
+    "cp_0044",
+    "cp_0046",
+    "cp_0048",
+    "cp_0049",
+    "cp_0050",
+    "cp_0061",
+    "cp_0066"
+   ],
+   "physical_event_groups": 13,
+   "candidate_events_emitted": 16,
+   "labelled_events": 0,
+   "label_class_counts": {
+    "CONTACT": 0,
+    "NO_CONTACT": 0,
+    "UNCERTAIN": 0
+   },
+   "label_status": "UNLABELLED",
+   "source_corpus": "contact_evaluation_capture (outputs/shuttle_association/capture)",
+   "content_class": "BADMINTON",
+   "content_class_sources": {
+    "negative_control": [],
+    "not_marked_negative": [
+     "outputs/contact_detection/evaluation/step11_frozen_test.json",
+     "outputs/shuttle_association/capture/manifest.json"
+    ]
+   },
+   "content_class_attestation": null,
+   "content_class_disagreement": false,
+   "descriptions_by_artefact": {
+    "outputs/shuttle_association/capture/manifest.json": "edited highlights, singles",
+    "outputs/contact_detection/evaluation/step11_frozen_test.json": "edited highlights, singles"
+   },
+   "description": "edited highlights, singles",
+   "has_packet_duplicated_elsewhere": true,
+   "has_event_duplicated_elsewhere": true,
+   "duplicate_note": "a group holding more than one packet is ONE incident sampled twice, which is duplication WITHIN the clip. No incident is shared across clips: the grouping key is clip-scoped."
+  }
+ },
+ "clip_count": 7,
+ "clips_with_packets": [
+  "night_portrait",
+  "video1_kff",
+  "video2_edwin",
+  "video3_usopen",
+  "video4_allindia",
+  "video5_lindan"
+ ],
+ "clips_without_packets": [
+  "video21_amateur"
+ ],
+ "total_packets": 66,
+ "total_physical_event_groups": 45,
+ "total_labelled_events": 0,
+ "duplicate_immutable_identifiers": [],
+ "identifier_collisions": 0,
+ "negative_controls": [
+  "video21_amateur"
+ ],
+ "unknown_content_class": [],
+ "content_class_disagreements": [],
+ "content_class_disagreement_note": "a clip whose artefacts disagree about whether it is badminton cannot be relied on as either a positive corpus member or a negative control. The disagreement is reported rather than resolved, because resolving it requires watching the footage.",
+ "source_files_reachable": 7,
+ "source_reachability_note": "a source file that is not reachable from this machine cannot be byte-digested here. The immutable identifier is still stable, because it is a digest of the source DESCRIPTOR recorded at capture time, which does not depend on the file being present.",
+ "inventoried_at_local_time": "2026-08-27 14:19:02"
+}

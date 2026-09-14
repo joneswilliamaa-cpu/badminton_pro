@@ -1,0 +1,31 @@
+{
+ "declared_before_execution": true,
+ "search_space": {
+  "timing_tolerance_frames": [
+   2,
+   3,
+   6
+  ],
+  "ambiguous_handling": [
+   "EXCLUDE_FROM_PRECISION",
+   "COUNT_AS_NEGATIVE"
+  ],
+  "rejected_handling": [
+   "NEVER_A_PREDICTION"
+  ],
+  "uncertain_ground_truth_handling": [
+   "EXCLUDE_AND_REPORT_SEPARATELY"
+  ]
+ },
+ "search_space_size": 6,
+ "selection_metric": "event-level F1 on the development split, with the clip-level 95% interval",
+ "evaluated_configurations": [],
+ "ground_truth_labels_available": 0,
+ "frozen_test_opened_during_selection": false,
+ "SELECTION": "NOT_PERFORMED",
+ "reason": "there are ZERO ground-truth labels, so no configuration can be evaluated and no selection is possible. Selecting on unlabelled data would be choosing a policy by how many events it happens to emit, which measures verbosity and not correctness.",
+ "selected_configuration": null,
+ "failed_acceptance_criteria": [
+  "every accuracy criterion - none is evaluable"
+ ]
+}

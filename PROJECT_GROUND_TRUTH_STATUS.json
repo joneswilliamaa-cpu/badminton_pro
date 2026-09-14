@@ -1,0 +1,764 @@
+{
+ "status_version": "project_ground_truth_status/2",
+ "generated_at": "2026-09-11T04:32:13.668452+00:00",
+ "review_lifecycle": {
+  "PROJECT_EVENTS_DISCOVERED": 48,
+  "PROJECT_EVENTS_WITH_FEATURES": 14,
+  "ANNOTATION_AVAILABLE": false,
+  "ANNOTATION_REQUIRED": 14,
+  "ANNOTATION_COMPLETED": 0,
+  "FIRST_REVIEW_COMPLETED": 0,
+  "SECOND_REVIEW_COMPLETED": 0,
+  "DOUBLE_ANNOTATED": 0,
+  "LABELED": 0,
+  "AMBIGUOUS": 0,
+  "UNOBSERVABLE": 0,
+  "UNKNOWN": 0,
+  "REQUIRES_REVIEW": 0,
+  "CONFLICTED": 0,
+  "CONFLICTS_RESOLVED": 0,
+  "DEFINITION_APPROVED": false,
+  "DEFINITIONS_TOTAL": 7,
+  "DEFINITIONS_APPROVED": 0,
+  "DOMAIN_QUESTIONS_TOTAL": 12,
+  "DOMAIN_QUESTIONS_RESOLVED": 0,
+  "INTER_RATER_POLICY_STATUS": "INTER_RATER_POLICY_NOT_APPROVED",
+  "INTER_RATER_AGREEMENT": {
+   "AGREEMENT_COUNT": 0,
+   "DISAGREEMENT_COUNT": 0,
+   "TOTAL_DOUBLE_ANNOTATED": 0,
+   "RATE": null,
+   "MEASURABLE": false,
+   "NOT_MEASURABLE_REASON": "fewer than two independent reviewers have annotated any event, so agreement is NOT_MEASURABLE — never 1.0, and never fabricated"
+  },
+  "APPROVED_GROUND_TRUTH": 0,
+  "TRAINING_CANDIDATES": 0,
+  "DATASET_READY": false,
+  "BLOCKED": 14,
+  "FIRST_FAILING_GATE": "HUMAN_ANNOTATED"
+ },
+ "review_assignments": {
+  "service_version": "project_annotation_service/1",
+  "first_review_completed": 0,
+  "second_review_completed": 0,
+  "double_annotated_count": 0,
+  "annotation_required": 14,
+  "independence_rule": "a second review is assigned to a DIFFERENT reviewer, receives the same blind packet, and is recorded without either reviewer seeing the other's label, rationale or the agreement status."
+ },
+ "inter_rater_agreement": {
+  "service_version": "project_annotation_service/1",
+  "total_double_annotated": 0,
+  "agreement_count": 0,
+  "disagreement_count": 0,
+  "pairs": [],
+  "raters": "INDEPENDENT_HUMAN annotations only",
+  "excluded_raters": [
+   "classifier predictions",
+   "model confidence",
+   "synthetic labels",
+   "public dataset labels"
+  ],
+  "policy_status": "INTER_RATER_POLICY_NOT_APPROVED",
+  "policy_threshold": null,
+  "agreement_rate": null,
+  "agreement_rate_is_not_a_verdict": "a rate is a count divided by a count. Whether it is high enough is a policy question, and the policy is INTER_RATER_POLICY_NOT_APPROVED",
+  "kappa": null,
+  "kappa_withheld_because": "the protocol withholds kappa when expected chance agreement exceeds 0.9, which a skewed stroke prevalence produces. It is not computed here at all while fewer than two reviewers exist.",
+  "measurable": false,
+  "not_measurable_reason": "fewer than two independent reviewers have annotated any event, so agreement is NOT_MEASURABLE — never 1.0, and never fabricated"
+ },
+ "conflicts": [],
+ "training_eligibility": {
+  "service_version": "project_annotation_service/1",
+  "gate_values": [
+   "YES",
+   "NO",
+   "NOT_APPLICABLE",
+   "NOT_CHECKED",
+   "BLOCKED"
+  ],
+  "gates": [
+   {
+    "gate": "EVENT_VALID",
+    "needs": "a canonical contact event with a stable identity"
+   },
+   {
+    "gate": "FEATURE_SCHEMA_COMPATIBLE",
+    "needs": "the production feature schema, in its order"
+   },
+   {
+    "gate": "HUMAN_ANNOTATED",
+    "needs": "an annotation by an independent human"
+   },
+   {
+    "gate": "APPROVED_LABEL",
+    "needs": "a label from the approved active taxonomy"
+   },
+   {
+    "gate": "DEFINITION_APPROVED",
+    "needs": "the stroke definitions are approved"
+   },
+   {
+    "gate": "DOMAIN_QUESTIONS_RESOLVED",
+    "needs": "every open domain question is resolved"
+   },
+   {
+    "gate": "REVIEWER_AUTHORIZED",
+    "needs": "the reviewer holds a domain-decision role"
+   },
+   {
+    "gate": "CONFLICT_RESOLVED",
+    "needs": "no unresolved disagreement"
+   },
+   {
+    "gate": "INTER_RATER_REQUIREMENTS_SATISFIED",
+    "needs": "the agreement requirement is met"
+   },
+   {
+    "gate": "GROUND_TRUTH_APPROVED",
+    "needs": "the annotation is accepted as ground truth"
+   },
+   {
+    "gate": "SPLIT_ASSIGNED",
+    "needs": "a partition assigned by the existing split policy"
+   },
+   {
+    "gate": "LEAKAGE_CHECK_PASSED",
+    "needs": "no event shares a match across partitions"
+   }
+  ],
+  "training_eligible": 0,
+  "by_gate": {
+   "EVENT_VALID": {
+    "YES": 14
+   },
+   "FEATURE_SCHEMA_COMPATIBLE": {
+    "YES": 14
+   },
+   "HUMAN_ANNOTATED": {
+    "NO": 14
+   },
+   "APPROVED_LABEL": {
+    "NOT_CHECKED": 14
+   },
+   "DEFINITION_APPROVED": {
+    "NO": 14
+   },
+   "DOMAIN_QUESTIONS_RESOLVED": {
+    "NO": 14
+   },
+   "REVIEWER_AUTHORIZED": {
+    "NOT_CHECKED": 14
+   },
+   "CONFLICT_RESOLVED": {
+    "NOT_APPLICABLE": 14
+   },
+   "INTER_RATER_REQUIREMENTS_SATISFIED": {
+    "BLOCKED": 14
+   },
+   "GROUND_TRUTH_APPROVED": {
+    "NO": 14
+   },
+   "SPLIT_ASSIGNED": {
+    "NOT_CHECKED": 14
+   },
+   "LEAKAGE_CHECK_PASSED": {
+    "NOT_CHECKED": 14
+   }
+  },
+  "first_failing_gate": "HUMAN_ANNOTATED",
+  "split_unit": "MATCH",
+  "split_note": "the split unit stays MATCH and comes from the existing split policy. Annotation order, reviewer identity and classifier output are not inputs to it, and no partition is assigned before the dataset gates pass.",
+  "a_missing_gate_is_not_a_zero": "NOT_CHECKED means the gate was never reached; BLOCKED means an approval it depends on does not exist. Neither is NO, and none of them is 0."
+ },
+ "ground_truth_approval_conditions": [
+  {
+   "condition": "AUTHORIZED_REVIEWER",
+   "needs": "the annotation was made by an eligible domain reviewer"
+  },
+  {
+   "condition": "VALID_PROTOCOL",
+   "needs": "the annotation records the corpus's protocol version"
+  },
+  {
+   "condition": "VALID_TAXONOMY",
+   "needs": "the annotation records the taxonomy version it used"
+  },
+  {
+   "condition": "DEFINITION_APPROVED",
+   "needs": "the stroke definitions are approved"
+  },
+  {
+   "condition": "DOMAIN_QUESTIONS_RESOLVED",
+   "needs": "every open domain question is resolved"
+  },
+  {
+   "condition": "HUMAN_ANNOTATION_EXISTS",
+   "needs": "a human annotation exists for the event"
+  },
+  {
+   "condition": "SUPPORTED_LABEL_OR_STATE",
+   "needs": "the label or state is in the approved vocabulary"
+  },
+  {
+   "condition": "NO_UNRESOLVED_CONFLICT",
+   "needs": "no disagreement is outstanding"
+  },
+  {
+   "condition": "INTER_RATER_SATISFIED",
+   "needs": "the inter-rater requirement is met"
+  },
+  {
+   "condition": "ADJUDICATION_WHERE_REQUIRED",
+   "needs": "any conflict has an authorised adjudication"
+  },
+  {
+   "condition": "COMPLETE_PROVENANCE",
+   "needs": "reviewer, role, qualification, rationale and timestamps"
+  },
+  {
+   "condition": "NO_CLASSIFIER_LEAKAGE",
+   "needs": "no model output appears in the annotation"
+  },
+  {
+   "condition": "STABLE_FEATURE_IDENTITY",
+   "needs": "the feature vector is unchanged since annotation"
+  }
+ ],
+ "annotation_states": [
+  "LABELED",
+  "AMBIGUOUS",
+  "UNOBSERVABLE",
+  "UNKNOWN",
+  "REQUIRES_REVIEW",
+  "NOT_ANNOTATED",
+  "CONFLICT"
+ ],
+ "state_is_not_label": "a reviewer submits a STATE. UNCLEAR is a member of the underlying label vocabulary and is not a state; label_for_state is the only place the two meet.",
+ "counts": {
+  "service_version": "project_annotation_service/1",
+  "project_events_with_features": 14,
+  "annotated": 0,
+  "unannotated": 14,
+  "ambiguous": 0,
+  "unobservable": 0,
+  "unknown": 0,
+  "conflicted": 0,
+  "approved_ground_truth": 0,
+  "training_candidates": 0,
+  "per_label": {},
+  "annotation_available": false,
+  "dataset_ready": false,
+  "blockers": [
+   "NO_ELIGIBLE_DOMAIN_REVIEWER_REGISTERED",
+   "NO_HUMAN_ANNOTATION_EXISTS",
+   "STROKE_DEFINITION_NOT_APPROVED",
+   "INTER_RATER_POLICY_NOT_APPROVED",
+   "INSUFFICIENT_PROJECT_GROUND_TRUTH"
+  ],
+  "eligible_reviewers": 0
+ },
+ "candidate_requirements": [
+  {
+   "requirement": "CANONICAL_CONTACT_EVENT",
+   "needs": "a canonical contact event with an event id"
+  },
+  {
+   "requirement": "PRODUCTION_FEATURE_VECTOR",
+   "needs": "a feature vector from the project's own extractor"
+  },
+  {
+   "requirement": "VALID_FEATURE_SCHEMA",
+   "needs": "every feature name declared by the production schema, in its order"
+  },
+  {
+   "requirement": "USABLE_VIDEO_EVIDENCE",
+   "needs": "a content digest for the video and a peak frame to look at"
+  }
+ ],
+ "quality_control": {
+  "service_version": "project_annotation_service/1",
+  "project_events_with_features": 14,
+  "project_events_total": 48,
+  "total_candidates": 14,
+  "annotated": 0,
+  "unannotated": 14,
+  "labeled": 0,
+  "ambiguous": 0,
+  "unobservable": 0,
+  "unknown": 0,
+  "requires_review": 0,
+  "conflicted": 0,
+  "approved_ground_truth": 0,
+  "per_label": {},
+  "by_state": {
+   "LABELED": 0,
+   "AMBIGUOUS": 0,
+   "UNOBSERVABLE": 0,
+   "UNKNOWN": 0,
+   "REQUIRES_REVIEW": 0,
+   "NOT_ANNOTATED": 14,
+   "CONFLICT": 0
+  },
+  "state_meaning": {
+   "LABELED": "a single stroke class is asserted",
+   "AMBIGUOUS": "more than one stroke class is genuinely supported by the evidence",
+   "UNOBSERVABLE": "the evidence needed to determine the stroke is not visible or not sufficient",
+   "UNKNOWN": "the reviewer cannot place the event in the vocabulary at all",
+   "REQUIRES_REVIEW": "queued for a further reviewer before any label is accepted",
+   "NOT_ANNOTATED": "no human has looked at this event",
+   "CONFLICT": "independent reviewers disagree; no winner is chosen automatically"
+  },
+  "annotated_is_not_validated": "an annotated event has one named opinion attached. Agreement between independent reviewers is a separate measurement, and its policy is INTER_RATER_POLICY_NOT_APPROVED",
+  "inter_rater_policy": {
+   "service_version": "project_annotation_service/1",
+   "state": "INTER_RATER_POLICY_NOT_APPROVED",
+   "approved": false,
+   "threshold": null,
+   "metric": null,
+   "policy": null,
+   "required_fields": [
+    "independent_reviewer_definition",
+    "double_annotation_scope",
+    "agreement_metric",
+    "ambiguous_treatment",
+    "conflict_definition",
+    "adjudication_authority",
+    "minimum_agreement"
+   ],
+   "missing_fields": [
+    "independent_reviewer_definition",
+    "double_annotation_scope",
+    "agreement_metric",
+    "ambiguous_treatment",
+    "conflict_definition",
+    "adjudication_authority",
+    "minimum_agreement"
+   ],
+   "approver_id": null,
+   "approver_role": null,
+   "approved_at": null,
+   "reason": "No approved policy states how much reviewer agreement is enough, and none is invented here. The annotation protocol additionally withholds kappa when expected chance agreement exceeds 0.9, which a skewed stroke prevalence produces.",
+   "minimum_independent_reviewers_for_agreement": 2,
+   "agreement_with_fewer": "NOT_MEASURABLE — never 1.0, and never fabricated",
+   "how_to_approve": "scripts/record_domain_governance.py approve-policy, by a reviewer whose role permits a domain decision. Before this existed the gate had no way in."
+  }
+ },
+ "reviewer_gate": {
+  "service_version": "project_annotation_service/1",
+  "permitted": false,
+  "eligible_roles": [
+   "BADMINTON_DOMAIN_REVIEWER",
+   "APPROVING_AUTHORITY"
+  ],
+  "refused_roles": [
+   "REPOSITORY_AUTHOR",
+   "SOFTWARE_DEVELOPER",
+   "ANNOTATION_REVIEWER"
+  ],
+  "registered_reviewers": 0,
+  "eligible_reviewers": 0,
+  "reviewer": null,
+  "blockers": [
+   "NO_ELIGIBLE_DOMAIN_REVIEWER_REGISTERED"
+  ],
+  "qualification_is_never_inferred": "qualification_basis is free text a human supplied. Nothing derives it from a role string, an email domain, or a history of previous annotations.",
+  "this_process_cannot_register_itself": "register_reviewer refuses the identities in threshold_authority.FORBIDDEN_AUTHORITIES."
+ },
+ "inter_rater_policy": {
+  "service_version": "project_annotation_service/1",
+  "state": "INTER_RATER_POLICY_NOT_APPROVED",
+  "approved": false,
+  "threshold": null,
+  "metric": null,
+  "policy": null,
+  "required_fields": [
+   "independent_reviewer_definition",
+   "double_annotation_scope",
+   "agreement_metric",
+   "ambiguous_treatment",
+   "conflict_definition",
+   "adjudication_authority",
+   "minimum_agreement"
+  ],
+  "missing_fields": [
+   "independent_reviewer_definition",
+   "double_annotation_scope",
+   "agreement_metric",
+   "ambiguous_treatment",
+   "conflict_definition",
+   "adjudication_authority",
+   "minimum_agreement"
+  ],
+  "approver_id": null,
+  "approver_role": null,
+  "approved_at": null,
+  "reason": "No approved policy states how much reviewer agreement is enough, and none is invented here. The annotation protocol additionally withholds kappa when expected chance agreement exceeds 0.9, which a skewed stroke prevalence produces.",
+  "minimum_independent_reviewers_for_agreement": 2,
+  "agreement_with_fewer": "NOT_MEASURABLE — never 1.0, and never fabricated",
+  "how_to_approve": "scripts/record_domain_governance.py approve-policy, by a reviewer whose role permits a domain decision. Before this existed the gate had no way in."
+ },
+ "training_candidates": {
+  "service_version": "project_annotation_service/1",
+  "requirements": [
+   {
+    "requirement": "HUMAN_GROUND_TRUTH",
+    "needs": "an accepted human label for the event"
+   },
+   {
+    "requirement": "PROJECT_FEATURE_VECTOR",
+    "needs": "a vector from the project's own extractor"
+   },
+   {
+    "requirement": "TAXONOMY_VERSION",
+    "needs": "the taxonomy version the label was applied under"
+   },
+   {
+    "requirement": "REVIEWER_PROVENANCE",
+    "needs": "reviewer id, role and qualification basis"
+   },
+   {
+    "requirement": "EVENT_IDENTITY",
+    "needs": "analysis id and event id"
+   },
+   {
+    "requirement": "VIDEO_IDENTITY",
+    "needs": "the content digest of the video"
+   },
+   {
+    "requirement": "NO_CONFLICT",
+    "needs": "no unresolved disagreement on the event"
+   },
+   {
+    "requirement": "NO_LEAKAGE",
+    "needs": "the annotation names the video it was drawn from"
+   }
+  ],
+  "rows": [
+   {
+    "analysis_id": "upload_1855839a44",
+    "event_id": "ce_801a56d21152c14c",
+    "training_candidate": false,
+    "requirements": {
+     "HUMAN_GROUND_TRUTH": false,
+     "PROJECT_FEATURE_VECTOR": true,
+     "TAXONOMY_VERSION": false,
+     "REVIEWER_PROVENANCE": false,
+     "EVENT_IDENTITY": true,
+     "VIDEO_IDENTITY": true,
+     "NO_CONFLICT": true,
+     "NO_LEAKAGE": true
+    },
+    "unmet": [
+     "HUMAN_GROUND_TRUTH",
+     "TAXONOMY_VERSION",
+     "REVIEWER_PROVENANCE"
+    ]
+   },
+   {
+    "analysis_id": "upload_1855839a44",
+    "event_id": "ce_4f83bbc81f40e888",
+    "training_candidate": false,
+    "requirements": {
+     "HUMAN_GROUND_TRUTH": false,
+     "PROJECT_FEATURE_VECTOR": true,
+     "TAXONOMY_VERSION": false,
+     "REVIEWER_PROVENANCE": false,
+     "EVENT_IDENTITY": true,
+     "VIDEO_IDENTITY": true,
+     "NO_CONFLICT": true,
+     "NO_LEAKAGE": true
+    },
+    "unmet": [
+     "HUMAN_GROUND_TRUTH",
+     "TAXONOMY_VERSION",
+     "REVIEWER_PROVENANCE"
+    ]
+   },
+   {
+    "analysis_id": "upload_1855839a44",
+    "event_id": "ce_b85b90b0ecaec558",
+    "training_candidate": false,
+    "requirements": {
+     "HUMAN_GROUND_TRUTH": false,
+     "PROJECT_FEATURE_VECTOR": true,
+     "TAXONOMY_VERSION": false,
+     "REVIEWER_PROVENANCE": false,
+     "EVENT_IDENTITY": true,
+     "VIDEO_IDENTITY": true,
+     "NO_CONFLICT": true,
+     "NO_LEAKAGE": true
+    },
+    "unmet": [
+     "HUMAN_GROUND_TRUTH",
+     "TAXONOMY_VERSION",
+     "REVIEWER_PROVENANCE"
+    ]
+   },
+   {
+    "analysis_id": "upload_5f3b8c2ce1",
+    "event_id": "ce_ff1abbd334889927",
+    "training_candidate": false,
+    "requirements": {
+     "HUMAN_GROUND_TRUTH": false,
+     "PROJECT_FEATURE_VECTOR": true,
+     "TAXONOMY_VERSION": false,
+     "REVIEWER_PROVENANCE": false,
+     "EVENT_IDENTITY": true,
+     "VIDEO_IDENTITY": true,
+     "NO_CONFLICT": true,
+     "NO_LEAKAGE": true
+    },
+    "unmet": [
+     "HUMAN_GROUND_TRUTH",
+     "TAXONOMY_VERSION",
+     "REVIEWER_PROVENANCE"
+    ]
+   },
+   {
+    "analysis_id": "upload_5f3b8c2ce1",
+    "event_id": "ce_778c0b53f8c8dc0b",
+    "training_candidate": false,
+    "requirements": {
+     "HUMAN_GROUND_TRUTH": false,
+     "PROJECT_FEATURE_VECTOR": true,
+     "TAXONOMY_VERSION": false,
+     "REVIEWER_PROVENANCE": false,
+     "EVENT_IDENTITY": true,
+     "VIDEO_IDENTITY": true,
+     "NO_CONFLICT": true,
+     "NO_LEAKAGE": true
+    },
+    "unmet": [
+     "HUMAN_GROUND_TRUTH",
+     "TAXONOMY_VERSION",
+     "REVIEWER_PROVENANCE"
+    ]
+   },
+   {
+    "analysis_id": "upload_5f3b8c2ce1",
+    "event_id": "ce_5f5a3ff5413f450c",
+    "training_candidate": false,
+    "requirements": {
+     "HUMAN_GROUND_TRUTH": false,
+     "PROJECT_FEATURE_VECTOR": true,
+     "TAXONOMY_VERSION": false,
+     "REVIEWER_PROVENANCE": false,
+     "EVENT_IDENTITY": true,
+     "VIDEO_IDENTITY": true,
+     "NO_CONFLICT": true,
+     "NO_LEAKAGE": true
+    },
+    "unmet": [
+     "HUMAN_GROUND_TRUTH",
+     "TAXONOMY_VERSION",
+     "REVIEWER_PROVENANCE"
+    ]
+   },
+   {
+    "analysis_id": "upload_5f3b8c2ce1",
+    "event_id": "ce_ee874be241db0975",
+    "training_candidate": false,
+    "requirements": {
+     "HUMAN_GROUND_TRUTH": false,
+     "PROJECT_FEATURE_VECTOR": true,
+     "TAXONOMY_VERSION": false,
+     "REVIEWER_PROVENANCE": false,
+     "EVENT_IDENTITY": true,
+     "VIDEO_IDENTITY": true,
+     "NO_CONFLICT": true,
+     "NO_LEAKAGE": true
+    },
+    "unmet": [
+     "HUMAN_GROUND_TRUTH",
+     "TAXONOMY_VERSION",
+     "REVIEWER_PROVENANCE"
+    ]
+   },
+   {
+    "analysis_id": "upload_5f3b8c2ce1",
+    "event_id": "ce_9fa900aecbb14e48",
+    "training_candidate": false,
+    "requirements": {
+     "HUMAN_GROUND_TRUTH": false,
+     "PROJECT_FEATURE_VECTOR": true,
+     "TAXONOMY_VERSION": false,
+     "REVIEWER_PROVENANCE": false,
+     "EVENT_IDENTITY": true,
+     "VIDEO_IDENTITY": true,
+     "NO_CONFLICT": true,
+     "NO_LEAKAGE": true
+    },
+    "unmet": [
+     "HUMAN_GROUND_TRUTH",
+     "TAXONOMY_VERSION",
+     "REVIEWER_PROVENANCE"
+    ]
+   },
+   {
+    "analysis_id": "upload_5f3b8c2ce1",
+    "event_id": "ce_86d7d6caa7682461",
+    "training_candidate": false,
+    "requirements": {
+     "HUMAN_GROUND_TRUTH": false,
+     "PROJECT_FEATURE_VECTOR": true,
+     "TAXONOMY_VERSION": false,
+     "REVIEWER_PROVENANCE": false,
+     "EVENT_IDENTITY": true,
+     "VIDEO_IDENTITY": true,
+     "NO_CONFLICT": true,
+     "NO_LEAKAGE": true
+    },
+    "unmet": [
+     "HUMAN_GROUND_TRUTH",
+     "TAXONOMY_VERSION",
+     "REVIEWER_PROVENANCE"
+    ]
+   },
+   {
+    "analysis_id": "upload_5f3b8c2ce1",
+    "event_id": "ce_39580919ff1ed1cf",
+    "training_candidate": false,
+    "requirements": {
+     "HUMAN_GROUND_TRUTH": false,
+     "PROJECT_FEATURE_VECTOR": true,
+     "TAXONOMY_VERSION": false,
+     "REVIEWER_PROVENANCE": false,
+     "EVENT_IDENTITY": true,
+     "VIDEO_IDENTITY": true,
+     "NO_CONFLICT": true,
+     "NO_LEAKAGE": true
+    },
+    "unmet": [
+     "HUMAN_GROUND_TRUTH",
+     "TAXONOMY_VERSION",
+     "REVIEWER_PROVENANCE"
+    ]
+   },
+   {
+    "analysis_id": "upload_996d06fb8b",
+    "event_id": "ce_2b93dfcdfb26a7fd",
+    "training_candidate": false,
+    "requirements": {
+     "HUMAN_GROUND_TRUTH": false,
+     "PROJECT_FEATURE_VECTOR": true,
+     "TAXONOMY_VERSION": false,
+     "REVIEWER_PROVENANCE": false,
+     "EVENT_IDENTITY": true,
+     "VIDEO_IDENTITY": true,
+     "NO_CONFLICT": true,
+     "NO_LEAKAGE": true
+    },
+    "unmet": [
+     "HUMAN_GROUND_TRUTH",
+     "TAXONOMY_VERSION",
+     "REVIEWER_PROVENANCE"
+    ]
+   },
+   {
+    "analysis_id": "upload_996d06fb8b",
+    "event_id": "ce_ec3ba0f4b5401a76",
+    "training_candidate": false,
+    "requirements": {
+     "HUMAN_GROUND_TRUTH": false,
+     "PROJECT_FEATURE_VECTOR": true,
+     "TAXONOMY_VERSION": false,
+     "REVIEWER_PROVENANCE": false,
+     "EVENT_IDENTITY": true,
+     "VIDEO_IDENTITY": true,
+     "NO_CONFLICT": true,
+     "NO_LEAKAGE": true
+    },
+    "unmet": [
+     "HUMAN_GROUND_TRUTH",
+     "TAXONOMY_VERSION",
+     "REVIEWER_PROVENANCE"
+    ]
+   },
+   {
+    "analysis_id": "upload_acde4ff912",
+    "event_id": "ce_b438fff7f30f821d",
+    "training_candidate": false,
+    "requirements": {
+     "HUMAN_GROUND_TRUTH": false,
+     "PROJECT_FEATURE_VECTOR": true,
+     "TAXONOMY_VERSION": false,
+     "REVIEWER_PROVENANCE": false,
+     "EVENT_IDENTITY": true,
+     "VIDEO_IDENTITY": true,
+     "NO_CONFLICT": true,
+     "NO_LEAKAGE": true
+    },
+    "unmet": [
+     "HUMAN_GROUND_TRUTH",
+     "TAXONOMY_VERSION",
+     "REVIEWER_PROVENANCE"
+    ]
+   },
+   {
+    "analysis_id": "upload_acde4ff912",
+    "event_id": "ce_0971a13f2e196434",
+    "training_candidate": false,
+    "requirements": {
+     "HUMAN_GROUND_TRUTH": false,
+     "PROJECT_FEATURE_VECTOR": true,
+     "TAXONOMY_VERSION": false,
+     "REVIEWER_PROVENANCE": false,
+     "EVENT_IDENTITY": true,
+     "VIDEO_IDENTITY": true,
+     "NO_CONFLICT": true,
+     "NO_LEAKAGE": true
+    },
+    "unmet": [
+     "HUMAN_GROUND_TRUTH",
+     "TAXONOMY_VERSION",
+     "REVIEWER_PROVENANCE"
+    ]
+   }
+  ],
+  "training_candidates": 0,
+  "do_not_train": "marking a row admissible is not training it. No estimator is fitted in this phase and none is fitted by this module ever."
+ },
+ "readiness": {
+  "service_version": "project_annotation_service/1",
+  "annotation_available": false,
+  "annotation_review_completed": false,
+  "ground_truth_approved": false,
+  "dataset_ready": false,
+  "states": {
+   "ANNOTATION_AVAILABLE": false,
+   "DATASET_READY": false
+  },
+  "blockers": [
+   "NO_ELIGIBLE_DOMAIN_REVIEWER_REGISTERED",
+   "NO_HUMAN_ANNOTATION_EXISTS",
+   "STROKE_DEFINITION_NOT_APPROVED",
+   "INTER_RATER_POLICY_NOT_APPROVED",
+   "INSUFFICIENT_PROJECT_GROUND_TRUTH"
+  ],
+  "first_blocker": "NO_ELIGIBLE_DOMAIN_REVIEWER_REGISTERED",
+  "dataset_blockers": [
+   "APPROVED_TAXONOMY: an approved stroke definition for at least one target class",
+   "APPROVED_MAPPINGS: a domain-approved source-to-target mapping",
+   "EXACT_FRAME_ALIGNMENT: an annotation frame that maps exactly to a project frame",
+   "APPROVED_COMPLETENESS_POLICY: an approved feature-completeness requirement",
+   "VALID_TARGET_LABELS: at least one approved target class",
+   "AT_LEAST_ONE_ELIGIBLE_ROW: a row that clears all twelve gates"
+  ],
+  "small_dataset_note": "14 eligible project events is a small corpus. No minimum sample count is invented here: the existing policy declares none, so sufficiency is reported as INSUFFICIENT_PROJECT_GROUND_TRUTH rather than judged against a number chosen to make the answer come out yes.",
+  "availability_is_not_readiness": "one valid annotation makes ANNOTATION_AVAILABLE true and changes nothing else. DATASET_READY has its own criteria and its own service.",
+  "public_data_stays_separate": "the public annotations remain VIDEO_UNAVAILABLE and are not merged with these events. Similar-looking labels are not the same provenance."
+ },
+ "pipeline_states": {
+  "DEFINITION_APPROVED": false,
+  "ANNOTATION_AVAILABLE": false,
+  "DATASET_READY": false,
+  "MODEL_TRAINED": false,
+  "MODEL_EVALUATED": false,
+  "ACTIVATION_APPROVED": false,
+  "PRODUCTION_VALIDATED": false
+ },
+ "annotation_review_completed": false,
+ "ground_truth_approved": false,
+ "the_two_are_different": "ANNOTATION_REVIEW_COMPLETED says every eligible event has been looked at. GROUND_TRUTH_APPROVED says the labels were applied under approved definitions and have cleared acceptance. Neither implies the other."
+}

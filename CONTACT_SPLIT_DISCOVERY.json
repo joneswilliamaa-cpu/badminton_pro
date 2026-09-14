@@ -1,0 +1,607 @@
+{
+ "discovery_version": "contact_evaluation_corpus/1",
+ "artefacts_searched": 8,
+ "artefacts": {
+  "CONTACT_DETECTION_MODEL.json": {
+   "artefact_path": "CONTACT_DETECTION_MODEL.json",
+   "exists": true,
+   "sha256": "166020cd09d86fbc087b3567e98aa6b321258fd8a791ee9f91b2c68cfd75fab2",
+   "schema_version": "contact_detection/1",
+   "purpose": "contact candidate detection model artefact",
+   "source_process": "scripts/contact_measure.py",
+   "generation_timestamp": null,
+   "declares_a_clip_split": true,
+   "clip_to_split": {
+    "video2_edwin": "development",
+    "video1_kff": "development",
+    "video4_allindia": "validation",
+    "video3_usopen": "validation",
+    "video5_lindan": "frozen_test",
+    "video21_amateur": "frozen_test",
+    "night_portrait": "frozen_test"
+   },
+   "packet_to_split": {},
+   "packets_declared": 0,
+   "authority": "AUTHORITATIVE_FOR_SELECTION_HISTORY",
+   "authority_reason": "agrees with CONTACT_DETECTION_MODEL.json on which clips selected the operating point and which were used for validation",
+   "frozen_clips_declared": [
+    "night_portrait",
+    "video21_amateur",
+    "video5_lindan"
+   ],
+   "contaminated_frozen_clips": []
+  },
+  "outputs/contact_detection/measurement/step4_distributions.json": {
+   "artefact_path": "outputs/contact_detection/measurement/step4_distributions.json",
+   "exists": true,
+   "sha256": "8bed5145fd9bbcb7e5963d34ef7a79c1fb7b9606b4e37cb57822770df724b9e4",
+   "schema_version": "contact_detection/1",
+   "purpose": "contact candidate measurement harness",
+   "source_process": "scripts/contact_measure.py",
+   "generation_timestamp": null,
+   "declares_a_clip_split": true,
+   "clip_to_split": {
+    "video2_edwin": "development",
+    "video1_kff": "development",
+    "video4_allindia": "validation",
+    "video3_usopen": "validation",
+    "video5_lindan": "frozen_test",
+    "video21_amateur": "frozen_test",
+    "night_portrait": "frozen_test"
+   },
+   "packet_to_split": {},
+   "packets_declared": 0,
+   "authority": "AUTHORITATIVE_FOR_SELECTION_HISTORY",
+   "authority_reason": "agrees with CONTACT_DETECTION_MODEL.json on which clips selected the operating point and which were used for validation",
+   "frozen_clips_declared": [
+    "night_portrait",
+    "video21_amateur",
+    "video5_lindan"
+   ],
+   "contaminated_frozen_clips": []
+  },
+  "outputs/contact_detection/keys/packet_key.json": {
+   "artefact_path": "outputs/contact_detection/keys/packet_key.json",
+   "exists": true,
+   "sha256": "a1d2131a1ca2666c31fbc652a8c0c7a873f2cd47d62108024908faaa1f510e0d",
+   "schema_version": null,
+   "purpose": "blind packet key",
+   "source_process": "scripts/make_contact_packets.py",
+   "generation_timestamp": null,
+   "declares_a_clip_split": true,
+   "clip_to_split": {
+    "video5_lindan": "frozen_test",
+    "video2_edwin": "development",
+    "video1_kff": "development",
+    "video4_allindia": "validation",
+    "video3_usopen": "validation",
+    "night_portrait": "frozen_test"
+   },
+   "packet_to_split": {
+    "cp_0001": "frozen_test",
+    "cp_0002": "development",
+    "cp_0003": "frozen_test",
+    "cp_0004": "development",
+    "cp_0005": "development",
+    "cp_0006": "development",
+    "cp_0007": "development",
+    "cp_0008": "frozen_test",
+    "cp_0009": "validation",
+    "cp_0010": "development",
+    "cp_0011": "development",
+    "cp_0012": "frozen_test",
+    "cp_0013": "validation",
+    "cp_0014": "development",
+    "cp_0015": "development",
+    "cp_0016": "validation",
+    "cp_0017": "development",
+    "cp_0018": "validation",
+    "cp_0019": "frozen_test",
+    "cp_0020": "validation",
+    "cp_0021": "frozen_test",
+    "cp_0022": "development",
+    "cp_0023": "frozen_test",
+    "cp_0024": "development",
+    "cp_0025": "frozen_test",
+    "cp_0026": "validation",
+    "cp_0027": "validation",
+    "cp_0028": "validation",
+    "cp_0029": "development",
+    "cp_0030": "validation",
+    "cp_0031": "development",
+    "cp_0032": "development",
+    "cp_0033": "development",
+    "cp_0034": "development",
+    "cp_0035": "validation",
+    "cp_0036": "development",
+    "cp_0037": "frozen_test",
+    "cp_0038": "validation",
+    "cp_0039": "development",
+    "cp_0040": "validation",
+    "cp_0041": "validation",
+    "cp_0042": "development",
+    "cp_0043": "development",
+    "cp_0044": "frozen_test",
+    "cp_0045": "validation",
+    "cp_0046": "frozen_test",
+    "cp_0047": "frozen_test",
+    "cp_0048": "frozen_test",
+    "cp_0049": "frozen_test",
+    "cp_0050": "frozen_test",
+    "cp_0051": "development",
+    "cp_0052": "validation",
+    "cp_0053": "development",
+    "cp_0054": "development",
+    "cp_0055": "development",
+    "cp_0056": "development",
+    "cp_0057": "development",
+    "cp_0058": "development",
+    "cp_0059": "development",
+    "cp_0060": "validation",
+    "cp_0061": "frozen_test",
+    "cp_0062": "development",
+    "cp_0063": "validation",
+    "cp_0064": "development",
+    "cp_0065": "development",
+    "cp_0066": "frozen_test"
+   },
+   "packets_declared": 66,
+   "authority": "AUTHORITATIVE_FOR_SELECTION_HISTORY",
+   "authority_reason": "agrees with CONTACT_DETECTION_MODEL.json on which clips selected the operating point and which were used for validation",
+   "frozen_clips_declared": [
+    "night_portrait",
+    "video5_lindan"
+   ],
+   "contaminated_frozen_clips": []
+  },
+  "CONTACT_SPLIT_MANIFEST.json": {
+   "artefact_path": "CONTACT_SPLIT_MANIFEST.json",
+   "exists": true,
+   "sha256": "fa64533dbde352748ed6b20cae0db94cc9a26b4a8498c6e281e82f0fdd4737d7",
+   "schema_version": "contact_split/1",
+   "purpose": "ground-truth evaluation split",
+   "source_process": "scripts/contact_gt_workflow.py --split",
+   "generation_timestamp": null,
+   "declares_a_clip_split": true,
+   "clip_to_split": {
+    "night_portrait": "development",
+    "video3_usopen": "development",
+    "video4_allindia": "development",
+    "video5_lindan": "development",
+    "video1_kff": "frozen_test",
+    "video2_edwin": "frozen_test"
+   },
+   "packet_to_split": {
+    "cp_0001": "development",
+    "cp_0003": "development",
+    "cp_0008": "development",
+    "cp_0009": "development",
+    "cp_0012": "development",
+    "cp_0013": "development",
+    "cp_0016": "development",
+    "cp_0018": "development",
+    "cp_0019": "development",
+    "cp_0020": "development",
+    "cp_0021": "development",
+    "cp_0023": "development",
+    "cp_0025": "development",
+    "cp_0026": "development",
+    "cp_0027": "development",
+    "cp_0028": "development",
+    "cp_0030": "development",
+    "cp_0035": "development",
+    "cp_0037": "development",
+    "cp_0038": "development",
+    "cp_0040": "development",
+    "cp_0041": "development",
+    "cp_0044": "development",
+    "cp_0045": "development",
+    "cp_0046": "development",
+    "cp_0047": "development",
+    "cp_0048": "development",
+    "cp_0049": "development",
+    "cp_0050": "development",
+    "cp_0052": "development",
+    "cp_0060": "development",
+    "cp_0061": "development",
+    "cp_0063": "development",
+    "cp_0066": "development",
+    "cp_0002": "frozen_test",
+    "cp_0004": "frozen_test",
+    "cp_0005": "frozen_test",
+    "cp_0006": "frozen_test",
+    "cp_0007": "frozen_test",
+    "cp_0010": "frozen_test",
+    "cp_0011": "frozen_test",
+    "cp_0014": "frozen_test",
+    "cp_0015": "frozen_test",
+    "cp_0017": "frozen_test",
+    "cp_0022": "frozen_test",
+    "cp_0024": "frozen_test",
+    "cp_0029": "frozen_test",
+    "cp_0031": "frozen_test",
+    "cp_0032": "frozen_test",
+    "cp_0033": "frozen_test",
+    "cp_0034": "frozen_test",
+    "cp_0036": "frozen_test",
+    "cp_0039": "frozen_test",
+    "cp_0042": "frozen_test",
+    "cp_0043": "frozen_test",
+    "cp_0051": "frozen_test",
+    "cp_0053": "frozen_test",
+    "cp_0054": "frozen_test",
+    "cp_0055": "frozen_test",
+    "cp_0056": "frozen_test",
+    "cp_0057": "frozen_test",
+    "cp_0058": "frozen_test",
+    "cp_0059": "frozen_test",
+    "cp_0062": "frozen_test",
+    "cp_0064": "frozen_test",
+    "cp_0065": "frozen_test"
+   },
+   "packets_declared": 66,
+   "authority": "SUPERSEDED",
+   "authority_reason": "this artefact places ['video1_kff', 'video2_edwin'] in the frozen test, and CONTACT_DETECTION_MODEL.json records those same clips as the DEVELOPMENT split on which its operating point was selected. A frozen assignment that contradicts the model's own selection record cannot be authoritative for eligibility.",
+   "frozen_clips_declared": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "contaminated_frozen_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ]
+  },
+  "CONTACT_EVALUATION_DECISION_LOCK.json": {
+   "artefact_path": "CONTACT_EVALUATION_DECISION_LOCK.json",
+   "exists": true,
+   "sha256": "b564964e43c5d4413c1ebd522d3e0bee6288b5c3a21b1935ea63e811fde79862",
+   "schema_version": "contact_evaluation_lock/1",
+   "purpose": "evaluation decision lock",
+   "source_process": "scripts/contact_gt_workflow.py --select",
+   "generation_timestamp": "2026-08-27 02:10:15",
+   "declares_a_clip_split": false,
+   "clip_to_split": {},
+   "packet_to_split": {},
+   "packets_declared": 0,
+   "authority": "DERIVED",
+   "authority_reason": "declares no clip split; carries only parameter or lock metadata"
+  },
+  "CONTACT_PROMOTION_DECISION_LOCK.json": {
+   "artefact_path": "CONTACT_PROMOTION_DECISION_LOCK.json",
+   "exists": true,
+   "sha256": "5a29792a05faa80531abc5bb06e411c425987f78bb520faab17c7eb322ac4234",
+   "schema_version": "contact_promotion_decision_lock/1",
+   "purpose": "promotion decision lock",
+   "source_process": "scripts/contact_promotion_policy_workflow.py --lock",
+   "generation_timestamp": null,
+   "declares_a_clip_split": false,
+   "clip_to_split": {},
+   "packet_to_split": {},
+   "packets_declared": 0,
+   "authority": "DERIVED",
+   "authority_reason": "declares no clip split; carries only parameter or lock metadata"
+  },
+  "outputs/contact_detection/evaluation/step11_frozen_test.json": {
+   "artefact_path": "outputs/contact_detection/evaluation/step11_frozen_test.json",
+   "exists": true,
+   "sha256": "f090f8505629a9c983fa570c112452c9649e83a21b9a324dc31f8b3112ad79e9",
+   "schema_version": null,
+   "purpose": "contact detection frozen-test population",
+   "source_process": "scripts/eval_contact_detection.py --frozen",
+   "generation_timestamp": null,
+   "declares_a_clip_split": true,
+   "clip_to_split": {
+    "video5_lindan": "frozen_test",
+    "video21_amateur": "frozen_test",
+    "night_portrait": "frozen_test"
+   },
+   "packet_to_split": {},
+   "packets_declared": 0,
+   "authority": "AUTHORITATIVE_FOR_SELECTION_HISTORY",
+   "authority_reason": "agrees with CONTACT_DETECTION_MODEL.json on which clips selected the operating point and which were used for validation",
+   "frozen_clips_declared": [
+    "night_portrait",
+    "video21_amateur",
+    "video5_lindan"
+   ],
+   "contaminated_frozen_clips": []
+  },
+  "CONTACT_EVENT_SEGMENTATION_DECISION_LOCK.json": {
+   "artefact_path": "CONTACT_EVENT_SEGMENTATION_DECISION_LOCK.json",
+   "exists": true,
+   "sha256": "f34afe3c2bb24f2703c8e34054e6e218f76c0766fa41b747db93467cb1c56418",
+   "schema_version": "contact_event_segmentation/1",
+   "purpose": "temporal segmentation decision lock",
+   "source_process": "scripts/eval_contact_event_segmentation.py --lock",
+   "generation_timestamp": null,
+   "declares_a_clip_split": false,
+   "clip_to_split": {},
+   "packet_to_split": {},
+   "packets_declared": 0,
+   "authority": "DERIVED",
+   "authority_reason": "declares no clip split; carries only parameter or lock metadata"
+  }
+ },
+ "artefacts_declaring_a_clip_split": [
+  "CONTACT_DETECTION_MODEL.json",
+  "CONTACT_SPLIT_MANIFEST.json",
+  "outputs/contact_detection/evaluation/step11_frozen_test.json",
+  "outputs/contact_detection/keys/packet_key.json",
+  "outputs/contact_detection/measurement/step4_distributions.json"
+ ],
+ "authoritative_for_selection_history": [
+  "CONTACT_DETECTION_MODEL.json",
+  "outputs/contact_detection/evaluation/step11_frozen_test.json",
+  "outputs/contact_detection/keys/packet_key.json",
+  "outputs/contact_detection/measurement/step4_distributions.json"
+ ],
+ "superseded": [
+  "CONTACT_SPLIT_MANIFEST.json"
+ ],
+ "split_conflicts": [
+  {
+   "conflict_id": "SC01",
+   "artefact_a": "CONTACT_DETECTION_MODEL.json",
+   "artefact_a_sha256": "166020cd09d86fbc087b3567e98aa6b321258fd8a791ee9f91b2c68cfd75fab2",
+   "artefact_b": "CONTACT_SPLIT_MANIFEST.json",
+   "artefact_b_sha256": "fa64533dbde352748ed6b20cae0db94cc9a26b4a8498c6e281e82f0fdd4737d7",
+   "affected_clips": [
+    "night_portrait",
+    "video1_kff",
+    "video2_edwin",
+    "video3_usopen",
+    "video4_allindia",
+    "video5_lindan"
+   ],
+   "affected_clip_count": 6,
+   "affected_packets": [],
+   "affected_packet_count": 0,
+   "assignments": {
+    "night_portrait": {
+     "CONTACT_DETECTION_MODEL.json": "frozen_test",
+     "CONTACT_SPLIT_MANIFEST.json": "development"
+    },
+    "video1_kff": {
+     "CONTACT_DETECTION_MODEL.json": "development",
+     "CONTACT_SPLIT_MANIFEST.json": "frozen_test"
+    },
+    "video2_edwin": {
+     "CONTACT_DETECTION_MODEL.json": "development",
+     "CONTACT_SPLIT_MANIFEST.json": "frozen_test"
+    },
+    "video3_usopen": {
+     "CONTACT_DETECTION_MODEL.json": "validation",
+     "CONTACT_SPLIT_MANIFEST.json": "development"
+    },
+    "video4_allindia": {
+     "CONTACT_DETECTION_MODEL.json": "validation",
+     "CONTACT_SPLIT_MANIFEST.json": "development"
+    },
+    "video5_lindan": {
+     "CONTACT_DETECTION_MODEL.json": "frozen_test",
+     "CONTACT_SPLIT_MANIFEST.json": "development"
+    }
+   },
+   "changes_frozen_eligibility": true,
+   "clips_whose_eligibility_changes": [
+    "video1_kff",
+    "video2_edwin",
+    "video3_usopen",
+    "video4_allindia"
+   ],
+   "likely_source": "CONTACT_SPLIT_MANIFEST.json was generated by scripts/contact_gt_workflow.py --split independently of CONTACT_DETECTION_MODEL.json (scripts/contact_measure.py) and re-derived the split from scratch without consulting the model's selection record. Demonstrable: it assigns ['video1_kff', 'video2_edwin'] to frozen_test while the model artefact records those clips as its development selection split.",
+   "resolution": "CONTACT_SPLIT_MANIFEST.json is SUPERSEDED for eligibility purposes; CONTACT_DETECTION_MODEL.json governs selection history. The superseded artefact is retained unmodified for audit, and this workflow's registry is the single canonical source of eligibility.",
+   "resolved_by_evidence": true
+  },
+  {
+   "conflict_id": "SC02",
+   "artefact_a": "outputs/contact_detection/measurement/step4_distributions.json",
+   "artefact_a_sha256": "8bed5145fd9bbcb7e5963d34ef7a79c1fb7b9606b4e37cb57822770df724b9e4",
+   "artefact_b": "CONTACT_SPLIT_MANIFEST.json",
+   "artefact_b_sha256": "fa64533dbde352748ed6b20cae0db94cc9a26b4a8498c6e281e82f0fdd4737d7",
+   "affected_clips": [
+    "night_portrait",
+    "video1_kff",
+    "video2_edwin",
+    "video3_usopen",
+    "video4_allindia",
+    "video5_lindan"
+   ],
+   "affected_clip_count": 6,
+   "affected_packets": [],
+   "affected_packet_count": 0,
+   "assignments": {
+    "night_portrait": {
+     "outputs/contact_detection/measurement/step4_distributions.json": "frozen_test",
+     "CONTACT_SPLIT_MANIFEST.json": "development"
+    },
+    "video1_kff": {
+     "outputs/contact_detection/measurement/step4_distributions.json": "development",
+     "CONTACT_SPLIT_MANIFEST.json": "frozen_test"
+    },
+    "video2_edwin": {
+     "outputs/contact_detection/measurement/step4_distributions.json": "development",
+     "CONTACT_SPLIT_MANIFEST.json": "frozen_test"
+    },
+    "video3_usopen": {
+     "outputs/contact_detection/measurement/step4_distributions.json": "validation",
+     "CONTACT_SPLIT_MANIFEST.json": "development"
+    },
+    "video4_allindia": {
+     "outputs/contact_detection/measurement/step4_distributions.json": "validation",
+     "CONTACT_SPLIT_MANIFEST.json": "development"
+    },
+    "video5_lindan": {
+     "outputs/contact_detection/measurement/step4_distributions.json": "frozen_test",
+     "CONTACT_SPLIT_MANIFEST.json": "development"
+    }
+   },
+   "changes_frozen_eligibility": true,
+   "clips_whose_eligibility_changes": [
+    "video1_kff",
+    "video2_edwin",
+    "video3_usopen",
+    "video4_allindia"
+   ],
+   "likely_source": "CONTACT_SPLIT_MANIFEST.json was generated by scripts/contact_gt_workflow.py --split independently of outputs/contact_detection/measurement/step4_distributions.json (scripts/contact_measure.py) and re-derived the split from scratch without consulting the model's selection record. Demonstrable: it assigns ['video1_kff', 'video2_edwin'] to frozen_test while the model artefact records those clips as its development selection split.",
+   "resolution": "CONTACT_SPLIT_MANIFEST.json is SUPERSEDED for eligibility purposes; outputs/contact_detection/measurement/step4_distributions.json governs selection history. The superseded artefact is retained unmodified for audit, and this workflow's registry is the single canonical source of eligibility.",
+   "resolved_by_evidence": true
+  },
+  {
+   "conflict_id": "SC03",
+   "artefact_a": "outputs/contact_detection/keys/packet_key.json",
+   "artefact_a_sha256": "a1d2131a1ca2666c31fbc652a8c0c7a873f2cd47d62108024908faaa1f510e0d",
+   "artefact_b": "CONTACT_SPLIT_MANIFEST.json",
+   "artefact_b_sha256": "fa64533dbde352748ed6b20cae0db94cc9a26b4a8498c6e281e82f0fdd4737d7",
+   "affected_clips": [
+    "night_portrait",
+    "video1_kff",
+    "video2_edwin",
+    "video3_usopen",
+    "video4_allindia",
+    "video5_lindan"
+   ],
+   "affected_clip_count": 6,
+   "affected_packets": [
+    "cp_0001",
+    "cp_0002",
+    "cp_0003",
+    "cp_0004",
+    "cp_0005",
+    "cp_0006",
+    "cp_0007",
+    "cp_0008",
+    "cp_0009",
+    "cp_0010",
+    "cp_0011",
+    "cp_0012",
+    "cp_0013",
+    "cp_0014",
+    "cp_0015",
+    "cp_0016",
+    "cp_0017",
+    "cp_0018",
+    "cp_0019",
+    "cp_0020",
+    "cp_0021",
+    "cp_0022",
+    "cp_0023",
+    "cp_0024",
+    "cp_0025",
+    "cp_0026",
+    "cp_0027",
+    "cp_0028",
+    "cp_0029",
+    "cp_0030",
+    "cp_0031",
+    "cp_0032",
+    "cp_0033",
+    "cp_0034",
+    "cp_0035",
+    "cp_0036",
+    "cp_0037",
+    "cp_0038",
+    "cp_0039",
+    "cp_0040",
+    "cp_0041",
+    "cp_0042",
+    "cp_0043",
+    "cp_0044",
+    "cp_0045",
+    "cp_0046",
+    "cp_0047",
+    "cp_0048",
+    "cp_0049",
+    "cp_0050",
+    "cp_0051",
+    "cp_0052",
+    "cp_0053",
+    "cp_0054",
+    "cp_0055",
+    "cp_0056",
+    "cp_0057",
+    "cp_0058",
+    "cp_0059",
+    "cp_0060",
+    "cp_0061",
+    "cp_0062",
+    "cp_0063",
+    "cp_0064",
+    "cp_0065",
+    "cp_0066"
+   ],
+   "affected_packet_count": 66,
+   "assignments": {
+    "night_portrait": {
+     "outputs/contact_detection/keys/packet_key.json": "frozen_test",
+     "CONTACT_SPLIT_MANIFEST.json": "development"
+    },
+    "video1_kff": {
+     "outputs/contact_detection/keys/packet_key.json": "development",
+     "CONTACT_SPLIT_MANIFEST.json": "frozen_test"
+    },
+    "video2_edwin": {
+     "outputs/contact_detection/keys/packet_key.json": "development",
+     "CONTACT_SPLIT_MANIFEST.json": "frozen_test"
+    },
+    "video3_usopen": {
+     "outputs/contact_detection/keys/packet_key.json": "validation",
+     "CONTACT_SPLIT_MANIFEST.json": "development"
+    },
+    "video4_allindia": {
+     "outputs/contact_detection/keys/packet_key.json": "validation",
+     "CONTACT_SPLIT_MANIFEST.json": "development"
+    },
+    "video5_lindan": {
+     "outputs/contact_detection/keys/packet_key.json": "frozen_test",
+     "CONTACT_SPLIT_MANIFEST.json": "development"
+    }
+   },
+   "changes_frozen_eligibility": true,
+   "clips_whose_eligibility_changes": [
+    "video1_kff",
+    "video2_edwin",
+    "video3_usopen",
+    "video4_allindia"
+   ],
+   "likely_source": "CONTACT_SPLIT_MANIFEST.json was generated by scripts/contact_gt_workflow.py --split independently of outputs/contact_detection/keys/packet_key.json (scripts/make_contact_packets.py) and re-derived the split from scratch without consulting the model's selection record. Demonstrable: it assigns ['video1_kff', 'video2_edwin'] to frozen_test while the model artefact records those clips as its development selection split.",
+   "resolution": "CONTACT_SPLIT_MANIFEST.json is SUPERSEDED for eligibility purposes; outputs/contact_detection/keys/packet_key.json governs selection history. The superseded artefact is retained unmodified for audit, and this workflow's registry is the single canonical source of eligibility.",
+   "resolved_by_evidence": true
+  },
+  {
+   "conflict_id": "SC04",
+   "artefact_a": "CONTACT_SPLIT_MANIFEST.json",
+   "artefact_a_sha256": "fa64533dbde352748ed6b20cae0db94cc9a26b4a8498c6e281e82f0fdd4737d7",
+   "artefact_b": "outputs/contact_detection/evaluation/step11_frozen_test.json",
+   "artefact_b_sha256": "f090f8505629a9c983fa570c112452c9649e83a21b9a324dc31f8b3112ad79e9",
+   "affected_clips": [
+    "night_portrait",
+    "video5_lindan"
+   ],
+   "affected_clip_count": 2,
+   "affected_packets": [],
+   "affected_packet_count": 0,
+   "assignments": {
+    "night_portrait": {
+     "CONTACT_SPLIT_MANIFEST.json": "development",
+     "outputs/contact_detection/evaluation/step11_frozen_test.json": "frozen_test"
+    },
+    "video5_lindan": {
+     "CONTACT_SPLIT_MANIFEST.json": "development",
+     "outputs/contact_detection/evaluation/step11_frozen_test.json": "frozen_test"
+    }
+   },
+   "changes_frozen_eligibility": false,
+   "clips_whose_eligibility_changes": [],
+   "likely_source": "CONTACT_SPLIT_MANIFEST.json was generated by scripts/contact_gt_workflow.py --split independently of outputs/contact_detection/evaluation/step11_frozen_test.json (scripts/eval_contact_detection.py --frozen) and re-derived the split from scratch without consulting the model's selection record. Demonstrable: it assigns ['video1_kff', 'video2_edwin'] to frozen_test while the model artefact records those clips as its development selection split.",
+   "resolution": "CONTACT_SPLIT_MANIFEST.json is SUPERSEDED for eligibility purposes; outputs/contact_detection/evaluation/step11_frozen_test.json governs selection history. The superseded artefact is retained unmodified for audit, and this workflow's registry is the single canonical source of eligibility.",
+   "resolved_by_evidence": true
+  }
+ ],
+ "split_conflict_count": 4,
+ "unresolved_split_conflicts": [],
+ "SPLIT_CONFLICT": "PRESENT",
+ "authority_rule": "the artefact that agrees with CONTACT_DETECTION_MODEL.json on which clips selected the operating point is AUTHORITATIVE_FOR_SELECTION_HISTORY. An artefact that places a selection clip in the frozen test contradicts the model's own record and is SUPERSEDED. Nothing is deleted: the contradiction stays visible on disk and in this artefact.",
+ "no_artefact_silently_preferred": true,
+ "discovered_at_local_time": "2026-08-27 14:19:02"
+}

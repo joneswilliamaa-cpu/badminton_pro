@@ -1,0 +1,61 @@
+{
+ "task": "STEP 15A small-shuttle failure audit - frozen production baseline",
+ "checkpoint": {
+  "path": "runs/shuttle_medium_1024/checkpoint_best_total.pth",
+  "exists": true,
+  "bytes": 134093907,
+  "sha256": "f26ba4eb87d5a1f44728396a0f324e3c351c8f7f06b58b0287ed7ce5484f92f2"
+ },
+ "confidence_threshold": {
+  "config_yaml": 0.55,
+  "config_validation_default": 0.55,
+  "audit_constant": 0.55
+ },
+ "model": {
+  "resolution": 1024,
+  "num_queries": 10,
+  "architecture": "RF-DETR Medium, single class",
+  "precision": "fp16"
+ },
+ "input_geometry": {
+  "source_frame": "native video resolution (variable)",
+  "preprocess": "cv2.resize(frame_bgr, (640, 640), INTER_AREA) then BGR->RGB",
+  "interpolation": "cv2.INTER_AREA",
+  "aspect_ratio_preserved": false,
+  "network_frame": [
+   640,
+   640
+  ],
+  "tile": 256,
+  "overlap": 64,
+  "tile_origins_per_axis": [
+   0,
+   192,
+   384
+  ],
+  "tiles_per_frame": 9,
+  "tile_resampling": "none - tiles are crops of the 640 frame",
+  "model_input_resize": "tile 256px -> 1024px inside RF-DETR.predict()",
+  "effective_magnification": 4.0
+ },
+ "postprocess": {
+  "nms_iou": 0.45,
+  "nms_scope": "across tiles, per frame",
+  "keep_best_only": true,
+  "frames_per_batch": 1,
+  "temporal_filter_enabled": false
+ },
+ "evaluation": {
+  "iou_match": 0.5,
+  "inference_floor_in_stage_cache": 0.01
+ },
+ "declared_production_metrics_on_frozen_test": {
+  "precision": 0.728,
+  "recall": 0.677,
+  "f1": 0.702,
+  "false_positives_per_frame": 0.243,
+  "source": "SHUTTLE_THRESHOLD_055_PRODUCTION_REPORT.md"
+ },
+ "baseline_verified": true,
+ "problems": []
+}

@@ -1,0 +1,102 @@
+{
+  "layer": "MATCH_ANALYTICS",
+  "decision": "READY_FOR_MEASUREMENT",
+  "production": "DO_NOT_SHIP_ENABLED",
+  "promotion_policy": "REFUSED_NOT_LOCKED",
+  "decision_rationale": "every measurable engineering gate passes; every analytical gate is NOT_MEASURED or REFUSED because the ground truth and the policy authority they need do not exist. That is the strongest claim this evidence supports.",
+  "decision_is_derived_from_gates_not_predeclared": true,
+  "MATCH_ANALYTICS_ACCURACY": "NOT_MEASURED",
+  "gates": [
+    {
+      "gate": "1. Disabled compatibility (ARM A = ARM B)",
+      "result": "PASS",
+      "evidence": "4 clips, all A==B byte-identical: True"
+    },
+    {
+      "gate": "2. Observe-mode field isolation (ARM C)",
+      "result": "PASS",
+      "evidence": "production fields / player ids / detector outputs changed: [(0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0)]"
+    },
+    {
+      "gate": "3. Determinism",
+      "result": "PASS",
+      "evidence": "12 checks, compared without sort_keys"
+    },
+    {
+      "gate": "4. Configuration safety",
+      "result": "PASS",
+      "evidence": "21 escapes refused; resolved config unchanged True; checkpoints unchanged True; shuttle threshold 0.55"
+    },
+    {
+      "gate": "5. Failure safety",
+      "result": "PASS",
+      "evidence": "30 probes, unsafe: []"
+    },
+    {
+      "gate": "6. Memory boundedness",
+      "result": "PASS",
+      "evidence": "54000 frames, drift 0.141 MB, scaling bounded True"
+    },
+    {
+      "gate": "7. Performance",
+      "result": "PASS",
+      "evidence": "observe 0.00493 ms/frame, finalize 0.08844 ms/match, VRAM 0 MB"
+    },
+    {
+      "gate": "8. Negative-control safety",
+      "result": "PASS",
+      "evidence": "badminton metrics carrying a value: []; validated match claims 0"
+    },
+    {
+      "gate": "9. Metric provenance completeness",
+      "result": "PASS",
+      "evidence": "61 fields audited, 0 invariant violations; 65 metrics documented with numerator/denominator/upstream"
+    },
+    {
+      "gate": "10. Ground-truth accuracy",
+      "result": "NOT_MEASURED",
+      "evidence": "no independently annotated match-level ground truth exists in this repository. Nothing was compared to a true value, and no precision or recall was computed for score, winner, rally boundaries, identity or tactics."
+    },
+    {
+      "gate": "11. Cross-match generalization",
+      "result": "NOT_MEASURED",
+      "evidence": "requires gate 10 first. With no ground truth on one match there is nothing to generalize across matches."
+    },
+    {
+      "gate": "12. Sample adequacy",
+      "result": "NOT_MEASURED",
+      "evidence": "no evaluation sample exists. The four ARM clips are 8-second windows used to test disabled-mode compatibility, not an evaluation corpus, and must never be quoted as one."
+    },
+    {
+      "gate": "13. Frozen evaluation integrity",
+      "result": "REFUSED",
+      "evidence": "no frozen evaluation exists and none may be created: a frozen split presupposes ground truth and a locked acceptance criterion, neither of which exists. The frozen access budget is untouched at 0."
+    },
+    {
+      "gate": "14. Promotion policy authority",
+      "result": "REFUSED",
+      "evidence": "no promotion policy is locked for match analytics, and no authority has declared acceptance criteria. Creating thresholds during this implementation is exactly what the brief forbids."
+    }
+  ],
+  "gate_summary": {
+    "pass": 9,
+    "fail": 0,
+    "not_measured": 3,
+    "refused": 2,
+    "total": 14
+  },
+  "engineering_gates_all_pass": true,
+  "not_measured_was_not_converted_to_pass": true,
+  "why_not_promoted": "PROMOTED requires a promotion policy locked BEFORE evaluation, ground truth, an independent split, frozen integrity and passing accuracy criteria. None exists.",
+  "why_not_not_promoted": "NOT_PROMOTED would mean a valid evaluation ran against predeclared criteria and fell short. No evaluation ran, because none could legally begin.",
+  "required_before_promotion_can_begin": [
+    "validated rally segmentation (annotated intervals, declared tolerance, clip-disjoint split, locked policy, single-look frozen evaluation)",
+    "validated player identity/attribution where a metric depends on it",
+    "independent match-level ground truth",
+    "clip- and session-disjoint evaluation split",
+    "predeclared acceptance criteria",
+    "a locked promotion policy with named authority",
+    "single-look frozen evaluation with an intact access budget",
+    "sample adequacy analysis"
+  ]
+}

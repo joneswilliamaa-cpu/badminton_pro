@@ -1,0 +1,253 @@
+{
+  "suite": "complete existing test suite plus the new integration module",
+  "modules": 37,
+  "passed": 2201,
+  "failed": 0,
+  "verdict": "PASS",
+  "before_this_task": {
+    "modules": 36,
+    "passed": 2133,
+    "failed": 0
+  },
+  "added_by_this_task": {
+    "module": "test_production_full_stack.py",
+    "tests": 68
+  },
+  "arithmetic_check": true,
+  "existing_tests_modified": 0,
+  "existing_assertions_weakened": 0,
+  "how_that_is_known": "the new module is a new file; no existing test file was edited. The totals reconcile exactly - 2133 before plus 68 new is 2201 - so no existing test was silently removed or renamed either, which a passing suite alone would not prove.",
+  "integration_chain_covered": [
+    "config: every component resolves through its own validator",
+    "perception -> contact candidate -> contact event",
+    "contact event -> player/racket attribution -> contact-event attribution",
+    "attribution -> shot features -> shot classification",
+    "shot -> rally segmentation -> player performance -> match analytics",
+    "match analytics -> LLM performance analysis (fail-closed path)",
+    "-> production output contract -> schema conformance -> rollback"
+  ],
+  "per_module": [
+    {
+      "module": "test_attribution_ground_truth.py",
+      "state": "ok",
+      "passed": 85,
+      "failed": 0
+    },
+    {
+      "module": "test_attribution_independent.py",
+      "state": "ok",
+      "passed": 81,
+      "failed": 0
+    },
+    {
+      "module": "test_contact_corpus_provenance.py",
+      "state": "ok",
+      "passed": 41,
+      "failed": 0
+    },
+    {
+      "module": "test_contact_detection.py",
+      "state": "ok",
+      "passed": 135,
+      "failed": 0
+    },
+    {
+      "module": "test_contact_event_segmentation.py",
+      "state": "ok",
+      "passed": 103,
+      "failed": 0
+    },
+    {
+      "module": "test_contact_ground_truth.py",
+      "state": "ok",
+      "passed": 47,
+      "failed": 0
+    },
+    {
+      "module": "test_contact_promotion.py",
+      "state": "ok",
+      "passed": 92,
+      "failed": 0
+    },
+    {
+      "module": "test_contact_promotion_policy.py",
+      "state": "ok",
+      "passed": 58,
+      "failed": 0
+    },
+    {
+      "module": "test_cross_shot_identity.py",
+      "state": "ok",
+      "passed": 52,
+      "failed": 0
+    },
+    {
+      "module": "test_detector_validation.py",
+      "state": "ok",
+      "passed": 17,
+      "failed": 0
+    },
+    {
+      "module": "test_experimental_full_stack.py",
+      "state": "ok",
+      "passed": 62,
+      "failed": 0
+    },
+    {
+      "module": "test_failure_isolation.py",
+      "state": "ok",
+      "passed": 12,
+      "failed": 0
+    },
+    {
+      "module": "test_frame_synchronization.py",
+      "state": "ok",
+      "passed": 7,
+      "failed": 0
+    },
+    {
+      "module": "test_ground_truth_workflow.py",
+      "state": "ok",
+      "passed": 75,
+      "failed": 0
+    },
+    {
+      "module": "test_identity.py",
+      "state": "ok",
+      "passed": 32,
+      "failed": 0
+    },
+    {
+      "module": "test_llm_performance_analysis.py",
+      "state": "ok",
+      "passed": 105,
+      "failed": 0
+    },
+    {
+      "module": "test_match_analytics.py",
+      "state": "ok",
+      "passed": 130,
+      "failed": 0
+    },
+    {
+      "module": "test_perception_schema.py",
+      "state": "ok",
+      "passed": 16,
+      "failed": 0
+    },
+    {
+      "module": "test_player_performance_analytics.py",
+      "state": "ok",
+      "passed": 173,
+      "failed": 0
+    },
+    {
+      "module": "test_player_racket_attribution.py",
+      "state": "ok",
+      "passed": 93,
+      "failed": 0
+    },
+    {
+      "module": "test_pose_estimator.py",
+      "state": "ok",
+      "passed": 24,
+      "failed": 0
+    },
+    {
+      "module": "test_pose_evaluation.py",
+      "state": "ok",
+      "passed": 34,
+      "failed": 0
+    },
+    {
+      "module": "test_pose_integration_contract.py",
+      "state": "ok",
+      "passed": 25,
+      "failed": 0
+    },
+    {
+      "module": "test_pose_quality_gate.py",
+      "state": "ok",
+      "passed": 51,
+      "failed": 0
+    },
+    {
+      "module": "test_production_full_stack.py",
+      "state": "ok",
+      "passed": 68,
+      "failed": 0
+    },
+    {
+      "module": "test_racket_association.py",
+      "state": "ok",
+      "passed": 33,
+      "failed": 0
+    },
+    {
+      "module": "test_rally_segmentation.py",
+      "state": "ok",
+      "passed": 112,
+      "failed": 0
+    },
+    {
+      "module": "test_shot_classification.py",
+      "state": "ok",
+      "passed": 119,
+      "failed": 0
+    },
+    {
+      "module": "test_shot_features.py",
+      "state": "ok",
+      "passed": 54,
+      "failed": 0
+    },
+    {
+      "module": "test_shuttle_association.py",
+      "state": "ok",
+      "passed": 68,
+      "failed": 0
+    },
+    {
+      "module": "test_shuttle_candidate_audit.py",
+      "state": "ok",
+      "passed": 20,
+      "failed": 0
+    },
+    {
+      "module": "test_shuttle_improvement.py",
+      "state": "ok",
+      "passed": 25,
+      "failed": 0
+    },
+    {
+      "module": "test_shuttle_temporal_filter.py",
+      "state": "ok",
+      "passed": 29,
+      "failed": 0
+    },
+    {
+      "module": "test_shuttle_threshold_promotion.py",
+      "state": "ok",
+      "passed": 14,
+      "failed": 0
+    },
+    {
+      "module": "test_shuttle_validity.py",
+      "state": "ok",
+      "passed": 69,
+      "failed": 0
+    },
+    {
+      "module": "test_small_shuttle_audit.py",
+      "state": "ok",
+      "passed": 27,
+      "failed": 0
+    },
+    {
+      "module": "test_unified_pipeline.py",
+      "state": "ok",
+      "passed": 13,
+      "failed": 0
+    }
+  ]
+}

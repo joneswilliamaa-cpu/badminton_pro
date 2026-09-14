@@ -1,0 +1,43 @@
+{
+  "instead_of": "SHOT_EVALUATION_SPLIT_MANIFEST.json",
+  "manifest_written": false,
+  "status": "REFUSED_INSUFFICIENT_INDEPENDENT_EVIDENCE",
+  "split_unit": "session -> clip -> physical shot event",
+  "blockers": [
+    {
+      "blocker": "SESSION_CONCENTRATION",
+      "detail": "the largest session holds 593 of 848 clips (69.9%). It can sit in exactly one split, so every other split is drawn from the remaining 255."
+    },
+    {
+      "blocker": "SINGLE_SESSION_CLASSES",
+      "detail": "2 class(es) occur in only one session and therefore cannot appear in more than one split: ['Backhand_drop', 'Forehand_Smash']"
+    },
+    {
+      "blocker": "AUTHORITY",
+      "detail": "annotation authority is PUBLISHED_DATASET_AUTHOR with 0 independent human reviewer(s); at least 2 are required before agreement can be measured"
+    },
+    {
+      "blocker": "GRANULARITY",
+      "detail": "labels are at clip granularity but the classifier operates on contact_event. Attaching a clip label to an event requires trusting an unvalidated contact layer to have found the right event"
+    },
+    {
+      "blocker": "SIDE_AXIS",
+      "detail": "11 of 12 classes carry a side prefix, and the FOREHAND/BACKHAND axis is BLOCKED - not merely inactive"
+    }
+  ],
+  "blocker_count": 5,
+  "corpus": {
+    "files_on_disk": 872,
+    "registered": 848,
+    "lost_to_filename_defect": 24,
+    "sessions": 50,
+    "largest_session_share": 0.6993,
+    "single_session_classes": [
+      "Backhand_drop",
+      "Forehand_Smash"
+    ]
+  },
+  "frozen_access_count": 0,
+  "why_not_a_manifest": "a manifest is a promise that the frozen set is independent and adequate. Writing one over this evidence would make the promise false, and the first frozen evaluation would spend the only access this lineage has on a measurement that could not support a promotion either way.",
+  "repartitioning_note": "moving existing clips between splits does not create new evidence. The blockers above are properties of the corpus, not of its partition."
+}

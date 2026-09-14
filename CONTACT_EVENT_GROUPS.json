@@ -1,0 +1,3594 @@
+{
+ "grouping": {
+  "grouping_rule": "same clip AND centre frames within 13 frames, transitively closed",
+  "max_event_span_frames": 13,
+  "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+  "packets": 66,
+  "event_groups": 45,
+  "groups": [
+   {
+    "event_group_id": "eg_night_portrait_00000176",
+    "clip": "night_portrait",
+    "packet_ids": [
+     "cp_0047"
+    ],
+    "centre_frames": [
+     176
+    ],
+    "span_frames": 0,
+    "packet_count": 1,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video1_kff_00006025",
+    "clip": "video1_kff",
+    "packet_ids": [
+     "cp_0029",
+     "cp_0032"
+    ],
+    "centre_frames": [
+     6025,
+     6026
+    ],
+    "span_frames": 1,
+    "packet_count": 2,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video1_kff_00006234",
+    "clip": "video1_kff",
+    "packet_ids": [
+     "cp_0005",
+     "cp_0024",
+     "cp_0036",
+     "cp_0056"
+    ],
+    "centre_frames": [
+     6234,
+     6235,
+     6247,
+     6255
+    ],
+    "span_frames": 21,
+    "packet_count": 4,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video1_kff_00006272",
+    "clip": "video1_kff",
+    "packet_ids": [
+     "cp_0062"
+    ],
+    "centre_frames": [
+     6272
+    ],
+    "span_frames": 0,
+    "packet_count": 1,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video1_kff_00006354",
+    "clip": "video1_kff",
+    "packet_ids": [
+     "cp_0022",
+     "cp_0031"
+    ],
+    "centre_frames": [
+     6354,
+     6355
+    ],
+    "span_frames": 1,
+    "packet_count": 2,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video1_kff_00006415",
+    "clip": "video1_kff",
+    "packet_ids": [
+     "cp_0006",
+     "cp_0010"
+    ],
+    "centre_frames": [
+     6415,
+     6416
+    ],
+    "span_frames": 1,
+    "packet_count": 2,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video1_kff_00006622",
+    "clip": "video1_kff",
+    "packet_ids": [
+     "cp_0011",
+     "cp_0014",
+     "cp_0039"
+    ],
+    "centre_frames": [
+     6622,
+     6631,
+     6634
+    ],
+    "span_frames": 12,
+    "packet_count": 3,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video1_kff_00006754",
+    "clip": "video1_kff",
+    "packet_ids": [
+     "cp_0017"
+    ],
+    "centre_frames": [
+     6754
+    ],
+    "span_frames": 0,
+    "packet_count": 1,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video1_kff_00006863",
+    "clip": "video1_kff",
+    "packet_ids": [
+     "cp_0043"
+    ],
+    "centre_frames": [
+     6863
+    ],
+    "span_frames": 0,
+    "packet_count": 1,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video2_edwin_00018006",
+    "clip": "video2_edwin",
+    "packet_ids": [
+     "cp_0004"
+    ],
+    "centre_frames": [
+     18006
+    ],
+    "span_frames": 0,
+    "packet_count": 1,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video2_edwin_00018136",
+    "clip": "video2_edwin",
+    "packet_ids": [
+     "cp_0002"
+    ],
+    "centre_frames": [
+     18136
+    ],
+    "span_frames": 0,
+    "packet_count": 1,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video2_edwin_00018157",
+    "clip": "video2_edwin",
+    "packet_ids": [
+     "cp_0051"
+    ],
+    "centre_frames": [
+     18157
+    ],
+    "span_frames": 0,
+    "packet_count": 1,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video2_edwin_00018262",
+    "clip": "video2_edwin",
+    "packet_ids": [
+     "cp_0034",
+     "cp_0058"
+    ],
+    "centre_frames": [
+     18262,
+     18263
+    ],
+    "span_frames": 1,
+    "packet_count": 2,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video2_edwin_00018361",
+    "clip": "video2_edwin",
+    "packet_ids": [
+     "cp_0055"
+    ],
+    "centre_frames": [
+     18361
+    ],
+    "span_frames": 0,
+    "packet_count": 1,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video2_edwin_00018375",
+    "clip": "video2_edwin",
+    "packet_ids": [
+     "cp_0064",
+     "cp_0065"
+    ],
+    "centre_frames": [
+     18375,
+     18376
+    ],
+    "span_frames": 1,
+    "packet_count": 2,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video2_edwin_00018400",
+    "clip": "video2_edwin",
+    "packet_ids": [
+     "cp_0007"
+    ],
+    "centre_frames": [
+     18400
+    ],
+    "span_frames": 0,
+    "packet_count": 1,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video2_edwin_00018418",
+    "clip": "video2_edwin",
+    "packet_ids": [
+     "cp_0053",
+     "cp_0054",
+     "cp_0057"
+    ],
+    "centre_frames": [
+     18418,
+     18424,
+     18436
+    ],
+    "span_frames": 18,
+    "packet_count": 3,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video2_edwin_00018450",
+    "clip": "video2_edwin",
+    "packet_ids": [
+     "cp_0015"
+    ],
+    "centre_frames": [
+     18450
+    ],
+    "span_frames": 0,
+    "packet_count": 1,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video2_edwin_00018856",
+    "clip": "video2_edwin",
+    "packet_ids": [
+     "cp_0059"
+    ],
+    "centre_frames": [
+     18856
+    ],
+    "span_frames": 0,
+    "packet_count": 1,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video2_edwin_00019097",
+    "clip": "video2_edwin",
+    "packet_ids": [
+     "cp_0042"
+    ],
+    "centre_frames": [
+     19097
+    ],
+    "span_frames": 0,
+    "packet_count": 1,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video2_edwin_00019258",
+    "clip": "video2_edwin",
+    "packet_ids": [
+     "cp_0033"
+    ],
+    "centre_frames": [
+     19258
+    ],
+    "span_frames": 0,
+    "packet_count": 1,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video3_usopen_00006090",
+    "clip": "video3_usopen",
+    "packet_ids": [
+     "cp_0041"
+    ],
+    "centre_frames": [
+     6090
+    ],
+    "span_frames": 0,
+    "packet_count": 1,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video4_allindia_00001314",
+    "clip": "video4_allindia",
+    "packet_ids": [
+     "cp_0060",
+     "cp_0063"
+    ],
+    "centre_frames": [
+     1314,
+     1317
+    ],
+    "span_frames": 3,
+    "packet_count": 2,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video4_allindia_00001423",
+    "clip": "video4_allindia",
+    "packet_ids": [
+     "cp_0018",
+     "cp_0030",
+     "cp_0040"
+    ],
+    "centre_frames": [
+     1423,
+     1426,
+     1435
+    ],
+    "span_frames": 12,
+    "packet_count": 3,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video4_allindia_00001466",
+    "clip": "video4_allindia",
+    "packet_ids": [
+     "cp_0027"
+    ],
+    "centre_frames": [
+     1466
+    ],
+    "span_frames": 0,
+    "packet_count": 1,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video4_allindia_00001481",
+    "clip": "video4_allindia",
+    "packet_ids": [
+     "cp_0020",
+     "cp_0038",
+     "cp_0045"
+    ],
+    "centre_frames": [
+     1481,
+     1482,
+     1494
+    ],
+    "span_frames": 13,
+    "packet_count": 3,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video4_allindia_00001576",
+    "clip": "video4_allindia",
+    "packet_ids": [
+     "cp_0028",
+     "cp_0052"
+    ],
+    "centre_frames": [
+     1576,
+     1579
+    ],
+    "span_frames": 3,
+    "packet_count": 2,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video4_allindia_00001824",
+    "clip": "video4_allindia",
+    "packet_ids": [
+     "cp_0035"
+    ],
+    "centre_frames": [
+     1824
+    ],
+    "span_frames": 0,
+    "packet_count": 1,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video4_allindia_00001860",
+    "clip": "video4_allindia",
+    "packet_ids": [
+     "cp_0009"
+    ],
+    "centre_frames": [
+     1860
+    ],
+    "span_frames": 0,
+    "packet_count": 1,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video4_allindia_00001885",
+    "clip": "video4_allindia",
+    "packet_ids": [
+     "cp_0013"
+    ],
+    "centre_frames": [
+     1885
+    ],
+    "span_frames": 0,
+    "packet_count": 1,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video4_allindia_00001999",
+    "clip": "video4_allindia",
+    "packet_ids": [
+     "cp_0026"
+    ],
+    "centre_frames": [
+     1999
+    ],
+    "span_frames": 0,
+    "packet_count": 1,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video4_allindia_00002059",
+    "clip": "video4_allindia",
+    "packet_ids": [
+     "cp_0016"
+    ],
+    "centre_frames": [
+     2059
+    ],
+    "span_frames": 0,
+    "packet_count": 1,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video5_lindan_00000084",
+    "clip": "video5_lindan",
+    "packet_ids": [
+     "cp_0001",
+     "cp_0003"
+    ],
+    "centre_frames": [
+     84,
+     87
+    ],
+    "span_frames": 3,
+    "packet_count": 2,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video5_lindan_00000132",
+    "clip": "video5_lindan",
+    "packet_ids": [
+     "cp_0046",
+     "cp_0050"
+    ],
+    "centre_frames": [
+     132,
+     135
+    ],
+    "span_frames": 3,
+    "packet_count": 2,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video5_lindan_00000182",
+    "clip": "video5_lindan",
+    "packet_ids": [
+     "cp_0025"
+    ],
+    "centre_frames": [
+     182
+    ],
+    "span_frames": 0,
+    "packet_count": 1,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video5_lindan_00000212",
+    "clip": "video5_lindan",
+    "packet_ids": [
+     "cp_0012",
+     "cp_0019"
+    ],
+    "centre_frames": [
+     212,
+     213
+    ],
+    "span_frames": 1,
+    "packet_count": 2,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video5_lindan_00000227",
+    "clip": "video5_lindan",
+    "packet_ids": [
+     "cp_0021"
+    ],
+    "centre_frames": [
+     227
+    ],
+    "span_frames": 0,
+    "packet_count": 1,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video5_lindan_00000247",
+    "clip": "video5_lindan",
+    "packet_ids": [
+     "cp_0023"
+    ],
+    "centre_frames": [
+     247
+    ],
+    "span_frames": 0,
+    "packet_count": 1,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video5_lindan_00000282",
+    "clip": "video5_lindan",
+    "packet_ids": [
+     "cp_0066"
+    ],
+    "centre_frames": [
+     282
+    ],
+    "span_frames": 0,
+    "packet_count": 1,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video5_lindan_00000299",
+    "clip": "video5_lindan",
+    "packet_ids": [
+     "cp_0044"
+    ],
+    "centre_frames": [
+     299
+    ],
+    "span_frames": 0,
+    "packet_count": 1,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video5_lindan_00000326",
+    "clip": "video5_lindan",
+    "packet_ids": [
+     "cp_0049"
+    ],
+    "centre_frames": [
+     326
+    ],
+    "span_frames": 0,
+    "packet_count": 1,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video5_lindan_00000353",
+    "clip": "video5_lindan",
+    "packet_ids": [
+     "cp_0008"
+    ],
+    "centre_frames": [
+     353
+    ],
+    "span_frames": 0,
+    "packet_count": 1,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video5_lindan_00000454",
+    "clip": "video5_lindan",
+    "packet_ids": [
+     "cp_0037"
+    ],
+    "centre_frames": [
+     454
+    ],
+    "span_frames": 0,
+    "packet_count": 1,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video5_lindan_00000526",
+    "clip": "video5_lindan",
+    "packet_ids": [
+     "cp_0061"
+    ],
+    "centre_frames": [
+     526
+    ],
+    "span_frames": 0,
+    "packet_count": 1,
+    "ambiguous": false
+   },
+   {
+    "event_group_id": "eg_video5_lindan_00000712",
+    "clip": "video5_lindan",
+    "packet_ids": [
+     "cp_0048"
+    ],
+    "centre_frames": [
+     712
+    ],
+    "span_frames": 0,
+    "packet_count": 1,
+    "ambiguous": false
+   }
+  ],
+  "ambiguous_groups": [],
+  "group_size_distribution": {
+   "1": 30,
+   "2": 10,
+   "3": 4,
+   "4": 1
+  },
+  "effective_sample_size_note": "66 packets represent 45 physical events. Any statistic computed over packets would over-count by 21."
+ },
+ "packet_to_event": {
+  "cp_0047": "eg_night_portrait_00000176",
+  "cp_0029": "eg_video1_kff_00006025",
+  "cp_0032": "eg_video1_kff_00006025",
+  "cp_0005": "eg_video1_kff_00006234",
+  "cp_0024": "eg_video1_kff_00006234",
+  "cp_0036": "eg_video1_kff_00006234",
+  "cp_0056": "eg_video1_kff_00006234",
+  "cp_0062": "eg_video1_kff_00006272",
+  "cp_0022": "eg_video1_kff_00006354",
+  "cp_0031": "eg_video1_kff_00006354",
+  "cp_0006": "eg_video1_kff_00006415",
+  "cp_0010": "eg_video1_kff_00006415",
+  "cp_0011": "eg_video1_kff_00006622",
+  "cp_0014": "eg_video1_kff_00006622",
+  "cp_0039": "eg_video1_kff_00006622",
+  "cp_0017": "eg_video1_kff_00006754",
+  "cp_0043": "eg_video1_kff_00006863",
+  "cp_0004": "eg_video2_edwin_00018006",
+  "cp_0002": "eg_video2_edwin_00018136",
+  "cp_0051": "eg_video2_edwin_00018157",
+  "cp_0034": "eg_video2_edwin_00018262",
+  "cp_0058": "eg_video2_edwin_00018262",
+  "cp_0055": "eg_video2_edwin_00018361",
+  "cp_0064": "eg_video2_edwin_00018375",
+  "cp_0065": "eg_video2_edwin_00018375",
+  "cp_0007": "eg_video2_edwin_00018400",
+  "cp_0053": "eg_video2_edwin_00018418",
+  "cp_0054": "eg_video2_edwin_00018418",
+  "cp_0057": "eg_video2_edwin_00018418",
+  "cp_0015": "eg_video2_edwin_00018450",
+  "cp_0059": "eg_video2_edwin_00018856",
+  "cp_0042": "eg_video2_edwin_00019097",
+  "cp_0033": "eg_video2_edwin_00019258",
+  "cp_0041": "eg_video3_usopen_00006090",
+  "cp_0060": "eg_video4_allindia_00001314",
+  "cp_0063": "eg_video4_allindia_00001314",
+  "cp_0018": "eg_video4_allindia_00001423",
+  "cp_0030": "eg_video4_allindia_00001423",
+  "cp_0040": "eg_video4_allindia_00001423",
+  "cp_0027": "eg_video4_allindia_00001466",
+  "cp_0020": "eg_video4_allindia_00001481",
+  "cp_0038": "eg_video4_allindia_00001481",
+  "cp_0045": "eg_video4_allindia_00001481",
+  "cp_0028": "eg_video4_allindia_00001576",
+  "cp_0052": "eg_video4_allindia_00001576",
+  "cp_0035": "eg_video4_allindia_00001824",
+  "cp_0009": "eg_video4_allindia_00001860",
+  "cp_0013": "eg_video4_allindia_00001885",
+  "cp_0026": "eg_video4_allindia_00001999",
+  "cp_0016": "eg_video4_allindia_00002059",
+  "cp_0001": "eg_video5_lindan_00000084",
+  "cp_0003": "eg_video5_lindan_00000084",
+  "cp_0046": "eg_video5_lindan_00000132",
+  "cp_0050": "eg_video5_lindan_00000132",
+  "cp_0025": "eg_video5_lindan_00000182",
+  "cp_0012": "eg_video5_lindan_00000212",
+  "cp_0019": "eg_video5_lindan_00000212",
+  "cp_0021": "eg_video5_lindan_00000227",
+  "cp_0023": "eg_video5_lindan_00000247",
+  "cp_0066": "eg_video5_lindan_00000282",
+  "cp_0044": "eg_video5_lindan_00000299",
+  "cp_0049": "eg_video5_lindan_00000326",
+  "cp_0008": "eg_video5_lindan_00000353",
+  "cp_0037": "eg_video5_lindan_00000454",
+  "cp_0061": "eg_video5_lindan_00000526",
+  "cp_0048": "eg_video5_lindan_00000712"
+ },
+ "duplicates": {
+  "exact_duplicate_groups": [],
+  "exact_duplicates": 0,
+  "content_overlap_pairs": 42,
+  "high_overlap_pairs": [
+   {
+    "packet_a": "cp_0006",
+    "packet_b": "cp_0010",
+    "clip": "video1_kff",
+    "shared_frames": 24,
+    "frame_jaccard": 0.9231,
+    "centre_distance_frames": 1
+   },
+   {
+    "packet_a": "cp_0012",
+    "packet_b": "cp_0019",
+    "clip": "video5_lindan",
+    "shared_frames": 24,
+    "frame_jaccard": 0.9231,
+    "centre_distance_frames": 1
+   },
+   {
+    "packet_a": "cp_0022",
+    "packet_b": "cp_0031",
+    "clip": "video1_kff",
+    "shared_frames": 24,
+    "frame_jaccard": 0.9231,
+    "centre_distance_frames": 1
+   },
+   {
+    "packet_a": "cp_0029",
+    "packet_b": "cp_0032",
+    "clip": "video1_kff",
+    "shared_frames": 24,
+    "frame_jaccard": 0.9231,
+    "centre_distance_frames": 1
+   },
+   {
+    "packet_a": "cp_0034",
+    "packet_b": "cp_0058",
+    "clip": "video2_edwin",
+    "shared_frames": 24,
+    "frame_jaccard": 0.9231,
+    "centre_distance_frames": 1
+   },
+   {
+    "packet_a": "cp_0036",
+    "packet_b": "cp_0056",
+    "clip": "video1_kff",
+    "shared_frames": 24,
+    "frame_jaccard": 0.9231,
+    "centre_distance_frames": 1
+   },
+   {
+    "packet_a": "cp_0038",
+    "packet_b": "cp_0045",
+    "clip": "video4_allindia",
+    "shared_frames": 24,
+    "frame_jaccard": 0.9231,
+    "centre_distance_frames": 1
+   },
+   {
+    "packet_a": "cp_0064",
+    "packet_b": "cp_0065",
+    "clip": "video2_edwin",
+    "shared_frames": 24,
+    "frame_jaccard": 0.9231,
+    "centre_distance_frames": 1
+   },
+   {
+    "packet_a": "cp_0001",
+    "packet_b": "cp_0003",
+    "clip": "video5_lindan",
+    "shared_frames": 22,
+    "frame_jaccard": 0.7857,
+    "centre_distance_frames": 3
+   },
+   {
+    "packet_a": "cp_0011",
+    "packet_b": "cp_0039",
+    "clip": "video1_kff",
+    "shared_frames": 22,
+    "frame_jaccard": 0.7857,
+    "centre_distance_frames": 3
+   },
+   {
+    "packet_a": "cp_0018",
+    "packet_b": "cp_0030",
+    "clip": "video4_allindia",
+    "shared_frames": 22,
+    "frame_jaccard": 0.7857,
+    "centre_distance_frames": 3
+   },
+   {
+    "packet_a": "cp_0028",
+    "packet_b": "cp_0052",
+    "clip": "video4_allindia",
+    "shared_frames": 22,
+    "frame_jaccard": 0.7857,
+    "centre_distance_frames": 3
+   },
+   {
+    "packet_a": "cp_0046",
+    "packet_b": "cp_0050",
+    "clip": "video5_lindan",
+    "shared_frames": 22,
+    "frame_jaccard": 0.7857,
+    "centre_distance_frames": 3
+   },
+   {
+    "packet_a": "cp_0060",
+    "packet_b": "cp_0063",
+    "clip": "video4_allindia",
+    "shared_frames": 22,
+    "frame_jaccard": 0.7857,
+    "centre_distance_frames": 3
+   },
+   {
+    "packet_a": "cp_0053",
+    "packet_b": "cp_0054",
+    "clip": "video2_edwin",
+    "shared_frames": 19,
+    "frame_jaccard": 0.6129,
+    "centre_distance_frames": 6
+   },
+   {
+    "packet_a": "cp_0005",
+    "packet_b": "cp_0024",
+    "clip": "video1_kff",
+    "shared_frames": 17,
+    "frame_jaccard": 0.5152,
+    "centre_distance_frames": 8
+   }
+  ],
+  "content_overlap_detail": [
+   {
+    "packet_a": "cp_0006",
+    "packet_b": "cp_0010",
+    "clip": "video1_kff",
+    "shared_frames": 24,
+    "frame_jaccard": 0.9231,
+    "centre_distance_frames": 1
+   },
+   {
+    "packet_a": "cp_0012",
+    "packet_b": "cp_0019",
+    "clip": "video5_lindan",
+    "shared_frames": 24,
+    "frame_jaccard": 0.9231,
+    "centre_distance_frames": 1
+   },
+   {
+    "packet_a": "cp_0022",
+    "packet_b": "cp_0031",
+    "clip": "video1_kff",
+    "shared_frames": 24,
+    "frame_jaccard": 0.9231,
+    "centre_distance_frames": 1
+   },
+   {
+    "packet_a": "cp_0029",
+    "packet_b": "cp_0032",
+    "clip": "video1_kff",
+    "shared_frames": 24,
+    "frame_jaccard": 0.9231,
+    "centre_distance_frames": 1
+   },
+   {
+    "packet_a": "cp_0034",
+    "packet_b": "cp_0058",
+    "clip": "video2_edwin",
+    "shared_frames": 24,
+    "frame_jaccard": 0.9231,
+    "centre_distance_frames": 1
+   },
+   {
+    "packet_a": "cp_0036",
+    "packet_b": "cp_0056",
+    "clip": "video1_kff",
+    "shared_frames": 24,
+    "frame_jaccard": 0.9231,
+    "centre_distance_frames": 1
+   },
+   {
+    "packet_a": "cp_0038",
+    "packet_b": "cp_0045",
+    "clip": "video4_allindia",
+    "shared_frames": 24,
+    "frame_jaccard": 0.9231,
+    "centre_distance_frames": 1
+   },
+   {
+    "packet_a": "cp_0064",
+    "packet_b": "cp_0065",
+    "clip": "video2_edwin",
+    "shared_frames": 24,
+    "frame_jaccard": 0.9231,
+    "centre_distance_frames": 1
+   },
+   {
+    "packet_a": "cp_0001",
+    "packet_b": "cp_0003",
+    "clip": "video5_lindan",
+    "shared_frames": 22,
+    "frame_jaccard": 0.7857,
+    "centre_distance_frames": 3
+   },
+   {
+    "packet_a": "cp_0011",
+    "packet_b": "cp_0039",
+    "clip": "video1_kff",
+    "shared_frames": 22,
+    "frame_jaccard": 0.7857,
+    "centre_distance_frames": 3
+   },
+   {
+    "packet_a": "cp_0018",
+    "packet_b": "cp_0030",
+    "clip": "video4_allindia",
+    "shared_frames": 22,
+    "frame_jaccard": 0.7857,
+    "centre_distance_frames": 3
+   },
+   {
+    "packet_a": "cp_0028",
+    "packet_b": "cp_0052",
+    "clip": "video4_allindia",
+    "shared_frames": 22,
+    "frame_jaccard": 0.7857,
+    "centre_distance_frames": 3
+   },
+   {
+    "packet_a": "cp_0046",
+    "packet_b": "cp_0050",
+    "clip": "video5_lindan",
+    "shared_frames": 22,
+    "frame_jaccard": 0.7857,
+    "centre_distance_frames": 3
+   },
+   {
+    "packet_a": "cp_0060",
+    "packet_b": "cp_0063",
+    "clip": "video4_allindia",
+    "shared_frames": 22,
+    "frame_jaccard": 0.7857,
+    "centre_distance_frames": 3
+   },
+   {
+    "packet_a": "cp_0053",
+    "packet_b": "cp_0054",
+    "clip": "video2_edwin",
+    "shared_frames": 19,
+    "frame_jaccard": 0.6129,
+    "centre_distance_frames": 6
+   },
+   {
+    "packet_a": "cp_0005",
+    "packet_b": "cp_0024",
+    "clip": "video1_kff",
+    "shared_frames": 17,
+    "frame_jaccard": 0.5152,
+    "centre_distance_frames": 8
+   },
+   {
+    "packet_a": "cp_0014",
+    "packet_b": "cp_0039",
+    "clip": "video1_kff",
+    "shared_frames": 16,
+    "frame_jaccard": 0.4706,
+    "centre_distance_frames": 9
+   },
+   {
+    "packet_a": "cp_0018",
+    "packet_b": "cp_0040",
+    "clip": "video4_allindia",
+    "shared_frames": 16,
+    "frame_jaccard": 0.4706,
+    "centre_distance_frames": 9
+   },
+   {
+    "packet_a": "cp_0005",
+    "packet_b": "cp_0036",
+    "clip": "video1_kff",
+    "shared_frames": 13,
+    "frame_jaccard": 0.3514,
+    "centre_distance_frames": 12
+   },
+   {
+    "packet_a": "cp_0011",
+    "packet_b": "cp_0014",
+    "clip": "video1_kff",
+    "shared_frames": 13,
+    "frame_jaccard": 0.3514,
+    "centre_distance_frames": 12
+   },
+   {
+    "packet_a": "cp_0020",
+    "packet_b": "cp_0045",
+    "clip": "video4_allindia",
+    "shared_frames": 13,
+    "frame_jaccard": 0.3514,
+    "centre_distance_frames": 12
+   },
+   {
+    "packet_a": "cp_0030",
+    "packet_b": "cp_0040",
+    "clip": "video4_allindia",
+    "shared_frames": 13,
+    "frame_jaccard": 0.3514,
+    "centre_distance_frames": 12
+   },
+   {
+    "packet_a": "cp_0054",
+    "packet_b": "cp_0057",
+    "clip": "video2_edwin",
+    "shared_frames": 13,
+    "frame_jaccard": 0.3514,
+    "centre_distance_frames": 12
+   },
+   {
+    "packet_a": "cp_0005",
+    "packet_b": "cp_0056",
+    "clip": "video1_kff",
+    "shared_frames": 12,
+    "frame_jaccard": 0.3158,
+    "centre_distance_frames": 13
+   },
+   {
+    "packet_a": "cp_0020",
+    "packet_b": "cp_0038",
+    "clip": "video4_allindia",
+    "shared_frames": 12,
+    "frame_jaccard": 0.3158,
+    "centre_distance_frames": 13
+   },
+   {
+    "packet_a": "cp_0015",
+    "packet_b": "cp_0057",
+    "clip": "video2_edwin",
+    "shared_frames": 11,
+    "frame_jaccard": 0.2821,
+    "centre_distance_frames": 14
+   },
+   {
+    "packet_a": "cp_0019",
+    "packet_b": "cp_0021",
+    "clip": "video5_lindan",
+    "shared_frames": 11,
+    "frame_jaccard": 0.2821,
+    "centre_distance_frames": 14
+   },
+   {
+    "packet_a": "cp_0055",
+    "packet_b": "cp_0065",
+    "clip": "video2_edwin",
+    "shared_frames": 11,
+    "frame_jaccard": 0.2821,
+    "centre_distance_frames": 14
+   },
+   {
+    "packet_a": "cp_0012",
+    "packet_b": "cp_0021",
+    "clip": "video5_lindan",
+    "shared_frames": 10,
+    "frame_jaccard": 0.25,
+    "centre_distance_frames": 15
+   },
+   {
+    "packet_a": "cp_0027",
+    "packet_b": "cp_0038",
+    "clip": "video4_allindia",
+    "shared_frames": 10,
+    "frame_jaccard": 0.25,
+    "centre_distance_frames": 15
+   },
+   {
+    "packet_a": "cp_0055",
+    "packet_b": "cp_0064",
+    "clip": "video2_edwin",
+    "shared_frames": 10,
+    "frame_jaccard": 0.25,
+    "centre_distance_frames": 15
+   },
+   {
+    "packet_a": "cp_0027",
+    "packet_b": "cp_0045",
+    "clip": "video4_allindia",
+    "shared_frames": 9,
+    "frame_jaccard": 0.2195,
+    "centre_distance_frames": 16
+   },
+   {
+    "packet_a": "cp_0024",
+    "packet_b": "cp_0062",
+    "clip": "video1_kff",
+    "shared_frames": 8,
+    "frame_jaccard": 0.1905,
+    "centre_distance_frames": 17
+   },
+   {
+    "packet_a": "cp_0044",
+    "packet_b": "cp_0066",
+    "clip": "video5_lindan",
+    "shared_frames": 8,
+    "frame_jaccard": 0.1905,
+    "centre_distance_frames": 17
+   },
+   {
+    "packet_a": "cp_0007",
+    "packet_b": "cp_0053",
+    "clip": "video2_edwin",
+    "shared_frames": 7,
+    "frame_jaccard": 0.1628,
+    "centre_distance_frames": 18
+   },
+   {
+    "packet_a": "cp_0053",
+    "packet_b": "cp_0057",
+    "clip": "video2_edwin",
+    "shared_frames": 7,
+    "frame_jaccard": 0.1628,
+    "centre_distance_frames": 18
+   },
+   {
+    "packet_a": "cp_0021",
+    "packet_b": "cp_0023",
+    "clip": "video5_lindan",
+    "shared_frames": 5,
+    "frame_jaccard": 0.1111,
+    "centre_distance_frames": 20
+   },
+   {
+    "packet_a": "cp_0024",
+    "packet_b": "cp_0036",
+    "clip": "video1_kff",
+    "shared_frames": 5,
+    "frame_jaccard": 0.1111,
+    "centre_distance_frames": 20
+   },
+   {
+    "packet_a": "cp_0002",
+    "packet_b": "cp_0051",
+    "clip": "video2_edwin",
+    "shared_frames": 4,
+    "frame_jaccard": 0.087,
+    "centre_distance_frames": 21
+   },
+   {
+    "packet_a": "cp_0024",
+    "packet_b": "cp_0056",
+    "clip": "video1_kff",
+    "shared_frames": 4,
+    "frame_jaccard": 0.087,
+    "centre_distance_frames": 21
+   },
+   {
+    "packet_a": "cp_0007",
+    "packet_b": "cp_0054",
+    "clip": "video2_edwin",
+    "shared_frames": 1,
+    "frame_jaccard": 0.0204,
+    "centre_distance_frames": 24
+   },
+   {
+    "packet_a": "cp_0007",
+    "packet_b": "cp_0064",
+    "clip": "video2_edwin",
+    "shared_frames": 1,
+    "frame_jaccard": 0.0204,
+    "centre_distance_frames": 24
+   }
+  ],
+  "pixel_near_duplicate_threshold": 0.02,
+  "pixel_near_duplicate_pairs": 99,
+  "pixel_near_duplicate_detail": [
+   {
+    "packet_a": "cp_0012",
+    "packet_b": "cp_0019",
+    "mean_abs_difference": 0.00229,
+    "centre_distance_frames": 1
+   },
+   {
+    "packet_a": "cp_0034",
+    "packet_b": "cp_0058",
+    "mean_abs_difference": 0.00363,
+    "centre_distance_frames": 1
+   },
+   {
+    "packet_a": "cp_0064",
+    "packet_b": "cp_0065",
+    "mean_abs_difference": 0.00391,
+    "centre_distance_frames": 1
+   },
+   {
+    "packet_a": "cp_0022",
+    "packet_b": "cp_0031",
+    "mean_abs_difference": 0.00446,
+    "centre_distance_frames": 1
+   },
+   {
+    "packet_a": "cp_0060",
+    "packet_b": "cp_0063",
+    "mean_abs_difference": 0.00511,
+    "centre_distance_frames": 3
+   },
+   {
+    "packet_a": "cp_0038",
+    "packet_b": "cp_0045",
+    "mean_abs_difference": 0.00611,
+    "centre_distance_frames": 1
+   },
+   {
+    "packet_a": "cp_0046",
+    "packet_b": "cp_0050",
+    "mean_abs_difference": 0.00716,
+    "centre_distance_frames": 3
+   },
+   {
+    "packet_a": "cp_0001",
+    "packet_b": "cp_0003",
+    "mean_abs_difference": 0.00758,
+    "centre_distance_frames": 3
+   },
+   {
+    "packet_a": "cp_0006",
+    "packet_b": "cp_0010",
+    "mean_abs_difference": 0.01075,
+    "centre_distance_frames": 1
+   },
+   {
+    "packet_a": "cp_0018",
+    "packet_b": "cp_0030",
+    "mean_abs_difference": 0.01086,
+    "centre_distance_frames": 3
+   },
+   {
+    "packet_a": "cp_0008",
+    "packet_b": "cp_0049",
+    "mean_abs_difference": 0.0116,
+    "centre_distance_frames": 27
+   },
+   {
+    "packet_a": "cp_0007",
+    "packet_b": "cp_0053",
+    "mean_abs_difference": 0.01257,
+    "centre_distance_frames": 18
+   },
+   {
+    "packet_a": "cp_0021",
+    "packet_b": "cp_0023",
+    "mean_abs_difference": 0.01272,
+    "centre_distance_frames": 20
+   },
+   {
+    "packet_a": "cp_0007",
+    "packet_b": "cp_0064",
+    "mean_abs_difference": 0.01326,
+    "centre_distance_frames": 24
+   },
+   {
+    "packet_a": "cp_0007",
+    "packet_b": "cp_0065",
+    "mean_abs_difference": 0.01337,
+    "centre_distance_frames": 25
+   },
+   {
+    "packet_a": "cp_0053",
+    "packet_b": "cp_0054",
+    "mean_abs_difference": 0.01337,
+    "centre_distance_frames": 6
+   },
+   {
+    "packet_a": "cp_0019",
+    "packet_b": "cp_0021",
+    "mean_abs_difference": 0.01339,
+    "centre_distance_frames": 14
+   },
+   {
+    "packet_a": "cp_0012",
+    "packet_b": "cp_0021",
+    "mean_abs_difference": 0.01346,
+    "centre_distance_frames": 15
+   },
+   {
+    "packet_a": "cp_0023",
+    "packet_b": "cp_0066",
+    "mean_abs_difference": 0.01402,
+    "centre_distance_frames": 35
+   },
+   {
+    "packet_a": "cp_0023",
+    "packet_b": "cp_0044",
+    "mean_abs_difference": 0.01411,
+    "centre_distance_frames": 52
+   },
+   {
+    "packet_a": "cp_0009",
+    "packet_b": "cp_0035",
+    "mean_abs_difference": 0.01416,
+    "centre_distance_frames": 36
+   },
+   {
+    "packet_a": "cp_0009",
+    "packet_b": "cp_0013",
+    "mean_abs_difference": 0.01421,
+    "centre_distance_frames": 25
+   },
+   {
+    "packet_a": "cp_0044",
+    "packet_b": "cp_0066",
+    "mean_abs_difference": 0.01471,
+    "centre_distance_frames": 17
+   },
+   {
+    "packet_a": "cp_0012",
+    "packet_b": "cp_0023",
+    "mean_abs_difference": 0.01491,
+    "centre_distance_frames": 35
+   },
+   {
+    "packet_a": "cp_0008",
+    "packet_b": "cp_0025",
+    "mean_abs_difference": 0.01495,
+    "centre_distance_frames": 171
+   },
+   {
+    "packet_a": "cp_0019",
+    "packet_b": "cp_0023",
+    "mean_abs_difference": 0.01506,
+    "centre_distance_frames": 34
+   },
+   {
+    "packet_a": "cp_0008",
+    "packet_b": "cp_0037",
+    "mean_abs_difference": 0.01515,
+    "centre_distance_frames": 101
+   },
+   {
+    "packet_a": "cp_0025",
+    "packet_b": "cp_0046",
+    "mean_abs_difference": 0.01516,
+    "centre_distance_frames": 47
+   },
+   {
+    "packet_a": "cp_0016",
+    "packet_b": "cp_0026",
+    "mean_abs_difference": 0.01528,
+    "centre_distance_frames": 60
+   },
+   {
+    "packet_a": "cp_0008",
+    "packet_b": "cp_0046",
+    "mean_abs_difference": 0.01573,
+    "centre_distance_frames": 218
+   },
+   {
+    "packet_a": "cp_0025",
+    "packet_b": "cp_0050",
+    "mean_abs_difference": 0.01596,
+    "centre_distance_frames": 50
+   },
+   {
+    "packet_a": "cp_0012",
+    "packet_b": "cp_0046",
+    "mean_abs_difference": 0.01601,
+    "centre_distance_frames": 77
+   },
+   {
+    "packet_a": "cp_0021",
+    "packet_b": "cp_0066",
+    "mean_abs_difference": 0.01605,
+    "centre_distance_frames": 55
+   },
+   {
+    "packet_a": "cp_0023",
+    "packet_b": "cp_0046",
+    "mean_abs_difference": 0.01616,
+    "centre_distance_frames": 112
+   },
+   {
+    "packet_a": "cp_0008",
+    "packet_b": "cp_0050",
+    "mean_abs_difference": 0.01618,
+    "centre_distance_frames": 221
+   },
+   {
+    "packet_a": "cp_0019",
+    "packet_b": "cp_0046",
+    "mean_abs_difference": 0.01636,
+    "centre_distance_frames": 78
+   },
+   {
+    "packet_a": "cp_0012",
+    "packet_b": "cp_0025",
+    "mean_abs_difference": 0.01653,
+    "centre_distance_frames": 30
+   },
+   {
+    "packet_a": "cp_0037",
+    "packet_b": "cp_0046",
+    "mean_abs_difference": 0.01653,
+    "centre_distance_frames": 319
+   },
+   {
+    "packet_a": "cp_0012",
+    "packet_b": "cp_0066",
+    "mean_abs_difference": 0.01655,
+    "centre_distance_frames": 70
+   },
+   {
+    "packet_a": "cp_0021",
+    "packet_b": "cp_0046",
+    "mean_abs_difference": 0.01657,
+    "centre_distance_frames": 92
+   },
+   {
+    "packet_a": "cp_0037",
+    "packet_b": "cp_0049",
+    "mean_abs_difference": 0.01658,
+    "centre_distance_frames": 128
+   },
+   {
+    "packet_a": "cp_0009",
+    "packet_b": "cp_0026",
+    "mean_abs_difference": 0.01675,
+    "centre_distance_frames": 139
+   },
+   {
+    "packet_a": "cp_0012",
+    "packet_b": "cp_0049",
+    "mean_abs_difference": 0.01676,
+    "centre_distance_frames": 114
+   },
+   {
+    "packet_a": "cp_0019",
+    "packet_b": "cp_0066",
+    "mean_abs_difference": 0.0168,
+    "centre_distance_frames": 69
+   },
+   {
+    "packet_a": "cp_0012",
+    "packet_b": "cp_0050",
+    "mean_abs_difference": 0.01681,
+    "centre_distance_frames": 80
+   },
+   {
+    "packet_a": "cp_0019",
+    "packet_b": "cp_0025",
+    "mean_abs_difference": 0.01687,
+    "centre_distance_frames": 31
+   },
+   {
+    "packet_a": "cp_0046",
+    "packet_b": "cp_0066",
+    "mean_abs_difference": 0.01689,
+    "centre_distance_frames": 147
+   },
+   {
+    "packet_a": "cp_0019",
+    "packet_b": "cp_0049",
+    "mean_abs_difference": 0.01691,
+    "centre_distance_frames": 113
+   },
+   {
+    "packet_a": "cp_0021",
+    "packet_b": "cp_0049",
+    "mean_abs_difference": 0.01691,
+    "centre_distance_frames": 99
+   },
+   {
+    "packet_a": "cp_0021",
+    "packet_b": "cp_0044",
+    "mean_abs_difference": 0.01698,
+    "centre_distance_frames": 72
+   },
+   {
+    "packet_a": "cp_0013",
+    "packet_b": "cp_0035",
+    "mean_abs_difference": 0.01701,
+    "centre_distance_frames": 61
+   },
+   {
+    "packet_a": "cp_0023",
+    "packet_b": "cp_0025",
+    "mean_abs_difference": 0.01708,
+    "centre_distance_frames": 65
+   },
+   {
+    "packet_a": "cp_0023",
+    "packet_b": "cp_0050",
+    "mean_abs_difference": 0.01709,
+    "centre_distance_frames": 115
+   },
+   {
+    "packet_a": "cp_0025",
+    "packet_b": "cp_0049",
+    "mean_abs_difference": 0.01709,
+    "centre_distance_frames": 144
+   },
+   {
+    "packet_a": "cp_0009",
+    "packet_b": "cp_0016",
+    "mean_abs_difference": 0.01714,
+    "centre_distance_frames": 199
+   },
+   {
+    "packet_a": "cp_0019",
+    "packet_b": "cp_0050",
+    "mean_abs_difference": 0.01714,
+    "centre_distance_frames": 81
+   },
+   {
+    "packet_a": "cp_0037",
+    "packet_b": "cp_0050",
+    "mean_abs_difference": 0.0172,
+    "centre_distance_frames": 322
+   },
+   {
+    "packet_a": "cp_0016",
+    "packet_b": "cp_0035",
+    "mean_abs_difference": 0.01724,
+    "centre_distance_frames": 235
+   },
+   {
+    "packet_a": "cp_0012",
+    "packet_b": "cp_0037",
+    "mean_abs_difference": 0.01725,
+    "centre_distance_frames": 242
+   },
+   {
+    "packet_a": "cp_0008",
+    "packet_b": "cp_0023",
+    "mean_abs_difference": 0.01729,
+    "centre_distance_frames": 106
+   }
+  ],
+  "pixel_signal_role": "CORROBORATING ONLY - same-clip sheets share a static court, so a low difference is suggestive and a high one is not exculpatory. Temporal grouping is primary."
+ },
+ "mixed_stratum_groups": [
+  {
+   "event_group_id": "eg_video1_kff_00006025",
+   "clip": "video1_kff",
+   "packet_ids": [
+    "cp_0029",
+    "cp_0032"
+   ],
+   "centre_frames": [
+    6025,
+    6026
+   ],
+   "span_frames": 1,
+   "strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET",
+    "MODEL_POSITIVE"
+   ]
+  },
+  {
+   "event_group_id": "eg_video1_kff_00006234",
+   "clip": "video1_kff",
+   "packet_ids": [
+    "cp_0005",
+    "cp_0024",
+    "cp_0036",
+    "cp_0056"
+   ],
+   "centre_frames": [
+    6234,
+    6235,
+    6247,
+    6255
+   ],
+   "span_frames": 21,
+   "strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET",
+    "MODEL_POSITIVE"
+   ]
+  },
+  {
+   "event_group_id": "eg_video1_kff_00006354",
+   "clip": "video1_kff",
+   "packet_ids": [
+    "cp_0022",
+    "cp_0031"
+   ],
+   "centre_frames": [
+    6354,
+    6355
+   ],
+   "span_frames": 1,
+   "strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET",
+    "MODEL_POSITIVE"
+   ]
+  },
+  {
+   "event_group_id": "eg_video1_kff_00006415",
+   "clip": "video1_kff",
+   "packet_ids": [
+    "cp_0006",
+    "cp_0010"
+   ],
+   "centre_frames": [
+    6415,
+    6416
+   ],
+   "span_frames": 1,
+   "strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET",
+    "MODEL_POSITIVE"
+   ]
+  },
+  {
+   "event_group_id": "eg_video1_kff_00006622",
+   "clip": "video1_kff",
+   "packet_ids": [
+    "cp_0011",
+    "cp_0014",
+    "cp_0039"
+   ],
+   "centre_frames": [
+    6622,
+    6631,
+    6634
+   ],
+   "span_frames": 12,
+   "strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET",
+    "MODEL_POSITIVE"
+   ]
+  },
+  {
+   "event_group_id": "eg_video2_edwin_00018262",
+   "clip": "video2_edwin",
+   "packet_ids": [
+    "cp_0034",
+    "cp_0058"
+   ],
+   "centre_frames": [
+    18262,
+    18263
+   ],
+   "span_frames": 1,
+   "strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET",
+    "MODEL_POSITIVE"
+   ]
+  },
+  {
+   "event_group_id": "eg_video2_edwin_00018375",
+   "clip": "video2_edwin",
+   "packet_ids": [
+    "cp_0064",
+    "cp_0065"
+   ],
+   "centre_frames": [
+    18375,
+    18376
+   ],
+   "span_frames": 1,
+   "strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET",
+    "MODEL_POSITIVE"
+   ]
+  },
+  {
+   "event_group_id": "eg_video2_edwin_00018418",
+   "clip": "video2_edwin",
+   "packet_ids": [
+    "cp_0053",
+    "cp_0054",
+    "cp_0057"
+   ],
+   "centre_frames": [
+    18418,
+    18424,
+    18436
+   ],
+   "span_frames": 18,
+   "strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET",
+    "MODEL_POSITIVE"
+   ]
+  },
+  {
+   "event_group_id": "eg_video4_allindia_00001314",
+   "clip": "video4_allindia",
+   "packet_ids": [
+    "cp_0060",
+    "cp_0063"
+   ],
+   "centre_frames": [
+    1314,
+    1317
+   ],
+   "span_frames": 3,
+   "strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET",
+    "MODEL_POSITIVE"
+   ]
+  },
+  {
+   "event_group_id": "eg_video4_allindia_00001423",
+   "clip": "video4_allindia",
+   "packet_ids": [
+    "cp_0018",
+    "cp_0030",
+    "cp_0040"
+   ],
+   "centre_frames": [
+    1423,
+    1426,
+    1435
+   ],
+   "span_frames": 12,
+   "strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET",
+    "MODEL_POSITIVE"
+   ]
+  },
+  {
+   "event_group_id": "eg_video4_allindia_00001481",
+   "clip": "video4_allindia",
+   "packet_ids": [
+    "cp_0020",
+    "cp_0038",
+    "cp_0045"
+   ],
+   "centre_frames": [
+    1481,
+    1482,
+    1494
+   ],
+   "span_frames": 13,
+   "strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET",
+    "MODEL_POSITIVE"
+   ]
+  },
+  {
+   "event_group_id": "eg_video4_allindia_00001576",
+   "clip": "video4_allindia",
+   "packet_ids": [
+    "cp_0028",
+    "cp_0052"
+   ],
+   "centre_frames": [
+    1576,
+    1579
+   ],
+   "span_frames": 3,
+   "strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET",
+    "MODEL_POSITIVE"
+   ]
+  },
+  {
+   "event_group_id": "eg_video5_lindan_00000084",
+   "clip": "video5_lindan",
+   "packet_ids": [
+    "cp_0001",
+    "cp_0003"
+   ],
+   "centre_frames": [
+    84,
+    87
+   ],
+   "span_frames": 3,
+   "strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET",
+    "MODEL_POSITIVE"
+   ]
+  },
+  {
+   "event_group_id": "eg_video5_lindan_00000132",
+   "clip": "video5_lindan",
+   "packet_ids": [
+    "cp_0046",
+    "cp_0050"
+   ],
+   "centre_frames": [
+    132,
+    135
+   ],
+   "span_frames": 3,
+   "strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET",
+    "MODEL_POSITIVE"
+   ]
+  },
+  {
+   "event_group_id": "eg_video5_lindan_00000212",
+   "clip": "video5_lindan",
+   "packet_ids": [
+    "cp_0012",
+    "cp_0019"
+   ],
+   "centre_frames": [
+    212,
+    213
+   ],
+   "span_frames": 1,
+   "strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET",
+    "MODEL_POSITIVE"
+   ]
+  }
+ ],
+ "mixed_stratum_group_count": 15,
+ "FINDING_effective_sample_size": {
+  "packets": 66,
+  "physical_events": 45,
+  "over_count_if_packets_treated_as_independent": 21,
+  "severity": "HIGH",
+  "cause": "the packet generator applied its minimum-spacing thinning WITHIN each sampling stratum separately and never across strata, so a model-positive and a model-negative packet can land 1 frame apart on the same clip.",
+  "consequence": "any statistic computed over packets over-counts, and a mixed-stratum group is the SAME physical incident present as both a model hit and a model miss. Every count in this workflow is therefore reported at event level as well, and only the event level may be quoted."
+ },
+ "LEAKAGE_STATUS": "SEE_SPLIT_MANIFEST",
+ "physical_events": [
+  {
+   "event_group_id": "eg_night_portrait_00000176",
+   "clip": "night_portrait",
+   "packet_ids": [
+    "cp_0047"
+   ],
+   "centre_frames": [
+    176
+   ],
+   "span_frames": 0,
+   "packet_count": 1,
+   "ambiguous": false,
+   "physical_event_id": "eg_night_portrait_00000176",
+   "clip_id": "night_portrait",
+   "frame_range": [
+    176,
+    176
+   ],
+   "temporal_extent_frames": 0,
+   "temporal_extent_seconds": 0.0,
+   "source_strata": [
+    "MODEL_POSITIVE"
+   ],
+   "mixed_stratum": false,
+   "duplicate_status": "SINGLE_PACKET",
+   "split_assignment": "FROZEN_ELIGIBLE",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     176
+    ],
+    "span_used_frames": 0,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video1_kff_00006025",
+   "clip": "video1_kff",
+   "packet_ids": [
+    "cp_0029",
+    "cp_0032"
+   ],
+   "centre_frames": [
+    6025,
+    6026
+   ],
+   "span_frames": 1,
+   "packet_count": 2,
+   "ambiguous": false,
+   "physical_event_id": "eg_video1_kff_00006025",
+   "clip_id": "video1_kff",
+   "frame_range": [
+    6025,
+    6026
+   ],
+   "temporal_extent_frames": 1,
+   "temporal_extent_seconds": 0.0333,
+   "source_strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET",
+    "MODEL_POSITIVE"
+   ],
+   "mixed_stratum": true,
+   "duplicate_status": "MULTIPLE_PACKETS_ONE_INCIDENT",
+   "split_assignment": "DEVELOPMENT",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     6025,
+     6026
+    ],
+    "span_used_frames": 1,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video1_kff_00006234",
+   "clip": "video1_kff",
+   "packet_ids": [
+    "cp_0005",
+    "cp_0024",
+    "cp_0036",
+    "cp_0056"
+   ],
+   "centre_frames": [
+    6234,
+    6235,
+    6247,
+    6255
+   ],
+   "span_frames": 21,
+   "packet_count": 4,
+   "ambiguous": false,
+   "physical_event_id": "eg_video1_kff_00006234",
+   "clip_id": "video1_kff",
+   "frame_range": [
+    6234,
+    6255
+   ],
+   "temporal_extent_frames": 21,
+   "temporal_extent_seconds": 0.7,
+   "source_strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET",
+    "MODEL_POSITIVE"
+   ],
+   "mixed_stratum": true,
+   "duplicate_status": "MULTIPLE_PACKETS_ONE_INCIDENT",
+   "split_assignment": "DEVELOPMENT",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     6234,
+     6235,
+     6247,
+     6255
+    ],
+    "span_used_frames": 21,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video1_kff_00006272",
+   "clip": "video1_kff",
+   "packet_ids": [
+    "cp_0062"
+   ],
+   "centre_frames": [
+    6272
+   ],
+   "span_frames": 0,
+   "packet_count": 1,
+   "ambiguous": false,
+   "physical_event_id": "eg_video1_kff_00006272",
+   "clip_id": "video1_kff",
+   "frame_range": [
+    6272,
+    6272
+   ],
+   "temporal_extent_frames": 0,
+   "temporal_extent_seconds": 0.0,
+   "source_strata": [
+    "MODEL_POSITIVE"
+   ],
+   "mixed_stratum": false,
+   "duplicate_status": "SINGLE_PACKET",
+   "split_assignment": "DEVELOPMENT",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     6272
+    ],
+    "span_used_frames": 0,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video1_kff_00006354",
+   "clip": "video1_kff",
+   "packet_ids": [
+    "cp_0022",
+    "cp_0031"
+   ],
+   "centre_frames": [
+    6354,
+    6355
+   ],
+   "span_frames": 1,
+   "packet_count": 2,
+   "ambiguous": false,
+   "physical_event_id": "eg_video1_kff_00006354",
+   "clip_id": "video1_kff",
+   "frame_range": [
+    6354,
+    6355
+   ],
+   "temporal_extent_frames": 1,
+   "temporal_extent_seconds": 0.0333,
+   "source_strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET",
+    "MODEL_POSITIVE"
+   ],
+   "mixed_stratum": true,
+   "duplicate_status": "MULTIPLE_PACKETS_ONE_INCIDENT",
+   "split_assignment": "DEVELOPMENT",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     6354,
+     6355
+    ],
+    "span_used_frames": 1,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video1_kff_00006415",
+   "clip": "video1_kff",
+   "packet_ids": [
+    "cp_0006",
+    "cp_0010"
+   ],
+   "centre_frames": [
+    6415,
+    6416
+   ],
+   "span_frames": 1,
+   "packet_count": 2,
+   "ambiguous": false,
+   "physical_event_id": "eg_video1_kff_00006415",
+   "clip_id": "video1_kff",
+   "frame_range": [
+    6415,
+    6416
+   ],
+   "temporal_extent_frames": 1,
+   "temporal_extent_seconds": 0.0333,
+   "source_strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET",
+    "MODEL_POSITIVE"
+   ],
+   "mixed_stratum": true,
+   "duplicate_status": "MULTIPLE_PACKETS_ONE_INCIDENT",
+   "split_assignment": "DEVELOPMENT",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     6415,
+     6416
+    ],
+    "span_used_frames": 1,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video1_kff_00006622",
+   "clip": "video1_kff",
+   "packet_ids": [
+    "cp_0011",
+    "cp_0014",
+    "cp_0039"
+   ],
+   "centre_frames": [
+    6622,
+    6631,
+    6634
+   ],
+   "span_frames": 12,
+   "packet_count": 3,
+   "ambiguous": false,
+   "physical_event_id": "eg_video1_kff_00006622",
+   "clip_id": "video1_kff",
+   "frame_range": [
+    6622,
+    6634
+   ],
+   "temporal_extent_frames": 12,
+   "temporal_extent_seconds": 0.4,
+   "source_strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET",
+    "MODEL_POSITIVE"
+   ],
+   "mixed_stratum": true,
+   "duplicate_status": "MULTIPLE_PACKETS_ONE_INCIDENT",
+   "split_assignment": "DEVELOPMENT",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     6622,
+     6631,
+     6634
+    ],
+    "span_used_frames": 12,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video1_kff_00006754",
+   "clip": "video1_kff",
+   "packet_ids": [
+    "cp_0017"
+   ],
+   "centre_frames": [
+    6754
+   ],
+   "span_frames": 0,
+   "packet_count": 1,
+   "ambiguous": false,
+   "physical_event_id": "eg_video1_kff_00006754",
+   "clip_id": "video1_kff",
+   "frame_range": [
+    6754,
+    6754
+   ],
+   "temporal_extent_frames": 0,
+   "temporal_extent_seconds": 0.0,
+   "source_strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET"
+   ],
+   "mixed_stratum": false,
+   "duplicate_status": "SINGLE_PACKET",
+   "split_assignment": "DEVELOPMENT",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     6754
+    ],
+    "span_used_frames": 0,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video1_kff_00006863",
+   "clip": "video1_kff",
+   "packet_ids": [
+    "cp_0043"
+   ],
+   "centre_frames": [
+    6863
+   ],
+   "span_frames": 0,
+   "packet_count": 1,
+   "ambiguous": false,
+   "physical_event_id": "eg_video1_kff_00006863",
+   "clip_id": "video1_kff",
+   "frame_range": [
+    6863,
+    6863
+   ],
+   "temporal_extent_frames": 0,
+   "temporal_extent_seconds": 0.0,
+   "source_strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET"
+   ],
+   "mixed_stratum": false,
+   "duplicate_status": "SINGLE_PACKET",
+   "split_assignment": "DEVELOPMENT",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     6863
+    ],
+    "span_used_frames": 0,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video2_edwin_00018006",
+   "clip": "video2_edwin",
+   "packet_ids": [
+    "cp_0004"
+   ],
+   "centre_frames": [
+    18006
+   ],
+   "span_frames": 0,
+   "packet_count": 1,
+   "ambiguous": false,
+   "physical_event_id": "eg_video2_edwin_00018006",
+   "clip_id": "video2_edwin",
+   "frame_range": [
+    18006,
+    18006
+   ],
+   "temporal_extent_frames": 0,
+   "temporal_extent_seconds": 0.0,
+   "source_strata": [
+    "MODEL_POSITIVE"
+   ],
+   "mixed_stratum": false,
+   "duplicate_status": "SINGLE_PACKET",
+   "split_assignment": "DEVELOPMENT",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     18006
+    ],
+    "span_used_frames": 0,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video2_edwin_00018136",
+   "clip": "video2_edwin",
+   "packet_ids": [
+    "cp_0002"
+   ],
+   "centre_frames": [
+    18136
+   ],
+   "span_frames": 0,
+   "packet_count": 1,
+   "ambiguous": false,
+   "physical_event_id": "eg_video2_edwin_00018136",
+   "clip_id": "video2_edwin",
+   "frame_range": [
+    18136,
+    18136
+   ],
+   "temporal_extent_frames": 0,
+   "temporal_extent_seconds": 0.0,
+   "source_strata": [
+    "MODEL_POSITIVE"
+   ],
+   "mixed_stratum": false,
+   "duplicate_status": "SINGLE_PACKET",
+   "split_assignment": "DEVELOPMENT",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     18136
+    ],
+    "span_used_frames": 0,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video2_edwin_00018157",
+   "clip": "video2_edwin",
+   "packet_ids": [
+    "cp_0051"
+   ],
+   "centre_frames": [
+    18157
+   ],
+   "span_frames": 0,
+   "packet_count": 1,
+   "ambiguous": false,
+   "physical_event_id": "eg_video2_edwin_00018157",
+   "clip_id": "video2_edwin",
+   "frame_range": [
+    18157,
+    18157
+   ],
+   "temporal_extent_frames": 0,
+   "temporal_extent_seconds": 0.0,
+   "source_strata": [
+    "MODEL_POSITIVE"
+   ],
+   "mixed_stratum": false,
+   "duplicate_status": "SINGLE_PACKET",
+   "split_assignment": "DEVELOPMENT",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     18157
+    ],
+    "span_used_frames": 0,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video2_edwin_00018262",
+   "clip": "video2_edwin",
+   "packet_ids": [
+    "cp_0034",
+    "cp_0058"
+   ],
+   "centre_frames": [
+    18262,
+    18263
+   ],
+   "span_frames": 1,
+   "packet_count": 2,
+   "ambiguous": false,
+   "physical_event_id": "eg_video2_edwin_00018262",
+   "clip_id": "video2_edwin",
+   "frame_range": [
+    18262,
+    18263
+   ],
+   "temporal_extent_frames": 1,
+   "temporal_extent_seconds": 0.0167,
+   "source_strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET",
+    "MODEL_POSITIVE"
+   ],
+   "mixed_stratum": true,
+   "duplicate_status": "MULTIPLE_PACKETS_ONE_INCIDENT",
+   "split_assignment": "DEVELOPMENT",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     18262,
+     18263
+    ],
+    "span_used_frames": 1,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video2_edwin_00018361",
+   "clip": "video2_edwin",
+   "packet_ids": [
+    "cp_0055"
+   ],
+   "centre_frames": [
+    18361
+   ],
+   "span_frames": 0,
+   "packet_count": 1,
+   "ambiguous": false,
+   "physical_event_id": "eg_video2_edwin_00018361",
+   "clip_id": "video2_edwin",
+   "frame_range": [
+    18361,
+    18361
+   ],
+   "temporal_extent_frames": 0,
+   "temporal_extent_seconds": 0.0,
+   "source_strata": [
+    "MODEL_POSITIVE"
+   ],
+   "mixed_stratum": false,
+   "duplicate_status": "SINGLE_PACKET",
+   "split_assignment": "DEVELOPMENT",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     18361
+    ],
+    "span_used_frames": 0,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video2_edwin_00018375",
+   "clip": "video2_edwin",
+   "packet_ids": [
+    "cp_0064",
+    "cp_0065"
+   ],
+   "centre_frames": [
+    18375,
+    18376
+   ],
+   "span_frames": 1,
+   "packet_count": 2,
+   "ambiguous": false,
+   "physical_event_id": "eg_video2_edwin_00018375",
+   "clip_id": "video2_edwin",
+   "frame_range": [
+    18375,
+    18376
+   ],
+   "temporal_extent_frames": 1,
+   "temporal_extent_seconds": 0.0167,
+   "source_strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET",
+    "MODEL_POSITIVE"
+   ],
+   "mixed_stratum": true,
+   "duplicate_status": "MULTIPLE_PACKETS_ONE_INCIDENT",
+   "split_assignment": "DEVELOPMENT",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     18375,
+     18376
+    ],
+    "span_used_frames": 1,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video2_edwin_00018400",
+   "clip": "video2_edwin",
+   "packet_ids": [
+    "cp_0007"
+   ],
+   "centre_frames": [
+    18400
+   ],
+   "span_frames": 0,
+   "packet_count": 1,
+   "ambiguous": false,
+   "physical_event_id": "eg_video2_edwin_00018400",
+   "clip_id": "video2_edwin",
+   "frame_range": [
+    18400,
+    18400
+   ],
+   "temporal_extent_frames": 0,
+   "temporal_extent_seconds": 0.0,
+   "source_strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET"
+   ],
+   "mixed_stratum": false,
+   "duplicate_status": "SINGLE_PACKET",
+   "split_assignment": "DEVELOPMENT",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     18400
+    ],
+    "span_used_frames": 0,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video2_edwin_00018418",
+   "clip": "video2_edwin",
+   "packet_ids": [
+    "cp_0053",
+    "cp_0054",
+    "cp_0057"
+   ],
+   "centre_frames": [
+    18418,
+    18424,
+    18436
+   ],
+   "span_frames": 18,
+   "packet_count": 3,
+   "ambiguous": false,
+   "physical_event_id": "eg_video2_edwin_00018418",
+   "clip_id": "video2_edwin",
+   "frame_range": [
+    18418,
+    18436
+   ],
+   "temporal_extent_frames": 18,
+   "temporal_extent_seconds": 0.3,
+   "source_strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET",
+    "MODEL_POSITIVE"
+   ],
+   "mixed_stratum": true,
+   "duplicate_status": "MULTIPLE_PACKETS_ONE_INCIDENT",
+   "split_assignment": "DEVELOPMENT",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     18418,
+     18424,
+     18436
+    ],
+    "span_used_frames": 18,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video2_edwin_00018450",
+   "clip": "video2_edwin",
+   "packet_ids": [
+    "cp_0015"
+   ],
+   "centre_frames": [
+    18450
+   ],
+   "span_frames": 0,
+   "packet_count": 1,
+   "ambiguous": false,
+   "physical_event_id": "eg_video2_edwin_00018450",
+   "clip_id": "video2_edwin",
+   "frame_range": [
+    18450,
+    18450
+   ],
+   "temporal_extent_frames": 0,
+   "temporal_extent_seconds": 0.0,
+   "source_strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET"
+   ],
+   "mixed_stratum": false,
+   "duplicate_status": "SINGLE_PACKET",
+   "split_assignment": "DEVELOPMENT",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     18450
+    ],
+    "span_used_frames": 0,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video2_edwin_00018856",
+   "clip": "video2_edwin",
+   "packet_ids": [
+    "cp_0059"
+   ],
+   "centre_frames": [
+    18856
+   ],
+   "span_frames": 0,
+   "packet_count": 1,
+   "ambiguous": false,
+   "physical_event_id": "eg_video2_edwin_00018856",
+   "clip_id": "video2_edwin",
+   "frame_range": [
+    18856,
+    18856
+   ],
+   "temporal_extent_frames": 0,
+   "temporal_extent_seconds": 0.0,
+   "source_strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET"
+   ],
+   "mixed_stratum": false,
+   "duplicate_status": "SINGLE_PACKET",
+   "split_assignment": "DEVELOPMENT",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     18856
+    ],
+    "span_used_frames": 0,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video2_edwin_00019097",
+   "clip": "video2_edwin",
+   "packet_ids": [
+    "cp_0042"
+   ],
+   "centre_frames": [
+    19097
+   ],
+   "span_frames": 0,
+   "packet_count": 1,
+   "ambiguous": false,
+   "physical_event_id": "eg_video2_edwin_00019097",
+   "clip_id": "video2_edwin",
+   "frame_range": [
+    19097,
+    19097
+   ],
+   "temporal_extent_frames": 0,
+   "temporal_extent_seconds": 0.0,
+   "source_strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET"
+   ],
+   "mixed_stratum": false,
+   "duplicate_status": "SINGLE_PACKET",
+   "split_assignment": "DEVELOPMENT",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     19097
+    ],
+    "span_used_frames": 0,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video2_edwin_00019258",
+   "clip": "video2_edwin",
+   "packet_ids": [
+    "cp_0033"
+   ],
+   "centre_frames": [
+    19258
+   ],
+   "span_frames": 0,
+   "packet_count": 1,
+   "ambiguous": false,
+   "physical_event_id": "eg_video2_edwin_00019258",
+   "clip_id": "video2_edwin",
+   "frame_range": [
+    19258,
+    19258
+   ],
+   "temporal_extent_frames": 0,
+   "temporal_extent_seconds": 0.0,
+   "source_strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET"
+   ],
+   "mixed_stratum": false,
+   "duplicate_status": "SINGLE_PACKET",
+   "split_assignment": "DEVELOPMENT",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     19258
+    ],
+    "span_used_frames": 0,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video3_usopen_00006090",
+   "clip": "video3_usopen",
+   "packet_ids": [
+    "cp_0041"
+   ],
+   "centre_frames": [
+    6090
+   ],
+   "span_frames": 0,
+   "packet_count": 1,
+   "ambiguous": false,
+   "physical_event_id": "eg_video3_usopen_00006090",
+   "clip_id": "video3_usopen",
+   "frame_range": [
+    6090,
+    6090
+   ],
+   "temporal_extent_frames": 0,
+   "temporal_extent_seconds": 0.0,
+   "source_strata": [
+    "MODEL_POSITIVE"
+   ],
+   "mixed_stratum": false,
+   "duplicate_status": "SINGLE_PACKET",
+   "split_assignment": "VALIDATION",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     6090
+    ],
+    "span_used_frames": 0,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video4_allindia_00001314",
+   "clip": "video4_allindia",
+   "packet_ids": [
+    "cp_0060",
+    "cp_0063"
+   ],
+   "centre_frames": [
+    1314,
+    1317
+   ],
+   "span_frames": 3,
+   "packet_count": 2,
+   "ambiguous": false,
+   "physical_event_id": "eg_video4_allindia_00001314",
+   "clip_id": "video4_allindia",
+   "frame_range": [
+    1314,
+    1317
+   ],
+   "temporal_extent_frames": 3,
+   "temporal_extent_seconds": 0.1,
+   "source_strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET",
+    "MODEL_POSITIVE"
+   ],
+   "mixed_stratum": true,
+   "duplicate_status": "MULTIPLE_PACKETS_ONE_INCIDENT",
+   "split_assignment": "VALIDATION",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     1314,
+     1317
+    ],
+    "span_used_frames": 3,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video4_allindia_00001423",
+   "clip": "video4_allindia",
+   "packet_ids": [
+    "cp_0018",
+    "cp_0030",
+    "cp_0040"
+   ],
+   "centre_frames": [
+    1423,
+    1426,
+    1435
+   ],
+   "span_frames": 12,
+   "packet_count": 3,
+   "ambiguous": false,
+   "physical_event_id": "eg_video4_allindia_00001423",
+   "clip_id": "video4_allindia",
+   "frame_range": [
+    1423,
+    1435
+   ],
+   "temporal_extent_frames": 12,
+   "temporal_extent_seconds": 0.4,
+   "source_strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET",
+    "MODEL_POSITIVE"
+   ],
+   "mixed_stratum": true,
+   "duplicate_status": "MULTIPLE_PACKETS_ONE_INCIDENT",
+   "split_assignment": "VALIDATION",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     1423,
+     1426,
+     1435
+    ],
+    "span_used_frames": 12,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video4_allindia_00001466",
+   "clip": "video4_allindia",
+   "packet_ids": [
+    "cp_0027"
+   ],
+   "centre_frames": [
+    1466
+   ],
+   "span_frames": 0,
+   "packet_count": 1,
+   "ambiguous": false,
+   "physical_event_id": "eg_video4_allindia_00001466",
+   "clip_id": "video4_allindia",
+   "frame_range": [
+    1466,
+    1466
+   ],
+   "temporal_extent_frames": 0,
+   "temporal_extent_seconds": 0.0,
+   "source_strata": [
+    "MODEL_POSITIVE"
+   ],
+   "mixed_stratum": false,
+   "duplicate_status": "SINGLE_PACKET",
+   "split_assignment": "VALIDATION",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     1466
+    ],
+    "span_used_frames": 0,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video4_allindia_00001481",
+   "clip": "video4_allindia",
+   "packet_ids": [
+    "cp_0020",
+    "cp_0038",
+    "cp_0045"
+   ],
+   "centre_frames": [
+    1481,
+    1482,
+    1494
+   ],
+   "span_frames": 13,
+   "packet_count": 3,
+   "ambiguous": false,
+   "physical_event_id": "eg_video4_allindia_00001481",
+   "clip_id": "video4_allindia",
+   "frame_range": [
+    1481,
+    1494
+   ],
+   "temporal_extent_frames": 13,
+   "temporal_extent_seconds": 0.4333,
+   "source_strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET",
+    "MODEL_POSITIVE"
+   ],
+   "mixed_stratum": true,
+   "duplicate_status": "MULTIPLE_PACKETS_ONE_INCIDENT",
+   "split_assignment": "VALIDATION",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     1481,
+     1482,
+     1494
+    ],
+    "span_used_frames": 13,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video4_allindia_00001576",
+   "clip": "video4_allindia",
+   "packet_ids": [
+    "cp_0028",
+    "cp_0052"
+   ],
+   "centre_frames": [
+    1576,
+    1579
+   ],
+   "span_frames": 3,
+   "packet_count": 2,
+   "ambiguous": false,
+   "physical_event_id": "eg_video4_allindia_00001576",
+   "clip_id": "video4_allindia",
+   "frame_range": [
+    1576,
+    1579
+   ],
+   "temporal_extent_frames": 3,
+   "temporal_extent_seconds": 0.1,
+   "source_strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET",
+    "MODEL_POSITIVE"
+   ],
+   "mixed_stratum": true,
+   "duplicate_status": "MULTIPLE_PACKETS_ONE_INCIDENT",
+   "split_assignment": "VALIDATION",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     1576,
+     1579
+    ],
+    "span_used_frames": 3,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video4_allindia_00001824",
+   "clip": "video4_allindia",
+   "packet_ids": [
+    "cp_0035"
+   ],
+   "centre_frames": [
+    1824
+   ],
+   "span_frames": 0,
+   "packet_count": 1,
+   "ambiguous": false,
+   "physical_event_id": "eg_video4_allindia_00001824",
+   "clip_id": "video4_allindia",
+   "frame_range": [
+    1824,
+    1824
+   ],
+   "temporal_extent_frames": 0,
+   "temporal_extent_seconds": 0.0,
+   "source_strata": [
+    "MODEL_POSITIVE"
+   ],
+   "mixed_stratum": false,
+   "duplicate_status": "SINGLE_PACKET",
+   "split_assignment": "VALIDATION",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     1824
+    ],
+    "span_used_frames": 0,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video4_allindia_00001860",
+   "clip": "video4_allindia",
+   "packet_ids": [
+    "cp_0009"
+   ],
+   "centre_frames": [
+    1860
+   ],
+   "span_frames": 0,
+   "packet_count": 1,
+   "ambiguous": false,
+   "physical_event_id": "eg_video4_allindia_00001860",
+   "clip_id": "video4_allindia",
+   "frame_range": [
+    1860,
+    1860
+   ],
+   "temporal_extent_frames": 0,
+   "temporal_extent_seconds": 0.0,
+   "source_strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET"
+   ],
+   "mixed_stratum": false,
+   "duplicate_status": "SINGLE_PACKET",
+   "split_assignment": "VALIDATION",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     1860
+    ],
+    "span_used_frames": 0,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video4_allindia_00001885",
+   "clip": "video4_allindia",
+   "packet_ids": [
+    "cp_0013"
+   ],
+   "centre_frames": [
+    1885
+   ],
+   "span_frames": 0,
+   "packet_count": 1,
+   "ambiguous": false,
+   "physical_event_id": "eg_video4_allindia_00001885",
+   "clip_id": "video4_allindia",
+   "frame_range": [
+    1885,
+    1885
+   ],
+   "temporal_extent_frames": 0,
+   "temporal_extent_seconds": 0.0,
+   "source_strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET"
+   ],
+   "mixed_stratum": false,
+   "duplicate_status": "SINGLE_PACKET",
+   "split_assignment": "VALIDATION",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     1885
+    ],
+    "span_used_frames": 0,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video4_allindia_00001999",
+   "clip": "video4_allindia",
+   "packet_ids": [
+    "cp_0026"
+   ],
+   "centre_frames": [
+    1999
+   ],
+   "span_frames": 0,
+   "packet_count": 1,
+   "ambiguous": false,
+   "physical_event_id": "eg_video4_allindia_00001999",
+   "clip_id": "video4_allindia",
+   "frame_range": [
+    1999,
+    1999
+   ],
+   "temporal_extent_frames": 0,
+   "temporal_extent_seconds": 0.0,
+   "source_strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET"
+   ],
+   "mixed_stratum": false,
+   "duplicate_status": "SINGLE_PACKET",
+   "split_assignment": "VALIDATION",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     1999
+    ],
+    "span_used_frames": 0,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video4_allindia_00002059",
+   "clip": "video4_allindia",
+   "packet_ids": [
+    "cp_0016"
+   ],
+   "centre_frames": [
+    2059
+   ],
+   "span_frames": 0,
+   "packet_count": 1,
+   "ambiguous": false,
+   "physical_event_id": "eg_video4_allindia_00002059",
+   "clip_id": "video4_allindia",
+   "frame_range": [
+    2059,
+    2059
+   ],
+   "temporal_extent_frames": 0,
+   "temporal_extent_seconds": 0.0,
+   "source_strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET"
+   ],
+   "mixed_stratum": false,
+   "duplicate_status": "SINGLE_PACKET",
+   "split_assignment": "VALIDATION",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     2059
+    ],
+    "span_used_frames": 0,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video5_lindan_00000084",
+   "clip": "video5_lindan",
+   "packet_ids": [
+    "cp_0001",
+    "cp_0003"
+   ],
+   "centre_frames": [
+    84,
+    87
+   ],
+   "span_frames": 3,
+   "packet_count": 2,
+   "ambiguous": false,
+   "physical_event_id": "eg_video5_lindan_00000084",
+   "clip_id": "video5_lindan",
+   "frame_range": [
+    84,
+    87
+   ],
+   "temporal_extent_frames": 3,
+   "temporal_extent_seconds": 0.1,
+   "source_strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET",
+    "MODEL_POSITIVE"
+   ],
+   "mixed_stratum": true,
+   "duplicate_status": "MULTIPLE_PACKETS_ONE_INCIDENT",
+   "split_assignment": "FROZEN_ELIGIBLE",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     84,
+     87
+    ],
+    "span_used_frames": 3,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video5_lindan_00000132",
+   "clip": "video5_lindan",
+   "packet_ids": [
+    "cp_0046",
+    "cp_0050"
+   ],
+   "centre_frames": [
+    132,
+    135
+   ],
+   "span_frames": 3,
+   "packet_count": 2,
+   "ambiguous": false,
+   "physical_event_id": "eg_video5_lindan_00000132",
+   "clip_id": "video5_lindan",
+   "frame_range": [
+    132,
+    135
+   ],
+   "temporal_extent_frames": 3,
+   "temporal_extent_seconds": 0.1,
+   "source_strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET",
+    "MODEL_POSITIVE"
+   ],
+   "mixed_stratum": true,
+   "duplicate_status": "MULTIPLE_PACKETS_ONE_INCIDENT",
+   "split_assignment": "FROZEN_ELIGIBLE",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     132,
+     135
+    ],
+    "span_used_frames": 3,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video5_lindan_00000182",
+   "clip": "video5_lindan",
+   "packet_ids": [
+    "cp_0025"
+   ],
+   "centre_frames": [
+    182
+   ],
+   "span_frames": 0,
+   "packet_count": 1,
+   "ambiguous": false,
+   "physical_event_id": "eg_video5_lindan_00000182",
+   "clip_id": "video5_lindan",
+   "frame_range": [
+    182,
+    182
+   ],
+   "temporal_extent_frames": 0,
+   "temporal_extent_seconds": 0.0,
+   "source_strata": [
+    "MODEL_POSITIVE"
+   ],
+   "mixed_stratum": false,
+   "duplicate_status": "SINGLE_PACKET",
+   "split_assignment": "FROZEN_ELIGIBLE",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     182
+    ],
+    "span_used_frames": 0,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video5_lindan_00000212",
+   "clip": "video5_lindan",
+   "packet_ids": [
+    "cp_0012",
+    "cp_0019"
+   ],
+   "centre_frames": [
+    212,
+    213
+   ],
+   "span_frames": 1,
+   "packet_count": 2,
+   "ambiguous": false,
+   "physical_event_id": "eg_video5_lindan_00000212",
+   "clip_id": "video5_lindan",
+   "frame_range": [
+    212,
+    213
+   ],
+   "temporal_extent_frames": 1,
+   "temporal_extent_seconds": 0.0333,
+   "source_strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET",
+    "MODEL_POSITIVE"
+   ],
+   "mixed_stratum": true,
+   "duplicate_status": "MULTIPLE_PACKETS_ONE_INCIDENT",
+   "split_assignment": "FROZEN_ELIGIBLE",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     212,
+     213
+    ],
+    "span_used_frames": 1,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video5_lindan_00000227",
+   "clip": "video5_lindan",
+   "packet_ids": [
+    "cp_0021"
+   ],
+   "centre_frames": [
+    227
+   ],
+   "span_frames": 0,
+   "packet_count": 1,
+   "ambiguous": false,
+   "physical_event_id": "eg_video5_lindan_00000227",
+   "clip_id": "video5_lindan",
+   "frame_range": [
+    227,
+    227
+   ],
+   "temporal_extent_frames": 0,
+   "temporal_extent_seconds": 0.0,
+   "source_strata": [
+    "MODEL_POSITIVE"
+   ],
+   "mixed_stratum": false,
+   "duplicate_status": "SINGLE_PACKET",
+   "split_assignment": "FROZEN_ELIGIBLE",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     227
+    ],
+    "span_used_frames": 0,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video5_lindan_00000247",
+   "clip": "video5_lindan",
+   "packet_ids": [
+    "cp_0023"
+   ],
+   "centre_frames": [
+    247
+   ],
+   "span_frames": 0,
+   "packet_count": 1,
+   "ambiguous": false,
+   "physical_event_id": "eg_video5_lindan_00000247",
+   "clip_id": "video5_lindan",
+   "frame_range": [
+    247,
+    247
+   ],
+   "temporal_extent_frames": 0,
+   "temporal_extent_seconds": 0.0,
+   "source_strata": [
+    "MODEL_POSITIVE"
+   ],
+   "mixed_stratum": false,
+   "duplicate_status": "SINGLE_PACKET",
+   "split_assignment": "FROZEN_ELIGIBLE",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     247
+    ],
+    "span_used_frames": 0,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video5_lindan_00000282",
+   "clip": "video5_lindan",
+   "packet_ids": [
+    "cp_0066"
+   ],
+   "centre_frames": [
+    282
+   ],
+   "span_frames": 0,
+   "packet_count": 1,
+   "ambiguous": false,
+   "physical_event_id": "eg_video5_lindan_00000282",
+   "clip_id": "video5_lindan",
+   "frame_range": [
+    282,
+    282
+   ],
+   "temporal_extent_frames": 0,
+   "temporal_extent_seconds": 0.0,
+   "source_strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET"
+   ],
+   "mixed_stratum": false,
+   "duplicate_status": "SINGLE_PACKET",
+   "split_assignment": "FROZEN_ELIGIBLE",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     282
+    ],
+    "span_used_frames": 0,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video5_lindan_00000299",
+   "clip": "video5_lindan",
+   "packet_ids": [
+    "cp_0044"
+   ],
+   "centre_frames": [
+    299
+   ],
+   "span_frames": 0,
+   "packet_count": 1,
+   "ambiguous": false,
+   "physical_event_id": "eg_video5_lindan_00000299",
+   "clip_id": "video5_lindan",
+   "frame_range": [
+    299,
+    299
+   ],
+   "temporal_extent_frames": 0,
+   "temporal_extent_seconds": 0.0,
+   "source_strata": [
+    "MODEL_POSITIVE"
+   ],
+   "mixed_stratum": false,
+   "duplicate_status": "SINGLE_PACKET",
+   "split_assignment": "FROZEN_ELIGIBLE",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     299
+    ],
+    "span_used_frames": 0,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video5_lindan_00000326",
+   "clip": "video5_lindan",
+   "packet_ids": [
+    "cp_0049"
+   ],
+   "centre_frames": [
+    326
+   ],
+   "span_frames": 0,
+   "packet_count": 1,
+   "ambiguous": false,
+   "physical_event_id": "eg_video5_lindan_00000326",
+   "clip_id": "video5_lindan",
+   "frame_range": [
+    326,
+    326
+   ],
+   "temporal_extent_frames": 0,
+   "temporal_extent_seconds": 0.0,
+   "source_strata": [
+    "MODEL_POSITIVE"
+   ],
+   "mixed_stratum": false,
+   "duplicate_status": "SINGLE_PACKET",
+   "split_assignment": "FROZEN_ELIGIBLE",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     326
+    ],
+    "span_used_frames": 0,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video5_lindan_00000353",
+   "clip": "video5_lindan",
+   "packet_ids": [
+    "cp_0008"
+   ],
+   "centre_frames": [
+    353
+   ],
+   "span_frames": 0,
+   "packet_count": 1,
+   "ambiguous": false,
+   "physical_event_id": "eg_video5_lindan_00000353",
+   "clip_id": "video5_lindan",
+   "frame_range": [
+    353,
+    353
+   ],
+   "temporal_extent_frames": 0,
+   "temporal_extent_seconds": 0.0,
+   "source_strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET"
+   ],
+   "mixed_stratum": false,
+   "duplicate_status": "SINGLE_PACKET",
+   "split_assignment": "FROZEN_ELIGIBLE",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     353
+    ],
+    "span_used_frames": 0,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video5_lindan_00000454",
+   "clip": "video5_lindan",
+   "packet_ids": [
+    "cp_0037"
+   ],
+   "centre_frames": [
+    454
+   ],
+   "span_frames": 0,
+   "packet_count": 1,
+   "ambiguous": false,
+   "physical_event_id": "eg_video5_lindan_00000454",
+   "clip_id": "video5_lindan",
+   "frame_range": [
+    454,
+    454
+   ],
+   "temporal_extent_frames": 0,
+   "temporal_extent_seconds": 0.0,
+   "source_strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET"
+   ],
+   "mixed_stratum": false,
+   "duplicate_status": "SINGLE_PACKET",
+   "split_assignment": "FROZEN_ELIGIBLE",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     454
+    ],
+    "span_used_frames": 0,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video5_lindan_00000526",
+   "clip": "video5_lindan",
+   "packet_ids": [
+    "cp_0061"
+   ],
+   "centre_frames": [
+    526
+   ],
+   "span_frames": 0,
+   "packet_count": 1,
+   "ambiguous": false,
+   "physical_event_id": "eg_video5_lindan_00000526",
+   "clip_id": "video5_lindan",
+   "frame_range": [
+    526,
+    526
+   ],
+   "temporal_extent_frames": 0,
+   "temporal_extent_seconds": 0.0,
+   "source_strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET"
+   ],
+   "mixed_stratum": false,
+   "duplicate_status": "SINGLE_PACKET",
+   "split_assignment": "FROZEN_ELIGIBLE",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     526
+    ],
+    "span_used_frames": 0,
+    "within_fail_closed_bound": true
+   }
+  },
+  {
+   "event_group_id": "eg_video5_lindan_00000712",
+   "clip": "video5_lindan",
+   "packet_ids": [
+    "cp_0048"
+   ],
+   "centre_frames": [
+    712
+   ],
+   "span_frames": 0,
+   "packet_count": 1,
+   "ambiguous": false,
+   "physical_event_id": "eg_video5_lindan_00000712",
+   "clip_id": "video5_lindan",
+   "frame_range": [
+    712,
+    712
+   ],
+   "temporal_extent_frames": 0,
+   "temporal_extent_seconds": 0.0,
+   "source_strata": [
+    "MODEL_NEGATIVE_NEAR_RACKET"
+   ],
+   "mixed_stratum": false,
+   "duplicate_status": "SINGLE_PACKET",
+   "split_assignment": "FROZEN_ELIGIBLE",
+   "grouping_evidence": {
+    "rule": "same clip AND centre frames within 13 frames, transitively closed",
+    "span_frames": 13,
+    "span_source": "the segmentation layer's own max_event_duration_frames - its widest accepted span for ONE incident, so the grouping cannot disagree with the thing being evaluated",
+    "centre_frames": [
+     712
+    ],
+    "span_used_frames": 0,
+    "within_fail_closed_bound": true
+   }
+  }
+ ],
+ "physical_event_schema": {
+  "fields": [
+   "physical_event_id",
+   "clip_id",
+   "packet_ids",
+   "frame_range",
+   "temporal_extent_frames",
+   "temporal_extent_seconds",
+   "source_strata",
+   "mixed_stratum",
+   "duplicate_status",
+   "split_assignment",
+   "grouping_evidence"
+  ],
+  "added_by": "scripts/contact_corpus_workflow.py --grouping",
+  "additive": "every pre-existing key in this artefact is unchanged. The canonical physical_event_id equals the pre-existing event_group_id, so no consumer of the old schema breaks and no second event identity is introduced."
+ },
+ "GROUPING_VALIDATION": "PASS"
+}

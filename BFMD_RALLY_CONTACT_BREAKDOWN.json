@@ -1,0 +1,62 @@
+{
+ "service_version": "bfmd_contact_recall_audit/1",
+ "rows": [
+  {
+   "match_id": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+   "rally_key": "game1_r000_11937_12033",
+   "BFMD_SHOTS": 3,
+   "PROJECT_CONTACT_EVENTS": 2,
+   "MATCHED": 1,
+   "AMBIGUOUS": 2,
+   "UNMATCHED": 0,
+   "MATCH_RATE": 0.3333
+  },
+  {
+   "match_id": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+   "rally_key": "game1_r001_12334_12729",
+   "BFMD_SHOTS": 12,
+   "PROJECT_CONTACT_EVENTS": 11,
+   "MATCHED": 7,
+   "AMBIGUOUS": 3,
+   "UNMATCHED": 2,
+   "MATCH_RATE": 0.5833
+  },
+  {
+   "match_id": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+   "rally_key": "game1_r002_13062_13271",
+   "BFMD_SHOTS": 5,
+   "PROJECT_CONTACT_EVENTS": 1,
+   "MATCHED": 2,
+   "AMBIGUOUS": 0,
+   "UNMATCHED": 3,
+   "MATCH_RATE": 0.4
+  },
+  {
+   "match_id": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+   "rally_key": "game1_r003_13654_13748",
+   "BFMD_SHOTS": 2,
+   "PROJECT_CONTACT_EVENTS": 0,
+   "MATCHED": 0,
+   "AMBIGUOUS": 0,
+   "UNMATCHED": 2,
+   "MATCH_RATE": 0.0
+  }
+ ],
+ "this_is_contact_correspondence_not_accuracy": "MATCH_RATE is how often a BFMD annotation and a project contact candidate refer to the same moment. It says nothing about whether either is correct, and it is not a classifier score.",
+ "generated_at": "2026-09-12T01:39:33.508776+00:00",
+ "matches": {
+  "service_version": "bfmd_contact_recall_audit/1",
+  "rows": [
+   {
+    "match_id": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+    "BFMD_SHOTS": 22,
+    "PROJECT_CONTACT_EVENTS": 14,
+    "MATCHED": 10,
+    "AMBIGUOUS": 5,
+    "UNMATCHED": 7,
+    "CONTACT_CORRESPONDENCE_RATE": 0.4545
+   }
+  ],
+  "no_extrapolation": "These rates describe the rallies actually processed in these matches. They are not projected onto unprocessed rallies or unprocessed matches."
+ }
+}

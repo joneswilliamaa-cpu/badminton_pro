@@ -1,0 +1,606 @@
+{
+ "queue_version": "project_annotation_queue/1",
+ "generated_at": "2026-09-11T04:32:13.668452+00:00",
+ "annotation_packet_version": "blind_annotation_packet/1",
+ "randomization_seed": 1603716928,
+ "seed_source": "sha256 of (packet version, reviewer id) — never a model score",
+ "reviewer_id": "UNASSIGNED_REVIEWER",
+ "reviewer_note": "no reviewer is registered, so the queue is rendered for a placeholder id to show its shape. A real reviewer's order is a function of their own id.",
+ "packet_count": 14,
+ "candidates_total": 14,
+ "sampling": "NONE — every eligible event is queued in full",
+ "ordering_inputs": [
+  "packet_version",
+  "reviewer_id"
+ ],
+ "ordering_excludes": [
+  "model confidence",
+  "predicted class",
+  "difficulty",
+  "class balance"
+ ],
+ "packets": [
+  {
+   "packet_id": "pkt_839f408d3e81",
+   "packet_version": "blind_annotation_packet/1",
+   "protocol_version": "annotation_protocol/1",
+   "taxonomy_version": "shot_taxonomy/1",
+   "window": {
+    "first_frame": 394,
+    "last_frame": 454,
+    "frames_either_side": 30
+   },
+   "context_frames": 30,
+   "peak_frame": 424,
+   "player_reference": "the player at contact",
+   "menu": [
+    "SMASH",
+    "CLEAR",
+    "DROP",
+    "DRIVE",
+    "LIFT",
+    "NET_SHOT",
+    "DEFENCE",
+    "OTHER",
+    "UNCLEAR",
+    "NOT_A_SHOT"
+   ],
+   "unclear_reasons": [
+    "AMBIGUOUS",
+    "UNOBSERVABLE"
+   ],
+   "label_meaning": {
+    "OTHER": "A genuine shot event that is not one of the seven target classes. Chosen instead of rounding to the nearest class.",
+    "UNCLEAR": "The class cannot be reliably determined. Requires a reason: AMBIGUOUS (the event sits between two classes) or UNOBSERVABLE (it cannot be seen well enough to judge).",
+    "NOT_A_SHOT": "The event is not a shot at all. The contact layer is unvalidated, so a reviewer must be able to reject the premise of the packet."
+   },
+   "instructions": "Watch the window and choose one label. If two classes genuinely fit, choose UNCLEAR with reason AMBIGUOUS. If you cannot see what you need, choose UNCLEAR with reason UNOBSERVABLE. There is no default and no suggestion."
+  },
+  {
+   "packet_id": "pkt_50ed931a1884",
+   "packet_version": "blind_annotation_packet/1",
+   "protocol_version": "annotation_protocol/1",
+   "taxonomy_version": "shot_taxonomy/1",
+   "window": {
+    "first_frame": 506,
+    "last_frame": 566,
+    "frames_either_side": 30
+   },
+   "context_frames": 30,
+   "peak_frame": 536,
+   "player_reference": "the player at contact",
+   "menu": [
+    "SMASH",
+    "CLEAR",
+    "DROP",
+    "DRIVE",
+    "LIFT",
+    "NET_SHOT",
+    "DEFENCE",
+    "OTHER",
+    "UNCLEAR",
+    "NOT_A_SHOT"
+   ],
+   "unclear_reasons": [
+    "AMBIGUOUS",
+    "UNOBSERVABLE"
+   ],
+   "label_meaning": {
+    "OTHER": "A genuine shot event that is not one of the seven target classes. Chosen instead of rounding to the nearest class.",
+    "UNCLEAR": "The class cannot be reliably determined. Requires a reason: AMBIGUOUS (the event sits between two classes) or UNOBSERVABLE (it cannot be seen well enough to judge).",
+    "NOT_A_SHOT": "The event is not a shot at all. The contact layer is unvalidated, so a reviewer must be able to reject the premise of the packet."
+   },
+   "instructions": "Watch the window and choose one label. If two classes genuinely fit, choose UNCLEAR with reason AMBIGUOUS. If you cannot see what you need, choose UNCLEAR with reason UNOBSERVABLE. There is no default and no suggestion."
+  },
+  {
+   "packet_id": "pkt_e4ea02d5aebc",
+   "packet_version": "blind_annotation_packet/1",
+   "protocol_version": "annotation_protocol/1",
+   "taxonomy_version": "shot_taxonomy/1",
+   "window": {
+    "first_frame": 376,
+    "last_frame": 436,
+    "frames_either_side": 30
+   },
+   "context_frames": 30,
+   "peak_frame": 406,
+   "player_reference": "the player at contact",
+   "menu": [
+    "SMASH",
+    "CLEAR",
+    "DROP",
+    "DRIVE",
+    "LIFT",
+    "NET_SHOT",
+    "DEFENCE",
+    "OTHER",
+    "UNCLEAR",
+    "NOT_A_SHOT"
+   ],
+   "unclear_reasons": [
+    "AMBIGUOUS",
+    "UNOBSERVABLE"
+   ],
+   "label_meaning": {
+    "OTHER": "A genuine shot event that is not one of the seven target classes. Chosen instead of rounding to the nearest class.",
+    "UNCLEAR": "The class cannot be reliably determined. Requires a reason: AMBIGUOUS (the event sits between two classes) or UNOBSERVABLE (it cannot be seen well enough to judge).",
+    "NOT_A_SHOT": "The event is not a shot at all. The contact layer is unvalidated, so a reviewer must be able to reject the premise of the packet."
+   },
+   "instructions": "Watch the window and choose one label. If two classes genuinely fit, choose UNCLEAR with reason AMBIGUOUS. If you cannot see what you need, choose UNCLEAR with reason UNOBSERVABLE. There is no default and no suggestion."
+  },
+  {
+   "packet_id": "pkt_d78d35bc7a5d",
+   "packet_version": "blind_annotation_packet/1",
+   "protocol_version": "annotation_protocol/1",
+   "taxonomy_version": "shot_taxonomy/1",
+   "window": {
+    "first_frame": 232,
+    "last_frame": 292,
+    "frames_either_side": 30
+   },
+   "context_frames": 30,
+   "peak_frame": 262,
+   "player_reference": "the player at contact",
+   "menu": [
+    "SMASH",
+    "CLEAR",
+    "DROP",
+    "DRIVE",
+    "LIFT",
+    "NET_SHOT",
+    "DEFENCE",
+    "OTHER",
+    "UNCLEAR",
+    "NOT_A_SHOT"
+   ],
+   "unclear_reasons": [
+    "AMBIGUOUS",
+    "UNOBSERVABLE"
+   ],
+   "label_meaning": {
+    "OTHER": "A genuine shot event that is not one of the seven target classes. Chosen instead of rounding to the nearest class.",
+    "UNCLEAR": "The class cannot be reliably determined. Requires a reason: AMBIGUOUS (the event sits between two classes) or UNOBSERVABLE (it cannot be seen well enough to judge).",
+    "NOT_A_SHOT": "The event is not a shot at all. The contact layer is unvalidated, so a reviewer must be able to reject the premise of the packet."
+   },
+   "instructions": "Watch the window and choose one label. If two classes genuinely fit, choose UNCLEAR with reason AMBIGUOUS. If you cannot see what you need, choose UNCLEAR with reason UNOBSERVABLE. There is no default and no suggestion."
+  },
+  {
+   "packet_id": "pkt_3c564bdeb4ad",
+   "packet_version": "blind_annotation_packet/1",
+   "protocol_version": "annotation_protocol/1",
+   "taxonomy_version": "shot_taxonomy/1",
+   "window": {
+    "first_frame": 105,
+    "last_frame": 165,
+    "frames_either_side": 30
+   },
+   "context_frames": 30,
+   "peak_frame": 135,
+   "player_reference": "the player at contact",
+   "menu": [
+    "SMASH",
+    "CLEAR",
+    "DROP",
+    "DRIVE",
+    "LIFT",
+    "NET_SHOT",
+    "DEFENCE",
+    "OTHER",
+    "UNCLEAR",
+    "NOT_A_SHOT"
+   ],
+   "unclear_reasons": [
+    "AMBIGUOUS",
+    "UNOBSERVABLE"
+   ],
+   "label_meaning": {
+    "OTHER": "A genuine shot event that is not one of the seven target classes. Chosen instead of rounding to the nearest class.",
+    "UNCLEAR": "The class cannot be reliably determined. Requires a reason: AMBIGUOUS (the event sits between two classes) or UNOBSERVABLE (it cannot be seen well enough to judge).",
+    "NOT_A_SHOT": "The event is not a shot at all. The contact layer is unvalidated, so a reviewer must be able to reject the premise of the packet."
+   },
+   "instructions": "Watch the window and choose one label. If two classes genuinely fit, choose UNCLEAR with reason AMBIGUOUS. If you cannot see what you need, choose UNCLEAR with reason UNOBSERVABLE. There is no default and no suggestion."
+  },
+  {
+   "packet_id": "pkt_d0f12d57ed60",
+   "packet_version": "blind_annotation_packet/1",
+   "protocol_version": "annotation_protocol/1",
+   "taxonomy_version": "shot_taxonomy/1",
+   "window": {
+    "first_frame": 204,
+    "last_frame": 264,
+    "frames_either_side": 30
+   },
+   "context_frames": 30,
+   "peak_frame": 234,
+   "player_reference": "the player at contact",
+   "menu": [
+    "SMASH",
+    "CLEAR",
+    "DROP",
+    "DRIVE",
+    "LIFT",
+    "NET_SHOT",
+    "DEFENCE",
+    "OTHER",
+    "UNCLEAR",
+    "NOT_A_SHOT"
+   ],
+   "unclear_reasons": [
+    "AMBIGUOUS",
+    "UNOBSERVABLE"
+   ],
+   "label_meaning": {
+    "OTHER": "A genuine shot event that is not one of the seven target classes. Chosen instead of rounding to the nearest class.",
+    "UNCLEAR": "The class cannot be reliably determined. Requires a reason: AMBIGUOUS (the event sits between two classes) or UNOBSERVABLE (it cannot be seen well enough to judge).",
+    "NOT_A_SHOT": "The event is not a shot at all. The contact layer is unvalidated, so a reviewer must be able to reject the premise of the packet."
+   },
+   "instructions": "Watch the window and choose one label. If two classes genuinely fit, choose UNCLEAR with reason AMBIGUOUS. If you cannot see what you need, choose UNCLEAR with reason UNOBSERVABLE. There is no default and no suggestion."
+  },
+  {
+   "packet_id": "pkt_2149d10d320b",
+   "packet_version": "blind_annotation_packet/1",
+   "protocol_version": "annotation_protocol/1",
+   "taxonomy_version": "shot_taxonomy/1",
+   "window": {
+    "first_frame": 143,
+    "last_frame": 203,
+    "frames_either_side": 30
+   },
+   "context_frames": 30,
+   "peak_frame": 173,
+   "player_reference": "the player at contact",
+   "menu": [
+    "SMASH",
+    "CLEAR",
+    "DROP",
+    "DRIVE",
+    "LIFT",
+    "NET_SHOT",
+    "DEFENCE",
+    "OTHER",
+    "UNCLEAR",
+    "NOT_A_SHOT"
+   ],
+   "unclear_reasons": [
+    "AMBIGUOUS",
+    "UNOBSERVABLE"
+   ],
+   "label_meaning": {
+    "OTHER": "A genuine shot event that is not one of the seven target classes. Chosen instead of rounding to the nearest class.",
+    "UNCLEAR": "The class cannot be reliably determined. Requires a reason: AMBIGUOUS (the event sits between two classes) or UNOBSERVABLE (it cannot be seen well enough to judge).",
+    "NOT_A_SHOT": "The event is not a shot at all. The contact layer is unvalidated, so a reviewer must be able to reject the premise of the packet."
+   },
+   "instructions": "Watch the window and choose one label. If two classes genuinely fit, choose UNCLEAR with reason AMBIGUOUS. If you cannot see what you need, choose UNCLEAR with reason UNOBSERVABLE. There is no default and no suggestion."
+  },
+  {
+   "packet_id": "pkt_141069706be9",
+   "packet_version": "blind_annotation_packet/1",
+   "protocol_version": "annotation_protocol/1",
+   "taxonomy_version": "shot_taxonomy/1",
+   "window": {
+    "first_frame": 1,
+    "last_frame": 61,
+    "frames_either_side": 30
+   },
+   "context_frames": 30,
+   "peak_frame": 31,
+   "player_reference": "the player at contact",
+   "menu": [
+    "SMASH",
+    "CLEAR",
+    "DROP",
+    "DRIVE",
+    "LIFT",
+    "NET_SHOT",
+    "DEFENCE",
+    "OTHER",
+    "UNCLEAR",
+    "NOT_A_SHOT"
+   ],
+   "unclear_reasons": [
+    "AMBIGUOUS",
+    "UNOBSERVABLE"
+   ],
+   "label_meaning": {
+    "OTHER": "A genuine shot event that is not one of the seven target classes. Chosen instead of rounding to the nearest class.",
+    "UNCLEAR": "The class cannot be reliably determined. Requires a reason: AMBIGUOUS (the event sits between two classes) or UNOBSERVABLE (it cannot be seen well enough to judge).",
+    "NOT_A_SHOT": "The event is not a shot at all. The contact layer is unvalidated, so a reviewer must be able to reject the premise of the packet."
+   },
+   "instructions": "Watch the window and choose one label. If two classes genuinely fit, choose UNCLEAR with reason AMBIGUOUS. If you cannot see what you need, choose UNCLEAR with reason UNOBSERVABLE. There is no default and no suggestion."
+  },
+  {
+   "packet_id": "pkt_c34f0c536036",
+   "packet_version": "blind_annotation_packet/1",
+   "protocol_version": "annotation_protocol/1",
+   "taxonomy_version": "shot_taxonomy/1",
+   "window": {
+    "first_frame": 641,
+    "last_frame": 701,
+    "frames_either_side": 30
+   },
+   "context_frames": 30,
+   "peak_frame": 671,
+   "player_reference": "the player at contact",
+   "menu": [
+    "SMASH",
+    "CLEAR",
+    "DROP",
+    "DRIVE",
+    "LIFT",
+    "NET_SHOT",
+    "DEFENCE",
+    "OTHER",
+    "UNCLEAR",
+    "NOT_A_SHOT"
+   ],
+   "unclear_reasons": [
+    "AMBIGUOUS",
+    "UNOBSERVABLE"
+   ],
+   "label_meaning": {
+    "OTHER": "A genuine shot event that is not one of the seven target classes. Chosen instead of rounding to the nearest class.",
+    "UNCLEAR": "The class cannot be reliably determined. Requires a reason: AMBIGUOUS (the event sits between two classes) or UNOBSERVABLE (it cannot be seen well enough to judge).",
+    "NOT_A_SHOT": "The event is not a shot at all. The contact layer is unvalidated, so a reviewer must be able to reject the premise of the packet."
+   },
+   "instructions": "Watch the window and choose one label. If two classes genuinely fit, choose UNCLEAR with reason AMBIGUOUS. If you cannot see what you need, choose UNCLEAR with reason UNOBSERVABLE. There is no default and no suggestion."
+  },
+  {
+   "packet_id": "pkt_6e5f2a859cfc",
+   "packet_version": "blind_annotation_packet/1",
+   "protocol_version": "annotation_protocol/1",
+   "taxonomy_version": "shot_taxonomy/1",
+   "window": {
+    "first_frame": 74,
+    "last_frame": 134,
+    "frames_either_side": 30
+   },
+   "context_frames": 30,
+   "peak_frame": 104,
+   "player_reference": "the player at contact",
+   "menu": [
+    "SMASH",
+    "CLEAR",
+    "DROP",
+    "DRIVE",
+    "LIFT",
+    "NET_SHOT",
+    "DEFENCE",
+    "OTHER",
+    "UNCLEAR",
+    "NOT_A_SHOT"
+   ],
+   "unclear_reasons": [
+    "AMBIGUOUS",
+    "UNOBSERVABLE"
+   ],
+   "label_meaning": {
+    "OTHER": "A genuine shot event that is not one of the seven target classes. Chosen instead of rounding to the nearest class.",
+    "UNCLEAR": "The class cannot be reliably determined. Requires a reason: AMBIGUOUS (the event sits between two classes) or UNOBSERVABLE (it cannot be seen well enough to judge).",
+    "NOT_A_SHOT": "The event is not a shot at all. The contact layer is unvalidated, so a reviewer must be able to reject the premise of the packet."
+   },
+   "instructions": "Watch the window and choose one label. If two classes genuinely fit, choose UNCLEAR with reason AMBIGUOUS. If you cannot see what you need, choose UNCLEAR with reason UNOBSERVABLE. There is no default and no suggestion."
+  },
+  {
+   "packet_id": "pkt_3b21448fc350",
+   "packet_version": "blind_annotation_packet/1",
+   "protocol_version": "annotation_protocol/1",
+   "taxonomy_version": "shot_taxonomy/1",
+   "window": {
+    "first_frame": 180,
+    "last_frame": 240,
+    "frames_either_side": 30
+   },
+   "context_frames": 30,
+   "peak_frame": 210,
+   "player_reference": "the player at contact",
+   "menu": [
+    "SMASH",
+    "CLEAR",
+    "DROP",
+    "DRIVE",
+    "LIFT",
+    "NET_SHOT",
+    "DEFENCE",
+    "OTHER",
+    "UNCLEAR",
+    "NOT_A_SHOT"
+   ],
+   "unclear_reasons": [
+    "AMBIGUOUS",
+    "UNOBSERVABLE"
+   ],
+   "label_meaning": {
+    "OTHER": "A genuine shot event that is not one of the seven target classes. Chosen instead of rounding to the nearest class.",
+    "UNCLEAR": "The class cannot be reliably determined. Requires a reason: AMBIGUOUS (the event sits between two classes) or UNOBSERVABLE (it cannot be seen well enough to judge).",
+    "NOT_A_SHOT": "The event is not a shot at all. The contact layer is unvalidated, so a reviewer must be able to reject the premise of the packet."
+   },
+   "instructions": "Watch the window and choose one label. If two classes genuinely fit, choose UNCLEAR with reason AMBIGUOUS. If you cannot see what you need, choose UNCLEAR with reason UNOBSERVABLE. There is no default and no suggestion."
+  },
+  {
+   "packet_id": "pkt_ac03dcd4d198",
+   "packet_version": "blind_annotation_packet/1",
+   "protocol_version": "annotation_protocol/1",
+   "taxonomy_version": "shot_taxonomy/1",
+   "window": {
+    "first_frame": 2,
+    "last_frame": 62,
+    "frames_either_side": 30
+   },
+   "context_frames": 30,
+   "peak_frame": 32,
+   "player_reference": "the player at contact",
+   "menu": [
+    "SMASH",
+    "CLEAR",
+    "DROP",
+    "DRIVE",
+    "LIFT",
+    "NET_SHOT",
+    "DEFENCE",
+    "OTHER",
+    "UNCLEAR",
+    "NOT_A_SHOT"
+   ],
+   "unclear_reasons": [
+    "AMBIGUOUS",
+    "UNOBSERVABLE"
+   ],
+   "label_meaning": {
+    "OTHER": "A genuine shot event that is not one of the seven target classes. Chosen instead of rounding to the nearest class.",
+    "UNCLEAR": "The class cannot be reliably determined. Requires a reason: AMBIGUOUS (the event sits between two classes) or UNOBSERVABLE (it cannot be seen well enough to judge).",
+    "NOT_A_SHOT": "The event is not a shot at all. The contact layer is unvalidated, so a reviewer must be able to reject the premise of the packet."
+   },
+   "instructions": "Watch the window and choose one label. If two classes genuinely fit, choose UNCLEAR with reason AMBIGUOUS. If you cannot see what you need, choose UNCLEAR with reason UNOBSERVABLE. There is no default and no suggestion."
+  },
+  {
+   "packet_id": "pkt_64898a3d3f82",
+   "packet_version": "blind_annotation_packet/1",
+   "protocol_version": "annotation_protocol/1",
+   "taxonomy_version": "shot_taxonomy/1",
+   "window": {
+    "first_frame": 386,
+    "last_frame": 446,
+    "frames_either_side": 30
+   },
+   "context_frames": 30,
+   "peak_frame": 416,
+   "player_reference": "the player at contact",
+   "menu": [
+    "SMASH",
+    "CLEAR",
+    "DROP",
+    "DRIVE",
+    "LIFT",
+    "NET_SHOT",
+    "DEFENCE",
+    "OTHER",
+    "UNCLEAR",
+    "NOT_A_SHOT"
+   ],
+   "unclear_reasons": [
+    "AMBIGUOUS",
+    "UNOBSERVABLE"
+   ],
+   "label_meaning": {
+    "OTHER": "A genuine shot event that is not one of the seven target classes. Chosen instead of rounding to the nearest class.",
+    "UNCLEAR": "The class cannot be reliably determined. Requires a reason: AMBIGUOUS (the event sits between two classes) or UNOBSERVABLE (it cannot be seen well enough to judge).",
+    "NOT_A_SHOT": "The event is not a shot at all. The contact layer is unvalidated, so a reviewer must be able to reject the premise of the packet."
+   },
+   "instructions": "Watch the window and choose one label. If two classes genuinely fit, choose UNCLEAR with reason AMBIGUOUS. If you cannot see what you need, choose UNCLEAR with reason UNOBSERVABLE. There is no default and no suggestion."
+  },
+  {
+   "packet_id": "pkt_1535e2c14ac5",
+   "packet_version": "blind_annotation_packet/1",
+   "protocol_version": "annotation_protocol/1",
+   "taxonomy_version": "shot_taxonomy/1",
+   "window": {
+    "first_frame": 285,
+    "last_frame": 345,
+    "frames_either_side": 30
+   },
+   "context_frames": 30,
+   "peak_frame": 315,
+   "player_reference": "the player at contact",
+   "menu": [
+    "SMASH",
+    "CLEAR",
+    "DROP",
+    "DRIVE",
+    "LIFT",
+    "NET_SHOT",
+    "DEFENCE",
+    "OTHER",
+    "UNCLEAR",
+    "NOT_A_SHOT"
+   ],
+   "unclear_reasons": [
+    "AMBIGUOUS",
+    "UNOBSERVABLE"
+   ],
+   "label_meaning": {
+    "OTHER": "A genuine shot event that is not one of the seven target classes. Chosen instead of rounding to the nearest class.",
+    "UNCLEAR": "The class cannot be reliably determined. Requires a reason: AMBIGUOUS (the event sits between two classes) or UNOBSERVABLE (it cannot be seen well enough to judge).",
+    "NOT_A_SHOT": "The event is not a shot at all. The contact layer is unvalidated, so a reviewer must be able to reject the premise of the packet."
+   },
+   "instructions": "Watch the window and choose one label. If two classes genuinely fit, choose UNCLEAR with reason AMBIGUOUS. If you cannot see what you need, choose UNCLEAR with reason UNOBSERVABLE. There is no default and no suggestion."
+  }
+ ],
+ "event_reference": {
+  "pkt_839f408d3e81": {
+   "analysis_id": "upload_5f3b8c2ce1",
+   "event_id": "ce_9fa900aecbb14e48"
+  },
+  "pkt_50ed931a1884": {
+   "analysis_id": "upload_5f3b8c2ce1",
+   "event_id": "ce_86d7d6caa7682461"
+  },
+  "pkt_e4ea02d5aebc": {
+   "analysis_id": "upload_5f3b8c2ce1",
+   "event_id": "ce_5f5a3ff5413f450c"
+  },
+  "pkt_d78d35bc7a5d": {
+   "analysis_id": "upload_acde4ff912",
+   "event_id": "ce_0971a13f2e196434"
+  },
+  "pkt_3c564bdeb4ad": {
+   "analysis_id": "upload_1855839a44",
+   "event_id": "ce_4f83bbc81f40e888"
+  },
+  "pkt_d0f12d57ed60": {
+   "analysis_id": "upload_acde4ff912",
+   "event_id": "ce_b438fff7f30f821d"
+  },
+  "pkt_2149d10d320b": {
+   "analysis_id": "upload_1855839a44",
+   "event_id": "ce_b85b90b0ecaec558"
+  },
+  "pkt_141069706be9": {
+   "analysis_id": "upload_5f3b8c2ce1",
+   "event_id": "ce_ff1abbd334889927"
+  },
+  "pkt_c34f0c536036": {
+   "analysis_id": "upload_5f3b8c2ce1",
+   "event_id": "ce_39580919ff1ed1cf"
+  },
+  "pkt_6e5f2a859cfc": {
+   "analysis_id": "upload_1855839a44",
+   "event_id": "ce_801a56d21152c14c"
+  },
+  "pkt_3b21448fc350": {
+   "analysis_id": "upload_996d06fb8b",
+   "event_id": "ce_ec3ba0f4b5401a76"
+  },
+  "pkt_ac03dcd4d198": {
+   "analysis_id": "upload_996d06fb8b",
+   "event_id": "ce_2b93dfcdfb26a7fd"
+  },
+  "pkt_64898a3d3f82": {
+   "analysis_id": "upload_5f3b8c2ce1",
+   "event_id": "ce_ee874be241db0975"
+  },
+  "pkt_1535e2c14ac5": {
+   "analysis_id": "upload_5f3b8c2ce1",
+   "event_id": "ce_778c0b53f8c8dc0b"
+  }
+ },
+ "event_reference_note": "kept OUTSIDE the packets, so a reviewer's view carries an opaque id while the recorded annotation can still name the exact event.",
+ "packet_allowed_fields": [
+  "packet_id",
+  "packet_version",
+  "protocol_version",
+  "taxonomy_version",
+  "window",
+  "context_frames",
+  "peak_frame",
+  "player_reference",
+  "menu",
+  "unclear_reasons",
+  "label_meaning",
+  "instructions"
+ ],
+ "packet_verification": {
+  "packets_checked": 14,
+  "all_safe": true,
+  "forbidden_fields_found": []
+ }
+}

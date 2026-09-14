@@ -1,0 +1,297 @@
+{
+  "schema_version": "experimental_full_stack/1",
+  "note": "ADDITIVE. No previous provenance artefact is rewritten by this file.",
+  "declared_parameters": {
+    "contact_detection": {
+      "enabled": true,
+      "mode": "experimental",
+      "action": "observe",
+      "proximity": {
+        "threshold": 0.08
+      },
+      "temporal": {
+        "pre_frames": 3,
+        "post_frames": 3,
+        "max_gap_frames": 2
+      },
+      "trajectory": {
+        "direction_change_threshold": 35.0,
+        "speed_change_threshold": 0.45
+      },
+      "dedup": {
+        "window_frames": 5
+      },
+      "confounder_guard": {
+        "containment_min": 0.6,
+        "max_relative_motion_norm": 0.35
+      }
+    },
+    "contact_event_segmentation": {
+      "enabled": true,
+      "mode": "experimental",
+      "action": "observe",
+      "grouping": {
+        "max_gap_frames": 3,
+        "max_event_duration_frames": 20
+      },
+      "support": {
+        "min_support_count": 2
+      }
+    },
+    "player_racket_attribution": {
+      "enabled": true,
+      "mode": "experimental",
+      "action": "observe",
+      "attribution_threshold": 0.55,
+      "ambiguity_margin": 0.1,
+      "min_consecutive_support": 2,
+      "max_gap_player_heights": 1.5
+    },
+    "contact_event_attribution": {
+      "enabled": true,
+      "mode": "experimental",
+      "action": "observe",
+      "min_interval_overlap_frames": 1
+    },
+    "shot_feature_extraction": {
+      "enabled": true,
+      "mode": "experimental",
+      "action": "observe",
+      "pre_window_seconds": 0.25,
+      "post_window_seconds": 0.25,
+      "min_pre_observations": 2,
+      "min_post_observations": 2,
+      "min_temporal_coverage": 0.5
+    },
+    "shot_classification": {
+      "enabled": true,
+      "mode": "experimental",
+      "action": "observe",
+      "research_harness": true,
+      "model_version": "rule_based_experimental/1",
+      "label_set_version": "shot_active_labels/1",
+      "decision_policy_version": "shot_decision_policy/1",
+      "required_feature_policy": "shot_feature_contract/1",
+      "provenance_digest": null,
+      "inference_contract": "RESEARCH_EXPERIMENTAL"
+    },
+    "rally_segmentation": {
+      "enabled": true,
+      "mode": "experimental",
+      "action": "observe",
+      "evidence_mode": "OBSERVATIONAL",
+      "start_threshold": 0.6,
+      "end_gap_seconds": 1.0,
+      "minimum_duration_seconds": 0.5,
+      "minimum_evidence_frames": 8,
+      "ambiguity_margin": 0.0
+    },
+    "player_performance_analytics": {
+      "enabled": true,
+      "mode": "experimental",
+      "action": "observe"
+    },
+    "match_analytics": {
+      "enabled": true,
+      "mode": "experimental",
+      "action": "observe"
+    }
+  },
+  "parameter_class": {
+    "contact_detection.proximity.threshold": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "contact_detection.temporal.pre_frames": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "contact_detection.temporal.post_frames": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "contact_detection.temporal.max_gap_frames": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "contact_detection.trajectory.direction_change_threshold": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "contact_detection.trajectory.speed_change_threshold": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "contact_detection.dedup.window_frames": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "contact_event_segmentation.grouping.max_gap_frames": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "contact_event_segmentation.grouping.max_event_duration_frames": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "contact_event_segmentation.support.min_support_count": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "player_racket_attribution.attribution_threshold": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "player_racket_attribution.ambiguity_margin": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "player_racket_attribution.min_consecutive_support": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "player_racket_attribution.max_gap_player_heights": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "contact_event_attribution.min_interval_overlap_frames": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "shot_feature_extraction.pre_window_seconds": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "shot_feature_extraction.post_window_seconds": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "shot_feature_extraction.min_pre_observations": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "shot_feature_extraction.min_post_observations": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "shot_feature_extraction.min_temporal_coverage": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "rally_segmentation.start_threshold": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "rally_segmentation.end_gap_seconds": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "rally_segmentation.minimum_duration_seconds": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "rally_segmentation.minimum_evidence_frames": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "rally_segmentation.ambiguity_margin": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "player_performance_analytics.domain_declaration": "DECLARED_BY_OPERATOR_NOT_INFERRED",
+    "match_analytics.domain_sport": "DECLARED_BY_OPERATOR_NOT_INFERRED",
+    "match_analytics.domain_declared": "DECLARED_BY_OPERATOR_NOT_INFERRED",
+    "shot_classification.research_harness": "EXPLICIT_MEASUREMENT_GATE"
+  },
+  "declared_not_calibrated": "every parameter above was DECLARED so the stack could execute. None was selected by a measurement, and no result of running the stack justifies any particular value. Two were rejected by the layers' own bounds on first attempt, which is the per-layer validation working.",
+  "checkpoint_hashes": {
+    "racket.weights": {
+      "sha256_32": "94ce5838f36a5d5a5cef4e7332ff3f10",
+      "size": 135866643
+    },
+    "shuttle.weights": {
+      "sha256_32": "f26ba4eb87d5a1f44728396a0f324e3c",
+      "size": 134093907
+    },
+    "detector.weights": {
+      "sha256_32": "3da646f94f979b8d10a4881f8c55fec6",
+      "size": 131611795
+    },
+    "court.checkpoint": {
+      "sha256_32": "13b1db3f245423f20001b1f2ab55e4ac",
+      "size": 56948651
+    }
+  },
+  "config_digest_before": "9af77b44cc4a77e6",
+  "config_digest_after": "9af77b44cc4a77e6",
+  "config_unchanged": true,
+  "checkpoints_unchanged": true,
+  "metric_lineage": {
+    "contact_detection": {
+      "source_layer": "contact_detection",
+      "depends_on": [
+        "perception"
+      ],
+      "parameter_lineage": [
+        "contact_detection.proximity.threshold",
+        "contact_detection.temporal.pre_frames",
+        "contact_detection.temporal.post_frames",
+        "contact_detection.temporal.max_gap_frames",
+        "contact_detection.trajectory.direction_change_threshold",
+        "contact_detection.trajectory.speed_change_threshold",
+        "contact_detection.dedup.window_frames"
+      ],
+      "output_status": "NOT_VALIDATED",
+      "semantic_status": "NOT_VALIDATED",
+      "independent": false,
+      "why_not_independent": "its parameters were declared in this run rather than selected against held-out data, and its inputs come from detectors tuned on footage that overlaps the clips this stack was executed on. A metric is not independent if it transitively depends on a component tuned on the same footage."
+    },
+    "contact_event_segmentation": {
+      "source_layer": "contact_event_segmentation",
+      "depends_on": [
+        "contact_detection"
+      ],
+      "parameter_lineage": [
+        "contact_event_segmentation.grouping.max_gap_frames",
+        "contact_event_segmentation.grouping.max_event_duration_frames",
+        "contact_event_segmentation.support.min_support_count"
+      ],
+      "output_status": "NOT_VALIDATED",
+      "semantic_status": "NOT_VALIDATED",
+      "independent": false,
+      "why_not_independent": "its parameters were declared in this run rather than selected against held-out data, and its inputs come from detectors tuned on footage that overlaps the clips this stack was executed on. A metric is not independent if it transitively depends on a component tuned on the same footage."
+    },
+    "player_racket_attribution": {
+      "source_layer": "player_racket_attribution",
+      "depends_on": [
+        "perception"
+      ],
+      "parameter_lineage": [
+        "player_racket_attribution.attribution_threshold",
+        "player_racket_attribution.ambiguity_margin",
+        "player_racket_attribution.min_consecutive_support",
+        "player_racket_attribution.max_gap_player_heights"
+      ],
+      "output_status": "NOT_VALIDATED",
+      "semantic_status": "NOT_VALIDATED",
+      "independent": false,
+      "why_not_independent": "its parameters were declared in this run rather than selected against held-out data, and its inputs come from detectors tuned on footage that overlaps the clips this stack was executed on. A metric is not independent if it transitively depends on a component tuned on the same footage."
+    },
+    "contact_event_attribution": {
+      "source_layer": "contact_event_attribution",
+      "depends_on": [
+        "contact_event_segmentation",
+        "player_racket_attribution"
+      ],
+      "parameter_lineage": [
+        "contact_event_attribution.min_interval_overlap_frames"
+      ],
+      "output_status": "NOT_VALIDATED",
+      "semantic_status": "NOT_VALIDATED",
+      "independent": false,
+      "why_not_independent": "its parameters were declared in this run rather than selected against held-out data, and its inputs come from detectors tuned on footage that overlaps the clips this stack was executed on. A metric is not independent if it transitively depends on a component tuned on the same footage."
+    },
+    "shot_feature_extraction": {
+      "source_layer": "shot_feature_extraction",
+      "depends_on": [
+        "contact_event_segmentation",
+        "contact_event_attribution"
+      ],
+      "parameter_lineage": [
+        "shot_feature_extraction.pre_window_seconds",
+        "shot_feature_extraction.post_window_seconds",
+        "shot_feature_extraction.min_pre_observations",
+        "shot_feature_extraction.min_post_observations",
+        "shot_feature_extraction.min_temporal_coverage"
+      ],
+      "output_status": "MEASURED",
+      "semantic_status": "NOT_VALIDATED",
+      "independent": false,
+      "why_not_independent": "its parameters were declared in this run rather than selected against held-out data, and its inputs come from detectors tuned on footage that overlaps the clips this stack was executed on. A metric is not independent if it transitively depends on a component tuned on the same footage."
+    },
+    "shot_classification": {
+      "source_layer": "shot_classification",
+      "depends_on": [
+        "shot_feature_extraction"
+      ],
+      "parameter_lineage": [
+        "shot_classification.research_harness"
+      ],
+      "output_status": "NOT_VALIDATED",
+      "semantic_status": "NOT_VALIDATED",
+      "independent": false,
+      "why_not_independent": "its parameters were declared in this run rather than selected against held-out data, and its inputs come from detectors tuned on footage that overlaps the clips this stack was executed on. A metric is not independent if it transitively depends on a component tuned on the same footage."
+    },
+    "rally_segmentation": {
+      "source_layer": "rally_segmentation",
+      "depends_on": [
+        "perception"
+      ],
+      "parameter_lineage": [
+        "rally_segmentation.start_threshold",
+        "rally_segmentation.end_gap_seconds",
+        "rally_segmentation.minimum_duration_seconds",
+        "rally_segmentation.minimum_evidence_frames",
+        "rally_segmentation.ambiguity_margin"
+      ],
+      "output_status": "NOT_VALIDATED",
+      "semantic_status": "NOT_VALIDATED",
+      "independent": false,
+      "why_not_independent": "its parameters were declared in this run rather than selected against held-out data, and its inputs come from detectors tuned on footage that overlaps the clips this stack was executed on. A metric is not independent if it transitively depends on a component tuned on the same footage."
+    },
+    "player_performance_analytics": {
+      "source_layer": "player_performance_analytics",
+      "depends_on": [
+        "perception"
+      ],
+      "parameter_lineage": [
+        "player_performance_analytics.domain_declaration"
+      ],
+      "output_status": "MEASURED",
+      "semantic_status": "NOT_VALIDATED",
+      "independent": false,
+      "why_not_independent": "its parameters were declared in this run rather than selected against held-out data, and its inputs come from detectors tuned on footage that overlaps the clips this stack was executed on. A metric is not independent if it transitively depends on a component tuned on the same footage."
+    },
+    "match_analytics": {
+      "source_layer": "match_analytics",
+      "depends_on": [
+        "rally_segmentation",
+        "player_performance_analytics"
+      ],
+      "parameter_lineage": [
+        "match_analytics.domain_sport",
+        "match_analytics.domain_declared"
+      ],
+      "output_status": "NOT_VALIDATED",
+      "semantic_status": "NOT_VALIDATED",
+      "independent": false,
+      "why_not_independent": "its parameters were declared in this run rather than selected against held-out data, and its inputs come from detectors tuned on footage that overlaps the clips this stack was executed on. A metric is not independent if it transitively depends on a component tuned on the same footage."
+    }
+  },
+  "transitive_contamination": "the shuttle detector (threshold 0.55) was tuned on 5 of the 7 clips in this repository and the camera-cut detector on 2. Every layer above consumes one or both, so no metric this stack produces is independent of the footage it ran on. A first-node audit would report zero contamination; resolved transitively it is total."
+}

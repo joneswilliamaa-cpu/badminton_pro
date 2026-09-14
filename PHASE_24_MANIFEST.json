@@ -1,0 +1,268 @@
+{
+ "phase": 24,
+ "phase_name": "Duplicate Contact Collision Investigation and Engineering Decision",
+ "status": "COMPLETE",
+ "generated_at": "2026-09-13T20:48:12.515548+00:00",
+ "investigation_id": "DUPLICATE_CONTACT_COLLISION/1",
+ "INVESTIGATION_ONLY": true,
+ "input_artefacts": {
+  "BFMD_STROKE_CLASSIFICATION_CANDIDATES.jsonl": {
+   "path": "BFMD_STROKE_CLASSIFICATION_CANDIDATES.jsonl",
+   "sha256": "114520a7fb2061d7d839ee1d8ae8435167b69e10ff65cb0e0a4523570022a175",
+   "bytes": 6069881
+  },
+  "BFMD_STROKE_LABEL_COUNTS.json": {
+   "path": "BFMD_STROKE_LABEL_COUNTS.json",
+   "sha256": "917f38acdaf4e2b49708031743b176b7b696484fbf0ead28817f32de2207eba5",
+   "bytes": 17322
+  },
+  "BFMD_STROKE_LABEL_COUNTS.csv": {
+   "path": "BFMD_STROKE_LABEL_COUNTS.csv",
+   "sha256": "28d8268546182c7bb94adecf70a5a6b681fcf002bd62ea052c072765445dd1b4",
+   "bytes": 1971
+  },
+  "BFMD_STROKE_CLASSIFICATION_READINESS.json": {
+   "path": "BFMD_STROKE_CLASSIFICATION_READINESS.json",
+   "sha256": "c2aa8697acb8b2d0bb08c8b84f1657bcab93df4a8d1a7b41c24bd7335ac0f2d4",
+   "bytes": 16974
+  },
+  "BFMD_STROKE_CLASSIFICATION_DATA_AUDIT.md": {
+   "path": "BFMD_STROKE_CLASSIFICATION_DATA_AUDIT.md",
+   "sha256": "074496bc277a1bc1df38a239617bc7cdb0adfa04d01b353b0df2ef53a23fe2a8",
+   "bytes": 22356
+  },
+  "PHASE_23_MANIFEST.json": {
+   "path": "PHASE_23_MANIFEST.json",
+   "sha256": "2da3c4d1a113e415eea2763f157ed437a244a3e9b8dc0cd06e34c84a0df14c99",
+   "bytes": 4825
+  },
+  "SHOT_LABEL_TAXONOMY.json": {
+   "path": "SHOT_LABEL_TAXONOMY.json",
+   "sha256": "a4b6484598e61189d8d43e0a16386e1287e9c44f6d63edc9927d51d620123cad",
+   "bytes": 14336
+  },
+  "STROKE_DEFINITION_APPROVAL.json": {
+   "path": "STROKE_DEFINITION_APPROVAL.json",
+   "sha256": "7806d7146601f3ba5822a42fcbcd7b5c44368f6ca8bdbe46345ca7f2949a398e",
+   "bytes": 6707
+  },
+  "BFMD_GOVERNANCE_HANDOFF.md": {
+   "path": "BFMD_GOVERNANCE_HANDOFF.md",
+   "sha256": "6e402918f4f1f499a8cd84c68099e310380cf79cff6c98c59bfe3a5ccb40ee0b",
+   "bytes": 8908
+  },
+  "BFMD_GOVERNANCE_NEXT_ACTIONS.md": {
+   "path": "BFMD_GOVERNANCE_NEXT_ACTIONS.md",
+   "sha256": "687b7dc8f77c3bfe009060a622399cf010b86aafa26ae9b89c0409bf38983e2f",
+   "bytes": 10218
+  }
+ },
+ "source_of_truth_for_matching": "BFMD_STROKE_CLASSIFICATION_CANDIDATES.jsonl",
+ "matching_was_recomputed": false,
+ "collision_group_count": 711,
+ "contradictory_group_count": 662,
+ "same_label_group_count": 49,
+ "involved_row_count": 1433,
+ "distinct_label_combinations": 47,
+ "label_pair_counts": {
+  "block + smash": 249,
+  "drive + smash": 69,
+  "net_shot + serve": 33,
+  "block + drive": 32,
+  "drive + press": 26,
+  "drive + drop": 23,
+  "drive + push": 19,
+  "drop + net_shot": 18,
+  "lift + smash": 12,
+  "drive + net_shot": 12,
+  "lift + serve": 12,
+  "drop + push": 11,
+  "press + push": 10,
+  "net_shot + smash": 10,
+  "push + serve": 9,
+  "block + press": 8,
+  "net_shot + push": 8,
+  "block + drop": 8,
+  "block + push": 8,
+  "block + net_shot": 7,
+  "net_kill + net_shot": 7,
+  "block + clear": 7,
+  "lift + press": 6,
+  "clear + net_shot": 6,
+  "lift + net_shot": 6,
+  "drop + lift": 5,
+  "drive + net_kill": 4,
+  "push + smash": 3,
+  "clear + drop": 3,
+  "net_shot + press": 3,
+  "clear + push": 3,
+  "drop + smash": 3,
+  "clear + smash": 2,
+  "clear + press": 2,
+  "block + drive + press": 2,
+  "block + net_kill": 2,
+  "clear + drive": 2,
+  "drive + press + push": 2,
+  "press + serve": 2,
+  "net_kill + push": 1,
+  "lift + push": 1,
+  "block + drive + push": 1,
+  "block + serve": 1,
+  "drive + net_kill + net_shot": 1,
+  "drive + net_kill + push": 1,
+  "clear + lift": 1,
+  "drive + push + smash": 1
+ },
+ "category_counts": {
+  "NOT_A_COLLISION": 6035,
+  "DUPLICATE_CONTRADICTORY_LABEL": 662,
+  "DUPLICATE_SAME_LABEL": 49
+ },
+ "reconciles": true,
+ "discrepancies": {},
+ "tie_breaks_applied": 0,
+ "production_matching_changes": 0,
+ "rerun_rallies": 0,
+ "training_calls": 0,
+ "eligible_training_rows": 0,
+ "leakage_check_result": false,
+ "leakage_failing_check": "no_feature_record_reused_across_conflicting_labels",
+ "pending_engineering_decision_id": "ENG-001-DUPLICATE-CONTACT-OWNERSHIP",
+ "pending_engineering_decision_status": "UNRESOLVED",
+ "owner_status": "UNASSIGNED",
+ "governance_status": {
+  "LABEL_MAPPING_APPROVED": "BLOCKED",
+  "GOVERNANCE_PERMITS_TRAINING": "BLOCKED",
+  "GOVERNANCE_REVIEW_REQUIRED": true,
+  "DEFENCE": "NOT_ESTABLISHED",
+  "gates": {
+   "HUMAN_ANNOTATED": "BLOCKED",
+   "DEFINITIONS_APPROVED": "BLOCKED",
+   "DOMAIN_QUESTIONS_RESOLVED": "BLOCKED",
+   "INTER_RATER_POLICY_APPROVED": "BLOCKED",
+   "GROUND_TRUTH_APPROVED": "BLOCKED",
+   "FEATURE_SCHEMA_COMPATIBLE": "PASS",
+   "FEATURE_VECTOR_IMMUTABLE": "NOT_CHECKED",
+   "PROVENANCE_COMPLETE": "NOT_CHECKED",
+   "SPLIT_ISOLATION_VERIFIED": "PASS",
+   "EVALUATION_POLICY_APPROVED": "BLOCKED"
+  }
+ },
+ "preservation_checks": {
+  "TIE_BREAKS_APPLIED": true,
+  "PRODUCTION_MATCHING_CHANGES": true,
+  "RERUN_RALLIES": true,
+  "FIT_CALLS": true,
+  "TRAINING_ELIGIBLE": true,
+  "STROKE_CLASSIFIER_TRAINING_APPROVED": true,
+  "leakage_checks_passed": true,
+  "GOVERNANCE_REVIEW_REQUIRED": true,
+  "dataset_fingerprint_unchanged": true,
+  "immutable_purge_count_491": true,
+  "defence_not_established": true,
+  "label_mapping_blocked": true,
+  "governance_permits_training_blocked": true
+ },
+ "all_preservation_checks_pass": true,
+ "preserved_values": {
+  "TIE_BREAKS_APPLIED": 0,
+  "PRODUCTION_MATCHING_CHANGES": 0,
+  "RERUN_RALLIES": 0,
+  "FIT_CALLS": 0,
+  "TRAINING_ELIGIBLE": 0,
+  "STROKE_CLASSIFIER_TRAINING_APPROVED": false,
+  "leakage_checks_passed": false,
+  "GOVERNANCE_REVIEW_REQUIRED": true
+ },
+ "phase23_artefacts_unchanged": true,
+ "phase23_artefact_hashes": {
+  "BFMD_STROKE_CLASSIFICATION_CANDIDATES.jsonl": "114520a7fb2061d7d839ee1d8ae8435167b69e10ff65cb0e0a4523570022a175",
+  "BFMD_STROKE_LABEL_COUNTS.json": "917f38acdaf4e2b49708031743b176b7b696484fbf0ead28817f32de2207eba5",
+  "BFMD_STROKE_LABEL_COUNTS.csv": "28d8268546182c7bb94adecf70a5a6b681fcf002bd62ea052c072765445dd1b4",
+  "BFMD_STROKE_CLASSIFICATION_READINESS.json": "c2aa8697acb8b2d0bb08c8b84f1657bcab93df4a8d1a7b41c24bd7335ac0f2d4",
+  "BFMD_STROKE_CLASSIFICATION_DATA_AUDIT.md": "074496bc277a1bc1df38a239617bc7cdb0adfa04d01b353b0df2ef53a23fe2a8",
+  "PHASE_23_MANIFEST.json": "2da3c4d1a113e415eea2763f157ed437a244a3e9b8dc0cd06e34c84a0df14c99",
+  "SHOT_LABEL_TAXONOMY.json": "a4b6484598e61189d8d43e0a16386e1287e9c44f6d63edc9927d51d620123cad",
+  "STROKE_DEFINITION_APPROVAL.json": "7806d7146601f3ba5822a42fcbcd7b5c44368f6ca8bdbe46345ca7f2949a398e",
+  "BFMD_GOVERNANCE_HANDOFF.md": "6e402918f4f1f499a8cd84c68099e310380cf79cff6c98c59bfe3a5ccb40ee0b",
+  "BFMD_GOVERNANCE_NEXT_ACTIONS.md": "687b7dc8f77c3bfe009060a622399cf010b86aafa26ae9b89c0409bf38983e2f"
+ },
+ "test_results": {
+  "command": ".venv313/Scripts/python.exe -u scripts/run_tests.py test_duplicate_contact_collisions test_bfmd_bridge test_bfmd_dataset test_bfmd_freeze_audit test_rally_segmentation test_stroke_model_training test_final_training_dataset",
+  "runner": "scripts/run_tests.py (project runner, one subprocess per module)",
+  "started": "2026-09-14T02:25:15",
+  "finished": "2026-09-14T03:30:09",
+  "duration_seconds": 3894,
+  "duration_human": "1h 04m 54s",
+  "modules": [
+   {
+    "module": "test_bfmd_bridge.py",
+    "passed": 47,
+    "failed": 0,
+    "skipped": 0,
+    "status": "ok"
+   },
+   {
+    "module": "test_bfmd_dataset.py",
+    "passed": 38,
+    "failed": 0,
+    "skipped": 0,
+    "status": "ok"
+   },
+   {
+    "module": "test_bfmd_freeze_audit.py",
+    "passed": 37,
+    "failed": 0,
+    "skipped": 0,
+    "status": "ok"
+   },
+   {
+    "module": "test_duplicate_contact_collisions.py",
+    "passed": 25,
+    "failed": 0,
+    "skipped": 0,
+    "status": "ok"
+   },
+   {
+    "module": "test_final_training_dataset.py",
+    "passed": 77,
+    "failed": 0,
+    "skipped": 0,
+    "status": "ok"
+   },
+   {
+    "module": "test_rally_segmentation.py",
+    "passed": 113,
+    "failed": 0,
+    "skipped": 0,
+    "status": "ok"
+   },
+   {
+    "module": "test_stroke_model_training.py",
+    "passed": 71,
+    "failed": 0,
+    "skipped": 0,
+    "status": "ok"
+   }
+  ],
+  "module_count": 7,
+  "passed": 408,
+  "failed": 0,
+  "skipped": 0,
+  "skipped_note": "The project runner reports pass/fail only; it has no skip state, so skipped is 0 by construction rather than by measurement.",
+  "failure_details": [],
+  "failures_introduced_by_phase_24": 0,
+  "pre_existing_failures_in_these_modules": 0,
+  "all_clean": true
+ },
+ "deliverables": [
+  "DUPLICATE_CONTACT_COLLISION_INVESTIGATION.md",
+  "DUPLICATE_CONTACT_COLLISION_GROUPS.json",
+  "DUPLICATE_CONTACT_COLLISION_GROUPS.csv",
+  "DUPLICATE_LABEL_PAIR_COUNTS.json",
+  "DUPLICATE_CONTACT_ENGINEERING_DECISION.md",
+  "PENDING_ENGINEERING_DECISIONS.json",
+  "PHASE_24_MANIFEST.json"
+ ],
+ "regression_tests_added": "src/tests/test_duplicate_contact_collisions.py"
+}

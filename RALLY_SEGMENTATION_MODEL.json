@@ -1,0 +1,307 @@
+{
+  "model_state": "READY_FOR_MEASUREMENT",
+  "policy_version": "rally_segmentation/1",
+  "schema_version": "rally/1",
+  "evidence_mode_shipped": "OBSERVATIONAL",
+  "evidence_modes": [
+    "ANCHORED",
+    "OBSERVATIONAL"
+  ],
+  "training_status": "NOT_TRAINED",
+  "model_note": "there is no model. This layer is a declared finite state machine over declared evidence; there is no checkpoint to point at and inventing a path would imply one exists.",
+  "source_code_digest": "3d9b0ae4abf3dfdfc2033d66a4b8846115cbfe94828084f80eaf2b80880a7450",
+  "lifecycle_states": [
+    "NO_RALLY",
+    "RALLY_CANDIDATE",
+    "RALLY_ACTIVE",
+    "RALLY_AMBIGUOUS",
+    "RALLY_ENDED",
+    "RALLY_UNAVAILABLE"
+  ],
+  "legal_transitions": {
+    "NO_RALLY": [
+      "NO_RALLY",
+      "RALLY_CANDIDATE",
+      "RALLY_UNAVAILABLE"
+    ],
+    "RALLY_CANDIDATE": [
+      "RALLY_CANDIDATE",
+      "RALLY_ACTIVE",
+      "RALLY_AMBIGUOUS",
+      "RALLY_ENDED"
+    ],
+    "RALLY_ACTIVE": [
+      "RALLY_ACTIVE",
+      "RALLY_AMBIGUOUS",
+      "RALLY_ENDED"
+    ],
+    "RALLY_AMBIGUOUS": [
+      "RALLY_AMBIGUOUS",
+      "RALLY_ACTIVE",
+      "RALLY_CANDIDATE",
+      "RALLY_ENDED"
+    ],
+    "RALLY_ENDED": [
+      "NO_RALLY",
+      "RALLY_UNAVAILABLE"
+    ],
+    "RALLY_UNAVAILABLE": [
+      "RALLY_UNAVAILABLE",
+      "NO_RALLY"
+    ]
+  },
+  "signals": {
+    "SHUTTLE_PRESENT": {
+      "source_layer": "shuttle_detection",
+      "source_production_enabled": true,
+      "supports_rally_start": true
+    },
+    "SHUTTLE_CONTINUOUS": {
+      "source_layer": "shuttle_detection",
+      "source_production_enabled": true,
+      "supports_rally_start": true
+    },
+    "SHUTTLE_MOTION_AVAILABLE": {
+      "source_layer": "shuttle_detection",
+      "source_production_enabled": true,
+      "supports_rally_start": true
+    },
+    "PLAYER_ACTIVITY_PRESENT": {
+      "source_layer": "player_tracking",
+      "source_production_enabled": true,
+      "supports_rally_start": true
+    },
+    "MULTIPLE_PLAYERS_PRESENT": {
+      "source_layer": "player_tracking",
+      "source_production_enabled": true,
+      "supports_rally_start": true
+    },
+    "COURT_VALID": {
+      "source_layer": "court_detection",
+      "source_production_enabled": true,
+      "supports_rally_start": false
+    },
+    "CAMERA_SHOT_CONTINUOUS": {
+      "source_layer": "shot_boundary_detection",
+      "source_production_enabled": true,
+      "supports_rally_start": false
+    },
+    "EXPERIMENTAL_CONTACT_CANDIDATE": {
+      "source_layer": "contact_event_segmentation",
+      "source_production_enabled": false,
+      "supports_rally_start": false
+    },
+    "VALIDATED_CONTACT_EVENT": {
+      "source_layer": "validated_contact_event",
+      "source_production_enabled": false,
+      "supports_rally_start": false
+    }
+  },
+  "parameter_provenance": {
+    "ambiguity_margin": {
+      "chain": [
+        "ambiguity_margin"
+      ],
+      "chain_depth": 1,
+      "contaminating_clips": [],
+      "contaminating_clip_count": 0,
+      "evidence_class": "NOT_CALIBRATED"
+    },
+    "camera_shot_boundary_detector": {
+      "chain": [
+        "camera_shot_boundary_detector"
+      ],
+      "chain_depth": 1,
+      "contaminating_clips": [
+        "video1_kff",
+        "video2_edwin"
+      ],
+      "contaminating_clip_count": 2,
+      "evidence_class": "INHERITED_UPSTREAM"
+    },
+    "end_gap_seconds": {
+      "chain": [
+        "end_gap_seconds",
+        "shuttle_threshold_0_55"
+      ],
+      "chain_depth": 2,
+      "contaminating_clips": [
+        "video1_kff",
+        "video2_edwin",
+        "video3_usopen",
+        "video4_allindia",
+        "video5_lindan"
+      ],
+      "contaminating_clip_count": 5,
+      "evidence_class": "NOT_CALIBRATED"
+    },
+    "end_on_camera_cut": {
+      "chain": [
+        "end_on_camera_cut",
+        "camera_shot_boundary_detector"
+      ],
+      "chain_depth": 2,
+      "contaminating_clips": [
+        "video1_kff",
+        "video2_edwin"
+      ],
+      "contaminating_clip_count": 2,
+      "evidence_class": "MEASURED_STRUCTURAL"
+    },
+    "max_closed_rally_history": {
+      "chain": [
+        "max_closed_rally_history"
+      ],
+      "chain_depth": 1,
+      "contaminating_clips": [],
+      "contaminating_clip_count": 0,
+      "evidence_class": "MEASURED_STRUCTURAL"
+    },
+    "max_retained_observations": {
+      "chain": [
+        "max_retained_observations"
+      ],
+      "chain_depth": 1,
+      "contaminating_clips": [],
+      "contaminating_clip_count": 0,
+      "evidence_class": "MEASURED_STRUCTURAL"
+    },
+    "max_retained_transitions": {
+      "chain": [
+        "max_retained_transitions"
+      ],
+      "chain_depth": 1,
+      "contaminating_clips": [],
+      "contaminating_clip_count": 0,
+      "evidence_class": "MEASURED_STRUCTURAL"
+    },
+    "max_tracked_rally_ids": {
+      "chain": [
+        "max_tracked_rally_ids"
+      ],
+      "chain_depth": 1,
+      "contaminating_clips": [],
+      "contaminating_clip_count": 0,
+      "evidence_class": "MEASURED_STRUCTURAL"
+    },
+    "minimum_duration_seconds": {
+      "chain": [
+        "minimum_duration_seconds"
+      ],
+      "chain_depth": 1,
+      "contaminating_clips": [],
+      "contaminating_clip_count": 0,
+      "evidence_class": "NOT_CALIBRATED"
+    },
+    "minimum_evidence_frames": {
+      "chain": [
+        "minimum_evidence_frames",
+        "shuttle_threshold_0_55"
+      ],
+      "chain_depth": 2,
+      "contaminating_clips": [
+        "video1_kff",
+        "video2_edwin",
+        "video3_usopen",
+        "video4_allindia",
+        "video5_lindan"
+      ],
+      "contaminating_clip_count": 5,
+      "evidence_class": "NOT_CALIBRATED"
+    },
+    "shuttle_threshold_0_55": {
+      "chain": [
+        "shuttle_threshold_0_55"
+      ],
+      "chain_depth": 1,
+      "contaminating_clips": [
+        "video1_kff",
+        "video2_edwin",
+        "video3_usopen",
+        "video4_allindia",
+        "video5_lindan"
+      ],
+      "contaminating_clip_count": 5,
+      "evidence_class": "INHERITED_UPSTREAM"
+    },
+    "start_threshold": {
+      "chain": [
+        "start_threshold",
+        "shuttle_threshold_0_55"
+      ],
+      "chain_depth": 2,
+      "contaminating_clips": [
+        "video1_kff",
+        "video2_edwin",
+        "video3_usopen",
+        "video4_allindia",
+        "video5_lindan"
+      ],
+      "contaminating_clip_count": 5,
+      "evidence_class": "NOT_CALIBRATED"
+    }
+  },
+  "contaminating_clips": [
+    "video1_kff",
+    "video2_edwin",
+    "video3_usopen",
+    "video4_allindia",
+    "video5_lindan"
+  ],
+  "upstream_dependencies": {
+    "court_detection": "ENABLED",
+    "player_tracking": "ENABLED",
+    "shuttle_detection": "ENABLED at threshold 0.55",
+    "shot_boundary_detection": "ENABLED",
+    "contact_event_segmentation": "DO_NOT_SHIP_ENABLED - signal is UNAVAILABLE",
+    "validated_contact_event": "DOES NOT EXIST"
+  },
+  "accuracy": {
+    "rally_boundary_accuracy": "NOT_MEASURED",
+    "rally_start_precision": "NOT_MEASURED",
+    "rally_start_recall": "NOT_MEASURED",
+    "rally_end_precision": "NOT_MEASURED",
+    "rally_end_recall": "NOT_MEASURED",
+    "boundary_timing_error": "NOT_MEASURED",
+    "rally_interval_iou": "NOT_MEASURED",
+    "over_segmentation_rate": "NOT_MEASURED",
+    "under_segmentation_rate": "NOT_MEASURED",
+    "why": "no rally ground truth exists anywhere in this repository. A proxy derived from shuttle visibility would measure the segmenter against itself."
+  },
+  "known_failure_modes": [
+    "a knock-up, a warm-up rally, a replay and a player retrieving the shuttle all produce the same evidence as a rally and would all be segmented as candidates",
+    "a rally is closed at a camera cut, so a broadcast cut mid-rally splits one physical rally into two candidates",
+    "the contact signals are UNAVAILABLE, so nothing distinguishes a rally from any other period of shuttle-and-player activity",
+    "the transition history is bounded at max_retained_transitions; a long rally keeps only the most recent entries and reports how many it dropped",
+    "duplicate suppression across a video boundary relies on a monotonic sequence, not on the bounded id set"
+  ],
+  "promotion_status": "REFUSED_NOT_LOCKED",
+  "promotion_gate": {
+    "gate_version": "rally_promotion_gate/1",
+    "decision": "REFUSED_NOT_LOCKED",
+    "satisfied": [
+      "negative_control_behaviour",
+      "transitive_selection_provenance_audit"
+    ],
+    "satisfied_count": 2,
+    "missing": [
+      "annotation_unit_is_rally_interval",
+      "authoritative_acceptance_criteria",
+      "evaluation_lock_complete",
+      "frozen_access_count_exactly_one",
+      "frozen_split_independent_of_selection_history",
+      "independent_reviewer_agreement",
+      "independent_validation_split",
+      "leakage_clean_dataset",
+      "matching_tolerance_declared",
+      "rally_ground_truth_exists",
+      "session_disjoint_development_split",
+      "upstream_dependency_requirements"
+    ],
+    "missing_count": 12,
+    "total_requirements": 14,
+    "measured_metrics": null,
+    "why_not_NOT_PROMOTED": "NOT_PROMOTED would mean a valid frozen evaluation ran and the segmenter missed a predeclared criterion. No valid promotion decision was attempted, so there is no measured failure to report.",
+    "next_required_action": "annotate rally intervals - no rally ground truth exists anywhere in this repository"
+  }
+}

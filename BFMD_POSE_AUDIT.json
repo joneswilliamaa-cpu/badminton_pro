@@ -1,0 +1,88 @@
+{
+ "service_version": "bfmd_audit_service/1",
+ "precomputed_by": "scripts/audit_bfmd_pose.py",
+ "source_artifact": "BFMD_POSE_AGGREGATE.json",
+ "files": 12,
+ "rallies": 1054,
+ "frames": 317734,
+ "persons": 623611,
+ "keypoint_entries": 10601387,
+ "keypoint_count": 17,
+ "keypoint_count_is_uniform": true,
+ "keypoint_names": null,
+ "keypoint_names_state": "NOT_DECLARED_IN_THE_DATA",
+ "keypoint_order": "ASSERTED_BY_README_PROSE_ONLY",
+ "keypoint_order_warning": "No pose file declares a joint name or an ordering. The COCO-17 order comes from the README sentence and from nowhere in the data, so a permutation could not be detected by reading the files. Any importer must pin the assumed order explicitly and treat it as an assumption, not a fact.",
+ "coordinate_system": {
+  "keypoints": "normalised 0-1 against the 1280x720 frame",
+  "bbox": "pixels, [x1, y1, x2, y2]",
+  "two_units_in_one_record": true
+ },
+ "keypoints_outside_the_unit_range": {
+  "x": 115,
+  "y": 333,
+  "share": 4.226e-05,
+  "note": "A handful of joints fall outside 0-1, so the normalisation is not a guarantee. An importer that clamps silently would hide it."
+ },
+ "confidence_field": {
+  "present": true,
+  "position": "the third element of each keypoint triple",
+  "min": 0.006757013499736786,
+  "max": 1.199401617050171,
+  "mean": 0.7019,
+  "exceeds_one": true,
+  "note": "The maximum exceeds 1.0, so this is a heatmap score rather than a probability. It must not be read as one."
+ },
+ "visibility_field": {
+  "present": false,
+  "state": "NOT_MEASURED",
+  "note": "BFMD publishes no visibility or occlusion flag. A low confidence is a WEAK MEASUREMENT, not a statement that the joint was hidden, and the two must not be conflated."
+ },
+ "missing_joints": {
+  "null_keypoints": 0,
+  "keypoints_at_exactly_zero_zero": 0,
+  "state": "AVAILABLE",
+  "note": "Every person carries all 17 joints with a score. There is no 'absent joint' representation, so a missing-joint RATE cannot be derived from this corpus - that is NOT_MEASURED, not zero.",
+  "missing_joint_rate": null,
+  "missing_joint_rate_state": "NOT_MEASURED"
+ },
+ "per_frame_person_count": {
+  "2": 305877,
+  "1": 11857
+ },
+ "frames_with_one_person": 11857,
+ "frames_with_two_persons": 305877,
+ "player_identity": {
+  "present": false,
+  "state": "UNAVAILABLE",
+  "note": "A frame holds an unlabelled LIST of persons. Nothing in the pose record says which entry is which player, or which is the hitter. player_bbox names two tracks Top_Player / Bottom_Player, but the pose persons are not keyed to them."
+ },
+ "duplicate_persons": "NOT_MEASURED",
+ "left_right_reliability": {
+  "state": "NOT_MEASURED",
+  "note": "BFMD publishes no left/right correctness evidence, and this project measured an 11.4% whole-person mirror rate on its OWN pose. No such measurement exists for BFMD, so its left/right reliability is unmeasured rather than good or bad."
+ },
+ "frame_coverage": {
+  "state": "PARTIAL",
+  "note": "Pose is published per rally, not for the whole broadcast. Frames between rallies have none, which is appropriate and means coverage must be judged against rally frames only."
+ },
+ "compatible_with_project_schema": {
+  "project_keypoint_count": 17,
+  "bfmd_keypoint_count": 17,
+  "counts_agree": true,
+  "project_order_source": "declared by the model and by the corpus categories",
+  "bfmd_order_source": "README prose only",
+  "orders_can_be_compared": false,
+  "orders_can_be_compared_why": "A comparison needs two declarations. BFMD supplies none, so agreement cannot be checked - only assumed.",
+  "reordering_required": "UNKNOWN_UNTIL_BFMD_DECLARES_AN_ORDER",
+  "mapping_version": null,
+  "no_silent_reordering": "No keypoint is permuted, renamed or reindexed by this module. If a mapping is ever needed it must be written down joint by joint with its own version, and that cannot happen until BFMD's order is established by something firmer than a sentence.",
+  "coordinate_conversion_required": {
+   "bfmd": "normalised 0-1",
+   "project": "pixels",
+   "conversion": "multiply by frame width/height",
+   "is_lossless": true
+  }
+ },
+ "generated_at": "2026-09-11T12:58:36.114300+00:00"
+}

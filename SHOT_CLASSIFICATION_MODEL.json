@@ -1,0 +1,96 @@
+{
+  "model_state": "READY_FOR_MEASUREMENT",
+  "model_version": "rule_based_experimental/1",
+  "taxonomy_version": "shot_taxonomy/1",
+  "label_set_version": "shot_active_labels/1",
+  "active_labels": [
+    "SHOT_CANDIDATE"
+  ],
+  "feature_schema_version": "shot_feature_contract/1",
+  "decision_policy_version": "shot_decision_policy/1",
+  "training_status": "NOT_TRAINED",
+  "training_data_digest": null,
+  "selection_data_digest": null,
+  "validation_data_digest": null,
+  "frozen_data_digest": null,
+  "checkpoint_path": null,
+  "checkpoint_note": "there is no checkpoint. No model was trained, so none exists to point at, and inventing a path would imply one does.",
+  "provenance_digest": "76d5f5ea97c4a5f08761e73d4dcb799442b40c3c9de874476c2c7412c35fe4f8",
+  "selection_history": {
+    "clips_used_for_selection": [],
+    "thresholds_inspected": [],
+    "features_chosen_by_measurement": [],
+    "note": "no selection occurred. The required and optional feature lists were DECLARED from what the feature layer publishes, not chosen by measuring which ones improved an outcome."
+  },
+  "parameter_provenance": {
+    "tie_epsilon": "DECLARED - a tie policy, not a fitted value",
+    "max_tracked_events": "DECLARED - a memory bound",
+    "required_features": "DECLARED - the three features without which no record can be described at all",
+    "optional_features": "DECLARED - published by the feature layer",
+    "confidence_thresholds": "NOT_APPROVED - null, and null raises if a real class label is ever activated"
+  },
+  "upstream_dependencies": {
+    "contact_detection": "DO_NOT_SHIP_ENABLED / accuracy NOT_MEASURED",
+    "contact_event_segmentation": "DO_NOT_SHIP_ENABLED / accuracy NOT_MEASURED",
+    "player_racket_attribution": "DO_NOT_SHIP_ENABLED / accuracy NOT_MEASURED",
+    "contact_event_attribution": "DO_NOT_SHIP_ENABLED / accuracy NOT_MEASURED",
+    "shot_feature_extraction": "DO_NOT_SHIP_ENABLED / accuracy NOT_MEASURED",
+    "validated_contact_event": "DOES NOT EXIST",
+    "validated_hitter": "DOES NOT EXIST"
+  },
+  "accuracy": {
+    "top_1_accuracy": "NOT_MEASURED",
+    "macro_precision": "NOT_MEASURED",
+    "macro_recall": "NOT_MEASURED",
+    "macro_f1": "NOT_MEASURED",
+    "per_class": "NOT_MEASURED",
+    "why": "no independently labelled shot corpus is attached to any event this layer sees, at the granularity it operates on"
+  },
+  "calibration": {
+    "status": "NOT_MEASURED",
+    "score_kind": "MODEL_SCORE_UNCALIBRATED",
+    "brier": null,
+    "ece": null,
+    "why": "the score is an uncalibrated coverage ranking. Brier and ECE are defined over probabilities."
+  },
+  "known_failure_modes": [
+    "every event under a production inference contract degrades to UNAVAILABLE, because no validated contact event exists",
+    "duplicate suppression is bounded by max_tracked_events; an event evicted from that window is classified again if re-presented",
+    "the single active label makes top-1 accuracy structurally meaningless",
+    "the model score is feature coverage, which says how much was seen and nothing about whether any shot occurred",
+    "court-dependent evidence is unavailable whenever the homography is invalid, which is frequent"
+  ],
+  "promotion_status": "REFUSED",
+  "promotion_gate": {
+    "gate_version": "shot_promotion_gate/1",
+    "decision": "REFUSED",
+    "satisfied": [
+      "negative_control_behaviour"
+    ],
+    "satisfied_count": 1,
+    "missing": [
+      "acceptable_ambiguity_rate",
+      "acceptable_unavailable_rate",
+      "adequate_sample_size_per_class",
+      "adjudication",
+      "approved_promotion_policy",
+      "approved_shot_taxonomy",
+      "authoritative_thresholds",
+      "clip_session_disjoint_development_split",
+      "frozen_access_count_exactly_one",
+      "frozen_split_independent_of_selection_history",
+      "independent_human_ground_truth",
+      "independent_validation_split",
+      "inter_reviewer_agreement",
+      "leakage_clean_dataset",
+      "per_class_accuracy_requirements",
+      "selection_provenance_audit",
+      "upstream_dependency_requirements"
+    ],
+    "missing_count": 17,
+    "total_requirements": 18,
+    "measured_metrics": null,
+    "why_not_NOT_PROMOTED": "NOT_PROMOTED would mean a valid frozen evaluation ran and the model missed a predeclared criterion. No valid frozen evaluation ran, so there is no measured failure to report - only an unbuilt evaluation.",
+    "next_required_action": "annotate shot events with two independent human reviewers who have not seen classifier output"
+  }
+}

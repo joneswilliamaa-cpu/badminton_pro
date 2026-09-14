@@ -1,0 +1,512 @@
+{
+ "schema": 1,
+ "decision_lock": {
+  "locked": true,
+  "locked_at": "2026-08-24T15:33:36+00:00",
+  "development_videos": [
+   "video1",
+   "video2"
+  ],
+  "frozen_test_video": "video4",
+  "frozen_test_used_for_selection": false,
+  "note": "the frozen test video is unreachable from scripts/calibrate_identity.py; _forbid_test raises on it",
+  "dataset_limitation": "only video2 and video4 contain SAME_PLAYER episodes, so a three-way train/validation/test split is impossible. The split is two-way and the frozen test has 5 SAME and 9 DIFFERENT episodes - one episode is 20 percentage points of SAME recall."
+ },
+ "weight_profile": "COURT_GATED",
+ "temporal": {
+  "min_gap_frames": 1,
+  "max_gap_frames": 75,
+  "short_gap_boundary_frames": 30,
+  "short_gap_prior": 0.0588,
+  "long_gap_prior": 0.4667,
+  "derivation": {
+   "source": "DEVELOPMENT split only",
+   "longest_observed_same_player_gap": 59,
+   "margin_applied": 1.25,
+   "tracker_max_lost_frames": 30,
+   "short_bin_counts": {
+    "same": 1,
+    "different": 16
+   },
+   "long_bin_counts": {
+    "same": 7,
+    "different": 8
+   },
+   "same_gap_range": [
+    25,
+    59
+   ],
+   "different_gap_range": [
+    3,
+    57
+   ],
+   "why_the_window_is_wider_than_the_tracker_window": "the tracker gives up after 30 frames, and 6 of 8 real continuations have gaps beyond that - which is precisely why a new track id was born and an identity decision is needed at all"
+  }
+ },
+ "kernels": {
+  "court_tau_m": 3.0,
+  "position_tau_h": 0.75,
+  "scale_tau_log": 0.35
+ },
+ "weights": {
+  "court_position": 1.0
+ },
+ "decision": {
+  "min_match_score": 0.4,
+  "ambiguity_margin": 0.05
+ },
+ "selection_rule": {
+  "objective": "maximise SAME_PLAYER F1 under leave-one-segment-out on DEVELOPMENT",
+  "constraints": {
+   "max_false_merges": 1,
+   "min_different_player_recall": 0.85,
+   "min_same_player_recall": 0.25
+  },
+  "tie_breaks": [
+   "fewer non-zero evidence weights (prefer the simpler model)",
+   "higher DIFFERENT_PLAYER recall",
+   "larger decision threshold (prefer the more conservative operating point)"
+  ],
+  "protocol": "leave-one-segment-out over the 6 development segments; predictions are pooled across held-out folds so no configuration is scored on a segment it was selected on",
+  "a_no_decision_counts_as": {
+   "SAME_PLAYER": "a MISS (false split) - conservative but wrong",
+   "DIFFERENT_PLAYER": "a correct refusal - it cannot cause a false merge"
+  }
+ },
+ "promotion_criteria": {
+  "baseline_to_beat": {
+   "source": "shipped IdentityContinuityAnalyzer, 56 frozen episodes",
+   "same_player_recall": 0.0,
+   "same_player_f1": 0.0,
+   "different_player_f1": 0.7324,
+   "false_merges": 1
+  },
+  "STABLE_IDENTITY": {
+   "P1_same_player_recall_on_frozen_test": ">= 0.40 (baseline 0.0)",
+   "P2_false_merges_on_frozen_test": "<= 1",
+   "P3_different_player_recall_on_frozen_test": ">= 0.80",
+   "P4_replication": "SAME_PLAYER recall > 0 on BOTH development LOSO and the frozen test",
+   "P5_no_new_id_switches": "the pipeline A/B must introduce no new confirmed TRUE_ID_SWITCH and must not alter track ids",
+   "P6_intervals": "the bootstrap CI on SAME_PLAYER recall must not include 0"
+  },
+  "GLOBAL_IDENTITY": {
+   "G1_cross_shot_evaluation_exists": "required",
+   "G2_appearance_demonstrates_measurable_value": "required",
+   "G3_false_merge_rate_acceptable": "required",
+   "G4_enough_independent_videos": "required",
+   "note": "if any of G1-G4 fails, global_player_id ships as null. That is an acceptable production result and is preferred to a wrong identity."
+  }
+ },
+ "development_result_loso": {
+  "n_scored": 32,
+  "confusion": {
+   "tp_same": 7,
+   "fp_false_merge": 1,
+   "fn_false_split": 1,
+   "tn_different": 23
+  },
+  "SAME_PLAYER": {
+   "precision": 0.875,
+   "recall": 0.875,
+   "f1": 0.875
+  },
+  "DIFFERENT_PLAYER": {
+   "precision": 0.9583,
+   "recall": 0.9583,
+   "f1": 0.9583
+  },
+  "balanced_accuracy": 0.9167,
+  "false_merges": 1,
+  "false_splits": 1,
+  "no_decision_same": 0,
+  "no_decision_different": 16,
+  "no_decision_rate": 0.5,
+  "uncertain_episodes": {
+   "NO_DECISION": 2,
+   "DIFFERENT_PLAYER": 3,
+   "SAME_PLAYER": 2
+  },
+  "per_fold": [
+   {
+    "segment": "video1_s180",
+    "n": 5,
+    "same_recall": null,
+    "false_merges": 0
+   },
+   {
+    "segment": "video1_s420",
+    "n": 6,
+    "same_recall": null,
+    "false_merges": 0
+   },
+   {
+    "segment": "video1_s600",
+    "n": 4,
+    "same_recall": null,
+    "false_merges": 0
+   },
+   {
+    "segment": "video2_s300",
+    "n": 6,
+    "same_recall": 1.0,
+    "false_merges": 1
+   },
+   {
+    "segment": "video2_s540",
+    "n": 3,
+    "same_recall": 0.5,
+    "false_merges": 0
+   },
+   {
+    "segment": "video2_s700",
+    "n": 8,
+    "same_recall": 1.0,
+    "false_merges": 0
+   }
+  ],
+  "segments": [
+   "video1_s180",
+   "video1_s420",
+   "video1_s600",
+   "video2_s300",
+   "video2_s540",
+   "video2_s700"
+  ]
+ },
+ "development_result_full_fit": {
+  "n_scored": 32,
+  "confusion": {
+   "tp_same": 7,
+   "fp_false_merge": 1,
+   "fn_false_split": 1,
+   "tn_different": 23
+  },
+  "SAME_PLAYER": {
+   "precision": 0.875,
+   "recall": 0.875,
+   "f1": 0.875
+  },
+  "DIFFERENT_PLAYER": {
+   "precision": 0.9583,
+   "recall": 0.9583,
+   "f1": 0.9583
+  },
+  "balanced_accuracy": 0.9167,
+  "false_merges": 1,
+  "false_splits": 1,
+  "no_decision_same": 0,
+  "no_decision_different": 16,
+  "no_decision_rate": 0.5,
+  "uncertain_episodes": {
+   "NO_DECISION": 2,
+   "DIFFERENT_PLAYER": 3,
+   "SAME_PLAYER": 2
+  }
+ },
+ "cross_shot_episodes_available": 0,
+ "candidates": {
+  "weight_profiles": {
+   "COURT_GATED": {
+    "court_position": 1.0
+   },
+   "COURT_PLUS_SPATIAL": {
+    "court_position": 1.0,
+    "spatial": 0.5
+   },
+   "GEOMETRY": {
+    "court_position": 1.0,
+    "spatial": 0.5,
+    "temporal": 0.25
+   },
+   "BALANCED": {
+    "court_position": 1.0,
+    "spatial": 1.0,
+    "temporal": 0.5,
+    "motion": 0.25
+   },
+   "SPATIAL_ONLY": {
+    "spatial": 1.0
+   },
+   "TEMPORAL_SPATIAL": {
+    "spatial": 1.0,
+    "temporal": 1.0
+   }
+  },
+  "kernel_grid": {
+   "court_tau_m": [
+    1.0,
+    1.5,
+    2.0,
+    3.0
+   ],
+   "position_tau_h": [
+    0.75,
+    1.0,
+    1.5,
+    2.0
+   ],
+   "scale_tau_log": [
+    0.35
+   ]
+  },
+  "thresholds": [
+   0.35,
+   0.4,
+   0.45,
+   0.5,
+   0.55,
+   0.6,
+   0.65,
+   0.7
+  ],
+  "margins": [
+   0.05,
+   0.1,
+   0.15
+  ],
+  "evaluated": 2304,
+  "feasible": 531,
+  "top_10": [
+   {
+    "profile": "COURT_GATED",
+    "kernels": {
+     "court_tau_m": 3.0,
+     "position_tau_h": 0.75,
+     "scale_tau_log": 0.35
+    },
+    "threshold": 0.4,
+    "margin": 0.05,
+    "n_weights": 1,
+    "feasible": true,
+    "same": {
+     "precision": 0.875,
+     "recall": 0.875,
+     "f1": 0.875
+    },
+    "diff": {
+     "precision": 0.9583,
+     "recall": 0.9583,
+     "f1": 0.9583
+    },
+    "false_merges": 1,
+    "no_decision_rate": 0.5
+   },
+   {
+    "profile": "COURT_GATED",
+    "kernels": {
+     "court_tau_m": 3.0,
+     "position_tau_h": 0.75,
+     "scale_tau_log": 0.35
+    },
+    "threshold": 0.4,
+    "margin": 0.1,
+    "n_weights": 1,
+    "feasible": true,
+    "same": {
+     "precision": 0.875,
+     "recall": 0.875,
+     "f1": 0.875
+    },
+    "diff": {
+     "precision": 0.9583,
+     "recall": 0.9583,
+     "f1": 0.9583
+    },
+    "false_merges": 1,
+    "no_decision_rate": 0.5
+   },
+   {
+    "profile": "COURT_GATED",
+    "kernels": {
+     "court_tau_m": 3.0,
+     "position_tau_h": 0.75,
+     "scale_tau_log": 0.35
+    },
+    "threshold": 0.4,
+    "margin": 0.15,
+    "n_weights": 1,
+    "feasible": true,
+    "same": {
+     "precision": 0.875,
+     "recall": 0.875,
+     "f1": 0.875
+    },
+    "diff": {
+     "precision": 0.9583,
+     "recall": 0.9583,
+     "f1": 0.9583
+    },
+    "false_merges": 1,
+    "no_decision_rate": 0.5
+   },
+   {
+    "profile": "COURT_GATED",
+    "kernels": {
+     "court_tau_m": 3.0,
+     "position_tau_h": 1.0,
+     "scale_tau_log": 0.35
+    },
+    "threshold": 0.4,
+    "margin": 0.05,
+    "n_weights": 1,
+    "feasible": true,
+    "same": {
+     "precision": 0.875,
+     "recall": 0.875,
+     "f1": 0.875
+    },
+    "diff": {
+     "precision": 0.9583,
+     "recall": 0.9583,
+     "f1": 0.9583
+    },
+    "false_merges": 1,
+    "no_decision_rate": 0.5
+   },
+   {
+    "profile": "COURT_GATED",
+    "kernels": {
+     "court_tau_m": 3.0,
+     "position_tau_h": 1.0,
+     "scale_tau_log": 0.35
+    },
+    "threshold": 0.4,
+    "margin": 0.1,
+    "n_weights": 1,
+    "feasible": true,
+    "same": {
+     "precision": 0.875,
+     "recall": 0.875,
+     "f1": 0.875
+    },
+    "diff": {
+     "precision": 0.9583,
+     "recall": 0.9583,
+     "f1": 0.9583
+    },
+    "false_merges": 1,
+    "no_decision_rate": 0.5
+   },
+   {
+    "profile": "COURT_GATED",
+    "kernels": {
+     "court_tau_m": 3.0,
+     "position_tau_h": 1.0,
+     "scale_tau_log": 0.35
+    },
+    "threshold": 0.4,
+    "margin": 0.15,
+    "n_weights": 1,
+    "feasible": true,
+    "same": {
+     "precision": 0.875,
+     "recall": 0.875,
+     "f1": 0.875
+    },
+    "diff": {
+     "precision": 0.9583,
+     "recall": 0.9583,
+     "f1": 0.9583
+    },
+    "false_merges": 1,
+    "no_decision_rate": 0.5
+   },
+   {
+    "profile": "COURT_GATED",
+    "kernels": {
+     "court_tau_m": 3.0,
+     "position_tau_h": 1.5,
+     "scale_tau_log": 0.35
+    },
+    "threshold": 0.4,
+    "margin": 0.05,
+    "n_weights": 1,
+    "feasible": true,
+    "same": {
+     "precision": 0.875,
+     "recall": 0.875,
+     "f1": 0.875
+    },
+    "diff": {
+     "precision": 0.9583,
+     "recall": 0.9583,
+     "f1": 0.9583
+    },
+    "false_merges": 1,
+    "no_decision_rate": 0.5
+   },
+   {
+    "profile": "COURT_GATED",
+    "kernels": {
+     "court_tau_m": 3.0,
+     "position_tau_h": 1.5,
+     "scale_tau_log": 0.35
+    },
+    "threshold": 0.4,
+    "margin": 0.1,
+    "n_weights": 1,
+    "feasible": true,
+    "same": {
+     "precision": 0.875,
+     "recall": 0.875,
+     "f1": 0.875
+    },
+    "diff": {
+     "precision": 0.9583,
+     "recall": 0.9583,
+     "f1": 0.9583
+    },
+    "false_merges": 1,
+    "no_decision_rate": 0.5
+   },
+   {
+    "profile": "COURT_GATED",
+    "kernels": {
+     "court_tau_m": 3.0,
+     "position_tau_h": 1.5,
+     "scale_tau_log": 0.35
+    },
+    "threshold": 0.4,
+    "margin": 0.15,
+    "n_weights": 1,
+    "feasible": true,
+    "same": {
+     "precision": 0.875,
+     "recall": 0.875,
+     "f1": 0.875
+    },
+    "diff": {
+     "precision": 0.9583,
+     "recall": 0.9583,
+     "f1": 0.9583
+    },
+    "false_merges": 1,
+    "no_decision_rate": 0.5
+   },
+   {
+    "profile": "COURT_GATED",
+    "kernels": {
+     "court_tau_m": 3.0,
+     "position_tau_h": 2.0,
+     "scale_tau_log": 0.35
+    },
+    "threshold": 0.4,
+    "margin": 0.05,
+    "n_weights": 1,
+    "feasible": true,
+    "same": {
+     "precision": 0.875,
+     "recall": 0.875,
+     "f1": 0.875
+    },
+    "diff": {
+     "precision": 0.9583,
+     "recall": 0.9583,
+     "f1": 0.9583
+    },
+    "false_merges": 1,
+    "no_decision_rate": 0.5
+   }
+  ]
+ }
+}

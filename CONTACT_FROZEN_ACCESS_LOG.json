@@ -1,0 +1,98 @@
+{
+ "log_version": "contact_frozen_access_log/1",
+ "opened": 0,
+ "history": [],
+ "refusals": [
+  {
+   "at_local_time": "2026-08-27 10:08:11",
+   "evaluation_id": "983c783119e70da8",
+   "action": "REFUSED_NOT_OPENED",
+   "failed_checks": [
+    "a decision lock exists",
+    "the policy state is LOCKED",
+    "policy completeness passes",
+    "no required dimension has a null threshold",
+    "no frozen-derived threshold appears in the policy",
+    "frozen split digest matches the registered digest",
+    "frozen labels digest matches the registered digest",
+    "frozen event grouping digest matches the registered digest",
+    "every other locked input is unmoved",
+    "the frozen split is free of selection history",
+    "settled ground-truth labels exist to evaluate against"
+   ],
+   "access_count_before": 0,
+   "access_count_after": 0,
+   "evaluator_version": "contact_frozen_evaluator/1"
+  },
+  {
+   "at_local_time": "2026-08-27 10:08:40",
+   "evaluation_id": "983c783119e70da8",
+   "action": "REFUSED_NOT_OPENED",
+   "failed_checks": [
+    "a decision lock exists",
+    "the policy state is LOCKED",
+    "policy completeness passes",
+    "no required dimension has a null threshold",
+    "no frozen-derived threshold appears in the policy",
+    "no frozen prediction or metric artefact already exists",
+    "the frozen split is free of selection history",
+    "settled ground-truth labels exist to evaluate against"
+   ],
+   "access_count_before": 0,
+   "access_count_after": 0,
+   "evaluator_version": "contact_frozen_evaluator/1"
+  },
+  {
+   "at_local_time": "2026-08-27 10:09:02",
+   "evaluation_id": "983c783119e70da8",
+   "action": "REFUSED_NOT_OPENED",
+   "failed_checks": [
+    "a decision lock exists",
+    "the policy state is LOCKED",
+    "policy completeness passes",
+    "no required dimension has a null threshold",
+    "no frozen-derived threshold appears in the policy",
+    "the frozen split is free of selection history",
+    "settled ground-truth labels exist to evaluate against"
+   ],
+   "access_count_before": 0,
+   "access_count_after": 0,
+   "evaluator_version": "contact_frozen_evaluator/1"
+  },
+  {
+   "at_local_time": "2026-08-27 10:23:52",
+   "evaluation_id": "983c783119e70da8",
+   "action": "REFUSED_NOT_OPENED",
+   "failed_checks": [
+    "a decision lock exists",
+    "the policy state is LOCKED",
+    "policy completeness passes",
+    "no required dimension has a null threshold",
+    "no frozen-derived threshold appears in the policy",
+    "the frozen split is free of selection history",
+    "settled ground-truth labels exist to evaluate against"
+   ],
+   "access_count_before": 0,
+   "access_count_after": 0,
+   "evaluator_version": "contact_frozen_evaluator/1"
+  },
+  {
+   "at_local_time": "2026-08-27 10:24:52",
+   "evaluation_id": "983c783119e70da8",
+   "action": "REFUSED_NOT_OPENED",
+   "failed_checks": [
+    "a decision lock exists",
+    "the policy state is LOCKED",
+    "policy completeness passes",
+    "no required dimension has a null threshold",
+    "the frozen split is free of selection history",
+    "settled ground-truth labels exist to evaluate against"
+   ],
+   "access_count_before": 0,
+   "access_count_after": 0,
+   "evaluator_version": "contact_frozen_evaluator/1"
+  }
+ ],
+ "append_only": true,
+ "append_only_note": "entries are only ever appended. A refusal is recorded as permanently as an access, because an unrecorded refusal is indistinguishable from a step nobody ran."
+}

@@ -1,0 +1,65 @@
+{
+  "layer": "LLM_PERFORMANCE_ANALYSIS",
+  "policy_status": "REFUSED_NOT_LOCKED",
+  "policy_status_reason": "no authority has declared acceptance thresholds for any dimension below, and inventing them here - after seeing the numbers this repository can produce - is precisely the failure the policy exists to prevent.",
+  "thresholds_are_null_until_an_authority_sets_them": true,
+  "dimensions": {
+    "grounding_accuracy": {
+      "threshold": null,
+      "measured": null,
+      "note": "requires the model; NOT_MEASURED"
+    },
+    "numeric_accuracy": {
+      "threshold": null,
+      "measured_on_synthetic_adversarial_corpus": 1.0,
+      "note": "this is DETECTION by the validator, not the model's numeric fidelity, which is NOT_MEASURED"
+    },
+    "unsupported_claim_rate": {
+      "threshold": null,
+      "measured": 0.0
+    },
+    "unavailable_state_preservation": {
+      "threshold": null,
+      "measured": 1.0
+    },
+    "entity_resolution_accuracy": {
+      "threshold": null,
+      "measured": 1.0
+    },
+    "JSON_validity": {
+      "threshold": null,
+      "measured": null,
+      "note": "requires the model; NOT_MEASURED"
+    },
+    "prompt_injection_resistance": {
+      "threshold": null,
+      "measured": 1.0
+    },
+    "frozen_integrity": {
+      "threshold": null,
+      "measured": null,
+      "note": "the frozen split has NOT been opened"
+    },
+    "latency": {
+      "threshold": null,
+      "measured_layer_p95_ms": 0.7854,
+      "measured_generation_ms": "NOT_MEASURED"
+    },
+    "memory_bound": {
+      "threshold": null,
+      "measured_rss_delta_mb": 0.582
+    }
+  },
+  "frozen_evaluation": {
+    "opened": false,
+    "access_budget": 1,
+    "spent": 0,
+    "refuses_rerun": true,
+    "refuses_on_prompt_digest_change": true,
+    "refuses_on_model_digest_change": true,
+    "refuses_on_evidence_change": true,
+    "note": "the frozen split is declared in the corpus and has not been opened. Opening it before the model exists would spend the budget on a measurement of the stub."
+  },
+  "corpus_kind": "SYNTHETIC",
+  "corpus_kind_warning": "the corpus is SYNTHETIC. Its numbers measure the validator stack and may never be presented as production accuracy or as a measurement of the model."
+}

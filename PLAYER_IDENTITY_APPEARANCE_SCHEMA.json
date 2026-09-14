@@ -1,0 +1,410 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PLAYER_IDENTITY_APPEARANCE",
+  "schema_version": "player_identity_evidence/1",
+  "type": "object",
+  "required": [
+    "video_id",
+    "track_id",
+    "scoped_track_id",
+    "attributes",
+    "identity_status"
+  ],
+  "properties": {
+    "video_id": {
+      "type": "string"
+    },
+    "track_id": {
+      "type": "string"
+    },
+    "scoped_track_id": {
+      "type": "string",
+      "pattern": "^.+:.+$"
+    },
+    "identity_status": {
+      "type": "string",
+      "enum": [
+        "RESOLVED",
+        "AMBIGUOUS",
+        "UNAVAILABLE",
+        "TEMPORARY",
+        "CONFLICTED"
+      ]
+    },
+    "validated_attributes": {
+      "const": 0
+    },
+    "accuracy": {
+      "const": "NOT_MEASURED"
+    },
+    "attributes": {
+      "type": "object",
+      "properties": {
+        "jersey_number": {
+          "type": "object",
+          "required": [
+            "value",
+            "status",
+            "confidence",
+            "evidence_id",
+            "source_track",
+            "source_frame_range",
+            "extraction_method",
+            "model_version",
+            "provenance"
+          ],
+          "properties": {
+            "attribute": {
+              "type": "string"
+            },
+            "value": {
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "MEASURED",
+                "VALIDATED",
+                "NOT_VALIDATED",
+                "AMBIGUOUS",
+                "UNAVAILABLE",
+                "REJECTED",
+                "NOT_MEASURED"
+              ]
+            },
+            "confidence": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "evidence_id": {
+              "type": "string",
+              "pattern": "^pia_"
+            },
+            "source_track": {
+              "type": "string",
+              "pattern": "^.+:.+$"
+            },
+            "source_frame_range": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "integer"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "extraction_method": {
+              "type": "string"
+            },
+            "model_version": {
+              "type": "string"
+            },
+            "provenance": {
+              "type": "object",
+              "properties": {
+                "validated": {
+                  "const": false
+                }
+              }
+            }
+          }
+        },
+        "shirt_color": {
+          "type": "object",
+          "required": [
+            "value",
+            "status",
+            "confidence",
+            "evidence_id",
+            "source_track",
+            "source_frame_range",
+            "extraction_method",
+            "model_version",
+            "provenance"
+          ],
+          "properties": {
+            "attribute": {
+              "type": "string"
+            },
+            "value": {
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "MEASURED",
+                "VALIDATED",
+                "NOT_VALIDATED",
+                "AMBIGUOUS",
+                "UNAVAILABLE",
+                "REJECTED",
+                "NOT_MEASURED"
+              ]
+            },
+            "confidence": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "evidence_id": {
+              "type": "string",
+              "pattern": "^pia_"
+            },
+            "source_track": {
+              "type": "string",
+              "pattern": "^.+:.+$"
+            },
+            "source_frame_range": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "integer"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "extraction_method": {
+              "type": "string"
+            },
+            "model_version": {
+              "type": "string"
+            },
+            "provenance": {
+              "type": "object",
+              "properties": {
+                "validated": {
+                  "const": false
+                }
+              }
+            }
+          }
+        },
+        "shorts_color": {
+          "type": "object",
+          "required": [
+            "value",
+            "status",
+            "confidence",
+            "evidence_id",
+            "source_track",
+            "source_frame_range",
+            "extraction_method",
+            "model_version",
+            "provenance"
+          ],
+          "properties": {
+            "attribute": {
+              "type": "string"
+            },
+            "value": {
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "MEASURED",
+                "VALIDATED",
+                "NOT_VALIDATED",
+                "AMBIGUOUS",
+                "UNAVAILABLE",
+                "REJECTED",
+                "NOT_MEASURED"
+              ]
+            },
+            "confidence": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "evidence_id": {
+              "type": "string",
+              "pattern": "^pia_"
+            },
+            "source_track": {
+              "type": "string",
+              "pattern": "^.+:.+$"
+            },
+            "source_frame_range": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "integer"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "extraction_method": {
+              "type": "string"
+            },
+            "model_version": {
+              "type": "string"
+            },
+            "provenance": {
+              "type": "object",
+              "properties": {
+                "validated": {
+                  "const": false
+                }
+              }
+            }
+          }
+        },
+        "shoe_color": {
+          "type": "object",
+          "required": [
+            "value",
+            "status",
+            "confidence",
+            "evidence_id",
+            "source_track",
+            "source_frame_range",
+            "extraction_method",
+            "model_version",
+            "provenance"
+          ],
+          "properties": {
+            "attribute": {
+              "type": "string"
+            },
+            "value": {
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "MEASURED",
+                "VALIDATED",
+                "NOT_VALIDATED",
+                "AMBIGUOUS",
+                "UNAVAILABLE",
+                "REJECTED",
+                "NOT_MEASURED"
+              ]
+            },
+            "confidence": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "evidence_id": {
+              "type": "string",
+              "pattern": "^pia_"
+            },
+            "source_track": {
+              "type": "string",
+              "pattern": "^.+:.+$"
+            },
+            "source_frame_range": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "integer"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "extraction_method": {
+              "type": "string"
+            },
+            "model_version": {
+              "type": "string"
+            },
+            "provenance": {
+              "type": "object",
+              "properties": {
+                "validated": {
+                  "const": false
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "color_vocabulary": [
+    "BLACK",
+    "WHITE",
+    "RED",
+    "BLUE",
+    "GREEN",
+    "YELLOW",
+    "ORANGE",
+    "PURPLE",
+    "PINK",
+    "GREY",
+    "BROWN",
+    "MULTICOLOR"
+  ],
+  "identity_states": [
+    "RESOLVED",
+    "AMBIGUOUS",
+    "UNAVAILABLE",
+    "TEMPORARY",
+    "CONFLICTED"
+  ],
+  "invariants": [
+    {
+      "id": "VALUE_BEARING_STATUS",
+      "rule": "only MEASURED and VALIDATED may carry a value",
+      "why": "a shoe colour that could not be seen is not black, and a jersey number that was never legible is not 0"
+    },
+    {
+      "id": "VALIDATED_UNREACHABLE_BY_EXTRACTION",
+      "rule": "an extractor cannot construct VALIDATED",
+      "why": "agreement across frames is evidence about the extractor, not about the world"
+    },
+    {
+      "id": "SCOPED_TRACK_IDS",
+      "rule": "every source_track is '<video_id>:<track_id>'",
+      "why": "an unscoped id lets one video's appearance evidence attach to another video's player"
+    },
+    {
+      "id": "NO_EVIDENCE_ID_NO_PUBLICATION",
+      "rule": "an attribute without an evidence_id cannot be published",
+      "why": "a value a reader cannot trace is one they must take on faith"
+    },
+    {
+      "id": "CONFLICTS_ARE_NOT_RESOLVED",
+      "rule": "duplicate or changing numbers produce CONFLICTED, never a tie-break",
+      "why": "the winner would carry a number the evidence does not support"
+    }
+  ]
+}

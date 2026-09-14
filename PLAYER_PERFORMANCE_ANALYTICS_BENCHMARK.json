@@ -1,0 +1,47 @@
+{
+  "metric_correctness": "NOT_MEASURED",
+  "measurement_policy": {
+    "enabled": true,
+    "mode": "experimental",
+    "action": "observe",
+    "domain_declaration": "BADMINTON"
+  },
+  "measurement_policy_disclosure": "the intensity thresholds are NULL in every stage below, exactly as they ship. No number in this harness calibrated them, and supplying a value to make the intensity block report something would be measuring the threshold rather than the player.",
+  "stages": {
+    "720p": {
+      "resolution": "1280x720",
+      "coordinate_scale": 1.0,
+      "frames": 20000,
+      "players": 2,
+      "observe_ms_per_frame": 0.01064,
+      "disabled_ms_per_frame": 0.00136,
+      "overhead_ms_per_frame": 0.00928,
+      "finalize_ms_total": 0.13382,
+      "finalize_ms_per_player": 0.06691,
+      "observe_throughput_fps": 93955.6,
+      "vram_delta_mb": 0,
+      "device": "CPU",
+      "cpu_memory_note": "bounded by max_tracked_players and the fixed grid and histogram sizes; the soak measures all three"
+    },
+    "1080p": {
+      "resolution": "1920x1080",
+      "coordinate_scale": 1.5,
+      "frames": 20000,
+      "players": 2,
+      "observe_ms_per_frame": 0.01054,
+      "disabled_ms_per_frame": 0.00131,
+      "overhead_ms_per_frame": 0.00923,
+      "finalize_ms_total": 0.13575,
+      "finalize_ms_per_player": 0.06787,
+      "observe_throughput_fps": 94876.0,
+      "vram_delta_mb": 0,
+      "device": "CPU",
+      "cpu_memory_note": "bounded by max_tracked_players and the fixed grid and histogram sizes; the soak measures all three"
+    }
+  },
+  "vram_delta_mb": 0,
+  "device": "CPU only - the analytics layer loads no model and reads no pixel",
+  "timing_note": "observe, finalize and the disabled path are timed on THREE separate clocks over the same frames. finalize is repeated 200 times because one call is too short to time reliably.",
+  "end_to_end_claim": "NONE. The overhead is far inside frame-to-frame detector variance and this harness runs no detector, so no end-to-end speed difference is claimed in either direction.",
+  "resolution_note": "the two rows differ only in coordinate magnitude. The layer consumes boxes and court coordinates, not pixels, so it is resolution-independent by construction; reporting a resolution-dependent cost it does not have would be inventing a number."
+}

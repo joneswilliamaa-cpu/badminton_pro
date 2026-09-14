@@ -1,0 +1,73 @@
+{
+  "lock_version": "rally_segmentation_decision_lock/1",
+  "decision": "READY_FOR_MEASUREMENT",
+  "production": "DO_NOT_SHIP_ENABLED",
+  "promotion": "REFUSED_NOT_LOCKED",
+  "locked_configuration": {
+    "enabled": false,
+    "mode": "experimental",
+    "action": "observe",
+    "evidence_mode": "OBSERVATIONAL",
+    "start_threshold": null,
+    "end_gap_seconds": null,
+    "minimum_duration_seconds": null,
+    "minimum_evidence_frames": null,
+    "ambiguity_margin": null
+  },
+  "source_code_digest": "3d9b0ae4abf3dfdfc2033d66a4b8846115cbfe94828084f80eaf2b80880a7450",
+  "evaluation_lock_state": "INCOMPLETE",
+  "evaluation_lock_missing_fields": [
+    "dataset_digest",
+    "split_manifest",
+    "matching_tolerance_seconds",
+    "acceptance_criteria"
+  ],
+  "frozen_access_count": 0,
+  "frozen_budget": 1,
+  "frozen_split_exists": false,
+  "config_attempts_refused": [
+    {
+      "attempt": "mode: production",
+      "refused": true
+    },
+    {
+      "attempt": "action: emit",
+      "refused": true
+    },
+    {
+      "attempt": "one-line enabled: true",
+      "refused": true
+    },
+    {
+      "attempt": "enabled + production",
+      "refused": true
+    },
+    {
+      "attempt": "anchored evidence mode",
+      "refused": true
+    },
+    {
+      "attempt": "NaN gap",
+      "refused": true
+    },
+    {
+      "attempt": "bool as number",
+      "refused": true
+    },
+    {
+      "attempt": "unknown key",
+      "refused": true
+    }
+  ],
+  "config_all_refused": true,
+  "upstream_layers_enabled_by_this_task": [],
+  "shuttle_threshold": 0.55,
+  "shuttle_threshold_unchanged": true,
+  "detector_checkpoints_modified": 0,
+  "existing_tests_modified": 0,
+  "tests": {
+    "modules": 31,
+    "passed": 1588,
+    "failed": 0
+  }
+}

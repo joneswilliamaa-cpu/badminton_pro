@@ -1,0 +1,116 @@
+# Measurement-quality and comparability policy.
+#
+# EVERY THRESHOLD IS null, AND THAT IS THE SHIPPED STATE.
+#
+# A threshold here decides whether a measurement is called reliable. Choosing one by
+# looking at this pipeline's own outputs would fit the rule to the data it is meant to
+# judge: whatever the current clips happen to produce becomes "HIGH", and the label then
+# says nothing except that the system agrees with itself.
+#
+# So the numbers are blank until a named human authority declares them. Until then the
+# quality layer still computes and reports every diagnostic - tracking duration,
+# detection availability, predicted-frame share and the rest, each with its evidence id -
+# but it will not classify HIGH / MODERATE / LOW, and every result carries
+# POLICY_NOT_LOCKED and DIAGNOSTIC_ONLY.
+#
+# THESE ARE MEASUREMENT-QUALITY RULES, NOT PLAYER-PERFORMANCE RULES.
+# They describe how well the pipeline observed someone. They say nothing whatever about
+# how that person played, and no field here may be read as a judgement of a player.
+#
+# To lock this policy: fill in every threshold, set authority to a named person or an
+# approved policy document (never a model, never this process), set policy_status to
+# LOCKED, and record the version. `quality_service.policy_state()` refuses any authority
+# that names an AI or automated system.
+
+policy_id: measurement_quality/1
+policy_status: NOT_LOCKED        # NOT_LOCKED | LOCKED
+authority: null                  # a named human, or an approved policy document
+authority_kind: null             # NAMED_HUMAN_AUTHORITY | APPROVED_POLICY_DOCUMENT
+version: null
+approved_at: null
+notes: >
+  Thresholds are unset. The quality layer runs in DIAGNOSTIC_ONLY mode and reports
+  measurable properties with their evidence, without classifying reliability.
+
+# ---------------------------------------------------------------- quality inputs
+# Each block: the boundary above which a property counts as high / moderate.
+tracking_duration:
+  high_seconds: null
+  moderate_seconds: null
+
+frames_observed:
+  high_frames: null
+  moderate_frames: null
+
+detection_availability:
+  high_fraction: null
+  moderate_fraction: null
+
+predicted_frame_share:
+  # LOWER is better here: a predicted frame is interpolated, not observed.
+  low_fraction: null
+  moderate_fraction: null
+
+visibility:
+  high_fraction: null
+  moderate_fraction: null
+
+pose_availability:
+  high_fraction: null
+  moderate_fraction: null
+
+track_fragments:
+  # LOWER is better: each fragment is a place the tracker lost and re-acquired someone.
+  low_count: null
+  moderate_count: null
+
+# ---------------------------------------------------------------- comparability
+comparability:
+  # Two tracks observed for very different lengths of time are not automatically
+  # comparable, even when both metrics are MEASURED.
+  max_tracking_duration_ratio: null
+  max_detection_availability_difference: null
+  max_predicted_share_difference: null
+  min_samples_for_speed: null
+  min_positions_for_coverage: null
+  require_court_geometry_for:
+    - movement_distance
+    - average_speed
+    - maximum_speed
+    - court_coverage
+
+# ---------------------------------------------------------------- metric requirements
+# Which diagnostics each metric's quality depends on. Structure only - no thresholds.
+metric_requirements:
+  movement_distance:
+    - tracking_duration
+    - detection_availability
+    - predicted_frame_share
+    - court_geometry
+  average_speed:
+    - tracking_duration
+    - sample_count
+    - detection_availability
+    - predicted_frame_share
+    - court_geometry
+  maximum_speed:
+    - tracking_duration
+    - sample_count
+    - detection_availability
+    - predicted_frame_share
+    - court_geometry
+  court_coverage:
+    - observed_positions
+    - court_geometry
+    - tracking_duration
+  visibility:
+    - frames_observed
+  tracking_duration:
+    - frames_observed
+  frames_observed: []
+  detection_availability: []
+  pose_availability:
+    - frames_observed
+  predicted_share: []
+  track_fragments:
+    - frames_observed

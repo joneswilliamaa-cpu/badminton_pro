@@ -1,0 +1,323 @@
+{
+ "schema": 1,
+ "component": "PLAYER_RACKET_ASSOCIATION",
+ "status": "MEASURED",
+ "decision": "CONDITIONALLY_READY",
+ "enabled_in_production": false,
+ "decision_lock": {
+  "locked": true,
+  "locked_at": "2026-08-25T09:00:00+00:00",
+  "frozen_test_used_for_selection": false,
+  "note": "thresholds were selected on the VALIDATION split (video1_kff) only; the frozen test (video3_usopen + night_portrait) was scored once, after the config was fixed."
+ },
+ "locked_config": {
+  "enabled": true,
+  "acceptance_threshold": 0.8625499999999999,
+  "ambiguity_margin": 0.2,
+  "max_gap_player_heights": 0.25,
+  "tau_player_heights": 0.6,
+  "containment_weight": 0.0,
+  "use_pose": false,
+  "pose_weight": 0.0,
+  "use_temporal": false,
+  "temporal_weight": 0.0
+ },
+ "selection_rule": {
+  "objective": "maximise correct associations on VALIDATION",
+  "hard_constraint": "ZERO false associations on validation",
+  "why_zero": "a false association attributes one player's equipment to another and corrupts everything computed downstream from it. On 8 validation episodes a non-zero count cannot be estimated as a RATE anyway, so the only defensible constraint at this sample size is that none occur.",
+  "tie_breaks": [
+   "fewer accepted-but-wrong of any kind",
+   "larger acceptance threshold (more conservative)",
+   "larger ambiguity margin (more willing to refuse)",
+   "smaller distance gate (fewer candidates considered at all)"
+  ],
+  "threshold_candidates": "midpoints between adjacent observed scores"
+ },
+ "grid": {
+  "max_gap_player_heights": [
+   0.25,
+   0.4,
+   0.5,
+   0.75,
+   1.0,
+   1.5
+  ],
+  "tau_player_heights": [
+   0.15,
+   0.25,
+   0.4,
+   0.6
+  ],
+  "containment_weight": [
+   0.0,
+   0.3,
+   0.5
+  ],
+  "ambiguity_margin": [
+   0.02,
+   0.05,
+   0.1,
+   0.2
+  ]
+ },
+ "ablation": {
+  "A_geometry_only": {
+   "n": 8,
+   "correct": 7,
+   "false_association": 0,
+   "miss": 1,
+   "correct_rejection": 0,
+   "gt_ambiguous_excluded": 0,
+   "policy_refused": 1,
+   "policy_associated": 7,
+   "association_precision": 1.0,
+   "association_recall": 0.875,
+   "association_f1": 0.9333,
+   "unassigned_rate": 0.125,
+   "false_association_rate": 0.0,
+   "correct_rejection_rate": null,
+   "n_positive": 8,
+   "n_negative": 0,
+   "recall_ci95": [
+    0.5291,
+    0.9776
+   ],
+   "precision_ci95": [
+    0.6457,
+    1.0
+   ]
+  },
+  "B_geometry_plus_pose": {
+   "n": 8,
+   "correct": 7,
+   "false_association": 0,
+   "miss": 1,
+   "correct_rejection": 0,
+   "gt_ambiguous_excluded": 0,
+   "policy_refused": 1,
+   "policy_associated": 7,
+   "association_precision": 1.0,
+   "association_recall": 0.875,
+   "association_f1": 0.9333,
+   "unassigned_rate": 0.125,
+   "false_association_rate": 0.0,
+   "correct_rejection_rate": null,
+   "n_positive": 8,
+   "n_negative": 0,
+   "recall_ci95": [
+    0.5291,
+    0.9776
+   ],
+   "precision_ci95": [
+    0.6457,
+    1.0
+   ]
+  },
+  "C_geometry_plus_temporal": {
+   "n": 8,
+   "correct": 7,
+   "false_association": 0,
+   "miss": 1,
+   "correct_rejection": 0,
+   "gt_ambiguous_excluded": 0,
+   "policy_refused": 1,
+   "policy_associated": 7,
+   "association_precision": 1.0,
+   "association_recall": 0.875,
+   "association_f1": 0.9333,
+   "unassigned_rate": 0.125,
+   "false_association_rate": 0.0,
+   "correct_rejection_rate": null,
+   "n_positive": 8,
+   "n_negative": 0,
+   "recall_ci95": [
+    0.5291,
+    0.9776
+   ],
+   "precision_ci95": [
+    0.6457,
+    1.0
+   ]
+  },
+  "D_all_evidence": {
+   "n": 8,
+   "correct": 7,
+   "false_association": 0,
+   "miss": 1,
+   "correct_rejection": 0,
+   "gt_ambiguous_excluded": 0,
+   "policy_refused": 1,
+   "policy_associated": 7,
+   "association_precision": 1.0,
+   "association_recall": 0.875,
+   "association_f1": 0.9333,
+   "unassigned_rate": 0.125,
+   "false_association_rate": 0.0,
+   "correct_rejection_rate": null,
+   "n_positive": 8,
+   "n_negative": 0,
+   "recall_ci95": [
+    0.5291,
+    0.9776
+   ],
+   "precision_ci95": [
+    0.6457,
+    1.0
+   ]
+  }
+ },
+ "ablation_verdict": "pose and temporal each tie geometry-only at 7/8 correct with 0 false associations on validation. Enabling either changes the score SCALE (the selected acceptance threshold moves 0.8625 -> 0.7371 when pose is on) but not a single decision. Neither is promoted: promotion requires MEASURED benefit.",
+ "frozen_test": {
+  "n": 14,
+  "correct": 9,
+  "false_association": 0,
+  "miss": 0,
+  "correct_rejection": 5,
+  "gt_ambiguous_excluded": 1,
+  "policy_refused": 5,
+  "policy_associated": 9,
+  "association_precision": 1.0,
+  "association_recall": 1.0,
+  "association_f1": 1.0,
+  "unassigned_rate": 0.3571,
+  "false_association_rate": 0.0,
+  "correct_rejection_rate": 1.0,
+  "n_positive": 9,
+  "n_negative": 5,
+  "recall_ci95": [
+   0.7008,
+   1.0
+  ],
+  "precision_ci95": [
+   0.7008,
+   1.0
+  ]
+ },
+ "frozen_test_by_clip": {
+  "night_portrait": {
+   "correct": 5,
+   "correct_rejection": 3
+  },
+  "video3_usopen": {
+   "correct": 4,
+   "correct_rejection": 2
+  }
+ },
+ "frozen_test_by_n_candidates": {
+  "1": {
+   "correct_rejection": 2,
+   "correct": 4
+  },
+  "2": {
+   "correct": 5,
+   "correct_rejection": 1
+  },
+  "3": {
+   "correct_rejection": 2
+  }
+ },
+ "development": {
+  "n": 6,
+  "correct": 5,
+  "false_association": 0,
+  "miss": 0,
+  "correct_rejection": 1,
+  "gt_ambiguous_excluded": 0,
+  "policy_refused": 1,
+  "policy_associated": 5,
+  "association_precision": 1.0,
+  "association_recall": 1.0,
+  "association_f1": 1.0,
+  "unassigned_rate": 0.1667,
+  "false_association_rate": 0.0,
+  "correct_rejection_rate": 1.0,
+  "n_positive": 5,
+  "n_negative": 1,
+  "recall_ci95": [
+   0.5655,
+   1.0
+  ],
+  "precision_ci95": [
+   0.5655,
+   1.0
+  ]
+ },
+ "negative_control": {
+  "n": 2,
+  "correct": 0,
+  "false_association": 0,
+  "miss": 0,
+  "correct_rejection": 2,
+  "gt_ambiguous_excluded": 0,
+  "policy_refused": 2,
+  "policy_associated": 0,
+  "association_precision": null,
+  "association_recall": null,
+  "association_f1": null,
+  "unassigned_rate": 1.0,
+  "false_association_rate": 0.0,
+  "correct_rejection_rate": 1.0,
+  "n_positive": 0,
+  "n_negative": 2,
+  "recall_ci95": null,
+  "precision_ci95": null
+ },
+ "split_sizes": {
+  "development": 6,
+  "frozen_test": 15,
+  "negative_control": 2,
+  "validation": 8
+ },
+ "broader_revalidation_2026_08_26": {
+  "what_this_is": "a SECOND held-out test of THIS SAME locked configuration on footage the original 31-episode corpus never contained: frame_index >= 300 of a 30 s capture of all seven sources. Nothing was re-tuned. See outputs/racket_association/revalidation/revalidation.json.",
+  "n_labelled_scoreable": 32,
+  "uncertain_excluded": 10,
+  "counts": {
+   "miss": 8,
+   "correct_rejection": 9,
+   "gt_excluded": 10,
+   "correct": 11,
+   "false_association": 4
+  },
+  "association_precision": 0.7333,
+  "association_recall": 0.5789,
+  "false_association_rate": 0.125,
+  "the_four_false_associations": [
+   {
+    "episode": "rv_015",
+    "clip": "video21_amateur",
+    "what": "racket detector false positive on empty football-pitch dirt, associated to track 15"
+   },
+   {
+    "episode": "rv_016",
+    "clip": "video21_amateur",
+    "what": "racket detector false positive beside a running footballer, associated to track 15"
+   },
+   {
+    "episode": "rv_024",
+    "clip": "video2_edwin",
+    "what": "genuine wrong-player assignment: named track 5, the racket is at track 9's hand"
+   },
+   {
+    "episode": "rv_030",
+    "clip": "video3_usopen",
+    "what": "a racket lying in an open KIT BAG associated to track 10"
+   }
+  ],
+  "how_this_changes_the_earlier_claims": {
+   "original_frozen_test_block_above": "UNCHANGED AND STILL TRUE of the 14 episodes it describes.",
+   "the_claim_that_does_NOT_generalise": "'0 false associations anywhere, including on non-badminton footage'. That rested on 14 frozen-test episodes and 2 negative-control episodes. On 32 scoreable held-out episodes from the same seven sources the same configuration makes 4 false associations, TWO of them on the non-badminton clip. The earlier result was not wrong about its sample; it was too small to support the general claim that was drawn from it.",
+   "kit_bag_trap": "the earlier report listed 'rackets in a kit bag' as a trap the policy resolved to a refusal. On this wider sample it resolves one of four such episodes to an ASSOCIATION."
+  },
+  "structural_checks_over_6491_frames": {
+   "one_racket_to_two_players": 0,
+   "one_player_two_rackets": 0,
+   "one_to_one_holds": true,
+   "racket_id_flip_rate_upper_bound": 0.11401917595231925,
+   "what_a_flip_is": "the same track's associated racket index changed between consecutive frames while the racket count did not. Detections are confidence-sorted, so a genuine re-ordering of two similar rackets also produces this - it is an INSTABILITY UPPER BOUND, not an error count."
+  },
+  "decision_after_broader_revalidation": "NEEDS_IMPROVEMENT",
+  "production_state_unchanged": "still enabled: false. No behaviour was changed by this measurement."
+ }
+}

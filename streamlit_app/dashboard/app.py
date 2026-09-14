@@ -1,0 +1,156 @@
+"""
+🏸 Badminton AI Coach — the product dashboard.
+
+    python run_coach_dashboard.py     →  http://127.0.0.1:8502
+
+WHAT THIS IS
+    A presentation layer over the existing services. It runs no inference, computes no
+    analytic, and reformats nothing: every number on every screen came out of
+    `player_performance_service`, `report_service` or `ai_coach` carrying the status that
+    produced it.
+
+WHY IT ROUTES ITSELF
+    The brief asks for a sidebar on desktop, a bottom bar on mobile, and an active
+    section that is visibly active. Streamlit's own page list can do none of those, so
+    the six sections are views inside one script and the built-in navigation is hidden.
+
+WHAT IT DOES NOT SHOW
+    Evidence identifiers, validator output, prompts, digests and raw JSON. Those exist,
+    unchanged, on the technical dashboard (`run_dashboard.py`) whose Advanced Evidence
+    page is the audit surface. Folding them away here is a reading decision, not a
+    weakening: nothing was removed, and nothing here is softer than what it renders.
+"""
+from __future__ import annotations
+
+import os
+import sys
+
+import streamlit as st
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
+from streamlit_app.services import ai_coach as AC                         # noqa: E402
+from streamlit_app.services import dashboard_state as DSTATE              # noqa: E402
+from streamlit_app.services import pipeline_service as PS                 # noqa: E402
+from streamlit_app.services import session_service as SS                  # noqa: E402
+from streamlit_app.dashboard import state as ST                          # noqa: E402
+from streamlit_app.dashboard import styles                                # noqa: E402
+from streamlit_app.dashboard.components import navigation as NAV          # noqa: E402
+from streamlit_app.dashboard.views import ai_coach as V_COACH             # noqa: E402
+from streamlit_app.dashboard.views import analytics as V_ANALYTICS        # noqa: E402
+from streamlit_app.dashboard.views import comparison as V_COMPARE         # noqa: E402
+from streamlit_app.dashboard.views import overview as V_OVERVIEW          # noqa: E402
+from streamlit_app.dashboard.views import performance as V_PERFORMANCE    # noqa: E402
+from streamlit_app.dashboard.views import players as V_PLAYERS            # noqa: E402
+from streamlit_app.dashboard.views import journey as V_JOURNEY            # noqa: E402
+from streamlit_app.dashboard.views import rallies as V_RALLIES            # noqa: E402
+from streamlit_app.dashboard.views import story as V_STORY                # noqa: E402
+from streamlit_app.dashboard.views import shots as V_SHOTS                # noqa: E402
+from streamlit_app.dashboard.views import strokes as V_STROKES            # noqa: E402
+from streamlit_app.dashboard.views import training as V_TRAINING          # noqa: E402
+
+VIEWS = {
+    "overview": V_OVERVIEW.render,
+    "performance": V_PERFORMANCE.render,
+    "players": V_PLAYERS.render,
+    "compare": V_COMPARE.render,
+    "analytics": V_ANALYTICS.render,
+    "coach": V_COACH.render,
+    # The event layers. Keyed by the same strings the navigation registry declares, so
+    # a section cannot exist in one and not the other.
+    "strokes": V_STROKES.render,
+    "shots": V_SHOTS.render,
+    "rallies": V_RALLIES.render,
+    "story": V_STORY.render,
+    "journey": V_JOURNEY.render,
+    "training": V_TRAINING.render,
+}
+
+st.set_page_config(page_title="Badminton AI Coach", page_icon="🏸", layout="wide",
+                   initial_sidebar_state="expanded")
+styles.inject()
+SS.init(st.session_state)
+
+analysis = st.session_state.get("analysis")
+
+# Scoping happens before any view runs, so a video change cannot leave a selection from
+# other footage alive on whichever section the reader happens to be on.
+scope = DSTATE.init(st.session_state, analysis)
+
+active = NAV.current()
+
+
+@st.cache_resource(show_spinner=False)
+def _model_state():
+    """Verified once per process. Re-verifying a 1.5B model per rerun reads as a hang."""
+    return AC.model_state()
+
+
+def _model():
+    try:
+        return _model_state()
+    except Exception:                                                     # noqa: BLE001
+        return AC.model_state()
+
+
+def _sidebar_status() -> str:
+    model = _model()
+    ready = bool(model.get("ready"))
+    if analysis:
+        name = ST.short_name(analysis.get("video")) or "Loaded"
+        loaded = (f"<div class='bd-pill'>🟢 Analysis ready</div>"
+                  f"<div class='bd-dim' style='margin-top:6px' "
+                  f"title='{os.path.basename(str(analysis.get('video') or ''))}'>"
+                  f"{name}</div>")
+    else:
+        loaded = "<div class='bd-pill mute'>⚪ No analysis loaded</div>"
+    return (loaded + f"<div class='bd-pill {'' if ready else 'mute'}' "
+            f"style='margin-top:8px'>{'🟢' if ready else '⚪'} "
+            f"{AC.DECLARED_MODEL}</div>")
+
+
+def _header_status() -> str:
+    """One line, so it sits beside the title instead of stacking through it."""
+    if not analysis:
+        return "<span class='bd-pill mute'>⚪ No analysis loaded</span>"
+    return "<span class='bd-pill'>🟢 Analysis ready</span>"
+
+
+def _sidebar_extras() -> None:
+    """Loading a previous run, and the one link to the technical surface."""
+    with st.sidebar:
+        st.divider()
+        previous = PS.list_analyses()
+        if previous:
+            st.markdown("**Load a previous analysis**")
+            labels = {f"{row['session_id']} · {row['players']} players":
+                      row["session_id"] for row in previous}
+            choice = st.selectbox("Previous runs", list(labels), key="bd_prev",
+                                  label_visibility="collapsed")
+            if st.button("Load", key="bd_load", width="stretch"):
+                loaded = PS.load_analysis(labels[choice])
+                if loaded is not None:
+                    st.session_state["analysis"] = loaded
+                    st.rerun()
+            st.caption("Reads the stored result. No inference is re-run.")
+        st.divider()
+        st.caption("🔬 Evidence identifiers, validator output and provenance are on the "
+                   "technical dashboard, not here.")
+        st.caption("Nothing in this system has been validated against human ground "
+                   "truth.")
+
+
+NAV.sidebar(active, _sidebar_status())
+_sidebar_extras()
+
+NAV.header(active, _header_status())
+
+if scope.get("cleared"):
+    st.warning("⚠️ " + scope["message"])
+
+VIEWS[active](ST.context(analysis))
+
+# Rendered on every screen; revealed by the stylesheet below 861px.
+NAV.bottom(active)

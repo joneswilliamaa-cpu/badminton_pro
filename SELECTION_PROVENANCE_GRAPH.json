@@ -1,0 +1,456 @@
+{
+  "per_node": {
+    "contact_detection_params": {
+      "node_id": "contact_detection_params",
+      "known": true,
+      "kind": "parameter_set",
+      "selection_operation": "declared for measurement, not calibrated",
+      "source_clips": [
+        "video1_kff",
+        "video2_edwin",
+        "video4_allindia",
+        "video5",
+        "video6"
+      ],
+      "path": [
+        "contact_detection_params",
+        "shuttle_threshold_0.55"
+      ],
+      "provenance": "RESOLVED"
+    },
+    "contact_event_segmentation_params": {
+      "node_id": "contact_event_segmentation_params",
+      "known": true,
+      "kind": "parameter_set",
+      "selection_operation": "declared for measurement, not calibrated",
+      "source_clips": [
+        "video1_kff",
+        "video2_edwin",
+        "video4_allindia",
+        "video5",
+        "video6"
+      ],
+      "path": [
+        "contact_event_segmentation_params",
+        "contact_detection_params",
+        "shuttle_threshold_0.55"
+      ],
+      "provenance": "RESOLVED"
+    },
+    "player_racket_attribution_params": {
+      "node_id": "player_racket_attribution_params",
+      "known": true,
+      "kind": "parameter_set",
+      "selection_operation": "declared for measurement, not calibrated",
+      "source_clips": [],
+      "path": [
+        "player_racket_attribution_params",
+        "person_detector"
+      ],
+      "provenance": "RESOLVED"
+    },
+    "contact_event_attribution_params": {
+      "node_id": "contact_event_attribution_params",
+      "known": true,
+      "kind": "parameter_set",
+      "selection_operation": "declared for measurement, not calibrated",
+      "source_clips": [
+        "video1_kff",
+        "video2_edwin",
+        "video4_allindia",
+        "video5",
+        "video6"
+      ],
+      "path": [
+        "contact_event_attribution_params",
+        "contact_event_segmentation_params",
+        "contact_detection_params",
+        "shuttle_threshold_0.55",
+        "player_racket_attribution_params",
+        "person_detector"
+      ],
+      "provenance": "RESOLVED"
+    },
+    "shot_feature_params": {
+      "node_id": "shot_feature_params",
+      "known": true,
+      "kind": "parameter_set",
+      "selection_operation": "declared for measurement, not calibrated",
+      "source_clips": [
+        "video1_kff",
+        "video2_edwin",
+        "video4_allindia",
+        "video5",
+        "video6"
+      ],
+      "path": [
+        "shot_feature_params",
+        "contact_event_segmentation_params",
+        "contact_detection_params",
+        "shuttle_threshold_0.55"
+      ],
+      "provenance": "RESOLVED"
+    },
+    "shot_classification_model": {
+      "node_id": "shot_classification_model",
+      "known": true,
+      "kind": "parameter_set",
+      "selection_operation": "declared for measurement, not calibrated",
+      "source_clips": [
+        "video1_kff",
+        "video2_edwin",
+        "video4_allindia",
+        "video5",
+        "video6"
+      ],
+      "path": [
+        "shot_classification_model",
+        "shot_feature_params",
+        "contact_event_segmentation_params",
+        "contact_detection_params",
+        "shuttle_threshold_0.55"
+      ],
+      "provenance": "RESOLVED"
+    },
+    "rally_segmentation_params": {
+      "node_id": "rally_segmentation_params",
+      "known": true,
+      "kind": "parameter_set",
+      "selection_operation": "declared for measurement, not calibrated",
+      "source_clips": [
+        "video1_kff",
+        "video2_edwin",
+        "video4_allindia",
+        "video5",
+        "video6"
+      ],
+      "path": [
+        "rally_segmentation_params",
+        "shuttle_threshold_0.55",
+        "camera_cut_detector"
+      ],
+      "provenance": "RESOLVED"
+    },
+    "player_performance_params": {
+      "node_id": "player_performance_params",
+      "known": true,
+      "kind": "parameter_set",
+      "selection_operation": "declared for measurement, not calibrated",
+      "source_clips": [],
+      "path": [
+        "player_performance_params",
+        "person_detector"
+      ],
+      "provenance": "RESOLVED"
+    },
+    "match_analytics_params": {
+      "node_id": "match_analytics_params",
+      "known": true,
+      "kind": "parameter_set",
+      "selection_operation": "declared for measurement, not calibrated",
+      "source_clips": [
+        "video1_kff",
+        "video2_edwin",
+        "video4_allindia",
+        "video5",
+        "video6"
+      ],
+      "path": [
+        "match_analytics_params",
+        "rally_segmentation_params",
+        "shuttle_threshold_0.55",
+        "camera_cut_detector",
+        "player_performance_params",
+        "person_detector"
+      ],
+      "provenance": "RESOLVED"
+    }
+  },
+  "contaminated_clips": [
+    "video1_kff",
+    "video2_edwin",
+    "video4_allindia",
+    "video5",
+    "video6"
+  ],
+  "provenance_unverified": [],
+  "resolution": "TRANSITIVE",
+  "note": "a first-node audit would report far fewer clips. Contamination flows through every edge, so resolution follows every edge.",
+  "graph_nodes": {
+    "shuttle_threshold_0.55": {
+      "node_id": "shuttle_threshold_0.55",
+      "kind": "parameter",
+      "source_clips": [
+        "video1_kff",
+        "video2_edwin",
+        "video4_allindia",
+        "video5",
+        "video6"
+      ],
+      "selection_operation": "threshold sweep by F1 on a validation split",
+      "digest": "shuttle/0.55"
+    },
+    "camera_cut_detector": {
+      "node_id": "camera_cut_detector",
+      "kind": "component",
+      "source_clips": [
+        "video1_kff",
+        "video2_edwin"
+      ],
+      "selection_operation": "cut-detector tuning",
+      "digest": null
+    },
+    "person_detector": {
+      "node_id": "person_detector",
+      "kind": "component",
+      "source_clips": [],
+      "selection_operation": "pretrained, no clip selection recorded",
+      "digest": null
+    },
+    "pose_quality_thresholds": {
+      "node_id": "pose_quality_thresholds",
+      "kind": "parameter",
+      "source_clips": [
+        "video1_kff",
+        "video2_edwin"
+      ],
+      "selection_operation": "quality gate calibration",
+      "digest": null
+    },
+    "contact_detection_params": {
+      "node_id": "contact_detection_params",
+      "kind": "parameter_set",
+      "source_clips": [],
+      "selection_operation": "declared for measurement, not calibrated",
+      "digest": null
+    },
+    "contact_event_segmentation_params": {
+      "node_id": "contact_event_segmentation_params",
+      "kind": "parameter_set",
+      "source_clips": [],
+      "selection_operation": "declared for measurement, not calibrated",
+      "digest": null
+    },
+    "player_racket_attribution_params": {
+      "node_id": "player_racket_attribution_params",
+      "kind": "parameter_set",
+      "source_clips": [],
+      "selection_operation": "declared for measurement, not calibrated",
+      "digest": null
+    },
+    "contact_event_attribution_params": {
+      "node_id": "contact_event_attribution_params",
+      "kind": "parameter_set",
+      "source_clips": [],
+      "selection_operation": "declared for measurement, not calibrated",
+      "digest": null
+    },
+    "shot_feature_params": {
+      "node_id": "shot_feature_params",
+      "kind": "parameter_set",
+      "source_clips": [],
+      "selection_operation": "declared for measurement, not calibrated",
+      "digest": null
+    },
+    "shot_classification_model": {
+      "node_id": "shot_classification_model",
+      "kind": "parameter_set",
+      "source_clips": [],
+      "selection_operation": "declared for measurement, not calibrated",
+      "digest": null
+    },
+    "rally_segmentation_params": {
+      "node_id": "rally_segmentation_params",
+      "kind": "parameter_set",
+      "source_clips": [],
+      "selection_operation": "declared for measurement, not calibrated",
+      "digest": null
+    },
+    "player_performance_params": {
+      "node_id": "player_performance_params",
+      "kind": "parameter_set",
+      "source_clips": [],
+      "selection_operation": "declared for measurement, not calibrated",
+      "digest": null
+    },
+    "match_analytics_params": {
+      "node_id": "match_analytics_params",
+      "kind": "parameter_set",
+      "source_clips": [],
+      "selection_operation": "declared for measurement, not calibrated",
+      "digest": null
+    }
+  },
+  "graph_edges": {
+    "contact_detection_params": [
+      "shuttle_threshold_0.55"
+    ],
+    "contact_event_segmentation_params": [
+      "contact_detection_params"
+    ],
+    "player_racket_attribution_params": [
+      "person_detector"
+    ],
+    "contact_event_attribution_params": [
+      "contact_event_segmentation_params",
+      "player_racket_attribution_params"
+    ],
+    "shot_feature_params": [
+      "contact_event_segmentation_params"
+    ],
+    "shot_classification_model": [
+      "shot_feature_params"
+    ],
+    "rally_segmentation_params": [
+      "shuttle_threshold_0.55",
+      "camera_cut_detector"
+    ],
+    "player_performance_params": [
+      "person_detector"
+    ],
+    "match_analytics_params": [
+      "rally_segmentation_params",
+      "player_performance_params"
+    ]
+  },
+  "evaluated_parameters": [
+    "contact_detection_params",
+    "contact_event_segmentation_params",
+    "player_racket_attribution_params",
+    "contact_event_attribution_params",
+    "shot_feature_params",
+    "shot_classification_model",
+    "rally_segmentation_params",
+    "player_performance_params",
+    "match_analytics_params"
+  ],
+  "first_node_contaminated_clips": [],
+  "why_the_two_differ": "a first-node audit asks only which clips a parameter was directly selected against, and every parameter above was DECLARED rather than selected, so it reports none. Resolved through the detectors those parameters consume, most of the corpus is implicated.",
+  "session_resolution": {
+    "graph_source": "SELECTION_PROVENANCE_GRAPH.json",
+    "nodes": {
+      "shuttle_threshold_0.55": {
+        "node_id": "shuttle_threshold_0.55",
+        "kind": "parameter",
+        "source_clips": [
+          "video1_kff",
+          "video2_edwin",
+          "video4_allindia",
+          "video5",
+          "video6"
+        ],
+        "selection_operation": "threshold sweep by F1 on a validation split",
+        "digest": "shuttle/0.55"
+      },
+      "camera_cut_detector": {
+        "node_id": "camera_cut_detector",
+        "kind": "component",
+        "source_clips": [
+          "video1_kff",
+          "video2_edwin"
+        ],
+        "selection_operation": "cut-detector tuning",
+        "digest": null
+      },
+      "person_detector": {
+        "node_id": "person_detector",
+        "kind": "component",
+        "source_clips": [],
+        "selection_operation": "pretrained, no clip selection recorded",
+        "digest": null
+      },
+      "pose_quality_thresholds": {
+        "node_id": "pose_quality_thresholds",
+        "kind": "parameter",
+        "source_clips": [
+          "video1_kff",
+          "video2_edwin"
+        ],
+        "selection_operation": "quality gate calibration",
+        "digest": null
+      },
+      "contact_detection_params": {
+        "node_id": "contact_detection_params",
+        "kind": "parameter_set",
+        "source_clips": [],
+        "selection_operation": "declared for measurement, not calibrated",
+        "digest": null
+      },
+      "contact_event_segmentation_params": {
+        "node_id": "contact_event_segmentation_params",
+        "kind": "parameter_set",
+        "source_clips": [],
+        "selection_operation": "declared for measurement, not calibrated",
+        "digest": null
+      },
+      "player_racket_attribution_params": {
+        "node_id": "player_racket_attribution_params",
+        "kind": "parameter_set",
+        "source_clips": [],
+        "selection_operation": "declared for measurement, not calibrated",
+        "digest": null
+      },
+      "contact_event_attribution_params": {
+        "node_id": "contact_event_attribution_params",
+        "kind": "parameter_set",
+        "source_clips": [],
+        "selection_operation": "declared for measurement, not calibrated",
+        "digest": null
+      },
+      "shot_feature_params": {
+        "node_id": "shot_feature_params",
+        "kind": "parameter_set",
+        "source_clips": [],
+        "selection_operation": "declared for measurement, not calibrated",
+        "digest": null
+      },
+      "shot_classification_model": {
+        "node_id": "shot_classification_model",
+        "kind": "parameter_set",
+        "source_clips": [],
+        "selection_operation": "declared for measurement, not calibrated",
+        "digest": null
+      },
+      "rally_segmentation_params": {
+        "node_id": "rally_segmentation_params",
+        "kind": "parameter_set",
+        "source_clips": [],
+        "selection_operation": "declared for measurement, not calibrated",
+        "digest": null
+      },
+      "player_performance_params": {
+        "node_id": "player_performance_params",
+        "kind": "parameter_set",
+        "source_clips": [],
+        "selection_operation": "declared for measurement, not calibrated",
+        "digest": null
+      },
+      "match_analytics_params": {
+        "node_id": "match_analytics_params",
+        "kind": "parameter_set",
+        "source_clips": [],
+        "selection_operation": "declared for measurement, not calibrated",
+        "digest": null
+      }
+    },
+    "contaminated_clips_transitive": [
+      "video1_kff",
+      "video2_edwin",
+      "video4_allindia",
+      "video5",
+      "video6"
+    ],
+    "contaminated_clips_first_node_only": [],
+    "why_the_two_differ": "a first-node audit asks only which clips a parameter was directly selected against, and every parameter above was DECLARED rather than selected, so it reports none. Resolved through the detectors those parameters consume, most of the corpus is implicated.",
+    "registered_contaminated_sessions": [
+      "s_allindia",
+      "s_edwin_kerala",
+      "s_kff_singapore",
+      "s_lindan",
+      "s_pixel6_night",
+      "s_usopen"
+    ],
+    "resolution": "TRANSITIVE",
+    "rule": "provenance is resolved recursively to every root. Stopping at the first node reports a clean corpus that is not clean."
+  }
+}

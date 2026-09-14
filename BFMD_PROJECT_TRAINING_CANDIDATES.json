@@ -1,0 +1,152 @@
+{
+ "generated_at": "2026-09-11T15:24:31.772026+00:00",
+ "corpus_version": "bfmd_project_training_candidates/1",
+ "this_is_not_the_final_training_dataset": "A candidate corpus. It is not FINAL_STROKE_TRAINING_DATASET and must not be named or used as one: no label mapping is approved and no governance gate permits training.",
+ "states": [
+  "SOURCE_OBSERVATION",
+  "PROJECT_EVENT_CANDIDATE",
+  "FEATURE_CANDIDATE",
+  "BLOCKED",
+  "REQUIRES_REVIEW"
+ ],
+ "records": 11301,
+ "state_counts": {
+  "REQUIRES_REVIEW": 2595,
+  "SOURCE_OBSERVATION": 8627,
+  "BLOCKED": 79
+ },
+ "training_eligible": 0,
+ "training_eligible_note": "No record reaches TRAINING_ELIGIBLE. It needs the whole authoritative gate, and the label mapping plus four governance conditions refuse.",
+ "governance_gates": {
+  "HUMAN_ANNOTATED": "BLOCKED",
+  "DEFINITIONS_APPROVED": "BLOCKED",
+  "DOMAIN_QUESTIONS_RESOLVED": "BLOCKED",
+  "INTER_RATER_POLICY_APPROVED": "BLOCKED",
+  "GROUND_TRUTH_APPROVED": "BLOCKED",
+  "FEATURE_SCHEMA_COMPATIBLE": "PASS",
+  "FEATURE_VECTOR_IMMUTABLE": "NOT_CHECKED",
+  "PROVENANCE_COMPLETE": "NOT_CHECKED",
+  "SPLIT_ISOLATION_VERIFIED": "PASS",
+  "EVALUATION_POLICY_APPROVED": "BLOCKED"
+ },
+ "defence": {
+  "state": "NOT_ESTABLISHED",
+  "count": null,
+  "why": "A block is a specific reply - a short, soft return of a smash, usually played in front of the body toward the net. DEFENCE, as this project declares it, has no approved definition yet, so there is nothing for `block` to be equal to. Mapping the two would not be a translation; it would be an act of definition, performed by a script, for the one class in the taxonomy that has no evidence behind it."
+ },
+ "immutability": {
+  "service_version": "bfmd_dataset_service/1",
+  "records": 11301,
+  "mismatches": [],
+  "mismatch_count": 0,
+  "immutable": true,
+  "rule": "provenance_fingerprint = digest of (source, event, feature) fingerprints. Changing any input changes it."
+ },
+ "determinism": {
+  "service_version": "bfmd_dataset_service/1",
+  "records_compared": 11301,
+  "fields_compared": [
+   "source_fingerprint",
+   "event_fingerprint",
+   "feature_fingerprint",
+   "provenance_fingerprint",
+   "source_shot_id",
+   "project_contact_event_id"
+  ],
+  "mismatches": [],
+  "mismatch_count": 0,
+  "deterministic": true,
+  "DETERMINISM_FAILURE": false,
+  "scope": "this phase's joins and fingerprints over completed pipeline output; it does not re-run the pipeline"
+ },
+ "rows": [
+  {
+   "record_state": "BLOCKED",
+   "source_dataset": "BFMD",
+   "dataset_version": "c7c7e8e4c815085dda42746f16e07f1172503312",
+   "source_match_id": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "source_rally_grouping_key": "g1:r6",
+   "source_shot_id": "bfmd_8fa8bae7d426914b",
+   "source_hit_frame": 15298,
+   "source_label": "net_shot",
+   "source_file": "annotations/hit_inferred/PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F.json",
+   "source_record_id": 60,
+   "project_contact_event_id": "ce_57462f7db30c06fb",
+   "project_contact_frame": 15298,
+   "contact_match_status": "EXACT_MATCH",
+   "base_feature_count": 14,
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "classification_label": null,
+   "mapping_status": "NOT_AUTHORISED",
+   "training_eligible": false,
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "source_fingerprint": "21432dad02da9b67",
+   "event_fingerprint": "ee2939605bd39bb7",
+   "feature_fingerprint": "1f5df156d809bb78",
+   "provenance_fingerprint": "eb0200eed1dacc0e"
+  },
+  {
+   "record_state": "BLOCKED",
+   "source_dataset": "BFMD",
+   "dataset_version": "c7c7e8e4c815085dda42746f16e07f1172503312",
+   "source_match_id": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "source_rally_grouping_key": "g1:r6",
+   "source_shot_id": "bfmd_595e08e31d7114a2",
+   "source_hit_frame": 15325,
+   "source_label": "net_shot",
+   "source_file": "annotations/hit_inferred/PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F.json",
+   "source_record_id": 61,
+   "project_contact_event_id": "ce_879cc2c73f63866d",
+   "project_contact_frame": 15323,
+   "contact_match_status": "WITHIN_ALLOWED_WINDOW",
+   "base_feature_count": 19,
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "classification_label": null,
+   "mapping_status": "NOT_AUTHORISED",
+   "training_eligible": false,
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "source_fingerprint": "2333ff07c07daa9f",
+   "event_fingerprint": "4dc5e15793dc437c",
+   "feature_fingerprint": "7c2ee8b1397fc51d",
+   "provenance_fingerprint": "48b9b06accc3b502"
+  },
+  {
+   "record_state": "BLOCKED",
+   "source_dataset": "BFMD",
+   "dataset_version": "c7c7e8e4c815085dda42746f16e07f1172503312",
+   "source_match_id": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+   "source_rally_grouping_key": "g1:r6",
+   "source_shot_id": "bfmd_9db952836cebc108",
+   "source_hit_frame": 15838,
+   "source_label": "net_shot",
+   "source_file": "annotations/hit_inferred/VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF.json",
+   "source_record_id": 43,
+   "project_contact_event_id": "ce_3c767890f5806b1e",
+   "project_contact_frame": 15837,
+   "contact_match_status": "WITHIN_ALLOWED_WINDOW",
+   "base_feature_count": 19,
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "classification_label": null,
+   "mapping_status": "NOT_AUTHORISED",
+   "training_eligible": false,
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "source_fingerprint": "8c278fb60eae4b8b",
+   "event_fingerprint": "651a7cea14d0ff4d",
+   "feature_fingerprint": "924c4d8b13e99dc8",
+   "provenance_fingerprint": "bbc220b01e3820f9"
+  }
+ ],
+ "rows_with_features": 3
+}

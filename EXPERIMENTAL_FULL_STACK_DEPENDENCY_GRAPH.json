@@ -1,0 +1,145 @@
+{
+  "schema_version": "experimental_full_stack/1",
+  "execution_order": [
+    "perception",
+    "contact_detection",
+    "contact_event_segmentation",
+    "player_racket_attribution",
+    "contact_event_attribution",
+    "shot_feature_extraction",
+    "shot_classification",
+    "rally_segmentation",
+    "player_performance_analytics",
+    "match_analytics"
+  ],
+  "downstream_layers": [
+    "contact_detection",
+    "contact_event_segmentation",
+    "player_racket_attribution",
+    "contact_event_attribution",
+    "shot_feature_extraction",
+    "shot_classification",
+    "rally_segmentation",
+    "player_performance_analytics",
+    "match_analytics"
+  ],
+  "edges": [
+    {
+      "layer": "perception",
+      "depends_on": []
+    },
+    {
+      "layer": "contact_detection",
+      "depends_on": [
+        "perception"
+      ]
+    },
+    {
+      "layer": "contact_event_segmentation",
+      "depends_on": [
+        "contact_detection"
+      ]
+    },
+    {
+      "layer": "player_racket_attribution",
+      "depends_on": [
+        "perception"
+      ]
+    },
+    {
+      "layer": "contact_event_attribution",
+      "depends_on": [
+        "contact_event_segmentation",
+        "player_racket_attribution"
+      ]
+    },
+    {
+      "layer": "shot_feature_extraction",
+      "depends_on": [
+        "contact_event_segmentation",
+        "contact_event_attribution"
+      ]
+    },
+    {
+      "layer": "shot_classification",
+      "depends_on": [
+        "shot_feature_extraction"
+      ]
+    },
+    {
+      "layer": "rally_segmentation",
+      "depends_on": [
+        "perception"
+      ]
+    },
+    {
+      "layer": "player_performance_analytics",
+      "depends_on": [
+        "perception"
+      ]
+    },
+    {
+      "layer": "match_analytics",
+      "depends_on": [
+        "rally_segmentation",
+        "player_performance_analytics"
+      ]
+    }
+  ],
+  "validation": {
+    "order": [
+      "perception",
+      "contact_detection",
+      "contact_event_segmentation",
+      "player_racket_attribution",
+      "contact_event_attribution",
+      "shot_feature_extraction",
+      "shot_classification",
+      "rally_segmentation",
+      "player_performance_analytics",
+      "match_analytics"
+    ],
+    "is_dag": true,
+    "topologically_sorted": true,
+    "enabled": {
+      "perception": true,
+      "contact_detection": true,
+      "contact_event_segmentation": true,
+      "player_racket_attribution": true,
+      "contact_event_attribution": true,
+      "shot_feature_extraction": true,
+      "shot_classification": true,
+      "rally_segmentation": true,
+      "player_performance_analytics": true,
+      "match_analytics": true
+    },
+    "degraded_layers": {},
+    "rule": "a layer with a disabled dependency still runs and propagates UNAVAILABLE. It never infers the missing evidence."
+  },
+  "layer_output_status": {
+    "perception": "MEASURED",
+    "contact_detection": "NOT_VALIDATED",
+    "contact_event_segmentation": "NOT_VALIDATED",
+    "player_racket_attribution": "NOT_VALIDATED",
+    "contact_event_attribution": "NOT_VALIDATED",
+    "shot_feature_extraction": "MEASURED",
+    "shot_classification": "NOT_VALIDATED",
+    "rally_segmentation": "NOT_VALIDATED",
+    "player_performance_analytics": "MEASURED",
+    "match_analytics": "NOT_VALIDATED"
+  },
+  "layer_semantic_status": {
+    "perception": "MEASURED",
+    "contact_detection": "NOT_VALIDATED",
+    "contact_event_segmentation": "NOT_VALIDATED",
+    "player_racket_attribution": "NOT_VALIDATED",
+    "contact_event_attribution": "NOT_VALIDATED",
+    "shot_feature_extraction": "NOT_VALIDATED",
+    "shot_classification": "NOT_VALIDATED",
+    "rally_segmentation": "NOT_VALIDATED",
+    "player_performance_analytics": "NOT_VALIDATED",
+    "match_analytics": "NOT_VALIDATED"
+  },
+  "status_note": "`output_status` says whether the layer's arithmetic ran on real inputs. `semantic_status` says whether the result means anything about badminton. Shot feature extraction is MEASURED and NOT_VALIDATED at the same time, and collapsing the two is how a full-stack run starts sounding validated.",
+  "degradation_rule": "a layer whose dependency is disabled still RUNS and propagates UNAVAILABLE. It never infers the missing evidence, and refusing to run would hide the difference between 'we looked and found nothing' and 'we could not look'."
+}

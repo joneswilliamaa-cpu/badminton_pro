@@ -1,0 +1,54 @@
+{
+ "service_version": "bfmd_freeze_audit/1",
+ "measurement_scope": "SAMPLE_MEASUREMENT",
+ "small_sample": false,
+ "small_sample_threshold": 100,
+ "SOURCE_SHOTS": 11082,
+ "PROJECT_CONTACT_EXACT": 427,
+ "PROJECT_CONTACT_WITHIN_WINDOW": 3731,
+ "PROJECT_CONTACT_AMBIGUOUS": 2355,
+ "TEMPORAL_MISMATCH": 1915,
+ "NO_NEARBY_PROJECT_EVENT": 74,
+ "correspondence": 0.3752,
+ "production_window_frames": 15,
+ "diagnostic_window_frames": 90,
+ "diagnostic_cannot_create_a_match": "The wider span only decides what is reported as nearby. Nothing beyond the production window is counted as a correspondence.",
+ "temporal": {
+  "service_version": "bfmd_contact_recall_audit/1",
+  "distribution_abs_frames": {
+   "6-10": 595,
+   ">30": 1325,
+   "16-30": 2130,
+   "11-15": 805,
+   "2": 1697,
+   "3": 545,
+   "1": 2748,
+   "0": 696,
+   "4": 227,
+   "5": 155,
+   "none": 159
+  },
+  "median_abs": 3,
+  "mean_abs": 12.366,
+  "p90_abs": 34,
+  "max_abs": 90,
+  "signed_median": -1,
+  "signed_mean": -0.281,
+  "side_counts": {
+   "BOTH": 8583,
+   "BEFORE": 1386,
+   "AFTER": 954,
+   "NONE": 159
+  },
+  "systematic_offset": {
+   "verdict": "NO_SYSTEMATIC_OFFSET_DETECTED",
+   "n": 10923,
+   "signed_mean": -0.281,
+   "signed_median": -1,
+   "threshold": "abs(mean) > 3 and abs(median) > 3 frames",
+   "not_corrected": "No frame is shifted on this evidence. A consistent offset may be a synchronisation difference or a definitional one - where a corpus marks the moment of contact versus where a detector's support peaks - and telling those apart needs independent validation this audit does not have."
+  },
+  "production_window_unchanged": 15
+ },
+ "generated_at": "2026-09-13T18:43:00.951726+00:00"
+}

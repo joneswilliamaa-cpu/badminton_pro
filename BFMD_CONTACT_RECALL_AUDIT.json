@@ -1,0 +1,373 @@
+{
+ "service_version": "bfmd_contact_recall_audit/1",
+ "is_a_sample_measurement": true,
+ "sample_note": "Counts describe the rallies processed at audit time and are not projected onto the rest of the corpus.",
+ "duplicate_event_audit": {
+  "service_version": "bfmd_contact_recall_audit/1",
+  "per_match": [
+   {
+    "match_id": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+    "events": 14,
+    "distinct_peak_frames": 14,
+    "frames_with_more_than_one_event": 0,
+    "worst_multiplicity": 1
+   }
+  ],
+  "frames_with_duplicates": 0,
+  "clean": true,
+  "why_this_is_checked": "Rally outputs once collided on a shared session id, so every rally of a match overwrote the previous one and the corpus read as N copies of one rally. The first recall measurement was computed from that and was wrong by an order of magnitude."
+ },
+ "shots": 22,
+ "category_counts": {
+  "MATCHED": 10,
+  "PROJECT_EVENT_AMBIGUOUS": 5,
+  "TEMPORAL_MISMATCH": 5,
+  "NO_NEARBY_PROJECT_EVENT": 2
+ },
+ "production_status_counts": {
+  "WITHIN_ALLOWED_WINDOW": 8,
+  "AMBIGUOUS": 5,
+  "UNMATCHED": 7,
+  "EXACT_MATCH": 2
+ },
+ "temporal": {
+  "service_version": "bfmd_contact_recall_audit/1",
+  "distribution_abs_frames": {
+   "2": 2,
+   "11-15": 2,
+   "4": 3,
+   "0": 3,
+   "1": 3,
+   "16-30": 3,
+   "6-10": 1,
+   "3": 1,
+   ">30": 2,
+   "none": 2
+  },
+  "median_abs": 4.0,
+  "mean_abs": 13.5,
+  "p90_abs": 29,
+  "max_abs": 87,
+  "signed_median": -1.0,
+  "signed_mean": -4.7,
+  "side_counts": {
+   "BOTH": 14,
+   "BEFORE": 5,
+   "AFTER": 1,
+   "NONE": 2
+  },
+  "systematic_offset": {
+   "verdict": "NO_SYSTEMATIC_OFFSET_DETECTED",
+   "n": 20,
+   "signed_mean": -4.7,
+   "signed_median": -1.0,
+   "threshold": "abs(mean) > 3 and abs(median) > 3 frames",
+   "not_corrected": "No frame is shifted on this evidence. A consistent offset may be a synchronisation difference or a definitional one - where a corpus marks the moment of contact versus where a detector's support peaks - and telling those apart needs independent validation this audit does not have."
+  },
+  "production_window_unchanged": 15
+ },
+ "classes": {
+  "service_version": "bfmd_contact_recall_audit/1",
+  "rows": [
+   {
+    "CLASS": "clear",
+    "BFMD_SHOTS": 3,
+    "PROJECT_CANDIDATES_NEARBY": 3,
+    "MATCHED": 1,
+    "AMBIGUOUS": 0,
+    "REJECTED": 0,
+    "UNMATCHED": 2
+   },
+   {
+    "CLASS": "drop",
+    "BFMD_SHOTS": 2,
+    "PROJECT_CANDIDATES_NEARBY": 2,
+    "MATCHED": 0,
+    "AMBIGUOUS": 0,
+    "REJECTED": 0,
+    "UNMATCHED": 2
+   },
+   {
+    "CLASS": "smash",
+    "BFMD_SHOTS": 1,
+    "PROJECT_CANDIDATES_NEARBY": 0,
+    "MATCHED": 0,
+    "AMBIGUOUS": 0,
+    "REJECTED": 0,
+    "UNMATCHED": 1
+   },
+   {
+    "CLASS": "drive",
+    "BFMD_SHOTS": 0,
+    "PROJECT_CANDIDATES_NEARBY": 0,
+    "MATCHED": 0,
+    "AMBIGUOUS": 0,
+    "REJECTED": 0,
+    "UNMATCHED": 0
+   },
+   {
+    "CLASS": "lift",
+    "BFMD_SHOTS": 4,
+    "PROJECT_CANDIDATES_NEARBY": 3,
+    "MATCHED": 3,
+    "AMBIGUOUS": 1,
+    "REJECTED": 0,
+    "UNMATCHED": 0
+   },
+   {
+    "CLASS": "net_shot",
+    "BFMD_SHOTS": 6,
+    "PROJECT_CANDIDATES_NEARBY": 3,
+    "MATCHED": 3,
+    "AMBIGUOUS": 3,
+    "REJECTED": 0,
+    "UNMATCHED": 0
+   }
+  ],
+  "block": {
+   "CLASS": "block",
+   "BFMD_SHOTS": 1,
+   "mapped_to_defence": false
+  },
+  "defence": "NOT_ESTABLISHED",
+  "defence_note": "A block is a specific reply - a short, soft return of a smash, usually played in front of the body toward the net. DEFENCE, as this project declares it, has no approved definition yet, so there is nothing for `block` to be equal to. Mapping the two would not be a translation; it would be an act of definition, performed by a script, for the one class in the taxonomy that has no evidence behind it."
+ },
+ "rallies": {
+  "service_version": "bfmd_contact_recall_audit/1",
+  "rows": [
+   {
+    "match_id": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+    "rally_key": "game1_r000_11937_12033",
+    "BFMD_SHOTS": 3,
+    "PROJECT_CONTACT_EVENTS": 2,
+    "MATCHED": 1,
+    "AMBIGUOUS": 2,
+    "UNMATCHED": 0,
+    "MATCH_RATE": 0.3333
+   },
+   {
+    "match_id": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+    "rally_key": "game1_r001_12334_12729",
+    "BFMD_SHOTS": 12,
+    "PROJECT_CONTACT_EVENTS": 11,
+    "MATCHED": 7,
+    "AMBIGUOUS": 3,
+    "UNMATCHED": 2,
+    "MATCH_RATE": 0.5833
+   },
+   {
+    "match_id": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+    "rally_key": "game1_r002_13062_13271",
+    "BFMD_SHOTS": 5,
+    "PROJECT_CONTACT_EVENTS": 1,
+    "MATCHED": 2,
+    "AMBIGUOUS": 0,
+    "UNMATCHED": 3,
+    "MATCH_RATE": 0.4
+   },
+   {
+    "match_id": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+    "rally_key": "game1_r003_13654_13748",
+    "BFMD_SHOTS": 2,
+    "PROJECT_CONTACT_EVENTS": 0,
+    "MATCHED": 0,
+    "AMBIGUOUS": 0,
+    "UNMATCHED": 2,
+    "MATCH_RATE": 0.0
+   }
+  ],
+  "this_is_contact_correspondence_not_accuracy": "MATCH_RATE is how often a BFMD annotation and a project contact candidate refer to the same moment. It says nothing about whether either is correct, and it is not a classifier score."
+ },
+ "matches": {
+  "service_version": "bfmd_contact_recall_audit/1",
+  "rows": [
+   {
+    "match_id": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+    "BFMD_SHOTS": 22,
+    "PROJECT_CONTACT_EVENTS": 14,
+    "MATCHED": 10,
+    "AMBIGUOUS": 5,
+    "UNMATCHED": 7,
+    "CONTACT_CORRESPONDENCE_RATE": 0.4545
+   }
+  ],
+  "no_extrapolation": "These rates describe the rallies actually processed in these matches. They are not projected onto unprocessed rallies or unprocessed matches."
+ },
+ "matched_examples": {
+  "service_version": "bfmd_contact_recall_audit/1",
+  "matched_count": 10,
+  "rows": [
+   {
+    "BFMD_LABEL": "serve",
+    "BFMD_FRAME": 11955,
+    "PROJECT_EVENT_FRAME": 11953,
+    "FRAME_DELTA": -2,
+    "PROJECT_CONTACT_STATUS": "CONTACT_EVENT_CANDIDATE",
+    "PLAYER": "UNAVAILABLE",
+    "FEATURE_COMPLETENESS": 14,
+    "match_id": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF"
+   },
+   {
+    "BFMD_LABEL": "net_shot",
+    "BFMD_FRAME": 12393,
+    "PROJECT_EVENT_FRAME": 12392,
+    "FRAME_DELTA": -1,
+    "PROJECT_CONTACT_STATUS": "CONTACT_EVENT_CANDIDATE",
+    "PLAYER": "ATTRIBUTED",
+    "FEATURE_COMPLETENESS": 19,
+    "match_id": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF"
+   },
+   {
+    "BFMD_LABEL": "lift",
+    "BFMD_FRAME": 12472,
+    "PROJECT_EVENT_FRAME": 12472,
+    "FRAME_DELTA": 0,
+    "PROJECT_CONTACT_STATUS": "CONTACT_EVENT_CANDIDATE",
+    "PLAYER": "ATTRIBUTED",
+    "FEATURE_COMPLETENESS": 19,
+    "match_id": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF"
+   },
+   {
+    "BFMD_LABEL": "clear",
+    "BFMD_FRAME": 12514,
+    "PROJECT_EVENT_FRAME": 12514,
+    "FRAME_DELTA": 0,
+    "PROJECT_CONTACT_STATUS": "CONTACT_EVENT_CANDIDATE",
+    "PLAYER": "AMBIGUOUS",
+    "FEATURE_COMPLETENESS": 14,
+    "match_id": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF"
+   },
+   {
+    "BFMD_LABEL": "press",
+    "BFMD_FRAME": 12532,
+    "PROJECT_EVENT_FRAME": 12536,
+    "FRAME_DELTA": 4,
+    "PROJECT_CONTACT_STATUS": "CONTACT_EVENT_CANDIDATE",
+    "PLAYER": "ATTRIBUTED",
+    "FEATURE_COMPLETENESS": 19,
+    "match_id": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF"
+   },
+   {
+    "BFMD_LABEL": "lift",
+    "BFMD_FRAME": 12542,
+    "PROJECT_EVENT_FRAME": 12536,
+    "FRAME_DELTA": -6,
+    "PROJECT_CONTACT_STATUS": "CONTACT_EVENT_CANDIDATE",
+    "PLAYER": "ATTRIBUTED",
+    "FEATURE_COMPLETENESS": 19,
+    "match_id": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF"
+   },
+   {
+    "BFMD_LABEL": "net_shot",
+    "BFMD_FRAME": 12615,
+    "PROJECT_EVENT_FRAME": 12614,
+    "FRAME_DELTA": -1,
+    "PROJECT_CONTACT_STATUS": "CONTACT_EVENT_CANDIDATE",
+    "PLAYER": "AMBIGUOUS",
+    "FEATURE_COMPLETENESS": 14,
+    "match_id": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF"
+   },
+   {
+    "BFMD_LABEL": "lift",
+    "BFMD_FRAME": 12646,
+    "PROJECT_EVENT_FRAME": 12644,
+    "FRAME_DELTA": -2,
+    "PROJECT_CONTACT_STATUS": "CONTACT_EVENT_CANDIDATE",
+    "PLAYER": "ATTRIBUTED",
+    "FEATURE_COMPLETENESS": 19,
+    "match_id": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF"
+   },
+   {
+    "BFMD_LABEL": "serve",
+    "BFMD_FRAME": 13078,
+    "PROJECT_EVENT_FRAME": 13092,
+    "FRAME_DELTA": 14,
+    "PROJECT_CONTACT_STATUS": "CONTACT_EVENT_CANDIDATE",
+    "PLAYER": "UNAVAILABLE",
+    "FEATURE_COMPLETENESS": 14,
+    "match_id": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF"
+   },
+   {
+    "BFMD_LABEL": "net_shot",
+    "BFMD_FRAME": 13095,
+    "PROJECT_EVENT_FRAME": 13092,
+    "FRAME_DELTA": -3,
+    "PROJECT_CONTACT_STATUS": "CONTACT_EVENT_CANDIDATE",
+    "PLAYER": "UNAVAILABLE",
+    "FEATURE_COMPLETENESS": 14,
+    "match_id": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF"
+   }
+  ],
+  "label_distribution_matched": {
+   "serve": 2,
+   "net_shot": 3,
+   "lift": 3,
+   "clear": 1,
+   "press": 1
+  },
+  "label_distribution_all": {
+   "serve": 3,
+   "net_shot": 6,
+   "lift": 4,
+   "drop": 2,
+   "clear": 3,
+   "press": 1,
+   "push": 1,
+   "smash": 1,
+   "block": 1
+  },
+  "representative": {
+   "verdict": "SMALL_SAMPLE",
+   "matched_n": 10,
+   "share_difference_by_label": {
+    "serve": 0.0636,
+    "net_shot": 0.0273,
+    "lift": 0.1182,
+    "drop": -0.0909,
+    "clear": -0.0364,
+    "press": 0.0545,
+    "push": -0.0455,
+    "smash": -0.0455,
+    "block": -0.0455
+   },
+   "largest_skew": {
+    "label": "lift",
+    "difference": 0.1182
+   }
+  }
+ },
+ "bottleneck": {
+  "service_version": "bfmd_contact_recall_audit/1",
+  "bfmd_shots_in_processed_windows": 22,
+  "reached_a_project_contact_event": 10,
+  "reached_a_feature_vector": 10,
+  "reached_a_complete_feature_vector": 5,
+  "contact_retention": 0.4545,
+  "feature_retention_given_contact": 1.0,
+  "dominant_bottleneck": {
+   "verdict": "CONTACT_EVENT",
+   "contact_stage_loss": 0.5455,
+   "feature_stage_loss": 0.0,
+   "reading": "Each figure is the share lost AT that stage, not overall. The larger one is where the corpus is actually being spent."
+  }
+ },
+ "production_pipeline_unchanged": true,
+ "future_investigation": [
+  {
+   "id": "FI-1",
+   "question": "Do AMBIGUOUS contact events near BFMD hits become CANDIDATE when a second player track is available? Attribution is UNAVAILABLE on most of them.",
+   "would_require": "an attribution-layer investigation, independent of BFMD"
+  },
+  {
+   "id": "FI-2",
+   "question": "Does the project's contact detector miss contacts that BFMD annotates, or does it decline to grade them? The two have different remedies and this audit cannot separate them without contact ground truth.",
+   "would_require": "human contact annotation on a shared clip"
+  },
+  {
+   "id": "FI-3",
+   "question": "Is a BFMD hit frame the moment of racket contact or the first frame of the shot? A definitional difference would show as a small consistent offset.",
+   "would_require": "the BFMD authors' annotation protocol, or frame-level review"
+  }
+ ],
+ "generated_at": "2026-09-12T01:39:33.508776+00:00"
+}

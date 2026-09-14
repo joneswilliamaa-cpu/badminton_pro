@@ -1,0 +1,67 @@
+{
+ "service_version": "bfmd_contact_recall_audit/1",
+ "rows": [
+  {
+   "CLASS": "clear",
+   "BFMD_SHOTS": 3,
+   "PROJECT_CANDIDATES_NEARBY": 3,
+   "MATCHED": 1,
+   "AMBIGUOUS": 0,
+   "REJECTED": 0,
+   "UNMATCHED": 2
+  },
+  {
+   "CLASS": "drop",
+   "BFMD_SHOTS": 2,
+   "PROJECT_CANDIDATES_NEARBY": 2,
+   "MATCHED": 0,
+   "AMBIGUOUS": 0,
+   "REJECTED": 0,
+   "UNMATCHED": 2
+  },
+  {
+   "CLASS": "smash",
+   "BFMD_SHOTS": 1,
+   "PROJECT_CANDIDATES_NEARBY": 0,
+   "MATCHED": 0,
+   "AMBIGUOUS": 0,
+   "REJECTED": 0,
+   "UNMATCHED": 1
+  },
+  {
+   "CLASS": "drive",
+   "BFMD_SHOTS": 0,
+   "PROJECT_CANDIDATES_NEARBY": 0,
+   "MATCHED": 0,
+   "AMBIGUOUS": 0,
+   "REJECTED": 0,
+   "UNMATCHED": 0
+  },
+  {
+   "CLASS": "lift",
+   "BFMD_SHOTS": 4,
+   "PROJECT_CANDIDATES_NEARBY": 3,
+   "MATCHED": 3,
+   "AMBIGUOUS": 1,
+   "REJECTED": 0,
+   "UNMATCHED": 0
+  },
+  {
+   "CLASS": "net_shot",
+   "BFMD_SHOTS": 6,
+   "PROJECT_CANDIDATES_NEARBY": 3,
+   "MATCHED": 3,
+   "AMBIGUOUS": 3,
+   "REJECTED": 0,
+   "UNMATCHED": 0
+  }
+ ],
+ "block": {
+  "CLASS": "block",
+  "BFMD_SHOTS": 1,
+  "mapped_to_defence": false
+ },
+ "defence": "NOT_ESTABLISHED",
+ "defence_note": "A block is a specific reply - a short, soft return of a smash, usually played in front of the body toward the net. DEFENCE, as this project declares it, has no approved definition yet, so there is nothing for `block` to be equal to. Mapping the two would not be a translation; it would be an act of definition, performed by a script, for the one class in the taxonomy that has no evidence behind it.",
+ "generated_at": "2026-09-12T01:39:33.508776+00:00"
+}

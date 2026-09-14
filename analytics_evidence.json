@@ -1,0 +1,876 @@
+{
+ "schema_version": "analytics_evidence/1",
+ "pipeline_mode": "experimental_full_stack",
+ "video": {
+  "video_id": "EDWIN JOY _ KERALA STATE SENIOR RANKING BADMINTON 2026",
+  "domain_declaration": "BADMINTON",
+  "domain_declaration_provenance": "DECLARED_BY_OPERATOR_NOT_INFERRED"
+ },
+ "system_state": {
+  "experimental": true,
+  "production_claims_allowed": false,
+  "validated": false,
+  "why_not_validated": "every downstream layer in this chain is READY_FOR_MEASUREMENT with accuracy NOT_MEASURED. Executing them end to end demonstrates that the chain runs; it measures nothing about whether the chain is right."
+ },
+ "components": {
+  "contact_detection": {
+   "executed": true,
+   "evidence_status": "NOT_VALIDATED",
+   "semantic_status": "NOT_VALIDATED",
+   "validated": false,
+   "accuracy": "NOT_MEASURED",
+   "stats": {
+    "enabled": true,
+    "state": "CONFIGURED",
+    "mode": "experimental",
+    "action": "observe",
+    "policy_version": "contact_detection/1",
+    "pre_frames": 3,
+    "post_frames": 3,
+    "max_gap_frames": 2,
+    "reset_gap_frames": 30,
+    "proximity_window_frames": 1,
+    "direction_change_threshold": 35.0,
+    "speed_change_threshold": 0.45,
+    "proximity_threshold": 0.08,
+    "dedup_window_frames": 5,
+    "max_group_frames": 64,
+    "use_proximity": true,
+    "use_direction_change": true,
+    "use_speed_change": true,
+    "use_confounder_guard": true,
+    "confounder_containment_min": 0.6,
+    "confounder_max_relative_motion_norm": 0.35,
+    "use_association_evidence": false,
+    "evidence_space": "IMAGE_SPACE",
+    "uses_court_evidence": false,
+    "uses_pose_evidence": false,
+    "unmeasured_parameters": [],
+    "video_id": "EDWIN JOY _ KERALA STATE SENIOR RANKING BADMINTON 2026",
+    "frame_width": 1280,
+    "frame_height": 720,
+    "frames_seen": 480,
+    "frames_with_shuttle": 150,
+    "windows_evaluated": 474,
+    "events_emitted": 7,
+    "groups_dropped_on_reset": 0,
+    "groups_truncated": 0,
+    "frames_unevaluable_at_tail": 3,
+    "typical_latency_frames": 9,
+    "latency_bound_frames": 72,
+    "max_observed_latency_frames": 14,
+    "published_status_counts": {
+     "AMBIGUOUS": 4,
+     "CANDIDATE": 2,
+     "NONE": 473,
+     "REJECTED": 1
+    },
+    "window_status_counts": {
+     "AMBIGUOUS": 6,
+     "CANDIDATE": 6,
+     "NONE": 406,
+     "REJECTED": 56
+    },
+    "observation_state_counts": {
+     "DETECTED": 150,
+     "NO_DETECTION": 330
+    },
+    "terms_enabled": {
+     "confounder_guard": 474,
+     "direction_change": 474,
+     "proximity": 474,
+     "speed_change": 474
+    },
+    "terms_reached": {
+     "confounder_guard": 70,
+     "direction_change": 12,
+     "proximity": 147,
+     "speed_change": 12
+    },
+    "starved_terms": [],
+    "evidence_available": {
+     "proximity": 147,
+     "racket_in_window": 474,
+     "relative_motion": 134,
+     "shuttle_at_event": 150,
+     "trajectory": 126
+    },
+    "buffer_held": 13,
+    "buffer_capacity": 13,
+    "resets": {},
+    "flushed_events": [],
+    "contact_accuracy": "NOT_MEASURED",
+    "contact_accuracy_note": "no contact/hit ground truth exists in this repository, so contact precision and recall are not measured and are not reported"
+   }
+  },
+  "contact_event_segmentation": {
+   "executed": true,
+   "evidence_status": "NOT_VALIDATED",
+   "semantic_status": "NOT_VALIDATED",
+   "validated": false,
+   "accuracy": "NOT_MEASURED",
+   "stats": {
+    "enabled": true,
+    "state": "CONFIGURED",
+    "mode": "experimental",
+    "action": "observe",
+    "policy_version": "contact_event_segmentation/1",
+    "max_gap_frames": 3,
+    "max_gap_seconds": null,
+    "max_event_duration_frames": 20,
+    "min_support_count": 2,
+    "separate_on_racket_change": true,
+    "reset_gap_frames": 30,
+    "max_retained_observations": 64,
+    "max_active_events": 1,
+    "parameter_evidence_class": {
+     "max_gap_frames": "MEASURED_STRUCTURAL",
+     "max_gap_seconds": "MEASURED_STRUCTURAL",
+     "max_event_duration_frames": "MEASURED_STRUCTURAL",
+     "min_support_count": "NOT_CALIBRATED",
+     "separate_on_racket_change": "MEASURED_STRUCTURAL",
+     "reset_gap_frames": "MEASURED_STRUCTURAL",
+     "max_retained_observations": "MEASURED_STRUCTURAL",
+     "max_active_events": "MEASURED_STRUCTURAL"
+    },
+    "unmeasured_parameters": [],
+    "reruns_no_upstream_component": true,
+    "reads_pixels": false,
+    "contact_classification": "NOT_MEASURED",
+    "video_id": "EDWIN JOY _ KERALA STATE SENIOR RANKING BADMINTON 2026",
+    "upstream_policy_version": "contact_detection/1",
+    "frames_seen": 480,
+    "observations_consumed": 474,
+    "observations_refused": 0,
+    "events_emitted": 12,
+    "events_discarded_on_reset": 0,
+    "events_truncated": 0,
+    "max_observations_held": 20,
+    "max_observations_capacity": 64,
+    "max_active_events_held": 1,
+    "max_active_events_capacity": 1,
+    "max_observed_latency_frames": 23,
+    "lifecycle": "NO_ACTIVE_EVENT",
+    "published_status_counts": {
+     "CONTACT_EVENT_AMBIGUOUS": 7,
+     "CONTACT_EVENT_CANDIDATE": 1,
+     "CONTACT_EVENT_REJECTED": 4,
+     "NONE": 468
+    },
+    "observation_status_counts": {
+     "AMBIGUOUS": 6,
+     "CANDIDATE": 6,
+     "NONE": 406,
+     "REJECTED": 56
+    },
+    "lifecycle_counts": {
+     "ACCUMULATING": 56,
+     "CLOSED": 12,
+     "OPEN": 12
+    },
+    "disposition_counts": {
+     "EMITTED": 12
+    },
+    "closure_cause_counts": {
+     "CLOSED_BECAUSE_THE_EVENT_REACHED_THE_MAXIMUM_DURATION": 2,
+     "CLOSED_BECAUSE_THE_FRAME_GAP_EXCEEDED_THE_CONTINUATION_WINDOW": 10
+    },
+    "refusal_counts": {},
+    "resets": {},
+    "flushed_events": [],
+    "contact_event_generation": "MEASURED",
+    "contact_accuracy_note": "this layer segments unlabelled contact CANDIDATES into event CANDIDATES. No shuttle-contact ground truth exists in this repository, so contact precision, recall and timing accuracy are not measured and are not reported."
+   }
+  },
+  "player_racket_attribution": {
+   "executed": true,
+   "evidence_status": "NOT_VALIDATED",
+   "semantic_status": "NOT_VALIDATED",
+   "validated": false,
+   "accuracy": "NOT_MEASURED",
+   "stats": {
+    "enabled": true,
+    "state": "CONFIGURED",
+    "mode": "experimental",
+    "action": "observe",
+    "policy_version": "player_racket_attribution/1",
+    "attribution_threshold": 0.55,
+    "ambiguity_margin": 0.1,
+    "max_gap_player_heights": 1.5,
+    "min_consecutive_support": 2,
+    "tau_player_heights": 0.6,
+    "containment_weight": 0.0,
+    "allow_recovered_players": false,
+    "require_confirmed_track": true,
+    "use_pose_evidence": false,
+    "pose_weight": 0.0,
+    "use_temporal_evidence": false,
+    "temporal_weight": 0.0,
+    "temporal_expiry_frames": 5,
+    "max_retained_profiles": 16,
+    "max_retained_intervals": 64,
+    "use_existing_association_evidence": false,
+    "no_evidence_status": "UNAVAILABLE",
+    "unmeasured_parameters": [],
+    "attribution_accuracy": "NOT_MEASURED",
+    "accuracy_note": "every number here measures MECHANISM BEHAVIOUR. No attribution ground truth exists, so no rate above is evidence that an attributed player is the correct one.",
+    "frames_seen": 480,
+    "frames_evaluated": 480,
+    "player_records_seen": 1659,
+    "player_records_eligible": 1359,
+    "eligible_player_coverage": {
+     "numerator": 1359,
+     "denominator": 1659,
+     "rate": 0.8192
+    },
+    "pairs_scored": 2477,
+    "status_counts": {
+     "ATTRIBUTED": 701,
+     "AMBIGUOUS": 128,
+     "REJECTED": 400,
+     "UNAVAILABLE": 430
+    },
+    "status_rates": {
+     "ATTRIBUTED": {
+      "numerator": 701,
+      "denominator": 1659,
+      "rate": 0.4225
+     },
+     "AMBIGUOUS": {
+      "numerator": 128,
+      "denominator": 1659,
+      "rate": 0.0772
+     },
+     "REJECTED": {
+      "numerator": 400,
+      "denominator": 1659,
+      "rate": 0.2411
+     },
+     "UNAVAILABLE": {
+      "numerator": 430,
+      "denominator": 1659,
+      "rate": 0.2592
+     }
+    },
+    "evidence_provenance_counts": {
+     "NO_EVIDENCE": 91,
+     "SINGLE_FRAME_GEOMETRY": 1229
+    },
+    "multi_candidate_racket_decisions": 797,
+    "ownership_changes": 165,
+    "stale_ownership_events": 41,
+    "one_to_one_violations": 0,
+    "predicted_player_attribution_violations": 0,
+    "intervals_opened": 43,
+    "intervals_closed": 155,
+    "profiles_held": 2,
+    "max_profiles_held": 4,
+    "max_profiles_capacity": 16,
+    "intervals_held": 64,
+    "max_intervals_held": 64,
+    "max_intervals_capacity": 64,
+    "bounded": true
+   }
+  },
+  "contact_event_attribution": {
+   "executed": true,
+   "evidence_status": "NOT_VALIDATED",
+   "semantic_status": "NOT_VALIDATED",
+   "validated": false,
+   "accuracy": "NOT_MEASURED",
+   "stats": {
+    "enabled": true,
+    "state": "CONFIGURED",
+    "mode": "experimental",
+    "action": "observe",
+    "policy_version": "contact_event_attribution/1",
+    "primary_join_frame": "EVENT_PEAK_FRAME",
+    "primary_join_frame_rationale": "The event PEAK is the default because it is the only one of the three that the upstream layer selected on evidence: it is the observation of closest measured approach, and the contact-event schema guarantees the peak is one of the event's own source observation frames. `start_frame` and `end_frame` are artefacts of the upstream pre/post window - they mark where the analysis window opened and closed, not where anything happened - so joining on either would attach a player to a frame chosen by the window size. The peak is the PRIMARY reference, not the only one consulted: every frame in [start, end] is evaluated, and a disagreement across the span is reported rather than resolved by the peak alone.",
+    "min_interval_overlap_frames": 1,
+    "require_attribution_at_primary_join_frame": true,
+    "on_conflicting_span": "AMBIGUOUS",
+    "allow_peak_gap_fill": false,
+    "no_evidence_status": "UNAVAILABLE",
+    "unmeasured_parameters": [],
+    "attribution_accuracy": "NOT_MEASURED",
+    "accuracy_note": "the upstream contact event is itself unvalidated (contact_classification NOT_MEASURED), and no attribution ground truth exists. Nothing here is evidence that an attributed player hit anything.",
+    "frames_seen": 480,
+    "contact_events_seen": 12,
+    "contact_events_usable": 1,
+    "event_coverage": {
+     "numerator": 1,
+     "denominator": 12,
+     "rate": 0.0833
+    },
+    "status_counts": {
+     "ATTRIBUTED": 0,
+     "AMBIGUOUS": 1,
+     "REJECTED": 0,
+     "UNAVAILABLE": 479
+    },
+    "status_rates": {
+     "ATTRIBUTED": {
+      "numerator": 0,
+      "denominator": 480,
+      "rate": 0.0
+     },
+     "AMBIGUOUS": {
+      "numerator": 1,
+      "denominator": 480,
+      "rate": 0.0021
+     },
+     "REJECTED": {
+      "numerator": 0,
+      "denominator": 480,
+      "rate": 0.0
+     },
+     "UNAVAILABLE": {
+      "numerator": 479,
+      "denominator": 480,
+      "rate": 0.9979
+     }
+    },
+    "case_counts": {
+     "A_SINGLE_PLAYER_THROUGHOUT": 0,
+     "B_DIFFERENT_PLAYER_DURING": 0,
+     "C_MISSING_AT_JOIN_FRAME": 0,
+     "D_ONLY_PREDICTED_PLAYER": 0,
+     "E_COMPETITIVE_CANDIDATES": 1,
+     "F_NO_EVENT": 468,
+     "G_EVENT_NOT_USABLE": 11,
+     "H_OUTSIDE_EVERY_INTERVAL": 0,
+     "I_INSUFFICIENT_OVERLAP": 0
+    },
+    "case_table": {
+     "A_SINGLE_PLAYER_THROUGHOUT": "one player is attributed across the whole event span and at the primary join frame -> ATTRIBUTED",
+     "B_DIFFERENT_PLAYER_DURING": "one player before and a different player during the span -> AMBIGUOUS or REJECTED per on_conflicting_span",
+     "C_MISSING_AT_JOIN_FRAME": "no attribution at the primary join frame while valid intervals surround the event -> UNAVAILABLE, or ATTRIBUTED with an explicit gap-fill reason when allow_peak_gap_fill is set",
+     "D_ONLY_PREDICTED_PLAYER": "only predicted player evidence exists -> UNAVAILABLE",
+     "E_COMPETITIVE_CANDIDATES": "two or more eligible players have competitive evidence over the event -> AMBIGUOUS",
+     "F_NO_EVENT": "no contact event candidate on this frame -> UNAVAILABLE",
+     "G_EVENT_NOT_USABLE": "the event status is AMBIGUOUS or REJECTED -> UNAVAILABLE, because the event is not a contact claim to attribute",
+     "H_OUTSIDE_EVERY_INTERVAL": "the event falls outside every valid attribution interval -> REJECTED, because intervals existed and none covers it",
+     "I_INSUFFICIENT_OVERLAP": "an interval covers the join frame but the span overlap is below min_interval_overlap_frames -> REJECTED"
+    },
+    "temporal_join_success": {
+     "numerator": 0,
+     "denominator": 1,
+     "rate": 0.0
+    },
+    "conflicting_attribution_rate": {
+     "numerator": 0,
+     "denominator": 1,
+     "rate": 0.0
+    },
+    "contact_event_attribution_accuracy": "NOT_MEASURED"
+   }
+  },
+  "shot_feature_extraction": {
+   "executed": true,
+   "evidence_status": "MEASURED",
+   "semantic_status": "NOT_VALIDATED",
+   "validated": false,
+   "accuracy": "NOT_MEASURED",
+   "stats": {
+    "policy_version": "shot_feature_extraction/1",
+    "shot_feature_accuracy": "NOT_MEASURED",
+    "accuracy_note": "this layer extracts geometry. Whether the underlying event is a real contact, whether the attributed player is the hitter, and whether these values predict anything are all unmeasured. Every rate below describes EXTRACTOR BEHAVIOUR, not correctness.",
+    "shot_classification_performed": false,
+    "frames_seen": 480,
+    "events_seen": 1,
+    "records_emitted": 480,
+    "status_counts": {
+     "AVAILABLE": 0,
+     "PARTIAL": 1,
+     "UNAVAILABLE": 479
+    },
+    "status_rates": {
+     "AVAILABLE": 0.0,
+     "PARTIAL": 0.0021,
+     "UNAVAILABLE": 0.9979
+    },
+    "top_unavailable_features": {
+     "court_geometry.player_court_x": 1,
+     "court_geometry.player_court_y": 1,
+     "player_geometry.pose_body_extent_x": 1,
+     "player_geometry.pose_body_extent_y": 1,
+     "player_geometry.pose_confidence_mean": 1,
+     "player_geometry.pose_coverage": 1,
+     "player_geometry.pose_visible_keypoints": 1
+    },
+    "extraction_failures": 0,
+    "max_retained_observations": 240,
+    "retained_capacity": 240,
+    "observations_bounded": true,
+    "max_active_events": 1,
+    "active_event_capacity": 8,
+    "events_bounded": true,
+    "restricted_features": [
+     "left_arm_velocity",
+     "right_arm_velocity",
+     "left_wrist_trajectory",
+     "right_wrist_trajectory",
+     "racket_hand",
+     "handedness",
+     "stroke_side"
+    ],
+    "forbidden_shot_labels_emitted": 0
+   }
+  },
+  "shot_classification": {
+   "executed": true,
+   "evidence_status": "NOT_VALIDATED",
+   "semantic_status": "NOT_VALIDATED",
+   "validated": false,
+   "accuracy": "NOT_MEASURED",
+   "stats": {
+    "schema_version": "shot_classification/1",
+    "model_version": "rule_based_experimental/1",
+    "model_state": "READY_FOR_MEASUREMENT",
+    "training_status": "NOT_TRAINED",
+    "taxonomy_version": "shot_taxonomy/1",
+    "label_set_version": "shot_active_labels/1",
+    "active_labels": [
+     "SHOT_CANDIDATE"
+    ],
+    "shot_classification_accuracy": "NOT_MEASURED",
+    "accuracy_note": "no independently labelled shot corpus has been attached to this layer at the granularity it operates on. Every rate below describes LAYER BEHAVIOUR, not correctness.",
+    "calibration_status": "NOT_MEASURED",
+    "events_seen": 12,
+    "records_emitted": 480,
+    "status_counts": {
+     "UNAVAILABLE": 479,
+     "MISSING_FEATURES": 0,
+     "AMBIGUOUS": 0,
+     "REJECTED": 0,
+     "CANDIDATE": 1,
+     "NOT_VALIDATED": 0
+    },
+    "status_rates": {
+     "UNAVAILABLE": 0.9979,
+     "MISSING_FEATURES": 0.0,
+     "AMBIGUOUS": 0.0,
+     "REJECTED": 0.0,
+     "CANDIDATE": 0.0021,
+     "NOT_VALIDATED": 0.0
+    },
+    "unavailable_rate": 0.9979,
+    "ambiguity_rate": 0.0,
+    "coverage_rate": 0.0021,
+    "error_counts": {
+     "ATTRIBUTION_UNCERTAIN": 1,
+     "CONTACT_UNCERTAIN": 12
+    },
+    "label_counts": {
+     "SHOT_CANDIDATE": 1
+    },
+    "classification_failures": 0,
+    "tracked_events": 12,
+    "max_tracked_events": 12,
+    "tracked_capacity": 256,
+    "events_bounded": true,
+    "forbidden_shot_labels_emitted": 0,
+    "shot_statistics_emitted": 0,
+    "player_statistics_modified": 0,
+    "rally_statistics_emitted": 0,
+    "training_labels_generated": 0
+   }
+  },
+  "rally_segmentation": {
+   "executed": true,
+   "evidence_status": "NOT_VALIDATED",
+   "semantic_status": "NOT_VALIDATED",
+   "validated": false,
+   "accuracy": "NOT_MEASURED",
+   "stats": {
+    "policy_version": "rally_segmentation/1",
+    "schema_version": "rally/1",
+    "evidence_mode": "OBSERVATIONAL",
+    "rally_boundary_accuracy": "NOT_MEASURED",
+    "accuracy_note": "no rally ground truth exists anywhere in this repository. Every number below describes SEGMENTER BEHAVIOUR - how often it opened, closed and hesitated - and none of them says whether a boundary is in the right place.",
+    "frames_seen": 480,
+    "records_emitted": 480,
+    "rallies_opened": 3,
+    "rallies_closed": 3,
+    "open_at_end": false,
+    "unique_rally_ids_issued": 3,
+    "tracked_rally_ids": 3,
+    "tracked_rally_id_capacity": 4096,
+    "rally_ids_bounded": true,
+    "rally_ids_reused": 0,
+    "lifecycle_state_counts": {
+     "NO_RALLY": 72,
+     "RALLY_CANDIDATE": 35,
+     "RALLY_ACTIVE": 115,
+     "RALLY_AMBIGUOUS": 256,
+     "RALLY_ENDED": 2,
+     "RALLY_UNAVAILABLE": 0
+    },
+    "transition_counts": {
+     "NO_RALLY->NO_RALLY": 72,
+     "NO_RALLY->RALLY_CANDIDATE": 3,
+     "RALLY_ACTIVE->RALLY_ACTIVE": 95,
+     "RALLY_ACTIVE->RALLY_AMBIGUOUS": 20,
+     "RALLY_AMBIGUOUS->RALLY_ACTIVE": 18,
+     "RALLY_AMBIGUOUS->RALLY_AMBIGUOUS": 229,
+     "RALLY_AMBIGUOUS->RALLY_CANDIDATE": 6,
+     "RALLY_AMBIGUOUS->RALLY_ENDED": 2,
+     "RALLY_CANDIDATE->RALLY_ACTIVE": 2,
+     "RALLY_CANDIDATE->RALLY_AMBIGUOUS": 7,
+     "RALLY_CANDIDATE->RALLY_CANDIDATE": 26,
+     "RALLY_ENDED->NO_RALLY": 2
+    },
+    "out_of_order_frames": 0,
+    "duplicate_frames": 0,
+    "non_finite_inputs": 0,
+    "segmentation_failures": 0,
+    "max_retained_observations": 196,
+    "retained_capacity": 300,
+    "observations_bounded": true,
+    "closed_history_size": 3,
+    "closed_history_capacity": 64,
+    "closed_history_bounded": true,
+    "max_retained_transitions": 64,
+    "open_transitions": 0,
+    "transitions_bounded": true,
+    "points_emitted": 0,
+    "winners_emitted": 0,
+    "scores_emitted": 0,
+    "player_shot_counts_emitted": 0,
+    "validated_rallies_emitted": 0
+   }
+  },
+  "player_performance_analytics": {
+   "executed": true,
+   "evidence_status": "MEASURED",
+   "semantic_status": "NOT_VALIDATED",
+   "validated": false,
+   "accuracy": "NOT_MEASURED",
+   "stats": {
+    "policy_version": "player_performance_analytics/1",
+    "schema_version": "player_performance/1",
+    "metric_correctness": "NOT_MEASURED",
+    "accuracy_note": "no metric in this layer has been validated against ground truth. There is no annotated distance, no annotated speed and no annotated court position in this repository, so every number below describes what the layer COMPUTED, not whether it is right.",
+    "domain_status": "BADMINTON_DECLARED",
+    "badminton_semantics_permitted": true,
+    "frames_seen": 480,
+    "records_emitted": 480,
+    "player_observations": 1659,
+    "tracked_players": 5,
+    "tracked_player_capacity": 256,
+    "players_bounded": true,
+    "evicted_players": 0,
+    "players_evicted_note": "an eviction means the analytics set no longer covers the whole video. It is counted rather than silent so a churn workload cannot quietly truncate the report.",
+    "tracks_spanning_camera_cut": 0,
+    "predicted_only_tracks": 0,
+    "out_of_order_frames": 0,
+    "duplicate_frames": 0,
+    "duplicate_tracks": 0,
+    "degenerate_boxes": 0,
+    "non_finite_inputs": 0,
+    "analytics_failures": 0,
+    "scope_violations": 0,
+    "finalize_calls": 0,
+    "source_frame_rate": 60.0,
+    "global_player_ids_emitted": 0,
+    "validated_metrics_emitted": 0,
+    "shot_counts_emitted": 0,
+    "hit_counts_emitted": 0,
+    "points_emitted": 0,
+    "winners_emitted": 0,
+    "skill_ratings_emitted": 0,
+    "player_rankings_emitted": 0
+   }
+  },
+  "match_analytics": {
+   "executed": true,
+   "evidence_status": "NOT_VALIDATED",
+   "semantic_status": "NOT_VALIDATED",
+   "validated": false,
+   "accuracy": "NOT_MEASURED",
+   "stats": {
+    "policy_version": "match_analytics/1",
+    "schema_version": "match_analytics/1",
+    "MATCH_ANALYTICS_ACCURACY": "NOT_MEASURED",
+    "accuracy_note": "no independently annotated match-level ground truth exists. Every number below describes what this layer AGGREGATED, not whether it is right.",
+    "domain_status": "BADMINTON",
+    "badminton_semantics_permitted": true,
+    "frames_seen": 480,
+    "frames_accumulated": 480,
+    "records_emitted": 480,
+    "tracked_players": 5,
+    "tracked_player_capacity": 512,
+    "players_bounded": true,
+    "evicted_tracks": 0,
+    "tracked_rally_candidates": 3,
+    "tracked_rally_capacity": 1024,
+    "rallies_bounded": true,
+    "evicted_rallies": 0,
+    "closed_rally_candidates": 2,
+    "retained_rally_durations": 2,
+    "rally_durations_dropped": 0,
+    "duplicate_rally_ids": 0,
+    "overlapping_rally_candidates": 0,
+    "frame_gaps": 0,
+    "timestamp_regressions": 0,
+    "out_of_order_frames": 0,
+    "duplicate_frames": 0,
+    "duplicate_tracks": 0,
+    "degenerate_boxes": 0,
+    "non_finite_inputs": 0,
+    "missing_timestamps": 0,
+    "malformed_upstream_statuses": 0,
+    "analytics_failures": 0,
+    "scope_violations": 0,
+    "finalize_calls": 0,
+    "scores_emitted": 0,
+    "winners_emitted": 0,
+    "points_emitted": 0,
+    "player_contact_counts_emitted": 0,
+    "shot_distributions_emitted": 0,
+    "tactical_claims_emitted": 0,
+    "quality_scores_emitted": 0,
+    "cross_video_comparisons_emitted": 0,
+    "validated_metrics_emitted": 0
+   }
+  }
+ },
+ "players": [
+  {
+   "analytics_player_id": "EDWIN JOY _ KERALA STATE SENIOR RANKING BADMINTON 2026:track_1",
+   "evidence_status": "MEASURED",
+   "semantic_status": "NOT_VALIDATED",
+   "validated": false
+  },
+  {
+   "analytics_player_id": "EDWIN JOY _ KERALA STATE SENIOR RANKING BADMINTON 2026:track_2",
+   "evidence_status": "MEASURED",
+   "semantic_status": "NOT_VALIDATED",
+   "validated": false
+  },
+  {
+   "analytics_player_id": "EDWIN JOY _ KERALA STATE SENIOR RANKING BADMINTON 2026:track_3",
+   "evidence_status": "MEASURED",
+   "semantic_status": "NOT_VALIDATED",
+   "validated": false
+  },
+  {
+   "analytics_player_id": "EDWIN JOY _ KERALA STATE SENIOR RANKING BADMINTON 2026:track_5",
+   "evidence_status": "MEASURED",
+   "semantic_status": "NOT_VALIDATED",
+   "validated": false
+  },
+  {
+   "analytics_player_id": "EDWIN JOY _ KERALA STATE SENIOR RANKING BADMINTON 2026:track_7",
+   "evidence_status": "MEASURED",
+   "semantic_status": "NOT_VALIDATED",
+   "validated": false
+  }
+ ],
+ "rallies": [
+  {
+   "rally_id": "rally_000001_752c326f6d62",
+   "evidence_status": "NOT_VALIDATED",
+   "validated": false
+  },
+  {
+   "rally_id": "rally_000002_92515eb51858",
+   "evidence_status": "NOT_VALIDATED",
+   "validated": false
+  },
+  {
+   "rally_id": "rally_000003_0305df48c864",
+   "evidence_status": "NOT_VALIDATED",
+   "validated": false
+  }
+ ],
+ "counts": {
+  "frames": 480,
+  "experimental_records": {
+   "contact_candidate": 480,
+   "contact_event": 480,
+   "contact_event_attribution": 480,
+   "match_analytics": 480,
+   "player_performance_analytics": 480,
+   "rally": 480,
+   "shot_classification": 480,
+   "shot_features": 480
+  },
+  "distinct_rally_candidates": 3,
+  "player_records": 5
+ },
+ "evidence_summary": {
+  "status_distribution": {
+   "MEASURED": 2,
+   "NOT_VALIDATED": 7
+  },
+  "layers_run": [
+   "contact_detection",
+   "contact_event_attribution",
+   "contact_event_segmentation",
+   "match_analytics",
+   "player_performance_analytics",
+   "player_racket_attribution",
+   "rally_segmentation",
+   "shot_classification",
+   "shot_feature_extraction"
+  ],
+  "layers_validated": [],
+  "validated_claims_emitted": 0,
+  "ground_truth_available": false,
+  "accuracy": "NOT_MEASURED"
+ },
+ "provenance": {
+  "config_digest": "9af77b44cc4a77e6",
+  "checkpoint_hashes": {
+   "racket.weights": {
+    "sha256_32": "94ce5838f36a5d5a5cef4e7332ff3f10",
+    "size": 135866643
+   },
+   "shuttle.weights": {
+    "sha256_32": "f26ba4eb87d5a1f44728396a0f324e3c",
+    "size": 134093907
+   },
+   "detector.weights": {
+    "sha256_32": "3da646f94f979b8d10a4881f8c55fec6",
+    "size": 131611795
+   },
+   "court.checkpoint": {
+    "sha256_32": "13b1db3f245423f20001b1f2ab55e4ac",
+    "size": 56948651
+   }
+  },
+  "model_versions": {
+   "pipeline": "unified_pipeline/1",
+   "experimental_stack": "experimental_full_stack/1"
+  },
+  "declared_parameters": {
+   "contact_detection": {
+    "enabled": true,
+    "mode": "experimental",
+    "action": "observe",
+    "proximity": {
+     "threshold": 0.08
+    },
+    "temporal": {
+     "pre_frames": 3,
+     "post_frames": 3,
+     "max_gap_frames": 2
+    },
+    "trajectory": {
+     "direction_change_threshold": 35.0,
+     "speed_change_threshold": 0.45
+    },
+    "dedup": {
+     "window_frames": 5
+    },
+    "confounder_guard": {
+     "containment_min": 0.6,
+     "max_relative_motion_norm": 0.35
+    }
+   },
+   "contact_event_segmentation": {
+    "enabled": true,
+    "mode": "experimental",
+    "action": "observe",
+    "grouping": {
+     "max_gap_frames": 3,
+     "max_event_duration_frames": 20
+    },
+    "support": {
+     "min_support_count": 2
+    }
+   },
+   "player_racket_attribution": {
+    "enabled": true,
+    "mode": "experimental",
+    "action": "observe",
+    "attribution_threshold": 0.55,
+    "ambiguity_margin": 0.1,
+    "min_consecutive_support": 2,
+    "max_gap_player_heights": 1.5
+   },
+   "contact_event_attribution": {
+    "enabled": true,
+    "mode": "experimental",
+    "action": "observe",
+    "min_interval_overlap_frames": 1
+   },
+   "shot_feature_extraction": {
+    "enabled": true,
+    "mode": "experimental",
+    "action": "observe",
+    "pre_window_seconds": 0.25,
+    "post_window_seconds": 0.25,
+    "min_pre_observations": 2,
+    "min_post_observations": 2,
+    "min_temporal_coverage": 0.5
+   },
+   "shot_classification": {
+    "enabled": true,
+    "mode": "experimental",
+    "action": "observe",
+    "research_harness": true,
+    "model_version": "rule_based_experimental/1",
+    "label_set_version": "shot_active_labels/1",
+    "decision_policy_version": "shot_decision_policy/1",
+    "required_feature_policy": "shot_feature_contract/1",
+    "provenance_digest": null,
+    "inference_contract": "RESEARCH_EXPERIMENTAL"
+   },
+   "rally_segmentation": {
+    "enabled": true,
+    "mode": "experimental",
+    "action": "observe",
+    "evidence_mode": "OBSERVATIONAL",
+    "start_threshold": 0.6,
+    "end_gap_seconds": 1.0,
+    "minimum_duration_seconds": 0.5,
+    "minimum_evidence_frames": 8,
+    "ambiguity_margin": 0.0
+   },
+   "player_performance_analytics": {
+    "enabled": true,
+    "mode": "experimental",
+    "action": "observe"
+   },
+   "match_analytics": {
+    "enabled": true,
+    "mode": "experimental",
+    "action": "observe"
+   }
+  },
+  "parameter_class": {
+   "contact_detection.proximity.threshold": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+   "contact_detection.temporal.pre_frames": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+   "contact_detection.temporal.post_frames": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+   "contact_detection.temporal.max_gap_frames": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+   "contact_detection.trajectory.direction_change_threshold": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+   "contact_detection.trajectory.speed_change_threshold": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+   "contact_detection.dedup.window_frames": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+   "contact_event_segmentation.grouping.max_gap_frames": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+   "contact_event_segmentation.grouping.max_event_duration_frames": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+   "contact_event_segmentation.support.min_support_count": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+   "player_racket_attribution.attribution_threshold": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+   "player_racket_attribution.ambiguity_margin": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+   "player_racket_attribution.min_consecutive_support": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+   "player_racket_attribution.max_gap_player_heights": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+   "contact_event_attribution.min_interval_overlap_frames": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+   "shot_feature_extraction.pre_window_seconds": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+   "shot_feature_extraction.post_window_seconds": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+   "shot_feature_extraction.min_pre_observations": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+   "shot_feature_extraction.min_post_observations": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+   "shot_feature_extraction.min_temporal_coverage": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+   "rally_segmentation.start_threshold": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+   "rally_segmentation.end_gap_seconds": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+   "rally_segmentation.minimum_duration_seconds": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+   "rally_segmentation.minimum_evidence_frames": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+   "rally_segmentation.ambiguity_margin": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+   "player_performance_analytics.domain_declaration": "DECLARED_BY_OPERATOR_NOT_INFERRED",
+   "match_analytics.domain_sport": "DECLARED_BY_OPERATOR_NOT_INFERRED",
+   "match_analytics.domain_declared": "DECLARED_BY_OPERATOR_NOT_INFERRED",
+   "shot_classification.research_harness": "EXPLICIT_MEASUREMENT_GATE"
+  },
+  "declared_not_calibrated_note": "every parameter above was DECLARED to make execution possible. None was selected by a measurement, and no result in this run justifies any particular value."
+ }
+}

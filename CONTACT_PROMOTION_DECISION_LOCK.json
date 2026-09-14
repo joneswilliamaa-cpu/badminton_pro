@@ -1,0 +1,81 @@
+{
+ "lock_version": "contact_promotion_decision_lock/1",
+ "LOCK_STATE": "REFUSED_NOT_LOCKED",
+ "locked": false,
+ "refused_at_local_time": "2026-08-27 10:23:52",
+ "refusal_type": "PolicyIncomplete",
+ "refusal": "dimension 'ambiguity_rate' has threshold_origin 'REQUIRES_PRODUCT_OWNER_APPROVAL', which names no data and no authority; dimension 'clip_generalization' has threshold_origin 'REQUIRES_PRODUCT_OWNER_APPROVAL', which names no data and no authority; dimension 'decision_coverage' has threshold_origin 'REQUIRES_PRODUCT_OWNER_APPROVAL', which names no data and no authority; dimension 'f1' has threshold_origin 'REQUIRES_PRODUCT_OWNER_APPROVAL', which names no data and no authority; dimension 'precision' has threshold_origin 'REQUIRES_PRODUCT_OWNER_APPROVAL', which names no data and no authority; dimension 'recall' has threshold_origin 'REQUIRES_PRODUCT_OWNER_APPROVAL', which names no data and no authority; dimension 'sample_adequacy' has threshold_origin 'REQUIRES_PRODUCT_OWNER_APPROVAL', which names no data and no authority; dimension 'timing_accuracy' has threshold_origin 'REQUIRES_PRODUCT_OWNER_APPROVAL', which names no data and no authority; required dimension 'ambiguity_rate' has a NULL threshold, so promotion on it is impossible; required dimension 'clip_generalization' has a NULL threshold, so promotion on it is impossible; required dimension 'decision_coverage' has a NULL threshold, so promotion on it is impossible; required dimension 'f1' has a NULL threshold, so promotion on it is impossible; required dimension 'precision' has a NULL threshold, so promotion on it is impossible; required dimension 'recall' has a NULL threshold, so promotion on it is impossible; required dimension 'sample_adequacy' has a NULL threshold, so promotion on it is impossible; required dimension 'timing_accuracy' has a NULL threshold, so promotion on it is impossible; the corpus audit reports LABEL_EVIDENCE = 'INSUFFICIENT' with unsatisfied prerequisites ['settled_labels_present', 'independent_reviewers', 'annotation_protocol_declares_its_own_precision', 'frozen_split_free_of_selection_history']. A policy cannot be locked against a corpus that cannot support it.",
+ "policy_state": "DRAFT",
+ "policy_digest": "893ac4abf470d4cfd134afdbb7bb80cc6dc516b0a56f9760aa73719d11fbab92",
+ "corpus_audit_digest": "f47ee961e440ba5ac3de58b951eccf1233377ab8ae38314861f85b4e49ea1cb5",
+ "input_digests": {
+  "adjudicated_labels": "475847abbf11a2fa7a7b6d0f8f941ee880c0b1caa073d1435e4ff8a0e4c6a1ec",
+  "contact_candidate_model_artefact": "166020cd09d86fbc087b3567e98aa6b321258fd8a791ee9f91b2c68cfd75fab2",
+  "development_labels": null,
+  "evaluation_code": "84db5071e687b9254c85ffe4d90dbc7d279c2c1376e6b5d2b19bb5569bf36d7f",
+  "event_grouping_definition": "d65db912c9d8336043d743bb839335f01746df57cf157dfab23b8e3294b5555d",
+  "metric_definitions": "1aade978c8e304f903931925d7c04e16cc1847d02b9dab94297d39473bdbc043",
+  "policy_code": "cbe0d611413cfcf2ab22ab345d6be9ad3362b5613576d902ab19b19d30eb7379",
+  "promotion_policy": "1aade978c8e304f903931925d7c04e16cc1847d02b9dab94297d39473bdbc043",
+  "split_definition": "fa64533dbde352748ed6b20cae0db94cc9a26b4a8498c6e281e82f0fdd4737d7",
+  "temporal_segmentation_artefact": "f34afe3c2bb24f2703c8e34054e6e218f76c0766fa41b747db93467cb1c56418",
+  "validation_labels": null
+ },
+ "frozen_access_count_before": 0,
+ "frozen_evaluation_permitted": false,
+ "policy_completeness": {
+  "complete": false,
+  "problems": [
+   "dimension 'ambiguity_rate' has threshold_origin 'REQUIRES_PRODUCT_OWNER_APPROVAL', which names no data and no authority",
+   "dimension 'clip_generalization' has threshold_origin 'REQUIRES_PRODUCT_OWNER_APPROVAL', which names no data and no authority",
+   "dimension 'decision_coverage' has threshold_origin 'REQUIRES_PRODUCT_OWNER_APPROVAL', which names no data and no authority",
+   "dimension 'f1' has threshold_origin 'REQUIRES_PRODUCT_OWNER_APPROVAL', which names no data and no authority",
+   "dimension 'precision' has threshold_origin 'REQUIRES_PRODUCT_OWNER_APPROVAL', which names no data and no authority",
+   "dimension 'recall' has threshold_origin 'REQUIRES_PRODUCT_OWNER_APPROVAL', which names no data and no authority",
+   "dimension 'sample_adequacy' has threshold_origin 'REQUIRES_PRODUCT_OWNER_APPROVAL', which names no data and no authority",
+   "dimension 'timing_accuracy' has threshold_origin 'REQUIRES_PRODUCT_OWNER_APPROVAL', which names no data and no authority",
+   "required dimension 'ambiguity_rate' has a NULL threshold, so promotion on it is impossible",
+   "required dimension 'clip_generalization' has a NULL threshold, so promotion on it is impossible",
+   "required dimension 'decision_coverage' has a NULL threshold, so promotion on it is impossible",
+   "required dimension 'f1' has a NULL threshold, so promotion on it is impossible",
+   "required dimension 'precision' has a NULL threshold, so promotion on it is impossible",
+   "required dimension 'recall' has a NULL threshold, so promotion on it is impossible",
+   "required dimension 'sample_adequacy' has a NULL threshold, so promotion on it is impossible",
+   "required dimension 'timing_accuracy' has a NULL threshold, so promotion on it is impossible"
+  ],
+  "problem_count": 16,
+  "policy_state": "DRAFT",
+  "declared_dimensions": [
+   "ambiguity_rate",
+   "clip_generalization",
+   "decision_coverage",
+   "f1",
+   "frozen_integrity",
+   "precision",
+   "recall",
+   "sample_adequacy",
+   "timing_accuracy"
+  ],
+  "missing_required_dimensions": [],
+  "required_dimensions_with_null_threshold": [
+   "ambiguity_rate",
+   "clip_generalization",
+   "decision_coverage",
+   "f1",
+   "precision",
+   "recall",
+   "sample_adequacy",
+   "timing_accuracy"
+  ],
+  "checks_run": 183,
+  "lockable": false
+ },
+ "invalidation_rules": [
+  "changing any threshold changes the policy digest and invalidates any lock",
+  "changing any metric definition changes the policy digest and invalidates any lock",
+  "changing the split changes split_definition and invalidates any lock",
+  "changing the event grouping changes event_grouping_definition and invalidates any lock",
+  "a changed policy requires a NEW lock and must NOT reuse any frozen result obtained under the old one"
+ ],
+ "note": "the digests are recorded even though the lock was refused, so the exact inputs this refusal was computed against are reproducible."
+}

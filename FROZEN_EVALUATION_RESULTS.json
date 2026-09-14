@@ -1,0 +1,19 @@
+{
+  "state": "REFUSED",
+  "results": null,
+  "accuracy": "NOT_MEASURED",
+  "failed_preconditions": [
+    "ground_truth_complete",
+    "reviewers_complete",
+    "agreement_complete",
+    "adjudication_complete",
+    "provenance_clean",
+    "split_valid",
+    "policy_approved",
+    "policy_locked",
+    "config_locked",
+    "independent_sessions"
+  ],
+  "reason": "10 precondition(s) failed; the frozen split was not opened and the budget is intact",
+  "refused_is_not_failure": "REFUSED means the evaluation could not legally run. It is not a model failure and must not be reported as one."
+}

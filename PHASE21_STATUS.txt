@@ -1,0 +1,74 @@
+==========================================================================
+PHASE 21 STATUS
+==========================================================================
+
+FINAL_DECISION                    = CORPUS_COMPLETE_ENGINEERING_BLOCKED
+DECISION_RULE                     = 12 rallies terminated in COURT_VALIDITY_INVARIANT_FAILURE and no polic
+
+SUCCESSFUL_MEASUREMENTS
+   rallies_processed              = 1046
+   shots_in_processed_windows     = 11082
+   contact_matched                = 4158
+   feature_records                = 8476
+   feature_complete               = 1157
+   contact_correspondence         = 0.3752
+   feature_partial                = 3111
+   feature_unavailable            = 4208
+
+TERMINAL_FAILURES
+   count                          = 12
+   classification                 = COURT_VALIDITY_INVARIANT_FAILURE
+   shots_inside_failed_rallies    = 219
+   yield_impact                   = UNDEMONSTRATED
+
+CORPUS
+   rallies_total                  = 1058
+   rallies_processed              = 1046
+   rallies_failed                 = 12
+   unattempted_rallies            = 0
+   all_rallies_accounted_for      = True
+   terminal_state                 = TERMINATED_WITH_FAILURES
+   measurement_scope              = FULL_CORPUS_MEASUREMENT
+   complete                       = False
+
+CLASS DISTRIBUTION
+   CLEAR                          = 606
+   DROP                           = 905
+   SMASH                          = 1354
+   DRIVE                          = 868
+   LIFT                           = 2098
+   NET_SHOT                       = 2875
+   BLOCK                          = 919
+   DEFENCE                        = NOT_ESTABLISHED
+
+INTEGRITY_CHECKS                  = 18 / 18
+PURGED_NON_MEASUREMENT            = 491
+DUPLICATE_EVENT_FRAMES            = 0
+COLLIDING_OUTPUTS                 = 0
+ORPHAN_RECORDS                    = 0
+PROJECT_CORPUS_LEAKS              = 0
+DATASET_FINGERPRINT               = 40e22e01950a9e4f6dbeec15abbf07df0e11a93f03ada0b645bbdfd2f36f497c
+DATASET_NONDETERMINISM            = False
+
+GOVERNANCE_BLOCKERS
+   LABEL_MAPPING_APPROVED
+   GOVERNANCE_PERMITS_TRAINING
+   HUMAN_ANNOTATED                = BLOCKED
+   DEFINITIONS_APPROVED           = BLOCKED
+   DOMAIN_QUESTIONS_RESOLVED      = BLOCKED
+   INTER_RATER_POLICY_APPROVED    = BLOCKED
+   GROUND_TRUTH_APPROVED          = BLOCKED
+   FEATURE_SCHEMA_COMPATIBLE      = PASS
+   FEATURE_VECTOR_IMMUTABLE       = NOT_CHECKED
+   PROVENANCE_COMPLETE            = NOT_CHECKED
+   SPLIT_ISOLATION_VERIFIED       = PASS
+   EVALUATION_POLICY_APPROVED     = BLOCKED
+
+TRAINING_ELIGIBLE                 = 0
+TRAINING_EXECUTED                 = NO
+FIT_CALLS                         = 0
+PRODUCTION_SCHEMA                 = stroke_feature_schema/1, 19 features, UNCHANGED
+
+NO LABEL APPROVED. block NOT MAPPED TO DEFENCE. NO MODEL TRAINED.
+THE 12 FAILURES ARE REPORTED SEPARATELY FROM EVERY SUCCESS COUNT.
+==========================================================================

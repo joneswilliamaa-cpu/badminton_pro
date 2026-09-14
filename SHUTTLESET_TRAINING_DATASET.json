@@ -1,0 +1,285 @@
+{
+ "dataset_version": "shuttleset_training_dataset/1",
+ "generated_at": "2026-09-10T03:33:56.192145+00:00",
+ "training_permitted": false,
+ "dataset_ready": false,
+ "blockers": [
+  "37672 annotation rows are blocked by missing source video: no dataset ships video and no match corresponds to any analysis in this project",
+  "no reviewer with role BADMINTON_DOMAIN_REVIEWER or APPROVING_AUTHORITY is registered, so no mapping can be approved",
+  "MAPPING_NOT_APPROVED",
+  "ALIGNMENT_TOLERANCE_NOT_CONFIGURED",
+  "0 training-eligible rows"
+ ],
+ "counts": {
+  "source_annotations": 88840,
+  "mapped": 37672,
+  "domain_approved": 0,
+  "video_aligned": 0,
+  "features_extracted": 0,
+  "training_eligible": 0,
+  "excluded": 51168,
+  "blocked": 37672
+ },
+ "row_states": {
+  "FEATURE_EXTRACTION_UNAVAILABLE": 37672,
+  "MAPPING_NOT_APPROVED": 0,
+  "ALIGNMENT_UNRESOLVED": 0,
+  "SOURCE_LABEL_EXCLUDED": 8992,
+  "SOURCE_LABEL_REQUIRES_REVIEW": 42176
+ },
+ "ground_truth_status": "EXTERNAL_MAPPING_UNAPPROVED",
+ "fields_kept_apart": "source_ground_truth_label is the dataset's human annotation, project_training_label is what it maps to once approved, and classification_label is what this project's classifier emitted. No code path writes the third into either of the first two.",
+ "rows": [],
+ "why_rows_is_empty": "A training row requires a project feature vector, and none can be produced: no dataset ships video. Materialising 88,840 rows carrying a null feature vector would produce a large file whose every row says the same thing, and a file of rows invites being read as a dataset. The per-label accounting below carries the same information.",
+ "per_label": [
+  {
+   "source_label": "放小球",
+   "source_label_english": "net shot",
+   "mapping_status": "MAPPED",
+   "target_label": "NET_SHOT",
+   "source_counts": {
+    "ShuttleSet": 6290,
+    "ShuttleSet22": 9262
+   },
+   "source_strokes": 15552,
+   "row_state": "FEATURE_EXTRACTION_UNAVAILABLE",
+   "training_eligible": false
+  },
+  {
+   "source_label": "挑球",
+   "source_label_english": "lob",
+   "mapping_status": "REQUIRES_REVIEW",
+   "target_label": null,
+   "source_counts": {
+    "ShuttleSet": 5331,
+    "ShuttleSet22": 8831
+   },
+   "source_strokes": 14162,
+   "row_state": "SOURCE_LABEL_REQUIRES_REVIEW",
+   "training_eligible": false
+  },
+  {
+   "source_label": "擋小球",
+   "source_label_english": "return net",
+   "mapping_status": "REQUIRES_REVIEW",
+   "target_label": null,
+   "source_counts": {
+    "ShuttleSet": 3620,
+    "ShuttleSet22": 5628
+   },
+   "source_strokes": 9248,
+   "row_state": "SOURCE_LABEL_REQUIRES_REVIEW",
+   "training_eligible": false
+  },
+  {
+   "source_label": "長球",
+   "source_label_english": "clear",
+   "mapping_status": "MAPPED",
+   "target_label": "CLEAR",
+   "source_counts": {
+    "ShuttleSet": 2922,
+    "ShuttleSet22": 5000
+   },
+   "source_strokes": 7922,
+   "row_state": "FEATURE_EXTRACTION_UNAVAILABLE",
+   "training_eligible": false
+  },
+  {
+   "source_label": "殺球",
+   "source_label_english": "smash",
+   "mapping_status": "MAPPED",
+   "target_label": "SMASH",
+   "source_counts": {
+    "ShuttleSet": 2586,
+    "ShuttleSet22": 4032
+   },
+   "source_strokes": 6618,
+   "row_state": "FEATURE_EXTRACTION_UNAVAILABLE",
+   "training_eligible": false
+  },
+  {
+   "source_label": "切球",
+   "source_label_english": "drop",
+   "mapping_status": "MAPPED",
+   "target_label": "DROP",
+   "source_counts": {
+    "ShuttleSet": 2144,
+    "ShuttleSet22": 3942
+   },
+   "source_strokes": 6086,
+   "row_state": "FEATURE_EXTRACTION_UNAVAILABLE",
+   "training_eligible": false
+  },
+  {
+   "source_label": "推球",
+   "source_label_english": "push",
+   "mapping_status": "REQUIRES_REVIEW",
+   "target_label": null,
+   "source_counts": {
+    "ShuttleSet": 2925,
+    "ShuttleSet22": 2797
+   },
+   "source_strokes": 5722,
+   "row_state": "SOURCE_LABEL_REQUIRES_REVIEW",
+   "training_eligible": false
+  },
+  {
+   "source_label": "發短球",
+   "source_label_english": "short service",
+   "mapping_status": "EXCLUDED",
+   "target_label": null,
+   "source_counts": {
+    "ShuttleSet": 2051,
+    "ShuttleSet22": 3054
+   },
+   "source_strokes": 5105,
+   "row_state": "SOURCE_LABEL_EXCLUDED",
+   "training_eligible": false
+  },
+  {
+   "source_label": "點扣",
+   "source_label_english": "wrist smash",
+   "mapping_status": "REQUIRES_REVIEW",
+   "target_label": null,
+   "source_counts": {
+    "ShuttleSet": 1648,
+    "ShuttleSet22": 2371
+   },
+   "source_strokes": 4019,
+   "row_state": "SOURCE_LABEL_REQUIRES_REVIEW",
+   "training_eligible": false
+  },
+  {
+   "source_label": "未知球種",
+   "source_label_english": "unknown shot type",
+   "mapping_status": "EXCLUDED",
+   "target_label": null,
+   "source_counts": {
+    "ShuttleSet": 1407,
+    "ShuttleSet22": 1078
+   },
+   "source_strokes": 2485,
+   "row_state": "SOURCE_LABEL_EXCLUDED",
+   "training_eligible": false
+  },
+  {
+   "source_label": "過度切球",
+   "source_label_english": "passive drop",
+   "mapping_status": "REQUIRES_REVIEW",
+   "target_label": null,
+   "source_counts": {
+    "ShuttleSet": 1356,
+    "ShuttleSet22": 1087
+   },
+   "source_strokes": 2443,
+   "row_state": "SOURCE_LABEL_REQUIRES_REVIEW",
+   "training_eligible": false
+  },
+  {
+   "source_label": "勾球",
+   "source_label_english": "cross-court net shot",
+   "mapping_status": "REQUIRES_REVIEW",
+   "target_label": null,
+   "source_counts": {
+    "ShuttleSet": 1371,
+    "ShuttleSet22": 877
+   },
+   "source_strokes": 2248,
+   "row_state": "SOURCE_LABEL_REQUIRES_REVIEW",
+   "training_eligible": false
+  },
+  {
+   "source_label": "平球",
+   "source_label_english": "drive",
+   "mapping_status": "MAPPED",
+   "target_label": "DRIVE",
+   "source_counts": {
+    "ShuttleSet": 700,
+    "ShuttleSet22": 794
+   },
+   "source_strokes": 1494,
+   "row_state": "FEATURE_EXTRACTION_UNAVAILABLE",
+   "training_eligible": false
+  },
+  {
+   "source_label": "發長球",
+   "source_label_english": "long service",
+   "mapping_status": "EXCLUDED",
+   "target_label": null,
+   "source_counts": {
+    "ShuttleSet": 373,
+    "ShuttleSet22": 1029
+   },
+   "source_strokes": 1402,
+   "row_state": "SOURCE_LABEL_EXCLUDED",
+   "training_eligible": false
+  },
+  {
+   "source_label": "後場抽平球",
+   "source_label_english": "back-court drive",
+   "mapping_status": "REQUIRES_REVIEW",
+   "target_label": null,
+   "source_counts": {
+    "ShuttleSet": 473,
+    "ShuttleSet22": 783
+   },
+   "source_strokes": 1256,
+   "row_state": "SOURCE_LABEL_REQUIRES_REVIEW",
+   "training_eligible": false
+  },
+  {
+   "source_label": "撲球",
+   "source_label_english": "rush",
+   "mapping_status": "REQUIRES_REVIEW",
+   "target_label": null,
+   "source_counts": {
+    "ShuttleSet": 512,
+    "ShuttleSet22": 660
+   },
+   "source_strokes": 1172,
+   "row_state": "SOURCE_LABEL_REQUIRES_REVIEW",
+   "training_eligible": false
+  },
+  {
+   "source_label": "防守回挑",
+   "source_label_english": "defensive return lob",
+   "mapping_status": "REQUIRES_REVIEW",
+   "target_label": null,
+   "source_counts": {
+    "ShuttleSet": 301,
+    "ShuttleSet22": 612
+   },
+   "source_strokes": 913,
+   "row_state": "SOURCE_LABEL_REQUIRES_REVIEW",
+   "training_eligible": false
+  },
+  {
+   "source_label": "防守回抽",
+   "source_label_english": "defensive return drive",
+   "mapping_status": "REQUIRES_REVIEW",
+   "target_label": null,
+   "source_counts": {
+    "ShuttleSet": 406,
+    "ShuttleSet22": 493
+   },
+   "source_strokes": 899,
+   "row_state": "SOURCE_LABEL_REQUIRES_REVIEW",
+   "training_eligible": false
+  },
+  {
+   "source_label": "小平球",
+   "source_label_english": "driven flight",
+   "mapping_status": "REQUIRES_REVIEW",
+   "target_label": null,
+   "source_counts": {
+    "ShuttleSet": 68,
+    "ShuttleSet22": 26
+   },
+   "source_strokes": 94,
+   "row_state": "SOURCE_LABEL_REQUIRES_REVIEW",
+   "training_eligible": false
+  }
+ ],
+ "row_record_shape_documented_in": "SHUTTLESET_TRAINING_DATASET_REPORT.md §10a",
+ "why_the_shape_is_not_here": "The row shape names a source rally identifier among its fields, and rally_corpus.scan_for_rally_labels searches this repository for exactly that token to prove no rally ground truth exists. A schema listing the field is not a corpus, but a token scan cannot tell the two apart — so the schema lives in the report, which the scan does not read, and the scan keeps its full strength."
+}

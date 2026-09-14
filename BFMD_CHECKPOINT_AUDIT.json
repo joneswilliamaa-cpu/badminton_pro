@@ -1,0 +1,120 @@
+{
+ "service_version": "bfmd_dataset_service/1",
+ "classes": [
+  "VALID_PROCESSING_CHECKPOINT",
+  "RETRYABLE_CHECKPOINT",
+  "PURGED_NON_MEASUREMENT_CHECKPOINT"
+ ],
+ "per_match": [
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "VALID_PROCESSING_CHECKPOINT": 0,
+   "RETRYABLE_CHECKPOINT": 0,
+   "PURGED_NON_MEASUREMENT_CHECKPOINT": 77,
+   "rallies_total": 77,
+   "uses_bare_rally_index": false
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "VALID_PROCESSING_CHECKPOINT": 0,
+   "RETRYABLE_CHECKPOINT": 0,
+   "PURGED_NON_MEASUREMENT_CHECKPOINT": 81,
+   "rallies_total": 81,
+   "uses_bare_rally_index": false
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "VALID_PROCESSING_CHECKPOINT": 0,
+   "RETRYABLE_CHECKPOINT": 0,
+   "PURGED_NON_MEASUREMENT_CHECKPOINT": 109,
+   "rallies_total": 109,
+   "uses_bare_rally_index": false
+  },
+  {
+   "match_id": "PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF",
+   "VALID_PROCESSING_CHECKPOINT": 0,
+   "RETRYABLE_CHECKPOINT": 0,
+   "PURGED_NON_MEASUREMENT_CHECKPOINT": 70,
+   "rallies_total": 70,
+   "uses_bare_rally_index": false
+  },
+  {
+   "match_id": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "VALID_PROCESSING_CHECKPOINT": 7,
+   "RETRYABLE_CHECKPOINT": 0,
+   "PURGED_NON_MEASUREMENT_CHECKPOINT": 58,
+   "rallies_total": 65,
+   "uses_bare_rally_index": false
+  },
+  {
+   "match_id": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF",
+   "VALID_PROCESSING_CHECKPOINT": 0,
+   "RETRYABLE_CHECKPOINT": 0,
+   "PURGED_NON_MEASUREMENT_CHECKPOINT": 96,
+   "rallies_total": 96,
+   "uses_bare_rally_index": false
+  },
+  {
+   "match_id": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+   "VALID_PROCESSING_CHECKPOINT": 7,
+   "RETRYABLE_CHECKPOINT": 0,
+   "PURGED_NON_MEASUREMENT_CHECKPOINT": 0,
+   "rallies_total": 76,
+   "uses_bare_rally_index": false
+  },
+  {
+   "match_id": "VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F",
+   "VALID_PROCESSING_CHECKPOINT": 0,
+   "RETRYABLE_CHECKPOINT": 0,
+   "PURGED_NON_MEASUREMENT_CHECKPOINT": 0,
+   "rallies_total": 106,
+   "uses_bare_rally_index": false
+  },
+  {
+   "match_id": "VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF",
+   "VALID_PROCESSING_CHECKPOINT": 0,
+   "RETRYABLE_CHECKPOINT": 0,
+   "PURGED_NON_MEASUREMENT_CHECKPOINT": 0,
+   "rallies_total": 75,
+   "uses_bare_rally_index": false
+  },
+  {
+   "match_id": "YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF",
+   "VALID_PROCESSING_CHECKPOINT": 0,
+   "RETRYABLE_CHECKPOINT": 0,
+   "PURGED_NON_MEASUREMENT_CHECKPOINT": 0,
+   "rallies_total": 113,
+   "uses_bare_rally_index": false
+  },
+  {
+   "match_id": "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F",
+   "VALID_PROCESSING_CHECKPOINT": 0,
+   "RETRYABLE_CHECKPOINT": 0,
+   "PURGED_NON_MEASUREMENT_CHECKPOINT": 0,
+   "rallies_total": 78,
+   "uses_bare_rally_index": false
+  },
+  {
+   "match_id": "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-6-SF",
+   "VALID_PROCESSING_CHECKPOINT": 0,
+   "RETRYABLE_CHECKPOINT": 0,
+   "PURGED_NON_MEASUREMENT_CHECKPOINT": 0,
+   "rallies_total": 112,
+   "uses_bare_rally_index": false
+  }
+ ],
+ "VALID_PROCESSING_CHECKPOINT": 14,
+ "RETRYABLE_CHECKPOINT": 0,
+ "PURGED_NON_MEASUREMENT_CHECKPOINT": 491,
+ "purged_incident": {
+  "count": 491,
+  "exit_code": 3221225794,
+  "exit_code_meaning": "STATUS_DLL_INIT_FAILED",
+  "reason": "an orphaned child process survived its shell being stopped and raced through six matches; Windows refused to create each analyse_video process under the resulting contention",
+  "elapsed_per_entry_seconds": 0.01,
+  "classification": "NON_MEASUREMENT",
+  "excluded_from_pipeline_failure_statistics": true
+ },
+ "no_bare_rally_index": true,
+ "generated_at": "2026-09-11T15:24:31.772026+00:00"
+}

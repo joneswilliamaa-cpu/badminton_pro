@@ -1,0 +1,43 @@
+{
+  "schema_version": "analytics_evidence/1",
+  "required_keys": [
+    "schema_version",
+    "pipeline_mode",
+    "video",
+    "system_state",
+    "components",
+    "players",
+    "rallies",
+    "evidence_summary",
+    "provenance"
+  ],
+  "system_state": {
+    "experimental": "bool",
+    "production_claims_allowed": "must be false",
+    "validated": "must be false while any dependency is NOT_VALIDATED"
+  },
+  "component_entry": [
+    "executed",
+    "evidence_status",
+    "semantic_status",
+    "validated",
+    "accuracy",
+    "stats"
+  ],
+  "invariants": [
+    "no validated: true anywhere while a dependency is NOT_VALIDATED",
+    "every component carries a status from the declared vocabulary",
+    "evidence_summary.accuracy is NOT_MEASURED",
+    "evidence_summary.layers_validated is empty",
+    "provenance carries config_digest, checkpoint_hashes and model_versions - an artefact nobody can trace is a claim, not evidence"
+  ],
+  "evidence_statuses": [
+    "MEASURED",
+    "NOT_MEASURED",
+    "NOT_VALIDATED",
+    "UNAVAILABLE",
+    "AMBIGUOUS",
+    "REJECTED",
+    "MISSING"
+  ]
+}

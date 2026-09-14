@@ -1,0 +1,28 @@
+{
+ "service_version": "bfmd_dataset_service/1",
+ "reasons": [
+  "COURT_VALIDITY_INVARIANT",
+  "DETECTOR_FAILURE",
+  "VIDEO_DECODE_FAILURE",
+  "FRAME_ALIGNMENT_FAILURE",
+  "MISSING_ANNOTATION",
+  "CONTACT_EVENT_UNAVAILABLE",
+  "FEATURE_EXTRACTION_FAILURE",
+  "PROCESS_FAILURE",
+  "OTHER"
+ ],
+ "pipeline_failures": {},
+ "pipeline_failure_total": 0,
+ "infrastructure_failures": {},
+ "infrastructure_failure_total": 0,
+ "purged_non_measurement": 491,
+ "purged_are_not_pipeline_failures": "The purged entries were process-creation failures from an orphaned duplicate process. They are recorded in the checkpoint audit and are excluded from every pipeline failure count here.",
+ "rows": [],
+ "rows_total": 0,
+ "known_pipeline_defect": {
+  "reason": "COURT_VALIDITY_INVARIANT",
+  "status": "DOCUMENTED_NOT_FIXED",
+  "why_not_fixed": "The fix would change a schema invariant, and changing one to make an external corpus process is the wrong justification. It is pre-existing: project clips flip court validity too."
+ },
+ "generated_at": "2026-09-11T15:24:31.772026+00:00"
+}

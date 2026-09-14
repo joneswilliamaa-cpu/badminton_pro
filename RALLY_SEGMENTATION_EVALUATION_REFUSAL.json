@@ -1,0 +1,41 @@
+{
+  "instead_of": "RALLY_EVALUATION_SPLIT_MANIFEST.json and a frozen evaluation",
+  "manifest_written": false,
+  "frozen_evaluation_performed": false,
+  "status": "REFUSED_INSUFFICIENT_GROUND_TRUTH",
+  "split_unit": "session -> clip -> rally interval",
+  "blockers": [
+    {
+      "blocker": "TOO_FEW_CLEAN_SESSIONS",
+      "detail": "only 2 session(s) are free of selection history; 3 disjoint splits are required"
+    },
+    {
+      "blocker": "NO_LABELS",
+      "detail": "no rally, point or scoreboard annotation exists in this repository"
+    },
+    {
+      "blocker": "AUTHORITY",
+      "detail": "annotation authority is NONE with 0 independent human reviewer(s); at least 2 are required before agreement can be measured"
+    },
+    {
+      "blocker": "GRANULARITY",
+      "detail": "annotations are at none granularity but rally evaluation needs rally_interval intervals with start and end"
+    }
+  ],
+  "blocker_count": 4,
+  "evaluation_lock_state": "INCOMPLETE",
+  "evaluation_lock_missing_fields": [
+    "dataset_digest",
+    "split_manifest",
+    "matching_tolerance_seconds",
+    "acceptance_criteria"
+  ],
+  "matching_tolerance_seconds": null,
+  "matching_tolerance_note": "NOT DECLARED. Whether a predicted start 0.4 s from the true start counts as correct is the single most outcome-determining parameter in rally evaluation. It has no default anywhere in the code and must be locked by an authority before the frozen set is opened.",
+  "frozen_access_count": 0,
+  "frozen_budget": 1,
+  "frozen_budget_preserved": true,
+  "why_the_budget_survived": "the frozen open was ATTEMPTED and refused on an incomplete lock. A failed precondition records a refusal and spends nothing, so the single evaluation this lineage gets is still available.",
+  "why_not_a_manifest": "a manifest is a promise that the frozen set is independent, adequate and labelled. Writing one over this evidence would make the promise false, and the first frozen evaluation would spend the only access this lineage has on a measurement that could not support a promotion either way.",
+  "repartitioning_note": "moving clips between splits does not create labels. The blockers above are properties of the corpus, not of its partition."
+}

@@ -1,0 +1,261 @@
+{
+ "alignment_version": "annotation_video_alignment/1",
+ "generated_at": "2026-09-10T05:29:08.178758+00:00",
+ "frame_conventions": {
+  "ShuttleSet": {
+   "service_version": "source_video_service/1",
+   "dataset": "ShuttleSet",
+   "frame_index_base": "UNKNOWN",
+   "annotation_frame_semantics": "the shot's hitting frame",
+   "annotation_frame_field": "frame_num",
+   "timestamp_semantics": "hr:min:sec of the hit, per the published field list",
+   "fps_source": "NOT_STATED — the README defines frame_num as sec * fps without giving fps, and the annotation files carry no fps column",
+   "known_offset": null,
+   "offset_status": "NOT_ESTABLISHED",
+   "observed_minimum_frame": 1874,
+   "frames_equal_zero": 0,
+   "why_unknown": "UNDETERMINED — no set file starts at 0 or 1, so the data cannot settle the convention",
+   "blocks_exact_alignment": true
+  },
+  "ShuttleSet22": {
+   "service_version": "source_video_service/1",
+   "dataset": "ShuttleSet22",
+   "frame_index_base": "UNKNOWN",
+   "annotation_frame_semantics": "the shot's hitting frame",
+   "annotation_frame_field": "frame_num",
+   "timestamp_semantics": "hr:min:sec of the hit, per the published field list",
+   "fps_source": "NOT_STATED — the README defines frame_num as sec * fps without giving fps, and the annotation files carry no fps column",
+   "known_offset": null,
+   "offset_status": "NOT_ESTABLISHED",
+   "observed_minimum_frame": 186,
+   "frames_equal_zero": 0,
+   "why_unknown": "UNDETERMINED — no set file starts at 0 or 1, so the data cannot settle the convention",
+   "blocks_exact_alignment": true
+  }
+ },
+ "alignment_states": [
+  "EXACT",
+  "NEARBY",
+  "AMBIGUOUS",
+  "NOT_FOUND",
+  "NO_SOURCE_VIDEO"
+ ],
+ "event_match_states": [
+  "EXACT",
+  "NEARBY",
+  "AMBIGUOUS",
+  "UNRESOLVED",
+  "NOT_FOUND"
+ ],
+ "tolerance": {
+  "state": "ALIGNMENT_TOLERANCE_NOT_CONFIGURED",
+  "frames": null,
+  "source": null,
+  "evaluation_policy_value": null,
+  "contact_promotion_value": null,
+  "contact_promotion_state": "UNDERIVABLE_WITHOUT_AN_ANNOTATION_PROTOCOL",
+  "reason": "No frame tolerance is configured in any approved policy, and none is chosen here. Matching a stroke annotation to an event needs a number somebody approved; inventing one would decide the alignment result."
+ },
+ "alignment_counts": {
+  "exact": 0,
+  "nearby": 0,
+  "ambiguous": 0,
+  "unresolved": 0,
+  "video_unavailable": 88840
+ },
+ "event_match_counts": {
+  "exact": 0,
+  "nearby": 0,
+  "ambiguous": 0,
+  "not_found": 0,
+  "unresolved": 88840
+ },
+ "gates": {
+  "VIDEO_AVAILABLE": false,
+  "VIDEO_IDENTITY_VERIFIED": false,
+  "FRAME_ALIGNMENT_EXACT": false,
+  "CONTACT_EVENT_MATCHED": false,
+  "FEATURE_EXTRACTION_POSSIBLE": false,
+  "DOMAIN_MAPPING_APPROVED": false,
+  "TRAINING_ELIGIBLE": false
+ },
+ "gate_reasons": {
+  "VIDEO_AVAILABLE": "43 of 102 references resolve and are public; 0 are present locally. This project does not download third-party match footage. Acquiring it from a platform is a licensing decision belonging to the repository's owner, not to an automated step, and no access control, authentication or DRM is bypassed here. A user-provided local copy is supported: place it through the normal upload path and its content digest becomes available like any other video.",
+  "VIDEO_IDENTITY_VERIFIED": "Content identity needs bytes this project has ingested. No annotated match has been, so no digest can be computed for one and EXACT is unreachable.",
+  "FRAME_ALIGNMENT_EXACT": "frame_index_base is UNKNOWN and the alignment tolerance is ALIGNMENT_TOLERANCE_NOT_CONFIGURED.",
+  "CONTACT_EVENT_MATCHED": "A canonical contact event requires the pipeline to have run on the source video. None has.",
+  "FEATURE_EXTRACTION_POSSIBLE": "The project's feature vector is produced from its own contact events. There are none for any annotated match.",
+  "DOMAIN_MAPPING_APPROVED": "no reviewer with role BADMINTON_DOMAIN_REVIEWER or APPROVING_AUTHORITY is registered, so no mapping can be approved; MAPPING_NOT_APPROVED",
+  "TRAINING_ELIGIBLE": "Every gate above must hold. None of the first five does."
+ },
+ "first_failing_gate": "VIDEO_AVAILABLE",
+ "failing_gates": [
+  "VIDEO_AVAILABLE",
+  "VIDEO_IDENTITY_VERIFIED",
+  "FRAME_ALIGNMENT_EXACT",
+  "CONTACT_EVENT_MATCHED",
+  "FEATURE_EXTRACTION_POSSIBLE",
+  "DOMAIN_MAPPING_APPROVED",
+  "TRAINING_ELIGIBLE"
+ ],
+ "counts": {
+  "service_version": "source_video_service/1",
+  "source_annotations": 88840,
+  "matches": 102,
+  "video_references_present": 43,
+  "video_references_missing": 59,
+  "video_references_invalid": 0,
+  "videos_accessible": 43,
+  "videos_inaccessible": 0,
+  "videos_access_unknown": 0,
+  "videos_not_checked": 0,
+  "local_videos_matched": 0,
+  "exact_video_identities": 0,
+  "possible_video_identities": 0,
+  "rejected_video_identities": 102,
+  "unresolved_video_identities": 0,
+  "by_reference_status": {
+   "REFERENCE_PRESENT": 43,
+   "REFERENCE_MISSING": 59
+  },
+  "by_access_status": {
+   "ACCESSIBLE": 43,
+   "NOT_APPLICABLE": 59
+  },
+  "by_identity_status": {
+   "REJECTED": 102
+  },
+  "by_dataset": {
+   "ShuttleSet": {
+    "matches": 44,
+    "annotations": 36484,
+    "video_references": 43,
+    "videos_accessible": 43,
+    "exact_video_identities": 0,
+    "exact_frame_alignments": 0,
+    "contact_event_matches": 0,
+    "feature_ready": 0,
+    "domain_approved": 0,
+    "training_eligible": 0
+   },
+   "ShuttleSet22": {
+    "matches": 58,
+    "annotations": 52356,
+    "video_references": 0,
+    "videos_accessible": 0,
+    "exact_video_identities": 0,
+    "exact_frame_alignments": 0,
+    "contact_event_matches": 0,
+    "feature_ready": 0,
+    "domain_approved": 0,
+    "training_eligible": 0
+   }
+  }
+ },
+ "cross_dataset_duplicates": {
+  "matches": 8,
+  "strokes": 6901,
+  "detail": [
+   {
+    "match_id": "Anders_Antonsen_Viktor_Axelsen_HSBC_BWF_WORLD_TOUR_FINALS_2020_Finals",
+    "in_datasets": [
+     "ShuttleSet",
+     "ShuttleSet22"
+    ],
+    "strokes_shuttleset": 895,
+    "strokes_shuttleset22": 895,
+    "identical_content_keys": true,
+    "shared_stroke_keys": 895,
+    "evidence": "same rally, ball_round, frame_num and type per stroke; the files differ only in numeric formatting (1.0 versus 1)"
+   },
+   {
+    "match_id": "Anthony_Sinisuka_Ginting_Lee_Zii_Jia_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals",
+    "in_datasets": [
+     "ShuttleSet",
+     "ShuttleSet22"
+    ],
+    "strokes_shuttleset": 815,
+    "strokes_shuttleset22": 815,
+    "identical_content_keys": true,
+    "shared_stroke_keys": 815,
+    "evidence": "same rally, ball_round, frame_num and type per stroke; the files differ only in numeric formatting (1.0 versus 1)"
+   },
+   {
+    "match_id": "Anthony_Sinisuka_Ginting_Rasmus_Gemke_YONEX_Thailand_Open_2021_QuarterFinals",
+    "in_datasets": [
+     "ShuttleSet",
+     "ShuttleSet22"
+    ],
+    "strokes_shuttleset": 1127,
+    "strokes_shuttleset22": 1127,
+    "identical_content_keys": true,
+    "shared_stroke_keys": 1127,
+    "evidence": "same rally, ball_round, frame_num and type per stroke; the files differ only in numeric formatting (1.0 versus 1)"
+   },
+   {
+    "match_id": "Carolina_Marin_An_Se_Young_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals",
+    "in_datasets": [
+     "ShuttleSet",
+     "ShuttleSet22"
+    ],
+    "strokes_shuttleset": 814,
+    "strokes_shuttleset22": 814,
+    "identical_content_keys": true,
+    "shared_stroke_keys": 814,
+    "evidence": "same rally, ball_round, frame_num and type per stroke; the files differ only in numeric formatting (1.0 versus 1)"
+   },
+   {
+    "match_id": "Carolina_Marin_Pornpawee_Chochuwong_HSBC_BWF_WORLD_TOUR_FINALS_2020_SemiFinals",
+    "in_datasets": [
+     "ShuttleSet",
+     "ShuttleSet22"
+    ],
+    "strokes_shuttleset": 577,
+    "strokes_shuttleset22": 577,
+    "identical_content_keys": true,
+    "shared_stroke_keys": 577,
+    "evidence": "same rally, ball_round, frame_num and type per stroke; the files differ only in numeric formatting (1.0 versus 1)"
+   },
+   {
+    "match_id": "Ng_Ka_Long_Angus_Kidambi_Srikanth_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals",
+    "in_datasets": [
+     "ShuttleSet",
+     "ShuttleSet22"
+    ],
+    "strokes_shuttleset": 1200,
+    "strokes_shuttleset22": 1200,
+    "identical_content_keys": true,
+    "shared_stroke_keys": 1200,
+    "evidence": "same rally, ball_round, frame_num and type per stroke; the files differ only in numeric formatting (1.0 versus 1)"
+   },
+   {
+    "match_id": "Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals",
+    "in_datasets": [
+     "ShuttleSet",
+     "ShuttleSet22"
+    ],
+    "strokes_shuttleset": 829,
+    "strokes_shuttleset22": 829,
+    "identical_content_keys": true,
+    "shared_stroke_keys": 829,
+    "evidence": "same rally, ball_round, frame_num and type per stroke; the files differ only in numeric formatting (1.0 versus 1)"
+   },
+   {
+    "match_id": "Pusarla_V._Sindhu_Pornpawee_Chochuwong_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals",
+    "in_datasets": [
+     "ShuttleSet",
+     "ShuttleSet22"
+    ],
+    "strokes_shuttleset": 644,
+    "strokes_shuttleset22": 644,
+    "identical_content_keys": true,
+    "shared_stroke_keys": 644,
+    "evidence": "same rally, ball_round, frame_num and type per stroke; the files differ only in numeric formatting (1.0 versus 1)"
+   }
+  ],
+  "why_it_matters": "The same eight matches appear in BOTH datasets with identical per-stroke content. A split that prefixes match ids by dataset treats them as sixteen different matches, so one copy could land in TRAIN and the other in TEST — leakage that a dataset prefix creates rather than prevents. Every duplicated match therefore carries a shared partition_key so both copies travel together."
+ },
+ "no_offset_invented": "No frame offset was chosen. frame_index_base is UNKNOWN for both datasets: no set file begins at 0 or 1, and the published field list defines frame_num as sec * fps without giving fps or an origin.",
+ "blocked_rows_retained": "Every blocked match is in SOURCE_VIDEO_MANIFEST.json with its own reason. A record that cannot become a training row is the evidence for why.",
+ "domain_approval_is_separate": "No amount of video alignment approves a mapping. The only authority is a registered BADMINTON_DOMAIN_REVIEWER or APPROVING_AUTHORITY, and 0 are registered."
+}

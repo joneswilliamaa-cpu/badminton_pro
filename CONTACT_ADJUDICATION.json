@@ -1,0 +1,20 @@
+{
+ "adjudication_version": "contact_adjudication/1",
+ "ADJUDICATION": "NOT_APPLICABLE",
+ "queued": 0,
+ "queue": [],
+ "adjudications": [],
+ "adjudicated": 0,
+ "original_annotations_immutable": {
+  "checked": 0,
+  "changed": [],
+  "missing": [],
+  "immutable": true
+ },
+ "rules": [
+  "only packets with a disagreement, an invalid annotation, or coverage by only one reviewer enter adjudication",
+  "original reviewer annotations are NEVER overwritten - adjudicated labels live in this separate store and the originals are digest-verified",
+  "the adjudicator sees both reviewer labels ONLY during adjudication",
+  "an adjudication_reason and an adjudicator_id are mandatory"
+ ]
+}

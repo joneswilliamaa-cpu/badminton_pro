@@ -1,0 +1,139 @@
+{
+  "layer": "MATCH_ANALYTICS",
+  "policy_version": "match_analytics/1",
+  "schema_version": "match_analytics/1",
+  "production_state": "READY_FOR_MEASUREMENT",
+  "production_recommendation": "DO_NOT_SHIP_ENABLED",
+  "promotion_policy": "REFUSED_NOT_LOCKED",
+  "promotion_policy_reason": "promotion cannot legally begin. It requires validated rally segmentation, validated identity/attribution, independent match-level ground truth and a locked promotion policy with predeclared acceptance criteria. None of those exists, so no promotion workflow could be run and none failed. That is REFUSED_NOT_LOCKED, not NOT_PROMOTED.",
+  "shipped_enabled": false,
+  "MATCH_ANALYTICS_ACCURACY": "NOT_MEASURED",
+  "accuracy_note": "no independently annotated match-level ground truth exists in this repository. No precision or recall is computed for score, winner, rally boundaries, player identity or tactics. A mechanism rate is not an accuracy metric.",
+  "measurement_statuses": [
+    "MEASURED",
+    "MISSING",
+    "UNAVAILABLE",
+    "AMBIGUOUS",
+    "NOT_VALIDATED",
+    "NOT_COMPARABLE"
+  ],
+  "value_bearing_statuses": [
+    "MEASURED"
+  ],
+  "sections": [
+    "observation_summary",
+    "rally_summary",
+    "player_track_summary",
+    "court_observation_summary",
+    "player_movement_summary",
+    "contact_summary",
+    "attribution_summary",
+    "shot_summary",
+    "match_observability",
+    "match_interpretation"
+  ],
+  "upstream_status_codes": [
+    "RALLY_ANALYTICS_UNAVAILABLE",
+    "RALLY_CANDIDATES_MEASURED",
+    "RALLY_ANALYTICS_NOT_VALIDATED",
+    "CONTACT_UNAVAILABLE",
+    "PLAYER_CONTACT_UNAVAILABLE",
+    "SHOT_ANALYTICS_UNAVAILABLE",
+    "MOVEMENT_ANALYTICS_UNAVAILABLE",
+    "MOVEMENT_MEASURED_NOT_VALIDATED",
+    "COURT_MEASUREMENT_UNAVAILABLE",
+    "COURT_MEASUREMENT_MEASURED"
+  ],
+  "supported_modes": [
+    "experimental"
+  ],
+  "supported_actions": [
+    "observe"
+  ],
+  "refused_actions": [
+    "emit",
+    "promote",
+    "score_match",
+    "declare_winner"
+  ],
+  "refused_config_keys": [
+    "assume_badminton",
+    "infer_domain",
+    "force",
+    "override",
+    "bypass",
+    "allow_unvalidated",
+    "declare_winner",
+    "score_match",
+    "cross_video_merge",
+    "merge_videos",
+    "promote"
+  ],
+  "domain": {
+    "requires": [
+      "domain_sport",
+      "domain_declared"
+    ],
+    "defaults": {
+      "domain_sport": null,
+      "domain_declared": false
+    },
+    "inferred": false,
+    "declaration_provenance": "DECLARED_BY_CONFIGURATION_NOT_INFERRED_FROM_ANY_SIGNAL",
+    "why_not_inferred": "court validity was measured as a domain discriminator and failed - the football control validated on 1% of frames and real 1080p broadcast badminton on 2%. Racket and shuttle detectors fire on football too, and a filename is not evidence."
+  },
+  "parameters": {
+    "domain_sport": {
+      "value": null,
+      "evidence_class": "DECLARED_NOT_INFERRED"
+    },
+    "domain_declared": {
+      "value": false,
+      "evidence_class": "DECLARED_NOT_INFERRED"
+    },
+    "minimum_observation_frames": {
+      "value": null,
+      "evidence_class": "NOT_CALIBRATED"
+    },
+    "minimum_rally_candidates": {
+      "value": null,
+      "evidence_class": "NOT_CALIBRATED"
+    },
+    "stale_track_seconds": {
+      "value": null,
+      "evidence_class": "NOT_CALIBRATED"
+    },
+    "max_tracked_players": {
+      "value": 512,
+      "evidence_class": "DECLARED_STRUCTURAL"
+    },
+    "max_tracked_rallies": {
+      "value": 1024,
+      "evidence_class": "DECLARED_STRUCTURAL"
+    },
+    "max_retained_rally_durations": {
+      "value": 1024,
+      "evidence_class": "DECLARED_STRUCTURAL"
+    }
+  },
+  "measured": {
+    "arm_abc_verdict": "PASS",
+    "determinism_verdict": "PASS",
+    "failure_injection_verdict": "PASS",
+    "soak_verdict": "PASS",
+    "negative_control_verdict": "PASS",
+    "observe_ms_per_frame_720p": 0.00493,
+    "finalize_ms_per_match_720p": 0.08844,
+    "vram_delta_mb": 0,
+    "soak_frames": 54000,
+    "soak_rss_drift_mb": 0.141,
+    "memory_scaling_bounded": true,
+    "upstream_layers_enabled": []
+  },
+  "tests": {
+    "before": 1761,
+    "new": 130,
+    "after": 1891,
+    "failed": 0
+  }
+}

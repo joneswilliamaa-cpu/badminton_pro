@@ -1,0 +1,23 @@
+{
+  "domain": "attribution",
+  "status": "NOT_MEASURED",
+  "metrics": null,
+  "state": "REFUSED_INSUFFICIENT_EVIDENCE",
+  "blockers": [
+    "no human annotations exist",
+    "no authority-approved threshold policy",
+    "no valid evaluation split"
+  ],
+  "metrics_not_computed": [
+    "attribution_accuracy",
+    "false_attribution_rate",
+    "ambiguity_rate",
+    "unavailable_rate"
+  ],
+  "ground_truth_events": 0,
+  "predicted_events": "NOT_MEASURED",
+  "matching": "ONE_TO_ONE",
+  "matching_rule": "one physical event matches at most one prediction. Ten detections of one contact earn one true positive and nine false positives, because the unit of truth is the event, not the frame.",
+  "not_measured_is_not_failure": "NOT_MEASURED means the evaluation could not legally run. It is not a score of zero and must never be read as one.",
+  "wrong_player_rule": "a correctly detected contact attributed to the wrong player is a WRONG ATTRIBUTION, never a partial success. The event was found and the question about it was answered incorrectly."
+}

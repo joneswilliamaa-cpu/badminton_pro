@@ -1,0 +1,683 @@
+{
+  "schema_version": "player_performance/1",
+  "policy_version": "player_performance_analytics/1",
+  "records": {
+    "per_frame_node": {
+      "location": "system.player_performance_analytics",
+      "present_when": "the layer is enabled; ABSENT otherwise, which is what keeps a disabled run byte-identical",
+      "validated_by": "perception_schema._validate_player_performance",
+      "example": {
+        "schema_version": "player_performance/1",
+        "policy_version": "player_performance_analytics/1",
+        "status": "UNAVAILABLE",
+        "validation_status": "NOT_VALIDATED",
+        "domain_status": "BADMINTON_SEMANTICS_UNAVAILABLE",
+        "identity_scope": "LOCAL_TRACK",
+        "global_player_analytics": "NOT_AVAILABLE",
+        "court_status": "INVALID",
+        "observed_analytics_player_ids": [],
+        "observed_player_count": 0,
+        "reason_codes": [
+          "IDENTITY_IS_A_LOCAL_TRACK_AND_DOES_NOT_PERSIST_ACROSS_CAMERA_CUTS",
+          "MOVEMENT_AND_VISIBILITY_MEASUREMENTS_ARE_NOT_BADMINTON_PERFORMANCE_AND_NO_SKILL_IS_CLAIMED",
+          "NO_METRIC_IN_THIS_RECORD_HAS_BEEN_VALIDATED_AGAINST_ANY_GROUND_TRUTH",
+          "PLAYER_PERFORMANCE_ANALYTICS_DISABLED"
+        ],
+        "diagnostics": {
+          "frames_seen": 1,
+          "tracked_players": 0,
+          "tracked_player_capacity": 256,
+          "evicted_players": 0,
+          "aggregate_published_here": false
+        }
+      }
+    },
+    "aggregate_record": {
+      "location": "manifest.player_performance_analytics.records[]",
+      "produced_by": "finalize(), once per video, never per frame",
+      "validated_by": "perception_schema.validate_player_performance_record",
+      "example": {
+        "schema_version": "player_performance/1",
+        "policy_version": "player_performance_analytics/1",
+        "analytics_player_id": "example:track_17",
+        "identity": {
+          "global_player_id": null,
+          "identity_scope": "LOCAL_TRACK",
+          "identity_status": "NOT_GLOBAL",
+          "source_clip": "example",
+          "local_track_id": 17,
+          "global_player_analytics": "NOT_AVAILABLE",
+          "cross_shot_identity": "UNAVAILABLE",
+          "camera_shot_ids": [
+            0
+          ],
+          "camera_shot_ids_truncated": false,
+          "spans_camera_cut": false,
+          "identity_note": "a local tracker id. It does not persist across camera cuts and never identifies the same person in another video. Two records with the same local_track_id and different source_clip are different players."
+        },
+        "domain": {
+          "domain_status": "BADMINTON_DECLARED",
+          "declaration": "BADMINTON",
+          "declaration_provenance": "DECLARED_BY_CONFIGURATION_NOT_MEASURED",
+          "badminton_semantics_permitted": true,
+          "why_not_inferred": "court validity was measured as a domain discriminator and failed: the football control validated on 1% of frames and real 1080p broadcast badminton (video1_kff) on 2%. A signal that ranks real badminton barely above football cannot decide this, so it is declared."
+        },
+        "observation": {
+          "frames_observed": {
+            "value": 30,
+            "unit": "frames",
+            "status": "MEASURED"
+          },
+          "observation_duration_seconds": {
+            "value": 0.9667,
+            "unit": "seconds",
+            "status": "MEASURED"
+          },
+          "first_frame": {
+            "value": 0,
+            "unit": "frame_index",
+            "status": "MEASURED"
+          },
+          "last_frame": {
+            "value": 29,
+            "unit": "frame_index",
+            "status": "MEASURED"
+          },
+          "visibility_fraction": {
+            "value": 1.0,
+            "unit": "fraction",
+            "status": "MEASURED",
+            "note": "observed frames divided by the track's own first-to-last span, not by the video length"
+          },
+          "track_span_frames": {
+            "value": 30,
+            "unit": "frames",
+            "status": "MEASURED"
+          },
+          "tracking_gap_count": {
+            "value": 0,
+            "unit": "count",
+            "status": "MEASURED"
+          },
+          "maximum_tracking_gap": {
+            "value": 0,
+            "unit": "frames",
+            "status": "MEASURED"
+          },
+          "track_fragment_count": {
+            "value": 1,
+            "unit": "count",
+            "status": "MEASURED"
+          }
+        },
+        "movement": {
+          "cumulative_pixel_distance": {
+            "value": 58.0,
+            "unit": "pixels",
+            "status": "MEASURED",
+            "note": "summed over consecutive REAL observations of this track within one camera shot; Kalman-predicted frames contribute nothing"
+          },
+          "mean_pixel_speed": {
+            "value": 60.0,
+            "unit": "pixels_per_second",
+            "status": "MEASURED"
+          },
+          "median_pixel_speed": {
+            "value": 50.0,
+            "unit": "pixels_per_second",
+            "status": "MEASURED",
+            "quantisation": 25.0,
+            "note": "lower edge of the containing histogram bin; the true median lies in [value, value + quantisation)"
+          },
+          "p95_pixel_speed": {
+            "value": 50.0,
+            "unit": "pixels_per_second",
+            "status": "MEASURED",
+            "quantisation": 25.0,
+            "note": "lower edge of the containing histogram bin; the true p95 lies in [value, value + quantisation)"
+          },
+          "peak_pixel_speed": {
+            "value": 60.0,
+            "unit": "pixels_per_second",
+            "status": "MEASURED",
+            "note": "exact, not quantised"
+          },
+          "movement_duration_seconds": {
+            "value": 0.9667,
+            "unit": "seconds",
+            "status": "MEASURED"
+          },
+          "displacement_samples": {
+            "value": 29,
+            "unit": "count",
+            "status": "MEASURED"
+          },
+          "segments_excluded_long_gap": {
+            "value": 0,
+            "unit": "count",
+            "status": "MEASURED"
+          },
+          "segments_excluded_camera_cut": {
+            "value": 0,
+            "unit": "count",
+            "status": "MEASURED"
+          },
+          "speed_histogram_overflow": {
+            "value": 0,
+            "unit": "count",
+            "status": "MEASURED"
+          },
+          "cumulative_court_distance_m": {
+            "value": 1.0456,
+            "unit": "meters",
+            "status": "MEASURED"
+          },
+          "mean_court_speed_mps": {
+            "value": 1.0817,
+            "unit": "meters_per_second",
+            "status": "MEASURED"
+          },
+          "median_court_speed_mps": {
+            "value": 1.0,
+            "unit": "meters_per_second",
+            "status": "MEASURED",
+            "quantisation": 0.25
+          },
+          "p95_court_speed_mps": {
+            "value": 1.0,
+            "unit": "meters_per_second",
+            "status": "MEASURED",
+            "quantisation": 0.25
+          },
+          "peak_court_speed_mps": {
+            "value": 1.0817,
+            "unit": "meters_per_second",
+            "status": "MEASURED",
+            "note": "exact, and a SINGLE-SAMPLE maximum. It is the most artifact-sensitive number in this record: one box jump between two frames sets it. Read it next to court_speed_samples_above_human_sprint_record before quoting it as athletic performance."
+          },
+          "court_speed_samples_above_human_sprint_record": {
+            "value": 0,
+            "unit": "count",
+            "status": "MEASURED",
+            "note": "samples faster than 12.42 m/s, the fastest speed any human has been recorded running. A non-zero count means the speed distribution contains tracker artifacts. NOTHING is filtered on this: the reference is an external published constant used only to count."
+          },
+          "court_movement_duration_seconds": {
+            "value": 0.9667,
+            "unit": "seconds",
+            "status": "MEASURED"
+          },
+          "court_displacement_samples": {
+            "value": 29,
+            "unit": "count",
+            "status": "MEASURED"
+          }
+        },
+        "court_coverage": {
+          "court_valid_frames": {
+            "value": 30,
+            "unit": "frames",
+            "status": "MEASURED"
+          },
+          "occupied_cells": {
+            "value": 3,
+            "unit": "cells",
+            "status": "MEASURED"
+          },
+          "grid_cells": {
+            "value": 72,
+            "unit": "cells",
+            "status": "MEASURED"
+          },
+          "coverage_fraction": {
+            "value": 0.0417,
+            "unit": "fraction",
+            "status": "MEASURED"
+          },
+          "mean_court_position": {
+            "value": {
+              "x": 1.29,
+              "y": 3.435
+            },
+            "unit": "meters",
+            "status": "MEASURED"
+          },
+          "court_position_variance": {
+            "value": {
+              "x": 0.03,
+              "y": 0.0674
+            },
+            "unit": "meters_squared",
+            "status": "MEASURED"
+          },
+          "position_density": {
+            "value": {
+              "cells_occupied": 3,
+              "frames": 30,
+              "frames_per_occupied_cell": 10.0
+            },
+            "unit": "none",
+            "status": "MEASURED"
+          },
+          "frames_by_court_region": {
+            "value": {
+              "COURT_HALF_LOW_Y|front|left": 0,
+              "COURT_HALF_LOW_Y|front|centre": 0,
+              "COURT_HALF_LOW_Y|front|right": 0,
+              "COURT_HALF_LOW_Y|mid|left": 30,
+              "COURT_HALF_LOW_Y|mid|centre": 0,
+              "COURT_HALF_LOW_Y|mid|right": 0,
+              "COURT_HALF_LOW_Y|rear|left": 0,
+              "COURT_HALF_LOW_Y|rear|centre": 0,
+              "COURT_HALF_LOW_Y|rear|right": 0,
+              "COURT_HALF_HIGH_Y|front|left": 0,
+              "COURT_HALF_HIGH_Y|front|centre": 0,
+              "COURT_HALF_HIGH_Y|front|right": 0,
+              "COURT_HALF_HIGH_Y|mid|left": 0,
+              "COURT_HALF_HIGH_Y|mid|centre": 0,
+              "COURT_HALF_HIGH_Y|mid|right": 0,
+              "COURT_HALF_HIGH_Y|rear|left": 0,
+              "COURT_HALF_HIGH_Y|rear|centre": 0,
+              "COURT_HALF_HIGH_Y|rear|right": 0
+            },
+            "unit": "frames",
+            "status": "MEASURED"
+          },
+          "time_by_court_region": {
+            "value": {
+              "COURT_HALF_LOW_Y|front|left": 0.0,
+              "COURT_HALF_LOW_Y|front|centre": 0.0,
+              "COURT_HALF_LOW_Y|front|right": 0.0,
+              "COURT_HALF_LOW_Y|mid|left": 1.0,
+              "COURT_HALF_LOW_Y|mid|centre": 0.0,
+              "COURT_HALF_LOW_Y|mid|right": 0.0,
+              "COURT_HALF_LOW_Y|rear|left": 0.0,
+              "COURT_HALF_LOW_Y|rear|centre": 0.0,
+              "COURT_HALF_LOW_Y|rear|right": 0.0,
+              "COURT_HALF_HIGH_Y|front|left": 0.0,
+              "COURT_HALF_HIGH_Y|front|centre": 0.0,
+              "COURT_HALF_HIGH_Y|front|right": 0.0,
+              "COURT_HALF_HIGH_Y|mid|left": 0.0,
+              "COURT_HALF_HIGH_Y|mid|centre": 0.0,
+              "COURT_HALF_HIGH_Y|mid|right": 0.0,
+              "COURT_HALF_HIGH_Y|rear|left": 0.0,
+              "COURT_HALF_HIGH_Y|rear|centre": 0.0,
+              "COURT_HALF_HIGH_Y|rear|right": 0.0
+            },
+            "unit": "seconds",
+            "status": "MEASURED",
+            "note": "seconds are frames divided by the source frame rate"
+          },
+          "region_definition": {
+            "value": "GEOMETRIC_ONLY: halves named by coordinate, depth measured from the net within the player's own half, lateral thirds of the court width. No attacking, defensive or tactical meaning is claimed or derivable.",
+            "unit": "none",
+            "status": "MEASURED"
+          }
+        },
+        "movement_intensity": {
+          "stationary_fraction": {
+            "value": null,
+            "unit": "fraction",
+            "status": "UNAVAILABLE",
+            "reason": "MOVEMENT_INTENSITY_THRESHOLDS_ARE_NOT_CALIBRATED_AND_SHIP_NULL"
+          },
+          "moving_fraction": {
+            "value": null,
+            "unit": "fraction",
+            "status": "UNAVAILABLE",
+            "reason": "MOVEMENT_INTENSITY_THRESHOLDS_ARE_NOT_CALIBRATED_AND_SHIP_NULL"
+          },
+          "movement_burst_count": {
+            "value": null,
+            "unit": "count",
+            "status": "UNAVAILABLE",
+            "reason": "MOVEMENT_INTENSITY_THRESHOLDS_ARE_NOT_CALIBRATED_AND_SHIP_NULL"
+          },
+          "high_velocity_intervals": {
+            "value": null,
+            "unit": "count",
+            "status": "UNAVAILABLE",
+            "reason": "MOVEMENT_INTENSITY_THRESHOLDS_ARE_NOT_CALIBRATED_AND_SHIP_NULL"
+          },
+          "thresholds": {
+            "value": null,
+            "unit": "none",
+            "status": "UNAVAILABLE",
+            "reason": "MOVEMENT_INTENSITY_THRESHOLDS_ARE_NOT_CALIBRATED_AND_SHIP_NULL"
+          }
+        },
+        "pose_availability": {
+          "pose_available_fraction": {
+            "value": null,
+            "unit": "fraction",
+            "status": "UNAVAILABLE",
+            "reason": "POSE_LAYER_IS_NOT_ENABLED_WHICH_IS_NOT_THE_SAME_AS_NO_POSE"
+          },
+          "pose_low_fraction": {
+            "value": null,
+            "unit": "fraction",
+            "status": "UNAVAILABLE",
+            "reason": "POSE_LAYER_IS_NOT_ENABLED_WHICH_IS_NOT_THE_SAME_AS_NO_POSE"
+          },
+          "keypoint_availability": {
+            "value": null,
+            "unit": "fraction",
+            "status": "UNAVAILABLE",
+            "reason": "POSE_LAYER_IS_NOT_ENABLED_WHICH_IS_NOT_THE_SAME_AS_NO_POSE"
+          },
+          "pose_continuity": {
+            "value": null,
+            "unit": "count",
+            "status": "UNAVAILABLE",
+            "reason": "POSE_LAYER_IS_NOT_ENABLED_WHICH_IS_NOT_THE_SAME_AS_NO_POSE"
+          },
+          "pose_frames": {
+            "value": 0,
+            "unit": "frames",
+            "status": "MEASURED",
+            "note": "frames on which a pose key was present at all"
+          }
+        },
+        "tracking_quality": {
+          "track_duration_seconds": {
+            "value": 0.9667,
+            "unit": "seconds",
+            "status": "MEASURED"
+          },
+          "track_duration_frames": {
+            "value": 30,
+            "unit": "frames",
+            "status": "MEASURED"
+          },
+          "gap_count": {
+            "value": 0,
+            "unit": "count",
+            "status": "MEASURED"
+          },
+          "maximum_gap_frames": {
+            "value": 0,
+            "unit": "frames",
+            "status": "MEASURED"
+          },
+          "predicted_frame_fraction": {
+            "value": 0.0,
+            "unit": "fraction",
+            "status": "MEASURED"
+          },
+          "observed_frame_fraction": {
+            "value": 1.0,
+            "unit": "fraction",
+            "status": "MEASURED"
+          },
+          "detected_frames": {
+            "value": 30,
+            "unit": "frames",
+            "status": "MEASURED"
+          },
+          "recovered_frames": {
+            "value": 0,
+            "unit": "frames",
+            "status": "MEASURED"
+          },
+          "predicted_frames": {
+            "value": 0,
+            "unit": "frames",
+            "status": "MEASURED"
+          },
+          "confirmed_frames": {
+            "value": 30,
+            "unit": "frames",
+            "status": "MEASURED"
+          },
+          "fragmentation": {
+            "value": 1,
+            "unit": "count",
+            "status": "MEASURED"
+          },
+          "identity_scope": {
+            "value": "LOCAL_TRACK",
+            "unit": "none",
+            "status": "MEASURED"
+          },
+          "spans_camera_cut": {
+            "value": false,
+            "unit": "none",
+            "status": "MEASURED"
+          },
+          "diagnostic_note": {
+            "value": "track quality is evidence ABOUT the measurement, not player performance. A fragmented track describes the tracker, not the athlete.",
+            "unit": "none",
+            "status": "MEASURED"
+          }
+        },
+        "experimental_evidence": {
+          "contact_event_candidates": {
+            "value": null,
+            "unit": "count",
+            "status": "UNAVAILABLE",
+            "reason": "THE_EXPERIMENTAL_UPSTREAM_LAYER_IS_DISABLED_WHICH_IS_NOT_THE_SAME_AS_A_ZERO_COUNT",
+            "source": "temporal_contact_event_segmentation"
+          },
+          "attributed_contact_candidates": {
+            "value": null,
+            "unit": "count",
+            "status": "UNAVAILABLE",
+            "reason": "THE_EXPERIMENTAL_UPSTREAM_LAYER_IS_DISABLED_WHICH_IS_NOT_THE_SAME_AS_A_ZERO_COUNT",
+            "source": "contact_event_attribution"
+          },
+          "racket_association_frames": {
+            "value": null,
+            "unit": "frames",
+            "status": "UNAVAILABLE",
+            "reason": "THE_EXPERIMENTAL_UPSTREAM_LAYER_IS_DISABLED_WHICH_IS_NOT_THE_SAME_AS_A_ZERO_COUNT",
+            "source": "racket_association"
+          },
+          "pose_gate_high_frames": {
+            "value": null,
+            "unit": "frames",
+            "status": "UNAVAILABLE",
+            "reason": "POSE_LAYER_IS_NOT_ENABLED_WHICH_IS_NOT_THE_SAME_AS_NO_POSE",
+            "source": "pose_quality_gate"
+          },
+          "confirmed_player_contact_count": {
+            "value": null,
+            "unit": "count",
+            "status": "UNAVAILABLE",
+            "reason": "CONTACT_ATTRIBUTION_IS_NOT_VALIDATED_SO_NO_PER_PLAYER_CONTACT_COUNT_CAN_BE_PRODUCED",
+            "source": "contact_event_attribution",
+            "note": "contact attribution is NOT validated, so no per-player contact count exists. This is UNAVAILABLE, not zero."
+          },
+          "experimental_note": {
+            "value": "candidate counts from experimental layers are NOT player statistics. '12 contact candidates' is not '12 hits': neither the contact detection nor the attribution that would say whose hit it was has been validated.",
+            "unit": "none",
+            "status": "MEASURED"
+          }
+        },
+        "metric_summary": {
+          "measured_count": 53,
+          "validated_count": 0,
+          "candidate_count": 0,
+          "ambiguous_count": 0,
+          "missing_count": 0,
+          "unavailable_count": 14,
+          "not_validated_count": 0,
+          "total_metrics": 67
+        },
+        "provenance": {
+          "source_clip": "example",
+          "analytics_player_id": "example:track_17",
+          "local_track_id": 17,
+          "frame_range": [
+            0,
+            29
+          ],
+          "frames_observed": 30,
+          "court_valid_frames": 30,
+          "court_status": "VALID",
+          "coordinate_spaces": {
+            "movement_pixel": "IMAGE_PIXELS",
+            "movement_court": "COURT_METERS",
+            "coverage": "COURT_METERS"
+          },
+          "source_frame_rate": 30.0,
+          "upstream_sources": [
+            "court_geometry",
+            "player_tracking"
+          ],
+          "measurement_class": "DIRECTLY_MEASURED_FROM_ENABLED_PERCEPTION_OUTPUTS",
+          "experimental_sources_consumed": [],
+          "validated_sources_consumed": [],
+          "no_validated_contact_claim": "no field in this record asserts a contact, a shot or a hit. The experimental block carries candidate counts only, and they are marked UNAVAILABLE or CANDIDATE, never VALIDATED.",
+          "policy_evidence_class": {
+            "domain_declaration": "DECLARED_NOT_MEASURED",
+            "stationary_speed_px_per_s": "NOT_CALIBRATED",
+            "stationary_speed_m_per_s": "NOT_CALIBRATED",
+            "burst_speed_px_per_s": "NOT_CALIBRATED",
+            "burst_speed_m_per_s": "NOT_CALIBRATED",
+            "minimum_burst_duration_seconds": "NOT_CALIBRATED",
+            "max_tracked_players": "DECLARED_STRUCTURAL",
+            "court_grid_cols": "DECLARED_STRUCTURAL",
+            "court_grid_rows": "DECLARED_STRUCTURAL",
+            "speed_histogram_bin_px_per_s": "DECLARED_STRUCTURAL",
+            "speed_histogram_bins": "DECLARED_STRUCTURAL",
+            "court_speed_histogram_bin_m_per_s": "DECLARED_STRUCTURAL",
+            "court_speed_histogram_bins": "DECLARED_STRUCTURAL",
+            "max_displacement_gap_frames": "DECLARED_STRUCTURAL",
+            "max_camera_shots_tracked": "DECLARED_STRUCTURAL",
+            "include_non_players": "DECLARED_STRUCTURAL"
+          }
+        },
+        "reason_codes": [
+          "CONTACT_ATTRIBUTION_IS_NOT_VALIDATED_SO_NO_PER_PLAYER_CONTACT_COUNT_CAN_BE_PRODUCED",
+          "IDENTITY_IS_A_LOCAL_TRACK_AND_DOES_NOT_PERSIST_ACROSS_CAMERA_CUTS",
+          "MOVEMENT_AND_VISIBILITY_MEASUREMENTS_ARE_NOT_BADMINTON_PERFORMANCE_AND_NO_SKILL_IS_CLAIMED",
+          "MOVEMENT_INTENSITY_THRESHOLDS_ARE_NOT_CALIBRATED_AND_SHIP_NULL",
+          "NO_METRIC_IN_THIS_RECORD_HAS_BEEN_VALIDATED_AGAINST_ANY_GROUND_TRUTH",
+          "POSE_LAYER_IS_NOT_ENABLED_WHICH_IS_NOT_THE_SAME_AS_NO_POSE",
+          "QUANTILES_ARE_READ_FROM_A_FIXED_WIDTH_HISTOGRAM_AND_ARE_QUANTISED",
+          "THE_EXPERIMENTAL_UPSTREAM_LAYER_IS_DISABLED_WHICH_IS_NOT_THE_SAME_AS_A_ZERO_COUNT"
+        ],
+        "validation_status": "NOT_VALIDATED",
+        "generated_at": null
+      }
+    },
+    "comparison": {
+      "produced_by": "compare_players / compare_records",
+      "validated_by": "perception_schema.validate_player_comparison",
+      "outcomes": [
+        "PLAYER_A_HIGHER",
+        "PLAYER_B_HIGHER",
+        "TIE",
+        "NOT_COMPARABLE"
+      ],
+      "ranking": null
+    }
+  },
+  "metric_cell": {
+    "keys": [
+      "value",
+      "unit",
+      "status",
+      "reason?",
+      "source?",
+      "quantisation?",
+      "note?"
+    ],
+    "rule": "value is non-null ONLY under MEASURED, VALIDATED or CANDIDATE. Any other status carries value null AND a reason. Building a cell that breaks this raises in the layer and again in the schema."
+  },
+  "evidence_states": {
+    "MEASURED": "directly computed from available pipeline evidence",
+    "VALIDATED": "an upstream VALIDATED component supplied it - unreachable in this build, VALIDATED_SOURCES is empty",
+    "CANDIDATE": "from an experimental candidate-generating component",
+    "AMBIGUOUS": "evidence exists but cannot resolve one interpretation",
+    "MISSING": "expected source data was absent",
+    "UNAVAILABLE": "the required upstream capability is unavailable",
+    "NOT_VALIDATED": "an observation was produced but its correctness is unknown"
+  },
+  "metric_groups": [
+    "observation",
+    "movement",
+    "court_coverage",
+    "movement_intensity",
+    "pose_availability",
+    "tracking_quality",
+    "experimental_evidence"
+  ],
+  "units": [
+    "frames",
+    "seconds",
+    "pixels",
+    "pixels_per_second",
+    "meters",
+    "meters_per_second",
+    "fraction",
+    "count",
+    "cells",
+    "frame_index",
+    "meters_squared",
+    "none"
+  ],
+  "reason_codes": [
+    "PLAYER_PERFORMANCE_ANALYTICS_DISABLED",
+    "PLAYER_PERFORMANCE_ANALYTICS_COMPONENT_FAILED",
+    "NO_METRIC_IN_THIS_RECORD_HAS_BEEN_VALIDATED_AGAINST_ANY_GROUND_TRUTH",
+    "MOVEMENT_AND_VISIBILITY_MEASUREMENTS_ARE_NOT_BADMINTON_PERFORMANCE_AND_NO_SKILL_IS_CLAIMED",
+    "IDENTITY_IS_A_LOCAL_TRACK_AND_DOES_NOT_PERSIST_ACROSS_CAMERA_CUTS",
+    "COURT_GEOMETRY_WAS_NOT_VALID_ON_ANY_OBSERVED_FRAME",
+    "COURT_GEOMETRY_WAS_VALID_ON_ONLY_A_SUBSET_OF_THE_OBSERVED_FRAMES",
+    "BADMINTON_DOMAIN_WAS_NOT_DECLARED_SO_COURT_DEPENDENT_METRICS_ARE_WITHHELD",
+    "INPUT_IS_DECLARED_NON_BADMINTON_SO_BADMINTON_SEMANTICS_ARE_WITHHELD",
+    "FRAME_RATE_UNAVAILABLE_OR_INVALID_SO_TIME_DERIVED_METRICS_ARE_WITHHELD",
+    "NO_USABLE_TIMESTAMP_ON_THIS_FRAME",
+    "FRAME_ARRIVED_OUT_OF_ORDER_AND_WAS_REFUSED",
+    "DUPLICATE_FRAME_INDEX_REPLACED_THE_PREVIOUS_OBSERVATION",
+    "A_NON_FINITE_INPUT_WAS_DISCARDED",
+    "A_DEGENERATE_OR_INVALID_BOUNDING_BOX_WAS_DISCARDED",
+    "DUPLICATE_LOCAL_TRACK_ID_WITHIN_ONE_FRAME_WAS_REFUSED",
+    "EVERY_OBSERVATION_OF_THIS_TRACK_WAS_A_KALMAN_PREDICTION",
+    "POSE_LAYER_IS_NOT_ENABLED_WHICH_IS_NOT_THE_SAME_AS_NO_POSE",
+    "MOVEMENT_INTENSITY_THRESHOLDS_ARE_NOT_CALIBRATED_AND_SHIP_NULL",
+    "THE_EXPERIMENTAL_UPSTREAM_LAYER_IS_DISABLED_WHICH_IS_NOT_THE_SAME_AS_A_ZERO_COUNT",
+    "CONTACT_ATTRIBUTION_IS_NOT_VALIDATED_SO_NO_PER_PLAYER_CONTACT_COUNT_CAN_BE_PRODUCED",
+    "THIS_TRACK_WAS_OBSERVED_IN_MORE_THAN_ONE_CAMERA_SHOT",
+    "TOO_FEW_OBSERVATIONS_TO_COMPUTE_A_DISPLACEMENT",
+    "THE_TRACKED_PLAYER_MAP_REACHED_ITS_CAP_AND_THE_OLDEST_ENTRY_WAS_EVICTED",
+    "QUANTILES_ARE_READ_FROM_A_FIXED_WIDTH_HISTOGRAM_AND_ARE_QUANTISED"
+  ],
+  "forbidden_keys": [
+    "winner",
+    "unforced_error",
+    "unforced_errors",
+    "smash_count",
+    "clear_count",
+    "drop_count",
+    "serve_count",
+    "serve_statistics",
+    "hit_count",
+    "shot_accuracy",
+    "rally_wins",
+    "rallies_won",
+    "points_won",
+    "point_won",
+    "tactical_superiority",
+    "fatigue",
+    "fatigue_index",
+    "skill_level",
+    "player_ranking",
+    "rank",
+    "score",
+    "player_better",
+    "better_player",
+    "performance_score",
+    "performance_rating",
+    "efficiency_rating",
+    "technique_quality",
+    "balance_quality",
+    "injury_risk",
+    "confirmed_shot_count",
+    "confirmed_hit_count",
+    "validated_performance"
+  ],
+  "forbidden_key_exception": {
+    "technique_quality": "published as an explicitly UNAVAILABLE cell. A refusal to claim is not a claim, and stating it in the record is more useful than silence."
+  }
+}

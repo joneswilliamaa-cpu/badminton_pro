@@ -1,0 +1,62 @@
+{
+ "service_version": "bfmd_freeze_audit/1",
+ "rows": [
+  {
+   "class": "clear",
+   "count": 606,
+   "percentage": 5.3624,
+   "complete_feature_count": 0,
+   "partial_feature_count": 2,
+   "contact_correspondence_count": 2
+  },
+  {
+   "class": "drop",
+   "count": 905,
+   "percentage": 8.0081,
+   "complete_feature_count": 0,
+   "partial_feature_count": 1,
+   "contact_correspondence_count": 1
+  },
+  {
+   "class": "smash",
+   "count": 1354,
+   "percentage": 11.9812,
+   "complete_feature_count": 0,
+   "partial_feature_count": 2,
+   "contact_correspondence_count": 2
+  },
+  {
+   "class": "drive",
+   "count": 868,
+   "percentage": 7.6807,
+   "complete_feature_count": 0,
+   "partial_feature_count": 1,
+   "contact_correspondence_count": 1
+  },
+  {
+   "class": "lift",
+   "count": 2098,
+   "percentage": 18.5647,
+   "complete_feature_count": 4,
+   "partial_feature_count": 1,
+   "contact_correspondence_count": 5
+  },
+  {
+   "class": "net_shot",
+   "count": 2875,
+   "percentage": 25.4402,
+   "complete_feature_count": 3,
+   "partial_feature_count": 6,
+   "contact_correspondence_count": 9
+  }
+ ],
+ "block": {
+  "class": "block",
+  "count": 919,
+  "mapped_to_defence": false
+ },
+ "defence": "NOT_ESTABLISHED",
+ "no_rebalancing": "No SMOTE, oversampling, undersampling, duplication or synthetic generation was applied. The natural distribution is a property of the corpus and the first thing a balancing step destroys.",
+ "measurement_scope": "SAMPLE_MEASUREMENT",
+ "generated_at": "2026-09-12T01:49:26.609316+00:00"
+}

@@ -1,0 +1,2550 @@
+{
+ "generated_at": "2026-09-11T15:09:44.189926+00:00",
+ "candidate_schema_version": "bfmd_training_candidate/1",
+ "states": [
+  "CANDIDATE",
+  "BLOCKED",
+  "UNAVAILABLE",
+  "REQUIRES_REVIEW"
+ ],
+ "records": 11301,
+ "state_counts": {
+  "REQUIRES_REVIEW": 2595,
+  "BLOCKED": 8706
+ },
+ "blocker_counts": {
+  "SOURCE_LABEL_HAS_NO_TARGET_COUNTERPART": 2595,
+  "NO_APPROVED_LABEL_MAPPING": 11301,
+  "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE": 11301,
+  "PROJECT_GOVERNANCE_GATES_BLOCKED": 11301
+ },
+ "training_eligible": 0,
+ "training_eligible_note": "TRAINING_ELIGIBLE is not a state any record can reach today. It requires every authoritative gate to permit it, and four of them refuse.",
+ "requires_review_means": "The record has a real label that no target class spells. It is not rejected and not eligible - a domain reviewer has to decide whether a correspondence exists.",
+ "governance_gates": {
+  "HUMAN_ANNOTATED": "BLOCKED",
+  "DEFINITIONS_APPROVED": "BLOCKED",
+  "DOMAIN_QUESTIONS_RESOLVED": "BLOCKED",
+  "INTER_RATER_POLICY_APPROVED": "BLOCKED",
+  "GROUND_TRUTH_APPROVED": "BLOCKED",
+  "FEATURE_SCHEMA_COMPATIBLE": "PASS",
+  "FEATURE_VECTOR_IMMUTABLE": "NOT_CHECKED",
+  "PROVENANCE_COMPLETE": "NOT_CHECKED",
+  "SPLIT_ISOLATION_VERIFIED": "PASS",
+  "EVALUATION_POLICY_APPROVED": "BLOCKED"
+ },
+ "label_coverage": {
+  "service_version": "bfmd_bridge_service/1",
+  "rows": [
+   {
+    "target_class": "SMASH",
+    "bfmd_source_label": "smash",
+    "count": 1354,
+    "unique_matches": 12,
+    "unique_rallies": 716,
+    "mapping_status": "NOT_AUTHORISED",
+    "approved_target_label": null
+   },
+   {
+    "target_class": "CLEAR",
+    "bfmd_source_label": "clear",
+    "count": 606,
+    "unique_matches": 12,
+    "unique_rallies": 328,
+    "mapping_status": "NOT_AUTHORISED",
+    "approved_target_label": null
+   },
+   {
+    "target_class": "DROP",
+    "bfmd_source_label": "drop",
+    "count": 905,
+    "unique_matches": 12,
+    "unique_rallies": 477,
+    "mapping_status": "NOT_AUTHORISED",
+    "approved_target_label": null
+   },
+   {
+    "target_class": "DRIVE",
+    "bfmd_source_label": "drive",
+    "count": 868,
+    "unique_matches": 12,
+    "unique_rallies": 456,
+    "mapping_status": "NOT_AUTHORISED",
+    "approved_target_label": null
+   },
+   {
+    "target_class": "LIFT",
+    "bfmd_source_label": "lift",
+    "count": 2098,
+    "unique_matches": 12,
+    "unique_rallies": 824,
+    "mapping_status": "NOT_AUTHORISED",
+    "approved_target_label": null
+   },
+   {
+    "target_class": "NET_SHOT",
+    "bfmd_source_label": "net_shot",
+    "count": 2875,
+    "unique_matches": 12,
+    "unique_rallies": 850,
+    "mapping_status": "NOT_AUTHORISED",
+    "approved_target_label": null
+   },
+   {
+    "target_class": "DEFENCE",
+    "bfmd_source_label": null,
+    "count": "NOT_ESTABLISHED",
+    "unique_matches": null,
+    "unique_rallies": null,
+    "mapping_status": "NO_AUTHORITATIVE_MAPPING",
+    "approved_target_label": null
+   }
+  ],
+  "block_count": 919,
+  "block_is_not_defence": "A block is a specific reply - a short, soft return of a smash, usually played in front of the body toward the net. DEFENCE, as this project declares it, has no approved definition yet, so there is nothing for `block` to be equal to. Mapping the two would not be a translation; it would be an act of definition, performed by a script, for the one class in the taxonomy that has no evidence behind it.",
+  "defence_sources_refused": [
+   "block",
+   "push",
+   "press",
+   "net_kill",
+   "hit"
+  ],
+  "defence_state": "NO_AUTHORITATIVE_MAPPING",
+  "total_in_six": 8706
+ },
+ "grouping": {
+  "service_version": "bfmd_bridge_service/1",
+  "SPLIT_STATUS": "NOT_PROVIDED",
+  "no_split_was_created": true,
+  "candidate_keys": {
+   "match_id": {
+    "present": true,
+    "distinct": 12,
+    "sufficient_alone": false,
+    "why": "players recur across matches"
+   },
+   "source_video_id": {
+    "present": true,
+    "distinct": 12,
+    "note": "identical to match_id - one mp4 per match"
+   },
+   "player": {
+    "present": true,
+    "distinct": 9,
+    "note": "a real name, shared across matches"
+   },
+   "rally_grouping": {
+    "present": true,
+    "note": "restarts each game; only unique with match+game",
+    "sufficient_alone": false
+   }
+  },
+  "proposed_grouping_key": "match_id",
+  "proposed_grouping_key_caveat": "match_id is the correct UNIT of grouping, and grouping by it alone does not give player-disjoint partitions. A split built on match_id must additionally be checked for player overlap, or a classifier can learn a person and have it scored as stroke recognition.",
+  "player_overlap": {
+   "distinct_players": 9,
+   "matches": 12,
+   "players_in_more_than_one_match": 6,
+   "most_frequent": [
+    {
+     "player": "Shi Yu Qi",
+     "matches": 7
+    },
+    {
+     "player": "Anders Antonsen",
+     "matches": 5
+    },
+    {
+     "player": "Chou Tien Chen",
+     "matches": 3
+    },
+    {
+     "player": "Li Shi Feng",
+     "matches": 2
+    },
+    {
+     "player": "Wang Zheng Xing",
+     "matches": 2
+    }
+   ],
+   "match_level_split_is_not_player_disjoint": true,
+   "why_it_matters": "Nine players produce twelve matches and one appears in seven of them. Splitting by match still lets the same player appear on both sides, so a classifier can learn a person's habits and score it as stroke recognition. A player-disjoint split is possible but would cost most of the corpus."
+  },
+  "player_disjoint_split_cost": "Shi Yu Qi appears in 7 of 12 matches. A player-disjoint split would put all seven on one side, so the partition would be badly unbalanced or would discard most of the corpus. That trade-off is a decision for a later phase, and it is stated here rather than made."
+ },
+ "temporal_alignment": {
+  "service_version": "bfmd_bridge_service/1",
+  "shots_checked": 11301,
+  "status_counts": {
+   "UNALIGNED": 343,
+   "EXACT": 10871,
+   "WITHIN_WINDOW": 87
+  },
+  "exact_share": 96.195,
+  "recomputed_here": true,
+  "recomputation_note": "The share is computed from the status counts at call time, not copied from the Phase 15 report.",
+  "no_frames_were_shifted": "A shot whose frame has no pose is reported UNALIGNED or WITHIN_WINDOW with its measured offset. No record was moved onto a neighbouring frame to make it align.",
+  "rows_total": 11301,
+  "pose_frame_is_null_when_unaligned": "An UNALIGNED shot has no pose frame, so the field is null. Writing the hit frame there would silently claim an alignment that does not exist."
+ },
+ "temporal_rows_sample": [
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:0:0",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16201,
+   "pose_frame": null,
+   "alignment_offset": null,
+   "alignment_status": "UNALIGNED"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:0:1",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16226,
+   "pose_frame": 16226,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:0:2",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16253,
+   "pose_frame": 16253,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:0:3",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16265,
+   "pose_frame": 16265,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:0:4",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16293,
+   "pose_frame": 16293,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:0:5",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16314,
+   "pose_frame": 16314,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:0:6",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16355,
+   "pose_frame": 16355,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:0:7",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16371,
+   "pose_frame": 16371,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:0:8",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16385,
+   "pose_frame": 16385,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:0:9",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16397,
+   "pose_frame": 16397,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:0:10",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16419,
+   "pose_frame": 16419,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:0:11",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16459,
+   "pose_frame": 16459,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:0:12",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16472,
+   "pose_frame": 16472,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:0:13",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16495,
+   "pose_frame": 16495,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:0:14",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16522,
+   "pose_frame": 16522,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:0:15",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16566,
+   "pose_frame": 16566,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:0:16",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16584,
+   "pose_frame": 16584,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:0:17",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16609,
+   "pose_frame": 16609,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:0:18",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16637,
+   "pose_frame": 16637,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:0:19",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16663,
+   "pose_frame": 16663,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:0:20",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16692,
+   "pose_frame": 16692,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:0:21",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16743,
+   "pose_frame": 16743,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:0:22",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16755,
+   "pose_frame": 16755,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:0:23",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16784,
+   "pose_frame": 16784,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:0:24",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16802,
+   "pose_frame": 16802,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:1:25",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 17691,
+   "pose_frame": null,
+   "alignment_offset": null,
+   "alignment_status": "UNALIGNED"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:1:26",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 17716,
+   "pose_frame": 17716,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:1:27",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 17736,
+   "pose_frame": 17736,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:1:28",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 17747,
+   "pose_frame": 17747,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:2:29",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 19169,
+   "pose_frame": 19173,
+   "alignment_offset": 4,
+   "alignment_status": "WITHIN_WINDOW"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:2:30",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 19208,
+   "pose_frame": 19208,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:2:31",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 19260,
+   "pose_frame": 19260,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:2:32",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 19270,
+   "pose_frame": 19270,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:2:33",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 19315,
+   "pose_frame": 19315,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:2:34",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 19339,
+   "pose_frame": 19339,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:3:35",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20082,
+   "pose_frame": null,
+   "alignment_offset": null,
+   "alignment_status": "UNALIGNED"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:3:36",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20099,
+   "pose_frame": 20099,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:3:37",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20123,
+   "pose_frame": 20123,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:4:38",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20747,
+   "pose_frame": 20747,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:4:39",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20768,
+   "pose_frame": 20768,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:4:40",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20792,
+   "pose_frame": 20792,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:4:41",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20828,
+   "pose_frame": 20828,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:4:42",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20855,
+   "pose_frame": 20855,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:4:43",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20880,
+   "pose_frame": 20880,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:4:44",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20905,
+   "pose_frame": 20905,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:4:45",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20937,
+   "pose_frame": 20937,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:4:46",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20972,
+   "pose_frame": 20972,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:4:47",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20984,
+   "pose_frame": 20984,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:4:48",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 21007,
+   "pose_frame": 21007,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "shot_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F:1:4:49",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 21024,
+   "pose_frame": 21024,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  }
+ ],
+ "rows_sample": [
+  {
+   "shot_id": "bfmd_2f7f64c97cc46ff7",
+   "record_fingerprint": "a9d66a3c33581adb",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16201,
+   "source_label": "serve",
+   "candidate_state": "REQUIRES_REVIEW",
+   "blockers": [
+    "SOURCE_LABEL_HAS_NO_TARGET_COUNTERPART",
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_36982bcf6c3f8907",
+   "record_fingerprint": "e0b2f88405dd786d",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16226,
+   "source_label": "push",
+   "candidate_state": "REQUIRES_REVIEW",
+   "blockers": [
+    "SOURCE_LABEL_HAS_NO_TARGET_COUNTERPART",
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_f71c24ce282f0f97",
+   "record_fingerprint": "4a4cba9cebe292da",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16253,
+   "source_label": "smash",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_d8c02fd2f81e586e",
+   "record_fingerprint": "b8cc47b5424ebbec",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16265,
+   "source_label": "block",
+   "candidate_state": "REQUIRES_REVIEW",
+   "blockers": [
+    "SOURCE_LABEL_HAS_NO_TARGET_COUNTERPART",
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_a4c5f9f9ae90787d",
+   "record_fingerprint": "dbcb1140fb6caa59",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16293,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_e4513434b377501a",
+   "record_fingerprint": "d822fb2365005dd2",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16314,
+   "source_label": "push",
+   "candidate_state": "REQUIRES_REVIEW",
+   "blockers": [
+    "SOURCE_LABEL_HAS_NO_TARGET_COUNTERPART",
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_153e89ef443fd32e",
+   "record_fingerprint": "a508d486d7278fcd",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16355,
+   "source_label": "drive",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_c9f3a085e518a1f4",
+   "record_fingerprint": "1070e108fd6bac43",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16371,
+   "source_label": "push",
+   "candidate_state": "REQUIRES_REVIEW",
+   "blockers": [
+    "SOURCE_LABEL_HAS_NO_TARGET_COUNTERPART",
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_45f29658d117b9d5",
+   "record_fingerprint": "019cdca184469fd8",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16385,
+   "source_label": "press",
+   "candidate_state": "REQUIRES_REVIEW",
+   "blockers": [
+    "SOURCE_LABEL_HAS_NO_TARGET_COUNTERPART",
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_739a45ea6e13fa79",
+   "record_fingerprint": "b8f53ff9f1eefb87",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16397,
+   "source_label": "block",
+   "candidate_state": "REQUIRES_REVIEW",
+   "blockers": [
+    "SOURCE_LABEL_HAS_NO_TARGET_COUNTERPART",
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_90057feb3b7885b4",
+   "record_fingerprint": "8606b0c332b91ca3",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16419,
+   "source_label": "lift",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_e01fddb67c8ab262",
+   "record_fingerprint": "499c0b3c7de30923",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16459,
+   "source_label": "smash",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_a408622d5fe7b3b1",
+   "record_fingerprint": "77773c291eec2d21",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16472,
+   "source_label": "block",
+   "candidate_state": "REQUIRES_REVIEW",
+   "blockers": [
+    "SOURCE_LABEL_HAS_NO_TARGET_COUNTERPART",
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_a64928f837f4f052",
+   "record_fingerprint": "8726e4b643f95394",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16495,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_6a719953509e57db",
+   "record_fingerprint": "821eb6231218429b",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16522,
+   "source_label": "lift",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_4ecce6f4981c6212",
+   "record_fingerprint": "1166c73be2b46fff",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16566,
+   "source_label": "smash",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_22628582ea7df4ae",
+   "record_fingerprint": "7d366d017035300a",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16584,
+   "source_label": "block",
+   "candidate_state": "REQUIRES_REVIEW",
+   "blockers": [
+    "SOURCE_LABEL_HAS_NO_TARGET_COUNTERPART",
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_c9670f2b7f48b47a",
+   "record_fingerprint": "388134aac9c62827",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16609,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_421d8001592b8590",
+   "record_fingerprint": "42498effb116215a",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16637,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_c2dada67bb677f69",
+   "record_fingerprint": "6387d08390d27ecd",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16663,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_93ef05ee5f6914d8",
+   "record_fingerprint": "b7324d99383c7150",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16692,
+   "source_label": "lift",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_f380c2781c70f8d4",
+   "record_fingerprint": "49e8eccf17c46f9f",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16743,
+   "source_label": "smash",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_ed93bb203db26583",
+   "record_fingerprint": "8d1018544c5b2ac3",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16755,
+   "source_label": "block",
+   "candidate_state": "REQUIRES_REVIEW",
+   "blockers": [
+    "SOURCE_LABEL_HAS_NO_TARGET_COUNTERPART",
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_23325da94caf6d03",
+   "record_fingerprint": "dadd69c96c4b8046",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16784,
+   "source_label": "lift",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_4bab45dee8d61b25",
+   "record_fingerprint": "0eedd255e6b10e7a",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16802,
+   "source_label": "net_kill",
+   "candidate_state": "REQUIRES_REVIEW",
+   "blockers": [
+    "SOURCE_LABEL_HAS_NO_TARGET_COUNTERPART",
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_8731f8e06054a507",
+   "record_fingerprint": "9e34a0e257b287a2",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 17691,
+   "source_label": "serve",
+   "candidate_state": "REQUIRES_REVIEW",
+   "blockers": [
+    "SOURCE_LABEL_HAS_NO_TARGET_COUNTERPART",
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_37846a2a7e43dfb8",
+   "record_fingerprint": "8a067d964414245b",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 17716,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_a5a7eab2c14cf619",
+   "record_fingerprint": "b0bcfbc59ba64a7c",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 17736,
+   "source_label": "press",
+   "candidate_state": "REQUIRES_REVIEW",
+   "blockers": [
+    "SOURCE_LABEL_HAS_NO_TARGET_COUNTERPART",
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_b5f764fc77b101de",
+   "record_fingerprint": "12322840eec7e9a9",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 17747,
+   "source_label": "drive",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_428f676c80214b71",
+   "record_fingerprint": "5d9fd12fa49b84bf",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 19169,
+   "source_label": "flick_serve",
+   "candidate_state": "REQUIRES_REVIEW",
+   "blockers": [
+    "SOURCE_LABEL_HAS_NO_TARGET_COUNTERPART",
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_8a6ed5a57c55331e",
+   "record_fingerprint": "4806b4491cf43fce",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 19208,
+   "source_label": "clear",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_168433af88b5234c",
+   "record_fingerprint": "936452ed03323239",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 19260,
+   "source_label": "smash",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_acf45a5057f4145d",
+   "record_fingerprint": "a3496cb66d3ebaa9",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 19270,
+   "source_label": "drive",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_59f47190535fb0d4",
+   "record_fingerprint": "b88dbd9d86b363d6",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 19315,
+   "source_label": "lift",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_4a4ebda1f65360ef",
+   "record_fingerprint": "68af30c4742bac6b",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 19339,
+   "source_label": "smash",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_8151799b4a6af7c2",
+   "record_fingerprint": "b44ee7ecaaadad75",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20082,
+   "source_label": "serve",
+   "candidate_state": "REQUIRES_REVIEW",
+   "blockers": [
+    "SOURCE_LABEL_HAS_NO_TARGET_COUNTERPART",
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_d829c6b1e8fe3ef8",
+   "record_fingerprint": "df5fab4ca083ce61",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20099,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_0984275326aaeea1",
+   "record_fingerprint": "fedf8aa10a309941",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20123,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_fca47b13cceb9857",
+   "record_fingerprint": "670db677e0d7c78d",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20747,
+   "source_label": "serve",
+   "candidate_state": "REQUIRES_REVIEW",
+   "blockers": [
+    "SOURCE_LABEL_HAS_NO_TARGET_COUNTERPART",
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_30faca0724bf8174",
+   "record_fingerprint": "4eff25baa16317d8",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20768,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_bfe15cb6a1c7d891",
+   "record_fingerprint": "5d29b7654485daa1",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20792,
+   "source_label": "lift",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_ddbf49263868066b",
+   "record_fingerprint": "e0e97a3b4795f453",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20828,
+   "source_label": "drop",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_e7c560352cf44081",
+   "record_fingerprint": "1adbfbc855c0d2d2",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20855,
+   "source_label": "lift",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_f2b68a3fcaac1f59",
+   "record_fingerprint": "19aa19cff01e42ee",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20880,
+   "source_label": "drop",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_2e83fa48f839ecbc",
+   "record_fingerprint": "53901a5fb42ad589",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20905,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_e523032703677753",
+   "record_fingerprint": "74f12180b68f6762",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20937,
+   "source_label": "lift",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_27fae345274102c6",
+   "record_fingerprint": "b10822e354b0bb5c",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20972,
+   "source_label": "smash",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_047001a627881512",
+   "record_fingerprint": "7a60b99f065146f8",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20984,
+   "source_label": "block",
+   "candidate_state": "REQUIRES_REVIEW",
+   "blockers": [
+    "SOURCE_LABEL_HAS_NO_TARGET_COUNTERPART",
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_83c9f7f6a5d8868d",
+   "record_fingerprint": "9424ba60df5f632b",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 21007,
+   "source_label": "push",
+   "candidate_state": "REQUIRES_REVIEW",
+   "blockers": [
+    "SOURCE_LABEL_HAS_NO_TARGET_COUNTERPART",
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_10acf28ed35beba5",
+   "record_fingerprint": "18b96d4990a58556",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 21024,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_a197943ca60fd54b",
+   "record_fingerprint": "3820d4c0c0a1d56b",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 21048,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_12a3bbb28024c440",
+   "record_fingerprint": "9ed5d67ac2d44a4f",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 21073,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_d1d66db9e7055dc2",
+   "record_fingerprint": "275d9b9f6547b35a",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 21099,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_261bf98d996eb337",
+   "record_fingerprint": "cd2f11d4ac104c7e",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 21125,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_c130424be4577373",
+   "record_fingerprint": "a491e51fe2346939",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 21146,
+   "source_label": "press",
+   "candidate_state": "REQUIRES_REVIEW",
+   "blockers": [
+    "SOURCE_LABEL_HAS_NO_TARGET_COUNTERPART",
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_5158865da0d022ea",
+   "record_fingerprint": "9da2f6118fe3a979",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 21820,
+   "source_label": "serve",
+   "candidate_state": "REQUIRES_REVIEW",
+   "blockers": [
+    "SOURCE_LABEL_HAS_NO_TARGET_COUNTERPART",
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_61f65bd58ed6ce60",
+   "record_fingerprint": "32e51b3535c804fd",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 21841,
+   "source_label": "push",
+   "candidate_state": "REQUIRES_REVIEW",
+   "blockers": [
+    "SOURCE_LABEL_HAS_NO_TARGET_COUNTERPART",
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_210c6338cef2dab7",
+   "record_fingerprint": "67fd1ccfde602788",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 21876,
+   "source_label": "drop",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_9d5d036d9f1720a1",
+   "record_fingerprint": "61002a26bc7f0a67",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 21894,
+   "source_label": "lift",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_f1f5585e040dc6ec",
+   "record_fingerprint": "aa84fbf2462f4159",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 21927,
+   "source_label": "drop",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_a445f0bbd57a48ed",
+   "record_fingerprint": "7ed9aa511796eb08",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 21946,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_9315327dd0841d5a",
+   "record_fingerprint": "e4294c26ef18fecd",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 21969,
+   "source_label": "push",
+   "candidate_state": "REQUIRES_REVIEW",
+   "blockers": [
+    "SOURCE_LABEL_HAS_NO_TARGET_COUNTERPART",
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_59519ceb68d96a7c",
+   "record_fingerprint": "7b931aa0aa062ee0",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 21983,
+   "source_label": "press",
+   "candidate_state": "REQUIRES_REVIEW",
+   "blockers": [
+    "SOURCE_LABEL_HAS_NO_TARGET_COUNTERPART",
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_b672e2fdc32e680d",
+   "record_fingerprint": "558541c93eea34fd",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 21995,
+   "source_label": "block",
+   "candidate_state": "REQUIRES_REVIEW",
+   "blockers": [
+    "SOURCE_LABEL_HAS_NO_TARGET_COUNTERPART",
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_4e2ef3aec889cc2d",
+   "record_fingerprint": "726a81a3c0b19e5a",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 22014,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_e2806ee37cac7f3d",
+   "record_fingerprint": "3cd4c0d049a36e34",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 22034,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_9c52923dd46e011a",
+   "record_fingerprint": "b8fec97125a72b1a",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 22057,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_89b9b36ba74d663f",
+   "record_fingerprint": "8b5fc35becb944b4",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 22088,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_e831278764dc3cb3",
+   "record_fingerprint": "d2a0bccdceefa102",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 22118,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_143fc880a395bad7",
+   "record_fingerprint": "14dd41d28e7bffbd",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 22140,
+   "source_label": "push",
+   "candidate_state": "REQUIRES_REVIEW",
+   "blockers": [
+    "SOURCE_LABEL_HAS_NO_TARGET_COUNTERPART",
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_871b9bfa6b3f197d",
+   "record_fingerprint": "d37ae8766a25d6e5",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 22968,
+   "source_label": "serve",
+   "candidate_state": "REQUIRES_REVIEW",
+   "blockers": [
+    "SOURCE_LABEL_HAS_NO_TARGET_COUNTERPART",
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_ab832eb14a7e36af",
+   "record_fingerprint": "11bbe2f63cc00af7",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 22992,
+   "source_label": "lift",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_562066c21a692cda",
+   "record_fingerprint": "d2c9ee54f5992886",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 23030,
+   "source_label": "drop",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_fbbe111f187c9459",
+   "record_fingerprint": "9a43454e4005215a",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 23048,
+   "source_label": "lift",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_08f0c203a76d0f01",
+   "record_fingerprint": "51a65a1977e9f2b8",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 23786,
+   "source_label": "serve",
+   "candidate_state": "REQUIRES_REVIEW",
+   "blockers": [
+    "SOURCE_LABEL_HAS_NO_TARGET_COUNTERPART",
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_dc706af120a00312",
+   "record_fingerprint": "10fa710692abdb93",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 23807,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_6366fb32ee87a619",
+   "record_fingerprint": "5aa8f644578919f7",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 23827,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_4a77517debf41bfa",
+   "record_fingerprint": "58b92ee82100443c",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 23847,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_1e97230aa9a15ba6",
+   "record_fingerprint": "b8031f7b94d82abb",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 23866,
+   "source_label": "push",
+   "candidate_state": "REQUIRES_REVIEW",
+   "blockers": [
+    "SOURCE_LABEL_HAS_NO_TARGET_COUNTERPART",
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_739daec419d152e2",
+   "record_fingerprint": "c3b44dce224cc03d",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 23880,
+   "source_label": "block",
+   "candidate_state": "REQUIRES_REVIEW",
+   "blockers": [
+    "SOURCE_LABEL_HAS_NO_TARGET_COUNTERPART",
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_e504f407cc5dccd9",
+   "record_fingerprint": "d8c00ad3db1aeecc",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 23900,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_a903fe180ca7ed7e",
+   "record_fingerprint": "5e7ca3cdbd8f8687",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 23927,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_3cf6da26bc147736",
+   "record_fingerprint": "69a4ab92c7e606aa",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 23953,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_c7773dc307c70ece",
+   "record_fingerprint": "e398a061bf0d613a",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 23981,
+   "source_label": "lift",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_1d737e8cff509839",
+   "record_fingerprint": "e46525d2125d44e1",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 24010,
+   "source_label": "smash",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_b7949faf9cd0b911",
+   "record_fingerprint": "37e7d886483bad13",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 24020,
+   "source_label": "block",
+   "candidate_state": "REQUIRES_REVIEW",
+   "blockers": [
+    "SOURCE_LABEL_HAS_NO_TARGET_COUNTERPART",
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_293ba71d7fb71f8f",
+   "record_fingerprint": "4c5d271b81277550",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 24050,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_1a37dbc90844348b",
+   "record_fingerprint": "e83562291dcf7af5",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 24074,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_587d8528de43ac7c",
+   "record_fingerprint": "0e1e575eb121beb4",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 24100,
+   "source_label": "lift",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_40fc91c32bc66061",
+   "record_fingerprint": "8b55ffce2856a076",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 24137,
+   "source_label": "clear",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_b73197b0586899e6",
+   "record_fingerprint": "0c56d97e1cd45576",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 24181,
+   "source_label": "clear",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_f4c1ee5133c236cc",
+   "record_fingerprint": "5fdd309f5439105c",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 24224,
+   "source_label": "drop",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_0e1458f6a9f844b0",
+   "record_fingerprint": "de05d21cf5dd3f63",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 24246,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_ef076a0cbe4d0e0a",
+   "record_fingerprint": "450b6086e1b27050",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 24271,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_db01f9d411321d18",
+   "record_fingerprint": "79282e497736cb42",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 24293,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_89a9c85ddb0e8ac0",
+   "record_fingerprint": "5a79de91e0788aeb",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 24321,
+   "source_label": "lift",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_5de35a438132075b",
+   "record_fingerprint": "12028b6fa6015930",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 24967,
+   "source_label": "flick_serve",
+   "candidate_state": "REQUIRES_REVIEW",
+   "blockers": [
+    "SOURCE_LABEL_HAS_NO_TARGET_COUNTERPART",
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_c1bd7fac783429cf",
+   "record_fingerprint": "f198b80900f172f5",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 25006,
+   "source_label": "drop",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_70a5977d00e45dea",
+   "record_fingerprint": "467c5e6e85c494f7",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 25032,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_2de1fed80e5be841",
+   "record_fingerprint": "0e06f37c8d2c5a1c",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 25062,
+   "source_label": "lift",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_e59792b8f0f752ae",
+   "record_fingerprint": "9aca0189cfa8de6b",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 25103,
+   "source_label": "smash",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_5855170c2e75bdfb",
+   "record_fingerprint": "7c4149cd29095f00",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 25118,
+   "source_label": "block",
+   "candidate_state": "REQUIRES_REVIEW",
+   "blockers": [
+    "SOURCE_LABEL_HAS_NO_TARGET_COUNTERPART",
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_6cdcf9e06a8264f2",
+   "record_fingerprint": "72fa208b1662b100",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 25140,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_fd3b26412430cb4a",
+   "record_fingerprint": "a112e946a3e4503b",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 25163,
+   "source_label": "lift",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_0842f95c791e27ea",
+   "record_fingerprint": "080379bb880f62d3",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 25196,
+   "source_label": "drop",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_651afefef15534a4",
+   "record_fingerprint": "e11d4c83de635080",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 25221,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_bbe1be533cd62101",
+   "record_fingerprint": "e8bfc47f2953ee7c",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 25248,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_2d7cb9ded42c0214",
+   "record_fingerprint": "e3b182cf8e411af8",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 25281,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_28b63223929b8f5e",
+   "record_fingerprint": "6c264e7a8059f66b",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 25303,
+   "source_label": "net_kill",
+   "candidate_state": "REQUIRES_REVIEW",
+   "blockers": [
+    "SOURCE_LABEL_HAS_NO_TARGET_COUNTERPART",
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_cfd21058153b5e52",
+   "record_fingerprint": "e626368466ac77a7",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 26099,
+   "source_label": "flick_serve",
+   "candidate_state": "REQUIRES_REVIEW",
+   "blockers": [
+    "SOURCE_LABEL_HAS_NO_TARGET_COUNTERPART",
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_965a770c18aa931b",
+   "record_fingerprint": "46e438934f1e08f6",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 26131,
+   "source_label": "smash",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_7ea357aad2c8332c",
+   "record_fingerprint": "023dc8bb14e81d4e",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 26148,
+   "source_label": "lift",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_281851c32a23f58c",
+   "record_fingerprint": "99e00ff03ff3bc47",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 26189,
+   "source_label": "smash",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_e279b027cfde1e17",
+   "record_fingerprint": "f60976277a50752a",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 26203,
+   "source_label": "block",
+   "candidate_state": "REQUIRES_REVIEW",
+   "blockers": [
+    "SOURCE_LABEL_HAS_NO_TARGET_COUNTERPART",
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_0c6831e6ae0201e1",
+   "record_fingerprint": "bf4b0896f3578364",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 26227,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_2edb6123e9f9da5c",
+   "record_fingerprint": "205269bce683a8dc",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 26250,
+   "source_label": "net_shot",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_aab07002888de2fe",
+   "record_fingerprint": "c7dc9f40322f796f",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 26275,
+   "source_label": "lift",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_4930e825c825f161",
+   "record_fingerprint": "f940b287386c20bb",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 26319,
+   "source_label": "clear",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_e21f7c9dfd6bc4e4",
+   "record_fingerprint": "466ac2f2e4fb5d51",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 26364,
+   "source_label": "smash",
+   "candidate_state": "BLOCKED",
+   "blockers": [
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  },
+  {
+   "shot_id": "bfmd_9c025fe1af296410",
+   "record_fingerprint": "7279daf854ba216b",
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 26382,
+   "source_label": "block",
+   "candidate_state": "REQUIRES_REVIEW",
+   "blockers": [
+    "SOURCE_LABEL_HAS_NO_TARGET_COUNTERPART",
+    "NO_APPROVED_LABEL_MAPPING",
+    "NO_PROJECT_CONTACT_EVENT_ON_BFMD_FOOTAGE",
+    "PROJECT_GOVERNANCE_GATES_BLOCKED"
+   ],
+   "approved_target_label": null,
+   "ground_truth_label": null,
+   "training_eligible": false
+  }
+ ]
+}

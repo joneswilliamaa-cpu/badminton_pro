@@ -1,0 +1,42 @@
+{
+ "service_version": "bfmd_bridge_service/1",
+ "schema_version": "bfmd_training_candidate/1",
+ "required_fields": [
+  "dataset",
+  "dataset_version",
+  "source_file",
+  "source_record_id",
+  "match_id",
+  "rally_grouping_key",
+  "shot_id",
+  "hit_frame",
+  "source_label",
+  "mapping_status",
+  "approved_target_label",
+  "ground_truth_label",
+  "feature_schema_version",
+  "pose_feature_schema_version",
+  "record_fingerprint"
+ ],
+ "field_meaning": {
+  "dataset": "always the literal BFMD",
+  "dataset_version": "the source commit; BFMD publishes no tag",
+  "source_file": "path relative to the package root",
+  "source_record_id": "index within that file's hits array",
+  "match_id": "the BFMD match name",
+  "rally_grouping_key": "(set_id, rally_index) - BFMD's rally numbering restarts each game, so the pair is the identity",
+  "shot_id": "DERIVED here; BFMD publishes no shot identifier",
+  "hit_frame": "0-based decode order",
+  "source_label": "BFMD's word, verbatim, never rewritten",
+  "mapping_status": "one of NOT_AUTHORISED / an approved state; today always NOT_AUTHORISED",
+  "approved_target_label": "null until governance authorises a mapping",
+  "ground_truth_label": "null. Project ground truth comes from a registered reviewer looking at PROJECT footage, which this is not",
+  "feature_schema_version": "stroke_feature_schema/1",
+  "pose_feature_schema_version": "pose_feature_schema/1",
+  "record_fingerprint": "deterministic over source coordinates only"
+ },
+ "populated_rows": 0,
+ "populated_rows_note": "The schema is a design. No row is written as an approved candidate, because no gate currently permits one.",
+ "four_states_never_collapsed": "source annotation -> domain mapping -> approved target label -> project ground truth. Each arrow is a decision somebody has to make, and none of them is made by this module.",
+ "generated_at": "2026-09-11T15:09:44.189926+00:00"
+}

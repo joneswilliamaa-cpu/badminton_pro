@@ -1,0 +1,775 @@
+{
+ "service_version": "bfmd_audit_service/1",
+ "dataset_name": "BFMD (Badminton Full-Match Dense Dataset)",
+ "source_repository": "https://github.com/Ning-D/BFMD",
+ "source_commit_or_version": "c7c7e8e4c815085dda42746f16e07f1172503312",
+ "dataset_version": "NO_TAGGED_RELEASE",
+ "dataset_version_note": "The repository publishes no release and no tag, so there is no version number to cite. The commit hash IS the version, and the per-file digests below are what makes a later copy checkable.",
+ "licence_state": "NO_SPDX_LICENCE_DECLARED",
+ "licence_terms": "The dataset page states: provided solely for non-commercial academic research and must not be redistributed. Video copyright belongs to BWF TV. The GitHub repository carries no licence file of any kind.",
+ "download_source": "https://drive.google.com/drive/folders/1wQr4DpMbx-e8jFnvOH9WUJXxfXgTC1IJ",
+ "dataset_page": "https://ning-d.github.io/BFMD-Dataset/",
+ "paper": "BFMD: A Full-Match Badminton Dense Dataset for Dense Shot Captioning, Ding, Fujii & Tamaki, CVPR 2026 Workshops (CVSports), pp. 9909-9918",
+ "acquisition_method": "The package is shared read-only by link, which is the mechanism the project's own README documents. Nothing was authenticated and no access control was touched.",
+ "videos_acquired": false,
+ "videos_acquired_note": "No video was downloaded. The package redistributes none, and this audit needs none.",
+ "dataset_digest": "f3c60947b8fe6ddb9c43639319f584030cf6f23943d7cc90da2ccf046a44c029",
+ "dataset_digest_definition": "SHA-256 over the sorted '<relative path>:<file sha256>' lines, so it is independent of walk order, install location and download time.",
+ "file_counts": {
+  "caption": 12,
+  "court": 12,
+  "court_perframe": 12,
+  "hit_inferred": 12,
+  "hits_doubles": 7,
+  "metadata": 12,
+  "player_bbox": 12,
+  "pose": 12,
+  "shot_type": 12,
+  "shuttle": 12,
+  "package_root": 5
+ },
+ "files": [
+  {
+   "path": "annotations/caption/KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F.json",
+   "category": "caption",
+   "bytes": 975328,
+   "sha256": "f02393102c14584e910ad83b3b50b4e002ff98ceb0d53f9fd4ec5ff8b10aabf2"
+  },
+  {
+   "path": "annotations/caption/KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF.json",
+   "category": "caption",
+   "bytes": 1003776,
+   "sha256": "1c33be4c7c8f48788de28777a7d51a00d12fdaeef0090566b4dc36f39ce43931"
+  },
+  {
+   "path": "annotations/caption/KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF.json",
+   "category": "caption",
+   "bytes": 1074253,
+   "sha256": "84ee5254cfe0a9a33803d347e0091bb47d4f91a884a856c0aa4eedce1f2752ed"
+  },
+  {
+   "path": "annotations/caption/PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF.json",
+   "category": "caption",
+   "bytes": 1140538,
+   "sha256": "c68847d4922a6eb2ad93e6aef900aada0cfb1987067fdc86f9ae428d6cd8f512"
+  },
+  {
+   "path": "annotations/caption/PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F.json",
+   "category": "caption",
+   "bytes": 725196,
+   "sha256": "03cb48b04f39e5610ddc15dba66d26cfc4d0209a6b5bcd589b5bc89fa272edc8"
+  },
+  {
+   "path": "annotations/caption/PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF.json",
+   "category": "caption",
+   "bytes": 1112605,
+   "sha256": "5209ec24ac3478ecf827fd292647c6b06eeb862fecd828fedf72785d58a8afc1"
+  },
+  {
+   "path": "annotations/caption/VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF.json",
+   "category": "caption",
+   "bytes": 609700,
+   "sha256": "9a08397b124350e61fc4de6e3fbaeb1a349052ea648c9161f43a73a3d913ae56"
+  },
+  {
+   "path": "annotations/caption/VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F.json",
+   "category": "caption",
+   "bytes": 914088,
+   "sha256": "986d4aa8fa55de7b22bb69819f13937d26c98591f7c326354819d31b2d8fad6d"
+  },
+  {
+   "path": "annotations/caption/VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF.json",
+   "category": "caption",
+   "bytes": 683371,
+   "sha256": "b09834ef77323d9b3ab772f397f574d5f1e48ab4cc21bb79b800798889184d5d"
+  },
+  {
+   "path": "annotations/caption/YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF.json",
+   "category": "caption",
+   "bytes": 896070,
+   "sha256": "9cb518b8590a9251669f2320302655ef75113e264cd8bf384ee0a1d095ee4640"
+  },
+  {
+   "path": "annotations/caption/YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F.json",
+   "category": "caption",
+   "bytes": 764153,
+   "sha256": "cdac367bcbcf9b41ed5853df5cd1aa2d5ac1d9cea9b0c3e212a41e0579c5d52a"
+  },
+  {
+   "path": "annotations/caption/YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-6-SF.json",
+   "category": "caption",
+   "bytes": 1273992,
+   "sha256": "4be966c6aa901380b3e31d03f6e81dcb9c21f7abd6bd14f431791f5cff09d9f2"
+  },
+  {
+   "path": "annotations/court/KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F_court.json",
+   "category": "court",
+   "bytes": 740,
+   "sha256": "227337a52a39d0468fd000bb82bab4b09281a9cff243eced571bd5563baa29b5"
+  },
+  {
+   "path": "annotations/court/KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF_court.json",
+   "category": "court",
+   "bytes": 748,
+   "sha256": "eca10398a99b77a3bb230e4c09341a433217821a797e2aec57481047d4789030"
+  },
+  {
+   "path": "annotations/court/KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF_court.json",
+   "category": "court",
+   "bytes": 732,
+   "sha256": "2b05074a0170693ab083113df8a791a60d6a02368d80b020c2304386168ffec1"
+  },
+  {
+   "path": "annotations/court/PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF_court.json",
+   "category": "court",
+   "bytes": 735,
+   "sha256": "6a62e0e7bb3d59fac803741f5b2c52170d7fa1d2e57450541100973af9060149"
+  },
+  {
+   "path": "annotations/court/PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F_court.json",
+   "category": "court",
+   "bytes": 727,
+   "sha256": "679e8e953004e292e2cdcae18318736dccf54b4e7badce7c169b9f24344b43dd"
+  },
+  {
+   "path": "annotations/court/PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF_court.json",
+   "category": "court",
+   "bytes": 721,
+   "sha256": "a40e0941bfcf428c9363b10dfc5ed5255a8844193ac6ffaeca8ac68458d0847d"
+  },
+  {
+   "path": "annotations/court/VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF_court.json",
+   "category": "court",
+   "bytes": 717,
+   "sha256": "9ee25bc44b8ff573fb3a8a2fed2651cfa437caedebf62aabbfa81ce139ae8cce"
+  },
+  {
+   "path": "annotations/court/VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F_court.json",
+   "category": "court",
+   "bytes": 713,
+   "sha256": "8574070275b60f111c6885c079a67026bb32db8d7587f0349c2589cb18d2010d"
+  },
+  {
+   "path": "annotations/court/VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF_court.json",
+   "category": "court",
+   "bytes": 727,
+   "sha256": "867574c0fc6b9ba70959b076f267746c37d04e657d263607cfc0e8785c4be3ed"
+  },
+  {
+   "path": "annotations/court/YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF_court.json",
+   "category": "court",
+   "bytes": 719,
+   "sha256": "b1495dd03082dab939ce93859ea810fbfbe8266c4503225482050b1dbb2fc20d"
+  },
+  {
+   "path": "annotations/court/YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F_court.json",
+   "category": "court",
+   "bytes": 717,
+   "sha256": "5c29b1e1f059559e8a321966944f4274b5ea48d46b42a88c9550155b68266184"
+  },
+  {
+   "path": "annotations/court/YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-6-SF_court.json",
+   "category": "court",
+   "bytes": 721,
+   "sha256": "cbc93be905c8dd11e206280ca40b68c232ec230b9aa8a599de87574de9e0b76b"
+  },
+  {
+   "path": "annotations/court_perframe/KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F.json",
+   "category": "court_perframe",
+   "bytes": 731999,
+   "sha256": "2e865a2270ebdfbea37ca9a3f7697053387a93a213de08631faac4d9d247a497"
+  },
+  {
+   "path": "annotations/court_perframe/KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF.json",
+   "category": "court_perframe",
+   "bytes": 622958,
+   "sha256": "133a78a6e6df43d88d87b98b6e37f77bf1d01e223e84f1eba9a677dc340a5b0a"
+  },
+  {
+   "path": "annotations/court_perframe/KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF.json",
+   "category": "court_perframe",
+   "bytes": 705772,
+   "sha256": "5514c9beb6a75b84976aad6b0193ca2aacf177ee09d7ec680057cfc9903dd1ab"
+  },
+  {
+   "path": "annotations/court_perframe/PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF.json",
+   "category": "court_perframe",
+   "bytes": 623973,
+   "sha256": "9b4d0596df851a7cccc1487765c59aec87885ef2be4a038ba645bb470d070688"
+  },
+  {
+   "path": "annotations/court_perframe/PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F.json",
+   "category": "court_perframe",
+   "bytes": 485831,
+   "sha256": "f09aaf2b4cb37961e0466b47a5cfdee4bfb6e44f13711eb88963948e37f955e5"
+  },
+  {
+   "path": "annotations/court_perframe/PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF.json",
+   "category": "court_perframe",
+   "bytes": 680462,
+   "sha256": "9ae341aa52e0358e19461f60a7be8b5237f3fcde4f13f81558d9a391e37827c9"
+  },
+  {
+   "path": "annotations/court_perframe/VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF.json",
+   "category": "court_perframe",
+   "bytes": 518666,
+   "sha256": "e858f7c0caccdf966272800598ac0a5f1976eae92e2f62275ccf4795cd7d6a68"
+  },
+  {
+   "path": "annotations/court_perframe/VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F.json",
+   "category": "court_perframe",
+   "bytes": 755480,
+   "sha256": "9e1b2a3955aeb7c43b247183b6b31bd46e7520bb77905049cb934f3de030c050"
+  },
+  {
+   "path": "annotations/court_perframe/VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF.json",
+   "category": "court_perframe",
+   "bytes": 556270,
+   "sha256": "7cccd7c2dd83c1dad8bd6715567ed80a20bfbd32b35ef304cfeafc94dd2317a3"
+  },
+  {
+   "path": "annotations/court_perframe/YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF.json",
+   "category": "court_perframe",
+   "bytes": 728462,
+   "sha256": "c05e6efe4a9f02af2a7f72a7243281a4be19c04c9bf1161b7d0e42727640bd05"
+  },
+  {
+   "path": "annotations/court_perframe/YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F.json",
+   "category": "court_perframe",
+   "bytes": 672016,
+   "sha256": "e8860a07361ffdc6c77061565d26e9a24b863f597045c773aba7f5c934f21a81"
+  },
+  {
+   "path": "annotations/court_perframe/YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-6-SF.json",
+   "category": "court_perframe",
+   "bytes": 806435,
+   "sha256": "971e535d2f26d33c34b924d6f5256f6d5dfc09b29bb292370f74412052db7daf"
+  },
+  {
+   "path": "annotations/hit_inferred/KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F.json",
+   "category": "hit_inferred",
+   "bytes": 130786,
+   "sha256": "2dbd6187ed9974a345dfdea4060e70358bc6215b3c86ce5fcb8c124f3fa401e9"
+  },
+  {
+   "path": "annotations/hit_inferred/KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF.json",
+   "category": "hit_inferred",
+   "bytes": 135341,
+   "sha256": "8577bfc094d3dacff152e3e74540793633ac85a40560a018719e925e02430935"
+  },
+  {
+   "path": "annotations/hit_inferred/KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF.json",
+   "category": "hit_inferred",
+   "bytes": 140421,
+   "sha256": "5d19ca191d85359bbe9feef966da817a11d61ebee1603f53f7fae3943a4b5984"
+  },
+  {
+   "path": "annotations/hit_inferred/PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF.json",
+   "category": "hit_inferred",
+   "bytes": 152966,
+   "sha256": "f22fc3bb3e5309cae851511426990cb0d8c6718c6b6c9b4e25aa142a1772cd8d"
+  },
+  {
+   "path": "annotations/hit_inferred/PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F.json",
+   "category": "hit_inferred",
+   "bytes": 93960,
+   "sha256": "55653d52d055c7a11918f72e29aa4091042b3154e97c6ecd2ff7e23b01210fc6"
+  },
+  {
+   "path": "annotations/hit_inferred/PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF.json",
+   "category": "hit_inferred",
+   "bytes": 146593,
+   "sha256": "cfa87c2de76417cdce102daed1c938c84ab30b6d094728d9e4756f8c0f776d76"
+  },
+  {
+   "path": "annotations/hit_inferred/VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF.json",
+   "category": "hit_inferred",
+   "bytes": 81360,
+   "sha256": "52d9f68a6ea60b58d412d06de1f1a726589c99a1f1ca0abc8d9ce4f7f54200c6"
+  },
+  {
+   "path": "annotations/hit_inferred/VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F.json",
+   "category": "hit_inferred",
+   "bytes": 121917,
+   "sha256": "b649d442db24a744c2c331bc0dac5817b2e45df9042480545bc498e047337f18"
+  },
+  {
+   "path": "annotations/hit_inferred/VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF.json",
+   "category": "hit_inferred",
+   "bytes": 91131,
+   "sha256": "124397493ff86cef5056dfbc5cd0875b11c864da9a29705c33820d2141b53c03"
+  },
+  {
+   "path": "annotations/hit_inferred/YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF.json",
+   "category": "hit_inferred",
+   "bytes": 120229,
+   "sha256": "f139951be789c6386dbb3301ac8d44f4ec96c302d2836673aa538fbb6ac83529"
+  },
+  {
+   "path": "annotations/hit_inferred/YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F.json",
+   "category": "hit_inferred",
+   "bytes": 101568,
+   "sha256": "f366b49a2dfcc808bd312db0b78ed11c263289135e79d652f24b7ec72da40bad"
+  },
+  {
+   "path": "annotations/hit_inferred/YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-6-SF.json",
+   "category": "hit_inferred",
+   "bytes": 168194,
+   "sha256": "e2faae6f8dc9f7af82cca363e5e4316bef07fd8364a00693b44b368fb42cfd17"
+  },
+  {
+   "path": "annotations/hits_doubles/PETRONAS-Malaysia-Open-2023-Rankireddy-Shetty-IND-7-vs.-Liu-Ou-CHN-QF.json",
+   "category": "hits_doubles",
+   "bytes": 495939,
+   "sha256": "dc12a9fc4fca9962d1c82b8097b63cf99e6c4455e99bb10db62a871baa97619a"
+  },
+  {
+   "path": "annotations/hits_doubles/PETRONAS-Malaysia-Open-2024-Liang-Wang -CHN-1-vs.-Rankireddy-Shetty-IND-2-F.json",
+   "category": "hits_doubles",
+   "bytes": 391611,
+   "sha256": "d60ee0f501029570a9711f7c8a428310535f4c537a8e2f74d41fcb4d88d52a4e"
+  },
+  {
+   "path": "annotations/hits_doubles/VICTOR-China-Open-2024-Fikri-Marthin-INA-vs.-Goh-Izzuddin-MAS-7-SF.json",
+   "category": "hits_doubles",
+   "bytes": 331447,
+   "sha256": "7d84ddcc81bf221a7eee71073328eb1a83d5b9e3d3f969103010bc8479ac1399"
+  },
+  {
+   "path": "annotations/hits_doubles/VICTOR-China-Open-2024-Fikri-Marthin-INA-vs.-Kj-r-S-gaard-DEN-8-QF.json",
+   "category": "hits_doubles",
+   "bytes": 315328,
+   "sha256": "a64813add828c7a8d8ae5c38cea97a3f83536be46c74a593555b62da7dfda6b1"
+  },
+  {
+   "path": "annotations/hits_doubles/VICTOR-China-Open-2024-Goh-Izzuddin-MAS-7-vs.-He-Ren-CHN-5-F.json",
+   "category": "hits_doubles",
+   "bytes": 974167,
+   "sha256": "8453ee5017988630b7baf93455d9c0ad1ecffaea0cee821de027c475d331e669"
+  },
+  {
+   "path": "annotations/hits_doubles/VICTOR-China-Open-2024-Ong-Teo-MAS-vs.-Alfian-Ardianto-INA-4-QF.json",
+   "category": "hits_doubles",
+   "bytes": 554614,
+   "sha256": "627eb5b75d1163117b76d92859ae900bcb369851ba76672319486827b9128916"
+  },
+  {
+   "path": "annotations/hits_doubles/VICTOR-China-Open-2024-Ong-Teo-MAS-vs.-He-Ren-CHN-5-SF.json",
+   "category": "hits_doubles",
+   "bytes": 411393,
+   "sha256": "2ce4bb16bd0855969fd6e64462c4cab1d498f8e9a55bd654d43e8414ea6408cb"
+  },
+  {
+   "path": "annotations/metadata/KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F.json",
+   "category": "metadata",
+   "bytes": 25072,
+   "sha256": "ecde039e00df6979b0b1074a04d315d11d186026a71cd066402fecc9b48bbc92"
+  },
+  {
+   "path": "annotations/metadata/KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF.json",
+   "category": "metadata",
+   "bytes": 23496,
+   "sha256": "c0001cdc120254a6aebab4f321813025c68de44ca3ee3e0a30ca96333396718a"
+  },
+  {
+   "path": "annotations/metadata/KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF.json",
+   "category": "metadata",
+   "bytes": 31851,
+   "sha256": "48ef6159093a839b7ceb5f7aa5a8191e3a0f956640e99b3eada0b74e7b114698"
+  },
+  {
+   "path": "annotations/metadata/PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF.json",
+   "category": "metadata",
+   "bytes": 20376,
+   "sha256": "c96a89f19a0f2c43c76dd4d43f26ceb9d676bb907db3adf5ddf9e723449620d7"
+  },
+  {
+   "path": "annotations/metadata/PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F.json",
+   "category": "metadata",
+   "bytes": 18940,
+   "sha256": "234376b012c418043629caccb046b790616f24312460c8770f8c3d75aded8823"
+  },
+  {
+   "path": "annotations/metadata/PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF.json",
+   "category": "metadata",
+   "bytes": 28215,
+   "sha256": "fe0974c56dfe0ef366e32f7b2d93caf36bee160d655493633742f3da32f195bf"
+  },
+  {
+   "path": "annotations/metadata/VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF.json",
+   "category": "metadata",
+   "bytes": 21974,
+   "sha256": "e6a174243dc8a10ab8db9fbe4c05c3d38aad2db15b378cb74b16db931a11bd5f"
+  },
+  {
+   "path": "annotations/metadata/VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F.json",
+   "category": "metadata",
+   "bytes": 31015,
+   "sha256": "d1790c8bf52877da2235858001277e8b1d78edbb01214c99f649871fed24fd90"
+  },
+  {
+   "path": "annotations/metadata/VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF.json",
+   "category": "metadata",
+   "bytes": 21740,
+   "sha256": "506d776f43c4455e818ebbd713b03717159404653bc3d0121e23e05ca85c2f83"
+  },
+  {
+   "path": "annotations/metadata/YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF.json",
+   "category": "metadata",
+   "bytes": 32753,
+   "sha256": "2001cc260a32a2f6b467d6a6beb98c99d8b704181c0a453d6883d17d5d16f3ad"
+  },
+  {
+   "path": "annotations/metadata/YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F.json",
+   "category": "metadata",
+   "bytes": 22613,
+   "sha256": "97024d4264416112679f3ed8f6deac78d282d8250182fd7fe6a65b82a06f3390"
+  },
+  {
+   "path": "annotations/metadata/YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-6-SF.json",
+   "category": "metadata",
+   "bytes": 32728,
+   "sha256": "63c1bb94ebbebbd436b5b3ae0453aac4e5dc7996bd07e3930d8eedc1326dfbe9"
+  },
+  {
+   "path": "annotations/player_bbox/KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F.json",
+   "category": "player_bbox",
+   "bytes": 9217038,
+   "sha256": "72802644392be1435e17202b8b294ccee2c1f6572ef480ff187178020fbe8f26"
+  },
+  {
+   "path": "annotations/player_bbox/KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF.json",
+   "category": "player_bbox",
+   "bytes": 9169249,
+   "sha256": "2a70dff042601883d030e52d989ad60ab05139547b8c88f99243525b504ef166"
+  },
+  {
+   "path": "annotations/player_bbox/KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF.json",
+   "category": "player_bbox",
+   "bytes": 10388251,
+   "sha256": "16402232e3e3016b29b9ae518070e5eafeb568e0ecea0bf3ef4136be9129eb29"
+  },
+  {
+   "path": "annotations/player_bbox/PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF.json",
+   "category": "player_bbox",
+   "bytes": 12738817,
+   "sha256": "49b7dfb84260b6d81a63a9171e4c5a00b61159ee25838adc7b0332c8501c4e8b"
+  },
+  {
+   "path": "annotations/player_bbox/PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F.json",
+   "category": "player_bbox",
+   "bytes": 7505705,
+   "sha256": "2292f55cf1ddd6a39bc19e928e521d85e51b9a4caf0340ff2b46696293f4d6d9"
+  },
+  {
+   "path": "annotations/player_bbox/PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF.json",
+   "category": "player_bbox",
+   "bytes": 11349086,
+   "sha256": "5cd1ce76a9d3547650653250e5efe1ca5230a4602784a0b2afde338f5c71246d"
+  },
+  {
+   "path": "annotations/player_bbox/VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF.json",
+   "category": "player_bbox",
+   "bytes": 5978322,
+   "sha256": "d4a3d05f1bc2c073c1dd2a3c64c2ff78bbf070ebda460f3a5d85f9e563c50ddb"
+  },
+  {
+   "path": "annotations/player_bbox/VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F.json",
+   "category": "player_bbox",
+   "bytes": 8950549,
+   "sha256": "8cd90cddccffe448c1558fad3f7afae5841e432489203ac2685b0c20ea52d102"
+  },
+  {
+   "path": "annotations/player_bbox/VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF.json",
+   "category": "player_bbox",
+   "bytes": 6248488,
+   "sha256": "ca476ca0b16600fee7c5e6e7b657cad54d73a15ad714d9c29a01eabb6bdfe02e"
+  },
+  {
+   "path": "annotations/player_bbox/YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF.json",
+   "category": "player_bbox",
+   "bytes": 8826727,
+   "sha256": "a16b23dae5496ceecadb7350f6b947d052209fae952f45c9687498cc45d4ff4d"
+  },
+  {
+   "path": "annotations/player_bbox/YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F.json",
+   "category": "player_bbox",
+   "bytes": 7864665,
+   "sha256": "5fcffd4bbc901c03e118342ebe2db583c6271b7ed5d96eab7d36bf06d86ba2e9"
+  },
+  {
+   "path": "annotations/player_bbox/YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-6-SF.json",
+   "category": "player_bbox",
+   "bytes": 12875378,
+   "sha256": "984aac041c5e7699a93a7cde7f8001add1b58b7f5568eb0f331239858ba5c7cd"
+  },
+  {
+   "path": "annotations/pose/KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F.json",
+   "category": "pose",
+   "bytes": 132110709,
+   "sha256": "9af31ea316e42d36ed369bd947bd6fcdb6a235723e070601a040f05509dd0957"
+  },
+  {
+   "path": "annotations/pose/KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF.json",
+   "category": "pose",
+   "bytes": 134669950,
+   "sha256": "4e40a7cfe03b522a7752d6c82bfbb450809128109cda8a94855575fcddfcce21"
+  },
+  {
+   "path": "annotations/pose/KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF.json",
+   "category": "pose",
+   "bytes": 149511741,
+   "sha256": "06f86035228d5c62592af56dd441e15ebd4882100667f9e49393ef2bcd9b46f8"
+  },
+  {
+   "path": "annotations/pose/PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF.json",
+   "category": "pose",
+   "bytes": 193481043,
+   "sha256": "635deb793642d00bdfe2c6f4cf2628663bf17e42f3ce5557651fe3d54546dfe4"
+  },
+  {
+   "path": "annotations/pose/PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F.json",
+   "category": "pose",
+   "bytes": 114490434,
+   "sha256": "39856fe90303551a2e481abd0994afb7526e5b86f6289ec9a0d1d96da9125dca"
+  },
+  {
+   "path": "annotations/pose/PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF.json",
+   "category": "pose",
+   "bytes": 168861010,
+   "sha256": "385290878220065db01230a68e95e3bd3a4ddc3701d2a3a4d815247ee195a5db"
+  },
+  {
+   "path": "annotations/pose/VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF.json",
+   "category": "pose",
+   "bytes": 88279053,
+   "sha256": "f4959207bc154e53cbdef3f80836a40918923ecafd23a5c2df37be9cd0db0f6b"
+  },
+  {
+   "path": "annotations/pose/VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F.json",
+   "category": "pose",
+   "bytes": 131792543,
+   "sha256": "9bdfb8af6eb2bf56f5f3b2892a4f34b4896bb2f15a095a698a3101c8024e403e"
+  },
+  {
+   "path": "annotations/pose/VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF.json",
+   "category": "pose",
+   "bytes": 92771557,
+   "sha256": "a171422df3615fa0fe4da2e429097716a04fc5f3e38b6aa6b06ff72044afa0e0"
+  },
+  {
+   "path": "annotations/pose/YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF.json",
+   "category": "pose",
+   "bytes": 129881172,
+   "sha256": "e6d14b084a497b056b36ab23000447c059fc18e31b115a6380cab4a56da30a17"
+  },
+  {
+   "path": "annotations/pose/YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F.json",
+   "category": "pose",
+   "bytes": 115513801,
+   "sha256": "6278f5fffaa83eab091f77c64bad12b8b8ebc6d532ecbe09a5cdbc0639c4c3a8"
+  },
+  {
+   "path": "annotations/pose/YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-6-SF.json",
+   "category": "pose",
+   "bytes": 185316375,
+   "sha256": "8e46ff27809f0cddb0216d4b8e481126e0cbfb4f26efa61a7b76ee99902bcaee"
+  },
+  {
+   "path": "annotations/shot_type/KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F.json",
+   "category": "shot_type",
+   "bytes": 905698,
+   "sha256": "b39b48252d8892df6825d46f525fbab5e6ddfce4e254d5c0f01842bfe25eacf3"
+  },
+  {
+   "path": "annotations/shot_type/KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF.json",
+   "category": "shot_type",
+   "bytes": 935683,
+   "sha256": "8cd997e16ab1a2487e67fcc1bfceb552c381f0732003ef8ffbb8e613280ea584"
+  },
+  {
+   "path": "annotations/shot_type/KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF.json",
+   "category": "shot_type",
+   "bytes": 1021982,
+   "sha256": "5fbdb2f034bf0424aef52ec1b8e8d8796aa01f45b1b717ad154f174460efaf0b"
+  },
+  {
+   "path": "annotations/shot_type/PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF.json",
+   "category": "shot_type",
+   "bytes": 1056869,
+   "sha256": "c22ca7698c500976fa9589038c2d101eb7927be2a95250d0f54b073fee94ebbd"
+  },
+  {
+   "path": "annotations/shot_type/PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F.json",
+   "category": "shot_type",
+   "bytes": 679282,
+   "sha256": "7a96ddebc69765148fccfbaeb52e59afc01bcdefcb5b26eeb5d3aff92e27d679"
+  },
+  {
+   "path": "annotations/shot_type/PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF.json",
+   "category": "shot_type",
+   "bytes": 1067290,
+   "sha256": "b4e087283b631e6ff4cba43f874d8212998248d1f42152c19c6f12f97655dea5"
+  },
+  {
+   "path": "annotations/shot_type/VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF.json",
+   "category": "shot_type",
+   "bytes": 601171,
+   "sha256": "c435ae98c35c06bfae39d60be99fab9b0007cbc171713c2c9b807850dfef9052"
+  },
+  {
+   "path": "annotations/shot_type/VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F.json",
+   "category": "shot_type",
+   "bytes": 1090453,
+   "sha256": "e5ff7c26a4aee4d28b2ee64555c776df14f6d291296db791f6e2dcad90572fc1"
+  },
+  {
+   "path": "annotations/shot_type/VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF.json",
+   "category": "shot_type",
+   "bytes": 652663,
+   "sha256": "49841dd0da04d13a55733208b1ff5d9841943ed34397ccce8fb5dd44b326b465"
+  },
+  {
+   "path": "annotations/shot_type/YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF.json",
+   "category": "shot_type",
+   "bytes": 895354,
+   "sha256": "928d06986999ab69246d7c4bad5fd38886278796456a2ce81e7cb6d603703274"
+  },
+  {
+   "path": "annotations/shot_type/YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F.json",
+   "category": "shot_type",
+   "bytes": 748991,
+   "sha256": "5fb81ed3e486e514dd59eb2d481af5666c6474c03f9d59d494d88e2b2984cfae"
+  },
+  {
+   "path": "annotations/shot_type/YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-6-SF.json",
+   "category": "shot_type",
+   "bytes": 1217557,
+   "sha256": "a46c95378ee15ecf70d9c710d24efcc7caaefe39bb23f31194cc35143bf158d2"
+  },
+  {
+   "path": "annotations/shuttle/KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F.json",
+   "category": "shuttle",
+   "bytes": 3505511,
+   "sha256": "7e8c9491892067a508ef19f81bbd7dc1c75912c8b03142cb934cedb0d676cf48"
+  },
+  {
+   "path": "annotations/shuttle/KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF.json",
+   "category": "shuttle",
+   "bytes": 3533277,
+   "sha256": "95aab648a532ebe53d223ab24f92a94104177738510d71fde01cd6fa8c1e0642"
+  },
+  {
+   "path": "annotations/shuttle/KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF.json",
+   "category": "shuttle",
+   "bytes": 3948936,
+   "sha256": "c9839ecdf54e42c73fe86d23839e72bf955e8dc5e246244c5ff2d82b772b42e1"
+  },
+  {
+   "path": "annotations/shuttle/PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF.json",
+   "category": "shuttle",
+   "bytes": 4860930,
+   "sha256": "4e66a575687bb4a6d2a8c9f37e837226551d9980e7d8ed7e25b208bda80e4026"
+  },
+  {
+   "path": "annotations/shuttle/PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F.json",
+   "category": "shuttle",
+   "bytes": 2824767,
+   "sha256": "fd67eee36f86c999d1d78b2326014ae8e82fa7dab9c68da74073de72a2856185"
+  },
+  {
+   "path": "annotations/shuttle/PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF.json",
+   "category": "shuttle",
+   "bytes": 4309541,
+   "sha256": "264f259f4b3f064c464d386308220d95183bdee074f581d13ae0e400ef5b86f9"
+  },
+  {
+   "path": "annotations/shuttle/VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF.json",
+   "category": "shuttle",
+   "bytes": 2302922,
+   "sha256": "c2c073984ffc638727f2a7e42a5a97519efa8395df32a2df785c955c8d323b30"
+  },
+  {
+   "path": "annotations/shuttle/VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F.json",
+   "category": "shuttle",
+   "bytes": 3436018,
+   "sha256": "d374d508fdb82bff92bac87fd6f1105c46fe19107517b5c3066799c75cc88c1c"
+  },
+  {
+   "path": "annotations/shuttle/VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF.json",
+   "category": "shuttle",
+   "bytes": 2441901,
+   "sha256": "a099d5d7f19182dcd97946740a2b42f757014106f9f50d6a289da860ecdfe3b4"
+  },
+  {
+   "path": "annotations/shuttle/YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF.json",
+   "category": "shuttle",
+   "bytes": 3307069,
+   "sha256": "3d3da299b10e940382bfa2c668988baad63da365ae5b3c0b2322d8bfc3ffa49b"
+  },
+  {
+   "path": "annotations/shuttle/YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F.json",
+   "category": "shuttle",
+   "bytes": 2978350,
+   "sha256": "0cad372bd369873c55ddd3b1ae289b7f0690c8dd58ac5cf2b70864c835577241"
+  },
+  {
+   "path": "annotations/shuttle/YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-6-SF.json",
+   "category": "shuttle",
+   "bytes": 4895784,
+   "sha256": "283895fbcd30b0888aba7ec0f3c3fc68faf6b5a453c84dbf6c7eeb7c964d42bd"
+  },
+  {
+   "path": "Badminton_video_list.csv",
+   "category": "package_root",
+   "bytes": 4514,
+   "sha256": "af0d3ab37965759af62ea7fbf64fa35638e4251d6464e37ae0e086834df61398"
+  },
+  {
+   "path": "match_index.csv",
+   "category": "package_root",
+   "bytes": 1804,
+   "sha256": "cf740ac2632ed52ba75b663e0698cd926357e230e94985a1edca5d92ee165fd1"
+  },
+  {
+   "path": "README.md",
+   "category": "package_root",
+   "bytes": 11855,
+   "sha256": "fa7b351ef953ff14c71979c2ed932efd7c07230540f7ee63b3a69b6c4e2ec35a"
+  },
+  {
+   "path": "download_youtube.py",
+   "category": "package_root",
+   "bytes": 3311,
+   "sha256": "a265f654e7ecd06a3c53eae2fdd48cf12d5617b808400172fdca152ed3f2f9c2"
+  },
+  {
+   "path": "vis.py",
+   "category": "package_root",
+   "bytes": 35713,
+   "sha256": "184c35419a7822087cd1951b9b6a589e7857dc4806db0b935a792b2fb57b3539"
+  }
+ ],
+ "total_bytes": 1825406708,
+ "stray_non_json_files": [
+  "metadata\\YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF.json.bak"
+ ],
+ "provenance": {
+  "annotation_types": [
+   "caption",
+   "court",
+   "court_perframe",
+   "hit_inferred",
+   "hits_doubles",
+   "metadata",
+   "player_bbox",
+   "pose",
+   "shot_type",
+   "shuttle"
+  ],
+  "typed_shot_labels_exist_for": "the 12 men's singles matches only",
+  "doubles_carry_no_shot_types": true
+ },
+ "generated_at": "2026-09-11T12:58:36.114300+00:00",
+ "phase": 15
+}

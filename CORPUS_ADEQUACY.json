@@ -1,0 +1,68 @@
+{
+  "dimensions": {
+    "minimum_independent_clips": {
+      "required": null,
+      "observed": 848,
+      "state": "REFUSED_NOT_LOCKED",
+      "reason": "no authority has declared this minimum"
+    },
+    "minimum_independent_sessions": {
+      "required": null,
+      "observed": 1,
+      "state": "REFUSED_NOT_LOCKED",
+      "reason": "no authority has declared this minimum"
+    },
+    "minimum_physical_events": {
+      "required": null,
+      "observed": 0,
+      "state": "REFUSED_NOT_LOCKED",
+      "reason": "no authority has declared this minimum"
+    },
+    "minimum_positives": {
+      "required": null,
+      "observed": 0,
+      "state": "REFUSED_NOT_LOCKED",
+      "reason": "no authority has declared this minimum"
+    },
+    "minimum_negatives": {
+      "required": null,
+      "observed": 0,
+      "state": "REFUSED_NOT_LOCKED",
+      "reason": "no authority has declared this minimum"
+    },
+    "minimum_ambiguous": {
+      "required": null,
+      "observed": 0,
+      "state": "REFUSED_NOT_LOCKED",
+      "reason": "no authority has declared this minimum"
+    },
+    "minimum_players": {
+      "required": null,
+      "observed": 0,
+      "state": "REFUSED_NOT_LOCKED",
+      "reason": "no authority has declared this minimum"
+    },
+    "minimum_shot_classes": {
+      "required": null,
+      "observed": 0,
+      "state": "REFUSED_NOT_LOCKED",
+      "reason": "no authority has declared this minimum"
+    },
+    "maximum_clip_contribution_fraction": {
+      "required": null,
+      "observed": null,
+      "state": "REFUSED_NOT_LOCKED",
+      "reason": "no authority has declared this minimum"
+    },
+    "maximum_session_contribution_fraction": {
+      "required": null,
+      "observed": null,
+      "state": "REFUSED_NOT_LOCKED",
+      "reason": "no authority has declared this minimum"
+    }
+  },
+  "policy_locked": false,
+  "corpus_is_empty": true,
+  "empty_corpus_conclusion": "zero labelled physical events. No positive minimum can be met by an empty corpus, so adequacy fails independently of what the minimum is.",
+  "adequate": false
+}

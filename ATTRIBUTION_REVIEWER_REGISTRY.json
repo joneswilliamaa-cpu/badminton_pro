@@ -1,0 +1,18 @@
+{
+ "registry_version": "attribution_footage_registry/1",
+ "reviewers": [],
+ "reviewer_count": 0,
+ "independent_human_reviewers": 0,
+ "by_type": {},
+ "rule": "only INDEPENDENT_HUMAN reviewers count toward independent agreement. MODEL_ASSISTED annotations are retained and are never silently counted as independent human evidence.",
+ "identity_rule": "person_key is unique across reviewer ids. Two ids for one person is a second pass, not a second opinion.",
+ "status": "NO_REVIEWERS_REGISTERED",
+ "why": "This workflow requires at least two INDEPENDENT_HUMAN reviewers before any event may be settled, and this repository has none. The agent that built the corpus is not an independent human reviewer, and registering it as one - or registering it twice under two ids - would fabricate exactly the agreement the roster exists to protect. The identity rule (unique person_key) makes the second of those impossible by construction; the type rule makes the first a lie somebody would have to type on purpose.",
+ "what_is_needed": [
+  "two people, each registered with their own person_key and reviewer_type INDEPENDENT_HUMAN",
+  "each annotating the blind packets in outputs/attribution_independent/reviewer_packets/",
+  "a third registered as ADJUDICATOR to rule on disagreements"
+ ],
+ "blind_packets_are_ready": true,
+ "built_at_local_time": "2026-08-27 21:54:32"
+}

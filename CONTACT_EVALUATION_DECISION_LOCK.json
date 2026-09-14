@@ -1,0 +1,77 @@
+{
+ "lock_version": "contact_evaluation_lock/1",
+ "locked": true,
+ "locked_at_local_time": "2026-08-27 02:10:15",
+ "locked_before_frozen_test_access": true,
+ "frozen_test_never_used_for_selection": true,
+ "policy": {
+  "timing_tolerance_frames": null,
+  "ambiguous_handling": "EXCLUDE_FROM_PRECISION",
+  "rejected_handling": "NEVER_A_PREDICTION",
+  "uncertain_ground_truth_handling": "EXCLUDE_AND_REPORT_SEPARATELY",
+  "note": "the three non-numeric choices are STRUCTURAL and were fixed by reasoning, not selected: a REJECTED event is the confounder verdict and is never a contact prediction; an UNCERTAIN ground truth cannot make a prediction wrong; a predicted AMBIGUOUS event is not a contact claim. `timing_tolerance_frames` is left NULL because it genuinely requires labels - it must be set from the measured distribution of annotated contact instants against predicted peaks, which does not exist."
+ },
+ "search_space_declared_before_execution": {
+  "timing_tolerance_frames": [
+   2,
+   3,
+   6
+  ],
+  "ambiguous_handling": [
+   "EXCLUDE_FROM_PRECISION",
+   "COUNT_AS_NEGATIVE"
+  ],
+  "rejected_handling": [
+   "NEVER_A_PREDICTION"
+  ],
+  "uncertain_ground_truth_handling": [
+   "EXCLUDE_AND_REPORT_SEPARATELY"
+  ]
+ },
+ "selection_metric": "event-level F1 on the development split, with the clip-level 95% interval",
+ "selection_state": "NOT_PERFORMED",
+ "ground_truth_labels_available": 0,
+ "split_manifest_digest": "fa64533dbde352748ed6b20cae0db94cc9a26b4a8498c6e281e82f0fdd4737d7",
+ "label_store_digest": "f650bd803b1b5233cab21d2c8b89e5b2b557cee5f9554f60ebaf2a12fde93957",
+ "these_values_are_NOT_in_the_production_config": true,
+ "contact_precision": "NOT_MEASURED",
+ "contact_recall": "NOT_MEASURED",
+ "contact_f1": "NOT_MEASURED",
+ "acceptance_criteria": {
+  "source": "PROPOSED. No project-level contact-accuracy acceptance criteria exist; every prior decision lock in this repository records contact accuracy as NOT_MEASURED. These are written down so a future evaluation has a bar to clear, and they are NOT used to promote anything now.",
+  "event_level_precision": {
+   "minimum": 0.8,
+   "must_hold_for": "the LOWER bound of the clip-level 95% interval, not the point estimate"
+  },
+  "event_level_recall": {
+   "minimum": 0.7,
+   "must_hold_for": "the lower interval bound"
+  },
+  "false_contact_rate": {
+   "maximum_per_minute": 2.0
+  },
+  "missed_contact_rate": {
+   "maximum": 0.3
+  },
+  "timing_accuracy": {
+   "median_abs_frame_error_maximum": 2,
+   "p90_abs_frame_error_maximum": 5
+  },
+  "clip_level_generalisation": {
+   "minimum_clips_in_frozen_test": 3,
+   "no_single_clip_may_contribute": "more than 50% of CONTACT labels"
+  },
+  "ambiguity_behaviour": {
+   "predicted_ambiguous_share_maximum": 0.4,
+   "forced_decisions_on_uncertain_truth": 0
+  },
+  "dataset_minimum": {
+   "contact_labels": 60,
+   "no_contact_labels": 60,
+   "clips": 4,
+   "independent_reviewers": 2,
+   "adjudication": "complete"
+  },
+  "hard_rule": "a strong point estimate from a tiny frozen test must NOT produce READY_FOR_PRODUCTION. Promotion requires the INTERVAL to clear the bar."
+ }
+}

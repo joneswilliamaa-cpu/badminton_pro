@@ -1,0 +1,99 @@
+{
+  "MATCH_ANALYTICS_ACCURACY": "NOT_MEASURED",
+  "benchmark": {
+    "MATCH_ANALYTICS_ACCURACY": "NOT_MEASURED",
+    "measurement_policy": {
+      "enabled": true,
+      "mode": "experimental",
+      "action": "observe",
+      "domain_sport": "badminton",
+      "domain_declared": true
+    },
+    "measurement_policy_disclosure": "minimum_observation_frames, minimum_rally_candidates and stale_track_seconds stay NULL in every stage below, exactly as they ship. No number in this harness calibrated them, and supplying one to make a gate fire would be measuring the threshold rather than the match.",
+    "stages": {
+      "720p": {
+        "resolution": "1280x720",
+        "coordinate_scale": 1.0,
+        "frames": 20000,
+        "observe_ms_per_frame": 0.00493,
+        "disabled_ms_per_frame": 0.00148,
+        "overhead_ms_per_frame": 0.00345,
+        "finalize_ms_per_match": 0.08844,
+        "finalize_repetitions": 200,
+        "observe_throughput_fps": 202937.3,
+        "metrics_in_record": 64,
+        "vram_delta_mb": 0,
+        "device": "CPU"
+      },
+      "1080p": {
+        "resolution": "1920x1080",
+        "coordinate_scale": 1.5,
+        "frames": 20000,
+        "observe_ms_per_frame": 0.00488,
+        "disabled_ms_per_frame": 0.00148,
+        "overhead_ms_per_frame": 0.0034,
+        "finalize_ms_per_match": 0.0926,
+        "finalize_repetitions": 200,
+        "observe_throughput_fps": 204723.4,
+        "metrics_in_record": 64,
+        "vram_delta_mb": 0,
+        "device": "CPU"
+      }
+    },
+    "vram_delta_mb": 0,
+    "device": "CPU only - the layer loads no model and reads no pixel",
+    "timing_note": "observe, finalize and the disabled path are timed on THREE separate clocks over the same frames. finalize is repeated 200 times because one call is too short to time reliably, and it is NEVER derived by dividing total wall time by a match count.",
+    "end_to_end_claim": "NONE. The overhead is far inside frame-to-frame detector variance and this harness runs no detector, so no end-to-end speed difference is claimed in either direction.",
+    "resolution_note": "the two rows differ only in coordinate magnitude. The layer consumes counts and statuses, not pixels, so it is resolution-independent by construction; reporting a resolution-dependent cost it does not have would be inventing a number."
+  },
+  "soak": {
+    "frames": 54000,
+    "wall_seconds": 0.29,
+    "finalize_seconds": 0.00023,
+    "rss_drift_mb": 0.141,
+    "rss_peak_mb": 28.062,
+    "memory_scaling": [
+      {
+        "frames": 54000,
+        "drift_mb": 0.082,
+        "tracked_players": 64,
+        "tracked_rally_candidates": 128,
+        "evicted_tracks": 7746,
+        "evicted_rallies": 7
+      },
+      {
+        "frames": 108000,
+        "drift_mb": 0.016,
+        "tracked_players": 64,
+        "tracked_rally_candidates": 128,
+        "evicted_tracks": 15554,
+        "evicted_rallies": 142
+      },
+      {
+        "frames": 216000,
+        "drift_mb": 0.016,
+        "tracked_players": 64,
+        "tracked_rally_candidates": 128,
+        "evicted_tracks": 31172,
+        "evicted_rallies": 412
+      }
+    ],
+    "memory_scaling_bounded": true,
+    "retained_player_records": 64,
+    "retained_rally_references": 128,
+    "active_aggregation_state": {
+      "per_track_slots": 15,
+      "per_rally_slots": 8,
+      "per_frame_history_retained": 0,
+      "note": "per-track and per-rally state is fixed-width; there is no sample list to grow. The only bounded collections are the two maps and the two duration deques, and every eviction is counted."
+    },
+    "finalized_match_state": {
+      "sections": 10,
+      "metrics": 64,
+      "analysis_id": "match_ea773963dcb779df"
+    },
+    "verdict": "PASS"
+  },
+  "end_to_end_claim": "NONE. The measured overhead is far inside frame-to-frame detector variance and the benchmark runs no detector, so no end-to-end FPS improvement or regression is claimed in either direction.",
+  "finalization_cost_note": "finalize is timed on its own clock over 200 repetitions. It is NEVER derived by dividing total pipeline wall time by a match count - that would charge a whole video's per-frame work to one finalization."
+}

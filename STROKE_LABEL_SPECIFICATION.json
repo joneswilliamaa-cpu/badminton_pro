@@ -1,0 +1,417 @@
+{
+ "specification_version": "stroke_label_specification/1",
+ "taxonomy_version": "shot_taxonomy/1",
+ "protocol_version": "shot_annotation/1",
+ "status": "DEFINITION_PENDING_DOMAIN_APPROVAL",
+ "authority": null,
+ "approved": false,
+ "approval_note": "No badminton domain authority has approved any definition in this document. Every `definition` field is null and every label is DEFINITION_PENDING_DOMAIN_APPROVAL. The repository contains two hand-authored wordings, recorded under existing_wording with their sources; neither was produced or approved by a named domain expert, so neither is promoted here.",
+ "no_invented_definitions": "No definition in this file was written by inspecting the label name. Every string under existing_wording was parsed from a repository file and carries its source. Where the repository says nothing, this file says null.",
+ "labels": [
+  {
+   "label": "SMASH",
+   "status": "DEFINITION_PENDING_DOMAIN_APPROVAL",
+   "definition": null,
+   "positive_criteria": [],
+   "negative_criteria": [],
+   "confusable_labels": [
+    "DROP"
+   ],
+   "boundary_cases": [
+    {
+     "case": "A slow smash / fast drop",
+     "ruling": "`AMBIGUOUS`, reason `SPEED_BETWEEN_SMASH_AND_DROP`."
+    }
+   ],
+   "other_policy": null,
+   "unclear_policy": null,
+   "authority": null,
+   "version": null,
+   "existing_wording": {
+    "taxonomy_gloss": "A steeply downward power shot.",
+    "taxonomy_measurable_definition": null,
+    "taxonomy_activation_requirements": [
+     "As CLEAR, plus a sample size that does not currently exist."
+    ],
+    "taxonomy_corpus_evidence": "16 clips, 15 of which are unregistered due to a filename defect",
+    "protocol_definition": "Struck steeply downward with power from above.",
+    "protocol_distinguishing_test": "Overhead contact, steep downward angle, visibly the fastest shot in the rally.",
+    "protocol_source": "SHOT_ANNOTATION_PROTOCOL.md §2",
+    "taxonomy_source": "SHOT_LABEL_TAXONOMY.json labels.SMASH",
+    "provenance_note": "Both sources are hand-authored and neither names an approving badminton authority. They are recorded so an authority can adopt, amend or replace them; they are not treated as approved definitions."
+   },
+   "taxonomy_status": "INACTIVE",
+   "open_questions": [
+    "Q4",
+    "Q8",
+    "Q11",
+    "Q12"
+   ]
+  },
+  {
+   "label": "CLEAR",
+   "status": "DEFINITION_PENDING_DOMAIN_APPROVAL",
+   "definition": null,
+   "positive_criteria": [],
+   "negative_criteria": [],
+   "confusable_labels": [
+    "DROP"
+   ],
+   "boundary_cases": [
+    {
+     "case": "A drop that lands mid-court, not front",
+     "ruling": "`AMBIGUOUS`, reason `DEPTH_BETWEEN_DROP_AND_CLEAR`. Do not round to the nearer."
+    },
+    {
+     "case": "Contact not visible (occluded by body)",
+     "ruling": "`UNOBSERVABLE` if the trajectory before **and** after are also unclear; otherwise label from the trajectory and set `contact_reference.visible = false`."
+    },
+    {
+     "case": "Two players both move to the shuttle",
+     "ruling": "Label the shot; record which player in clip-local terms. If genuinely unclear, `AMBIGUOUS`."
+    }
+   ],
+   "other_policy": null,
+   "unclear_policy": null,
+   "authority": null,
+   "version": null,
+   "existing_wording": {
+    "taxonomy_gloss": "A shot hit deep to the opponent's rear court.",
+    "taxonomy_measurable_definition": null,
+    "taxonomy_activation_requirements": [
+     "Event-level ground truth. The available labels are per CLIP, and attaching a clip label to an event requires trusting the contact layer to have found the right event, which is unvalidated.",
+     "At least two independent human reviewers with measured agreement.",
+     "A session-disjoint split with adequate per-class sample size."
+    ],
+    "taxonomy_corpus_evidence": "clip-level labels exist for this class - see SHOT_DATASET_AUDIT.md",
+    "protocol_definition": "Struck upward and deep, landing near the opponent's rear court.",
+    "protocol_distinguishing_test": "Height at the net is well above reach **and** intended depth is the rear third.",
+    "protocol_source": "SHOT_ANNOTATION_PROTOCOL.md §2",
+    "taxonomy_source": "SHOT_LABEL_TAXONOMY.json labels.CLEAR",
+    "provenance_note": "Both sources are hand-authored and neither names an approving badminton authority. They are recorded so an authority can adopt, amend or replace them; they are not treated as approved definitions."
+   },
+   "taxonomy_status": "INACTIVE",
+   "open_questions": [
+    "Q11",
+    "Q12"
+   ]
+  },
+  {
+   "label": "DROP",
+   "status": "DEFINITION_PENDING_DOMAIN_APPROVAL",
+   "definition": null,
+   "positive_criteria": [],
+   "negative_criteria": [],
+   "confusable_labels": [
+    "CLEAR",
+    "SMASH"
+   ],
+   "boundary_cases": [
+    {
+     "case": "A drop that lands mid-court, not front",
+     "ruling": "`AMBIGUOUS`, reason `DEPTH_BETWEEN_DROP_AND_CLEAR`. Do not round to the nearer."
+    },
+    {
+     "case": "A slow smash / fast drop",
+     "ruling": "`AMBIGUOUS`, reason `SPEED_BETWEEN_SMASH_AND_DROP`."
+    }
+   ],
+   "other_policy": null,
+   "unclear_policy": null,
+   "authority": null,
+   "version": null,
+   "existing_wording": {
+    "taxonomy_gloss": "A shot hit softly to fall just over the net.",
+    "taxonomy_measurable_definition": null,
+    "taxonomy_activation_requirements": [
+     "As CLEAR, plus a sample size that does not currently exist."
+    ],
+    "taxonomy_corpus_evidence": "10 clips total across both sides, 9 of which are unregistered due to a filename defect",
+    "protocol_definition": "Struck downward from above, landing softly in the opponent's forecourt.",
+    "protocol_distinguishing_test": "Descends steeply from an overhead contact, lands in the front third, no flat power.",
+    "protocol_source": "SHOT_ANNOTATION_PROTOCOL.md §2",
+    "taxonomy_source": "SHOT_LABEL_TAXONOMY.json labels.DROP",
+    "provenance_note": "Both sources are hand-authored and neither names an approving badminton authority. They are recorded so an authority can adopt, amend or replace them; they are not treated as approved definitions."
+   },
+   "taxonomy_status": "INACTIVE",
+   "open_questions": [
+    "Q5",
+    "Q11",
+    "Q12"
+   ]
+  },
+  {
+   "label": "DRIVE",
+   "status": "DEFINITION_PENDING_DOMAIN_APPROVAL",
+   "definition": null,
+   "positive_criteria": [],
+   "negative_criteria": [],
+   "confusable_labels": [],
+   "boundary_cases": [
+    {
+     "case": "A drive that rises slightly",
+     "ruling": "`DRIVE` if it stays within reach height; `AMBIGUOUS` otherwise."
+    }
+   ],
+   "other_policy": null,
+   "unclear_policy": null,
+   "authority": null,
+   "version": null,
+   "existing_wording": {
+    "taxonomy_gloss": "A flat shot travelling roughly parallel to the ground.",
+    "taxonomy_measurable_definition": null,
+    "taxonomy_activation_requirements": [
+     "As CLEAR."
+    ],
+    "taxonomy_corpus_evidence": "clip-level labels exist for this class",
+    "protocol_definition": "Struck flat, travelling roughly parallel to the floor.",
+    "protocol_distinguishing_test": "Crosses the net at approximately net height and does not rise.",
+    "protocol_source": "SHOT_ANNOTATION_PROTOCOL.md §2",
+    "taxonomy_source": "SHOT_LABEL_TAXONOMY.json labels.DRIVE",
+    "provenance_note": "Both sources are hand-authored and neither names an approving badminton authority. They are recorded so an authority can adopt, amend or replace them; they are not treated as approved definitions."
+   },
+   "taxonomy_status": "INACTIVE",
+   "open_questions": [
+    "Q2",
+    "Q7",
+    "Q10",
+    "Q11",
+    "Q12"
+   ]
+  },
+  {
+   "label": "LIFT",
+   "status": "DEFINITION_PENDING_DOMAIN_APPROVAL",
+   "definition": null,
+   "positive_criteria": [],
+   "negative_criteria": [],
+   "confusable_labels": [],
+   "boundary_cases": [
+    {
+     "case": "Rally start",
+     "ruling": "`SERVE` overrides trajectory. A serve that looks like a lift is a `SERVE`."
+    }
+   ],
+   "other_policy": null,
+   "unclear_policy": null,
+   "authority": null,
+   "version": null,
+   "existing_wording": {
+    "taxonomy_gloss": "An upward shot from the forecourt to the opponent's rear court.",
+    "taxonomy_measurable_definition": null,
+    "taxonomy_activation_requirements": [
+     "As CLEAR."
+    ],
+    "taxonomy_corpus_evidence": "clip-level labels exist for this class",
+    "protocol_definition": "Struck upward from the forecourt to the opponent's rear court.",
+    "protocol_distinguishing_test": "Contact below net height in the front third, trajectory rises steeply.",
+    "protocol_source": "SHOT_ANNOTATION_PROTOCOL.md §2",
+    "taxonomy_source": "SHOT_LABEL_TAXONOMY.json labels.LIFT",
+    "provenance_note": "Both sources are hand-authored and neither names an approving badminton authority. They are recorded so an authority can adopt, amend or replace them; they are not treated as approved definitions."
+   },
+   "taxonomy_status": "INACTIVE",
+   "open_questions": [
+    "Q2",
+    "Q3",
+    "Q9",
+    "Q10",
+    "Q11",
+    "Q12"
+   ]
+  },
+  {
+   "label": "NET_SHOT",
+   "status": "DEFINITION_PENDING_DOMAIN_APPROVAL",
+   "definition": null,
+   "positive_criteria": [],
+   "negative_criteria": [],
+   "confusable_labels": [],
+   "boundary_cases": [
+    {
+     "case": "A net shot that pops up",
+     "ruling": "Label the **intent as executed**, not the intent as guessed: if it crossed high, it is not a `NET_SHOT`."
+    }
+   ],
+   "other_policy": null,
+   "unclear_policy": null,
+   "authority": null,
+   "version": null,
+   "existing_wording": {
+    "taxonomy_gloss": "A shot played from near the net to fall close to the net.",
+    "taxonomy_measurable_definition": null,
+    "taxonomy_activation_requirements": [
+     "As CLEAR."
+    ],
+    "taxonomy_corpus_evidence": "clip-level labels exist for this class",
+    "protocol_definition": "Struck from near the net to fall just over it.",
+    "protocol_distinguishing_test": "Contact and landing both in the front third, minimal height gain.",
+    "protocol_source": "SHOT_ANNOTATION_PROTOCOL.md §2",
+    "taxonomy_source": "SHOT_LABEL_TAXONOMY.json labels.NET_SHOT",
+    "provenance_note": "Both sources are hand-authored and neither names an approving badminton authority. They are recorded so an authority can adopt, amend or replace them; they are not treated as approved definitions."
+   },
+   "taxonomy_status": "INACTIVE",
+   "open_questions": [
+    "Q6",
+    "Q7",
+    "Q8",
+    "Q11",
+    "Q12"
+   ]
+  },
+  {
+   "label": "DEFENCE",
+   "status": "DEFINITION_PENDING_DOMAIN_APPROVAL",
+   "definition": null,
+   "positive_criteria": [],
+   "negative_criteria": [],
+   "confusable_labels": [],
+   "boundary_cases": [],
+   "other_policy": null,
+   "unclear_policy": null,
+   "authority": null,
+   "version": null,
+   "existing_wording": {
+    "taxonomy_gloss": "A defensive return, as labelled by the source corpus.",
+    "taxonomy_measurable_definition": null,
+    "taxonomy_activation_requirements": [
+     "As CLEAR, plus resolution of a definitional conflict: the source corpus treats DEFENCE as a sibling of the stroke names, but defence is a posture and a stroke name is a trajectory. They classify different things and cannot share a label axis without an authority saying so."
+    ],
+    "taxonomy_corpus_evidence": "6 clips",
+    "protocol_definition": "A return played under pressure from a low or reaching posture.",
+    "protocol_distinguishing_test": "See §3 — this label is definitionally contested.",
+    "protocol_source": "SHOT_ANNOTATION_PROTOCOL.md §2",
+    "taxonomy_source": "SHOT_LABEL_TAXONOMY.json labels.DEFENCE",
+    "provenance_note": "Both sources are hand-authored and neither names an approving badminton authority. They are recorded so an authority can adopt, amend or replace them; they are not treated as approved definitions."
+   },
+   "taxonomy_status": "INACTIVE",
+   "open_questions": [
+    "Q1",
+    "Q2",
+    "Q10",
+    "Q11",
+    "Q12"
+   ]
+  }
+ ],
+ "open_questions": [
+  {
+   "id": "Q1",
+   "question": "What exactly qualifies as DEFENCE?",
+   "affects": [
+    "DEFENCE"
+   ],
+   "raised_by": "brief §13.1"
+  },
+  {
+   "id": "Q2",
+   "question": "Is DEFENCE a stroke type or a tactical/contextual classification?",
+   "affects": [
+    "DEFENCE",
+    "LIFT",
+    "DRIVE"
+   ],
+   "raised_by": "brief §13.2 and SHOT_ANNOTATION_PROTOCOL.md §3, which states the two axes overlap and that leaving DEFENCE as a sibling manufactures disagreement that looks like reviewer noise but is a specification defect"
+  },
+  {
+   "id": "Q3",
+   "question": "Does LIFT correspond to a specific observable stroke form?",
+   "affects": [
+    "LIFT"
+   ],
+   "raised_by": "brief §13.3"
+  },
+  {
+   "id": "Q4",
+   "question": "Should WRIST SMASH be included in SMASH?",
+   "affects": [
+    "SMASH"
+   ],
+   "raised_by": "brief §13.4"
+  },
+  {
+   "id": "Q5",
+   "question": "Should PASSIVE DROP be included in DROP?",
+   "affects": [
+    "DROP"
+   ],
+   "raised_by": "brief §13.5"
+  },
+  {
+   "id": "Q6",
+   "question": "Should CROSS-COURT NET SHOT be included in NET_SHOT?",
+   "affects": [
+    "NET_SHOT"
+   ],
+   "raised_by": "brief §13.6"
+  },
+  {
+   "id": "Q7",
+   "question": "How should PUSH be treated?",
+   "affects": [
+    "DRIVE",
+    "NET_SHOT"
+   ],
+   "raised_by": "brief §13.7"
+  },
+  {
+   "id": "Q8",
+   "question": "How should RUSH be treated?",
+   "affects": [
+    "NET_SHOT",
+    "SMASH"
+   ],
+   "raised_by": "brief §13.8"
+  },
+  {
+   "id": "Q9",
+   "question": "How should LOB be treated?",
+   "affects": [
+    "LIFT"
+   ],
+   "raised_by": "brief §13.9"
+  },
+  {
+   "id": "Q10",
+   "question": "How should defensive return variants be treated?",
+   "affects": [
+    "DEFENCE",
+    "LIFT",
+    "DRIVE"
+   ],
+   "raised_by": "brief §13.10"
+  },
+  {
+   "id": "Q11",
+   "question": "Are the SHOT_ANNOTATION_PROTOCOL §2 definitions adopted as the approved definitions, amended, or replaced?",
+   "affects": [
+    "SMASH",
+    "CLEAR",
+    "DROP",
+    "DRIVE",
+    "LIFT",
+    "NET_SHOT",
+    "DEFENCE"
+   ],
+   "raised_by": "this specification — the protocol calls them binding on reviewers but names no approving authority"
+  },
+  {
+   "id": "Q12",
+   "question": "Is a measurable definition required before annotation, or is the reviewer's judgement the definition?",
+   "affects": [
+    "SMASH",
+    "CLEAR",
+    "DROP",
+    "DRIVE",
+    "LIFT",
+    "NET_SHOT",
+    "DEFENCE"
+   ],
+   "raised_by": "SHOT_LABEL_TAXONOMY.json, where measurable_definition is null on every label"
+  }
+ ],
+ "blocked_axis": {
+  "axis": "FOREHAND / BACKHAND",
+  "status": "BLOCKED",
+  "note": "Not annotated, and not a pending question. The protocol §2 states collecting a side label would produce truth the system is forbidden to predict."
+ }
+}

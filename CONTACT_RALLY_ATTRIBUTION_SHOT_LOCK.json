@@ -1,0 +1,34 @@
+{
+  "lock_version": "ground_truth_workflow/1",
+  "dataset_digest": null,
+  "split_manifest_digest": null,
+  "annotation_digest": null,
+  "adjudication_digest": "46786e47ec8f1a79",
+  "protocol_digest": "d937446fe22e0f26",
+  "model_checkpoint_digest": "93e7d60b0d486615",
+  "config_digest": "9af77b44cc4a77e6",
+  "threshold_digest": null,
+  "evaluation_policy_digest": null,
+  "code_version": "ground_truth_workflow/1",
+  "environment_metadata": {
+    "python": "3.13.14",
+    "platform": "win32"
+  },
+  "missing_fields": [
+    "dataset_digest",
+    "split_manifest_digest",
+    "annotation_digest",
+    "threshold_digest",
+    "evaluation_policy_digest"
+  ],
+  "state": "INCOMPLETE",
+  "lock_digest": "6b1c98ed84a51943",
+  "immutability_note": "any change to any field above invalidates the frozen evaluation. The lock is compared field by field at open time and a single difference refuses.",
+  "cannot_lock_because": {
+    "dataset_digest": "no annotated dataset exists",
+    "annotation_digest": "no annotations exist",
+    "split_manifest_digest": "the split was refused",
+    "threshold_digest": "no authority has declared thresholds",
+    "evaluation_policy_digest": "no policy is locked"
+  }
+}

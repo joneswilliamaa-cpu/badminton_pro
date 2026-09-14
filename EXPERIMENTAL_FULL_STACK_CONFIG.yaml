@@ -1,0 +1,124 @@
+# ============================================================================
+# EXPERIMENTAL_FULL_STACK - the whole downstream chain, executable and unpromoted.
+#
+# MERGE THIS INTO A COPY of config/unified_pipeline.yaml. It is NOT the shipped
+# configuration and must never become it: the shipped file has no `pipeline_mode` key and no
+# `experimental_full_stack` block, which is what keeps a production run meaning exactly what
+# it meant before this mode existed.
+#
+# THREE SWITCHES, ALL REQUIRED. `pipeline_mode`, `enabled` and `allow_experimental_execution`
+# must all be set. Any one alone does nothing, and any partial state RAISES. That redundancy
+# is deliberate: a single flag is something a config merge sets by accident, and the
+# consequence here is nine layers whose accuracy is NOT_MEASURED producing analytics.
+pipeline_mode: experimental_full_stack
+
+experimental_full_stack:
+  enabled: true
+  mode: observe                      # emit / production / promote / publish are refused
+  allow_experimental_execution: true
+  policy_version: experimental_full_stack/1
+  layers: null                       # null = the whole declared stack; a list narrows it
+  # DECLARED BY THE OPERATOR, NEVER INFERRED. Court validity was measured as a domain
+  # discriminator and failed: football 1% of frames, real broadcast badminton 2%.
+  domain_sport: badminton
+  domain_declared: true
+
+# ----------------------------------------------------------------------------
+# THE PER-LAYER BLOCKS BELOW ARE WHAT `expand_experimental_config` PRODUCES.
+#
+# Every value marked DECLARED was chosen to make execution possible. NONE is calibrated:
+# no measurement in this repository selected any of them, and no result of running the
+# stack justifies any particular value. Two were rejected by the layers' own bounds on the
+# first attempt - a speed-change ratio given as 1.8 when the layer requires [0, 1], and a
+# provenance digest that did not match the model the build would construct - which is the
+# per-layer validation working rather than a formality.
+#
+# There is NO enable_all shortcut. Each block is expanded and passed through that layer's
+# own resolver, which accepts or refuses on its own terms.
+
+contact_detection:
+  enabled: true
+  mode: experimental
+  action: observe
+  proximity:
+    threshold: 0.08
+  temporal:
+    pre_frames: 3
+    post_frames: 3
+    max_gap_frames: 2
+  trajectory:
+    direction_change_threshold: 35.0
+    speed_change_threshold: 0.45
+  dedup:
+    window_frames: 5
+  confounder_guard:
+    containment_min: 0.6
+    max_relative_motion_norm: 0.35
+
+contact_event_segmentation:
+  enabled: true
+  mode: experimental
+  action: observe
+  grouping:
+    max_gap_frames: 3
+    max_event_duration_frames: 20
+  support:
+    min_support_count: 2
+
+player_racket_attribution:
+  enabled: true
+  mode: experimental
+  action: observe
+  attribution_threshold: 0.55
+  ambiguity_margin: 0.1
+  min_consecutive_support: 2
+  max_gap_player_heights: 1.5
+
+contact_event_attribution:
+  enabled: true
+  mode: experimental
+  action: observe
+  min_interval_overlap_frames: 1
+
+shot_feature_extraction:
+  enabled: true
+  mode: experimental
+  action: observe
+  pre_window_seconds: 0.25
+  post_window_seconds: 0.25
+  min_pre_observations: 2
+  min_post_observations: 2
+  min_temporal_coverage: 0.5
+
+shot_classification:
+  enabled: true
+  mode: experimental
+  action: observe
+  research_harness: true
+  model_version: rule_based_experimental/1
+  label_set_version: shot_active_labels/1
+  decision_policy_version: shot_decision_policy/1
+  required_feature_policy: shot_feature_contract/1
+  provenance_digest: <derived at expansion from the model contract>
+  inference_contract: RESEARCH_EXPERIMENTAL
+
+rally_segmentation:
+  enabled: true
+  mode: experimental
+  action: observe
+  evidence_mode: OBSERVATIONAL
+  start_threshold: 0.6
+  end_gap_seconds: 1.0
+  minimum_duration_seconds: 0.5
+  minimum_evidence_frames: 8
+  ambiguity_margin: 0.0
+
+player_performance_analytics:
+  enabled: true
+  mode: experimental
+  action: observe
+
+match_analytics:
+  enabled: true
+  mode: experimental
+  action: observe

@@ -1,0 +1,1026 @@
+{
+ "provenance_version": "contact_evaluation_corpus/1",
+ "nodes": {
+  "shuttle.threshold": {
+   "parameter": "shuttle.threshold",
+   "current_value": 0.55,
+   "provenance_class": "FIXED_EXTERNAL",
+   "producing_artefact": "config/unified_pipeline.yaml + outputs/shuttle_improvement/shuttle_split_manifest.json",
+   "producing_artefact_sha256": "c71ba2e5ff981b9952d4725b7e057297fe47fb2fccc0cbc1c80edee57f57ea79",
+   "producing_code": "validation_eval_detectors.py",
+   "source_data": "rfdetr shuttle_merged VALIDATION tier: 1936 images over 65 source clips",
+   "source_clips": [],
+   "source_split": "shuttle detector VALIDATION tier (a DIFFERENT corpus from the contact evaluation clips)",
+   "selection_stage": "detector threshold selection",
+   "manually_chosen": false,
+   "statistically_selected": true,
+   "inherited": false,
+   "derived_from_another_calibrated_parameter": false,
+   "parent_parameters": [],
+   "note": "the threshold decides which shuttle detections exist and therefore influences contact detection, so it belongs in this graph. Its selection clips are Roboflow source clips in rfdetr_data/shuttle_merged, NOT the seven contact evaluation clips. See `upstream_corpus_overlap` for the one thing that cannot be verified.",
+   "resolved_source_clips": [],
+   "resolution_chain": [
+    "shuttle.threshold"
+   ],
+   "contaminates": []
+  },
+  "detector_checkpoint.person": {
+   "parameter": "detector_checkpoint.person",
+   "current_value": null,
+   "provenance_class": "FIXED_EXTERNAL",
+   "producing_artefact": "outputs/contact_ground_truth/checkpoints_after.json",
+   "producing_artefact_sha256": "a02d308b85f6cab910039f43c3b1810d4d665c957222e076efb98cc847207180",
+   "producing_code": "training, outside this pipeline",
+   "source_data": "rfdetr TRAIN tier",
+   "source_clips": [],
+   "source_split": "detector TRAIN tier",
+   "selection_stage": "model training",
+   "manually_chosen": false,
+   "statistically_selected": false,
+   "inherited": false,
+   "derived_from_another_calibrated_parameter": false,
+   "parent_parameters": [],
+   "note": "weights are frozen inputs. This task changes none of them.",
+   "resolved_source_clips": [],
+   "resolution_chain": [
+    "detector_checkpoint.person"
+   ],
+   "contaminates": []
+  },
+  "detector_checkpoint.racket": {
+   "parameter": "detector_checkpoint.racket",
+   "current_value": null,
+   "provenance_class": "FIXED_EXTERNAL",
+   "producing_artefact": "outputs/contact_ground_truth/checkpoints_after.json",
+   "producing_artefact_sha256": "a02d308b85f6cab910039f43c3b1810d4d665c957222e076efb98cc847207180",
+   "producing_code": "training, outside this pipeline",
+   "source_data": "rfdetr TRAIN tier",
+   "source_clips": [],
+   "source_split": "detector TRAIN tier",
+   "selection_stage": "model training",
+   "manually_chosen": false,
+   "statistically_selected": false,
+   "inherited": false,
+   "derived_from_another_calibrated_parameter": false,
+   "parent_parameters": [],
+   "note": "weights are frozen inputs. This task changes none of them.",
+   "resolved_source_clips": [],
+   "resolution_chain": [
+    "detector_checkpoint.racket"
+   ],
+   "contaminates": []
+  },
+  "detector_checkpoint.shuttle": {
+   "parameter": "detector_checkpoint.shuttle",
+   "current_value": null,
+   "provenance_class": "FIXED_EXTERNAL",
+   "producing_artefact": "outputs/contact_ground_truth/checkpoints_after.json",
+   "producing_artefact_sha256": "a02d308b85f6cab910039f43c3b1810d4d665c957222e076efb98cc847207180",
+   "producing_code": "training, outside this pipeline",
+   "source_data": "rfdetr TRAIN tier",
+   "source_clips": [],
+   "source_split": "detector TRAIN tier",
+   "selection_stage": "model training",
+   "manually_chosen": false,
+   "statistically_selected": false,
+   "inherited": false,
+   "derived_from_another_calibrated_parameter": false,
+   "parent_parameters": [],
+   "note": "weights are frozen inputs. This task changes none of them.",
+   "resolved_source_clips": [],
+   "resolution_chain": [
+    "detector_checkpoint.shuttle"
+   ],
+   "contaminates": []
+  },
+  "detector_checkpoint.court": {
+   "parameter": "detector_checkpoint.court",
+   "current_value": null,
+   "provenance_class": "FIXED_EXTERNAL",
+   "producing_artefact": "outputs/contact_ground_truth/checkpoints_after.json",
+   "producing_artefact_sha256": "a02d308b85f6cab910039f43c3b1810d4d665c957222e076efb98cc847207180",
+   "producing_code": "training, outside this pipeline",
+   "source_data": "rfdetr TRAIN tier",
+   "source_clips": [],
+   "source_split": "detector TRAIN tier",
+   "selection_stage": "model training",
+   "manually_chosen": false,
+   "statistically_selected": false,
+   "inherited": false,
+   "derived_from_another_calibrated_parameter": false,
+   "parent_parameters": [],
+   "note": "weights are frozen inputs. This task changes none of them.",
+   "resolved_source_clips": [],
+   "resolution_chain": [
+    "detector_checkpoint.court"
+   ],
+   "contaminates": []
+  },
+  "contact_detection.confounder_guard.containment_min": {
+   "parameter": "contact_detection.confounder_guard.containment_min",
+   "current_value": 1.0,
+   "provenance_class": "DATA_CALIBRATED",
+   "producing_artefact": "CONTACT_DETECTION_MODEL.json",
+   "producing_artefact_sha256": "166020cd09d86fbc087b3567e98aa6b321258fd8a791ee9f91b2c68cfd75fab2",
+   "producing_code": "scripts/contact_measure.py",
+   "source_data": "measured distributions on the development split",
+   "source_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "source_split": "development",
+   "selection_stage": "contact candidate operating-point selection",
+   "manually_chosen": false,
+   "statistically_selected": true,
+   "inherited": false,
+   "derived_from_another_calibrated_parameter": false,
+   "parent_parameters": [
+    "shuttle.threshold"
+   ],
+   "note": "p75 of containment over the DEVELOPMENT subpopulation with containment > 0, rounded to 3 dp",
+   "resolved_source_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "resolution_chain": [
+    "contact_detection.confounder_guard.containment_min",
+    "shuttle.threshold"
+   ],
+   "contaminates": [
+    "video1_kff",
+    "video2_edwin"
+   ]
+  },
+  "contact_detection.confounder_guard.max_relative_motion_norm": {
+   "parameter": "contact_detection.confounder_guard.max_relative_motion_norm",
+   "current_value": 0.025,
+   "provenance_class": "DATA_CALIBRATED",
+   "producing_artefact": "CONTACT_DETECTION_MODEL.json",
+   "producing_artefact_sha256": "166020cd09d86fbc087b3567e98aa6b321258fd8a791ee9f91b2c68cfd75fab2",
+   "producing_code": "scripts/contact_measure.py",
+   "source_data": "measured distributions on the development split",
+   "source_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "source_split": "development",
+   "selection_stage": "contact candidate operating-point selection",
+   "manually_chosen": false,
+   "statistically_selected": true,
+   "inherited": false,
+   "derived_from_another_calibrated_parameter": false,
+   "parent_parameters": [
+    "shuttle.threshold"
+   ],
+   "note": "p10 of relative_motion_over_window_norm over DEVELOPMENT windows whose containment >= the selected containment_min, rounded to 3 dp",
+   "resolved_source_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "resolution_chain": [
+    "contact_detection.confounder_guard.max_relative_motion_norm",
+    "shuttle.threshold"
+   ],
+   "contaminates": [
+    "video1_kff",
+    "video2_edwin"
+   ]
+  },
+  "contact_detection.dedup.max_group_frames": {
+   "parameter": "contact_detection.dedup.max_group_frames",
+   "current_value": 29,
+   "provenance_class": "DATA_CALIBRATED",
+   "producing_artefact": "CONTACT_DETECTION_MODEL.json",
+   "producing_artefact_sha256": "166020cd09d86fbc087b3567e98aa6b321258fd8a791ee9f91b2c68cfd75fab2",
+   "producing_code": "scripts/contact_measure.py",
+   "source_data": "measured distributions on the development split",
+   "source_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "source_split": "development",
+   "selection_stage": "contact candidate operating-point selection",
+   "manually_chosen": false,
+   "statistically_selected": true,
+   "inherited": false,
+   "derived_from_another_calibrated_parameter": false,
+   "parent_parameters": [
+    "shuttle.threshold"
+   ],
+   "note": "p99 of grouped-run length in frames on DEVELOPMENT at the selected dedup window, doubled as headroom, clamped to [8, 256]",
+   "resolved_source_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "resolution_chain": [
+    "contact_detection.dedup.max_group_frames",
+    "shuttle.threshold"
+   ],
+   "contaminates": [
+    "video1_kff",
+    "video2_edwin"
+   ]
+  },
+  "contact_detection.dedup.window_frames": {
+   "parameter": "contact_detection.dedup.window_frames",
+   "current_value": 6,
+   "provenance_class": "DATA_CALIBRATED",
+   "producing_artefact": "CONTACT_DETECTION_MODEL.json",
+   "producing_artefact_sha256": "166020cd09d86fbc087b3567e98aa6b321258fd8a791ee9f91b2c68cfd75fab2",
+   "producing_code": "scripts/contact_measure.py",
+   "source_data": "measured distributions on the development (verification) split",
+   "source_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "source_split": "development (verification)",
+   "selection_stage": "contact candidate operating-point selection",
+   "manually_chosen": false,
+   "statistically_selected": true,
+   "inherited": false,
+   "derived_from_another_calibrated_parameter": false,
+   "parent_parameters": [
+    "shuttle.threshold"
+   ],
+   "note": "pre_frames + post_frames - the largest spacing at which two candidate windows still SHARE an observation - verified against the measured spacing distribution on DEVELOPMENT | RESPECIFIED ONCE: the measured spacing distribution is strongly BIMODAL - p25 = 1, p50 = 4, p75 = 50.5, p90 = 223.5 frames - because it pools intra-incident spacing with the long quiet intervals BET",
+   "resolved_source_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "resolution_chain": [
+    "contact_detection.dedup.window_frames",
+    "shuttle.threshold"
+   ],
+   "contaminates": [
+    "video1_kff",
+    "video2_edwin"
+   ]
+  },
+  "contact_detection.max_gap_frames": {
+   "parameter": "contact_detection.max_gap_frames",
+   "current_value": 3,
+   "provenance_class": "DATA_CALIBRATED",
+   "producing_artefact": "CONTACT_DETECTION_MODEL.json",
+   "producing_artefact_sha256": "166020cd09d86fbc087b3567e98aa6b321258fd8a791ee9f91b2c68cfd75fab2",
+   "producing_code": "scripts/contact_measure.py",
+   "source_data": "measured distributions on the development split",
+   "source_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "source_split": "development",
+   "selection_stage": "contact candidate operating-point selection",
+   "manually_chosen": false,
+   "statistically_selected": true,
+   "inherited": false,
+   "derived_from_another_calibrated_parameter": false,
+   "parent_parameters": [
+    "shuttle.threshold"
+   ],
+   "note": "p90 of the number of MISSING processed frames between consecutive shuttle detections on DEVELOPMENT, floored, clamped to [0, 5] | RESPECIFIED ONCE: p75 of the measured gap distribution is 0 on every clip - shuttle detections are usually adjacent - so the p75 rule produced a tolerance of ZERO, under which any single detector mi",
+   "resolved_source_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "resolution_chain": [
+    "contact_detection.max_gap_frames",
+    "shuttle.threshold"
+   ],
+   "contaminates": [
+    "video1_kff",
+    "video2_edwin"
+   ]
+  },
+  "contact_detection.pre_frames/post_frames": {
+   "parameter": "contact_detection.pre_frames/post_frames",
+   "current_value": [
+    3,
+    3
+   ],
+   "provenance_class": "DATA_CALIBRATED",
+   "producing_artefact": "CONTACT_DETECTION_MODEL.json",
+   "producing_artefact_sha256": "166020cd09d86fbc087b3567e98aa6b321258fd8a791ee9f91b2c68cfd75fab2",
+   "producing_code": "scripts/contact_measure.py",
+   "source_data": "measured distributions on the development split",
+   "source_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "source_split": "development",
+   "selection_stage": "contact candidate operating-point selection",
+   "manually_chosen": false,
+   "statistically_selected": true,
+   "inherited": false,
+   "derived_from_another_calibrated_parameter": false,
+   "parent_parameters": [
+    "shuttle.threshold"
+   ],
+   "note": "smallest window w in [2, 8] such that at least 80% of DEVELOPMENT shuttle detections have at least one further shuttle detection within w processed frames on BOTH sides; the brief's design target of 3 is preferred when i",
+   "resolved_source_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "resolution_chain": [
+    "contact_detection.pre_frames/post_frames",
+    "shuttle.threshold"
+   ],
+   "contaminates": [
+    "video1_kff",
+    "video2_edwin"
+   ]
+  },
+  "contact_detection.proximity.threshold": {
+   "parameter": "contact_detection.proximity.threshold",
+   "current_value": 0.586,
+   "provenance_class": "DATA_CALIBRATED",
+   "producing_artefact": "CONTACT_DETECTION_MODEL.json",
+   "producing_artefact_sha256": "166020cd09d86fbc087b3567e98aa6b321258fd8a791ee9f91b2c68cfd75fab2",
+   "producing_code": "scripts/contact_measure.py",
+   "source_data": "measured distributions on the development split",
+   "source_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "source_split": "development",
+   "selection_stage": "contact candidate operating-point selection",
+   "manually_chosen": false,
+   "statistically_selected": true,
+   "inherited": false,
+   "derived_from_another_calibrated_parameter": false,
+   "parent_parameters": [
+    "shuttle.threshold"
+   ],
+   "note": "p25 of gap_over_racket_diagonal over ALL DEVELOPMENT windows that contain any racket detection - 'the closest quarter of measured shuttle-racket configurations' - rounded to 3 dp and clamped to [0, 5] | RESPECIFIED ONCE: the rule was degenerate BY CONSTRUCTION. Its reference population - windows whose shuttle box already overlaps a racket box - is a strict SUBSET of the population the threshold is ",
+   "resolved_source_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "resolution_chain": [
+    "contact_detection.proximity.threshold",
+    "shuttle.threshold"
+   ],
+   "contaminates": [
+    "video1_kff",
+    "video2_edwin"
+   ]
+  },
+  "contact_detection.trajectory.direction_change_threshold": {
+   "parameter": "contact_detection.trajectory.direction_change_threshold",
+   "current_value": 140.1,
+   "provenance_class": "DATA_CALIBRATED",
+   "producing_artefact": "CONTACT_DETECTION_MODEL.json",
+   "producing_artefact_sha256": "166020cd09d86fbc087b3567e98aa6b321258fd8a791ee9f91b2c68cfd75fab2",
+   "producing_code": "scripts/contact_measure.py",
+   "source_data": "measured distributions on the development split",
+   "source_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "source_split": "development",
+   "selection_stage": "contact candidate operating-point selection",
+   "manually_chosen": false,
+   "statistically_selected": true,
+   "inherited": false,
+   "derived_from_another_calibrated_parameter": false,
+   "parent_parameters": [
+    "shuttle.threshold"
+   ],
+   "note": "p95 of direction_change_deg over ALL measurable DEVELOPMENT windows, regardless of proximity, rounded to 1 dp",
+   "resolved_source_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "resolution_chain": [
+    "contact_detection.trajectory.direction_change_threshold",
+    "shuttle.threshold"
+   ],
+   "contaminates": [
+    "video1_kff",
+    "video2_edwin"
+   ]
+  },
+  "contact_detection.trajectory.speed_change_threshold": {
+   "parameter": "contact_detection.trajectory.speed_change_threshold",
+   "current_value": 0.989,
+   "provenance_class": "DATA_CALIBRATED",
+   "producing_artefact": "CONTACT_DETECTION_MODEL.json",
+   "producing_artefact_sha256": "166020cd09d86fbc087b3567e98aa6b321258fd8a791ee9f91b2c68cfd75fab2",
+   "producing_code": "scripts/contact_measure.py",
+   "source_data": "measured distributions on the development split",
+   "source_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "source_split": "development",
+   "selection_stage": "contact candidate operating-point selection",
+   "manually_chosen": false,
+   "statistically_selected": true,
+   "inherited": false,
+   "derived_from_another_calibrated_parameter": false,
+   "parent_parameters": [
+    "shuttle.threshold"
+   ],
+   "note": "p95 of speed_change_symmetric = |post-pre|/(post+pre) over ALL measurable DEVELOPMENT windows, rounded to 3 dp",
+   "resolved_source_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "resolution_chain": [
+    "contact_detection.trajectory.speed_change_threshold",
+    "shuttle.threshold"
+   ],
+   "contaminates": [
+    "video1_kff",
+    "video2_edwin"
+   ]
+  },
+  "contact_event_segmentation.max_active_events": {
+   "parameter": "contact_event_segmentation.max_active_events",
+   "current_value": 1,
+   "provenance_class": "MANUALLY_CONFIGURED",
+   "producing_artefact": "CONTACT_EVENT_SEGMENTATION_DECISION_LOCK.json",
+   "producing_artefact_sha256": "f34afe3c2bb24f2703c8e34054e6e218f76c0766fa41b747db93467cb1c56418",
+   "producing_code": "scripts/eval_contact_event_segmentation.py --lock",
+   "source_data": "at most one shuttle per frame",
+   "source_clips": [],
+   "source_split": "NOT_APPLICABLE",
+   "selection_stage": "temporal segmentation parameter derivation",
+   "manually_chosen": true,
+   "statistically_selected": false,
+   "inherited": false,
+   "derived_from_another_calibrated_parameter": false,
+   "parent_parameters": [],
+   "note": "evidence_class=MEASURED_STRUCTURAL. at most one incident can be accumulating. Range-checked to exactly 1: nothing has measured a case for more.",
+   "resolved_source_clips": [],
+   "resolution_chain": [
+    "contact_event_segmentation.max_active_events"
+   ],
+   "contaminates": []
+  },
+  "contact_event_segmentation.max_event_duration_frames": {
+   "parameter": "contact_event_segmentation.max_event_duration_frames",
+   "current_value": 13,
+   "provenance_class": "INHERITED_CALIBRATION",
+   "producing_artefact": "CONTACT_EVENT_SEGMENTATION_DECISION_LOCK.json",
+   "producing_artefact_sha256": "f34afe3c2bb24f2703c8e34054e6e218f76c0766fa41b747db93467cb1c56418",
+   "producing_code": "scripts/eval_contact_event_segmentation.py --lock",
+   "source_data": "pre 3 + 1 + post 3 + max_gap_frames 6",
+   "source_clips": [],
+   "source_split": "none directly - see parent parameters",
+   "selection_stage": "temporal segmentation parameter derivation",
+   "manually_chosen": false,
+   "statistically_selected": false,
+   "inherited": true,
+   "derived_from_another_calibrated_parameter": true,
+   "parent_parameters": [
+    "contact_event_segmentation.max_gap_frames"
+   ],
+   "note": "evidence_class=MEASURED_STRUCTURAL. the widest span a single incident's candidate windows can cover: one full window plus one continuation gap. A run longer than this is not one contact, so it is SPLIT and the split ",
+   "resolved_source_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "resolution_chain": [
+    "contact_event_segmentation.max_event_duration_frames",
+    "contact_event_segmentation.max_gap_frames",
+    "contact_detection.pre_frames/post_frames",
+    "shuttle.threshold"
+   ],
+   "contaminates": [
+    "video1_kff",
+    "video2_edwin"
+   ]
+  },
+  "contact_event_segmentation.max_gap_frames": {
+   "parameter": "contact_event_segmentation.max_gap_frames",
+   "current_value": 6,
+   "provenance_class": "INHERITED_CALIBRATION",
+   "producing_artefact": "CONTACT_EVENT_SEGMENTATION_DECISION_LOCK.json",
+   "producing_artefact_sha256": "f34afe3c2bb24f2703c8e34054e6e218f76c0766fa41b747db93467cb1c56418",
+   "producing_code": "scripts/eval_contact_event_segmentation.py --lock",
+   "source_data": "upstream pre_frames 3 + post_frames 3",
+   "source_clips": [],
+   "source_split": "none directly - see parent parameters",
+   "selection_stage": "temporal segmentation parameter derivation",
+   "manually_chosen": false,
+   "statistically_selected": false,
+   "inherited": true,
+   "derived_from_another_calibrated_parameter": true,
+   "parent_parameters": [
+    "contact_detection.pre_frames/post_frames"
+   ],
+   "note": "evidence_class=MEASURED_STRUCTURAL. the span over which two upstream windows still SHARE an observation. Beyond it two observations rest on disjoint evidence and are statements about different frames, so continuing a",
+   "resolved_source_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "resolution_chain": [
+    "contact_event_segmentation.max_gap_frames",
+    "contact_detection.pre_frames/post_frames",
+    "shuttle.threshold"
+   ],
+   "contaminates": [
+    "video1_kff",
+    "video2_edwin"
+   ]
+  },
+  "contact_event_segmentation.max_gap_seconds": {
+   "parameter": "contact_event_segmentation.max_gap_seconds",
+   "current_value": null,
+   "provenance_class": "MANUALLY_CONFIGURED",
+   "producing_artefact": "CONTACT_EVENT_SEGMENTATION_DECISION_LOCK.json",
+   "producing_artefact_sha256": "f34afe3c2bb24f2703c8e34054e6e218f76c0766fa41b747db93467cb1c56418",
+   "producing_code": "scripts/eval_contact_event_segmentation.py --lock",
+   "source_data": "NOT SUPPLIED",
+   "source_clips": [],
+   "source_split": "NOT_APPLICABLE",
+   "selection_stage": "temporal segmentation parameter derivation",
+   "manually_chosen": true,
+   "statistically_selected": false,
+   "inherited": false,
+   "derived_from_another_calibrated_parameter": false,
+   "parent_parameters": [],
+   "note": "evidence_class=MEASURED_STRUCTURAL. the physical form of the continuation rule. Left null because the upstream window it is derived from is itself in FRAMES and was selected on a corpus mixing 30 and 60 fps, so any s",
+   "resolved_source_clips": [],
+   "resolution_chain": [
+    "contact_event_segmentation.max_gap_seconds"
+   ],
+   "contaminates": []
+  },
+  "contact_event_segmentation.max_retained_observations": {
+   "parameter": "contact_event_segmentation.max_retained_observations",
+   "current_value": 64,
+   "provenance_class": "MANUALLY_CONFIGURED",
+   "producing_artefact": "CONTACT_EVENT_SEGMENTATION_DECISION_LOCK.json",
+   "producing_artefact_sha256": "f34afe3c2bb24f2703c8e34054e6e218f76c0766fa41b747db93467cb1c56418",
+   "producing_code": "scripts/eval_contact_event_segmentation.py --lock",
+   "source_data": "memory bound, and a semantic one",
+   "source_clips": [],
+   "source_split": "NOT_APPLICABLE",
+   "selection_stage": "temporal segmentation parameter derivation",
+   "manually_chosen": true,
+   "statistically_selected": false,
+   "inherited": false,
+   "derived_from_another_calibrated_parameter": false,
+   "parent_parameters": [],
+   "note": "evidence_class=MEASURED_STRUCTURAL. a run of observations longer than this is not one incident. Reaching it CLOSES the event and records the fact, rather than silently discarding the overflow, which would misreport t",
+   "resolved_source_clips": [],
+   "resolution_chain": [
+    "contact_event_segmentation.max_retained_observations"
+   ],
+   "contaminates": []
+  },
+  "contact_event_segmentation.min_support_count": {
+   "parameter": "contact_event_segmentation.min_support_count",
+   "current_value": 2,
+   "provenance_class": "MANUALLY_CONFIGURED",
+   "producing_artefact": "CONTACT_EVENT_SEGMENTATION_DECISION_LOCK.json",
+   "producing_artefact_sha256": "f34afe3c2bb24f2703c8e34054e6e218f76c0766fa41b747db93467cb1c56418",
+   "producing_code": "scripts/eval_contact_event_segmentation.py --lock",
+   "source_data": "the structural minimum for a TEMPORAL event",
+   "source_clips": [],
+   "source_split": "NOT_APPLICABLE",
+   "selection_stage": "temporal segmentation parameter derivation",
+   "manually_chosen": true,
+   "statistically_selected": false,
+   "inherited": false,
+   "derived_from_another_calibrated_parameter": false,
+   "parent_parameters": [],
+   "note": "evidence_class=NOT_CALIBRATED. a single observation has no temporal extent at all, so 2 is the smallest value for which the word 'segmentation' means anything. It is NOT calibrated: no contact labels exist, so n",
+   "resolved_source_clips": [],
+   "resolution_chain": [
+    "contact_event_segmentation.min_support_count"
+   ],
+   "contaminates": []
+  },
+  "contact_event_segmentation.reset_gap_frames": {
+   "parameter": "contact_event_segmentation.reset_gap_frames",
+   "current_value": 30,
+   "provenance_class": "INHERITED_CALIBRATION",
+   "producing_artefact": "CONTACT_EVENT_SEGMENTATION_DECISION_LOCK.json",
+   "producing_artefact_sha256": "f34afe3c2bb24f2703c8e34054e6e218f76c0766fa41b747db93467cb1c56418",
+   "producing_code": "scripts/eval_contact_event_segmentation.py --lock",
+   "source_data": "mirrors the upstream reset window",
+   "source_clips": [],
+   "source_split": "none directly - see parent parameters",
+   "selection_stage": "temporal segmentation parameter derivation",
+   "manually_chosen": false,
+   "statistically_selected": false,
+   "inherited": true,
+   "derived_from_another_calibrated_parameter": true,
+   "parent_parameters": [
+    "contact_detection.max_gap_frames"
+   ],
+   "note": "evidence_class=MEASURED_STRUCTURAL. 1.0 s at 30 fps; beyond it no prior observation constrains anything.",
+   "resolved_source_clips": [
+    "video1_kff",
+    "video2_edwin"
+   ],
+   "resolution_chain": [
+    "contact_event_segmentation.reset_gap_frames",
+    "contact_detection.max_gap_frames",
+    "shuttle.threshold"
+   ],
+   "contaminates": [
+    "video1_kff",
+    "video2_edwin"
+   ]
+  },
+  "contact_event_segmentation.separate_on_racket_change": {
+   "parameter": "contact_event_segmentation.separate_on_racket_change",
+   "current_value": true,
+   "provenance_class": "MANUALLY_CONFIGURED",
+   "producing_artefact": "CONTACT_EVENT_SEGMENTATION_DECISION_LOCK.json",
+   "producing_artefact_sha256": "f34afe3c2bb24f2703c8e34054e6e218f76c0766fa41b747db93467cb1c56418",
+   "producing_code": "scripts/eval_contact_event_segmentation.py --lock",
+   "source_data": "threshold-free: IoU > 0 between consecutive candidate racket boxes",
+   "source_clips": [],
+   "source_split": "NOT_APPLICABLE",
+   "selection_stage": "temporal segmentation parameter derivation",
+   "manually_chosen": true,
+   "statistically_selected": false,
+   "inherited": false,
+   "derived_from_another_calibrated_parameter": false,
+   "parent_parameters": [],
+   "note": "evidence_class=MEASURED_STRUCTURAL. two observations whose candidate racket boxes do not overlap AT ALL are about different rackets - two players striking in quick succession - so merging them would fabricate one inc",
+   "resolved_source_clips": [],
+   "resolution_chain": [
+    "contact_event_segmentation.separate_on_racket_change"
+   ],
+   "contaminates": []
+  }
+ },
+ "node_count": 22,
+ "parameters_by_class": {
+  "FIXED_EXTERNAL": [
+   "detector_checkpoint.court",
+   "detector_checkpoint.person",
+   "detector_checkpoint.racket",
+   "detector_checkpoint.shuttle",
+   "shuttle.threshold"
+  ],
+  "MANUALLY_CONFIGURED": [
+   "contact_event_segmentation.max_active_events",
+   "contact_event_segmentation.max_gap_seconds",
+   "contact_event_segmentation.max_retained_observations",
+   "contact_event_segmentation.min_support_count",
+   "contact_event_segmentation.separate_on_racket_change"
+  ],
+  "DATA_CALIBRATED": [
+   "contact_detection.confounder_guard.containment_min",
+   "contact_detection.confounder_guard.max_relative_motion_norm",
+   "contact_detection.dedup.max_group_frames",
+   "contact_detection.dedup.window_frames",
+   "contact_detection.max_gap_frames",
+   "contact_detection.pre_frames/post_frames",
+   "contact_detection.proximity.threshold",
+   "contact_detection.trajectory.direction_change_threshold",
+   "contact_detection.trajectory.speed_change_threshold"
+  ],
+  "INHERITED_CALIBRATION": [
+   "contact_event_segmentation.max_event_duration_frames",
+   "contact_event_segmentation.max_gap_frames",
+   "contact_event_segmentation.reset_gap_frames"
+  ]
+ },
+ "selection_clips": [
+  "video1_kff",
+  "video2_edwin"
+ ],
+ "validation_clips": [
+  "video3_usopen",
+  "video4_allindia"
+ ],
+ "clip_contamination": {
+  "video1_kff": [
+   {
+    "parameter": "contact_detection.confounder_guard.containment_min",
+    "provenance_class": "DATA_CALIBRATED",
+    "source_split": "development",
+    "resolution_chain": [
+     "contact_detection.confounder_guard.containment_min",
+     "shuttle.threshold"
+    ],
+    "producing_artefact": "CONTACT_DETECTION_MODEL.json",
+    "producing_artefact_sha256": "166020cd09d86fbc087b3567e98aa6b321258fd8a791ee9f91b2c68cfd75fab2"
+   },
+   {
+    "parameter": "contact_detection.confounder_guard.max_relative_motion_norm",
+    "provenance_class": "DATA_CALIBRATED",
+    "source_split": "development",
+    "resolution_chain": [
+     "contact_detection.confounder_guard.max_relative_motion_norm",
+     "shuttle.threshold"
+    ],
+    "producing_artefact": "CONTACT_DETECTION_MODEL.json",
+    "producing_artefact_sha256": "166020cd09d86fbc087b3567e98aa6b321258fd8a791ee9f91b2c68cfd75fab2"
+   },
+   {
+    "parameter": "contact_detection.dedup.max_group_frames",
+    "provenance_class": "DATA_CALIBRATED",
+    "source_split": "development",
+    "resolution_chain": [
+     "contact_detection.dedup.max_group_frames",
+     "shuttle.threshold"
+    ],
+    "producing_artefact": "CONTACT_DETECTION_MODEL.json",
+    "producing_artefact_sha256": "166020cd09d86fbc087b3567e98aa6b321258fd8a791ee9f91b2c68cfd75fab2"
+   },
+   {
+    "parameter": "contact_detection.dedup.window_frames",
+    "provenance_class": "DATA_CALIBRATED",
+    "source_split": "development (verification)",
+    "resolution_chain": [
+     "contact_detection.dedup.window_frames",
+     "shuttle.threshold"
+    ],
+    "producing_artefact": "CONTACT_DETECTION_MODEL.json",
+    "producing_artefact_sha256": "166020cd09d86fbc087b3567e98aa6b321258fd8a791ee9f91b2c68cfd75fab2"
+   },
+   {
+    "parameter": "contact_detection.max_gap_frames",
+    "provenance_class": "DATA_CALIBRATED",
+    "source_split": "development",
+    "resolution_chain": [
+     "contact_detection.max_gap_frames",
+     "shuttle.threshold"
+    ],
+    "producing_artefact": "CONTACT_DETECTION_MODEL.json",
+    "producing_artefact_sha256": "166020cd09d86fbc087b3567e98aa6b321258fd8a791ee9f91b2c68cfd75fab2"
+   },
+   {
+    "parameter": "contact_detection.pre_frames/post_frames",
+    "provenance_class": "DATA_CALIBRATED",
+    "source_split": "development",
+    "resolution_chain": [
+     "contact_detection.pre_frames/post_frames",
+     "shuttle.threshold"
+    ],
+    "producing_artefact": "CONTACT_DETECTION_MODEL.json",
+    "producing_artefact_sha256": "166020cd09d86fbc087b3567e98aa6b321258fd8a791ee9f91b2c68cfd75fab2"
+   },
+   {
+    "parameter": "contact_detection.proximity.threshold",
+    "provenance_class": "DATA_CALIBRATED",
+    "source_split": "development",
+    "resolution_chain": [
+     "contact_detection.proximity.threshold",
+     "shuttle.threshold"
+    ],
+    "producing_artefact": "CONTACT_DETECTION_MODEL.json",
+    "producing_artefact_sha256": "166020cd09d86fbc087b3567e98aa6b321258fd8a791ee9f91b2c68cfd75fab2"
+   },
+   {
+    "parameter": "contact_detection.trajectory.direction_change_threshold",
+    "provenance_class": "DATA_CALIBRATED",
+    "source_split": "development",
+    "resolution_chain": [
+     "contact_detection.trajectory.direction_change_threshold",
+     "shuttle.threshold"
+    ],
+    "producing_artefact": "CONTACT_DETECTION_MODEL.json",
+    "producing_artefact_sha256": "166020cd09d86fbc087b3567e98aa6b321258fd8a791ee9f91b2c68cfd75fab2"
+   },
+   {
+    "parameter": "contact_detection.trajectory.speed_change_threshold",
+    "provenance_class": "DATA_CALIBRATED",
+    "source_split": "development",
+    "resolution_chain": [
+     "contact_detection.trajectory.speed_change_threshold",
+     "shuttle.threshold"
+    ],
+    "producing_artefact": "CONTACT_DETECTION_MODEL.json",
+    "producing_artefact_sha256": "166020cd09d86fbc087b3567e98aa6b321258fd8a791ee9f91b2c68cfd75fab2"
+   },
+   {
+    "parameter": "contact_event_segmentation.max_event_duration_frames",
+    "provenance_class": "INHERITED_CALIBRATION",
+    "source_split": "none directly - see parent parameters",
+    "resolution_chain": [
+     "contact_event_segmentation.max_event_duration_frames",
+     "contact_event_segmentation.max_gap_frames",
+     "contact_detection.pre_frames/post_frames",
+     "shuttle.threshold"
+    ],
+    "producing_artefact": "CONTACT_EVENT_SEGMENTATION_DECISION_LOCK.json",
+    "producing_artefact_sha256": "f34afe3c2bb24f2703c8e34054e6e218f76c0766fa41b747db93467cb1c56418"
+   },
+   {
+    "parameter": "contact_event_segmentation.max_gap_frames",
+    "provenance_class": "INHERITED_CALIBRATION",
+    "source_split": "none directly - see parent parameters",
+    "resolution_chain": [
+     "contact_event_segmentation.max_gap_frames",
+     "contact_detection.pre_frames/post_frames",
+     "shuttle.threshold"
+    ],
+    "producing_artefact": "CONTACT_EVENT_SEGMENTATION_DECISION_LOCK.json",
+    "producing_artefact_sha256": "f34afe3c2bb24f2703c8e34054e6e218f76c0766fa41b747db93467cb1c56418"
+   },
+   {
+    "parameter": "contact_event_segmentation.reset_gap_frames",
+    "provenance_class": "INHERITED_CALIBRATION",
+    "source_split": "none directly - see parent parameters",
+    "resolution_chain": [
+     "contact_event_segmentation.reset_gap_frames",
+     "contact_detection.max_gap_frames",
+     "shuttle.threshold"
+    ],
+    "producing_artefact": "CONTACT_EVENT_SEGMENTATION_DECISION_LOCK.json",
+    "producing_artefact_sha256": "f34afe3c2bb24f2703c8e34054e6e218f76c0766fa41b747db93467cb1c56418"
+   }
+  ],
+  "video2_edwin": [
+   {
+    "parameter": "contact_detection.confounder_guard.containment_min",
+    "provenance_class": "DATA_CALIBRATED",
+    "source_split": "development",
+    "resolution_chain": [
+     "contact_detection.confounder_guard.containment_min",
+     "shuttle.threshold"
+    ],
+    "producing_artefact": "CONTACT_DETECTION_MODEL.json",
+    "producing_artefact_sha256": "166020cd09d86fbc087b3567e98aa6b321258fd8a791ee9f91b2c68cfd75fab2"
+   },
+   {
+    "parameter": "contact_detection.confounder_guard.max_relative_motion_norm",
+    "provenance_class": "DATA_CALIBRATED",
+    "source_split": "development",
+    "resolution_chain": [
+     "contact_detection.confounder_guard.max_relative_motion_norm",
+     "shuttle.threshold"
+    ],
+    "producing_artefact": "CONTACT_DETECTION_MODEL.json",
+    "producing_artefact_sha256": "166020cd09d86fbc087b3567e98aa6b321258fd8a791ee9f91b2c68cfd75fab2"
+   },
+   {
+    "parameter": "contact_detection.dedup.max_group_frames",
+    "provenance_class": "DATA_CALIBRATED",
+    "source_split": "development",
+    "resolution_chain": [
+     "contact_detection.dedup.max_group_frames",
+     "shuttle.threshold"
+    ],
+    "producing_artefact": "CONTACT_DETECTION_MODEL.json",
+    "producing_artefact_sha256": "166020cd09d86fbc087b3567e98aa6b321258fd8a791ee9f91b2c68cfd75fab2"
+   },
+   {
+    "parameter": "contact_detection.dedup.window_frames",
+    "provenance_class": "DATA_CALIBRATED",
+    "source_split": "development (verification)",
+    "resolution_chain": [
+     "contact_detection.dedup.window_frames",
+     "shuttle.threshold"
+    ],
+    "producing_artefact": "CONTACT_DETECTION_MODEL.json",
+    "producing_artefact_sha256": "166020cd09d86fbc087b3567e98aa6b321258fd8a791ee9f91b2c68cfd75fab2"
+   },
+   {
+    "parameter": "contact_detection.max_gap_frames",
+    "provenance_class": "DATA_CALIBRATED",
+    "source_split": "development",
+    "resolution_chain": [
+     "contact_detection.max_gap_frames",
+     "shuttle.threshold"
+    ],
+    "producing_artefact": "CONTACT_DETECTION_MODEL.json",
+    "producing_artefact_sha256": "166020cd09d86fbc087b3567e98aa6b321258fd8a791ee9f91b2c68cfd75fab2"
+   },
+   {
+    "parameter": "contact_detection.pre_frames/post_frames",
+    "provenance_class": "DATA_CALIBRATED",
+    "source_split": "development",
+    "resolution_chain": [
+     "contact_detection.pre_frames/post_frames",
+     "shuttle.threshold"
+    ],
+    "producing_artefact": "CONTACT_DETECTION_MODEL.json",
+    "producing_artefact_sha256": "166020cd09d86fbc087b3567e98aa6b321258fd8a791ee9f91b2c68cfd75fab2"
+   },
+   {
+    "parameter": "contact_detection.proximity.threshold",
+    "provenance_class": "DATA_CALIBRATED",
+    "source_split": "development",
+    "resolution_chain": [
+     "contact_detection.proximity.threshold",
+     "shuttle.threshold"
+    ],
+    "producing_artefact": "CONTACT_DETECTION_MODEL.json",
+    "producing_artefact_sha256": "166020cd09d86fbc087b3567e98aa6b321258fd8a791ee9f91b2c68cfd75fab2"
+   },
+   {
+    "parameter": "contact_detection.trajectory.direction_change_threshold",
+    "provenance_class": "DATA_CALIBRATED",
+    "source_split": "development",
+    "resolution_chain": [
+     "contact_detection.trajectory.direction_change_threshold",
+     "shuttle.threshold"
+    ],
+    "producing_artefact": "CONTACT_DETECTION_MODEL.json",
+    "producing_artefact_sha256": "166020cd09d86fbc087b3567e98aa6b321258fd8a791ee9f91b2c68cfd75fab2"
+   },
+   {
+    "parameter": "contact_detection.trajectory.speed_change_threshold",
+    "provenance_class": "DATA_CALIBRATED",
+    "source_split": "development",
+    "resolution_chain": [
+     "contact_detection.trajectory.speed_change_threshold",
+     "shuttle.threshold"
+    ],
+    "producing_artefact": "CONTACT_DETECTION_MODEL.json",
+    "producing_artefact_sha256": "166020cd09d86fbc087b3567e98aa6b321258fd8a791ee9f91b2c68cfd75fab2"
+   },
+   {
+    "parameter": "contact_event_segmentation.max_event_duration_frames",
+    "provenance_class": "INHERITED_CALIBRATION",
+    "source_split": "none directly - see parent parameters",
+    "resolution_chain": [
+     "contact_event_segmentation.max_event_duration_frames",
+     "contact_event_segmentation.max_gap_frames",
+     "contact_detection.pre_frames/post_frames",
+     "shuttle.threshold"
+    ],
+    "producing_artefact": "CONTACT_EVENT_SEGMENTATION_DECISION_LOCK.json",
+    "producing_artefact_sha256": "f34afe3c2bb24f2703c8e34054e6e218f76c0766fa41b747db93467cb1c56418"
+   },
+   {
+    "parameter": "contact_event_segmentation.max_gap_frames",
+    "provenance_class": "INHERITED_CALIBRATION",
+    "source_split": "none directly - see parent parameters",
+    "resolution_chain": [
+     "contact_event_segmentation.max_gap_frames",
+     "contact_detection.pre_frames/post_frames",
+     "shuttle.threshold"
+    ],
+    "producing_artefact": "CONTACT_EVENT_SEGMENTATION_DECISION_LOCK.json",
+    "producing_artefact_sha256": "f34afe3c2bb24f2703c8e34054e6e218f76c0766fa41b747db93467cb1c56418"
+   },
+   {
+    "parameter": "contact_event_segmentation.reset_gap_frames",
+    "provenance_class": "INHERITED_CALIBRATION",
+    "source_split": "none directly - see parent parameters",
+    "resolution_chain": [
+     "contact_event_segmentation.reset_gap_frames",
+     "contact_detection.max_gap_frames",
+     "shuttle.threshold"
+    ],
+    "producing_artefact": "CONTACT_EVENT_SEGMENTATION_DECISION_LOCK.json",
+    "producing_artefact_sha256": "f34afe3c2bb24f2703c8e34054e6e218f76c0766fa41b747db93467cb1c56418"
+   }
+  ]
+ },
+ "contaminated_clips": [
+  "video1_kff",
+  "video2_edwin"
+ ],
+ "clean_clips_by_provenance": [],
+ "unknown_provenance_parameters": [],
+ "UNKNOWN_SELECTION_PROVENANCE": false,
+ "upstream_corpus_overlap": {
+  "question": "does any of the seven contact evaluation clips appear in the detector training or validation corpus?",
+  "status": "UNVERIFIED",
+  "why_unverifiable_here": "the detector corpus identifies its frames as '000NN_mp4-<frame>_jpg.rf.<hash>.jpg' Roboflow exports with independent numbering, and the evaluation clips are named source videos. The two corpora share no identifier, so overlap cannot be decided by name, and the detector manifest already records that id-disjointness is not content-disjointness for its own tiers (8 pixel duplicates in valid, 36 in test).",
+  "resolution_method": "decode the evaluation clips and compare frame signatures against the 8945 TRAIN and 1936 VALIDATION images. That is a bounded, mechanical check and it is the only way to settle this.",
+  "effect_if_overlap_exists": "the detectors would have been fitted on footage the contact layer is evaluated on. That would contaminate the DETECTOR lineage rather than the contact parameter selection, and it would weaken any claim that a frozen clip is unseen END TO END.",
+  "detector_tier_roles": {
+   "TRAIN": "model fitting only",
+   "VALIDATION": "model selection, threshold selection, architecture decisions",
+   "FROZEN_TEST": "confirmation only, one pass per decision",
+   "UNSEEN_PRODUCTION": "stability observation on footage with NO ground truth. No recall, precision or false-negative rate may be computed here."
+  },
+  "detector_unseen_production_clips": [
+   {
+    "path": "runs/night.mp4",
+    "resolution": [
+     720,
+     1280
+    ],
+    "fps": 30.0,
+    "frames": 319,
+    "used_for_training": false,
+    "used_for_validation": false,
+    "used_for_threshold_selection": false,
+    "used_for_architecture_selection": false,
+    "previously_observed": true,
+    "observation_note": "measured in the temporal-filter A/B, the STEP 14A candidate audit and STEP 15A. Never used to choose anything; counts have been looked at repeatedly."
+   },
+   {
+    "path": "runs/smoke.mp4",
+    "resolution": [
+     1280,
+     720
+    ],
+    "fps": 30.0,
+    "frames": 119,
+    "used_for_training": false,
+    "used_for_validation": false,
+    "used_for_threshold_selection": false,
+    "used_for_architecture_selection": false,
+    "previously_observed": true,
+    "observation_note": "short smoke clip; used for pipeline smoke tests only"
+   }
+  ]
+ },
+ "transitive_resolution_note": "every node's resolved_source_clips is the union of its own source clips and those of every ancestor. contact_event_segmentation.max_event_duration_frames names no clip directly and resolves to the development clips through max_gap_frames and the upstream contact window. Stopping at the first node would report the segmentation layer as clip-free.",
+ "reconstructed_at_local_time": "2026-08-27 14:19:02"
+}

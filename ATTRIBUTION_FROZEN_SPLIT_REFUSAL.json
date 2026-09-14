@@ -1,0 +1,156 @@
+{
+ "split_version": "attribution_split/1",
+ "lineage_id": "attribution_v1",
+ "SPLIT_STATUS": "REFUSED_SELECTION_CONTAMINATION",
+ "structural_checks": [
+  {
+   "requirement": "minimum_frozen_eligible_badminton_clips",
+   "required": 2,
+   "measured": {
+    "eligible_with_events": [],
+    "near_empty": [],
+    "count": 0
+   },
+   "result": "FAIL",
+   "why_it_matters": "one clip is one observation. A frozen result from a single clip cannot separate the system's behaviour from that clip's conditions, so no generalization claim is available from it at any accuracy level."
+  },
+  {
+   "requirement": "at_least_one_clip_free_of_selection_history",
+   "required": true,
+   "measured": {
+    "contaminated": [
+     "night_portrait",
+     "video1_kff",
+     "video21_amateur",
+     "video2_edwin",
+     "video3_usopen",
+     "video4_allindia",
+     "video5_lindan"
+    ],
+    "independent": []
+   },
+   "result": "FAIL",
+   "why_it_matters": "a clip that helped choose any parameter reaching attribution reports the selection back to itself."
+  },
+  {
+   "requirement": "negative_control_excluded_from_badminton_diversity",
+   "required": true,
+   "measured": {
+    "negative_control_clips": [
+     "video21_amateur"
+    ],
+    "counted_toward_diversity": []
+   },
+   "result": "PASS",
+   "why_it_matters": "a football clip cannot contain a badminton contact; counting it would satisfy the clip minimum without satisfying its purpose."
+  },
+  {
+   "requirement": "settled_labels_exist",
+   "required": 1,
+   "measured": {
+    "settled": 21
+   },
+   "result": "PASS",
+   "why_it_matters": "a frozen split without an answer key cannot be scored."
+  }
+ ],
+ "failed_requirements": [
+  "minimum_frozen_eligible_badminton_clips",
+  "at_least_one_clip_free_of_selection_history"
+ ],
+ "development_clips": [
+  "night_portrait",
+  "video1_kff",
+  "video2_edwin",
+  "video3_usopen",
+  "video4_allindia",
+  "video5_lindan"
+ ],
+ "validation_clips": [],
+ "frozen_clips": [],
+ "frozen_eligible_badminton_clips": [],
+ "negative_control_clips": [
+  "video21_amateur"
+ ],
+ "events_per_clip": {
+  "night_portrait": 25,
+  "video1_kff": 100,
+  "video21_amateur": 46,
+  "video2_edwin": 228,
+  "video3_usopen": 52,
+  "video4_allindia": 93,
+  "video5_lindan": 61
+ },
+ "generalization_claim_available": false,
+ "no_fake_manifest_written": true,
+ "refusal_reasons": [
+  {
+   "requirement": "minimum_frozen_eligible_badminton_clips",
+   "required": 2,
+   "measured": {
+    "eligible_with_events": [],
+    "near_empty": [],
+    "count": 0
+   },
+   "result": "FAIL",
+   "why_it_matters": "one clip is one observation. A frozen result from a single clip cannot separate the system's behaviour from that clip's conditions, so no generalization claim is available from it at any accuracy level."
+  },
+  {
+   "requirement": "at_least_one_clip_free_of_selection_history",
+   "required": true,
+   "measured": {
+    "contaminated": [
+     "night_portrait",
+     "video1_kff",
+     "video21_amateur",
+     "video2_edwin",
+     "video3_usopen",
+     "video4_allindia",
+     "video5_lindan"
+    ],
+    "independent": []
+   },
+   "result": "FAIL",
+   "why_it_matters": "a clip that helped choose any parameter reaching attribution reports the selection back to itself."
+  }
+ ],
+ "built_at_local_time": "2026-08-27 18:38:46",
+ "clip_states": {
+  "night_portrait": [
+   "CONTAMINATED_BY_SELECTION",
+   "PREVIOUSLY_OBSERVED",
+   "VALIDATION_EXPOSED"
+  ],
+  "video1_kff": [
+   "CONTAMINATED_BY_SELECTION",
+   "PREVIOUSLY_OBSERVED",
+   "VALIDATION_EXPOSED"
+  ],
+  "video21_amateur": [
+   "CONTAMINATED_BY_SELECTION",
+   "PREVIOUSLY_OBSERVED",
+   "VALIDATION_EXPOSED"
+  ],
+  "video2_edwin": [
+   "CONTAMINATED_BY_SELECTION",
+   "PREVIOUSLY_OBSERVED",
+   "VALIDATION_EXPOSED"
+  ],
+  "video3_usopen": [
+   "CONTAMINATED_BY_SELECTION",
+   "PREVIOUSLY_OBSERVED",
+   "VALIDATION_EXPOSED"
+  ],
+  "video4_allindia": [
+   "CONTAMINATED_BY_SELECTION",
+   "PREVIOUSLY_OBSERVED",
+   "VALIDATION_EXPOSED"
+  ],
+  "video5_lindan": [
+   "CONTAMINATED_BY_SELECTION",
+   "PREVIOUSLY_OBSERVED",
+   "VALIDATION_EXPOSED"
+  ]
+ },
+ "note": "no ATTRIBUTION_SPLIT_MANIFEST.json was written. A manifest naming a frozen split that does not validly exist would make every later number look supported by held-out evidence."
+}

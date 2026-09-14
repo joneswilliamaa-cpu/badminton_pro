@@ -1,0 +1,78 @@
+{
+ "log_version": "attribution_frozen_ledger/2",
+ "opened": 0,
+ "history": [],
+ "refusals": [
+  {
+   "at_local_time": "2026-08-27 22:01:09",
+   "evaluation_id": "c197547a9bc26258",
+   "action": "REFUSED",
+   "failed_checks": [
+    "split is valid",
+    "policy is locked",
+    "reviewer requirements pass",
+    "config digest unchanged",
+    "checkpoint hashes unchanged"
+   ],
+   "access_count_before": 0,
+   "access_count_after": 0
+  },
+  {
+   "at_local_time": "2026-08-27 22:02:32",
+   "evaluation_id": "2e362f1578ec12a5",
+   "action": "REFUSED",
+   "failed_checks": [
+    "split is valid",
+    "policy is locked",
+    "reviewer requirements pass",
+    "config digest unchanged",
+    "checkpoint hashes unchanged"
+   ],
+   "access_count_before": 0,
+   "access_count_after": 0
+  },
+  {
+   "at_local_time": "2026-08-27 22:02:41",
+   "evaluation_id": "2e362f1578ec12a5",
+   "action": "REFUSED",
+   "failed_checks": [
+    "split is valid",
+    "policy is locked",
+    "reviewer requirements pass",
+    "config digest unchanged",
+    "checkpoint hashes unchanged"
+   ],
+   "access_count_before": 0,
+   "access_count_after": 0
+  },
+  {
+   "at_local_time": "2026-08-27 22:03:21",
+   "evaluation_id": "11f04e60374df93d",
+   "action": "REFUSED",
+   "failed_checks": [
+    "split is valid",
+    "policy is locked",
+    "reviewer requirements pass",
+    "config digest unchanged",
+    "checkpoint hashes unchanged"
+   ],
+   "access_count_before": 0,
+   "access_count_after": 0
+  },
+  {
+   "at_local_time": "2026-08-27 22:03:22",
+   "evaluation_id": "11f04e60374df93d",
+   "action": "REFUSED",
+   "failed_checks": [
+    "split is valid",
+    "policy is locked",
+    "reviewer requirements pass",
+    "config digest unchanged",
+    "checkpoint hashes unchanged"
+   ],
+   "access_count_before": 0,
+   "access_count_after": 0
+  }
+ ],
+ "append_only": true
+}

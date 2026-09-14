@@ -1,0 +1,534 @@
+{
+ "decision_version": "contact_promotion_policy/1",
+ "decision": "REFUSED",
+ "headline_reason": "frozen integrity is 'FAILED', so no measurement from the frozen test can be trusted and none was taken",
+ "reason_codes": [
+  "FROZEN_INTEGRITY_NOT_PASS",
+  "METRIC_NOT_MEASURED::precision",
+  "METRIC_NOT_MEASURED::recall",
+  "METRIC_NOT_MEASURED::f1",
+  "METRIC_NOT_MEASURED::decision_coverage",
+  "METRIC_NOT_MEASURED::ambiguity_rate",
+  "METRIC_NOT_MEASURED::timing_accuracy",
+  "METRIC_NOT_MEASURED::clip_generalization",
+  "METRIC_NOT_MEASURED::sample_adequacy",
+  "CRITERION_FAILED::frozen_integrity"
+ ],
+ "passed_dimensions": [],
+ "failed_dimensions": [
+  "frozen_integrity"
+ ],
+ "not_measured_dimensions": [
+  "ambiguity_rate",
+  "clip_generalization",
+  "decision_coverage",
+  "f1",
+  "precision",
+  "recall",
+  "sample_adequacy",
+  "timing_accuracy"
+ ],
+ "evaluated_criteria": [
+  {
+   "dimension": "precision",
+   "required": true,
+   "threshold": null,
+   "comparison": ">=",
+   "measured": "NOT_MEASURED",
+   "result": "NOT_MEASURED",
+   "why": "no measurement exists. NOT_MEASURED is never converted to PASS."
+  },
+  {
+   "dimension": "recall",
+   "required": true,
+   "threshold": null,
+   "comparison": ">=",
+   "measured": "NOT_MEASURED",
+   "result": "NOT_MEASURED",
+   "why": "no measurement exists. NOT_MEASURED is never converted to PASS."
+  },
+  {
+   "dimension": "f1",
+   "required": true,
+   "threshold": null,
+   "comparison": ">=",
+   "measured": "NOT_MEASURED",
+   "result": "NOT_MEASURED",
+   "why": "no measurement exists. NOT_MEASURED is never converted to PASS."
+  },
+  {
+   "dimension": "decision_coverage",
+   "required": true,
+   "threshold": null,
+   "comparison": ">=",
+   "measured": "NOT_MEASURED",
+   "result": "NOT_MEASURED",
+   "why": "no measurement exists. NOT_MEASURED is never converted to PASS."
+  },
+  {
+   "dimension": "ambiguity_rate",
+   "required": true,
+   "threshold": null,
+   "comparison": "<=",
+   "measured": "NOT_MEASURED",
+   "result": "NOT_MEASURED",
+   "why": "no measurement exists. NOT_MEASURED is never converted to PASS."
+  },
+  {
+   "dimension": "timing_accuracy",
+   "required": true,
+   "threshold": null,
+   "comparison": "<=",
+   "measured": "NOT_MEASURED",
+   "result": "NOT_MEASURED",
+   "why": "no measurement exists. NOT_MEASURED is never converted to PASS."
+  },
+  {
+   "dimension": "clip_generalization",
+   "required": true,
+   "threshold": null,
+   "comparison": ">=",
+   "measured": "NOT_MEASURED",
+   "result": "NOT_MEASURED",
+   "why": "no measurement exists. NOT_MEASURED is never converted to PASS."
+  },
+  {
+   "dimension": "sample_adequacy",
+   "required": true,
+   "threshold": null,
+   "comparison": ">=",
+   "measured": "NOT_MEASURED",
+   "result": "NOT_MEASURED",
+   "why": "no measurement exists. NOT_MEASURED is never converted to PASS."
+  },
+  {
+   "dimension": "frozen_integrity",
+   "required": true,
+   "threshold": "PASS",
+   "comparison": "==",
+   "measured": "FAILED",
+   "result": "FAIL"
+  }
+ ],
+ "policy_state": "DRAFT",
+ "policy_lock_digest": "893ac4abf470d4cfd134afdbb7bb80cc6dc516b0a56f9760aa73719d11fbab92",
+ "frozen_evaluation_digest": null,
+ "frozen_evaluation_state": "REFUSED_NOT_OPENED",
+ "frozen_access_count": 0,
+ "corpus_audit": {
+  "LABEL_EVIDENCE": "INSUFFICIENT",
+  "physical_event_groups": 45,
+  "clip_count": 6,
+  "label_counts_by_event": {
+   "CONTACT": 0,
+   "NO_CONTACT": 0,
+   "UNCERTAIN": 0,
+   "UNRESOLVED_CONFLICTING_LABELS": 0
+  }
+ },
+ "permits_production_enablement": false,
+ "override_available": false,
+ "override_note": "there is no override. No function in this module accepts force, override, ignore_failure or promote_anyway, and every gate raises rather than warning.",
+ "determinism": "a pure function of the locked policy, the frozen artefact, the integrity audit and the corpus audit. No clock, no randomness, no filesystem.",
+ "decision_digest": "5afff112399636a393b7db5b0ec9ab5a7f32f9ee0ff8be501d394d5d28179e33",
+ "contact_promotion_gate": {
+  "source_module": "src/eval/contact_promotion.py",
+  "question": "may the contact layers ship enabled?",
+  "PRODUCTION_DECISION": "DO_NOT_SHIP_ENABLED",
+  "deciding_gate": "PROMOTION_POLICY_PREDECLARED"
+ },
+ "PRODUCTION_DECISION": "DO_NOT_SHIP_ENABLED",
+ "headline": {
+  "VALIDATED_CONTACT_EVENTS": "NOT_PROMOTED",
+  "PROMOTION_POLICY": "NOT_PREDECLARED",
+  "FROZEN_EVALUATION_INTEGRITY": "NOT_PERFORMED",
+  "PRECISION": "NOT_MEASURED",
+  "RECALL": "NOT_MEASURED",
+  "F1": "NOT_MEASURED",
+  "DECISION_COVERAGE": "NOT_MEASURED",
+  "AMBIGUITY_STATUS": "NOT_MEASURED",
+  "TIMING_ACCURACY": "NOT_MEASURED",
+  "CLIP_GENERALIZATION": "NOT_MEASURED",
+  "SAMPLE_ADEQUACY": "NOT_MEASURED",
+  "PRODUCTION_DECISION": "DO_NOT_SHIP_ENABLED"
+ },
+ "criteria": [
+  {
+   "gate": "INPUT_ARTEFACT_INTEGRITY",
+   "required": "every required artefact present, parseable, mutually consistent and free of non-finite values",
+   "measured": {
+    "verdict": "PASS",
+    "missing": [],
+    "consistency_failures": [],
+    "blockers": []
+   },
+   "result": "PASS",
+   "blocking": false,
+   "outcome_if_failed": "DO_NOT_SHIP_ENABLED",
+   "note": ""
+  },
+  {
+   "gate": "FROZEN_EVALUATION_INTEGRITY",
+   "required": "VALID",
+   "measured": {
+    "status": "NOT_PERFORMED",
+    "access_count": 0,
+    "blocking_failures": [
+     "evaluation policy is complete"
+    ]
+   },
+   "result": "FAIL",
+   "blocking": true,
+   "outcome_if_failed": null,
+   "note": "NOT_PERFORMED is not INVALID: no frozen evaluation ran, so there is nothing to invalidate and the single-look budget is intact. It blocks promotion and defers naming the outcome to a later gate."
+  },
+  {
+   "gate": "PROMOTION_POLICY_PREDECLARED",
+   "required": "PREDECLARED",
+   "measured": {
+    "status": "NOT_PREDECLARED",
+    "missing_dimensions": [
+     "decision_coverage",
+     "frozen_integrity"
+    ],
+    "self_disclaimed": true
+   },
+   "result": "FAIL",
+   "blocking": true,
+   "outcome_if_failed": "DO_NOT_SHIP_ENABLED",
+   "note": "a promotion policy is a PREREQUISITE of measuring. It cannot be authored now without being chosen against the result."
+  },
+  {
+   "gate": "GROUND_TRUTH_MEASURED",
+   "required": "at least one settled ground-truth label and a measured frozen result",
+   "measured": {
+    "labels_settled": 0,
+    "metrics_status": "NOT_MEASURED",
+    "GT_CONTACT": 0,
+    "GT_NO_CONTACT": 0,
+    "GT_UNCERTAIN": 0
+   },
+   "result": "FAIL",
+   "blocking": true,
+   "outcome_if_failed": "READY_FOR_MEASUREMENT",
+   "note": "contact precision, recall, F1 and timing accuracy are NOT_MEASURED. They are not zero, and they are not inferable from candidate coverage or from event counts."
+  },
+  {
+   "gate": "SAMPLE_ADEQUACY",
+   "required": {
+    "contact_labels": 60,
+    "no_contact_labels": 60,
+    "clips": 4,
+    "independent_reviewers": 2,
+    "adjudication": "complete"
+   },
+   "measured": "NOT_MEASURED",
+   "result": "NOT_MEASURED",
+   "blocking": true,
+   "outcome_if_failed": "NEEDS_IMPROVEMENT",
+   "note": "blocks promotion because an undeclared bar or an unmeasured value cannot be shown to pass. It is NOT recorded as a failure of the system."
+  },
+  {
+   "gate": "PRECISION",
+   "required": {
+    "minimum": 0.8,
+    "must_hold_for": "the LOWER bound of the clip-level 95% interval, not the point estimate"
+   },
+   "measured": "NOT_MEASURED",
+   "result": "NOT_MEASURED",
+   "blocking": true,
+   "outcome_if_failed": "NEEDS_IMPROVEMENT",
+   "note": "blocks promotion because an undeclared bar or an unmeasured value cannot be shown to pass. It is NOT recorded as a failure of the system."
+  },
+  {
+   "gate": "RECALL",
+   "required": {
+    "minimum": 0.7,
+    "must_hold_for": "the lower interval bound"
+   },
+   "measured": "NOT_MEASURED",
+   "result": "NOT_MEASURED",
+   "blocking": true,
+   "outcome_if_failed": "NEEDS_IMPROVEMENT",
+   "note": "blocks promotion because an undeclared bar or an unmeasured value cannot be shown to pass. It is NOT recorded as a failure of the system."
+  },
+  {
+   "gate": "DECISION_COVERAGE",
+   "required": "NOT_DECLARED_IN_LOCKED_POLICY",
+   "measured": "NOT_MEASURED",
+   "result": "NOT_MEASURED",
+   "blocking": true,
+   "outcome_if_failed": "NEEDS_IMPROVEMENT",
+   "note": "blocks promotion because an undeclared bar or an unmeasured value cannot be shown to pass. It is NOT recorded as a failure of the system."
+  },
+  {
+   "gate": "AMBIGUITY",
+   "required": {
+    "predicted_ambiguous_share_maximum": 0.4,
+    "forced_decisions_on_uncertain_truth": 0
+   },
+   "measured": "NOT_MEASURED",
+   "result": "NOT_MEASURED",
+   "blocking": true,
+   "outcome_if_failed": "NEEDS_IMPROVEMENT",
+   "note": "blocks promotion because an undeclared bar or an unmeasured value cannot be shown to pass. It is NOT recorded as a failure of the system."
+  },
+  {
+   "gate": "TIMING_ACCURACY",
+   "required": {
+    "median_abs_frame_error_maximum": 2,
+    "p90_abs_frame_error_maximum": 5
+   },
+   "measured": "NOT_MEASURED",
+   "result": "NOT_MEASURED",
+   "blocking": true,
+   "outcome_if_failed": "NEEDS_IMPROVEMENT",
+   "note": "blocks promotion because an undeclared bar or an unmeasured value cannot be shown to pass. It is NOT recorded as a failure of the system."
+  },
+  {
+   "gate": "CLIP_GENERALIZATION",
+   "required": {
+    "minimum_clips_in_frozen_test": 3,
+    "no_single_clip_may_contribute": "more than 50% of CONTACT labels"
+   },
+   "measured": "NOT_MEASURED",
+   "result": "NOT_MEASURED",
+   "blocking": true,
+   "outcome_if_failed": "NEEDS_IMPROVEMENT",
+   "note": "blocks promotion because an undeclared bar or an unmeasured value cannot be shown to pass. It is NOT recorded as a failure of the system."
+  },
+  {
+   "gate": "DOWNSTREAM_LIMITATION",
+   "required": "no measured limitation that restricts downstream use",
+   "measured": [
+    "LOW_DECISION_COVERAGE",
+    "NO_PLAYER_ATTRIBUTION_EVIDENCE",
+    "NO_SHOT_CLASSIFICATION_EVIDENCE",
+    "NO_RACKET_HAND_EVIDENCE",
+    "TIMING_ERROR_EXCEEDS_BIOMECHANICS_NEED"
+   ],
+   "result": "FAIL",
+   "blocking": false,
+   "outcome_if_failed": "CONDITIONALLY_READY",
+   "note": "a failure here does not block promotion; it converts READY_FOR_PRODUCTION into CONDITIONALLY_READY with explicit restrictions."
+  }
+ ],
+ "criteria_count": 12,
+ "gate_order": [
+  "INPUT_ARTEFACT_INTEGRITY",
+  "FROZEN_EVALUATION_INTEGRITY",
+  "PROMOTION_POLICY_PREDECLARED",
+  "GROUND_TRUTH_MEASURED",
+  "SAMPLE_ADEQUACY",
+  "PRECISION",
+  "RECALL",
+  "DECISION_COVERAGE",
+  "AMBIGUITY",
+  "TIMING_ACCURACY",
+  "CLIP_GENERALIZATION",
+  "DOWNSTREAM_LIMITATION"
+ ],
+ "gate_order_rationale": "PROMOTION_POLICY_PREDECLARED is evaluated BEFORE GROUND_TRUTH_MEASURED. A missing policy is not fixable by measuring: declaring the bar is a prerequisite OF measuring, and a bar written afterwards can be chosen to pass the result. Every gate is published regardless, so the ordering names the first blocker without hiding any other.",
+ "gates_passed": [
+  "INPUT_ARTEFACT_INTEGRITY"
+ ],
+ "gates_failed": [
+  "FROZEN_EVALUATION_INTEGRITY",
+  "PROMOTION_POLICY_PREDECLARED",
+  "GROUND_TRUTH_MEASURED",
+  "DOWNSTREAM_LIMITATION"
+ ],
+ "gates_not_measured": [
+  "SAMPLE_ADEQUACY",
+  "PRECISION",
+  "RECALL",
+  "DECISION_COVERAGE",
+  "AMBIGUITY",
+  "TIMING_ACCURACY",
+  "CLIP_GENERALIZATION"
+ ],
+ "blocking_gates": [
+  "FROZEN_EVALUATION_INTEGRITY",
+  "PROMOTION_POLICY_PREDECLARED",
+  "GROUND_TRUTH_MEASURED",
+  "SAMPLE_ADEQUACY",
+  "PRECISION",
+  "RECALL",
+  "DECISION_COVERAGE",
+  "AMBIGUITY",
+  "TIMING_ACCURACY",
+  "CLIP_GENERALIZATION"
+ ],
+ "deferred_gates": [
+  "FROZEN_EVALUATION_INTEGRITY"
+ ],
+ "deciding_gate": "PROMOTION_POLICY_PREDECLARED",
+ "permits_config_change": false,
+ "promotion_policy": {
+  "PROMOTION_POLICY_STATUS": "NOT_PREDECLARED",
+  "criteria_present": true,
+  "criteria_source": "PROPOSED. No project-level contact-accuracy acceptance criteria exist; every prior decision lock in this repository records contact accuracy as NOT_MEASURED. These are written down so a future evaluation has a bar to clear, and they are NOT used to promote anything now.",
+  "self_disclaimed": true,
+  "dimensions": {
+   "precision": {
+    "declared": true,
+    "locked_key": "event_level_precision",
+    "value": {
+     "minimum": 0.8,
+     "must_hold_for": "the LOWER bound of the clip-level 95% interval, not the point estimate"
+    },
+    "requirement": "the minimum event-level precision, and whether it binds the point estimate or the lower interval bound"
+   },
+   "recall": {
+    "declared": true,
+    "locked_key": "event_level_recall",
+    "value": {
+     "minimum": 0.7,
+     "must_hold_for": "the lower interval bound"
+    },
+    "requirement": "the minimum event-level recall, and which bound it binds"
+   },
+   "decision_coverage": {
+    "declared": false,
+    "locked_key": null,
+    "value": null,
+    "requirement": "the minimum share of evaluable events that must receive a definitive (non-AMBIGUOUS) decision"
+   },
+   "ambiguity": {
+    "declared": true,
+    "locked_key": "ambiguity_behaviour",
+    "value": {
+     "predicted_ambiguous_share_maximum": 0.4,
+     "forced_decisions_on_uncertain_truth": 0
+    },
+    "requirement": "the maximum predicted-AMBIGUOUS share and the permitted number of forced decisions on UNCERTAIN ground truth"
+   },
+   "timing_accuracy": {
+    "declared": true,
+    "locked_key": "timing_accuracy",
+    "value": {
+     "median_abs_frame_error_maximum": 2,
+     "p90_abs_frame_error_maximum": 5
+    },
+    "requirement": "the maximum median and tail-percentile absolute event timing error"
+   },
+   "clip_generalization": {
+    "declared": true,
+    "locked_key": "clip_level_generalisation",
+    "value": {
+     "minimum_clips_in_frozen_test": 3,
+     "no_single_clip_may_contribute": "more than 50% of CONTACT labels"
+    },
+    "requirement": "the minimum number of frozen-test clips and the maximum share a single clip may contribute"
+   },
+   "sample_size": {
+    "declared": true,
+    "locked_key": "dataset_minimum",
+    "value": {
+     "contact_labels": 60,
+     "no_contact_labels": 60,
+     "clips": 4,
+     "independent_reviewers": 2,
+     "adjudication": "complete"
+    },
+    "requirement": "the minimum number of labelled events per class and the minimum clip count"
+   },
+   "frozen_integrity": {
+    "declared": false,
+    "locked_key": null,
+    "value": null,
+    "requirement": "the required frozen-evaluation integrity state"
+   }
+  },
+  "declared_dimensions": [
+   "ambiguity",
+   "clip_generalization",
+   "precision",
+   "recall",
+   "sample_size",
+   "timing_accuracy"
+  ],
+  "missing_dimensions": [
+   "decision_coverage",
+   "frozen_integrity"
+  ],
+  "required_dimensions": {
+   "precision": "the minimum event-level precision, and whether it binds the point estimate or the lower interval bound",
+   "recall": "the minimum event-level recall, and which bound it binds",
+   "decision_coverage": "the minimum share of evaluable events that must receive a definitive (non-AMBIGUOUS) decision",
+   "ambiguity": "the maximum predicted-AMBIGUOUS share and the permitted number of forced decisions on UNCERTAIN ground truth",
+   "timing_accuracy": "the maximum median and tail-percentile absolute event timing error",
+   "clip_generalization": "the minimum number of frozen-test clips and the maximum share a single clip may contribute",
+   "sample_size": "the minimum number of labelled events per class and the minimum clip count",
+   "frozen_integrity": "the required frozen-evaluation integrity state"
+  },
+  "reasons": [
+   "the locked criteria do not declare ['decision_coverage', 'frozen_integrity'], so a promotion decision on those dimensions would have to invent a bar now - after the evaluation - which is the one thing a predeclared policy exists to prevent",
+   "the locked criteria disclaim their own authority: source is 'PROPOSED. No project-level contact-accuracy acceptance criteria exist; every prior decision lock in this repository reco'. A criteria block that states it is not used to promote anything cannot be used to promote anything."
+  ],
+  "consequence": "a locked, complete, authoritative policy is a PREREQUISITE of measuring, not a consequence of it. Thresholds written after a result can be chosen to pass it.",
+  "this_module_authored_no_threshold": true
+ },
+ "artefact_digests": {
+  "split_manifest_digest": "fa64533dbde352748ed6b20cae0db94cc9a26b4a8498c6e281e82f0fdd4737d7",
+  "label_store_digest": "f650bd803b1b5233cab21d2c8b89e5b2b557cee5f9554f60ebaf2a12fde93957",
+  "event_groups_sha256": "d65db912c9d8336043d743bb839335f01746df57cf157dfab23b8e3294b5555d",
+  "decision_lock_sha256": "b564964e43c5d4413c1ebd522d3e0bee6288b5c3a21b1935ea63e811fde79862",
+  "frozen_metrics_sha256": "cf004b179b547480168b88639473b9c1b3fc64b9f93a0d7181de65632d87ef62",
+  "detection_model_sha256": "166020cd09d86fbc087b3567e98aa6b321258fd8a791ee9f91b2c68cfd75fab2",
+  "segmentation_lock_sha256": "f34afe3c2bb24f2703c8e34054e6e218f76c0766fa41b747db93467cb1c56418"
+ },
+ "measured_limitations": [
+  "LOW_DECISION_COVERAGE",
+  "NO_PLAYER_ATTRIBUTION_EVIDENCE",
+  "NO_SHOT_CLASSIFICATION_EVIDENCE",
+  "NO_RACKET_HAND_EVIDENCE",
+  "TIMING_ERROR_EXCEEDS_BIOMECHANICS_NEED"
+ ],
+ "restrictions_if_conditionally_ready": [
+  {
+   "limitation": "LOW_DECISION_COVERAGE",
+   "restriction": "consumers must branch on status and must handle CONTACT_AMBIGUOUS explicitly"
+  },
+  {
+   "limitation": "NO_PLAYER_ATTRIBUTION_EVIDENCE",
+   "restriction": "do not attribute events to players"
+  },
+  {
+   "limitation": "NO_SHOT_CLASSIFICATION_EVIDENCE",
+   "restriction": "do not classify shots, strokes or forehand/backhand"
+  },
+  {
+   "limitation": "NO_RACKET_HAND_EVIDENCE",
+   "restriction": "do not infer racket hand"
+  },
+  {
+   "limitation": "TIMING_ERROR_EXCEEDS_BIOMECHANICS_NEED",
+   "restriction": "do not use event timing for biomechanical analysis"
+  }
+ ],
+ "alternative_ordering_note": "under the ordering that evaluates GROUND_TRUTH_MEASURED before PROMOTION_POLICY_PREDECLARED, the named outcome would be READY_FOR_MEASUREMENT. Both orderings keep the layer DISABLED; they differ only in which blocker is quoted first.",
+ "engineering_readiness_note": "the two upstream layers hold promotion_decision READY_FOR_MEASUREMENT in their own locks, which describes ENGINEERING readiness and already entails DO_NOT_SHIP_ENABLED.",
+ "promotion_version": "contact_promotion/1",
+ "schema_note": "this artefact carries BOTH decision schemas. `decision` (REFUSED / NOT_PROMOTED / PROMOTED) is this workflow's automatic promotion decision and is covered by decision_digest. `PRODUCTION_DECISION` and the `criteria` / `gate_order` block belong to the earlier contact-promotion gate and are recomputed from its own artefacts. Neither contradicts the other: both keep the contact layers disabled.",
+ "previous_task_decision": {
+  "artefact": "outputs/contact_promotion/promotion_decision_previous_task.json",
+  "PRODUCTION_DECISION": null,
+  "sha256": "88f5197788617a8a5670384fe93aaaff171126b4c9b3e39ea86dde6724c27abe",
+  "consistency": "the previous workflow recorded DO_NOT_SHIP_ENABLED. This decision does not contradict it: the contact layers remain disabled."
+ },
+ "downstream": {
+  "decision": "REFUSED",
+  "published_status": "CONTACT_UNAVAILABLE",
+  "consumable": false,
+  "evidence_level": "UNAVAILABLE",
+  "may_infer_contact": false,
+  "may_infer_no_contact": false,
+  "may_infer_ambiguous_as_truth": false,
+  "inference_rule": "downstream consumers receive CONTACT_UNAVAILABLE and must infer NOTHING - not CONTACT, not NO_CONTACT, not AMBIGUOUS - as validated truth",
+  "player_attribution": "NOT_IMPLEMENTED_IN_THIS_TASK",
+  "shot_classification": "NOT_IMPLEMENTED_IN_THIS_TASK",
+  "player_racket_shuttle_association": "REMAINS_DISABLED"
+ },
+ "decided_at_local_time": "2026-08-27 10:29:28"
+}

@@ -1,0 +1,72 @@
+{
+ "dataset_size_packets": 66,
+ "unique_clips": 6,
+ "unique_physical_contact_events": 45,
+ "label_distribution": {
+  "CONTACT": "NOT_MEASURED",
+  "NO_CONTACT": "NOT_MEASURED",
+  "UNCERTAIN": "NOT_MEASURED"
+ },
+ "labels_settled": 0,
+ "reviewers_registered": 0,
+ "independent_reviewers_with_annotations": 0,
+ "MULTI_REVIEWER_AGREEMENT": "NOT_MEASURED",
+ "adjudications": 0,
+ "ADJUDICATION": "NOT_APPLICABLE",
+ "LEAKAGE_STATUS": "AUDITED_GROUPED_AND_CLIP_DISJOINT",
+ "clip_disjoint_split_valid": true,
+ "FROZEN_TEST_FEASIBILITY": "INSUFFICIENT",
+ "development_selection": "NOT_PERFORMED",
+ "frozen_test_access_count": 0,
+ "FROZEN_EVALUATION": "REFUSED_NOT_OPENED",
+ "CONTACT_PRECISION": "NOT_MEASURED",
+ "CONTACT_RECALL": "NOT_MEASURED",
+ "CONTACT_F1": "NOT_MEASURED",
+ "TIMING_ACCURACY": "NOT_MEASURED",
+ "BOUNDARY_ACCURACY": "NOT_MEASURED",
+ "acceptance_criteria": {
+  "source": "PROPOSED. No project-level contact-accuracy acceptance criteria exist; every prior decision lock in this repository records contact accuracy as NOT_MEASURED. These are written down so a future evaluation has a bar to clear, and they are NOT used to promote anything now.",
+  "event_level_precision": {
+   "minimum": 0.8,
+   "must_hold_for": "the LOWER bound of the clip-level 95% interval, not the point estimate"
+  },
+  "event_level_recall": {
+   "minimum": 0.7,
+   "must_hold_for": "the lower interval bound"
+  },
+  "false_contact_rate": {
+   "maximum_per_minute": 2.0
+  },
+  "missed_contact_rate": {
+   "maximum": 0.3
+  },
+  "timing_accuracy": {
+   "median_abs_frame_error_maximum": 2,
+   "p90_abs_frame_error_maximum": 5
+  },
+  "clip_level_generalisation": {
+   "minimum_clips_in_frozen_test": 3,
+   "no_single_clip_may_contribute": "more than 50% of CONTACT labels"
+  },
+  "ambiguity_behaviour": {
+   "predicted_ambiguous_share_maximum": 0.4,
+   "forced_decisions_on_uncertain_truth": 0
+  },
+  "dataset_minimum": {
+   "contact_labels": 60,
+   "no_contact_labels": 60,
+   "clips": 4,
+   "independent_reviewers": 2,
+   "adjudication": "complete"
+  },
+  "hard_rule": "a strong point estimate from a tiny frozen test must NOT produce READY_FOR_PRODUCTION. Promotion requires the INTERVAL to clear the bar."
+ },
+ "promotion_blockers": [
+  "ZERO ground-truth labels",
+  "inter-reviewer agreement NOT_MEASURED",
+  "FROZEN_TEST_FEASIBILITY = INSUFFICIENT",
+  "the frozen evaluation has never been opened"
+ ],
+ "PRODUCTION_DECISION": "DO_NOT_SHIP_ENABLED",
+ "decision_rationale": "The evaluation SYSTEM is implemented and verified. The evaluation itself has not happened: there are no ground-truth contact labels, so contact precision, recall, F1 and timing accuracy are NOT_MEASURED - not zero, not inferred from candidate coverage, and not substituted by visual inspection. The contact pipeline therefore stays disabled."
+}

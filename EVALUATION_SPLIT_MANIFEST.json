@@ -1,0 +1,28 @@
+{
+  "status": "REFUSED",
+  "state": "REFUSED",
+  "verdict": "REFUSED_INSUFFICIENT_EVIDENCE",
+  "blockers": [
+    "no annotated events exist, so no split can carry labels",
+    "0 independent reviewers, 2 required",
+    "1 frozen-eligible independent badminton session(s) registered, 3 required. Contaminated or post-inspection footage does not count towards this total however much of it there is.",
+    "15 checks are UNVERIFIED. Pixel, perceptual and temporal overlap need both sides decoded, which has not been done. An unverified check is not a passed one, and treating it as one is how leakage survives an audit.",
+    "4 session(s) have no declared content status and cannot be allocated: ['s_ardor_2026', 's_ardor_2027', 's_whatsapp_0720', 's_whatsapp_0725']"
+  ],
+  "split_unit": "SESSION",
+  "why_session": "clips from one recording share venue, camera, lighting and players. Splitting on clips would put the same conditions on both sides of the boundary and measure memorisation as generalisation.",
+  "frozen_eligible_sessions": [
+    "s_attribution_corpus"
+  ],
+  "development": [],
+  "validation": [],
+  "frozen": [],
+  "manifest_written": false,
+  "no_fake_manifest": "no manifest is written when the split is refused. An empty or invented manifest is worse than none: downstream stages would consume it as though a split existed.",
+  "disjointness_rules": [
+    "a session appears in exactly one split",
+    "a clip appears in exactly one split",
+    "an event appears in exactly one split",
+    "selection-contaminated footage never enters FROZEN"
+  ]
+}

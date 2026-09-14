@@ -1,0 +1,26 @@
+{
+ "decision_version": "attribution_decision_engine/1",
+ "DECISION": "REFUSED",
+ "reason": "REFUSED_INSUFFICIENT_INDEPENDENT_EVIDENCE",
+ "failed_gates": [
+  "split is valid",
+  "policy is locked",
+  "reviewer requirements pass",
+  "config digest unchanged",
+  "checkpoint hashes unchanged"
+ ],
+ "criteria": [],
+ "why": "evaluation could not validly occur, so there is no result to promote or reject.",
+ "frozen_access_count": 0,
+ "split_status": "REFUSED_REVIEWER_EVIDENCE",
+ "independent_human_reviewers": 0,
+ "settled_labels": 0,
+ "production_state": {
+  "player_racket_attribution.enabled": false,
+  "contact_event_attribution.enabled": false,
+  "mode": "experimental",
+  "action": "observe",
+  "note": "unchanged by this workflow and unchanged by this decision."
+ },
+ "built_at_local_time": "2026-08-27 22:08:54"
+}

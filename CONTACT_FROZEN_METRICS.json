@@ -1,0 +1,14 @@
+{
+ "FROZEN_EVALUATION": "REFUSED_NOT_OPENED",
+ "access_count": 0,
+ "refusal_reasons": [
+  "the locked policy has no timing tolerance, which cannot be set without labels",
+  "there are 0 settled ground-truth labels. The frozen evaluation cannot measure contact precision or recall against an empty ground truth.",
+  "FROZEN_TEST_FEASIBILITY is 'INSUFFICIENT'"
+ ],
+ "CONTACT_PRECISION": "NOT_MEASURED",
+ "CONTACT_RECALL": "NOT_MEASURED",
+ "CONTACT_F1": "NOT_MEASURED",
+ "TIMING_ACCURACY": "NOT_MEASURED",
+ "note": "the frozen test remains UNOPENED. Its access budget is intact, so a future evaluation with real labels is still a first look."
+}

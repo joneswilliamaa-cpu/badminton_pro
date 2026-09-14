@@ -1,0 +1,181 @@
+{
+ "generated_at": "2026-09-13T22:00:33.342062+00:00",
+ "phase": 25,
+ "open_blocker_count": 15,
+ "engineering_blockers": 4,
+ "domain_blockers": 8,
+ "verification_blockers": 3,
+ "unresolved_engineering_decisions": [
+  {
+   "action_id": "ENG-001-DUPLICATE-CONTACT-OWNERSHIP",
+   "title": "Decide duplicate-contact ownership and collision handling",
+   "owner": "UNASSIGNED",
+   "status": "UNRESOLVED"
+  }
+ ],
+ "unresolved_governance_decisions": [
+  "HUMAN_ANNOTATED",
+  "DEFINITIONS_APPROVED",
+  "DOMAIN_QUESTIONS_RESOLVED",
+  "INTER_RATER_POLICY_APPROVED",
+  "GROUND_TRUTH_APPROVED",
+  "FEATURE_VECTOR_IMMUTABLE",
+  "PROVENANCE_COMPLETE",
+  "EVALUATION_POLICY_APPROVED"
+ ],
+ "independence_note": "The engineering and domain blockers are independent. Clearing every engineering blocker would not unblock training, and clearing governance would not clear the engineering blockers. Both sets must close.",
+ "TRAINING_ELIGIBLE": 0,
+ "FIT_CALLS": 0,
+ "blockers": [
+  {
+   "blocker_id": "G01",
+   "title": "Duplicate-contact ownership policy approved",
+   "category": "ENGINEERING",
+   "owner": "UNASSIGNED",
+   "evidence": "ENG-001-DUPLICATE-CONTACT-OWNERSHIP is UNRESOLVED; no ownership rule exists for the 711 contested events",
+   "blocks_training": true,
+   "resolution_status": "UNRESOLVED",
+   "resolvable_by_engineering_alone": true
+  },
+  {
+   "blocker_id": "G02",
+   "title": "Temporal-resolution policy approved",
+   "category": "ENGINEERING",
+   "owner": "UNASSIGNED",
+   "evidence": "The detector emits 1 event where BFMD annotates 2-3 consecutive strokes. No policy reconciles the two resolutions. See RESOLUTION_MISMATCH_ENGINEERING_RECORD.json",
+   "blocks_training": true,
+   "resolution_status": "UNRESOLVED",
+   "resolvable_by_engineering_alone": true
+  },
+  {
+   "blocker_id": "G03",
+   "title": "BFMD source-label policy approved",
+   "category": "DOMAIN",
+   "owner": "registered badminton domain reviewer (NONE REGISTERED)",
+   "evidence": "12 source labels; none carries an approved project mapping",
+   "blocks_training": true,
+   "resolution_status": "UNRESOLVED",
+   "resolvable_by_engineering_alone": false
+  },
+  {
+   "blocker_id": "G04",
+   "title": "Project taxonomy mappings approved",
+   "category": "DOMAIN",
+   "owner": "registered badminton domain reviewer (NONE REGISTERED)",
+   "evidence": "LABEL_MAPPING_APPROVED = BLOCKED; six proposed mappings all NOT_APPROVED, six labels have no proposal",
+   "blocks_training": true,
+   "resolution_status": "UNRESOLVED",
+   "resolvable_by_engineering_alone": false
+  },
+  {
+   "blocker_id": "G05",
+   "title": "SERVE reviewed",
+   "category": "DOMAIN",
+   "owner": "registered badminton domain reviewer (NONE REGISTERED)",
+   "evidence": "SERVE is a level-3 taxonomy label with 833 BFMD annotations but is absent from the seven pending definitions and has no proposed mapping",
+   "blocks_training": true,
+   "resolution_status": "UNRESOLVED",
+   "resolvable_by_engineering_alone": false
+  },
+  {
+   "blocker_id": "G06",
+   "title": "DEFENCE reviewed and established or explicitly excluded",
+   "category": "DOMAIN",
+   "owner": "registered badminton domain reviewer (NONE REGISTERED)",
+   "evidence": "DEFENCE = NOT_ESTABLISHED; block/push/press/net_kill each explicitly refused as sources and none mapped",
+   "blocks_training": true,
+   "resolution_status": "UNRESOLVED",
+   "resolvable_by_engineering_alone": false
+  },
+  {
+   "blocker_id": "G07",
+   "title": "Contradictory collision handling approved",
+   "category": "ENGINEERING",
+   "owner": "UNASSIGNED",
+   "evidence": "662 contradictory groups; all rows held at INELIGIBLE_DUPLICATE pending a decision",
+   "blocks_training": true,
+   "resolution_status": "UNRESOLVED",
+   "resolvable_by_engineering_alone": true
+  },
+  {
+   "blocker_id": "G08",
+   "title": "Source disagreement reviewed",
+   "category": "DOMAIN",
+   "owner": "registered badminton domain reviewer (NONE REGISTERED)",
+   "evidence": "hit_inferred 11,301 vs shot_type timeline 11,749 typed intervals; 10 of 12 labels disagree, net_shot by +204",
+   "blocks_training": true,
+   "resolution_status": "UNRESOLVED",
+   "resolvable_by_engineering_alone": false
+  },
+  {
+   "blocker_id": "G09",
+   "title": "Leakage checks pass",
+   "category": "VERIFICATION",
+   "owner": "UNASSIGNED",
+   "evidence": "leakage_checks_passed = False; failing check is no_feature_record_reused_across_conflicting_labels",
+   "blocks_training": true,
+   "resolution_status": "UNRESOLVED",
+   "resolvable_by_engineering_alone": true
+  },
+  {
+   "blocker_id": "G10",
+   "title": "One-vector / one-label invariant passes",
+   "category": "VERIFICATION",
+   "owner": "UNASSIGNED",
+   "evidence": "662 project events carry one feature vector but 2-3 differing candidate labels",
+   "blocks_training": true,
+   "resolution_status": "UNRESOLVED",
+   "resolvable_by_engineering_alone": true
+  },
+  {
+   "blocker_id": "G12",
+   "title": "Duplicate and collision checks pass",
+   "category": "VERIFICATION",
+   "owner": "UNASSIGNED",
+   "evidence": "duplicate candidate IDs 0 and output collisions 0 PASS, but 711 one-to-many event collisions remain unresolved",
+   "blocks_training": true,
+   "resolution_status": "UNRESOLVED",
+   "resolvable_by_engineering_alone": true
+  },
+  {
+   "blocker_id": "G14",
+   "title": "Human / domain review completed",
+   "category": "DOMAIN",
+   "owner": "registered badminton domain reviewer (NONE REGISTERED)",
+   "evidence": "0 reviewers registered with role BADMINTON_DOMAIN_REVIEWER or APPROVING_AUTHORITY; 5 human-ground-truth gates BLOCKED; Q1-Q12 all OPEN",
+   "blocks_training": true,
+   "resolution_status": "UNRESOLVED",
+   "resolvable_by_engineering_alone": false
+  },
+  {
+   "blocker_id": "G15",
+   "title": "Training split policy approved",
+   "category": "ENGINEERING",
+   "owner": "UNASSIGNED",
+   "evidence": "A match-level split is PROPOSED and frozen by nothing; no split policy is approved and no partition may be read",
+   "blocks_training": true,
+   "resolution_status": "UNRESOLVED",
+   "resolvable_by_engineering_alone": true
+  },
+  {
+   "blocker_id": "G16",
+   "title": "Evaluation protocol approved",
+   "category": "DOMAIN",
+   "owner": "registered badminton domain reviewer (NONE REGISTERED)",
+   "evidence": "EVALUATION_POLICY_APPROVED = BLOCKED; 20 thresholds unset",
+   "blocks_training": true,
+   "resolution_status": "UNRESOLVED",
+   "resolvable_by_engineering_alone": false
+  },
+  {
+   "blocker_id": "G17",
+   "title": "Training authorization explicitly recorded",
+   "category": "DOMAIN",
+   "owner": "registered badminton domain reviewer (NONE REGISTERED)",
+   "evidence": "GOVERNANCE_PERMITS_TRAINING = BLOCKED; training_permitted = False",
+   "blocks_training": true,
+   "resolution_status": "UNRESOLVED",
+   "resolvable_by_engineering_alone": false
+  }
+ ]
+}

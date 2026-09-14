@@ -1,0 +1,181 @@
+# =============================================================================
+# PRODUCTION_FULL_STACK_CONFIG
+#
+# Every approved component is enabled EXPLICITLY below. There is no `enable_all`
+# key and no key that turns a component on without that component's own resolver
+# accepting it: `production_enablement_report()` calls each resolver separately
+# and records what each one decided, so a component that refuses is reported as
+# refused rather than worked around.
+#
+# ENABLING IS NOT VALIDATING. Every downstream component here is ENABLED and
+# NOT_VALIDATED. No contact, shot, rally or attribution this stack emits has
+# ever been compared to a human label, because no human label exists in this
+# repository. Turning the runtime on did not change that and could not.
+#
+# WHY `mode: experimental` ON AN ENABLED PRODUCTION COMPONENT
+#   rally_segmentation, player_performance_analytics and match_analytics REFUSE
+#   `mode: production` in their own resolvers, because their accuracy is
+#   NOT_MEASURED and no promotion policy is locked. Those refusals are
+#   load-bearing. Weakening one so a label could read "production" would trade a
+#   true statement for a comfortable one, and would also be the "weaken existing
+#   refusal behaviour" this task forbids. The RUNTIME is fully enabled either
+#   way; `mode` describes evidence, not execution.
+#
+# ROLLBACK
+#   Set `full_stack_rollback: true` (bottom of this file). One key, one
+#   direction: it can only DISABLE. See §rollback.
+# =============================================================================
+
+schema_version: production_full_stack/1
+extends: config/unified_pipeline.yaml
+
+# `experimental` rather than `production` for the reason given above. The
+# downstream records land in the `experimental_analytics` namespace and never
+# overwrite a production field.
+pipeline_mode: experimental_full_stack
+
+# ------------------------------------------------------------------ perception
+# Already enabled in the shipped configuration. Listed here for completeness of
+# the dependency chain; these are the only components whose outputs are MEASURED.
+perception:
+  court_detection:      {enabled: true,  evidence: MEASURED}
+  player_tracking:      {enabled: true,  evidence: MEASURED}
+  pose:                 {enabled: true,  evidence: MEASURED}   # PROMOTED behind a gate
+  racket_detection:     {enabled: true,  evidence: MEASURED}
+  shuttle_detection:    {enabled: true,  evidence: MEASURED}   # recall ceiling ~0.68
+
+# ------------------------------------------------------------------- contact
+contact_detection:
+  enabled: true
+  mode: experimental
+  action: observe
+  evidence_status: NOT_VALIDATED
+  # Racket-head false-positive safeguards remain exactly as shipped. One known
+  # false positive scores 1.0 under the association metric; it is not filtered
+  # out, because a filter chosen to remove a known bad case is fitted to it.
+  preserve_refusals: true
+
+contact_event_segmentation:
+  enabled: true
+  mode: experimental
+  action: observe
+  evidence_status: NOT_VALIDATED
+  # A candidate is never renamed to a confirmed contact. `CANDIDATE` survives
+  # segmentation, aggregation and the LLM.
+  emit_as: CONTACT_CANDIDATE
+
+# --------------------------------------------------------------- attribution
+player_racket_attribution:
+  enabled: true
+  mode: experimental
+  action: observe
+  evidence_status: NOT_VALIDATED
+  one_to_one: true
+  preserve_ambiguity: true      # never assign a hitter because an event needs one
+
+contact_event_attribution:
+  enabled: true
+  mode: experimental
+  action: observe
+  evidence_status: NOT_VALIDATED
+  preserve_ambiguity: true
+  # A tracker id is not a human identity. `global_player_id` stays null.
+  tracker_id_is_identity: false
+
+# ---------------------------------------------------------------------- shot
+shot_feature_extraction:
+  enabled: true
+  mode: experimental
+  action: observe
+  evidence_status: NOT_VALIDATED   # measured geometry over an unvalidated event
+
+shot_classification:
+  enabled: true
+  mode: experimental
+  action: observe
+  evidence_status: NOT_VALIDATED
+  # A predicted SMASH is a prediction. There is no validation contract that
+  # permits CONFIRMED_SMASH, so the label is never emitted.
+  emit_confirmed_labels: false
+
+# --------------------------------------------------------------------- rally
+rally_segmentation:
+  enabled: true
+  mode: experimental
+  action: observe
+  evidence_status: NOT_VALIDATED
+  emit_as: RALLY_CANDIDATE
+  lifecycle:
+    closed_rally_rejects_observations: true
+    reused_ids_rejected: true
+    silent_gap_closes_candidate: true
+    separated_rallies_never_merged: true
+    match_boundary_resets_state: true
+
+# ----------------------------------------------------------------- analytics
+player_performance_analytics:
+  enabled: true
+  mode: experimental
+  action: observe
+  domain_declared: true
+  domain_sport: badminton        # DECLARED by the operator, never inferred
+  # Measured tracking metrics and unvalidated event metrics are reported in
+  # separate sections. An unvalidated contact count is never reported as 0.
+  separate_measured_from_unvalidated: true
+
+match_analytics:
+  enabled: true
+  mode: experimental
+  action: observe
+  domain_declared: true
+  domain_sport: badminton
+  # A match aggregate never upgrades the evidence it aggregates. rally_count
+  # stays NOT_VALIDATED for as long as rally ground truth is absent.
+  aggregate_may_upgrade_evidence: false
+
+# ----------------------------------------------------------------------- llm
+llm_performance_analysis:
+  enabled: true
+  mode: experimental
+  action: observe
+  model:
+    family: qwen
+    name: Qwen2.5-1.5B          # EXACT. No substitution.
+    path: null
+    local_only: true
+    allow_network: false
+    device: auto
+  # Verified before startup: existence, weight digest, tokenizer, model config,
+  # generation config. Any missing element fails CLOSED.
+  startup_verification:
+    require_model: true
+    require_tokenizer: true
+    require_model_config: true
+    require_generation_config: true
+    on_missing: FAIL_CLOSED
+  # `Qwen3-VL-8B-Instruct` is cached on this machine. It is a different model of
+  # a different size and modality and is NEVER used in place of the declared one.
+  forbidden_substitutes: [Qwen3-VL-8B-Instruct, Qwen2.5-7B, Qwen2-1.5B]
+  generation:                    # DECLARED_FOR_EXECUTION_NOT_CALIBRATED
+    max_new_tokens: 512
+    temperature: 0.0
+    top_p: 1.0
+    repetition_penalty: 1.0
+    seed: 0
+    timeout_seconds: 60.0
+  grounding:
+    consumes: analytics_evidence_contract_only
+    may_read_raw_detector_output: false
+    require_evidence_id_per_claim: true
+    validators: [claim, numeric, provenance, prompt_injection]
+
+# ------------------------------------------------------------------ rollback
+# Set to `true` to disable every downstream component in one edit. This switch
+# can only turn things OFF. A flag that can only ENABLE would hide components
+# from their own validators, which is the shortcut this configuration refuses;
+# one that can only DISABLE hides nothing, because each component still resolves
+# through its own validator and simply resolves to `enabled: false`.
+#
+# Rollback changes no checkpoint, no source file, no detector configuration and
+# no existing output.
+full_stack_rollback: false

@@ -1,0 +1,81 @@
+==========================================================================
+PHASE 18 STATUS
+==========================================================================
+
+RUN_STATUS                         = IN_PROGRESS (SAMPLE_MEASUREMENT)
+MATCHES_TOTAL                      = 12
+MATCHES_PROCESSED                  = 0
+MATCHES_PARTIAL                    = 2
+MATCHES_FAILED                     = 0
+MATCHES_NOT_STARTED                = 10
+MATCHES_UNAVAILABLE                = 0
+
+VIDEOS_ACQUIRED                    = 12 / 12
+VIDEOS_VERIFIED                    = 12 / 12
+
+RAW_SHOTS                          = 11301
+TYPED_SHOTS                        = 8706
+FRAME_ALIGNED_IN_PROCESSED_WINDOWS = 108
+
+CONTACT_MATCHES                    = 3  (EXACT 1, WITHIN_WINDOW 2)
+CONTACT_AMBIGUOUS                  = 1
+CONTACT_UNMATCHED                  = 104
+CONTACT_NOT_YET_PROCESSED          = 1234
+
+FEATURE_RECORDS                    = 49
+FEATURE_COMPLETE                   = 14  (all 19)
+FEATURE_PARTIAL                    = 14
+FEATURE_UNAVAILABLE                = 21
+
+SOURCE LABEL COUNTS (whole corpus, annotation-level)
+   CLEAR                           = 606
+   DROP                            = 905
+   SMASH                           = 1354
+   DRIVE                           = 868
+   LIFT                            = 2098
+   NET_SHOT                        = 2875
+   BLOCK                           = 919
+   DEFENCE                         = NOT_ESTABLISHED
+
+TRAINING_CANDIDATES                = 0
+REQUIRES_REVIEW                    = 2595
+BLOCKED                            = 79
+TRAINING_ELIGIBLE                  = 0
+
+TRAINING_EXECUTED                  = NO
+FIT_CALLS                          = 0
+ACTIVE_LABELS                      = ('SHOT_CANDIDATE',)
+
+CHECKPOINTS
+   VALID_PROCESSING                = 14
+   RETRYABLE                       = 0
+   PURGED_NON_MEASUREMENT          = 491 (exit 3221225794, excluded)
+
+FAILURES
+   PIPELINE                        = 0 {}
+   INFRASTRUCTURE                  = 0
+
+ISOLATION
+   PROJECT_CORPUS_ISOLATED         = True
+   PROJECT_FILE_COUNT_UNCHANGED    = True
+
+GOVERNANCE_STATUS (read, not modified)
+   HUMAN_ANNOTATED                 = BLOCKED
+   DEFINITIONS_APPROVED            = BLOCKED
+   DOMAIN_QUESTIONS_RESOLVED       = BLOCKED
+   INTER_RATER_POLICY_APPROVED     = BLOCKED
+   GROUND_TRUTH_APPROVED           = BLOCKED
+   FEATURE_SCHEMA_COMPATIBLE       = PASS
+   FEATURE_VECTOR_IMMUTABLE        = NOT_CHECKED
+   PROVENANCE_COMPLETE             = NOT_CHECKED
+   SPLIT_ISOLATION_VERIFIED        = PASS
+   EVALUATION_POLICY_APPROVED      = BLOCKED
+
+PRODUCTION_SCHEMA                  = stroke_feature_schema/1, 19 features, UNCHANGED
+DETERMINISM_FAILURE                = False
+
+NO LABEL WAS MAPPED. block WAS NOT MAPPED TO DEFENCE.
+NO BFMD VALUE WAS COPIED INTO A PROJECT FEATURE.
+NO SOURCE LABEL BECAME GROUND TRUTH. NO MODEL WAS TRAINED.
+THIS IS A SAMPLE MEASUREMENT. NOTHING IS EXTRAPOLATED.
+==========================================================================

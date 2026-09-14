@@ -1,0 +1,152 @@
+{
+  "layer": "MATCH_ANALYTICS",
+  "before": {
+    "total": 1761,
+    "modules": 32
+  },
+  "after": {
+    "total": 1891,
+    "modules": 33
+  },
+  "new_tests": 130,
+  "new_module": "src/tests/test_match_analytics.py",
+  "failures": 0,
+  "existing_tests_modified": 0,
+  "existing_tests_weakened": 0,
+  "additive_only": true,
+  "per_module": {
+    "test_attribution_ground_truth.py": {
+      "passed": 85,
+      "failed": 0
+    },
+    "test_attribution_independent.py": {
+      "passed": 81,
+      "failed": 0
+    },
+    "test_contact_corpus_provenance.py": {
+      "passed": 41,
+      "failed": 0
+    },
+    "test_contact_detection.py": {
+      "passed": 135,
+      "failed": 0
+    },
+    "test_contact_event_segmentation.py": {
+      "passed": 103,
+      "failed": 0
+    },
+    "test_contact_ground_truth.py": {
+      "passed": 47,
+      "failed": 0
+    },
+    "test_contact_promotion.py": {
+      "passed": 92,
+      "failed": 0
+    },
+    "test_contact_promotion_policy.py": {
+      "passed": 58,
+      "failed": 0
+    },
+    "test_cross_shot_identity.py": {
+      "passed": 52,
+      "failed": 0
+    },
+    "test_detector_validation.py": {
+      "passed": 17,
+      "failed": 0
+    },
+    "test_failure_isolation.py": {
+      "passed": 12,
+      "failed": 0
+    },
+    "test_frame_synchronization.py": {
+      "passed": 7,
+      "failed": 0
+    },
+    "test_identity.py": {
+      "passed": 32,
+      "failed": 0
+    },
+    "test_match_analytics.py": {
+      "passed": 130,
+      "failed": 0
+    },
+    "test_perception_schema.py": {
+      "passed": 16,
+      "failed": 0
+    },
+    "test_player_performance_analytics.py": {
+      "passed": 173,
+      "failed": 0
+    },
+    "test_player_racket_attribution.py": {
+      "passed": 93,
+      "failed": 0
+    },
+    "test_pose_estimator.py": {
+      "passed": 24,
+      "failed": 0
+    },
+    "test_pose_evaluation.py": {
+      "passed": 34,
+      "failed": 0
+    },
+    "test_pose_integration_contract.py": {
+      "passed": 25,
+      "failed": 0
+    },
+    "test_pose_quality_gate.py": {
+      "passed": 51,
+      "failed": 0
+    },
+    "test_racket_association.py": {
+      "passed": 33,
+      "failed": 0
+    },
+    "test_rally_segmentation.py": {
+      "passed": 112,
+      "failed": 0
+    },
+    "test_shot_classification.py": {
+      "passed": 119,
+      "failed": 0
+    },
+    "test_shot_features.py": {
+      "passed": 54,
+      "failed": 0
+    },
+    "test_shuttle_association.py": {
+      "passed": 68,
+      "failed": 0
+    },
+    "test_shuttle_candidate_audit.py": {
+      "passed": 20,
+      "failed": 0
+    },
+    "test_shuttle_improvement.py": {
+      "passed": 25,
+      "failed": 0
+    },
+    "test_shuttle_temporal_filter.py": {
+      "passed": 29,
+      "failed": 0
+    },
+    "test_shuttle_threshold_promotion.py": {
+      "passed": 14,
+      "failed": 0
+    },
+    "test_shuttle_validity.py": {
+      "passed": 69,
+      "failed": 0
+    },
+    "test_small_shuttle_audit.py": {
+      "passed": 27,
+      "failed": 0
+    },
+    "test_unified_pipeline.py": {
+      "passed": 13,
+      "failed": 0
+    }
+  },
+  "note": "no existing test was modified or weakened. The refused-key vocabulary is deliberately defined in the component module rather than in config_validation, because two existing guards scan that file for the very words this layer must forbid."
+}

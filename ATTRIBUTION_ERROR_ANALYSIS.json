@@ -1,0 +1,33 @@
+{
+ "taxonomy_version": "attribution_error_taxonomy/1",
+ "families": [
+  "WRONG_PLAYER",
+  "WRONG_RACKET",
+  "FALSE_RACKET_DETECTION",
+  "RACKET_CONFOUNDER",
+  "MULTIPLE_PLAYERS",
+  "MULTIPLE_RACKETS",
+  "OCCLUSION",
+  "PREDICTED_TRACK",
+  "TRACK_FRAGMENTATION",
+  "STALE_OWNERSHIP",
+  "RECOVERED_PLAYER_POLICY",
+  "POSE_UNAVAILABLE",
+  "SHUTTLE_FALSE_POSITIVE",
+  "CONTACT_EVENT_ERROR",
+  "AMBIGUOUS_EVIDENCE",
+  "UNAVAILABLE_EVIDENCE",
+  "OTHER"
+ ],
+ "items": [],
+ "counts": {},
+ "status": "EMPTY_NO_FROZEN_EVALUATION",
+ "why_empty": "the frozen evaluation was refused, so there are no frozen predictions to classify. The taxonomy and the classifier exist and are exercised by tests; they have no input.",
+ "prior_development_findings": {
+  "note": "carried forward from the contaminated development corpus. These are real failures on real footage and they are NOT evidence about the independent corpus.",
+  "FALSE_RACKET_DETECTION": "a racket detector false positive on a plastic drinks bottle was attributed to the player holding it",
+  "WRONG_PLAYER": "one doubles partner's racket named for the other",
+  "RECOVERED_PLAYER_POLICY": "3 of 5 misses came from allow_recovered_players: false"
+ },
+ "built_at_local_time": "2026-08-27 22:08:54"
+}

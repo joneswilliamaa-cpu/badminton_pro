@@ -1,0 +1,13 @@
+source_label,total_source_annotations,match_count,rally_count,video_count,annotation_file_count,exact_matches,within_window_matches,matched_total,ambiguous_matches,temporal_mismatches_no_event_in_window,nearest_event_not_a_candidate,no_project_coverage_for_frame,matched_complete_19,matched_complete_19_distinct_events,matched_partial,matched_unavailable,provenance_violations,duplicate_collision_rows,audit_eligible_for_review,project_mapping_proposed,project_mapping_approved,human_review_still_required,readiness_state,readiness_threshold
+net_shot,2875,12,850,12,12,164,1255,1419,575,617,209,55,365,363,1054,0,0,133,349,True,False,True,READY_FOR_HUMAN_REVIEW,NOT_DEFINED
+lift,2098,12,824,12,12,48,621,669,402,856,128,43,169,169,500,0,0,43,161,True,False,True,READY_FOR_HUMAN_REVIEW,NOT_DEFINED
+smash,1354,12,716,12,12,42,360,402,289,480,157,26,133,133,269,0,0,349,68,True,False,True,READY_FOR_HUMAN_REVIEW,NOT_DEFINED
+block,919,12,529,12,12,57,422,479,174,196,56,14,143,143,336,0,0,325,0,False,False,True,MAPPING_NOT_APPROVED,NOT_DEFINED
+drop,905,12,477,12,12,27,226,253,204,339,87,22,83,83,170,0,0,75,73,True,False,True,READY_FOR_HUMAN_REVIEW,NOT_DEFINED
+drive,868,12,456,12,12,36,288,324,182,265,74,23,82,78,242,0,0,264,45,True,False,True,READY_FOR_HUMAN_REVIEW,NOT_DEFINED
+serve,833,12,831,12,12,17,116,133,275,286,128,11,20,20,113,0,0,57,0,False,False,True,MAPPING_NOT_APPROVED,NOT_DEFINED
+clear,606,12,328,12,12,11,169,180,57,321,38,10,65,65,115,0,0,26,63,True,False,True,READY_FOR_HUMAN_REVIEW,NOT_DEFINED
+push,510,12,379,12,12,16,182,198,112,149,39,12,59,59,139,0,0,84,0,False,False,True,MAPPING_NOT_APPROVED,NOT_DEFINED
+press,155,12,132,12,12,4,58,62,40,34,18,1,14,14,48,0,0,61,0,False,False,True,MAPPING_NOT_APPROVED,NOT_DEFINED
+net_kill,93,12,92,12,12,5,31,36,23,23,10,1,5,5,31,0,0,16,0,False,False,True,MAPPING_NOT_APPROVED,NOT_DEFINED
+flick_serve,85,12,85,12,12,0,3,3,22,48,11,1,1,1,2,0,0,0,0,False,False,True,MAPPING_NOT_APPROVED,NOT_DEFINED

@@ -1,0 +1,2805 @@
+{
+ "shots_attempted": 167,
+ "shots_with_sufficient_context": 154,
+ "A_status": {
+  "UNAVAILABLE": 167
+ },
+ "A_reasons": {
+  "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE": 167,
+  "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY": 167,
+  "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD": 167
+ },
+ "B_status": {
+  "PARTIAL": 167
+ },
+ "B_reasons": {
+  "COURT_HOMOGRAPHY_IS_NOT_VALID_SO_METRIC_FEATURES_ARE_WITHHELD": 167,
+  "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY": 167,
+  "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD": 167,
+  "NO_ATTRIBUTED_PLAYER_FOR_THIS_EVENT": 167,
+  "NO_RACKET_OBSERVATION_IN_THE_WINDOW": 167,
+  "FEWER_PRE_EVENT_OBSERVATIONS_THAN_THE_POLICY_MINIMUM": 7,
+  "TEMPORAL_COVERAGE_BELOW_THE_POLICY_MINIMUM": 7,
+  "FEWER_POST_EVENT_OBSERVATIONS_THAN_THE_POLICY_MINIMUM": 2,
+  "NO_SHUTTLE_OBSERVATION_IN_THE_WINDOW": 2
+ },
+ "B_measured_feature_counts": {
+  "9": 150,
+  "5": 13,
+  "4": 1,
+  "2": 3
+ },
+ "B_features_measured": {
+  "motion.pre_contact_speed": 150,
+  "motion.pre_contact_direction": 150,
+  "motion.pre_observation_count": 167,
+  "motion.post_contact_speed": 164,
+  "motion.post_contact_direction": 164,
+  "motion.post_observation_count": 167,
+  "motion.direction_change": 150,
+  "motion.curvature_pre": 150,
+  "motion.curvature_post": 163
+ },
+ "B_unavailable": {
+  "court_geometry.distance_to_nearest_baseline": 167,
+  "court_geometry.distance_to_nearest_sideline": 167,
+  "court_geometry.distance_to_net": 167,
+  "court_geometry.event_court_x": 167,
+  "court_geometry.event_court_y": 167,
+  "court_geometry.player_court_x": 167,
+  "court_geometry.player_court_y": 167,
+  "court_geometry.shuttle_court_x": 167,
+  "court_geometry.shuttle_court_y": 167,
+  "player_geometry.bbox_height": 167,
+  "player_geometry.bbox_width": 167,
+  "player_geometry.centre_x": 167,
+  "player_geometry.centre_y": 167,
+  "player_geometry.displacement": 167,
+  "player_geometry.player_to_racket_normalised_distance": 167,
+  "player_geometry.player_to_shuttle_normalised_distance": 167,
+  "player_geometry.pose_body_extent_x": 167,
+  "player_geometry.pose_body_extent_y": 167,
+  "player_geometry.pose_confidence_mean": 167,
+  "player_geometry.pose_coverage": 167,
+  "player_geometry.pose_visible_keypoints": 167,
+  "player_geometry.velocity": 167,
+  "racket_geometry.aspect_ratio": 167,
+  "racket_geometry.bbox_diagonal": 167,
+  "racket_geometry.bbox_height": 167,
+  "racket_geometry.bbox_width": 167,
+  "racket_geometry.centre_x": 167,
+  "racket_geometry.centre_y": 167,
+  "racket_geometry.detection_continuity": 167,
+  "racket_geometry.frame_to_frame_displacement": 167,
+  "racket_geometry.observation_coverage": 167,
+  "racket_geometry.velocity": 167,
+  "shuttle_geometry.approach_direction": 167,
+  "shuttle_geometry.closest_approach_distance": 167,
+  "shuttle_geometry.closest_approach_frame": 167,
+  "shuttle_geometry.departure_direction": 167,
+  "shuttle_geometry.normalised_position_x": 167,
+  "shuttle_geometry.normalised_position_y": 167,
+  "shuttle_geometry.post_displacement_to_racket": 167,
+  "shuttle_geometry.pre_displacement_to_racket": 167,
+  "shuttle_geometry.shuttle_containment": 167,
+  "shuttle_geometry.shuttle_to_racket_box_gap": 167,
+  "shuttle_geometry.shuttle_to_racket_centre_distance": 167,
+  "motion.acceleration_pre": 17,
+  "motion.curvature_pre": 17,
+  "motion.direction_change": 17,
+  "motion.pre_contact_direction": 17,
+  "motion.pre_contact_speed": 17,
+  "motion.speed_change": 17,
+  "motion.speed_ratio": 17,
+  "motion.trajectory_length_pre": 17,
+  "spatial.event_image_x": 13,
+  "spatial.event_image_y": 13,
+  "spatial.frame_space": 13,
+  "temporal.event_timestamp": 7,
+  "motion.acceleration_post": 4,
+  "motion.curvature_post": 4,
+  "motion.post_contact_direction": 3,
+  "motion.post_contact_speed": 3,
+  "motion.trajectory_length_post": 3
+ },
+ "rallies_used": 18,
+ "frames_fed": 4535,
+ "shuttle_frames": 4371,
+ "pose_frames": 4535,
+ "per_shot_sample": [
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16226,
+   "source_label": "push",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16253,
+   "source_label": "smash",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16265,
+   "source_label": "block",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16293,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16314,
+   "source_label": "push",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16355,
+   "source_label": "drive",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16371,
+   "source_label": "push",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16385,
+   "source_label": "press",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16397,
+   "source_label": "block",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16419,
+   "source_label": "lift",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16459,
+   "source_label": "smash",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16472,
+   "source_label": "block",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16495,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16522,
+   "source_label": "lift",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16566,
+   "source_label": "smash",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16584,
+   "source_label": "block",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16609,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16637,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16663,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16692,
+   "source_label": "lift",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16743,
+   "source_label": "smash",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16755,
+   "source_label": "block",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16784,
+   "source_label": "lift",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 16802,
+   "source_label": "net_kill",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 17716,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 17736,
+   "source_label": "press",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 17747,
+   "source_label": "drive",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 19169,
+   "source_label": "flick_serve",
+   "context_sufficient": false,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 5,
+   "B_shuttle_coverage": 0.2941,
+   "B_temporal_coverage": 0.2941
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 19208,
+   "source_label": "clear",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 19260,
+   "source_label": "smash",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 19270,
+   "source_label": "drive",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 19315,
+   "source_label": "lift",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 19339,
+   "source_label": "smash",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20082,
+   "source_label": "serve",
+   "context_sufficient": false,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 4,
+   "B_shuttle_coverage": 0.1176,
+   "B_temporal_coverage": 0.1176
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20099,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20123,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20747,
+   "source_label": "serve",
+   "context_sufficient": false,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 5,
+   "B_shuttle_coverage": 0.4706,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20768,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20792,
+   "source_label": "lift",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20828,
+   "source_label": "drop",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20855,
+   "source_label": "lift",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20880,
+   "source_label": "drop",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20905,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20937,
+   "source_label": "lift",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20972,
+   "source_label": "smash",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 20984,
+   "source_label": "block",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 21007,
+   "source_label": "push",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 21024,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 21048,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 21073,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 21099,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 21125,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 21146,
+   "source_label": "press",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 21820,
+   "source_label": "serve",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 5,
+   "B_shuttle_coverage": 0.5882,
+   "B_temporal_coverage": 0.7647
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 21841,
+   "source_label": "push",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 21876,
+   "source_label": "drop",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 21894,
+   "source_label": "lift",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 21927,
+   "source_label": "drop",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 21946,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 21969,
+   "source_label": "push",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 21983,
+   "source_label": "press",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 21995,
+   "source_label": "block",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 22014,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 22034,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 22057,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 22088,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 22118,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "hit_frame": 22140,
+   "source_label": "push",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 11091,
+   "source_label": "serve",
+   "context_sufficient": false,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 5,
+   "B_shuttle_coverage": 0.4706,
+   "B_temporal_coverage": 0.7647
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 11116,
+   "source_label": "lift",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 11427,
+   "source_label": "serve",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 5,
+   "B_shuttle_coverage": 0.5294,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 11451,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 11470,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 11488,
+   "source_label": "net_kill",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 11860,
+   "source_label": "serve",
+   "context_sufficient": false,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 2,
+   "B_shuttle_coverage": 0.0588,
+   "B_temporal_coverage": 0.0588
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 11883,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 11901,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 11923,
+   "source_label": "lift",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 11952,
+   "source_label": "drop",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 11984,
+   "source_label": "lift",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 12032,
+   "source_label": "smash",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 12046,
+   "source_label": "drive",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 12075,
+   "source_label": "push",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 12099,
+   "source_label": "clear",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 12131,
+   "source_label": "smash",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 12143,
+   "source_label": "drive",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 12171,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 12197,
+   "source_label": "lift",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 12238,
+   "source_label": "drop",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 12256,
+   "source_label": "drive",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 12286,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 12308,
+   "source_label": "smash",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 12328,
+   "source_label": "block",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 12346,
+   "source_label": "drop",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 12369,
+   "source_label": "push",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 12380,
+   "source_label": "drive",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 13131,
+   "source_label": "serve",
+   "context_sufficient": false,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 5,
+   "B_shuttle_coverage": 0.4118,
+   "B_temporal_coverage": 0.7059
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 13151,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 13173,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 13198,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 13221,
+   "source_label": "push",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 13254,
+   "source_label": "drive",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 13275,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 13298,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 13323,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 13348,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 13364,
+   "source_label": "push",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 13872,
+   "source_label": "serve",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 5,
+   "B_shuttle_coverage": 0.5882,
+   "B_temporal_coverage": 0.7059
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 13896,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 13921,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 13947,
+   "source_label": "lift",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "hit_frame": 14461,
+   "source_label": "serve",
+   "context_sufficient": false,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 5,
+   "B_shuttle_coverage": 0.2353,
+   "B_temporal_coverage": 0.2353
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 10467,
+   "source_label": "serve",
+   "context_sufficient": false,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 5,
+   "B_shuttle_coverage": 0.1765,
+   "B_temporal_coverage": 0.1765
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 10491,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 10514,
+   "source_label": "lift",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 10546,
+   "source_label": "smash",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 11415,
+   "source_label": "serve",
+   "context_sufficient": false,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 5,
+   "B_shuttle_coverage": 0.1765,
+   "B_temporal_coverage": 0.1765
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 11437,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 11460,
+   "source_label": "lift",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 11506,
+   "source_label": "drive",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 11979,
+   "source_label": "serve",
+   "context_sufficient": false,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 5,
+   "B_shuttle_coverage": 0.4706,
+   "B_temporal_coverage": 0.7647
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 12002,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 12028,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 12054,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 12071,
+   "source_label": "push",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 12098,
+   "source_label": "block",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 12119,
+   "source_label": "drive",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 12143,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 12172,
+   "source_label": "lift",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 12211,
+   "source_label": "clear",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 12855,
+   "source_label": "net_shot",
+   "context_sufficient": false,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 2,
+   "B_shuttle_coverage": 0.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 12878,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 5,
+   "B_shuttle_coverage": 0.5882,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 12900,
+   "source_label": "lift",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 12939,
+   "source_label": "smash",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 12956,
+   "source_label": "block",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 12981,
+   "source_label": "lift",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 13018,
+   "source_label": "smash",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 13036,
+   "source_label": "drive",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 13060,
+   "source_label": "press",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 13071,
+   "source_label": "drive",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 13083,
+   "source_label": "drive",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 13101,
+   "source_label": "drive",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 13127,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 13151,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 13175,
+   "source_label": "lift",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 13758,
+   "source_label": "serve",
+   "context_sufficient": false,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 2,
+   "B_shuttle_coverage": 0.0,
+   "B_temporal_coverage": 0.0588
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 13784,
+   "source_label": "net_shot",
+   "context_sufficient": false,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 5,
+   "B_shuttle_coverage": 0.4118,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 13809,
+   "source_label": "lift",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 13846,
+   "source_label": "drop",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 13870,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 13898,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 13923,
+   "source_label": "lift",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 13962,
+   "source_label": "smash",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 13976,
+   "source_label": "block",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 14002,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 14024,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 14052,
+   "source_label": "lift",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 14095,
+   "source_label": "drop",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 14124,
+   "source_label": "lift",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 14165,
+   "source_label": "drive",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 14182,
+   "source_label": "block",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 14208,
+   "source_label": "net_shot",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 14236,
+   "source_label": "lift",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 14272,
+   "source_label": "smash",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 14285,
+   "source_label": "block",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 14320,
+   "source_label": "lift",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "hit_frame": 14333,
+   "source_label": "press",
+   "context_sufficient": true,
+   "A_status": "UNAVAILABLE",
+   "A_reasons": [
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD"
+   ],
+   "B_status": "PARTIAL",
+   "B_measured": 9,
+   "B_shuttle_coverage": 1.0,
+   "B_temporal_coverage": 1.0
+  }
+ ],
+ "per_shot_total": 167,
+ "sample_matches": [
+  "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+  "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+  "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF"
+ ],
+ "probe_policy": {
+  "enabled": true,
+  "mode": "experimental",
+  "action": "observe",
+  "policy_version": "shot_feature_extraction/1",
+  "pre_window_seconds": 0.25,
+  "post_window_seconds": 0.25,
+  "min_pre_observations": 2,
+  "min_post_observations": 2,
+  "min_temporal_coverage": 0.5,
+  "default_fps": 30.0,
+  "max_retained_frames": 240,
+  "max_active_events": 8,
+  "emit_metric_when_court_valid": true,
+  "require_attribution_for_player_features": true
+ }
+}

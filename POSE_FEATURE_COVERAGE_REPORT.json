@@ -1,0 +1,111 @@
+{
+ "generated_at": "2026-09-11T09:58:58.533927+00:00",
+ "states": [
+  "AVAILABLE",
+  "PARTIAL",
+  "UNAVAILABLE",
+  "NOT_VALIDATED",
+  "NOT_APPLICABLE"
+ ],
+ "no_zero_fallback": "An unavailable quantity is reported with its state, never with 0. Zero is a measurement that happens to be small; UNAVAILABLE is the absence of one, and a reader who cannot tell them apart will average them together.",
+ "rows": [
+  {
+   "TARGET_STROKE": "SMASH",
+   "POSE_FEATURES_AVAILABLE": "AVAILABLE",
+   "TEMPORAL_FEATURES_AVAILABLE": "AVAILABLE",
+   "CONTACT_ALIGNMENT_AVAILABLE": "AVAILABLE",
+   "PLAYER_ALIGNMENT_AVAILABLE": "AVAILABLE",
+   "CURRENT_LABEL_SOURCE": "NONE",
+   "GROUND_TRUTH_AVAILABLE": "UNAVAILABLE",
+   "definition_approval_status": "PENDING",
+   "pose_backed_events_for_this_stroke": "NOT_VALIDATED"
+  },
+  {
+   "TARGET_STROKE": "CLEAR",
+   "POSE_FEATURES_AVAILABLE": "AVAILABLE",
+   "TEMPORAL_FEATURES_AVAILABLE": "AVAILABLE",
+   "CONTACT_ALIGNMENT_AVAILABLE": "AVAILABLE",
+   "PLAYER_ALIGNMENT_AVAILABLE": "AVAILABLE",
+   "CURRENT_LABEL_SOURCE": "NONE",
+   "GROUND_TRUTH_AVAILABLE": "UNAVAILABLE",
+   "definition_approval_status": "PENDING",
+   "pose_backed_events_for_this_stroke": "NOT_VALIDATED"
+  },
+  {
+   "TARGET_STROKE": "DROP",
+   "POSE_FEATURES_AVAILABLE": "AVAILABLE",
+   "TEMPORAL_FEATURES_AVAILABLE": "AVAILABLE",
+   "CONTACT_ALIGNMENT_AVAILABLE": "AVAILABLE",
+   "PLAYER_ALIGNMENT_AVAILABLE": "AVAILABLE",
+   "CURRENT_LABEL_SOURCE": "NONE",
+   "GROUND_TRUTH_AVAILABLE": "UNAVAILABLE",
+   "definition_approval_status": "PENDING",
+   "pose_backed_events_for_this_stroke": "NOT_VALIDATED"
+  },
+  {
+   "TARGET_STROKE": "DRIVE",
+   "POSE_FEATURES_AVAILABLE": "AVAILABLE",
+   "TEMPORAL_FEATURES_AVAILABLE": "AVAILABLE",
+   "CONTACT_ALIGNMENT_AVAILABLE": "AVAILABLE",
+   "PLAYER_ALIGNMENT_AVAILABLE": "AVAILABLE",
+   "CURRENT_LABEL_SOURCE": "NONE",
+   "GROUND_TRUTH_AVAILABLE": "UNAVAILABLE",
+   "definition_approval_status": "PENDING",
+   "pose_backed_events_for_this_stroke": "NOT_VALIDATED"
+  },
+  {
+   "TARGET_STROKE": "LIFT",
+   "POSE_FEATURES_AVAILABLE": "AVAILABLE",
+   "TEMPORAL_FEATURES_AVAILABLE": "AVAILABLE",
+   "CONTACT_ALIGNMENT_AVAILABLE": "AVAILABLE",
+   "PLAYER_ALIGNMENT_AVAILABLE": "AVAILABLE",
+   "CURRENT_LABEL_SOURCE": "NONE",
+   "GROUND_TRUTH_AVAILABLE": "UNAVAILABLE",
+   "definition_approval_status": "PENDING",
+   "pose_backed_events_for_this_stroke": "NOT_VALIDATED"
+  },
+  {
+   "TARGET_STROKE": "NET_SHOT",
+   "POSE_FEATURES_AVAILABLE": "AVAILABLE",
+   "TEMPORAL_FEATURES_AVAILABLE": "AVAILABLE",
+   "CONTACT_ALIGNMENT_AVAILABLE": "AVAILABLE",
+   "PLAYER_ALIGNMENT_AVAILABLE": "AVAILABLE",
+   "CURRENT_LABEL_SOURCE": "NONE",
+   "GROUND_TRUTH_AVAILABLE": "UNAVAILABLE",
+   "definition_approval_status": "PENDING",
+   "pose_backed_events_for_this_stroke": "NOT_VALIDATED"
+  },
+  {
+   "TARGET_STROKE": "DEFENCE",
+   "POSE_FEATURES_AVAILABLE": "AVAILABLE",
+   "TEMPORAL_FEATURES_AVAILABLE": "AVAILABLE",
+   "CONTACT_ALIGNMENT_AVAILABLE": "AVAILABLE",
+   "PLAYER_ALIGNMENT_AVAILABLE": "AVAILABLE",
+   "CURRENT_LABEL_SOURCE": "NONE",
+   "GROUND_TRUTH_AVAILABLE": "UNAVAILABLE",
+   "definition_approval_status": "PENDING",
+   "pose_backed_events_for_this_stroke": "NOT_VALIDATED"
+  }
+ ],
+ "rows_are_identical_because": "Pose availability is a property of the footage and of the contact event, not of the stroke. No event carries a stroke label, so nothing can be reported per stroke yet, and a varied-looking table would imply a measurement nobody made.",
+ "evidence": {
+  "canonical_contact_events": 48,
+  "events_with_an_attributed_player": 7,
+  "events_with_usable_pose_at_contact": 7,
+  "events_with_a_full_window": 7,
+  "window_half_width": 5,
+  "binding_constraint": "ATTRIBUTION: every attributed event has a usable pose, so the limit on pose-backed events is how many events get an attributed player at all"
+ },
+ "current_label_source_note": "NONE is the literal state. The classifier is untrained, the corpus classes are refused as labels, and no human annotation exists.",
+ "label_mapping_state": "NO_AUTHORITATIVE_MAPPING",
+ "targets_with_no_corpus_counterpart": [
+  "CLEAR",
+  "DROP",
+  "DRIVE",
+  "DEFENCE"
+ ],
+ "readiness": {
+  "POSE_MODEL_READY": true,
+  "STROKE_CLASSIFIER_TRAINING_READY": false
+ }
+}

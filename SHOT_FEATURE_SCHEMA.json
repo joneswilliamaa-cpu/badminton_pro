@@ -1,0 +1,201 @@
+{
+ "schema_version": "shot_features/1",
+ "policy_version": "shot_feature_extraction/1",
+ "output_key": "system.shot_features",
+ "additive": "the key is present ONLY when the layer is enabled. A disabled run is field-for-field identical to one made before this layer existed.",
+ "feature_status": {
+  "values": [
+   "AVAILABLE",
+   "PARTIAL",
+   "UNAVAILABLE"
+  ],
+  "AVAILABLE": "every feature in every family was measured AND no window shortfall was recorded",
+  "PARTIAL": "something was measured and something was not",
+  "UNAVAILABLE": "nothing could be measured safely. NOT 'hidden behind a confidence threshold' - there is no confidence threshold."
+ },
+ "value_states": {
+  "values": [
+   "MEASURED",
+   "MISSING",
+   "UNAVAILABLE",
+   "AMBIGUOUS",
+   "NOT_VALIDATED"
+  ],
+  "MEASURED": "the value was computed from observations",
+  "MISSING": "the observation was never made",
+  "UNAVAILABLE": "the input exists but its own status forbids using it",
+  "AMBIGUOUS": "the evidence was weighed and did not settle",
+  "NOT_VALIDATED": "computable, and its meaning is unproven",
+  "why_not_null": "collapsing these into null would make a consumer unable to tell 'we did not look' from 'we looked and it does not hold'"
+ },
+ "feature_cell": {
+  "value": "a finite number, or null when state is not MEASURED",
+  "unit": "one of the published units, or an explicit null",
+  "state": "one of value_states",
+  "note": "optional prose",
+  "metric_value": "OPTIONAL and ADDITIVE. Present only with a validated homography. It never replaces `value`.",
+  "metric_unit": "the unit of metric_value"
+ },
+ "units": [
+  "pixels",
+  "pixels_per_second",
+  "pixels_per_second_squared",
+  "degrees",
+  "frames",
+  "seconds",
+  "meters",
+  "meters_per_second",
+  "ratio",
+  "count",
+  "hertz",
+  null
+ ],
+ "families": [
+  "temporal",
+  "spatial",
+  "motion",
+  "racket_geometry",
+  "shuttle_geometry",
+  "player_geometry",
+  "court_geometry"
+ ],
+ "eligibility_states": [
+  "CONTACT_UNAVAILABLE",
+  "CONTACT_EVENT_AMBIGUOUS",
+  "CONTACT_EVENT_CANDIDATE",
+  "ATTRIBUTION_UNAVAILABLE",
+  "ATTRIBUTION_AMBIGUOUS",
+  "ATTRIBUTION_NOT_VALIDATED",
+  "POSE_LOW",
+  "POSE_UNAVAILABLE",
+  "COURT_INVALID",
+  "COURT_VALID",
+  "SHUTTLE_UNAVAILABLE",
+  "RACKET_UNAVAILABLE"
+ ],
+ "contact_evidence_status": {
+  "values": [
+   "MEASURED",
+   "AMBIGUOUS",
+   "UNAVAILABLE",
+   "NOT_VALIDATED"
+  ],
+  "MEASURED": "the DISTANCE was measured. Not the contact.",
+  "why_no_confirmed_value": "the repository has a documented racket-head false positive that produces a shuttle-to-racket gap of exactly zero, indistinguishable from a real strike. No value here may be promoted into a contact claim, and there is no code path that adds a `confirmed_contact` key."
+ },
+ "restricted_features": {
+  "left_arm_velocity": "NOT_RELIABLE_LEFT_RIGHT",
+  "right_arm_velocity": "NOT_RELIABLE_LEFT_RIGHT",
+  "left_wrist_trajectory": "NOT_RELIABLE_LEFT_RIGHT",
+  "right_wrist_trajectory": "NOT_RELIABLE_LEFT_RIGHT",
+  "racket_hand": "NOT_RELIABLE_LEFT_RIGHT",
+  "handedness": "NOT_RELIABLE_LEFT_RIGHT",
+  "stroke_side": "NOT_RELIABLE_LEFT_RIGHT"
+ },
+ "restriction_reason": "the corpus has documented whole-person mirroring at roughly 13%, and the pose quality gate permits no upper-limb feature at any level. These are named in the record so no consumer can accidentally treat left/right as stable, and they are never computed.",
+ "forbidden_shot_labels": [
+  "CLEAR",
+  "DROP",
+  "SMASH",
+  "DRIVE",
+  "LIFT",
+  "NET_SHOT",
+  "FOREHAND",
+  "BACKHAND",
+  "SERVE"
+ ],
+ "forbidden_keys": [
+  "confirmed_contact",
+  "shot_type",
+  "shot_label",
+  "predicted_shot",
+  "stroke_type",
+  "racket_hand",
+  "is_forehand",
+  "is_backhand",
+  "hitter"
+ ],
+ "reason_codes": [
+  "SHOT_FEATURE_EXTRACTION_DISABLED",
+  "SHOT_FEATURE_EXTRACTION_POLICY_NOT_MEASURED",
+  "SHOT_FEATURE_EXTRACTION_COMPONENT_FAILED",
+  "NO_CONTACT_EVENT_CANDIDATE_TO_EXTRACT_FROM",
+  "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE",
+  "CONTACT_EVENT_RECORD_IS_MALFORMED",
+  "NO_SHUTTLE_OBSERVATION_IN_THE_WINDOW",
+  "NO_RACKET_OBSERVATION_IN_THE_WINDOW",
+  "NO_ATTRIBUTED_PLAYER_FOR_THIS_EVENT",
+  "ATTRIBUTION_IS_AMBIGUOUS_SO_PLAYER_FEATURES_ARE_WITHHELD",
+  "POSE_QUALITY_BELOW_THE_GATE_SO_POSE_FEATURES_ARE_WITHHELD",
+  "COURT_HOMOGRAPHY_IS_NOT_VALID_SO_METRIC_FEATURES_ARE_WITHHELD",
+  "FEWER_PRE_EVENT_OBSERVATIONS_THAN_THE_POLICY_MINIMUM",
+  "FEWER_POST_EVENT_OBSERVATIONS_THAN_THE_POLICY_MINIMUM",
+  "TEMPORAL_COVERAGE_BELOW_THE_POLICY_MINIMUM",
+  "NO_FEATURE_COULD_BE_MEASURED_SAFELY",
+  "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD",
+  "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+  "AN_INPUT_OBSERVATION_WAS_NOT_FINITE_AND_WAS_DISCARDED"
+ ],
+ "example_disabled_record": {
+  "schema_version": "shot_features/1",
+  "policy_version": "shot_feature_extraction/1",
+  "event_id": null,
+  "feature_status": "UNAVAILABLE",
+  "feature_provenance": {
+   "contact_event": "MISSING",
+   "attribution": "MISSING",
+   "court": "MISSING",
+   "pose": "MISSING",
+   "racket": "MISSING",
+   "shuttle": "MISSING"
+  },
+  "temporal": {},
+  "spatial": {},
+  "motion": {},
+  "racket_geometry": {},
+  "shuttle_geometry": {},
+  "player_geometry": {},
+  "court_geometry": {},
+  "quality": {
+   "contact_event_status": "MISSING",
+   "attribution_status": "MISSING",
+   "pose_status": "MISSING",
+   "court_status": "MISSING",
+   "shuttle_observation_coverage": null,
+   "racket_observation_coverage": null,
+   "temporal_observation_coverage": null,
+   "feature_completeness_ratio": 0.0,
+   "ambiguous_feature_count": 0,
+   "unavailable_feature_count": 0,
+   "not_a_confidence_score": "every value in this block is a coverage or a count. None of them is calibrated and none of them is a confidence."
+  },
+  "restricted_features": {
+   "left_arm_velocity": "NOT_RELIABLE_LEFT_RIGHT",
+   "right_arm_velocity": "NOT_RELIABLE_LEFT_RIGHT",
+   "left_wrist_trajectory": "NOT_RELIABLE_LEFT_RIGHT",
+   "right_wrist_trajectory": "NOT_RELIABLE_LEFT_RIGHT",
+   "racket_hand": "NOT_RELIABLE_LEFT_RIGHT",
+   "handedness": "NOT_RELIABLE_LEFT_RIGHT",
+   "stroke_side": "NOT_RELIABLE_LEFT_RIGHT"
+  },
+  "unavailable_features": [],
+  "ambiguities": [],
+  "reason_codes": [
+   "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY",
+   "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD",
+   "SHOT_FEATURE_EXTRACTION_DISABLED"
+  ]
+ },
+ "provenance_fields": [
+  "contact_event",
+  "attribution",
+  "court",
+  "pose",
+  "racket",
+  "shuttle",
+  "source_frame_range",
+  "source_event_id",
+  "source_track_id",
+  "observed_frames"
+ ]
+}

@@ -1,0 +1,38 @@
+{
+  "budget": 1,
+  "access_count": 0,
+  "opened": 0,
+  "remaining": 1,
+  "opened_bool": false,
+  "preconditions": {
+    "ground_truth_complete": false,
+    "reviewers_complete": false,
+    "agreement_complete": false,
+    "adjudication_complete": false,
+    "provenance_clean": false,
+    "split_valid": false,
+    "policy_approved": false,
+    "policy_locked": false,
+    "model_locked": true,
+    "config_locked": false,
+    "checkpoints_unchanged": true,
+    "independent_sessions": false
+  },
+  "failed_preconditions": [
+    "ground_truth_complete",
+    "reviewers_complete",
+    "agreement_complete",
+    "adjudication_complete",
+    "provenance_clean",
+    "split_valid",
+    "policy_approved",
+    "policy_locked",
+    "config_locked",
+    "independent_sessions"
+  ],
+  "verdict": "REFUSED",
+  "refusals": 1,
+  "refusal_costs_nothing": "a refused attempt does not consume the budget. If it did, the guard would punish the correct behaviour of checking before opening.",
+  "no_bypass": "there is no --force, --override or --rerun. A flag that opens the frozen set against the preconditions would make the preconditions decorative.",
+  "single_use": "the frozen set may be opened exactly once. A second look would let the result influence what is measured, which is the whole thing it exists to prevent."
+}

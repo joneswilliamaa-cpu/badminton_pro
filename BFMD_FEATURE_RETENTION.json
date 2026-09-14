@@ -1,0 +1,148 @@
+{
+ "service_version": "bfmd_freeze_audit/1",
+ "FEATURE_RECORD": 42,
+ "FEATURE_COMPLETE": 11,
+ "FEATURE_PARTIAL": 20,
+ "FEATURE_UNAVAILABLE": 11,
+ "feature_status_counts": {
+  "PARTIAL": 20,
+  "UNAVAILABLE": 11,
+  "AVAILABLE": 11
+ },
+ "per_feature_measured": {
+  "motion.pre_contact_speed": 31,
+  "motion.pre_contact_direction": 31,
+  "motion.pre_observation_count": 31,
+  "motion.post_contact_speed": 31,
+  "motion.post_contact_direction": 31,
+  "motion.post_observation_count": 31,
+  "motion.direction_change": 31,
+  "motion.curvature_pre": 31,
+  "motion.curvature_post": 31,
+  "court_geometry.shuttle_court_x": 31,
+  "court_geometry.shuttle_court_y": 31,
+  "court_geometry.distance_to_net": 31,
+  "shuttle_geometry.approach_direction": 31,
+  "shuttle_geometry.departure_direction": 31,
+  "court_geometry.player_court_x": 11,
+  "court_geometry.player_court_y": 11,
+  "player_geometry.pose_body_extent_x": 11,
+  "player_geometry.pose_body_extent_y": 11,
+  "player_geometry.pose_coverage": 11
+ },
+ "withholding_reasons": {
+  "ATTRIBUTION_UNCERTAIN": 31,
+  "CONTACT_UNCERTAIN": 42
+ },
+ "schema_version": "stroke_feature_schema/1",
+ "schema_width": 19,
+ "schema_names": [
+  "motion.pre_contact_speed",
+  "motion.pre_contact_direction",
+  "motion.pre_observation_count",
+  "motion.post_contact_speed",
+  "motion.post_contact_direction",
+  "motion.post_observation_count",
+  "motion.direction_change",
+  "motion.curvature_pre",
+  "motion.curvature_post",
+  "court_geometry.shuttle_court_x",
+  "court_geometry.shuttle_court_y",
+  "court_geometry.player_court_x",
+  "court_geometry.player_court_y",
+  "court_geometry.distance_to_net",
+  "player_geometry.pose_body_extent_x",
+  "player_geometry.pose_body_extent_y",
+  "player_geometry.pose_coverage",
+  "shuttle_geometry.approach_direction",
+  "shuttle_geometry.departure_direction"
+ ],
+ "complete_vectors_verified": [
+  {
+   "event_id": "ce_c517a7f20c8f0c91",
+   "feature_count": 19,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "schema_matches": true,
+   "feature_fingerprint": "a3f1510fb50d9760"
+  },
+  {
+   "event_id": "ce_6128cda4346c2293",
+   "feature_count": 19,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "schema_matches": true,
+   "feature_fingerprint": "dd67bacb1a73bd0b"
+  },
+  {
+   "event_id": "ce_4e4b71aa6cda5381",
+   "feature_count": 19,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "schema_matches": true,
+   "feature_fingerprint": "d89eae1927e96e54"
+  },
+  {
+   "event_id": "ce_dbaf71c0ea530fd6",
+   "feature_count": 19,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "schema_matches": true,
+   "feature_fingerprint": "90c6b3f9636436b2"
+  },
+  {
+   "event_id": "ce_07fa94ff01fe7956",
+   "feature_count": 19,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "schema_matches": true,
+   "feature_fingerprint": "320ef8c34b63cede"
+  },
+  {
+   "event_id": "ce_c5962233047d7038",
+   "feature_count": 19,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "schema_matches": true,
+   "feature_fingerprint": "9f8de736cde1eb56"
+  },
+  {
+   "event_id": "ce_3c767890f5806b1e",
+   "feature_count": 19,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "schema_matches": true,
+   "feature_fingerprint": "924c4d8b13e99dc8"
+  },
+  {
+   "event_id": "ce_d305141b29d01629",
+   "feature_count": 19,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "schema_matches": true,
+   "feature_fingerprint": "14b3971ce32acd9d"
+  },
+  {
+   "event_id": "ce_38c5fcd06a46a0c8",
+   "feature_count": 19,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "schema_matches": true,
+   "feature_fingerprint": "518c96bfb6ce1067"
+  },
+  {
+   "event_id": "ce_eef2707f49cd6479",
+   "feature_count": 19,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "schema_matches": true,
+   "feature_fingerprint": "02a7cfa8537b044b"
+  },
+  {
+   "event_id": "ce_4e479668f4eb4592",
+   "feature_count": 19,
+   "feature_schema_version": "stroke_feature_schema/1",
+   "schema_matches": true,
+   "feature_fingerprint": "53da4ab4aee6ce3d"
+  }
+ ],
+ "all_complete_use_the_production_schema": true,
+ "missing_is_never_zero": "A feature the layer did not measure is absent from the vector. It is never present holding 0, because a zero is a measurement and an absence is not.",
+ "pose_schema_kept_separate": {
+  "pose_feature_schema_version": "pose_feature_schema/1",
+  "combined_experimental_version": "experimental_stroke_pose_representation/1",
+  "concatenated_into_production_vector": false,
+  "why": "The production vector is a versioned artefact cited by name. Pose features carry their own version, and silently widening the production one would make every prior citation ambiguous."
+ },
+ "generated_at": "2026-09-12T01:49:26.609316+00:00"
+}

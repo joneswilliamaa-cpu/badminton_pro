@@ -1,0 +1,254 @@
+{
+  "taxonomy_version": "shot_taxonomy/1",
+  "generated_by": "hand-authored, reviewed as part of the SHOT_CLASSIFICATION layer",
+  "purpose": "Declare the label space a future shot classifier may occupy, and separate it from the label set this build is permitted to emit today.",
+
+  "the_distinction_this_file_exists_to_hold": [
+    "A taxonomy is a VOCABULARY. An active label set is a PERMISSION.",
+    "This file contains badminton shot names. Their presence here is not authority to emit them.",
+    "A label may only move to ACTIVE when independent ground truth exists for that label, at the granularity the classifier actually operates on, and an authority has approved the activation. Neither condition is met for any badminton shot name in this build."
+  ],
+
+  "active_label_set": {
+    "label_set_version": "shot_active_labels/1",
+    "locked": true,
+    "labels": ["SHOT_CANDIDATE"],
+    "label_count": 1,
+    "why_only_one": "SHOT_CANDIDATE is the only label whose truth condition this build can state without asserting something unmeasured. It means: an event record reached the classifier and satisfied the feature contract. It does NOT mean a shot occurred, that a contact was real, or that any player struck anything.",
+    "why_no_descriptive_trajectory_classes_are_active": "The brief permits higher-level descriptive categories whose definitions can be objectively measured. Objectively measurable is not the same as objectively defined: DEPARTURE_UPWARD is computable from a departure bearing, but the boundary that separates it from DEPARTURE_LEVEL is a choice nobody has made. Activating such a class would require inventing that boundary, and a classifier evaluated against a boundary it also uses to label is evaluated against itself. They are declared INACTIVE below with the decision each one needs.",
+    "top_1_is_trivial": "With one active label, top-1 accuracy is not a meaningful metric and this build does not report one. It is recorded as NOT_MEASURED rather than 1.0.",
+    "approval": {
+      "approved_by": null,
+      "approval_status": "NOT_APPROVED",
+      "note": "The single-label set is the SAFE DEFAULT and needs no approval to remain in force. Approval is required to ADD a label, never to keep this one."
+    }
+  },
+
+  "levels": {
+    "level_0": {
+      "description": "The decision to make no decision. Always reachable, never an error.",
+      "labels": ["NO_SHOT_DECISION"]
+    },
+    "level_1": {
+      "description": "Presence-of-something classes. These describe the RECORD, not the physical shot.",
+      "labels": ["UNKNOWN_TRAJECTORY_CLASS", "SHOT_CANDIDATE"]
+    },
+    "level_2": {
+      "description": "Descriptive trajectory categories. Measurable in principle from shot_features geometry; not defined by any authority in this repository.",
+      "labels": ["DEFENSIVE", "OFFENSIVE", "OVERHEAD", "UNDERHAND", "NET_AREA"]
+    },
+    "level_3": {
+      "description": "Badminton shot names. Declared so a future corpus has somewhere to attach. NONE is active and none may be emitted by this build.",
+      "labels": ["CLEAR", "DROP", "SMASH", "DRIVE", "LIFT", "NET_SHOT", "SERVE", "DEFENCE"]
+    },
+    "level_4": {
+      "description": "Side-dependent qualifiers. Structurally BLOCKED, not merely inactive - see blocked_axes.",
+      "labels": ["FOREHAND", "BACKHAND"]
+    }
+  },
+
+  "labels": {
+    "NO_SHOT_DECISION": {
+      "level": 0,
+      "parent": null,
+      "status": "ACTIVE_INTERNAL",
+      "definition": "The classifier declined to decide. Emitted as a decision value, never as a candidate label.",
+      "measurable_definition": "The record's status is UNAVAILABLE, MISSING_FEATURES, AMBIGUOUS or REJECTED.",
+      "ground_truth_required": false,
+      "activation_requirements": []
+    },
+    "UNKNOWN_TRAJECTORY_CLASS": {
+      "level": 1,
+      "parent": null,
+      "status": "INACTIVE",
+      "definition": "An event whose geometry was measured but which belongs to no defined class.",
+      "measurable_definition": null,
+      "ground_truth_required": false,
+      "activation_requirements": [
+        "At least one level-2 or level-3 label must be ACTIVE first. A residual class with nothing to be residual to would be the only outcome, making it identical to SHOT_CANDIDATE under a different name."
+      ]
+    },
+    "SHOT_CANDIDATE": {
+      "level": 1,
+      "parent": null,
+      "status": "ACTIVE",
+      "definition": "An event record satisfied the feature contract and is a candidate for future classification.",
+      "measurable_definition": "feature_contract_status == SATISFIED and the required feature policy's mandatory features are all in state MEASURED.",
+      "asserts": [
+        "a record arrived",
+        "the declared mandatory features were measured"
+      ],
+      "does_not_assert": [
+        "a shot occurred",
+        "a contact occurred",
+        "a specific player struck the shuttle",
+        "the trajectory belongs to any shot class"
+      ],
+      "ground_truth_required": false,
+      "why_no_ground_truth_is_required": "The claim is about the RECORD, not about the world. It is verifiable by re-reading the record, which is why it can be active while every world-claim below cannot.",
+      "activation_requirements": []
+    },
+
+    "DEFENSIVE": {
+      "level": 2, "parent": null, "status": "INACTIVE",
+      "definition": "A shot played from a defensive posture or position.",
+      "measurable_definition": null,
+      "ground_truth_required": true,
+      "activation_requirements": [
+        "An authority must define the boundary in measurable terms (court position, incoming shuttle speed, or body posture), because 'defensive' is a tactical reading, not a geometric fact.",
+        "Independent ground truth labelled under that definition."
+      ]
+    },
+    "OFFENSIVE": {
+      "level": 2, "parent": null, "status": "INACTIVE",
+      "definition": "A shot played to apply pressure.",
+      "measurable_definition": null,
+      "ground_truth_required": true,
+      "activation_requirements": ["Same as DEFENSIVE; the pair must be defined together or they will overlap."]
+    },
+    "OVERHEAD": {
+      "level": 2, "parent": null, "status": "INACTIVE",
+      "definition": "Contact made above the head.",
+      "measurable_definition": "Contact point height relative to the hitter's head keypoint.",
+      "ground_truth_required": true,
+      "activation_requirements": [
+        "A VALIDATED contact point. The contact layer is DO_NOT_SHIP_ENABLED with accuracy NOT_MEASURED, so the height would be measured at a point that may not be a contact.",
+        "A pose head keypoint at the contact frame passing the pose quality gate.",
+        "Independent ground truth."
+      ],
+      "closest_to_activatable": true,
+      "note": "This is the nearest thing to an objectively measurable class in the taxonomy, and it still needs a validated contact frame to measure at. That is the honest distance between 'computable' and 'true'."
+    },
+    "UNDERHAND": {
+      "level": 2, "parent": null, "status": "INACTIVE",
+      "definition": "Contact made below the waist.",
+      "measurable_definition": "Contact point height relative to the hitter's hip keypoints.",
+      "ground_truth_required": true,
+      "activation_requirements": ["Same as OVERHEAD."]
+    },
+    "NET_AREA": {
+      "level": 2, "parent": null, "status": "INACTIVE",
+      "definition": "A shot played close to the net.",
+      "measurable_definition": "distance_to_net below a declared threshold, in court metres.",
+      "ground_truth_required": true,
+      "activation_requirements": [
+        "A validated homography at the event frame; court_geometry is unavailable without one.",
+        "A declared distance threshold from an authority. No such threshold exists and this build will not invent one.",
+        "Independent ground truth."
+      ]
+    },
+
+    "CLEAR": {
+      "level": 3, "parent": null, "status": "INACTIVE",
+      "definition": "A shot hit deep to the opponent's rear court.",
+      "measurable_definition": null,
+      "ground_truth_required": true,
+      "corpus_evidence": "clip-level labels exist for this class - see SHOT_DATASET_AUDIT.md",
+      "activation_requirements": [
+        "Event-level ground truth. The available labels are per CLIP, and attaching a clip label to an event requires trusting the contact layer to have found the right event, which is unvalidated.",
+        "At least two independent human reviewers with measured agreement.",
+        "A session-disjoint split with adequate per-class sample size."
+      ]
+    },
+    "DROP": {
+      "level": 3, "parent": null, "status": "INACTIVE",
+      "definition": "A shot hit softly to fall just over the net.",
+      "measurable_definition": null,
+      "ground_truth_required": true,
+      "corpus_evidence": "10 clips total across both sides, 9 of which are unregistered due to a filename defect",
+      "activation_requirements": ["As CLEAR, plus a sample size that does not currently exist."]
+    },
+    "SMASH": {
+      "level": 3, "parent": null, "status": "INACTIVE",
+      "definition": "A steeply downward power shot.",
+      "measurable_definition": null,
+      "ground_truth_required": true,
+      "corpus_evidence": "16 clips, 15 of which are unregistered due to a filename defect",
+      "activation_requirements": ["As CLEAR, plus a sample size that does not currently exist."]
+    },
+    "DRIVE": {
+      "level": 3, "parent": null, "status": "INACTIVE",
+      "definition": "A flat shot travelling roughly parallel to the ground.",
+      "measurable_definition": null,
+      "ground_truth_required": true,
+      "corpus_evidence": "clip-level labels exist for this class",
+      "activation_requirements": ["As CLEAR."]
+    },
+    "LIFT": {
+      "level": 3, "parent": null, "status": "INACTIVE",
+      "definition": "An upward shot from the forecourt to the opponent's rear court.",
+      "measurable_definition": null,
+      "ground_truth_required": true,
+      "corpus_evidence": "clip-level labels exist for this class",
+      "activation_requirements": ["As CLEAR."]
+    },
+    "NET_SHOT": {
+      "level": 3, "parent": null, "status": "INACTIVE",
+      "definition": "A shot played from near the net to fall close to the net.",
+      "measurable_definition": null,
+      "ground_truth_required": true,
+      "corpus_evidence": "clip-level labels exist for this class",
+      "activation_requirements": ["As CLEAR."]
+    },
+    "SERVE": {
+      "level": 3, "parent": null, "status": "INACTIVE",
+      "definition": "The shot that starts a rally.",
+      "measurable_definition": null,
+      "ground_truth_required": true,
+      "corpus_evidence": "NO labelled examples exist in any corpus in this repository",
+      "activation_requirements": [
+        "A rally-state model, which does not exist. A serve is defined by its position in a rally, not by its geometry.",
+        "Independent ground truth."
+      ]
+    },
+    "DEFENCE": {
+      "level": 3, "parent": null, "status": "INACTIVE",
+      "definition": "A defensive return, as labelled by the source corpus.",
+      "measurable_definition": null,
+      "ground_truth_required": true,
+      "corpus_evidence": "6 clips",
+      "activation_requirements": [
+        "As CLEAR, plus resolution of a definitional conflict: the source corpus treats DEFENCE as a sibling of the stroke names, but defence is a posture and a stroke name is a trajectory. They classify different things and cannot share a label axis without an authority saying so."
+      ]
+    },
+
+    "FOREHAND": {
+      "level": 4, "parent": null, "status": "BLOCKED",
+      "definition": "A stroke played on the racket-hand side.",
+      "measurable_definition": null,
+      "ground_truth_required": true,
+      "blocked_reason": "See blocked_axes.side.",
+      "activation_requirements": ["Removal of the side block, which requires new evidence, not a new label set."]
+    },
+    "BACKHAND": {
+      "level": 4, "parent": null, "status": "BLOCKED",
+      "definition": "A stroke played on the non-racket-hand side.",
+      "measurable_definition": null,
+      "ground_truth_required": true,
+      "blocked_reason": "See blocked_axes.side.",
+      "activation_requirements": ["Removal of the side block."]
+    }
+  },
+
+  "blocked_axes": {
+    "side": {
+      "axis": "FOREHAND / BACKHAND",
+      "status": "BLOCKED",
+      "difference_from_INACTIVE": "An INACTIVE label needs ground truth. A BLOCKED label needs ground truth AND the removal of a standing prohibition. Supplying labelled data does not unblock it.",
+      "reasons": [
+        "The upstream feature layer restricts left_arm_velocity, right_arm_velocity, left_wrist_trajectory, right_wrist_trajectory, racket_hand, handedness and stroke_side, tagging all of them NOT_RELIABLE_LEFT_RIGHT. Every input that could carry the side signal is withheld by policy.",
+        "The pose corpus carries roughly 13% whole-person left/right mirroring, so the side signal is wrong in about one case in eight before any model sees it.",
+        "Racket hand is not inferable: bounding-box orientation is not racket orientation.",
+        "The task brief forbids inferring forehand, backhand, racket hand and left/right identity."
+      ],
+      "consequence_for_the_corpus": "The available clip labels are side-prefixed (Forehand_clear, Backhand_clear, ...). Using them as-is would require the blocked axis. Collapsing them onto a side-free axis is a RE-DEFINITION the source authority did not make, and is recorded as a decision requiring approval rather than performed silently. See SHOT_DATASET_AUDIT.md."
+    }
+  },
+
+  "emission_rules": [
+    "A label whose status is not ACTIVE may never appear in candidate_labels, top_candidate or decision.",
+    "A BLOCKED label may never appear anywhere in an emitted record, including as free text.",
+    "The active label set is versioned separately from the taxonomy, so adding a vocabulary entry can never silently change what is emitted.",
+    "A record may name a label it REFUSED to emit only inside an explicit refusal structure, never as an output value."
+  ]
+}

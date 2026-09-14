@@ -1,0 +1,55 @@
+{
+ "service_version": "stroke_model_training_service/1",
+ "columns": [
+  "model",
+  "state",
+  "validation_macro_f1",
+  "validation_weighted_f1",
+  "test_macro_f1",
+  "test_weighted_f1",
+  "accuracy",
+  "selected",
+  "blocker"
+ ],
+ "rows": [
+  {
+   "model": "LOGISTIC_REGRESSION",
+   "state": "NOT_ATTEMPTED",
+   "validation_macro_f1": "NOT_EVALUATED",
+   "validation_weighted_f1": "NOT_EVALUATED",
+   "test_macro_f1": "NOT_EVALUATED",
+   "test_weighted_f1": "NOT_EVALUATED",
+   "accuracy": "NOT_EVALUATED",
+   "selected": false,
+   "blocker": "DATASET_NOT_READY"
+  },
+  {
+   "model": "RANDOM_FOREST",
+   "state": "NOT_ATTEMPTED",
+   "validation_macro_f1": "NOT_EVALUATED",
+   "validation_weighted_f1": "NOT_EVALUATED",
+   "test_macro_f1": "NOT_EVALUATED",
+   "test_weighted_f1": "NOT_EVALUATED",
+   "accuracy": "NOT_EVALUATED",
+   "selected": false,
+   "blocker": "DATASET_NOT_READY"
+  },
+  {
+   "model": "XGBOOST",
+   "state": "UNAVAILABLE",
+   "validation_macro_f1": "NOT_EVALUATED",
+   "validation_weighted_f1": "NOT_EVALUATED",
+   "test_macro_f1": "NOT_EVALUATED",
+   "test_weighted_f1": "NOT_EVALUATED",
+   "accuracy": "NOT_EVALUATED",
+   "selected": false,
+   "blocker": "XGBOOST_UNAVAILABLE"
+  }
+ ],
+ "selected_model": null,
+ "selection_partition": "VALIDATION",
+ "absent_metrics_are": "NOT_EVALUATED",
+ "test_columns_are_only_for_the_selected_model": "the test partition is read once, for the winner. Filling it for every candidate would mean evaluating all of them on test, which is the thing that turns a held-out set into a tuning set.",
+ "never_zero": "a missing metric is not a score of zero, and inserting 0 would rank an unfitted model against a fitted one",
+ "generated_at": "2026-09-10T11:20:09.931610+00:00"
+}

@@ -1,0 +1,57 @@
+# ---------------------------------------------------------------- virtualenvs
+.venv313/
+.venv-bench/
+.venv-gui/
+.venv/
+venv/
+env/
+
+# ---------------------------------------------------------------- python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# ---------------------------------------------------------------- source media
+# Broadcast match footage. Downloaded locally for analysis via the dataset's own
+# acquisition script; NOT redistributable, so it is never committed.
+dataset/
+dataset_clean/
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.webm
+
+# ---------------------------------------------------------------- generated data
+# Pipeline records, per-frame analysis output and training runs. Reproducible from
+# source, far too large for a repository, and not authored content.
+outputs/
+runs/
+rfdetr_data/
+benchmark/
+*.jsonl.gz
+
+# ---------------------------------------------------------------- model weights
+*.pt
+*.pth
+*.onnx
+*.engine
+*.tflite
+*.h5
+*.pkl
+*.joblib
+checkpoints/
+weights/
+
+# ---------------------------------------------------------------- local / editor
+.claude/
+.idea/
+.vscode/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

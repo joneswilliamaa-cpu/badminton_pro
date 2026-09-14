@@ -1,0 +1,810 @@
+{
+ "events": 121,
+ "packets": 37,
+ "findings": [
+  {
+   "finding_id": "EL0001",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_clear_0001_001_000005",
+    "ai_nf_backhand_clear_0001_002_000002"
+   ],
+   "clip_ids": [
+    "nf_backhand_clear_0001"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0002",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_clear_0001_001_000036",
+    "ai_nf_backhand_clear_0001_002_000036"
+   ],
+   "clip_ids": [
+    "nf_backhand_clear_0001"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0003",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_clear_0003_001_000003",
+    "ai_nf_backhand_clear_0003_002_000002"
+   ],
+   "clip_ids": [
+    "nf_backhand_clear_0003"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0004",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_clear_0003_001_000030",
+    "ai_nf_backhand_clear_0003_002_000030"
+   ],
+   "clip_ids": [
+    "nf_backhand_clear_0003"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0005",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_clear_0005_001_000002",
+    "ai_nf_backhand_clear_0005_002_000003"
+   ],
+   "clip_ids": [
+    "nf_backhand_clear_0005"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0006",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_clear_0005_001_000030",
+    "ai_nf_backhand_clear_0005_002_000030"
+   ],
+   "clip_ids": [
+    "nf_backhand_clear_0005"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0007",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_drive_0009_001_000002",
+    "ai_nf_backhand_drive_0009_002_000002"
+   ],
+   "clip_ids": [
+    "nf_backhand_drive_0009"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0008",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_drive_0009_001_000033",
+    "ai_nf_backhand_drive_0009_002_000045"
+   ],
+   "clip_ids": [
+    "nf_backhand_drive_0009"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0009",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_drive_0012_001_000002",
+    "ai_nf_backhand_drive_0012_002_000002"
+   ],
+   "clip_ids": [
+    "nf_backhand_drive_0012"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0010",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_drive_0012_001_000030",
+    "ai_nf_backhand_drive_0012_002_000030"
+   ],
+   "clip_ids": [
+    "nf_backhand_drive_0012"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0011",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_drive_0012_001_000061",
+    "ai_nf_backhand_drive_0012_002_000060"
+   ],
+   "clip_ids": [
+    "nf_backhand_drive_0012"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0012",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_drive_0013_001_000002",
+    "ai_nf_backhand_drive_0013_002_000002"
+   ],
+   "clip_ids": [
+    "nf_backhand_drive_0013"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0013",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_drive_0013_001_000030",
+    "ai_nf_backhand_drive_0013_002_000030"
+   ],
+   "clip_ids": [
+    "nf_backhand_drive_0013"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0014",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_drive_0013_001_000060",
+    "ai_nf_backhand_drive_0013_002_000060"
+   ],
+   "clip_ids": [
+    "nf_backhand_drive_0013"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0015",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_drop_0001_001_000002",
+    "ai_nf_backhand_drop_0001_002_000002"
+   ],
+   "clip_ids": [
+    "nf_backhand_drop_0001"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0016",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_drop_0001_001_000030",
+    "ai_nf_backhand_drop_0001_002_000030"
+   ],
+   "clip_ids": [
+    "nf_backhand_drop_0001"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0017",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_lift_0008_001_000010",
+    "ai_nf_backhand_lift_0008_002_000002"
+   ],
+   "clip_ids": [
+    "nf_backhand_lift_0008"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0018",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_lift_0008_001_000030",
+    "ai_nf_backhand_lift_0008_002_000030"
+   ],
+   "clip_ids": [
+    "nf_backhand_lift_0008"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0019",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_lift_0008_001_000060",
+    "ai_nf_backhand_lift_0008_002_000060"
+   ],
+   "clip_ids": [
+    "nf_backhand_lift_0008"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0020",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_lift_0009_001_000002",
+    "ai_nf_backhand_lift_0009_002_000003"
+   ],
+   "clip_ids": [
+    "nf_backhand_lift_0009"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0021",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_lift_0009_001_000030",
+    "ai_nf_backhand_lift_0009_002_000030"
+   ],
+   "clip_ids": [
+    "nf_backhand_lift_0009"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0022",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_net_shot_0003_001_000030",
+    "ai_nf_backhand_net_shot_0003_002_000030"
+   ],
+   "clip_ids": [
+    "nf_backhand_net_shot_0003"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0023",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_net_shot_0004_001_000002",
+    "ai_nf_backhand_net_shot_0004_002_000002"
+   ],
+   "clip_ids": [
+    "nf_backhand_net_shot_0004"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0024",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_net_shot_0004_001_000030",
+    "ai_nf_backhand_net_shot_0004_002_000030"
+   ],
+   "clip_ids": [
+    "nf_backhand_net_shot_0004"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0025",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_net_shot_0004_001_000030",
+    "ai_nf_backhand_net_shot_0004_003_000030"
+   ],
+   "clip_ids": [
+    "nf_backhand_net_shot_0004"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0026",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_net_shot_0004_002_000030",
+    "ai_nf_backhand_net_shot_0004_003_000030"
+   ],
+   "clip_ids": [
+    "nf_backhand_net_shot_0004"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0027",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_net_shot_0005_002_000002",
+    "ai_nf_backhand_net_shot_0005_003_000002"
+   ],
+   "clip_ids": [
+    "nf_backhand_net_shot_0005"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0028",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_net_shot_0005_001_000030",
+    "ai_nf_backhand_net_shot_0005_002_000030"
+   ],
+   "clip_ids": [
+    "nf_backhand_net_shot_0005"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0029",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_net_shot_0005_001_000030",
+    "ai_nf_backhand_net_shot_0005_003_000030"
+   ],
+   "clip_ids": [
+    "nf_backhand_net_shot_0005"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0030",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_net_shot_0005_001_000030",
+    "ai_nf_backhand_net_shot_0005_004_000033"
+   ],
+   "clip_ids": [
+    "nf_backhand_net_shot_0005"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0031",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_net_shot_0005_002_000030",
+    "ai_nf_backhand_net_shot_0005_003_000030"
+   ],
+   "clip_ids": [
+    "nf_backhand_net_shot_0005"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0032",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_net_shot_0005_002_000030",
+    "ai_nf_backhand_net_shot_0005_004_000033"
+   ],
+   "clip_ids": [
+    "nf_backhand_net_shot_0005"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0033",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_net_shot_0005_003_000030",
+    "ai_nf_backhand_net_shot_0005_004_000033"
+   ],
+   "clip_ids": [
+    "nf_backhand_net_shot_0005"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0034",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_net_shot_0006_001_000030",
+    "ai_nf_backhand_net_shot_0006_002_000030"
+   ],
+   "clip_ids": [
+    "nf_backhand_net_shot_0006"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0035",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_net_shot_0011_001_000002",
+    "ai_nf_backhand_net_shot_0011_002_000005"
+   ],
+   "clip_ids": [
+    "nf_backhand_net_shot_0011"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0036",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_net_shot_0011_001_000032",
+    "ai_nf_backhand_net_shot_0011_002_000030"
+   ],
+   "clip_ids": [
+    "nf_backhand_net_shot_0011"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0037",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_net_shot_0013_001_000003",
+    "ai_nf_backhand_net_shot_0013_002_000011"
+   ],
+   "clip_ids": [
+    "nf_backhand_net_shot_0013"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0038",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_net_shot_0014_001_000002",
+    "ai_nf_backhand_net_shot_0014_002_000002"
+   ],
+   "clip_ids": [
+    "nf_backhand_net_shot_0014"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0039",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_net_shot_0014_001_000030",
+    "ai_nf_backhand_net_shot_0014_002_000030"
+   ],
+   "clip_ids": [
+    "nf_backhand_net_shot_0014"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0040",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_net_shot_0014_001_000030",
+    "ai_nf_backhand_net_shot_0014_003_000030"
+   ],
+   "clip_ids": [
+    "nf_backhand_net_shot_0014"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0041",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_net_shot_0014_002_000030",
+    "ai_nf_backhand_net_shot_0014_003_000030"
+   ],
+   "clip_ids": [
+    "nf_backhand_net_shot_0014"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0042",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_net_shot_0049_001_000002",
+    "ai_nf_backhand_net_shot_0049_002_000002"
+   ],
+   "clip_ids": [
+    "nf_backhand_net_shot_0049"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0043",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_backhand_net_shot_0049_001_000030",
+    "ai_nf_backhand_net_shot_0049_002_000030"
+   ],
+   "clip_ids": [
+    "nf_backhand_net_shot_0049"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0044",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_forehand_drive_0006_001_000002",
+    "ai_nf_forehand_drive_0006_002_000002"
+   ],
+   "clip_ids": [
+    "nf_forehand_drive_0006"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0045",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_forehand_drive_0006_001_000030",
+    "ai_nf_forehand_drive_0006_002_000030"
+   ],
+   "clip_ids": [
+    "nf_forehand_drive_0006"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0046",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_forehand_drive_0007_001_000002",
+    "ai_nf_forehand_drive_0007_002_000002"
+   ],
+   "clip_ids": [
+    "nf_forehand_drive_0007"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0047",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_forehand_drive_0007_001_000031",
+    "ai_nf_forehand_drive_0007_002_000030"
+   ],
+   "clip_ids": [
+    "nf_forehand_drive_0007"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0048",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_forehand_drive_0008_001_000030",
+    "ai_nf_forehand_drive_0008_002_000030"
+   ],
+   "clip_ids": [
+    "nf_forehand_drive_0008"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0049",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_forehand_drive_0012_001_000002",
+    "ai_nf_forehand_drive_0012_002_000002"
+   ],
+   "clip_ids": [
+    "nf_forehand_drive_0012"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0050",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_forehand_drive_0012_001_000030",
+    "ai_nf_forehand_drive_0012_002_000031"
+   ],
+   "clip_ids": [
+    "nf_forehand_drive_0012"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0051",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_forehand_drive_0013_001_000002",
+    "ai_nf_forehand_drive_0013_003_000004"
+   ],
+   "clip_ids": [
+    "nf_forehand_drive_0013"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0052",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_forehand_drive_0013_001_000030",
+    "ai_nf_forehand_drive_0013_003_000030"
+   ],
+   "clip_ids": [
+    "nf_forehand_drive_0013"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0053",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_forehand_drive_0017_001_000002",
+    "ai_nf_forehand_drive_0017_002_000002"
+   ],
+   "clip_ids": [
+    "nf_forehand_drive_0017"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0054",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_forehand_drive_0017_001_000030",
+    "ai_nf_forehand_drive_0017_002_000030"
+   ],
+   "clip_ids": [
+    "nf_forehand_drive_0017"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0055",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_forehand_lift_0022_002_000021",
+    "ai_nf_forehand_lift_0022_003_000021"
+   ],
+   "clip_ids": [
+    "nf_forehand_lift_0022"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  },
+  {
+   "finding_id": "EL0056",
+   "type": "OVERLAPPING_TEMPORAL_WINDOW",
+   "severity": "INFO",
+   "event_ids": [
+    "ai_nf_forehand_lift_0024_001_000019",
+    "ai_nf_forehand_lift_0024_002_000019"
+   ],
+   "clip_ids": [
+    "nf_forehand_lift_0024"
+   ],
+   "detection_method": "window intersection",
+   "resolution": "two players over one stretch of time - distinct incidents"
+  }
+ ],
+ "finding_counts": {
+  "OVERLAPPING_TEMPORAL_WINDOW": 56
+ },
+ "blocking": [],
+ "events_per_session": {
+  "session_001": 16,
+  "session_002": 11,
+  "session_003": 12,
+  "session_004": 12,
+  "session_005": 14,
+  "session_006": 6,
+  "session_007": 16,
+  "session_008": 15,
+  "session_009": 7,
+  "session_010": 12
+ },
+ "split_unit": "SESSION (>= CLIP). No event from one session may appear in both development and frozen.",
+ "hierarchy": "source/video > clip > rally/session > physical event > packet > frame. Frozen evaluation never splits below the clip.",
+ "built_at_local_time": "2026-08-27 22:02:31",
+ "LEAKAGE_STATUS": "CLEAN"
+}

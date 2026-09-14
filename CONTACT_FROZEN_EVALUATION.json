@@ -1,0 +1,58 @@
+{
+ "FROZEN_EVALUATION": "REFUSED_NOT_OPENED",
+ "evaluation_id": "983c783119e70da8",
+ "evaluator_version": "contact_frozen_evaluator/1",
+ "evaluation_unit": "PHYSICAL_EVENT_GROUP",
+ "access_count_before": 0,
+ "access_count_after": 0,
+ "access_budget_unspent": true,
+ "frozen_integrity": "FAILED",
+ "failed_integrity_checks": [
+  "a decision lock exists",
+  "the policy state is LOCKED",
+  "policy completeness passes",
+  "no required dimension has a null threshold",
+  "the frozen split is free of selection history",
+  "settled ground-truth labels exist to evaluate against"
+ ],
+ "locked_matching_tolerance_frames": null,
+ "PRECISION": "NOT_MEASURED",
+ "RECALL": "NOT_MEASURED",
+ "F1": "NOT_MEASURED",
+ "DECISION_COVERAGE": "NOT_MEASURED",
+ "AMBIGUITY_RATE": "NOT_MEASURED",
+ "TIMING_ACCURACY": "NOT_MEASURED",
+ "CLIP_GENERALIZATION": "NOT_MEASURED",
+ "GENERALIZATION_STATUS": "NOT_MEASURED",
+ "SAMPLE_ADEQUACY": "NOT_MEASURED",
+ "FROZEN_INTEGRITY_DIMENSION": "FAILED",
+ "TP": "NOT_MEASURED",
+ "FP": "NOT_MEASURED",
+ "FN": "NOT_MEASURED",
+ "event_level": {
+  "status": "NOT_MEASURED"
+ },
+ "output_digest": null,
+ "note": "the frozen test was NOT opened. Every metric is NOT_MEASURED, which is not zero, and the access budget is intact so a future first look is still a first look.",
+ "policy_lock_sha256": null,
+ "input_digests": null,
+ "access_budget_before": {
+  "per_log": {
+   "CONTACT_FROZEN_ACCESS_LOG.json": 0,
+   "outputs/contact_ground_truth/frozen_evaluation_access_log.json": 0
+  },
+  "effective_count": 0,
+  "logs_agree": true,
+  "rule": "one frozen test, one budget. The effective count is the MAXIMUM across logs, because if any log records an access the budget is spent. A disagreement between logs is an integrity failure, not something to average."
+ },
+ "access_budget_after": {
+  "per_log": {
+   "CONTACT_FROZEN_ACCESS_LOG.json": 0,
+   "outputs/contact_ground_truth/frozen_evaluation_access_log.json": 0
+  },
+  "effective_count": 0,
+  "logs_agree": true,
+  "rule": "one frozen test, one budget. The effective count is the MAXIMUM across logs, because if any log records an access the budget is spent. A disagreement between logs is an integrity failure, not something to average."
+ },
+ "evaluated_at_local_time": "2026-08-27 10:24:52"
+}

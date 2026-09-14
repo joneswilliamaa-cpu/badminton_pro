@@ -1,0 +1,215 @@
+{
+  "arms": {
+    "A": "experimental_full_stack block ABSENT",
+    "B": "block present, enabled: false",
+    "C": "pipeline_mode experimental_full_stack, all nine layers in experimental observe mode"
+  },
+  "permitted_namespaces": [
+    "experimental_analytics",
+    "experimental_player_analytics",
+    "experimental_match_analytics"
+  ],
+  "declared_parameters_are_not_calibrated": true,
+  "clips": {
+    "video2_edwin": {
+      "frame_count": 480,
+      "A_equals_B": true,
+      "A_B_differing_frames": [],
+      "C_existing_fields_changed": 0,
+      "C_player_id_sequences_changed": 0,
+      "C_detector_outputs_changed": 0,
+      "C_keys_added": [
+        "experimental_analytics"
+      ],
+      "C_illegal_keys_added": [],
+      "C_experimental_keys": [
+        "contact_candidate",
+        "contact_event",
+        "contact_event_attribution",
+        "match_analytics",
+        "player_performance_analytics",
+        "player_racket_attribution",
+        "rally",
+        "shot_classification",
+        "shot_features"
+      ],
+      "C_experimental_counts": {
+        "contact_candidate": 7,
+        "contact_event": 12,
+        "shot_features": 480,
+        "shot_classification": 480,
+        "rally": 3
+      },
+      "C_evidence_status_distribution": {
+        "AMBIGUOUS": 4,
+        "CANDIDATE": 3,
+        "CONTACT_EVENT_AMBIGUOUS": 7,
+        "CONTACT_EVENT_CANDIDATE": 1,
+        "CONTACT_EVENT_REJECTED": 4,
+        "NONE": 941,
+        "NO_RALLY": 74,
+        "PARTIAL": 1,
+        "RALLY_CANDIDATE": 150,
+        "RALLY_OBSERVATION": 256,
+        "REJECTED": 1,
+        "UNAVAILABLE": 958
+      },
+      "ok": true,
+      "why": "720p60 badminton",
+      "state": "PASS",
+      "domain_declared": "badminton",
+      "player_record_count": 5,
+      "rally_records": 3,
+      "contact_events": 12,
+      "component_failures": {}
+    },
+    "video1_kff": {
+      "frame_count": 240,
+      "A_equals_B": true,
+      "A_B_differing_frames": [],
+      "C_existing_fields_changed": 0,
+      "C_player_id_sequences_changed": 0,
+      "C_detector_outputs_changed": 0,
+      "C_keys_added": [
+        "experimental_analytics"
+      ],
+      "C_illegal_keys_added": [],
+      "C_experimental_keys": [
+        "contact_candidate",
+        "contact_event",
+        "contact_event_attribution",
+        "match_analytics",
+        "player_performance_analytics",
+        "player_racket_attribution",
+        "rally",
+        "shot_classification",
+        "shot_features"
+      ],
+      "C_experimental_counts": {
+        "contact_candidate": 0,
+        "contact_event": 0,
+        "shot_features": 240,
+        "shot_classification": 240,
+        "rally": 4
+      },
+      "C_evidence_status_distribution": {
+        "NONE": 480,
+        "NO_RALLY": 109,
+        "RALLY_CANDIDATE": 38,
+        "RALLY_OBSERVATION": 93,
+        "UNAVAILABLE": 480
+      },
+      "ok": true,
+      "why": "1080p broadcast badminton",
+      "state": "PASS",
+      "domain_declared": "badminton",
+      "player_record_count": 8,
+      "rally_records": 4,
+      "contact_events": 0,
+      "component_failures": {}
+    },
+    "video4_allindia": {
+      "frame_count": 240,
+      "A_equals_B": true,
+      "A_B_differing_frames": [],
+      "C_existing_fields_changed": 0,
+      "C_player_id_sequences_changed": 0,
+      "C_detector_outputs_changed": 0,
+      "C_keys_added": [
+        "experimental_analytics"
+      ],
+      "C_illegal_keys_added": [],
+      "C_experimental_keys": [
+        "contact_candidate",
+        "contact_event",
+        "contact_event_attribution",
+        "match_analytics",
+        "player_performance_analytics",
+        "player_racket_attribution",
+        "rally",
+        "shot_classification",
+        "shot_features"
+      ],
+      "C_experimental_counts": {
+        "contact_candidate": 2,
+        "contact_event": 2,
+        "shot_features": 240,
+        "shot_classification": 240,
+        "rally": 1
+      },
+      "C_evidence_status_distribution": {
+        "CANDIDATE": 1,
+        "CONTACT_EVENT_CANDIDATE": 1,
+        "CONTACT_EVENT_REJECTED": 1,
+        "HIGH_EVIDENCE": 1,
+        "NONE": 476,
+        "NO_RALLY": 1,
+        "PARTIAL": 1,
+        "RALLY_CANDIDATE": 157,
+        "RALLY_OBSERVATION": 82,
+        "REJECTED": 1,
+        "UNAVAILABLE": 478
+      },
+      "ok": true,
+      "why": "720p multi-player badminton",
+      "state": "PASS",
+      "domain_declared": "badminton",
+      "player_record_count": 6,
+      "rally_records": 1,
+      "contact_events": 2,
+      "component_failures": {}
+    },
+    "video21_amateur": {
+      "frame_count": 240,
+      "A_equals_B": true,
+      "A_B_differing_frames": [],
+      "C_existing_fields_changed": 0,
+      "C_player_id_sequences_changed": 0,
+      "C_detector_outputs_changed": 0,
+      "C_keys_added": [
+        "experimental_analytics"
+      ],
+      "C_illegal_keys_added": [],
+      "C_experimental_keys": [
+        "contact_candidate",
+        "contact_event",
+        "contact_event_attribution",
+        "match_analytics",
+        "player_performance_analytics",
+        "player_racket_attribution",
+        "rally",
+        "shot_classification",
+        "shot_features"
+      ],
+      "C_experimental_counts": {
+        "contact_candidate": 0,
+        "contact_event": 0,
+        "shot_features": 240,
+        "shot_classification": 240,
+        "rally": 3
+      },
+      "C_evidence_status_distribution": {
+        "NONE": 480,
+        "NO_RALLY": 83,
+        "RALLY_CANDIDATE": 18,
+        "RALLY_OBSERVATION": 139,
+        "UNAVAILABLE": 480
+      },
+      "ok": true,
+      "why": "NEGATIVE CONTROL - football, not badminton",
+      "state": "PASS",
+      "domain_declared": "football",
+      "player_record_count": 8,
+      "rally_records": 3,
+      "contact_events": 0,
+      "component_failures": {}
+    }
+  },
+  "clip_states": {
+    "video2_edwin": "PASS",
+    "video1_kff": "PASS",
+    "video4_allindia": "PASS",
+    "video21_amateur": "PASS"
+  },
+  "verdict": "PASS"
+}

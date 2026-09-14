@@ -1,0 +1,118 @@
+{
+  "component_version": "player_identity_appearance/1",
+  "extractors": {
+    "jersey_number": {
+      "version": "jersey_number/1",
+      "backend": "easyocr",
+      "available": true,
+      "declared_thresholds": {
+        "min_crop_width": 32,
+        "min_crop_height": 32,
+        "min_ocr_confidence": 0.4,
+        "min_observations": 3,
+        "agreement": 0.6,
+        "max_digits": 2,
+        "upscale_to": 128
+      },
+      "provenance": "DECLARED_FOR_EXTRACTION_NOT_CALIBRATED",
+      "domain_note": "badminton kit is typically unnumbered; UNAVAILABLE is the expected outcome on this sport"
+    },
+    "garment_color": {
+      "version": "garment_color/1",
+      "declared_thresholds": {
+        "min_pixels": 60,
+        "min_surviving_fraction": 0.15,
+        "value_black_max": 55,
+        "value_dark_grey_max": 95,
+        "saturation_grey_max": 42,
+        "value_white_min": 175,
+        "plurality": 0.45,
+        "multicolor_second": 0.25,
+        "skin_hue_lo": 0,
+        "skin_hue_hi": 25,
+        "skin_sat_lo": 30,
+        "skin_sat_hi": 165,
+        "skin_val_lo": 60
+      },
+      "provenance": "DECLARED_FOR_EXTRACTION_NOT_CALIBRATED",
+      "vocabulary": [
+        "BLACK",
+        "WHITE",
+        "RED",
+        "BLUE",
+        "GREEN",
+        "YELLOW",
+        "ORANGE",
+        "PURPLE",
+        "PINK",
+        "GREY",
+        "BROWN",
+        "MULTICOLOR"
+      ]
+    },
+    "shoe_color": {
+      "version": "shoe_color/1",
+      "min_observations": 5,
+      "agreement": 0.7,
+      "note": "stricter on every axis, and no box-fraction fallback region exists"
+    },
+    "appearance_embedding": {
+      "version": "appearance_color_histogram/1",
+      "kind": "COLOR_HISTOGRAM_NOT_LEARNED_REID",
+      "dimension": 432,
+      "model_digest": "70fb6af0319584d6",
+      "prohibited_uses": [
+        "identity proof",
+        "biometric identification",
+        "recognising a person outside this match",
+        "cross-video association without explicit authorisation"
+      ],
+      "honesty_note": "a colour-structure descriptor, not a learned re-identification model. No re-ID network is installed here."
+    },
+    "crop_service": {
+      "version": "player_crop_service/1",
+      "declared_thresholds": {
+        "min_width_px": 24,
+        "min_height_px": 48,
+        "good_width_px": 48,
+        "good_height_px": 120,
+        "min_blur_variance": 15.0,
+        "good_blur_variance": 60.0,
+        "min_box_confidence": 0.3,
+        "max_truncation": 0.25,
+        "min_keypoint_confidence": 0.3
+      },
+      "provenance": "DECLARED_FOR_EXTRACTION_NOT_CALIBRATED"
+    }
+  },
+  "llm": {
+    "declared_model": "Qwen2.5-1.5B-Instruct",
+    "state": "VERIFIED",
+    "digest": "65ec06548149b04c096a120e4a6da9d4",
+    "quantization": "Q4_K_M",
+    "refused_models": [
+      "Qwen3-VL",
+      "Qwen3-VL-8B-Instruct",
+      "Qwen2.5-7B",
+      "Qwen2.5-3B",
+      "Qwen2.5-1.5B",
+      "Llama",
+      "Mistral",
+      "GPT",
+      "Gemma"
+    ],
+    "no_fallback": true,
+    "substitute_used": false,
+    "declaration_note": "this subsystem declares the INSTRUCT variant explicitly. It is a different model from the pipeline-wide declared base, and is named rather than substituted."
+  },
+  "limits": {
+    "max_tracks": 64,
+    "max_observations_per_track": 120,
+    "max_embeddings_per_track": 32,
+    "max_crops_retained_per_track": 4,
+    "sample_every_n_frames": 5
+  },
+  "limit_provenance": "DECLARED_FOR_EXTRACTION_NOT_CALIBRATED",
+  "accuracy": "NOT_MEASURED",
+  "accuracy_reason": "no jersey number, colour or identity mapping in this repository has been compared to a human label"
+}

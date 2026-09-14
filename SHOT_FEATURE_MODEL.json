@@ -1,0 +1,108 @@
+{
+ "component": "SHOT_FEATURE_EXTRACTION",
+ "production_decision": "DO_NOT_SHIP_ENABLED",
+ "layer_status": "READY_FOR_MEASUREMENT",
+ "why_not_stronger": "the layer is structurally complete and every structural test passes, but it reads a contact event CANDIDATE from a layer whose accuracy is NOT_MEASURED, an attribution from a layer whose accuracy is NOT_MEASURED, and a shuttle detection with a documented racket-head false positive. A feature being computable does not make the underlying event correct.",
+ "policy_version": "shot_feature_extraction/1",
+ "schema_version": "shot_features/1",
+ "source_lineage": {
+  "component": "src/components/shot_features.py",
+  "config": "config/unified_pipeline.yaml -> shot_feature_extraction",
+  "schema": "src/schemas/perception_schema.py -> _validate_shot_features",
+  "tests": "src/tests/test_shot_features.py",
+  "harness": "scripts/eval_shot_features.py",
+  "checkpoints_sha256": {
+   "racket": "94ce5838f36a5d5a5cef4e7332ff3f10eadec97671ca9616776b8a088bb52811",
+   "shuttle": "f26ba4eb87d5a1f44728396a0f324e3c351c8f7f06b58b0287ed7ce5484f92f2",
+   "person": "3da646f94f979b8d10a4881f8c55fec6b0030c0ebce530cf6c9ddf43433740b4",
+   "court": "13b1db3f245423f20001b1f2ab55e4ac26fc3a8e8979c91ddee19203e3718309"
+  },
+  "checkpoints_unchanged_by_this_task": true
+ },
+ "input_dependencies": {
+  "contact_event_candidate": "DISABLED / READY_FOR_MEASUREMENT - consumed as a CANDIDATE, never as a contact",
+  "contact_event_attribution": "DISABLED / READY_FOR_MEASUREMENT - consumed as a candidate player, never as the hitter",
+  "player_racket_association": "DISABLED / NEEDS_IMPROVEMENT - not consumed",
+  "pose": "ENABLED behind a quality gate - features withheld below it",
+  "court": "ENABLED - metric features only with a validated homography",
+  "shuttle_threshold": 0.55
+ },
+ "parameter_provenance": {
+  "all_calibrated_parameters": "NULL IN PRODUCTION. No calibration data exists.",
+  "shipped": {
+   "action": "observe",
+   "default_fps": 30.0,
+   "emit_metric_when_court_valid": true,
+   "enabled": false,
+   "max_active_events": 8,
+   "max_retained_frames": 240,
+   "min_post_observations": null,
+   "min_pre_observations": null,
+   "min_temporal_coverage": null,
+   "mode": "experimental",
+   "policy_version": "shot_feature_extraction/1",
+   "post_window_seconds": null,
+   "pre_window_seconds": null,
+   "require_attribution_for_player_features": true
+  },
+  "measurement_harness_policy": {
+   "enabled": true,
+   "pre_window_seconds": 0.2,
+   "post_window_seconds": 0.2,
+   "min_pre_observations": 2,
+   "min_post_observations": 2,
+   "min_temporal_coverage": 0.5,
+   "max_retained_frames": 120,
+   "max_active_events": 8
+  },
+  "measurement_harness_disclosure": "a MEASUREMENT HARNESS policy, not a calibration and not a promotion. These are the smallest values that let the extractor run so its behaviour can be observed; they were not selected against any label, they are not written to the production configuration, and SHOT_FEATURE_MODEL.json ships every one of them as null."
+ },
+ "measurable_metrics": {
+  "note": "EXTRACTOR BEHAVIOUR. Not correctness.",
+  "arm_abc_verdict": "PASS",
+  "arm_A_equals_B": true,
+  "arm_C_existing_production_fields_changed": 0,
+  "arm_C_extra_system_keys": [
+   "shot_features"
+  ],
+  "determinism": "PASS",
+  "soak_frames": 54000,
+  "soak_rss_drift_mb": 0.449,
+  "soak_observations_bounded": true,
+  "soak_events_bounded": true,
+  "soak_extraction_failures": 0,
+  "observe_ms_per_frame_720p": 0.0123,
+  "extract_ms_per_event_720p": 0.13141,
+  "observe_ms_per_frame_1080p": 0.01234,
+  "extract_ms_per_event_1080p": 0.13513,
+  "vram_delta_mb": 0,
+  "negative_control_verdict": "PASS",
+  "tests_passing": 54,
+  "tests_failing": 0
+ },
+ "NOT_MEASURED": {
+  "SHOT_FEATURE_ACCURACY": "NOT_MEASURED",
+  "FEATURE_PREDICTIVE_VALUE": "NOT_MEASURED",
+  "CONTACT_CORRECTNESS": "NOT_MEASURED",
+  "ATTRIBUTION_CORRECTNESS": "NOT_MEASURED",
+  "why": "no shot ground truth exists, no contact ground truth exists, and no attribution accuracy has been measured on a frozen split. Nothing here claims a feature predicts a shot type."
+ },
+ "shot_classification_performed": false,
+ "forbidden_shot_labels": [
+  "CLEAR",
+  "DROP",
+  "SMASH",
+  "DRIVE",
+  "LIFT",
+  "NET_SHOT",
+  "FOREHAND",
+  "BACKHAND",
+  "SERVE"
+ ],
+ "promotion_requirements": [
+  "upstream contact event candidates validated as events",
+  "upstream attribution accuracy measured on an independent frozen split",
+  "a calibrated temporal window selected on development data only",
+  "a shot-label corpus, if and when shot classification is ever attempted"
+ ]
+}

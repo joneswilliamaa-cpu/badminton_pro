@@ -1,0 +1,772 @@
+{
+ "schema": 1,
+ "decision_lock": {
+  "locked": true,
+  "locked_at": "2026-08-24T12:03:12+00:00",
+  "selection_split": "valid",
+  "frozen_test_used_for_selection": false,
+  "calibration_script": "scripts/calibrate_pose_quality.py",
+  "persons_used": 703,
+  "leaked_images_excluded": 12,
+  "note": "the test split is unreachable from the calibration script; _forbid_test raises on any split other than 'valid'"
+ },
+ "confidence": {
+  "high_mean": 0.873,
+  "high_critical_lower_body": 0.832,
+  "high_minimum": 0.482,
+  "medium_mean": 0.611,
+  "medium_critical_lower_body": 0.622,
+  "wrist_usable_minimum": 0.74
+ },
+ "geometry": {
+  "min_keypoint_span_norm": 0.2304,
+  "min_torso_length_norm": 0.0079,
+  "max_outside_box_norm": 0.2786
+ },
+ "court": {
+  "far_max_status": null,
+  "net_y_m": 6.7,
+  "labels_trustworthy_on_calibration_corpus": false,
+  "source": "validated court homography only; image y is never used"
+ },
+ "court_label_sanity_check": {
+  "check": "a FAR-court player is farther from the camera and must appear SMALLER than a NEAR-court one",
+  "median_box_norm_px_NEAR": 200.4,
+  "median_box_norm_px_FAR": 365.8,
+  "passed": false
+ },
+ "selection_rule": {
+  "objective": "maximise HIGH coverage subject to every constraint below",
+  "constraints": {
+   "high_pck_min": 0.9,
+   "low_pck_max": 0.75,
+   "min_separation_high_minus_low": 0.15,
+   "high_coverage_min": 0.4,
+   "low_coverage_max": 0.25,
+   "monotone": "PCK(LOW) < PCK(MEDIUM) < PCK(HIGH)",
+   "min_bucket_n": 20
+  },
+  "tie_breaks": [
+   "larger PCK(HIGH) - PCK(LOW)",
+   "numerically smallest threshold tuple"
+  ],
+  "split": "valid",
+  "secondary_requirement": "whichever pass wins must ALSO be monotone on the STRICT target, so a side-agnostic selection cannot conceal a regression in the least favourable reading"
+ },
+ "accuracy_targets": {
+  "strict": "per-person PCK@0.10 against the ground truth as annotated",
+  "side_agnostic": "per-person PCK@0.10 against the better of {ground truth as annotated, ground truth with left/right exchanged}"
+ },
+ "selection_ladder": [
+  [
+   "blind_grid",
+   "strict"
+  ],
+  [
+   "blind_grid",
+   "side_agnostic"
+  ],
+  [
+   "measured_grid",
+   "strict"
+  ],
+  [
+   "measured_grid",
+   "side_agnostic"
+  ]
+ ],
+ "selected_on": {
+  "grid": "measured_grid",
+  "accuracy_target": "strict",
+  "definition": "per-person PCK@0.10 against the ground truth as annotated"
+ },
+ "selection_attempts": [
+  {
+   "grid": "blind_grid",
+   "accuracy_target": "strict",
+   "grid_values": {
+    "high_mean": [
+     0.7,
+     0.75,
+     0.8,
+     0.82,
+     0.85,
+     0.88,
+     0.9
+    ],
+    "high_critical_lower_body": [
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85
+    ],
+    "high_minimum": [
+     0.0,
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5
+    ],
+    "medium_mean": [
+     0.3,
+     0.4,
+     0.5,
+     0.55,
+     0.6,
+     0.65
+    ],
+    "medium_critical_lower_body": [
+     0.15,
+     0.2,
+     0.3,
+     0.4,
+     0.5
+    ]
+   },
+   "candidates": 8820,
+   "feasible": 0,
+   "outcome": "INFEASIBLE",
+   "diagnosis": {
+    "candidates": 8820,
+    "candidates_failing_each_constraint": {
+     "high_pck_min": 6510,
+     "low_pck_max": 0,
+     "min_separation": 0,
+     "high_coverage_min": 0,
+     "low_coverage_max": 0,
+     "min_bucket_n": 8820,
+     "monotone": 569
+    },
+    "candidates_passing_all_but_one": {
+     "high_pck_min": 0,
+     "low_pck_max": 0,
+     "min_separation": 0,
+     "high_coverage_min": 0,
+     "low_coverage_max": 0,
+     "min_bucket_n": 2310,
+     "monotone": 0
+    },
+    "best_achievable": {
+     "max_high_pck": 0.9061,
+     "min_low_pck": 1.0,
+     "max_separation": 0.8473,
+     "max_high_coverage": 0.973
+    },
+    "demanded": {
+     "high_pck_min": 0.9,
+     "low_pck_max": 0.75,
+     "min_separation_high_minus_low": 0.15,
+     "high_coverage_min": 0.4,
+     "low_coverage_max": 0.25,
+     "monotone": "PCK(LOW) < PCK(MEDIUM) < PCK(HIGH)",
+     "min_bucket_n": 20
+    }
+   }
+  },
+  {
+   "grid": "blind_grid",
+   "accuracy_target": "side_agnostic",
+   "grid_values": {
+    "high_mean": [
+     0.7,
+     0.75,
+     0.8,
+     0.82,
+     0.85,
+     0.88,
+     0.9
+    ],
+    "high_critical_lower_body": [
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85
+    ],
+    "high_minimum": [
+     0.0,
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5
+    ],
+    "medium_mean": [
+     0.3,
+     0.4,
+     0.5,
+     0.55,
+     0.6,
+     0.65
+    ],
+    "medium_critical_lower_body": [
+     0.15,
+     0.2,
+     0.3,
+     0.4,
+     0.5
+    ]
+   },
+   "candidates": 8820,
+   "feasible": 0,
+   "outcome": "INFEASIBLE",
+   "diagnosis": {
+    "candidates": 8820,
+    "candidates_failing_each_constraint": {
+     "high_pck_min": 0,
+     "low_pck_max": 0,
+     "min_separation": 0,
+     "high_coverage_min": 0,
+     "low_coverage_max": 0,
+     "min_bucket_n": 8820,
+     "monotone": 126
+    },
+    "candidates_passing_all_but_one": {
+     "high_pck_min": 0,
+     "low_pck_max": 0,
+     "min_separation": 0,
+     "high_coverage_min": 0,
+     "low_coverage_max": 0,
+     "min_bucket_n": 8694,
+     "monotone": 0
+    },
+    "best_achievable": {
+     "max_high_pck": 0.9432,
+     "min_low_pck": 1.0,
+     "max_separation": 0.8844,
+     "max_high_coverage": 0.973
+    },
+    "demanded": {
+     "high_pck_min": 0.9,
+     "low_pck_max": 0.75,
+     "min_separation_high_minus_low": 0.15,
+     "high_coverage_min": 0.4,
+     "low_coverage_max": 0.25,
+     "monotone": "PCK(LOW) < PCK(MEDIUM) < PCK(HIGH)",
+     "min_bucket_n": 20
+    }
+   }
+  },
+  {
+   "grid": "measured_grid",
+   "accuracy_target": "strict",
+   "grid_values": {
+    "high_mean": [
+     0.826,
+     0.861,
+     0.873,
+     0.886,
+     0.897,
+     0.91,
+     0.923
+    ],
+    "high_critical_lower_body": [
+     0.832,
+     0.866,
+     0.876,
+     0.887,
+     0.895,
+     0.903,
+     0.911
+    ],
+    "high_minimum": [
+     0.01,
+     0.176,
+     0.368,
+     0.482,
+     0.573,
+     0.632
+    ],
+    "medium_mean": [
+     0.611,
+     0.689,
+     0.759,
+     0.797,
+     0.81,
+     0.826,
+     0.848
+    ],
+    "medium_critical_lower_body": [
+     0.23,
+     0.32,
+     0.622,
+     0.756,
+     0.804,
+     0.832,
+     0.853
+    ]
+   },
+   "candidates": 13824,
+   "feasible": 1050,
+   "outcome": "FEASIBLE",
+   "selected": {
+    "thresholds": {
+     "high_mean": 0.873,
+     "high_critical_lower_body": 0.832,
+     "high_minimum": 0.482,
+     "medium_mean": 0.611,
+     "medium_critical_lower_body": 0.622
+    },
+    "result": {
+     "HIGH": {
+      "n": 485,
+      "coverage": 0.6899,
+      "pck": 0.9032
+     },
+     "MEDIUM": {
+      "n": 196,
+      "coverage": 0.2788,
+      "pck": 0.8148
+     },
+     "LOW": {
+      "n": 22,
+      "coverage": 0.0313,
+      "pck": 0.6791
+     },
+     "persons": 703
+    },
+    "feasible": true
+   },
+   "chosen": true
+  }
+ ],
+ "selected_result": {
+  "HIGH": {
+   "n": 485,
+   "coverage": 0.6899,
+   "pck": 0.9032
+  },
+  "MEDIUM": {
+   "n": 196,
+   "coverage": 0.2788,
+   "pck": 0.8148
+  },
+  "LOW": {
+   "n": 22,
+   "coverage": 0.0313,
+   "pck": 0.6791
+  },
+  "persons": 703
+ },
+ "far_policy_rationale": "COURT-DISTANCE EVIDENCE REJECTED. The FAR group's boxes are LARGER than the NEAR group's (365.8 px vs 200.4 px median), which contradicts perspective, so the near/far labels on this corpus cannot be trusted and no cap can be calibrated from them. The corpus is stills and montages far outside the court model's validated video domain, and 6 clips supply the FAR labels. court_distance is still PUBLISHED as metadata and FAR_COURT is still emitted as a warning reason; the status is NOT lowered, because a cap applied on this evidence would be a guess wearing a measurement's clothes.",
+ "wrist_floor_rationale": "p25 of the validation minimum-wrist-confidence distribution (0.74); below it the pose carries WRIST_CONFIDENCE_LOW. Wrist features stay RESTRICTED at every level regardless.",
+ "validation_metrics": {
+  "persons": 703,
+  "overall_pck_strict": 0.8716,
+  "overall_pck_side_agnostic": 0.9293,
+  "whole_person_mirrored_share": 0.1138,
+  "by_quality": {
+   "HIGH": {
+    "n": 485,
+    "coverage": 0.6899,
+    "pck": 0.9032
+   },
+   "MEDIUM": {
+    "n": 196,
+    "coverage": 0.2788,
+    "pck": 0.8148
+   },
+   "LOW": {
+    "n": 22,
+    "coverage": 0.0313,
+    "pck": 0.6791
+   },
+   "persons": 703
+  },
+  "by_quality_strict_target": {
+   "HIGH": {
+    "n": 485,
+    "coverage": 0.6899,
+    "pck": 0.9032
+   },
+   "MEDIUM": {
+    "n": 196,
+    "coverage": 0.2788,
+    "pck": 0.8148
+   },
+   "LOW": {
+    "n": 22,
+    "coverage": 0.0313,
+    "pck": 0.6791
+   },
+   "persons": 703
+  },
+  "strict_target_monotone": true,
+  "by_court_distance": {
+   "NEAR": {
+    "persons": 74,
+    "pck": 0.7886,
+    "median_box_norm_px": 200.4,
+    "distinct_clips": 4,
+    "high_n": 63,
+    "high_pck": 0.7554
+   },
+   "FAR": {
+    "persons": 117,
+    "pck": 0.8431,
+    "median_box_norm_px": 365.8,
+    "distinct_clips": 6,
+    "high_n": 44,
+    "high_pck": 0.9024
+   },
+   "UNKNOWN": {
+    "persons": 512,
+    "pck": 0.8901,
+    "median_box_norm_px": 277.0,
+    "distinct_clips": 63,
+    "high_n": 378,
+    "high_pck": 0.9279
+   }
+  },
+  "geometry_rejections": 1,
+  "court_coverage": {
+   "images": 615,
+   "court_invalid": 478,
+   "court_valid": 137,
+   "FAR_COURT": 117,
+   "NEAR_COURT": 74
+  },
+  "confidence_cannot_see_mirroring": {
+   "mean_confidence_of_mirrored_persons": 0.8834,
+   "mean_confidence_of_the_rest": 0.8951,
+   "note": "this is why the gate never publishes left_right_reliable=true and never derives a left/right confidence from pose confidence"
+  },
+  "signal_correlations": [
+   {
+    "signal": "mean_keypoint_confidence",
+    "n": 703,
+    "spearman": 0.3513
+   },
+   {
+    "signal": "min_wrist_confidence",
+    "n": 703,
+    "spearman": 0.3298
+   },
+   {
+    "signal": "wrist_confidence",
+    "n": 703,
+    "spearman": 0.3137
+   },
+   {
+    "signal": "minimum_keypoint_confidence",
+    "n": 703,
+    "spearman": 0.2883
+   },
+   {
+    "signal": "median_keypoint_confidence",
+    "n": 703,
+    "spearman": 0.2843
+   },
+   {
+    "signal": "critical_lower_body_confidence",
+    "n": 703,
+    "spearman": 0.2075
+   },
+   {
+    "signal": "keypoint_span_norm",
+    "n": 703,
+    "spearman": 0.0709
+   },
+   {
+    "signal": "box_norm_px",
+    "n": 703,
+    "spearman": -0.0022
+   },
+   {
+    "signal": "torso_length_norm",
+    "n": 703,
+    "spearman": -0.0203
+   },
+   {
+    "signal": "max_outside_box_norm",
+    "n": 703,
+    "spearman": -0.0219
+   }
+  ],
+  "feature_distributions": [
+   {
+    "feature": "mean_keypoint_confidence",
+    "n": 703,
+    "mean": 0.8937,
+    "min": 0.5348,
+    "max": 0.98,
+    "p1": 0.6108,
+    "p5": 0.7968,
+    "p10": 0.8256,
+    "p25": 0.8727,
+    "p50": 0.9098,
+    "p75": 0.9336,
+    "p90": 0.9454,
+    "p95": 0.9513,
+    "p99": 0.9656
+   },
+   {
+    "feature": "median_keypoint_confidence",
+    "n": 703,
+    "mean": 0.9219,
+    "min": 0.561,
+    "max": 0.9805,
+    "p1": 0.759,
+    "p5": 0.8497,
+    "p10": 0.8771,
+    "p25": 0.9087,
+    "p50": 0.9312,
+    "p75": 0.9487,
+    "p90": 0.959,
+    "p95": 0.9639,
+    "p99": 0.9712
+   },
+   {
+    "feature": "minimum_keypoint_confidence",
+    "n": 703,
+    "mean": 0.6382,
+    "min": 0.0102,
+    "max": 0.9146,
+    "p1": 0.017,
+    "p5": 0.176,
+    "p10": 0.3677,
+    "p25": 0.5363,
+    "p50": 0.6851,
+    "p75": 0.8059,
+    "p90": 0.8557,
+    "p95": 0.8706,
+    "p99": 0.896
+   },
+   {
+    "feature": "critical_lower_body_confidence",
+    "n": 703,
+    "mean": 0.8779,
+    "min": 0.1948,
+    "max": 0.9881,
+    "p1": 0.2296,
+    "p5": 0.7558,
+    "p10": 0.832,
+    "p25": 0.8757,
+    "p50": 0.9033,
+    "p75": 0.9234,
+    "p90": 0.9387,
+    "p95": 0.9467,
+    "p99": 0.9664
+   },
+   {
+    "feature": "wrist_confidence",
+    "n": 703,
+    "mean": 0.8814,
+    "min": 0.3529,
+    "max": 1.0413,
+    "p1": 0.4928,
+    "p5": 0.6056,
+    "p10": 0.6962,
+    "p25": 0.8307,
+    "p50": 0.9277,
+    "p75": 0.9643,
+    "p90": 0.9894,
+    "p95": 1.0031,
+    "p99": 1.0226
+   },
+   {
+    "feature": "min_wrist_confidence",
+    "n": 703,
+    "mean": 0.8088,
+    "min": 0.0456,
+    "max": 1.0332,
+    "p1": 0.1444,
+    "p5": 0.3482,
+    "p10": 0.4754,
+    "p25": 0.7412,
+    "p50": 0.8984,
+    "p75": 0.9433,
+    "p90": 0.9746,
+    "p95": 0.9862,
+    "p99": 1.0068
+   },
+   {
+    "feature": "torso_length_norm",
+    "n": 703,
+    "mean": 0.2717,
+    "min": 0.153,
+    "max": 0.62,
+    "p1": 0.1754,
+    "p5": 0.1956,
+    "p10": 0.2097,
+    "p25": 0.2387,
+    "p50": 0.268,
+    "p75": 0.2954,
+    "p90": 0.3199,
+    "p95": 0.331,
+    "p99": 0.5984
+   },
+   {
+    "feature": "shoulder_separation_norm",
+    "n": 703,
+    "mean": 0.143,
+    "min": 0.0061,
+    "max": 0.3893,
+    "p1": 0.0157,
+    "p5": 0.0354,
+    "p10": 0.0678,
+    "p25": 0.1106,
+    "p50": 0.1478,
+    "p75": 0.1764,
+    "p90": 0.2047,
+    "p95": 0.224,
+    "p99": 0.3121
+   },
+   {
+    "feature": "hip_separation_norm",
+    "n": 703,
+    "mean": 0.099,
+    "min": 0.0007,
+    "max": 0.2545,
+    "p1": 0.0103,
+    "p5": 0.0347,
+    "p10": 0.0528,
+    "p25": 0.0786,
+    "p50": 0.099,
+    "p75": 0.122,
+    "p90": 0.1418,
+    "p95": 0.1577,
+    "p99": 0.2121
+   },
+   {
+    "feature": "keypoint_span_norm",
+    "n": 703,
+    "mean": 0.7856,
+    "min": 0.4785,
+    "max": 1.0155,
+    "p1": 0.5905,
+    "p5": 0.6469,
+    "p10": 0.6854,
+    "p25": 0.7395,
+    "p50": 0.7926,
+    "p75": 0.8317,
+    "p90": 0.8887,
+    "p95": 0.9068,
+    "p99": 0.9381
+   },
+   {
+    "feature": "max_outside_box_norm",
+    "n": 703,
+    "mean": 0.0023,
+    "min": 0.0,
+    "max": 0.3175,
+    "p1": 0.0,
+    "p5": 0.0,
+    "p10": 0.0,
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "p90": 0.0,
+    "p95": 0.0068,
+    "p99": 0.0758
+   },
+   {
+    "feature": "thigh_over_torso",
+    "n": 703,
+    "mean": 0.8195,
+    "min": 0.1333,
+    "max": 1.3507,
+    "p1": 0.5458,
+    "p5": 0.6525,
+    "p10": 0.6931,
+    "p25": 0.7431,
+    "p50": 0.8013,
+    "p75": 0.8888,
+    "p90": 0.9685,
+    "p95": 1.044,
+    "p99": 1.2273
+   }
+  ]
+ },
+ "geometry_calibration": {
+  "bounds": {
+   "min_keypoint_span_norm": 0.2304,
+   "min_torso_length_norm": 0.0079,
+   "max_outside_box_norm": 0.2786
+  },
+  "source": "train split ground-truth keypoints and boxes",
+  "n_poses": 3346,
+  "safety_factors": {
+   "lower": 0.5,
+   "upper": 2.0
+  },
+  "rationale": "each bound sits beyond the most extreme REAL annotated pose in train by the safety factor, so no legitimate badminton posture can trip it; these detect catastrophic inference or transform failure only",
+  "rejected_check": {
+   "name": "thigh_over_torso limb ratio",
+   "measured_range_in_train_ground_truth": [
+    0.0,
+    29.5756
+   ],
+   "decision": "DROPPED",
+   "why": "the corpus contains degenerate torso annotations (torso_length_norm reaches 0.0158), so the ratio spans 0.00 to 29.58 among REAL annotated poses. Any bound outside that range cannot fire, and a reason code that cannot occur is worse than no check. Measured and published here, not enforced.",
+   "distribution": {
+    "p0.1": 0.006,
+    "p1": 0.159,
+    "p5": 0.4523,
+    "p50": 0.8508,
+    "p95": 1.4045,
+    "p99": 2.0489,
+    "p99.9": 2.9487,
+    "min": 0.0,
+    "max": 29.5756,
+    "n": 3346
+   }
+  },
+  "distributions": {
+   "keypoint_span_norm": {
+    "p0.1": 0.4848,
+    "p1": 0.5778,
+    "p5": 0.6482,
+    "p50": 0.8122,
+    "p95": 0.9143,
+    "p99": 0.9685,
+    "p99.9": 0.9843,
+    "min": 0.4609,
+    "max": 1.0138,
+    "n": 3346
+   },
+   "torso_length_norm": {
+    "p0.1": 0.1153,
+    "p1": 0.1503,
+    "p5": 0.1869,
+    "p50": 0.2755,
+    "p95": 0.4571,
+    "p99": 0.6453,
+    "p99.9": 0.7058,
+    "min": 0.0158,
+    "max": 0.7137,
+    "n": 3346
+   },
+   "max_outside_box_norm": {
+    "p0.1": 0.0,
+    "p1": 0.0,
+    "p5": 0.0,
+    "p50": 0.0,
+    "p95": 0.0004,
+    "p99": 0.0054,
+    "p99.9": 0.0439,
+    "min": 0.0,
+    "max": 0.1393,
+    "n": 3346
+   },
+   "thigh_over_torso": {
+    "p0.1": 0.006,
+    "p1": 0.159,
+    "p5": 0.4523,
+    "p50": 0.8508,
+    "p95": 1.4045,
+    "p99": 2.0489,
+    "p99.9": 2.9487,
+    "min": 0.0,
+    "max": 29.5756,
+    "n": 3346
+   }
+  }
+ }
+}

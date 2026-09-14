@@ -1,0 +1,283 @@
+{
+ "service_version": "bfmd_audit_service/1",
+ "states": [
+  "DIRECT_MATCH",
+  "NO_MATCH",
+  "POSSIBLE_MAPPING_REQUIRES_DOMAIN_REVIEW",
+  "NOT_APPLICABLE"
+ ],
+ "target_taxonomy": [
+  "SMASH",
+  "CLEAR",
+  "DROP",
+  "DRIVE",
+  "LIFT",
+  "NET_SHOT",
+  "DEFENCE"
+ ],
+ "target_definition_status": {
+  "SMASH": "PENDING",
+  "CLEAR": "PENDING",
+  "DROP": "PENDING",
+  "DRIVE": "PENDING",
+  "LIFT": "PENDING",
+  "NET_SHOT": "PENDING",
+  "DEFENCE": "PENDING"
+ },
+ "rows": [
+  {
+   "target_label": "SMASH",
+   "bfmd_label": "smash",
+   "lexical_state": "DIRECT_MATCH",
+   "source_count": 1354,
+   "mapping_status": "NOT_AUTHORISED",
+   "approved_target_label": null,
+   "note": "Spelled the same. That is a lexical fact, not an approved correspondence."
+  },
+  {
+   "target_label": "CLEAR",
+   "bfmd_label": "clear",
+   "lexical_state": "DIRECT_MATCH",
+   "source_count": 606,
+   "mapping_status": "NOT_AUTHORISED",
+   "approved_target_label": null,
+   "note": "Spelled the same. That is a lexical fact, not an approved correspondence."
+  },
+  {
+   "target_label": "DROP",
+   "bfmd_label": "drop",
+   "lexical_state": "DIRECT_MATCH",
+   "source_count": 905,
+   "mapping_status": "NOT_AUTHORISED",
+   "approved_target_label": null,
+   "note": "Spelled the same. That is a lexical fact, not an approved correspondence."
+  },
+  {
+   "target_label": "DRIVE",
+   "bfmd_label": "drive",
+   "lexical_state": "DIRECT_MATCH",
+   "source_count": 868,
+   "mapping_status": "NOT_AUTHORISED",
+   "approved_target_label": null,
+   "note": "Spelled the same. That is a lexical fact, not an approved correspondence."
+  },
+  {
+   "target_label": "LIFT",
+   "bfmd_label": "lift",
+   "lexical_state": "DIRECT_MATCH",
+   "source_count": 2098,
+   "mapping_status": "NOT_AUTHORISED",
+   "approved_target_label": null,
+   "note": "Spelled the same. That is a lexical fact, not an approved correspondence."
+  },
+  {
+   "target_label": "NET_SHOT",
+   "bfmd_label": "net_shot",
+   "lexical_state": "DIRECT_MATCH",
+   "source_count": 2875,
+   "mapping_status": "NOT_AUTHORISED",
+   "approved_target_label": null,
+   "note": "Spelled the same. That is a lexical fact, not an approved correspondence."
+  },
+  {
+   "target_label": "DEFENCE",
+   "bfmd_label": null,
+   "lexical_state": "NO_MATCH",
+   "source_count": null,
+   "mapping_status": "NOT_AUTHORISED",
+   "approved_target_label": null,
+   "note": "No BFMD label spells DEFENCE. The count is null, NOT zero - zero would read as 'BFMD contains no defensive shots', which is false and is not what was measured."
+  }
+ ],
+ "unmatched_bfmd_labels": [
+  {
+   "bfmd_label": "block",
+   "count": 919,
+   "lexical_state": "POSSIBLE_MAPPING_REQUIRES_DOMAIN_REVIEW",
+   "mapping_status": "NOT_AUTHORISED",
+   "approved_target_label": null,
+   "note": "No target label spells this. A correspondence may exist and only a domain reviewer can establish it."
+  },
+  {
+   "bfmd_label": "serve",
+   "count": 833,
+   "lexical_state": "NOT_APPLICABLE",
+   "mapping_status": "NOT_AUTHORISED",
+   "approved_target_label": null,
+   "note": "A serve. This project keeps SERVE in a separate vocabulary from the seven stroke targets, so it is out of scope here rather than unmatched."
+  },
+  {
+   "bfmd_label": "push",
+   "count": 510,
+   "lexical_state": "POSSIBLE_MAPPING_REQUIRES_DOMAIN_REVIEW",
+   "mapping_status": "NOT_AUTHORISED",
+   "approved_target_label": null,
+   "note": "No target label spells this. A correspondence may exist and only a domain reviewer can establish it."
+  },
+  {
+   "bfmd_label": "press",
+   "count": 155,
+   "lexical_state": "POSSIBLE_MAPPING_REQUIRES_DOMAIN_REVIEW",
+   "mapping_status": "NOT_AUTHORISED",
+   "approved_target_label": null,
+   "note": "No target label spells this. A correspondence may exist and only a domain reviewer can establish it."
+  },
+  {
+   "bfmd_label": "net_kill",
+   "count": 93,
+   "lexical_state": "POSSIBLE_MAPPING_REQUIRES_DOMAIN_REVIEW",
+   "mapping_status": "NOT_AUTHORISED",
+   "approved_target_label": null,
+   "note": "No target label spells this. A correspondence may exist and only a domain reviewer can establish it."
+  },
+  {
+   "bfmd_label": "flick_serve",
+   "count": 85,
+   "lexical_state": "NOT_APPLICABLE",
+   "mapping_status": "NOT_AUTHORISED",
+   "approved_target_label": null,
+   "note": "A serve. This project keeps SERVE in a separate vocabulary from the seven stroke targets, so it is out of scope here rather than unmatched."
+  }
+ ],
+ "direct_matches": [
+  "CLEAR",
+  "DRIVE",
+  "DROP",
+  "LIFT",
+  "NET_SHOT",
+  "SMASH"
+ ],
+ "direct_match_count": 6,
+ "defence": {
+  "state": "NOT_ESTABLISHED",
+  "count": null,
+  "why": "A block is a specific reply - a short, soft return of a smash, usually played in front of the body toward the net. DEFENCE, as this project declares it, has no approved definition yet, so there is nothing for `block` to be equal to. Mapping the two would not be a translation; it would be an act of definition, performed by a script, for the one class in the taxonomy that has no evidence behind it."
+ },
+ "forbidden_without_approval": [
+  {
+   "bfmd_label": "block",
+   "target_label": "DEFENCE",
+   "applied": false
+  },
+  {
+   "bfmd_label": "push",
+   "target_label": "DRIVE",
+   "applied": false
+  },
+  {
+   "bfmd_label": "net_kill",
+   "target_label": "NET_SHOT",
+   "applied": false
+  },
+  {
+   "bfmd_label": "hit",
+   "target_label": "ANY_STROKE",
+   "applied": false
+  },
+  {
+   "bfmd_label": "press",
+   "target_label": "DEFENCE",
+   "applied": false
+  },
+  {
+   "bfmd_label": "forehand",
+   "target_label": "CLEAR",
+   "applied": false
+  },
+  {
+   "bfmd_label": "backhand",
+   "target_label": "DRIVE",
+   "applied": false
+  }
+ ],
+ "why_no_mapping_is_authorised": "Every one of this project's seven stroke definitions is PENDING. A mapping is a claim that two definitions agree, and one side of every such claim does not exist yet. Six exact spellings do not change that.",
+ "lexical_is_not_semantic": "lexical_state and mapping_status are separate axes on purpose. Collapsing them would turn a spelling coincidence into an authorisation.",
+ "generated_at": "2026-09-11T12:58:36.114300+00:00",
+ "class_counts": {
+  "service_version": "bfmd_audit_service/1",
+  "per_target_class": {
+   "SMASH": {
+    "raw_count": 1354,
+    "unique_matches": 12,
+    "unique_rallies": 716,
+    "unique_sets": 29,
+    "unique_players": 9,
+    "unique_contact_frames": 1354,
+    "bfmd_label": "smash"
+   },
+   "CLEAR": {
+    "raw_count": 606,
+    "unique_matches": 12,
+    "unique_rallies": 328,
+    "unique_sets": 29,
+    "unique_players": 9,
+    "unique_contact_frames": 606,
+    "bfmd_label": "clear"
+   },
+   "DROP": {
+    "raw_count": 905,
+    "unique_matches": 12,
+    "unique_rallies": 477,
+    "unique_sets": 29,
+    "unique_players": 9,
+    "unique_contact_frames": 905,
+    "bfmd_label": "drop"
+   },
+   "DRIVE": {
+    "raw_count": 868,
+    "unique_matches": 12,
+    "unique_rallies": 456,
+    "unique_sets": 29,
+    "unique_players": 9,
+    "unique_contact_frames": 868,
+    "bfmd_label": "drive"
+   },
+   "LIFT": {
+    "raw_count": 2098,
+    "unique_matches": 12,
+    "unique_rallies": 824,
+    "unique_sets": 29,
+    "unique_players": 9,
+    "unique_contact_frames": 2098,
+    "bfmd_label": "lift"
+   },
+   "NET_SHOT": {
+    "raw_count": 2875,
+    "unique_matches": 12,
+    "unique_rallies": 850,
+    "unique_sets": 29,
+    "unique_players": 9,
+    "unique_contact_frames": 2875,
+    "bfmd_label": "net_shot"
+   }
+  },
+  "block": {
+   "raw_count": 919,
+   "unique_matches": 12,
+   "unique_rallies": 529,
+   "unique_sets": 29,
+   "unique_players": 9,
+   "unique_contact_frames": 919,
+   "bfmd_label": "block"
+  },
+  "defence": {
+   "count": "NOT_ESTABLISHED",
+   "potential_candidates_were_not_inferred": true,
+   "why": "A block is a specific reply - a short, soft return of a smash, usually played in front of the body toward the net. DEFENCE, as this project declares it, has no approved definition yet, so there is nothing for `block` to be equal to. Mapping the two would not be a translation; it would be an act of definition, performed by a script, for the one class in the taxonomy that has no evidence behind it."
+  },
+  "unresolved_labels": {
+   "serve": 833,
+   "push": 510,
+   "press": 155,
+   "net_kill": 93,
+   "flick_serve": 85
+  },
+  "unresolved_total": 1676,
+  "totals": {
+   "records": 11301,
+   "in_six_direct_classes": 8706,
+   "block": 919,
+   "unresolved": 1676
+  }
+ }
+}

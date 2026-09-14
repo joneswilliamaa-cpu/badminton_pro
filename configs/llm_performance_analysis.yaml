@@ -1,0 +1,59 @@
+# ============================================================================
+# LLM_PERFORMANCE_ANALYSIS - a grounded explanation layer over badminton analytics.
+#
+# THIS FILE IS SEPARATE FROM config/unified_pipeline.yaml ON PURPOSE. The perception
+# pipeline never reads it and never calls this layer, so no setting here can change a frame
+# record. That is a stronger isolation guarantee than three arms that happened to match.
+#
+# SHIPS DISABLED, and `enabled: true` alone is REFUSED: the four generation parameters and
+# the timeout are NOT CALIBRATED and ship null. Choosing a temperature is choosing how the
+# model behaves, and the honest way to choose is against a declared evaluation with an
+# authority behind it - not by picking a common value.
+llm_performance_analysis:
+  enabled: false
+  mode: experimental          # `production` is refused: no grounding evaluation has run
+  action: observe             # emit / publish / answer_user / score_match / declare_winner
+                              # are refused BY NAME, so the error explains itself
+
+  policy_version: llm_performance_analysis/1
+  schema_version: llm_performance_analysis/1
+
+  model:
+    family: qwen
+    name: Qwen2.5-1.5B
+    # Resolved from the LOCAL HuggingFace cache only. If it is not there the runtime
+    # reports MODEL_ABSENT and the layer degrades - it never downloads, and it never
+    # substitutes a different model that happens to be cached.
+    path: null
+    local_only: true          # false is refused: remote weights cannot be checked against
+                              # the digest recorded in the evaluation artefacts
+    allow_network: false      # true is refused: a model that can reach the network can be
+                              # given instructions the evidence boundary never sees
+    device: auto
+
+  generation:
+    # ---- NOT CALIBRATED. All null. Enabling the layer with any of them null raises.
+    max_new_tokens: null
+    temperature: null
+    top_p: null
+    repetition_penalty: null
+    # A non-zero temperature without a seed is refused: determinism of the validated
+    # result is a requirement here, not a convenience.
+    seed: null
+    # Required when enabled. A generation with no deadline can stall the caller, and the
+    # analytics pipeline must continue when this layer fails.
+    timeout_seconds: null
+
+  # ---- DECLARED STRUCTURAL. Bounds and shapes, never model behaviour.
+  # Minimality is a safety property: a cell in the bundle is a cell the model may cite, and
+  # a cell it cannot cite it cannot misuse.
+  max_evidence_cells: 48
+  max_question_chars: 512
+  cache_max_entries: 256
+  prompt_version: llm_analysis_prompt/1
+
+  # ---- VALIDATOR POLICY. Declared, never tuned against evaluation results.
+  # A written figure must equal the CITED evidence value rounded to the precision the
+  # figure was written at: 4.2137 may be written 4.21, 4.2 or 4, but never 4.3.
+  numeric_rounding_max_decimals: 6
+  numeric_relative_tolerance: 0.0

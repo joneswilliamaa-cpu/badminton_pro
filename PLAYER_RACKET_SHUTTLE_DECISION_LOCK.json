@@ -1,0 +1,337 @@
+{
+ "locked": true,
+ "locked_before_frozen_test_was_read": true,
+ "component": "PLAYER_RACKET_SHUTTLE_ASSOCIATION",
+ "dataset": {
+  "episodes_file": "outputs/shuttle_association/labels/episodes_frozen.json",
+  "labels_file": "outputs/shuttle_association/labels/pass1.json",
+  "population_episodes": 1466,
+  "sampled_episodes": 111,
+  "band_population_share": {
+   "0.00-0.10": 0.09345,
+   "0.10-0.25": 0.06958,
+   "0.25-0.50": 0.18895,
+   "0.50-1.00": 0.31514,
+   "1.00+": 0.33288
+  },
+  "label_definitions": {
+   "<letter>": "the shuttle is AT that pair's racket: at or immediately adjacent to the racket head, within roughly one racket length, and no other visible player-racket pair is comparably close. This does NOT require visible contact and is NOT a claim about who hit it.",
+   "NO_ASSOCIATION": "the shuttle is in open flight, on the floor, in the crowd, or otherwise not at any candidate pair's racket - even if one player happens to be the nearest thing to it.",
+   "AMBIGUOUS": "two or more candidate pairs are comparably close to the shuttle and the frame does not separate them.",
+   "UNCERTAIN": "the reviewer cannot tell from this frame - motion blur, occlusion, the shuttle is not locatable in the image. NEVER folded into a positive or a negative.",
+   "NOT_A_SHUTTLE": "the shuttle detection is a FALSE POSITIVE - the marked object is not a shuttlecock. Kept as its own class: the shuttle detector runs at precision 0.728, so this is a normal input, and a policy that associates a false shuttle with a real player is making the exact error this layer exists to prevent."
+  },
+  "label_independence_caveat": "The label criterion ('the shuttle is at that racket') and the policy's evidence (shuttle-to-racket distance) are NOT independent. The reviewer sees only pixels - no score, no threshold, no normalised distance - but both the human and the model are reasoning about the same visible relationship. This evaluation therefore measures whether the policy reproduces a careful frame-level human judgement. It does NOT measure recovery of physical contact, which nothing in this corpus establishes."
+ },
+ "split": {
+  "declared_before_any_label_exists": true,
+  "unit": "SOURCE VIDEO",
+  "why_by_video": "consecutive frames of one rally are near-duplicates of each other. A random frame-level split would put a frame in training and its neighbour in test and would measure memorisation of a rally. Splitting by source also separates camera, venue, lighting, kit and broadcast style, which is what a new upload actually differs by.",
+  "splits": {
+   "development": [
+    "video2_edwin"
+   ],
+   "validation": [
+    "video1_kff",
+    "video4_allindia"
+   ],
+   "frozen_test": [
+    "video5_lindan",
+    "video3_usopen"
+   ],
+   "negative_control": [
+    "video21_amateur",
+    "night_portrait"
+   ]
+  },
+  "rationale": {
+   "development": "720p60 doubles, court-valid throughout, pose-rich (1,425 HIGH / 832 MEDIUM poses among eligible players) and 730 scoreable pairs. The ablation needs the regime where every evidence component is actually present, or it cannot tell components apart.",
+   "validation": "two DIFFERENT broadcast styles - 1080p doubles with camera cuts, and mixed doubles. Thresholds are selected here and nowhere else.",
+   "frozen_test": "edited singles highlights and a broadcast singles final: the two regimes least like development, and TWO clips so a clip-level interval is computable at all. Locked until the policy is final.",
+   "negative_control": "video21_amateur is NOT BADMINTON - it is a screen recording of a football coaching dashboard - and night_portrait is a handheld portrait night clip that is 154/390 predicted boxes wholly off-frame. Both contribute 3 scoreable pairs each, far too few to split on, and both are used only to check that the policy refuses."
+  },
+  "episodes_per_split": {
+   "negative_control": 6,
+   "validation": 47,
+   "development": 24,
+   "frozen_test": 34
+  }
+ },
+ "selection_rule": {
+  "objective": "maximise correct associations on VALIDATION",
+  "hard_constraint": "ZERO false associations on validation",
+  "why_zero": "a false association attributes a shuttle - and everything a later hit detector would compute from it - to the wrong player, and no downstream stage can detect the error. At 46 scoreable validation episodes a non-zero count cannot be estimated as a RATE anyway, so the only defensible constraint at this size is that none occur.",
+  "tie_breaks": [
+   "fewer accepted-but-wrong of any kind",
+   "larger association threshold (more conservative)",
+   "larger ambiguity margin (more willing to refuse)",
+   "smaller distance gate (fewer candidates considered at all)"
+  ],
+  "threshold_candidates": "midpoints between adjacent observed scores on VALIDATION",
+  "frozen_test_never_used_for_selection": true
+ },
+ "grid": {
+  "max_shuttle_gap_player_heights": [
+   0.1,
+   0.15,
+   0.25,
+   0.4,
+   0.6
+  ],
+  "racket_metric": [
+   "box",
+   "centre"
+  ],
+  "tau_racket_player_heights": [
+   0.05,
+   0.1,
+   0.2,
+   0.35
+  ],
+  "tau_player_player_heights": [
+   0.25,
+   0.5
+  ],
+  "player_shuttle_weight": [
+   0.0,
+   0.3
+  ],
+  "ambiguity_margin": [
+   0.02,
+   0.05,
+   0.1,
+   0.2
+  ]
+ },
+ "chosen_ablation": "A_geometry_only",
+ "selected_config": {
+  "enabled": true,
+  "association_threshold": 0.812599,
+  "ambiguity_margin": 0.2,
+  "max_shuttle_gap_player_heights": 0.1,
+  "racket_metric": "box",
+  "tau_racket_player_heights": 0.35,
+  "tau_player_player_heights": 0.5,
+  "player_shuttle_weight": 0.3,
+  "use_pose_evidence": false,
+  "pose_weight": 0.0,
+  "use_temporal_evidence": false,
+  "temporal_weight": 0.0,
+  "temporal_expiry_frames": 5,
+  "allow_recovered_players": true,
+  "require_confirmed_track": true
+ },
+ "validation_result": {
+  "n": 47,
+  "correct": 11,
+  "false_association": 0,
+  "miss": 0,
+  "correct_rejection": 36,
+  "gt_ambiguous_excluded": 0,
+  "policy_refused": 36,
+  "policy_associated": 11,
+  "status_counts": {
+   "ASSOCIATED": 11,
+   "NONE": 36
+  },
+  "episodes_with_pose_input": 0,
+  "episodes_with_temporal_input": 0,
+  "n_positive": 11,
+  "n_negative": 36,
+  "association_precision": 1.0,
+  "association_recall": 1.0,
+  "association_f1": 1.0,
+  "false_association_rate": 0.0,
+  "false_rejection_rate": 0.0,
+  "correct_rejection_rate": 1.0,
+  "association_coverage": 0.234,
+  "not_evaluated_rate": 0.0,
+  "precision_ci95_wilson": [
+   0.7412,
+   1.0
+  ],
+  "recall_ci95_wilson": [
+   0.7412,
+   1.0
+  ],
+  "want_pose": false,
+  "want_temporal": false
+ },
+ "ablation_validation_results": {
+  "A_geometry_only": {
+   "n": 47,
+   "correct": 11,
+   "false_association": 0,
+   "miss": 0,
+   "correct_rejection": 36,
+   "gt_ambiguous_excluded": 0,
+   "policy_refused": 36,
+   "policy_associated": 11,
+   "status_counts": {
+    "ASSOCIATED": 11,
+    "NONE": 36
+   },
+   "episodes_with_pose_input": 0,
+   "episodes_with_temporal_input": 0,
+   "n_positive": 11,
+   "n_negative": 36,
+   "association_precision": 1.0,
+   "association_recall": 1.0,
+   "association_f1": 1.0,
+   "false_association_rate": 0.0,
+   "false_rejection_rate": 0.0,
+   "correct_rejection_rate": 1.0,
+   "association_coverage": 0.234,
+   "not_evaluated_rate": 0.0,
+   "precision_ci95_wilson": [
+    0.7412,
+    1.0
+   ],
+   "recall_ci95_wilson": [
+    0.7412,
+    1.0
+   ],
+   "want_pose": false,
+   "want_temporal": false
+  },
+  "B_geometry_plus_temporal": {
+   "n": 47,
+   "correct": 11,
+   "false_association": 0,
+   "miss": 0,
+   "correct_rejection": 36,
+   "gt_ambiguous_excluded": 0,
+   "policy_refused": 36,
+   "policy_associated": 11,
+   "status_counts": {
+    "ASSOCIATED": 11,
+    "NONE": 36
+   },
+   "episodes_with_pose_input": 0,
+   "episodes_with_temporal_input": 6,
+   "n_positive": 11,
+   "n_negative": 36,
+   "association_precision": 1.0,
+   "association_recall": 1.0,
+   "association_f1": 1.0,
+   "false_association_rate": 0.0,
+   "false_rejection_rate": 0.0,
+   "correct_rejection_rate": 1.0,
+   "association_coverage": 0.234,
+   "not_evaluated_rate": 0.0,
+   "precision_ci95_wilson": [
+    0.7412,
+    1.0
+   ],
+   "recall_ci95_wilson": [
+    0.7412,
+    1.0
+   ],
+   "want_pose": false,
+   "want_temporal": true
+  },
+  "C_geometry_plus_pose": {
+   "n": 47,
+   "correct": 11,
+   "false_association": 0,
+   "miss": 0,
+   "correct_rejection": 36,
+   "gt_ambiguous_excluded": 0,
+   "policy_refused": 36,
+   "policy_associated": 11,
+   "status_counts": {
+    "ASSOCIATED": 11,
+    "NONE": 36
+   },
+   "episodes_with_pose_input": 10,
+   "episodes_with_temporal_input": 0,
+   "n_positive": 11,
+   "n_negative": 36,
+   "association_precision": 1.0,
+   "association_recall": 1.0,
+   "association_f1": 1.0,
+   "false_association_rate": 0.0,
+   "false_rejection_rate": 0.0,
+   "correct_rejection_rate": 1.0,
+   "association_coverage": 0.234,
+   "not_evaluated_rate": 0.0,
+   "precision_ci95_wilson": [
+    0.7412,
+    1.0
+   ],
+   "recall_ci95_wilson": [
+    0.7412,
+    1.0
+   ],
+   "want_pose": true,
+   "want_temporal": false
+  },
+  "D_all_evidence": {
+   "n": 47,
+   "correct": 11,
+   "false_association": 0,
+   "miss": 0,
+   "correct_rejection": 36,
+   "gt_ambiguous_excluded": 0,
+   "policy_refused": 36,
+   "policy_associated": 11,
+   "status_counts": {
+    "ASSOCIATED": 11,
+    "NONE": 36
+   },
+   "episodes_with_pose_input": 10,
+   "episodes_with_temporal_input": 5,
+   "n_positive": 11,
+   "n_negative": 36,
+   "association_precision": 1.0,
+   "association_recall": 1.0,
+   "association_f1": 1.0,
+   "false_association_rate": 0.0,
+   "false_rejection_rate": 0.0,
+   "correct_rejection_rate": 1.0,
+   "association_coverage": 0.234,
+   "not_evaluated_rate": 0.0,
+   "precision_ci95_wilson": [
+    0.7412,
+    1.0
+   ],
+   "recall_ci95_wilson": [
+    0.7412,
+    1.0
+   ],
+   "want_pose": true,
+   "want_temporal": true
+  }
+ },
+ "metric_definitions": {
+  "correct": "truth names a track and the policy named that same track",
+  "false_association": "policy named a track that is not the correct one, or named any track when the truth is that there is none",
+  "miss": "truth names a track and the policy refused",
+  "correct_rejection": "truth is no-association (incl. NOT_A_SHUTTLE) and the policy refused",
+  "gt_ambiguous": "excluded from precision/recall, reported separately"
+ },
+ "minimum_sample_requirements": {
+  "frozen_test_episodes": 30,
+  "frozen_test_positives": 12,
+  "frozen_test_negatives": 12,
+  "frozen_test_clips": 2,
+  "held_out_ambiguous_episodes_for_an_ambiguity_claim": 5
+ },
+ "acceptance_criteria_for_SHIPPING_ENABLED": {
+  "1_false_association_count_on_frozen_test": 0,
+  "2_association_precision": ">= 0.90",
+  "3_association_recall": ">= 0.70",
+  "4_precision_lower_confidence_bound_clip_level": ">= 0.75",
+  "5_negative_controls_produce_zero_false_associations": true,
+  "6_predicted_players_never_eligible": true,
+  "7_no_regression_in_the_502_existing_tests": true,
+  "8_bounded_memory_over_a_long_soak": true,
+  "9_disabled_output_byte_identical": true,
+  "10_failure_isolation_verified": true,
+  "11_ambiguity_evaluated_on_real_held_out_data": true,
+  "12_clip_level_uncertainty_reported": true
+ },
+ "enabled_disabled_decision_rule": "SHIP ENABLED only if EVERY acceptance criterion above passes. If any fails, the component is IMPLEMENTED and SHIPPED DISABLED, and the report says which criterion failed. DO NOT relax a criterion after seeing the frozen result.",
+ "recovered_player_policy": "allow_recovered_players is part of the SELECTED config above and its effect is reported as its own stratum on the frozen test.",
+ "ambiguity_policy": "AMBIGUOUS is emitted when the runner-up is within ambiguity_margin of the best candidate AND the best clears the acceptance threshold. It is never converted to an association by tie-breaking."
+}

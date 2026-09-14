@@ -1,0 +1,368 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FULL_STACK_ANALYTICS",
+  "schema_version": "full_stack_analytics/1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "video_id",
+    "measured_analytics",
+    "experimental_unvalidated_analytics",
+    "unavailable_analytics",
+    "ambiguous_analytics",
+    "provenance",
+    "evidence_summary"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "full_stack_analytics/1"
+    },
+    "video_id": {
+      "type": "string"
+    },
+    "runtime": {
+      "const": "PRODUCTION_FULL_STACK_ENABLED"
+    },
+    "measured_analytics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "metric_name",
+          "value",
+          "unit",
+          "evidence_status",
+          "source_component",
+          "provenance"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "metric_name": {
+            "type": "string"
+          },
+          "value": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ]
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence_status": {
+            "type": "string",
+            "enum": [
+              "MEASURED",
+              "NOT_MEASURED",
+              "NOT_VALIDATED",
+              "UNAVAILABLE",
+              "AMBIGUOUS",
+              "REJECTED"
+            ]
+          },
+          "source_component": {
+            "type": "string"
+          },
+          "provenance": {
+            "type": "object",
+            "required": [
+              "pipeline",
+              "config_digest",
+              "component",
+              "validated"
+            ],
+            "properties": {
+              "pipeline": {
+                "type": "string"
+              },
+              "config_digest": {
+                "type": "string"
+              },
+              "component": {
+                "type": "string"
+              },
+              "validated": {
+                "type": "boolean",
+                "const": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "experimental_unvalidated_analytics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "metric_name",
+          "value",
+          "unit",
+          "evidence_status",
+          "source_component",
+          "provenance"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "metric_name": {
+            "type": "string"
+          },
+          "value": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ]
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence_status": {
+            "type": "string",
+            "enum": [
+              "MEASURED",
+              "NOT_MEASURED",
+              "NOT_VALIDATED",
+              "UNAVAILABLE",
+              "AMBIGUOUS",
+              "REJECTED"
+            ]
+          },
+          "source_component": {
+            "type": "string"
+          },
+          "provenance": {
+            "type": "object",
+            "required": [
+              "pipeline",
+              "config_digest",
+              "component",
+              "validated"
+            ],
+            "properties": {
+              "pipeline": {
+                "type": "string"
+              },
+              "config_digest": {
+                "type": "string"
+              },
+              "component": {
+                "type": "string"
+              },
+              "validated": {
+                "type": "boolean",
+                "const": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "unavailable_analytics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "metric_name",
+          "value",
+          "unit",
+          "evidence_status",
+          "source_component",
+          "provenance"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "metric_name": {
+            "type": "string"
+          },
+          "value": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ]
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence_status": {
+            "type": "string",
+            "enum": [
+              "MEASURED",
+              "NOT_MEASURED",
+              "NOT_VALIDATED",
+              "UNAVAILABLE",
+              "AMBIGUOUS",
+              "REJECTED"
+            ]
+          },
+          "source_component": {
+            "type": "string"
+          },
+          "provenance": {
+            "type": "object",
+            "required": [
+              "pipeline",
+              "config_digest",
+              "component",
+              "validated"
+            ],
+            "properties": {
+              "pipeline": {
+                "type": "string"
+              },
+              "config_digest": {
+                "type": "string"
+              },
+              "component": {
+                "type": "string"
+              },
+              "validated": {
+                "type": "boolean",
+                "const": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "ambiguous_analytics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "metric_name",
+          "value",
+          "unit",
+          "evidence_status",
+          "source_component",
+          "provenance"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "metric_name": {
+            "type": "string"
+          },
+          "value": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ]
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence_status": {
+            "type": "string",
+            "enum": [
+              "MEASURED",
+              "NOT_MEASURED",
+              "NOT_VALIDATED",
+              "UNAVAILABLE",
+              "AMBIGUOUS",
+              "REJECTED"
+            ]
+          },
+          "source_component": {
+            "type": "string"
+          },
+          "provenance": {
+            "type": "object",
+            "required": [
+              "pipeline",
+              "config_digest",
+              "component",
+              "validated"
+            ],
+            "properties": {
+              "pipeline": {
+                "type": "string"
+              },
+              "config_digest": {
+                "type": "string"
+              },
+              "component": {
+                "type": "string"
+              },
+              "validated": {
+                "type": "boolean",
+                "const": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "evidence_summary": {
+      "type": "object",
+      "required": [
+        "measured",
+        "unvalidated",
+        "unavailable",
+        "ambiguous",
+        "validated",
+        "accuracy"
+      ],
+      "properties": {
+        "validated": {
+          "const": 0
+        },
+        "accuracy": {
+          "const": "NOT_MEASURED"
+        }
+      }
+    },
+    "provenance": {
+      "type": "object"
+    }
+  },
+  "invariants": [
+    {
+      "id": "VALUE_BEARING_STATUS",
+      "rule": "only MEASURED may carry a non-null value",
+      "why": "a number beside UNAVAILABLE reads as a measurement of nothing, and zero is the most dangerous of those numbers because it is a plausible count"
+    },
+    {
+      "id": "NO_VALIDATED_STATUS",
+      "rule": "`VALIDATED` is not in the enum and cannot be written",
+      "why": "no output of this stack has been compared to a human label, so the state is unreachable rather than merely unused"
+    },
+    {
+      "id": "SECTIONS_NEVER_FLATTENED",
+      "rule": "the four analytics arrays are separate and no consumer may merge them",
+      "why": "a measured frame count and an unvalidated rally count are not equally authoritative"
+    },
+    {
+      "id": "PROVENANCE_VALIDATED_FALSE",
+      "rule": "provenance.validated is the constant false",
+      "why": "there is no configuration, flag or enablement that can set it true"
+    },
+    {
+      "id": "STATUS_MAY_ONLY_DOWNGRADE",
+      "rule": "a consumer may weaken a status, never strengthen it",
+      "why": "aggregation cannot create evidence that its inputs lacked"
+    }
+  ],
+  "status_vocabulary": {
+    "MEASURED": "observed by a perception component from pixels",
+    "NOT_MEASURED": "no measurement was attempted or none is possible yet",
+    "NOT_VALIDATED": "emitted by an enabled component, never compared to a label",
+    "UNAVAILABLE": "the evidence required is absent; carries null, never 0",
+    "AMBIGUOUS": "the evidence does not settle the question",
+    "REJECTED": "a guard refused this observation"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "lock_version": "rally_evaluation_lock/1",
+  "state": "INCOMPLETE",
+  "missing_fields": [
+    "dataset_digest",
+    "split_manifest",
+    "matching_tolerance_seconds",
+    "acceptance_criteria"
+  ],
+  "missing_count": 4,
+  "model_version": "rally_segmentation/1",
+  "source_code_digest": "f9b8ce8ed37d5f1098293cc19bdb68a2f001c34d7ea2b6804c143892258596c7",
+  "config_digest": "bbd693eb23246ab2d892c7a9efa67a3d7e906c440909e646194d8fe492182b7f",
+  "upstream_dependency_digests": {
+    "shuttle_threshold": 0.55,
+    "contact_event_segmentation": "DISABLED",
+    "player_tracking": "ENABLED",
+    "court_detection": "ENABLED",
+    "shot_boundary_detection": "ENABLED"
+  },
+  "dataset_digest": null,
+  "split_manifest": null,
+  "metric_definitions": "rally_boundary_metrics/1",
+  "matching_tolerance_seconds": null,
+  "acceptance_criteria": null,
+  "selection_provenance": [
+    "video1_kff",
+    "video2_edwin",
+    "video3_usopen",
+    "video4_allindia",
+    "video5_lindan"
+  ],
+  "frozen_access_budget": 1,
+  "lock_digest": null,
+  "written_by": "scripts/audit_rally_segmentation.py",
+  "note": "INCOMPLETE by design. Four required fields cannot be filled honestly: no rally dataset exists, no split could be constructed, no authority has declared a boundary matching tolerance, and no acceptance criteria are approved. An incomplete lock cannot open the frozen evaluation."
+}

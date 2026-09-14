@@ -1,0 +1,111 @@
+{
+  "taxonomy_version": "shot_classification_errors/1",
+  "purpose": "Give every refusal and every ambiguity a traceable cause, so that no failure collapses into UNKNOWN.",
+
+  "the_rule": "A record that cannot classify must say which link in the chain is missing. 'UNKNOWN' is not a cause; it is the absence of one, and it makes an error analysis impossible because every distinct failure looks the same.",
+
+  "axes": {
+    "WHERE": "which layer the evidence was supposed to come from",
+    "WHY": "what specifically was wrong with it",
+    "RECOVERABLE": "whether more or better data would fix it, or whether it needs a policy decision"
+  },
+
+  "codes": {
+    "CONTACT_UNCERTAIN": {
+      "where": "contact_detection / contact_event_segmentation",
+      "why": "an event exists but is a CANDIDATE, not a validated contact event",
+      "recoverable": "NEEDS_VALIDATION",
+      "detail": "The contact layers are DO_NOT_SHIP_ENABLED with accuracy NOT_MEASURED. The repository's documented racket-head false positive produces a shuttle-to-racket gap of exactly zero, indistinguishable from a true strike, so proximity cannot upgrade a candidate.",
+      "expected_frequency_today": "every event under the anchored contracts"
+    },
+    "ATTRIBUTION_UNCERTAIN": {
+      "where": "player_racket_attribution / contact_event_attribution",
+      "why": "a player is attributed but not established as the hitter",
+      "recoverable": "NEEDS_VALIDATION",
+      "detail": "Both attribution layers are DO_NOT_SHIP_ENABLED with accuracy NOT_MEASURED, and their ground-truth corpus was found selection-contaminated through the racket-association geometry chain.",
+      "expected_frequency_today": "every event carrying an attribution"
+    },
+    "SHUTTLE_TRACK_FRAGMENTATION": {
+      "where": "shuttle detection",
+      "why": "the shuttle was detected intermittently across the window, so motion features rest on too few points",
+      "recoverable": "MORE_DATA",
+      "detail": "Shuttle recall plateaus near 0.68 with about 65% of misses being NO_RESPONSE. A fragmented track yields UNAVAILABLE speed and curvature rather than an interpolated guess.",
+      "expected_frequency_today": "common"
+    },
+    "RACKET_FALSE_POSITIVE": {
+      "where": "racket detection",
+      "why": "a racket box exists where there is no racket, or the shuttle detector fired on a racket head",
+      "recoverable": "NEEDS_VALIDATION",
+      "detail": "The racket detector applies no NMS and its confidence is uncalibrated. This is the confounder that makes a zero-distance measurement meaningless as contact evidence.",
+      "expected_frequency_today": "unmeasured"
+    },
+    "PLAYER_OCCLUSION": {
+      "where": "player detection / tracking",
+      "why": "the attributed player was occluded at the event frame, so player geometry is absent",
+      "recoverable": "MORE_DATA",
+      "detail": "Player features degrade individually; an occlusion removes them without rejecting the event.",
+      "expected_frequency_today": "occasional"
+    },
+    "POSE_LOW_QUALITY": {
+      "where": "pose estimation",
+      "why": "pose fell below the quality gate, so pose-derived features are withheld",
+      "recoverable": "MORE_DATA",
+      "detail": "Withheld rather than imputed. Wrists are the weakest keypoints (overall PCK@0.10 is 0.855), and upper-limb features are the ones a stroke classifier would most want.",
+      "expected_frequency_today": "common"
+    },
+    "COURT_INVALID": {
+      "where": "court model",
+      "why": "no validated homography at the event frame, so every court-metre feature is unavailable",
+      "recoverable": "MORE_DATA",
+      "detail": "Pixel-space features survive; metric ones do not. Near/far court position is never guessed.",
+      "expected_frequency_today": "frequent - the court model is calibration-based"
+    },
+    "MISSING_TRAJECTORY": {
+      "where": "shuttle detection over the temporal window",
+      "why": "no shuttle observation before or after the event, so no trajectory exists to describe",
+      "recoverable": "MORE_DATA",
+      "detail": "Distinct from SHUTTLE_TRACK_FRAGMENTATION: fragmentation means too few points, this means none on one side.",
+      "expected_frequency_today": "common"
+    },
+    "AMBIGUOUS_VISUAL_EVIDENCE": {
+      "where": "the frame itself",
+      "why": "the evidence was weighed and did not settle",
+      "recoverable": "NEEDS_HUMAN",
+      "detail": "Reserved for cases a reviewer would also find unresolvable. Never used to mean 'the model was unsure'.",
+      "expected_frequency_today": "unmeasured"
+    },
+    "MULTIPLE_PLAUSIBLE_SHOTS": {
+      "where": "the decision policy",
+      "why": "two or more candidates scored within the tie epsilon",
+      "recoverable": "NEEDS_POLICY",
+      "detail": "Produces AMBIGUOUS with the tie preserved. Breaking the tie by label order would report an alphabetical accident as a decision.",
+      "expected_frequency_today": "structurally impossible with one active label; reachable only through a custom model"
+    },
+    "LABEL_AMBIGUITY": {
+      "where": "the taxonomy",
+      "why": "the true class is genuinely between two defined labels",
+      "recoverable": "NEEDS_POLICY",
+      "detail": "A definitional problem, not a perception problem. It is resolved by an authority sharpening the label definitions, never by the classifier picking one.",
+      "expected_frequency_today": "not yet observable - no class label is active"
+    },
+    "OUT_OF_TAXONOMY": {
+      "where": "the taxonomy",
+      "why": "the observed event belongs to no label in the active set",
+      "recoverable": "NEEDS_POLICY",
+      "detail": "With a candidate-only active set this is unreachable by construction. It becomes live the moment a real class is activated, and its rate is one of the things a promotion policy must bound.",
+      "expected_frequency_today": "unreachable"
+    }
+  },
+
+  "refusal_reasons_are_separate_from_error_codes": {
+    "why": "An error code says what was wrong with the world. A reason code says what the layer did about it. One event can carry CONTACT_UNCERTAIN (the world) and NO_VALIDATED_CONTACT_EVENT (the decision), and collapsing them would lose either the cause or the consequence.",
+    "reason_codes_live_in": "src/components/shot_classification.py REASON_CODES"
+  },
+
+  "what_must_never_happen": [
+    "a refusal with no code at all",
+    "a refusal whose only code is a generic UNKNOWN",
+    "an ambiguity that does not preserve why it was ambiguous",
+    "an error code invented at the call site rather than declared here"
+  ]
+}

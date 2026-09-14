@@ -1,0 +1,801 @@
+{
+ "dataset_version": "final_stroke_training_dataset/1",
+ "generated_at": "2026-09-10T09:02:35.115259+00:00",
+ "candidate_sources": {
+  "PUBLIC_ANNOTATION": "has a source stroke label, has no project video and therefore no project feature vector",
+  "PROJECT_EVENT": "has a project feature vector, has no independently annotated stroke label"
+ },
+ "counts": {
+  "service_version": "stroke_training_set_service/1",
+  "source_annotations": 88840,
+  "candidate_cells": 1804,
+  "candidate_strokes_counted": 88840,
+  "reconciles": true,
+  "mapped": 37672,
+  "requires_review": 42176,
+  "excluded": 8992,
+  "domain_approved": 0,
+  "video_exact": 39,
+  "video_exact_public": 0,
+  "video_exact_from_manifest": 0,
+  "frame_exact": 0,
+  "contact_event_exact": 48,
+  "features_extracted": 18,
+  "features_valid": 18,
+  "chain_by_source": {
+   "PUBLIC_ANNOTATION": {
+    "DOMAIN_MAPPING_APPROVED": 0,
+    "SOURCE_ANNOTATION_VALID": 88840,
+    "VIDEO_IDENTITY_EXACT": 0,
+    "FRAME_ALIGNMENT_EXACT": 0,
+    "CONTACT_EVENT_EXACT": 0,
+    "FEATURE_EXTRACTION_SUCCEEDED": 0,
+    "FEATURE_SCHEMA_COMPATIBLE": 0,
+    "FEATURE_COMPLETENESS_POLICY_SATISFIED": 0,
+    "PROVENANCE_COMPLETE": 88840,
+    "NOT_DUPLICATE": 88840,
+    "SPLIT_ISOLATION_HELD": 88840,
+    "LABEL_IS_APPROVED_TARGET": 0
+   },
+   "PROJECT_EVENT": {
+    "DOMAIN_MAPPING_APPROVED": 0,
+    "SOURCE_ANNOTATION_VALID": 0,
+    "VIDEO_IDENTITY_EXACT": 39,
+    "FRAME_ALIGNMENT_EXACT": 0,
+    "CONTACT_EVENT_EXACT": 48,
+    "FEATURE_EXTRACTION_SUCCEEDED": 18,
+    "FEATURE_SCHEMA_COMPATIBLE": 18,
+    "FEATURE_COMPLETENESS_POLICY_SATISFIED": 0,
+    "PROVENANCE_COMPLETE": 39,
+    "NOT_DUPLICATE": 48,
+    "SPLIT_ISOLATION_HELD": 48,
+    "LABEL_IS_APPROVED_TARGET": 0
+   }
+  },
+  "chain_counts_span_both_sources": "a chain figure is the total across public annotations and project events, with each source's share in chain_by_source. The public annotations contribute 0 features and the project events contribute 0 labels, and one column of zeroes would have hidden whichever half exists.",
+  "duplicates": 6901,
+  "excluded_by_source_label": {
+   "發短球": 5105,
+   "未知球種": 2485,
+   "發長球": 1402
+  },
+  "unknown_source_label": 2485,
+  "unknown_source_label_basis": "the entry whose recorded gloss is exactly 'unknown shot type' — the annotators' own refusal to name the stroke. Matched exactly, so a changed gloss yields None rather than a wrong number.",
+  "ambiguous": 0,
+  "unobservable": 0,
+  "ambiguous_and_unobservable_basis": "project annotation states. The ground-truth corpus is EMPTY, so no reviewer has marked anything AMBIGUOUS or UNOBSERVABLE — these are measured zeroes over an empty corpus, not unchecked ones.",
+  "training_eligible": 0,
+  "blocked": 88840,
+  "primary_blockers": {
+   "DOMAIN_MAPPING_NOT_APPROVED": 88840
+  },
+  "terminal_blockers": {
+   "VIDEO_UNAVAILABLE": 88840
+  },
+  "project_events": 48,
+  "project_events_eligible": 0,
+  "project_events_blocked": 48,
+  "project_event_blockers": {
+   "FEATURE_EXTRACTION_UNAVAILABLE": 25,
+   "FEATURE_COMPLETENESS_POLICY_NOT_APPROVED": 14,
+   "VIDEO_IDENTITY_UNRESOLVED": 9
+  },
+  "project_event_terminal_blockers": {
+   "FEATURE_EXTRACTION_UNAVAILABLE": 25,
+   "NO_INDEPENDENT_STROKE_LABEL": 14,
+   "VIDEO_IDENTITY_UNRESOLVED": 9
+  },
+  "train_rows": 0,
+  "validation_rows": 0,
+  "test_rows": 0,
+  "reconciliation": {
+   "partition_of_the_total": [
+    "training_eligible",
+    "blocked"
+   ],
+   "partition_by_mapping_status": [
+    "mapped",
+    "requires_review",
+    "excluded"
+   ],
+   "subsets_of_blocked": [
+    "excluded",
+    "duplicates",
+    "unknown_source_label"
+   ],
+   "eligible_plus_blocked": 88840,
+   "mapping_statuses_sum": 88840,
+   "note": "training_eligible + blocked is the whole corpus. mapped + requires_review + excluded is the whole corpus a second way. Every other figure names a subset and must not be added to either."
+  }
+ },
+ "matrix": {
+  "service_version": "stroke_training_set_service/1",
+  "matrix_version": "final_stroke_training_matrix/1",
+  "field_count": 23,
+  "fields_are_declared_in": "stroke_training_set_service.MATRIX_FIELDS and FINAL_STROKE_TRAINING_DATASET_REPORT.md",
+  "rows": [],
+  "row_count": 0,
+  "blocked_rows_are_not_here": "a blocked candidate stays in STROKE_DATASET_BLOCKERS.json with its gates. Admitting it with a null vector would put a row in the matrix that no training step could use and every count would include.",
+  "no_zero_filled_vectors": true
+ },
+ "feature_schema": {
+  "service_version": "stroke_training_set_service/1",
+  "feature_schema_version": "stroke_feature_schema/1",
+  "production_feature_layer_version": "shot_features/1",
+  "feature_names": [
+   "motion.pre_contact_speed",
+   "motion.pre_contact_direction",
+   "motion.pre_observation_count",
+   "motion.post_contact_speed",
+   "motion.post_contact_direction",
+   "motion.post_observation_count",
+   "motion.direction_change",
+   "motion.curvature_pre",
+   "motion.curvature_post",
+   "court_geometry.shuttle_court_x",
+   "court_geometry.shuttle_court_y",
+   "court_geometry.player_court_x",
+   "court_geometry.player_court_y",
+   "court_geometry.distance_to_net",
+   "player_geometry.pose_body_extent_x",
+   "player_geometry.pose_body_extent_y",
+   "player_geometry.pose_coverage",
+   "shuttle_geometry.approach_direction",
+   "shuttle_geometry.departure_direction"
+  ],
+  "feature_count": 19,
+  "feature_order": "the declared tuple order, which is the order the vector is assembled in and the only order a consumer may assume",
+  "value_type": "float or int for a MEASURED feature, None otherwise",
+  "missing_value_semantics": "a feature that was not measured carries None together with its own state. It is never filled with 0, and a row is never admitted because a zero made the vector look complete.",
+  "features_measured_is_not_the_schema_size": "`features_measured` counts what the raw feature layer measured on ONE event and is a per-event diagnostic, not a schema width. It is not used here to size or validate a vector.",
+  "count_source": "len(stroke_dataset_service.FEATURE_SCHEMA), read at call time"
+ },
+ "measured_feature_spread": {
+  "state": "MEASURED",
+  "events": 48,
+  "distribution": {
+   "0": 30,
+   "50": 2,
+   "51": 1,
+   "52": 3,
+   "56": 1,
+   "59": 5,
+   "65": 3,
+   "72": 1,
+   "74": 2
+  },
+  "distinct_values": 9,
+  "maximum": 74,
+  "schema_width": 19,
+  "note": "more than one distinct value means this is a per-event measurement and cannot be a schema width"
+ },
+ "completeness_policy": {
+  "service_version": "stroke_training_set_service/1",
+  "state": "NOT_APPROVED",
+  "policy_id": "badminton_full_stack_v1",
+  "policy_version": "evaluation_policy/1",
+  "policy_approved": false,
+  "threshold": null,
+  "threshold_declared_in_policy": false,
+  "declared_completeness_fields": [],
+  "authority": null,
+  "reason": "No approved policy states how complete a feature vector must be to enter training. The evaluation policy declares no completeness field, so the requirement is undeclared rather than unset, and no value is chosen here: a threshold picked to admit the rows in hand describes them instead of testing them.",
+  "consequence": "every row fails FEATURE_COMPLETENESS_POLICY_SATISFIED"
+ },
+ "approved_target_labels": {
+  "service_version": "stroke_training_set_service/1",
+  "declared_labels": [
+   "NO_SHOT_DECISION",
+   "UNKNOWN_TRAJECTORY_CLASS",
+   "SHOT_CANDIDATE",
+   "DEFENSIVE",
+   "OFFENSIVE",
+   "OVERHEAD",
+   "UNDERHAND",
+   "NET_AREA",
+   "CLEAR",
+   "DROP",
+   "SMASH",
+   "DRIVE",
+   "LIFT",
+   "NET_SHOT",
+   "SERVE",
+   "DEFENCE",
+   "FOREHAND",
+   "BACKHAND"
+  ],
+  "approved_target_labels": [],
+  "definition_approved": false,
+  "blocker_count": 21,
+  "eligible_reviewers": 0,
+  "why_empty_is_not_missing": "the taxonomy is present and readable; what is absent is an approval, and the reviewer register is empty. A declared label is a vocabulary entry, an approved label is a permission."
+ },
+ "class_distribution": {
+  "service_version": "stroke_training_set_service/1",
+  "per_class": {
+   "NO_SHOT_DECISION": {
+    "project_training_label": "NO_SHOT_DECISION",
+    "approved_target": false,
+    "mapped_source_labels": [],
+    "candidate_strokes": 0,
+    "total": 0,
+    "train": 0,
+    "validation": 0,
+    "test": 0,
+    "percentage": null,
+    "state": "NOT_AN_APPROVED_TARGET"
+   },
+   "UNKNOWN_TRAJECTORY_CLASS": {
+    "project_training_label": "UNKNOWN_TRAJECTORY_CLASS",
+    "approved_target": false,
+    "mapped_source_labels": [],
+    "candidate_strokes": 0,
+    "total": 0,
+    "train": 0,
+    "validation": 0,
+    "test": 0,
+    "percentage": null,
+    "state": "NOT_AN_APPROVED_TARGET"
+   },
+   "SHOT_CANDIDATE": {
+    "project_training_label": "SHOT_CANDIDATE",
+    "approved_target": false,
+    "mapped_source_labels": [],
+    "candidate_strokes": 0,
+    "total": 0,
+    "train": 0,
+    "validation": 0,
+    "test": 0,
+    "percentage": null,
+    "state": "NOT_AN_APPROVED_TARGET"
+   },
+   "DEFENSIVE": {
+    "project_training_label": "DEFENSIVE",
+    "approved_target": false,
+    "mapped_source_labels": [],
+    "candidate_strokes": 0,
+    "total": 0,
+    "train": 0,
+    "validation": 0,
+    "test": 0,
+    "percentage": null,
+    "state": "NOT_AN_APPROVED_TARGET"
+   },
+   "OFFENSIVE": {
+    "project_training_label": "OFFENSIVE",
+    "approved_target": false,
+    "mapped_source_labels": [],
+    "candidate_strokes": 0,
+    "total": 0,
+    "train": 0,
+    "validation": 0,
+    "test": 0,
+    "percentage": null,
+    "state": "NOT_AN_APPROVED_TARGET"
+   },
+   "OVERHEAD": {
+    "project_training_label": "OVERHEAD",
+    "approved_target": false,
+    "mapped_source_labels": [],
+    "candidate_strokes": 0,
+    "total": 0,
+    "train": 0,
+    "validation": 0,
+    "test": 0,
+    "percentage": null,
+    "state": "NOT_AN_APPROVED_TARGET"
+   },
+   "UNDERHAND": {
+    "project_training_label": "UNDERHAND",
+    "approved_target": false,
+    "mapped_source_labels": [],
+    "candidate_strokes": 0,
+    "total": 0,
+    "train": 0,
+    "validation": 0,
+    "test": 0,
+    "percentage": null,
+    "state": "NOT_AN_APPROVED_TARGET"
+   },
+   "NET_AREA": {
+    "project_training_label": "NET_AREA",
+    "approved_target": false,
+    "mapped_source_labels": [],
+    "candidate_strokes": 0,
+    "total": 0,
+    "train": 0,
+    "validation": 0,
+    "test": 0,
+    "percentage": null,
+    "state": "NOT_AN_APPROVED_TARGET"
+   },
+   "CLEAR": {
+    "project_training_label": "CLEAR",
+    "approved_target": false,
+    "mapped_source_labels": [
+     "長球"
+    ],
+    "candidate_strokes": 7922,
+    "total": 0,
+    "train": 0,
+    "validation": 0,
+    "test": 0,
+    "percentage": null,
+    "state": "NOT_AN_APPROVED_TARGET"
+   },
+   "DROP": {
+    "project_training_label": "DROP",
+    "approved_target": false,
+    "mapped_source_labels": [
+     "切球"
+    ],
+    "candidate_strokes": 6086,
+    "total": 0,
+    "train": 0,
+    "validation": 0,
+    "test": 0,
+    "percentage": null,
+    "state": "NOT_AN_APPROVED_TARGET"
+   },
+   "SMASH": {
+    "project_training_label": "SMASH",
+    "approved_target": false,
+    "mapped_source_labels": [
+     "殺球"
+    ],
+    "candidate_strokes": 6618,
+    "total": 0,
+    "train": 0,
+    "validation": 0,
+    "test": 0,
+    "percentage": null,
+    "state": "NOT_AN_APPROVED_TARGET"
+   },
+   "DRIVE": {
+    "project_training_label": "DRIVE",
+    "approved_target": false,
+    "mapped_source_labels": [
+     "平球"
+    ],
+    "candidate_strokes": 1494,
+    "total": 0,
+    "train": 0,
+    "validation": 0,
+    "test": 0,
+    "percentage": null,
+    "state": "NOT_AN_APPROVED_TARGET"
+   },
+   "LIFT": {
+    "project_training_label": "LIFT",
+    "approved_target": false,
+    "mapped_source_labels": [],
+    "candidate_strokes": 0,
+    "total": 0,
+    "train": 0,
+    "validation": 0,
+    "test": 0,
+    "percentage": null,
+    "state": "NOT_AN_APPROVED_TARGET"
+   },
+   "NET_SHOT": {
+    "project_training_label": "NET_SHOT",
+    "approved_target": false,
+    "mapped_source_labels": [
+     "放小球"
+    ],
+    "candidate_strokes": 15552,
+    "total": 0,
+    "train": 0,
+    "validation": 0,
+    "test": 0,
+    "percentage": null,
+    "state": "NOT_AN_APPROVED_TARGET"
+   },
+   "SERVE": {
+    "project_training_label": "SERVE",
+    "approved_target": false,
+    "mapped_source_labels": [],
+    "candidate_strokes": 0,
+    "total": 0,
+    "train": 0,
+    "validation": 0,
+    "test": 0,
+    "percentage": null,
+    "state": "NOT_AN_APPROVED_TARGET"
+   },
+   "DEFENCE": {
+    "project_training_label": "DEFENCE",
+    "approved_target": false,
+    "mapped_source_labels": [],
+    "candidate_strokes": 0,
+    "total": 0,
+    "train": 0,
+    "validation": 0,
+    "test": 0,
+    "percentage": null,
+    "state": "NOT_AN_APPROVED_TARGET"
+   },
+   "FOREHAND": {
+    "project_training_label": "FOREHAND",
+    "approved_target": false,
+    "mapped_source_labels": [],
+    "candidate_strokes": 0,
+    "total": 0,
+    "train": 0,
+    "validation": 0,
+    "test": 0,
+    "percentage": null,
+    "state": "NOT_AN_APPROVED_TARGET"
+   },
+   "BACKHAND": {
+    "project_training_label": "BACKHAND",
+    "approved_target": false,
+    "mapped_source_labels": [],
+    "candidate_strokes": 0,
+    "total": 0,
+    "train": 0,
+    "validation": 0,
+    "test": 0,
+    "percentage": null,
+    "state": "NOT_AN_APPROVED_TARGET"
+   }
+  },
+  "eligible_total": 0,
+  "rebalancing": "NONE",
+  "oversampling": "NONE",
+  "undersampling": "NONE",
+  "synthesis": "NONE",
+  "percentage_is_none_because": "a percentage of zero eligible rows is undefined, and 0.0 would read as 'measured, and it is nothing'",
+  "zero_is_not_missing": "candidate_strokes says how many annotated strokes map to the class; total says how many cleared the gates. A class with candidates and no total is blocked, not empty."
+ },
+ "duplicates": {
+  "service_version": "stroke_training_set_service/1",
+  "duplicate_source_strokes": 6901,
+  "duplicate_matches": 8,
+  "duplicate_match_ids": [
+   "ShuttleSet22:Anders_Antonsen_Viktor_Axelsen_HSBC_BWF_WORLD_TOUR_FINALS_2020_Finals",
+   "ShuttleSet22:Anthony_Sinisuka_Ginting_Lee_Zii_Jia_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals",
+   "ShuttleSet22:Anthony_Sinisuka_Ginting_Rasmus_Gemke_YONEX_Thailand_Open_2021_QuarterFinals",
+   "ShuttleSet22:Carolina_Marin_An_Se_Young_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals",
+   "ShuttleSet22:Carolina_Marin_Pornpawee_Chochuwong_HSBC_BWF_WORLD_TOUR_FINALS_2020_SemiFinals",
+   "ShuttleSet22:Ng_Ka_Long_Angus_Kidambi_Srikanth_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals",
+   "ShuttleSet22:Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals",
+   "ShuttleSet22:Pusarla_V._Sindhu_Pornpawee_Chochuwong_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals",
+   "ShuttleSet:Anders_Antonsen_Viktor_Axelsen_HSBC_BWF_WORLD_TOUR_FINALS_2020_Finals",
+   "ShuttleSet:Anthony_Sinisuka_Ginting_Lee_Zii_Jia_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals",
+   "ShuttleSet:Anthony_Sinisuka_Ginting_Rasmus_Gemke_YONEX_Thailand_Open_2021_QuarterFinals",
+   "ShuttleSet:Carolina_Marin_An_Se_Young_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals",
+   "ShuttleSet:Carolina_Marin_Pornpawee_Chochuwong_HSBC_BWF_WORLD_TOUR_FINALS_2020_SemiFinals",
+   "ShuttleSet:Ng_Ka_Long_Angus_Kidambi_Srikanth_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals",
+   "ShuttleSet:Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals",
+   "ShuttleSet:Pusarla_V._Sindhu_Pornpawee_Chochuwong_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals"
+  ],
+  "duplicate_identity": "dataset + match_id + set_id + rally_id + stroke_id",
+  "cross_dataset_identity": "match folder name plus identical per-stroke content (rally, ball_round, frame_num, type)",
+  "duplicate_events": 0,
+  "duplicate_events_basis": "video_digest + event_id over the project's own events; every event id is unique within its analysis",
+  "duplicate_feature_vectors": 0,
+  "duplicate_feature_vectors_reason": "no two eligible rows exist to compare, and comparing vectors that were never extracted would be a check on nothing",
+  "removal_policy": "a duplicate is recorded with duplicate_of, duplicate_reason and duplicate_status and kept in the audit corpus. It is excluded from the training matrix, never deleted — a deleted duplicate leaves the count unexplained.",
+  "handled_by_split": "both copies share one partition_key, so they cannot straddle a partition even before de-duplication"
+ },
+ "split": {
+  "split_version": "stroke_split/2",
+  "split_unit": "MATCH",
+  "split_unit_note": "Grouped by match CONTENT via partition_key, never by dataset:match. The matches present in both datasets share one key, so both copies travel together and no match name can straddle a partition.",
+  "split_method": "ORDERED_MODULO_5_OVER_SORTED_PARTITION_KEYS",
+  "random_seed": null,
+  "randomness_used": false,
+  "train_count": 63,
+  "validation_count": 21,
+  "test_count": 20,
+  "leakage_free": true,
+  "public_groups": 94,
+  "project_groups": 10
+ },
+ "readiness": {
+  "service_version": "stroke_training_set_service/1",
+  "dataset_ready": false,
+  "requirements": [
+   {
+    "requirement": "APPROVED_TAXONOMY",
+    "met": false,
+    "needs": "an approved stroke definition for at least one target class"
+   },
+   {
+    "requirement": "APPROVED_MAPPINGS",
+    "met": false,
+    "needs": "a domain-approved source-to-target mapping"
+   },
+   {
+    "requirement": "VALID_SOURCE_ANNOTATIONS",
+    "met": true,
+    "needs": "source annotations that parse and carry a label"
+   },
+   {
+    "requirement": "EXACT_SOURCE_VIDEO",
+    "met": true,
+    "needs": "a video identified by content digest"
+   },
+   {
+    "requirement": "EXACT_FRAME_ALIGNMENT",
+    "met": false,
+    "needs": "an annotation frame that maps exactly to a project frame"
+   },
+   {
+    "requirement": "EXACT_CANONICAL_EVENT",
+    "met": true,
+    "needs": "an existing canonical contact event for the stroke"
+   },
+   {
+    "requirement": "VALID_PROJECT_FEATURES",
+    "met": true,
+    "needs": "a vector from the project's own extractor"
+   },
+   {
+    "requirement": "APPROVED_COMPLETENESS_POLICY",
+    "met": false,
+    "needs": "an approved feature-completeness requirement"
+   },
+   {
+    "requirement": "VALID_TARGET_LABELS",
+    "met": false,
+    "needs": "at least one approved target class"
+   },
+   {
+    "requirement": "DUPLICATES_CONTROLLED",
+    "met": true,
+    "needs": "every duplicate recorded and excluded, none deleted"
+   },
+   {
+    "requirement": "LEAKAGE_SAFE_SPLIT",
+    "met": true,
+    "needs": "a grouped split with no overlap on any key"
+   },
+   {
+    "requirement": "AT_LEAST_ONE_ELIGIBLE_ROW",
+    "met": false,
+    "needs": "a row that clears all twelve gates"
+   }
+  ],
+  "blockers": [
+   "APPROVED_TAXONOMY: an approved stroke definition for at least one target class",
+   "APPROVED_MAPPINGS: a domain-approved source-to-target mapping",
+   "EXACT_FRAME_ALIGNMENT: an annotation frame that maps exactly to a project frame",
+   "APPROVED_COMPLETENESS_POLICY: an approved feature-completeness requirement",
+   "VALID_TARGET_LABELS: at least one approved target class",
+   "AT_LEAST_ONE_ELIGIBLE_ROW: a row that clears all twelve gates"
+  ],
+  "first_blocker": "APPROVED_TAXONOMY: an approved stroke definition for at least one target class",
+  "primary_blockers": {
+   "DOMAIN_MAPPING_NOT_APPROVED": 88840
+  },
+  "terminal_blockers": {
+   "VIDEO_UNAVAILABLE": 88840
+  },
+  "states": {
+   "DEFINITION_APPROVED": false,
+   "ANNOTATION_AVAILABLE": false,
+   "DATASET_READY": false,
+   "MODEL_TRAINED": false,
+   "MODEL_EVALUATED": false,
+   "ACTIVATION_APPROVED": false,
+   "PRODUCTION_VALIDATED": false
+  },
+  "active_labels": [
+   "SHOT_CANDIDATE"
+  ],
+  "validation_status": "NOT_VALIDATED",
+  "training_permitted": false,
+  "why_training_is_not_permitted": "training consumes the frozen manifest, and a frozen manifest with no eligible row has nothing to hand it."
+ },
+ "label_fields": {
+  "source_ground_truth_label": "the annotation exactly as the external dataset supplies it, in its own spelling",
+  "project_training_label": "the project target class a DOMAIN-APPROVED mapping assigns to that annotation",
+  "classification_label": "what this project's classifier emitted. Never a label."
+ },
+ "blocked_rows_are_in": "STROKE_DATASET_BLOCKERS.json",
+ "phase12_final_freeze": {
+  "attempted_at": "2026-09-11T06:55:53.069210+00:00",
+  "final_dataset_status": "BLOCKED",
+  "first_failing_gate": "HUMAN_ANNOTATED",
+  "mandatory_gates": [
+   {
+    "gate": "HUMAN_ANNOTATED",
+    "status": "BLOCKED",
+    "count": 0,
+    "reason": "0 of 14 eligible events carry a human annotation",
+    "blocking_records": [
+     "no annotation exists"
+    ],
+    "blocking_record_count": 1
+   },
+   {
+    "gate": "DEFINITIONS_APPROVED",
+    "status": "BLOCKED",
+    "count": "0 / 7",
+    "reason": "every target definition needs an approved domain decision",
+    "blocking_records": [
+     "SMASH",
+     "CLEAR",
+     "DROP",
+     "DRIVE",
+     "LIFT",
+     "NET_SHOT",
+     "DEFENCE"
+    ],
+    "blocking_record_count": 7
+   },
+   {
+    "gate": "DOMAIN_QUESTIONS_RESOLVED",
+    "status": "BLOCKED",
+    "count": "0 / 12",
+    "reason": "every domain question needs a resolution from an eligible role",
+    "blocking_records": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4",
+     "Q5",
+     "Q6",
+     "Q7",
+     "Q8",
+     "Q9",
+     "Q10",
+     "Q11",
+     "Q12"
+    ],
+    "blocking_record_count": 12
+   },
+   {
+    "gate": "INTER_RATER_POLICY_APPROVED",
+    "status": "BLOCKED",
+    "count": "INTER_RATER_POLICY_NOT_APPROVED",
+    "reason": "No approved policy states how much reviewer agreement is enough, and none is invented here. The annotation protocol additionally withholds kappa when expected chance agreement exceeds 0.9, which a skewed stroke prevalence produces.",
+    "blocking_records": [
+     "independent_reviewer_definition",
+     "double_annotation_scope",
+     "agreement_metric",
+     "ambiguous_treatment",
+     "conflict_definition",
+     "adjudication_authority",
+     "minimum_agreement"
+    ],
+    "blocking_record_count": 7
+   },
+   {
+    "gate": "GROUND_TRUTH_APPROVED",
+    "status": "BLOCKED",
+    "count": 0,
+    "reason": "an annotation becomes ground truth only after every approval condition",
+    "blocking_records": [
+     "no annotation has cleared the approval conditions"
+    ],
+    "blocking_record_count": 1
+   },
+   {
+    "gate": "FEATURE_SCHEMA_COMPATIBLE",
+    "status": "PASS",
+    "count": "14 / 14",
+    "reason": "every vector must carry the 19 declared names in order, and an EMPTY vector is not compatible",
+    "blocking_records": [],
+    "blocking_record_count": 0
+   },
+   {
+    "gate": "FEATURE_VECTOR_IMMUTABLE",
+    "status": "NOT_CHECKED",
+    "count": "NOT_CHECKED",
+    "reason": "every feature vector must match the fingerprint taken at annotation time",
+    "blocking_records": [],
+    "blocking_record_count": 0
+   },
+   {
+    "gate": "PROVENANCE_COMPLETE",
+    "status": "NOT_CHECKED",
+    "count": "NOT_CHECKED",
+    "reason": "every annotation must name its reviewer, role, basis, rationale and versions",
+    "blocking_records": [],
+    "blocking_record_count": 0
+   },
+   {
+    "gate": "SPLIT_ISOLATION_VERIFIED",
+    "status": "PASS",
+    "count": 104,
+    "reason": "no group may appear in two partitions; split unit is MATCH",
+    "blocking_records": [],
+    "blocking_record_count": 0
+   },
+   {
+    "gate": "EVALUATION_POLICY_APPROVED",
+    "status": "BLOCKED",
+    "count": "NOT_APPROVED",
+    "reason": "The evaluation policy is NOT_APPROVED and names no authority, and it does not declare that training may proceed without it. No threshold is supplied here: a pass mark chosen by the process being marked is not a test.",
+    "blocking_records": [
+     "contact.precision",
+     "contact.recall",
+     "contact.f1",
+     "contact.timing_tolerance_frames",
+     "contact.ambiguity_limit",
+     "rally.precision",
+     "rally.recall",
+     "rally.f1",
+     "rally.boundary_tolerance_frames",
+     "attribution.accuracy",
+     "attribution.false_attribution_rate",
+     "attribution.ambiguity_limit",
+     "shot.macro_f1",
+     "shot.per_class_recall",
+     "shot.ambiguity_handling",
+     "global.minimum_sample_size",
+     "global.minimum_sessions",
+     "global.clip_dominance_limit",
+     "global.frozen_integrity",
+     "global.generalization_requirement"
+    ],
+    "blocking_record_count": 20
+   }
+  ],
+  "passed_gates": [
+   "FEATURE_SCHEMA_COMPATIBLE",
+   "SPLIT_ISOLATION_VERIFIED"
+  ],
+  "blocked_gates": [
+   "HUMAN_ANNOTATED",
+   "DEFINITIONS_APPROVED",
+   "DOMAIN_QUESTIONS_RESOLVED",
+   "INTER_RATER_POLICY_APPROVED",
+   "GROUND_TRUTH_APPROVED",
+   "EVALUATION_POLICY_APPROVED"
+  ],
+  "not_checked_gates": [
+   "FEATURE_VECTOR_IMMUTABLE",
+   "PROVENANCE_COMPLETE"
+  ],
+  "gate_statuses": [
+   "PASS",
+   "BLOCKED",
+   "NOT_CHECKED",
+   "NOT_APPLICABLE"
+  ],
+  "not_checked_is_not_blocked": "NOT_CHECKED means the gate was never reached — there are no annotations to check a fingerprint against. BLOCKED means an approval it needs does not exist. Neither is a zero.",
+  "training_executed": false,
+  "fit_calls": 0,
+  "model_trained": false,
+  "test_read_count": 0,
+  "rows": [],
+  "row_count": 0,
+  "existing_freeze_digest": "8ce0503459095a9e",
+  "freeze_digest_unchanged": true,
+  "why_the_digest_is_untouched": "the previous freeze describes what was last legitimately frozen. A failed attempt is not a new freeze, and rewriting the digest would erase the distinction.",
+  "authoritative_state": {
+   "service_version": "final_dataset_freeze/1",
+   "reviewers_registered": 0,
+   "authorized_reviewers": 0,
+   "definitions_approved": 0,
+   "definitions_total": 7,
+   "domain_questions_resolved": 0,
+   "domain_questions_total": 12,
+   "inter_rater_policy": "INTER_RATER_POLICY_NOT_APPROVED",
+   "annotations": 0,
+   "approved_ground_truth": 0,
+   "training_candidates": 0,
+   "dataset_ready": false,
+   "evaluation_policy": "NOT_APPROVED",
+   "freeze_digest": "8ce0503459095a9e",
+   "first_failing_gate": "HUMAN_ANNOTATED",
+   "blocked_gates": [
+    "HUMAN_ANNOTATED",
+    "DEFINITIONS_APPROVED",
+    "DOMAIN_QUESTIONS_RESOLVED",
+    "INTER_RATER_POLICY_APPROVED",
+    "GROUND_TRUTH_APPROVED",
+    "EVALUATION_POLICY_APPROVED"
+   ],
+   "passed_gates": [
+    "FEATURE_SCHEMA_COMPATIBLE",
+    "SPLIT_ISOLATION_VERIFIED"
+   ],
+   "fit_calls": 0
+  }
+ }
+}

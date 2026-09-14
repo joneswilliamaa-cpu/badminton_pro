@@ -1,0 +1,1588 @@
+{
+ "generated_at": "2026-09-11T09:58:58.533927+00:00",
+ "phase": 13,
+ "dataset": {
+  "service_version": "pose_feature_service/1",
+  "dataset_name": "Badminton-Pose-Estimation-Keypoints",
+  "dataset_version": "1",
+  "dataset_paths": {
+   "as_downloaded": "dataset\\Badminton-Pose-Estimation-Keypoints.v1-badminton-pose.coco",
+   "remediated": "dataset_clean\\Badminton-Pose-Estimation-Keypoints.v1-badminton-pose.coco",
+   "the_one_the_code_uses": "dataset_clean\\Badminton-Pose-Estimation-Keypoints.v1-badminton-pose.coco"
+  },
+  "source": "https://universe.roboflow.com/badminton-movement-and-pose-estimation/badminton-pose-estimation-keypoints",
+  "license": "CC BY 4.0",
+  "exported": "2026-04-28T09:26:19+00:00",
+  "annotation_format": "COCO keypoints (person keypoints, one category per class)",
+  "annotations_are": "IMAGE_LEVEL",
+  "annotations_are_note": "Each annotation is one person in one still frame. The corpus carries no frame ordering, no timestamps and no clip-internal index, so it supports no temporal feature at all. The frames came from video, but the export did not preserve time.",
+  "keypoint_count": 17,
+  "keypoint_names": [
+   "nose",
+   "left-eye",
+   "right-eye",
+   "left-ear",
+   "right-ear",
+   "left-shoulder",
+   "right-shoulder",
+   "left-elbow",
+   "right-elbow",
+   "left-wrist",
+   "right-wrist",
+   "left-hip",
+   "right-hip",
+   "left-knee",
+   "right-knee",
+   "left-ankle",
+   "right-ankle"
+  ],
+  "keypoint_order_matches_coco17": true,
+  "annotation_classes": [
+   "BackHand",
+   "ForeHand",
+   "Lift",
+   "NetShot",
+   "ReadyPosition",
+   "Service",
+   "Smash"
+  ],
+  "annotation_classes_are_not_stroke_labels": "No approved mapping exists from this corpus's annotation classes to the project's stroke taxonomy, so none is applied. A shared spelling is not a shared definition: the corpus labels a POSTURE visible in one still frame, while a stroke label describes where the shuttle was sent, which no single frame can show.",
+  "totals": {
+   "images": 4157,
+   "annotations": 4784,
+   "persons": 4784,
+   "keypoints": 81328
+  },
+  "per_split": {
+   "train": {
+    "images": 2941,
+    "annotations": 3346,
+    "persons_with_17_keypoints": 3346,
+    "keypoints": 56882,
+    "categories": [
+     "BackHand",
+     "ForeHand",
+     "Lift",
+     "NetShot",
+     "ReadyPosition",
+     "Service",
+     "Smash"
+    ],
+    "source_clips": 368,
+    "images_unmapped_by_groups_json": 0,
+    "duplicate_annotation_ids": 0,
+    "annotations_referencing_a_missing_image": 0,
+    "annotations_with_wrong_keypoint_count": 0,
+    "annotations_with_non_finite_keypoints": 0,
+    "annotations_with_out_of_image_keypoints": 0,
+    "corrupt_or_unreadable_images": 0
+   },
+   "valid": {
+    "images": 627,
+    "annotations": 719,
+    "persons_with_17_keypoints": 719,
+    "keypoints": 12223,
+    "categories": [
+     "BackHand",
+     "ForeHand",
+     "Lift",
+     "NetShot",
+     "ReadyPosition",
+     "Service",
+     "Smash"
+    ],
+    "source_clips": 75,
+    "images_unmapped_by_groups_json": 0,
+    "duplicate_annotation_ids": 0,
+    "annotations_referencing_a_missing_image": 0,
+    "annotations_with_wrong_keypoint_count": 0,
+    "annotations_with_non_finite_keypoints": 0,
+    "annotations_with_out_of_image_keypoints": 0,
+    "corrupt_or_unreadable_images": 0
+   },
+   "test": {
+    "images": 589,
+    "annotations": 719,
+    "persons_with_17_keypoints": 719,
+    "keypoints": 12223,
+    "categories": [
+     "BackHand",
+     "ForeHand",
+     "Lift",
+     "NetShot",
+     "ReadyPosition",
+     "Service",
+     "Smash"
+    ],
+    "source_clips": 75,
+    "images_unmapped_by_groups_json": 0,
+    "duplicate_annotation_ids": 0,
+    "annotations_referencing_a_missing_image": 0,
+    "annotations_with_wrong_keypoint_count": 0,
+    "annotations_with_non_finite_keypoints": 0,
+    "annotations_with_out_of_image_keypoints": 0,
+    "corrupt_or_unreadable_images": 0
+   }
+  },
+  "split_separation": {
+   "clips_per_split": {
+    "train": 368,
+    "valid": 75,
+    "test": 75
+   },
+   "clip_overlaps": {
+    "train_vs_valid": [],
+    "train_vs_test": [],
+    "valid_vs_test": []
+   },
+   "clip_disjoint": true,
+   "grouping_source": "groups.json, with a filename-derived fallback"
+  },
+  "visibility_flags": {
+   "counts": {
+    "2": 81328
+   },
+   "all_v2": true,
+   "consequence": "v=1 (occluded) and v=0 (unlabelled) never occur, so occlusion and visibility correctness CANNOT be measured from this corpus. Localisation accuracy can."
+  },
+  "exact_duplicates": {
+   "method": "SHA-256 of the image file",
+   "groups_within_one_split": 16,
+   "groups_spanning_splits": 0,
+   "examples": []
+  },
+  "near_duplicates": {
+   "method": "16x16 dHash proposes, pixel comparison decides",
+   "checked": true,
+   "pairs_probed": 308,
+   "duplicate_rule": "pixel MAE <= 6.0 AND share of pixels differing by >8 levels <= 0.02",
+   "mae_by_hamming_band": {
+    "0-3": {
+     "n": 32,
+     "median_mae": 0.035
+    },
+    "4-7": {
+     "n": 27,
+     "median_mae": 3.538
+    },
+    "8-11": {
+     "n": 81,
+     "median_mae": 4.231
+    },
+    "12-15": {
+     "n": 5,
+     "median_mae": 4.89
+    },
+    "16-19": {
+     "n": 4,
+     "median_mae": 4.804
+    },
+    "20-23": {
+     "n": 13,
+     "median_mae": 9.105
+    },
+    "24-27": {
+     "n": 3,
+     "median_mae": 9.072
+    },
+    "40-43": {
+     "n": 143,
+     "median_mae": 48.349
+    }
+   },
+   "cross_split_duplicates": 23,
+   "examples": [
+    {
+     "split": "test",
+     "file": "Screenshot-2024-06-20-095857_png_jpg.rf.082946867fcb59d4a39bfdae7548a396.jpg",
+     "nearest_train": "Screenshot-2024-06-20-095857_png_png.rf.a12f512b0652c892579b3d2a0b0df54f.jpg",
+     "hamming": 0,
+     "pixel_mae": 0.0032,
+     "share_over_8": 0.0,
+     "max_abs": 5
+    },
+    {
+     "split": "valid",
+     "file": "badminton-Do-s-and-don-tsa-i-a-i-_-Backhand-lift-_-badminton-shorts-viral_mp4-0010_jpg.rf.9ebc4736193ad1ca06363059774800e3.jpg",
+     "nearest_train": "badminton-Do-s-and-don-ts-_-Backhand-lift-_-badminton-shorts-viral_mp4-0010_jpg.rf.1b11662060c92bbc6eaeb929350b79f3.jpg",
+     "hamming": 0,
+     "pixel_mae": 0.0066,
+     "share_over_8": 0.0,
+     "max_abs": 5
+    },
+    {
+     "split": "valid",
+     "file": "PTI01-22-2023-000210A-0_1674499781645_1674499781645_1674499797264_1674499797264_webp_jpg.rf.a77ab3ab7bcccc2cfd7beafe79b617c1.jpg",
+     "nearest_train": "PTI01-22-2023-000210A-0_1674499781645_1674499781645_1674499797264_1674499797264_webp_webp.rf.0bdfa054fd2759dc4628c951f35a1604.jpg",
+     "hamming": 0,
+     "pixel_mae": 0.007,
+     "share_over_8": 0.0,
+     "max_abs": 12
+    },
+    {
+     "split": "valid",
+     "file": "i-need-some-advice-with-my-badminton-jump-smash-and-smash-v0-jrmb2jhod9ib1_webp_jpg.rf.290af1cd042f57afcf6c4f55b42182ce.jpg",
+     "nearest_train": "i-need-some-advice-with-my-badminton-jump-smash-and-smash-v0-jrmb2jhod9ib1_webp_webp.rf.29868d0036f8f4532f578d705bc1cf2a.jpg",
+     "hamming": 0,
+     "pixel_mae": 0.0075,
+     "share_over_8": 0.0,
+     "max_abs": 6
+    },
+    {
+     "split": "test",
+     "file": "5-Mistakes-that-s-RUINING-your-BADMINTON-LIFT_mp4-0136_jpg.rf.c3c25d83bb19edd366d300596a37c5da.jpg",
+     "nearest_train": "5-Mistakes-thata-s-RUINING-your-BADMINTON-LIFT_mp4-0136_jpg.rf.6a28dd82ddcc6106acfcdb14ab825a0e.jpg",
+     "hamming": 0,
+     "pixel_mae": 0.0089,
+     "share_over_8": 0.0,
+     "max_abs": 7
+    },
+    {
+     "split": "test",
+     "file": "5-Mistakes-that-s-RUINING-your-BADMINTON-LIFT_mp4-0135_jpg.rf.86dc55f2c51bf845f5b4ad2eb3275823.jpg",
+     "nearest_train": "5-Mistakes-thata-s-RUINING-your-BADMINTON-LIFT_mp4-0135_jpg.rf.def51a64905aa95ebbb9480b6a434339.jpg",
+     "hamming": 0,
+     "pixel_mae": 0.0111,
+     "share_over_8": 0.0,
+     "max_abs": 7
+    },
+    {
+     "split": "test",
+     "file": "5-Mistakes-that-s-RUINING-your-BADMINTON-LIFT_mp4-0134_jpg.rf.6ef4a844b66ed5b5dc9394cf2ac068e4.jpg",
+     "nearest_train": "5-Mistakes-thata-s-RUINING-your-BADMINTON-LIFT_mp4-0134_jpg.rf.6aaed9318f313329bc90b699205a1a47.jpg",
+     "hamming": 0,
+     "pixel_mae": 0.0116,
+     "share_over_8": 0.0,
+     "max_abs": 6
+    },
+    {
+     "split": "valid",
+     "file": "badminton-Do-s-and-don-tsa-i-a-i-_-Backhand-lift-_-badminton-shorts-viral_mp4-0015_jpg.rf.6747e87c85cbff7e9f1e4b1d997b26af.jpg",
+     "nearest_train": "badminton-Do-s-and-don-ts-_-Backhand-lift-_-badminton-shorts-viral_mp4-0015_jpg.rf.bab3677d982b2606a5e22cb90f794094.jpg",
+     "hamming": 0,
+     "pixel_mae": 0.013,
+     "share_over_8": 0.0,
+     "max_abs": 7
+    },
+    {
+     "split": "valid",
+     "file": "badminton-Do-s-and-don-tsa-i-a-i-_-Backhand-lift-_-badminton-shorts-viral_mp4-0013_jpg.rf.e00d3d042d64ccc2afda584df5aafee2.jpg",
+     "nearest_train": "badminton-Do-s-and-don-ts-_-Backhand-lift-_-badminton-shorts-viral_mp4-0013_jpg.rf.abdfe29c482adfd7eb05e8f109dea398.jpg",
+     "hamming": 0,
+     "pixel_mae": 0.0133,
+     "share_over_8": 0.0,
+     "max_abs": 7
+    },
+    {
+     "split": "valid",
+     "file": "Screenshot-2024-06-20-092807_png_png.rf.d536b4d2d6f3701c2cdad037d43083a0.jpg",
+     "nearest_train": "Screenshot-2024-06-20-092807_png_jpg.rf.56f3b94717160077830d69f66c12e821.jpg",
+     "hamming": 0,
+     "pixel_mae": 0.0137,
+     "share_over_8": 0.0,
+     "max_abs": 8
+    }
+   ]
+  },
+  "annotation_problems": {
+   "counts": {},
+   "rows": [],
+   "total_rows": 0
+  },
+  "usable_for_evaluation": false,
+  "blocking": [
+   "23 pixel-level near-duplicates span splits"
+  ],
+  "raw_export_defects": {
+   "per_class_keypoint_permutation": {
+    "distinct_orders_in_raw_export": 7,
+    "classes": 7,
+    "indices_where_classes_disagree": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "shared_name_set": true,
+    "why_it_matters": "Every class permutes the same seventeen names differently, so index 0 is a shoulder for one class and an eye for another. A loader that assumes one fixed COCO order silently scrambles joints - and because the permutation is a FUNCTION OF THE CLASS, a model could read the class off the joint order instead of off the posture.",
+    "distinct_orders_in_remediated_copy": 1,
+    "state_in_the_copy_the_code_reads": "REPAIRED"
+   },
+   "split_leakage": {
+    "why_it_matters": "The frames are consecutive video frames, so two frames of one rally are nearly the same picture. Splitting them at random puts a near-copy of almost every test frame into training.",
+    "measured_in_raw_export": {
+     "source_clips": 518,
+     "clips_spanning_more_than_one_split": 165,
+     "share": 0.3185
+    },
+    "measured_in_remediated_copy": {
+     "source_clips": 518,
+     "clips_spanning_more_than_one_split": 0,
+     "share": 0.0
+    }
+   }
+  }
+ },
+ "model": {
+  "service_version": "pose_feature_service/1",
+  "existing_keypoint_model": true,
+  "model_is_project_trained": false,
+  "model_origin": "THIRD_PARTY_PRETRAINED",
+  "checkpoint_path": "C:\\Users\\Welcome\\.cache\\huggingface\\hub\\models--usyd-community--vitpose-base-simple\\snapshots\\a93ac0c67e0b7e2c55287d21d4c460c8f3c54d45\\model.safetensors",
+  "model_architecture": "ViTPose (VitPoseForPoseEstimation), base-simple variant",
+  "model_repo": "usyd-community/vitpose-base-simple",
+  "revision": "a93ac0c67e0b7e2c55287d21d4c460c8f3c54d45",
+  "training_dataset": "MS COCO keypoints, upstream. NOT this badminton corpus.",
+  "training_dataset_evidence": "No training run in this repository targets the keypoint corpus. The five runs under runs/ are single-class object detectors.",
+  "project_training_runs": [
+   {
+    "run": "person_medium_768",
+    "class_names": [
+     "person"
+    ],
+    "num_classes": 1,
+    "is_a_keypoint_model": false
+   },
+   {
+    "run": "racket_medium_1152",
+    "class_names": [
+     "racket"
+    ],
+    "num_classes": 1,
+    "is_a_keypoint_model": false
+   },
+   {
+    "run": "shuttle_medium_1024",
+    "class_names": [
+     "shuttle"
+    ],
+    "num_classes": 1,
+    "is_a_keypoint_model": false
+   },
+   {
+    "run": "shuttle_medium_1024_control",
+    "class_names": [
+     "shuttle"
+    ],
+    "num_classes": 1,
+    "is_a_keypoint_model": false
+   },
+   {
+    "run": "shuttle_medium_1024_targeted",
+    "class_names": [
+     "shuttle"
+    ],
+    "num_classes": 1,
+    "is_a_keypoint_model": false
+   }
+  ],
+  "dataset_version": "1",
+  "keypoint_schema": {
+   "format": "COCO17",
+   "count": 17,
+   "source": "the processor/model declaration, read at load time"
+  },
+  "checkpoint_digest": "85375373893ddd3641f3912821073e53f5435f9e966e1dca59d004454bfe4fdf",
+  "declared_digest": "85375373893ddd3641f3912821073e53f5435f9e966e1dca59d004454bfe4fdf",
+  "digest_matches_pin": true,
+  "enabled_in_production": true,
+  "quality_gate_enabled": true,
+  "what_this_model_does_not_do": "It locates seventeen joints. It does not classify a stroke, and its output is never a label."
+ },
+ "keypoint_schema": {
+  "service_version": "pose_feature_service/1",
+  "detected_not_assumed": "Both orders are read from their own declarations at call time. Neither is written down in this module.",
+  "corpus_order": [
+   "nose",
+   "left-eye",
+   "right-eye",
+   "left-ear",
+   "right-ear",
+   "left-shoulder",
+   "right-shoulder",
+   "left-elbow",
+   "right-elbow",
+   "left-wrist",
+   "right-wrist",
+   "left-hip",
+   "right-hip",
+   "left-knee",
+   "right-knee",
+   "left-ankle",
+   "right-ankle"
+  ],
+  "corpus_distinct_orders": 1,
+  "corpus_keypoint_count": 17,
+  "model_order": [
+   "nose",
+   "left_eye",
+   "right_eye",
+   "left_ear",
+   "right_ear",
+   "left_shoulder",
+   "right_shoulder",
+   "left_elbow",
+   "right_elbow",
+   "left_wrist",
+   "right_wrist",
+   "left_hip",
+   "right_hip",
+   "left_knee",
+   "right_knee",
+   "left_ankle",
+   "right_ankle"
+  ],
+  "model_keypoint_count": 17,
+  "orders_agree": true,
+  "spelling_differs": true,
+  "spelling_note": "The corpus hyphenates and the component underscores. The two vocabularies meet in exactly one place, pose_dataset.to_component_names, so a rename on either side fails loudly instead of silently permuting joints."
+ },
+ "inference_sample": {
+  "persons": 40,
+  "failures": 0,
+  "confidence_mean": 0.8955436369952033,
+  "confidence_min": 0.01195526123046875,
+  "quality": {
+   "MEDIUM": 9,
+   "HIGH": 28,
+   "LOW": 3
+  },
+  "restricted": {
+   "footwork_envelope": 12,
+   "fine_footwork": 12,
+   "torso_posture": 12,
+   "wrist_trajectory": 40,
+   "left_right_identity": 40,
+   "racket_hand_identity": 40,
+   "forehand_backhand_classification": 40,
+   "shuttle_contact_determination": 40,
+   "occlusion_reasoning": 40,
+   "player_position": 3,
+   "player_movement": 3,
+   "court_coverage": 3,
+   "lower_body_geometry": 3
+  },
+  "reliable": {
+   "player_position": 37,
+   "player_movement": 37,
+   "court_coverage": 37,
+   "lower_body_geometry": 37,
+   "footwork_envelope": 28,
+   "fine_footwork": 28,
+   "torso_posture": 28
+  },
+  "per_joint_mean": {
+   "nose": 0.95093994140625,
+   "left_eye": 0.9342041015625,
+   "right_eye": 0.94652099609375,
+   "left_ear": 0.877923583984375,
+   "right_ear": 0.89227294921875,
+   "left_shoulder": 0.905908203125,
+   "right_shoulder": 0.91527099609375,
+   "left_elbow": 0.884063720703125,
+   "right_elbow": 0.93126220703125,
+   "left_wrist": 0.86229248046875,
+   "right_wrist": 0.93021240234375,
+   "left_hip": 0.85352783203125,
+   "right_hip": 0.845263671875,
+   "left_knee": 0.9021055221557617,
+   "right_knee": 0.9067333221435547,
+   "left_ankle": 0.8180870056152344,
+   "right_ankle": 0.8676528930664062
+  },
+  "deterministic": true,
+  "max_abs_deviation": 0.0,
+  "left_right_reliable_true": 0
+ },
+ "player_association": {
+  "service_version": "pose_feature_service/1",
+  "association_mechanism": "STRUCTURAL_CONTAINMENT",
+  "association_detail": "A pose is a field of the player record (players[].pose) and is keyed by that record's local_track_id. Association is therefore not computed and cannot be wrong.",
+  "track_field": "local_track_id",
+  "central_resolver": "player_display_service/1",
+  "central_resolver_functions": [
+   "resolve",
+   "resolve_all",
+   "display_map"
+  ],
+  "this_module_defines_no_resolver": true,
+  "can_be_associated": true,
+  "analyses": [
+   {
+    "analysis": "upload_0e46ae10d1",
+    "tracks": 8,
+    "posed_player_records": 607
+   },
+   {
+    "analysis": "upload_1855839a44",
+    "tracks": 3,
+    "posed_player_records": 432
+   },
+   {
+    "analysis": "upload_5f3b8c2ce1",
+    "tracks": 13,
+    "posed_player_records": 1952
+   },
+   {
+    "analysis": "upload_5fc664c081",
+    "tracks": 6,
+    "posed_player_records": 884
+   },
+   {
+    "analysis": "upload_7e2d2e46f0",
+    "tracks": 3,
+    "posed_player_records": 54
+   },
+   {
+    "analysis": "upload_996d06fb8b",
+    "tracks": 5,
+    "posed_player_records": 551
+   },
+   {
+    "analysis": "upload_acde4ff912",
+    "tracks": 6,
+    "posed_player_records": 1163
+   },
+   {
+    "analysis": "upload_af9cbeec82",
+    "tracks": 6,
+    "posed_player_records": 1163
+   },
+   {
+    "analysis": "upload_b44dd2375c",
+    "tracks": 2,
+    "posed_player_records": 36
+   },
+   {
+    "analysis": "upload_d77844af3d",
+    "tracks": 3,
+    "posed_player_records": 40
+   }
+  ],
+  "tracks_total": 55,
+  "posed_player_records": 6882,
+  "identity_scope": "WITHIN_ONE_VIDEO",
+  "identity_scope_note": "global_player_id is null throughout and stable_player_id is not populated in these analyses, so a track is identified within one video and not across videos. Pose inherits exactly that scope - it does not extend it.",
+  "never_display": "Track identifiers are internal. Every user-facing surface must name a player through the central resolver."
+ },
+ "contact_alignment": {
+  "service_version": "pose_feature_service/1",
+  "window_half_width_frames": 5,
+  "window_is_a_candidate": "No measurement in this repository establishes the correct pre/post-contact span for a stroke. This half-width is reported, not endorsed.",
+  "canonical_events_were_not_modified": true,
+  "counts": {
+   "events": 48,
+   "attributed": 7,
+   "pose_at_contact": 7,
+   "full_window": 7,
+   "no_attributed_player": 41,
+   "player_absent_at_contact": 0,
+   "keypoints_withheld": 0
+  },
+  "contact_status_counts": {
+   "CONTACT_EVENT_REJECTED": 10,
+   "CONTACT_EVENT_AMBIGUOUS": 20,
+   "CONTACT_EVENT_CANDIDATE": 18
+  },
+  "attribution_status_counts": {
+   "UNAVAILABLE": 33,
+   "ATTRIBUTED": 7,
+   "AMBIGUOUS": 8
+  },
+  "pose_quality_at_contact": {
+   "HIGH": 6,
+   "MEDIUM": 1
+  },
+  "binding_constraint": "ATTRIBUTION: every attributed event has a usable pose, so the limit on pose-backed events is how many events get an attributed player at all"
+ },
+ "contact_alignment_rows": [
+  {
+   "analysis": "upload_0e46ae10d1",
+   "event_id": "ce_557327d61fbabee8",
+   "contact_status": "CONTACT_EVENT_REJECTED",
+   "attribution_status": "UNAVAILABLE",
+   "peak_frame": 13,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_0e46ae10d1",
+   "event_id": "ce_6beedd45da0f17ed",
+   "contact_status": "CONTACT_EVENT_AMBIGUOUS",
+   "attribution_status": "UNAVAILABLE",
+   "peak_frame": 25,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_0e46ae10d1",
+   "event_id": "ce_c86ae0fd6918662a",
+   "contact_status": "CONTACT_EVENT_AMBIGUOUS",
+   "attribution_status": "UNAVAILABLE",
+   "peak_frame": 37,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_0e46ae10d1",
+   "event_id": "ce_cc216ceeecd0bf76",
+   "contact_status": "CONTACT_EVENT_REJECTED",
+   "attribution_status": "UNAVAILABLE",
+   "peak_frame": 274,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_1855839a44",
+   "event_id": "ce_4f83bbc81f40e888",
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "attribution_status": "ATTRIBUTED",
+   "peak_frame": 135,
+   "track": "2",
+   "pose_available": "AVAILABLE",
+   "player_pose_available": "AVAILABLE",
+   "contact_frame_alignment": "AVAILABLE",
+   "temporal_window_available": "AVAILABLE",
+   "usable_pose_sequence": "AVAILABLE",
+   "window_frames_with_keypoints": 11,
+   "window_frames_requested": 11,
+   "missing_joint_rate": 0.0,
+   "pose_quality_at_contact": "HIGH"
+  },
+  {
+   "analysis": "upload_1855839a44",
+   "event_id": "ce_801a56d21152c14c",
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "attribution_status": "AMBIGUOUS",
+   "peak_frame": 104,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_1855839a44",
+   "event_id": "ce_b85b90b0ecaec558",
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "attribution_status": "ATTRIBUTED",
+   "peak_frame": 173,
+   "track": "3",
+   "pose_available": "AVAILABLE",
+   "player_pose_available": "AVAILABLE",
+   "contact_frame_alignment": "AVAILABLE",
+   "temporal_window_available": "AVAILABLE",
+   "usable_pose_sequence": "AVAILABLE",
+   "window_frames_with_keypoints": 11,
+   "window_frames_requested": 11,
+   "missing_joint_rate": 0.0,
+   "pose_quality_at_contact": "MEDIUM"
+  },
+  {
+   "analysis": "upload_5f3b8c2ce1",
+   "event_id": "ce_186f00f5869f86d5",
+   "contact_status": "CONTACT_EVENT_REJECTED",
+   "attribution_status": "UNAVAILABLE",
+   "peak_frame": 359,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_5f3b8c2ce1",
+   "event_id": "ce_29531a4d84e80ecd",
+   "contact_status": "CONTACT_EVENT_REJECTED",
+   "attribution_status": "UNAVAILABLE",
+   "peak_frame": 609,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_5f3b8c2ce1",
+   "event_id": "ce_39580919ff1ed1cf",
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "attribution_status": "ATTRIBUTED",
+   "peak_frame": 671,
+   "track": "17",
+   "pose_available": "AVAILABLE",
+   "player_pose_available": "AVAILABLE",
+   "contact_frame_alignment": "AVAILABLE",
+   "temporal_window_available": "AVAILABLE",
+   "usable_pose_sequence": "AVAILABLE",
+   "window_frames_with_keypoints": 11,
+   "window_frames_requested": 11,
+   "missing_joint_rate": 0.0,
+   "pose_quality_at_contact": "HIGH"
+  },
+  {
+   "analysis": "upload_5f3b8c2ce1",
+   "event_id": "ce_3d3ed02d30abfd82",
+   "contact_status": "CONTACT_EVENT_REJECTED",
+   "attribution_status": "UNAVAILABLE",
+   "peak_frame": 310,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_5f3b8c2ce1",
+   "event_id": "ce_50176acb738382e9",
+   "contact_status": "CONTACT_EVENT_REJECTED",
+   "attribution_status": "UNAVAILABLE",
+   "peak_frame": 327,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_5f3b8c2ce1",
+   "event_id": "ce_5f5a3ff5413f450c",
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "attribution_status": "ATTRIBUTED",
+   "peak_frame": 406,
+   "track": "9",
+   "pose_available": "AVAILABLE",
+   "player_pose_available": "AVAILABLE",
+   "contact_frame_alignment": "AVAILABLE",
+   "temporal_window_available": "AVAILABLE",
+   "usable_pose_sequence": "AVAILABLE",
+   "window_frames_with_keypoints": 11,
+   "window_frames_requested": 11,
+   "missing_joint_rate": 0.0,
+   "pose_quality_at_contact": "HIGH"
+  },
+  {
+   "analysis": "upload_5f3b8c2ce1",
+   "event_id": "ce_778c0b53f8c8dc0b",
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "attribution_status": "ATTRIBUTED",
+   "peak_frame": 315,
+   "track": "9",
+   "pose_available": "AVAILABLE",
+   "player_pose_available": "AVAILABLE",
+   "contact_frame_alignment": "AVAILABLE",
+   "temporal_window_available": "AVAILABLE",
+   "usable_pose_sequence": "AVAILABLE",
+   "window_frames_with_keypoints": 11,
+   "window_frames_requested": 11,
+   "missing_joint_rate": 0.0,
+   "pose_quality_at_contact": "HIGH"
+  },
+  {
+   "analysis": "upload_5f3b8c2ce1",
+   "event_id": "ce_77fdf632496f4b06",
+   "contact_status": "CONTACT_EVENT_AMBIGUOUS",
+   "attribution_status": "UNAVAILABLE",
+   "peak_frame": 476,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_5f3b8c2ce1",
+   "event_id": "ce_7f9649ed74a9b03d",
+   "contact_status": "CONTACT_EVENT_AMBIGUOUS",
+   "attribution_status": "UNAVAILABLE",
+   "peak_frame": 281,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_5f3b8c2ce1",
+   "event_id": "ce_86d7d6caa7682461",
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "attribution_status": "ATTRIBUTED",
+   "peak_frame": 536,
+   "track": "9",
+   "pose_available": "AVAILABLE",
+   "player_pose_available": "AVAILABLE",
+   "contact_frame_alignment": "AVAILABLE",
+   "temporal_window_available": "AVAILABLE",
+   "usable_pose_sequence": "AVAILABLE",
+   "window_frames_with_keypoints": 11,
+   "window_frames_requested": 11,
+   "missing_joint_rate": 0.0,
+   "pose_quality_at_contact": "HIGH"
+  },
+  {
+   "analysis": "upload_5f3b8c2ce1",
+   "event_id": "ce_8a2fc4f4e3753dcb",
+   "contact_status": "CONTACT_EVENT_AMBIGUOUS",
+   "attribution_status": "UNAVAILABLE",
+   "peak_frame": 535,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_5f3b8c2ce1",
+   "event_id": "ce_8dafdc904b4b8529",
+   "contact_status": "CONTACT_EVENT_AMBIGUOUS",
+   "attribution_status": "UNAVAILABLE",
+   "peak_frame": 323,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_5f3b8c2ce1",
+   "event_id": "ce_8e43d3ba8d42b780",
+   "contact_status": "CONTACT_EVENT_AMBIGUOUS",
+   "attribution_status": "UNAVAILABLE",
+   "peak_frame": 739,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_5f3b8c2ce1",
+   "event_id": "ce_912cc820f53160a5",
+   "contact_status": "CONTACT_EVENT_AMBIGUOUS",
+   "attribution_status": "UNAVAILABLE",
+   "peak_frame": 472,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_5f3b8c2ce1",
+   "event_id": "ce_9a3e20c86f1948fa",
+   "contact_status": "CONTACT_EVENT_AMBIGUOUS",
+   "attribution_status": "UNAVAILABLE",
+   "peak_frame": 467,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_5f3b8c2ce1",
+   "event_id": "ce_9d3f55ba46d9c08a",
+   "contact_status": "CONTACT_EVENT_REJECTED",
+   "attribution_status": "UNAVAILABLE",
+   "peak_frame": 224,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_5f3b8c2ce1",
+   "event_id": "ce_9fa900aecbb14e48",
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "attribution_status": "AMBIGUOUS",
+   "peak_frame": 424,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_5f3b8c2ce1",
+   "event_id": "ce_a130c427f38be60c",
+   "contact_status": "CONTACT_EVENT_AMBIGUOUS",
+   "attribution_status": "UNAVAILABLE",
+   "peak_frame": 711,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_5f3b8c2ce1",
+   "event_id": "ce_c246920a283c06df",
+   "contact_status": "CONTACT_EVENT_REJECTED",
+   "attribution_status": "UNAVAILABLE",
+   "peak_frame": 293,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_5f3b8c2ce1",
+   "event_id": "ce_cb69c65260f33e12",
+   "contact_status": "CONTACT_EVENT_AMBIGUOUS",
+   "attribution_status": "UNAVAILABLE",
+   "peak_frame": 385,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_5f3b8c2ce1",
+   "event_id": "ce_d2fe4bb0fcfe8dee",
+   "contact_status": "CONTACT_EVENT_AMBIGUOUS",
+   "attribution_status": "UNAVAILABLE",
+   "peak_frame": 497,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_5f3b8c2ce1",
+   "event_id": "ce_d84c2bb7224bc29f",
+   "contact_status": "CONTACT_EVENT_REJECTED",
+   "attribution_status": "UNAVAILABLE",
+   "peak_frame": 483,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_5f3b8c2ce1",
+   "event_id": "ce_ee874be241db0975",
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "attribution_status": "ATTRIBUTED",
+   "peak_frame": 416,
+   "track": "9",
+   "pose_available": "AVAILABLE",
+   "player_pose_available": "AVAILABLE",
+   "contact_frame_alignment": "AVAILABLE",
+   "temporal_window_available": "AVAILABLE",
+   "usable_pose_sequence": "AVAILABLE",
+   "window_frames_with_keypoints": 11,
+   "window_frames_requested": 11,
+   "missing_joint_rate": 0.0,
+   "pose_quality_at_contact": "HIGH"
+  },
+  {
+   "analysis": "upload_5f3b8c2ce1",
+   "event_id": "ce_f21b822b7a66f459",
+   "contact_status": "CONTACT_EVENT_AMBIGUOUS",
+   "attribution_status": "UNAVAILABLE",
+   "peak_frame": 540,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_5f3b8c2ce1",
+   "event_id": "ce_f791cf80be33698f",
+   "contact_status": "CONTACT_EVENT_AMBIGUOUS",
+   "attribution_status": "UNAVAILABLE",
+   "peak_frame": 365,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_5f3b8c2ce1",
+   "event_id": "ce_ff1abbd334889927",
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "attribution_status": "AMBIGUOUS",
+   "peak_frame": 31,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_5fc664c081",
+   "event_id": "ce_188032bd7104d326",
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "attribution_status": "UNAVAILABLE",
+   "peak_frame": 198,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_5fc664c081",
+   "event_id": "ce_953327c0b280833b",
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "attribution_status": "UNAVAILABLE",
+   "peak_frame": 77,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_996d06fb8b",
+   "event_id": "ce_29931bdc02c7cfce",
+   "contact_status": "CONTACT_EVENT_REJECTED",
+   "attribution_status": "UNAVAILABLE",
+   "peak_frame": 23,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_996d06fb8b",
+   "event_id": "ce_2a2687035802d059",
+   "contact_status": "CONTACT_EVENT_AMBIGUOUS",
+   "attribution_status": "UNAVAILABLE",
+   "peak_frame": 53,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_996d06fb8b",
+   "event_id": "ce_2b93dfcdfb26a7fd",
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "attribution_status": "UNAVAILABLE",
+   "peak_frame": 32,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_996d06fb8b",
+   "event_id": "ce_5d03460b37a03341",
+   "contact_status": "CONTACT_EVENT_AMBIGUOUS",
+   "attribution_status": "UNAVAILABLE",
+   "peak_frame": 237,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_996d06fb8b",
+   "event_id": "ce_b25081bef26c59d6",
+   "contact_status": "CONTACT_EVENT_AMBIGUOUS",
+   "attribution_status": "UNAVAILABLE",
+   "peak_frame": 29,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_996d06fb8b",
+   "event_id": "ce_e67de5a53675afdb",
+   "contact_status": "CONTACT_EVENT_AMBIGUOUS",
+   "attribution_status": "UNAVAILABLE",
+   "peak_frame": 196,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_996d06fb8b",
+   "event_id": "ce_ec3ba0f4b5401a76",
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "attribution_status": "AMBIGUOUS",
+   "peak_frame": 210,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_acde4ff912",
+   "event_id": "ce_0971a13f2e196434",
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "attribution_status": "AMBIGUOUS",
+   "peak_frame": 262,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_acde4ff912",
+   "event_id": "ce_b438fff7f30f821d",
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "attribution_status": "AMBIGUOUS",
+   "peak_frame": 234,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_acde4ff912",
+   "event_id": "ce_d2a8a7d1560c22dc",
+   "contact_status": "CONTACT_EVENT_AMBIGUOUS",
+   "attribution_status": "UNAVAILABLE",
+   "peak_frame": 140,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_af9cbeec82",
+   "event_id": "ce_b186409b575e1463",
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "attribution_status": "AMBIGUOUS",
+   "peak_frame": 234,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_af9cbeec82",
+   "event_id": "ce_da036083eb02237b",
+   "contact_status": "CONTACT_EVENT_CANDIDATE",
+   "attribution_status": "AMBIGUOUS",
+   "peak_frame": 262,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  },
+  {
+   "analysis": "upload_af9cbeec82",
+   "event_id": "ce_f58c1b9652889b8a",
+   "contact_status": "CONTACT_EVENT_AMBIGUOUS",
+   "attribution_status": "UNAVAILABLE",
+   "peak_frame": 140,
+   "track": null,
+   "pose_available": "UNAVAILABLE",
+   "player_pose_available": "UNAVAILABLE",
+   "contact_frame_alignment": "NOT_APPLICABLE",
+   "temporal_window_available": "NOT_APPLICABLE",
+   "usable_pose_sequence": "NOT_APPLICABLE",
+   "window_frames_with_keypoints": null,
+   "window_frames_requested": 11,
+   "missing_joint_rate": null,
+   "pose_quality_at_contact": null,
+   "why": "No player is attributed to this contact event, so there is no one whose pose could be read."
+  }
+ ],
+ "label_mapping": {
+  "service_version": "pose_feature_service/1",
+  "mapping_exists": false,
+  "mapping_state": "NO_AUTHORITATIVE_MAPPING",
+  "reason": "No approved mapping exists from this corpus's annotation classes to the project's stroke taxonomy, so none is applied. A shared spelling is not a shared definition: the corpus labels a POSTURE visible in one still frame, while a stroke label describes where the shuttle was sent, which no single frame can show.",
+  "rows": [
+   {
+    "target_stroke": "SMASH",
+    "a_corpus_class_shares_this_spelling": true,
+    "authoritative_mapping": "NO_AUTHORITATIVE_MAPPING",
+    "usable_as_a_label": false
+   },
+   {
+    "target_stroke": "CLEAR",
+    "a_corpus_class_shares_this_spelling": false,
+    "authoritative_mapping": "NO_AUTHORITATIVE_MAPPING",
+    "usable_as_a_label": false
+   },
+   {
+    "target_stroke": "DROP",
+    "a_corpus_class_shares_this_spelling": false,
+    "authoritative_mapping": "NO_AUTHORITATIVE_MAPPING",
+    "usable_as_a_label": false
+   },
+   {
+    "target_stroke": "DRIVE",
+    "a_corpus_class_shares_this_spelling": false,
+    "authoritative_mapping": "NO_AUTHORITATIVE_MAPPING",
+    "usable_as_a_label": false
+   },
+   {
+    "target_stroke": "LIFT",
+    "a_corpus_class_shares_this_spelling": true,
+    "authoritative_mapping": "NO_AUTHORITATIVE_MAPPING",
+    "usable_as_a_label": false
+   },
+   {
+    "target_stroke": "NET_SHOT",
+    "a_corpus_class_shares_this_spelling": true,
+    "authoritative_mapping": "NO_AUTHORITATIVE_MAPPING",
+    "usable_as_a_label": false
+   },
+   {
+    "target_stroke": "DEFENCE",
+    "a_corpus_class_shares_this_spelling": false,
+    "authoritative_mapping": "NO_AUTHORITATIVE_MAPPING",
+    "usable_as_a_label": false
+   }
+  ],
+  "targets_with_no_corpus_counterpart": [
+   "CLEAR",
+   "DROP",
+   "DRIVE",
+   "DEFENCE"
+  ],
+  "corpus_classes_with_no_target_counterpart": [
+   "BackHand",
+   "ForeHand",
+   "ReadyPosition",
+   "Service"
+  ],
+  "why_a_shared_spelling_is_not_a_mapping": "Two of the corpus classes name the SIDE a shot was played on rather than the shot, and that is orthogonal to stroke type - a shot on either side can be any of the seven. Two more name a stance and a serve, which the target taxonomy does not contain. And a still frame cannot show where the shuttle went, which is what the target labels are about.",
+  "approval_path": "A mapping would have to be proposed, defined and approved by a registered badminton domain reviewer through the existing governance path. This module cannot create one and does not propose a provisional one."
+ },
+ "readiness": {
+  "service_version": "pose_feature_service/1",
+  "POSE_MODEL_READY": true,
+  "STROKE_CLASSIFIER_TRAINING_READY": false,
+  "pose_model_checks": [
+   {
+    "check": "A checkpoint exists on this machine",
+    "passed": true
+   },
+   {
+    "check": "Its digest matches the pinned revision",
+    "passed": true
+   },
+   {
+    "check": "It is enabled in the production pipeline",
+    "passed": true
+   },
+   {
+    "check": "The quality gate is on",
+    "passed": true
+   },
+   {
+    "check": "Pose reaches attributed contact events",
+    "passed": true
+   }
+  ],
+  "training_checks": [
+   {
+    "check": "An authoritative label mapping exists",
+    "passed": false
+   },
+   {
+    "check": "Human stroke annotations exist",
+    "passed": false
+   },
+   {
+    "check": "Stroke definitions are approved",
+    "passed": false
+   },
+   {
+    "check": "Ground truth is approved",
+    "passed": false
+   },
+   {
+    "check": "An evaluation policy is approved",
+    "passed": false
+   }
+  ],
+  "the_two_are_not_the_same": "A pose model that works is not progress toward a stroke classifier. Pose describes each event more richly; the classifier is blocked on LABELS, and no quantity of description becomes a label.",
+  "governance_untouched": true,
+  "governance_note": "This phase read the governance gates and changed none of them. The values below are reported from the existing services.",
+  "keypoint_dataset_can_train_the_seven_classes": false,
+  "keypoint_dataset_verdict": "No. The corpus annotates its own seven-class task on single frames with no approved mapping to the target taxonomy, four target strokes have no counterpart in it at all, and it carries no time - so it cannot supply the temporal evidence a stroke label depends on. It is a POSE-ACCURACY corpus, and it is already used as one."
+ }
+}

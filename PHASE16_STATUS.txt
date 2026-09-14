@@ -1,0 +1,69 @@
+==========================================================================
+PHASE 16 STATUS
+==========================================================================
+
+BFMD_TYPED_SHOTS                   = 8706 (in the six spelled classes)
+   SMASH                           = 1354
+   CLEAR                           = 606
+   DROP                            = 905
+   DRIVE                           = 868
+   LIFT                            = 2098
+   NET_SHOT                        = 2875
+   DEFENCE                         = NOT_ESTABLISHED
+
+COMPATIBILITY
+   BFMD_CONTACT_COMPATIBILITY      = REQUIRES_PROJECT_MEASUREMENT
+   BFMD_POSE_COMPATIBILITY         = UNVERIFIED
+   BFMD_TRAJECTORY_COMPATIBILITY   = UNVERIFIED
+   BFMD_PLAYER_ALIGNMENT           = UNAVAILABLE
+   BFMD_FEATURE_COMPATIBILITY      = PARTIAL (9/19 features; 10 withheld)
+
+CANDIDATE STATES
+   CANDIDATE                       = 0
+   BLOCKED                         = 8706
+   UNAVAILABLE                     = 0
+   REQUIRES_REVIEW                 = 2595
+   TRAINING_ELIGIBLE               = 0
+
+PROJECT_GROUND_TRUTH               = 0
+BFMD_CONTRIBUTED_TO_GROUND_TRUTH   = 0
+
+FEATURE EXPERIMENT (project extractor over BFMD observations)
+   SHOTS_ATTEMPTED                 = 167
+   RUN_A_REFUSED                   = 167 (CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE)
+   RUN_B_FEATURES_SUPPLIED         = 9 / 19
+   RUN_B_FEATURES_WITHHELD         = 10
+
+RALLY
+   BFMD_RALLY_PROVENANCE_STATUS    = EXTERNAL_CORPUS_RALLY_ANNOTATION
+   SCANNER_CANDIDATES              = 13 (still detected)
+   PROJECT_RALLY_GROUND_TRUTH      = 1
+   PROMOTED_TO_PROJECT_GT          = False
+
+SPLIT_STATUS                       = NOT_PROVIDED (proposed key: match_id, no split created)
+LABEL_MAPPING_STATUS               = NOT_AUTHORISED
+
+TRAINING_EXECUTED                  = NO
+FIT_CALLS                          = 0
+TEST_READ_COUNT                    = 0
+ACTIVE_LABELS                      = ('SHOT_CANDIDATE',)
+
+GOVERNANCE (read, not modified)
+   HUMAN_ANNOTATED                 = BLOCKED
+   DEFINITIONS_APPROVED            = BLOCKED
+   DOMAIN_QUESTIONS_RESOLVED       = BLOCKED
+   INTER_RATER_POLICY_APPROVED     = BLOCKED
+   GROUND_TRUTH_APPROVED           = BLOCKED
+   FEATURE_SCHEMA_COMPATIBLE       = PASS
+   FEATURE_VECTOR_IMMUTABLE        = NOT_CHECKED
+   PROVENANCE_COMPLETE             = NOT_CHECKED
+   SPLIT_ISOLATION_VERIFIED        = PASS
+   EVALUATION_POLICY_APPROVED      = BLOCKED
+
+PRODUCTION SCHEMA                  = stroke_feature_schema/1, 19 features, UNCHANGED
+
+NO LABEL WAS MAPPED. block WAS NOT MAPPED TO DEFENCE.
+NO BFMD VALUE WAS COPIED INTO A PROJECT FEATURE.
+NO SOURCE LABEL BECAME GROUND TRUTH. NO KEYPOINT ORDER WAS GUESSED.
+NO SPLIT WAS CREATED. NO MODEL WAS TRAINED.
+==========================================================================

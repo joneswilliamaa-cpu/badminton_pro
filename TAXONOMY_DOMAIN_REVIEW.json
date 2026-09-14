@@ -1,0 +1,144 @@
+{
+ "review_version": "domain_review/1",
+ "taxonomy_version": "shot_taxonomy/1",
+ "annotation_protocol_version": "shot_annotation/1",
+ "specification_version": "stroke_label_specification/1",
+ "approval_status": "PENDING",
+ "approved": false,
+ "approved_labels": [],
+ "pending_labels": [
+  "SMASH",
+  "CLEAR",
+  "DROP",
+  "DRIVE",
+  "LIFT",
+  "NET_SHOT",
+  "DEFENCE"
+ ],
+ "questions": [
+  {
+   "question_id": "Q1",
+   "status": "OPEN",
+   "decision": null
+  },
+  {
+   "question_id": "Q2",
+   "status": "OPEN",
+   "decision": null
+  },
+  {
+   "question_id": "Q3",
+   "status": "OPEN",
+   "decision": null
+  },
+  {
+   "question_id": "Q4",
+   "status": "OPEN",
+   "decision": null
+  },
+  {
+   "question_id": "Q5",
+   "status": "OPEN",
+   "decision": null
+  },
+  {
+   "question_id": "Q6",
+   "status": "OPEN",
+   "decision": null
+  },
+  {
+   "question_id": "Q7",
+   "status": "OPEN",
+   "decision": null
+  },
+  {
+   "question_id": "Q8",
+   "status": "OPEN",
+   "decision": null
+  },
+  {
+   "question_id": "Q9",
+   "status": "OPEN",
+   "decision": null
+  },
+  {
+   "question_id": "Q10",
+   "status": "OPEN",
+   "decision": null
+  },
+  {
+   "question_id": "Q11",
+   "status": "OPEN",
+   "decision": null
+  },
+  {
+   "question_id": "Q12",
+   "status": "OPEN",
+   "decision": null
+  }
+ ],
+ "defence_ruling": {
+  "service_version": "domain_review_service/1",
+  "resolved": false,
+  "ruling": null,
+  "acceptable_rulings": [
+   "DROP_DEFENCE_ANNOTATE_TRAJECTORY_ONLY",
+   "DEFENCE_AS_INDEPENDENT_SECOND_AXIS"
+  ],
+  "questions": [
+   "Q1",
+   "Q2",
+   "Q10"
+  ],
+  "unresolved_questions": [
+   "Q1",
+   "Q2",
+   "Q10"
+  ],
+  "why_it_blocks": "SMASH describes a trajectory and DEFENCE describes a posture and a tactical situation. Leaving them as siblings and letting reviewers decide case by case manufactures disagreement that looks like reviewer noise and is a specification defect. — SHOT_ANNOTATION_PROTOCOL.md §3",
+  "never_inferred_from": "No feature name, model prediction, ShuttleSet mapping, heuristic or language model may supply this ruling."
+ },
+ "reviewers": [],
+ "reviewer_roles": {
+  "REPOSITORY_AUTHOR": "Wrote prose now held as provenance. Not thereby qualified to approve it.",
+  "SOFTWARE_DEVELOPER": "Built the pipeline. Not a domain authority by that fact.",
+  "ANNOTATION_REVIEWER": "Labels events under an approved protocol. Applies definitions; does not write them.",
+  "BADMINTON_DOMAIN_REVIEWER": "Can say what a stroke is. May resolve domain questions.",
+  "APPROVING_AUTHORITY": "May sign off a taxonomy version."
+ },
+ "domain_decision_roles": [
+  "BADMINTON_DOMAIN_REVIEWER",
+  "APPROVING_AUTHORITY"
+ ],
+ "decision_history": [],
+ "blockers": [
+  "Q1 remains OPEN",
+  "Q2 remains OPEN",
+  "Q3 remains OPEN",
+  "Q4 remains OPEN",
+  "Q5 remains OPEN",
+  "Q6 remains OPEN",
+  "Q7 remains OPEN",
+  "Q8 remains OPEN",
+  "Q9 remains OPEN",
+  "Q10 remains OPEN",
+  "Q11 remains OPEN",
+  "Q12 remains OPEN",
+  "SMASH definition has no approved domain decision",
+  "CLEAR definition has no approved domain decision",
+  "DROP definition has no approved domain decision",
+  "DRIVE definition has no approved domain decision",
+  "LIFT definition has no approved domain decision",
+  "NET_SHOT definition has no approved domain decision",
+  "DEFENCE definition has no approved domain decision",
+  "DEFENCE boundary remains unresolved",
+  "no reviewer with role BADMINTON_DOMAIN_REVIEWER or APPROVING_AUTHORITY is registered"
+ ],
+ "approval_timestamp": null,
+ "provenance": {
+  "taxonomy": "E:\\badmitnton\\SHOT_LABEL_TAXONOMY.json",
+  "protocol": "E:\\badmitnton\\SHOT_ANNOTATION_PROTOCOL.md",
+  "specification": "E:\\badmitnton\\STROKE_LABEL_SPECIFICATION.json"
+ },
+ "separate_from_activation": "Taxonomy approval says what the labels mean. Model activation says a classifier may emit them. Approving this changes neither ACTIVE_LABELS nor any state in the activation policy."
+}

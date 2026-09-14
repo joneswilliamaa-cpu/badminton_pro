@@ -1,0 +1,87 @@
+{
+ "service_version": "bfmd_freeze_audit/1",
+ "freeze_candidate_version": "bfmd_project_dataset_freeze_candidate/1",
+ "freeze_permitted": false,
+ "DECISION": "CORPUS_INCOMPLETE",
+ "first_blocking_gate": "CORPUS_COMPLETE",
+ "this_is_not_an_approved_training_dataset": "Even a permitted freeze would produce a reproducible SNAPSHOT CANDIDATE, not an approved training dataset. Approval is a governance act.",
+ "refusal_recorded": true,
+ "refusal_reason": "CORPUS_INCOMPLETE: CORPUS_COMPLETE",
+ "dataset_version": "bfmd_project_dataset_freeze_candidate/1",
+ "creation_timestamp": "2026-09-12T01:49:26.609316+00:00",
+ "source_manifest_hash": "0ff3d82704ca10e7",
+ "code_version": {
+  "dataset_service": "bfmd_dataset_service/1",
+  "bridge_service": "bfmd_bridge_service/1",
+  "recall_audit": "bfmd_contact_recall_audit/1",
+  "freeze_audit": "bfmd_freeze_audit/1"
+ },
+ "schema_versions": {
+  "production": "stroke_feature_schema/1",
+  "pose": "pose_feature_schema/1",
+  "combined_experimental": "experimental_stroke_pose_representation/1"
+ },
+ "candidate_count": 11301,
+ "candidate_state_counts": {
+  "REQUIRES_REVIEW": 2595,
+  "SOURCE_OBSERVATION": 8658,
+  "BLOCKED": 48
+ },
+ "feature_count": 19,
+ "class_counts": {
+  "clear": 606,
+  "drop": 905,
+  "smash": 1354,
+  "drive": 868,
+  "lift": 2098,
+  "net_shot": 2875
+ },
+ "defence": "NOT_ESTABLISHED",
+ "governance_state": {
+  "HUMAN_ANNOTATED": "BLOCKED",
+  "DEFINITIONS_APPROVED": "BLOCKED",
+  "DOMAIN_QUESTIONS_RESOLVED": "BLOCKED",
+  "INTER_RATER_POLICY_APPROVED": "BLOCKED",
+  "GROUND_TRUTH_APPROVED": "BLOCKED",
+  "FEATURE_SCHEMA_COMPATIBLE": "PASS",
+  "FEATURE_VECTOR_IMMUTABLE": "NOT_CHECKED",
+  "PROVENANCE_COMPLETE": "NOT_CHECKED",
+  "SPLIT_ISOLATION_VERIFIED": "PASS",
+  "EVALUATION_POLICY_APPROVED": "BLOCKED"
+ },
+ "split_manifest": {
+  "unit": "MATCH",
+  "plan": {
+   "TRAIN": [
+    "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF"
+   ],
+   "VALIDATION": [],
+   "TEST": []
+  },
+  "player_overlap": {},
+  "is_a_proposal": true
+ },
+ "provenance_hash": "0197d6e77e4869a7a65612dd155cca2711f3980c1634c067f331bb0f97d4e8fc",
+ "dataset_fingerprint": "0197d6e77e4869a7a65612dd155cca2711f3980c1634c067f331bb0f97d4e8fc",
+ "integrity_status": {
+  "CORPUS_COMPLETE": "BLOCKED",
+  "CHECKPOINT_INTEGRITY": "PASS",
+  "NO_DUPLICATE_RECORDS": "PASS",
+  "PROVENANCE_COMPLETE": "PASS",
+  "PRODUCTION_SCHEMA_UNCHANGED": "PASS",
+  "FEATURE_RECORDS_VALID": "PASS",
+  "LABEL_SEPARATION_HELD": "PASS",
+  "PROJECT_CORPUS_ISOLATED": "PASS",
+  "DATASET_DETERMINISTIC": "PASS",
+  "LABEL_MAPPING_APPROVED": "BLOCKED",
+  "GOVERNANCE_PERMITS_TRAINING": "BLOCKED"
+ },
+ "corpus_completeness": {
+  "complete": false,
+  "rallies_processed": 12,
+  "rallies_total": 1058,
+  "measurement_scope": "SAMPLE_MEASUREMENT"
+ },
+ "training_eligible": 0,
+ "training_executed": "NO"
+}

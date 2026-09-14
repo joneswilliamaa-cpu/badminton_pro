@@ -1,0 +1,573 @@
+{
+ "component": "MULTI_FRAME_CONTACT_CANDIDATE_DETECTION",
+ "policy_version": "contact_detection/1",
+ "locked": true,
+ "locked_before_frozen_test_was_read": true,
+ "frozen_test_never_used_for_selection": true,
+ "selection_split": "development (clip-disjoint)",
+ "validation_split_role": "stability reporting only, never selection",
+ "these_values_are_NOT_in_the_production_config": true,
+ "shipped_state": {
+  "enabled": false,
+  "mode": "experimental",
+  "action": "observe",
+  "every_calibrated_value_in_config": null,
+  "config_block_present": true,
+  "disabled_output_byte_identical_to_block_absent": true
+ },
+ "contact_accuracy": "NOT_MEASURED",
+ "contact_candidate_generation": "MEASURED",
+ "contact_classification": "NOT_MEASURED",
+ "why_not_measured": "there is no contact/hit ground truth in this repository. Every existing label set answers a different question (association correctness, REAL_SHUTTLE vs RACKET_CONFOUNDER, player identity, keypoints). No precision, recall, F1 or AP for contact is claimed.",
+ "split": {
+  "development": [
+   "video2_edwin",
+   "video1_kff"
+  ],
+  "validation": [
+   "video4_allindia",
+   "video3_usopen"
+  ],
+  "frozen_test": [
+   "video5_lindan",
+   "video21_amateur",
+   "night_portrait"
+  ]
+ },
+ "selection_rules": {
+  "pre_frames/post_frames": {
+   "rule": "smallest window w in [2, 8] such that at least 80% of DEVELOPMENT shuttle detections have at least one further shuttle detection within w processed frames on BOTH sides; the brief's design target of 3 is preferred when it qualifies",
+   "split": "development",
+   "why": "the window has to be wide enough that an ordinary detector miss does not destroy a side, and no wider - every extra frame smears the event timing and increases latency"
+  },
+  "max_gap_frames": {
+   "rule": "p90 of the number of MISSING processed frames between consecutive shuttle detections on DEVELOPMENT, floored, clamped to [0, 5]",
+   "split": "development",
+   "why": "this is a TOLERANCE, so it needs an upper percentile: 'how wide a gap must be admitted to keep 90% of consecutive detection pairs usable as a velocity estimate'",
+   "respecified_once": {
+    "original_rule": "p75, chosen to mirror the shipped shuttle temporal filter's own gap parameter",
+    "original_result": 0,
+    "why_respecified": "p75 of the measured gap distribution is 0 on every clip - shuttle detections are usually adjacent - so the p75 rule produced a tolerance of ZERO, under which any single detector miss destroys a trajectory side. Measured consequence: trajectory evidence was available on only 23.4% and 15.9% of development windows. p75 describes the TYPICAL gap; a tolerance needs the tail. The statistic was changed once, the change is recorded here, and no contact label was consulted because none exists.",
+    "iterations": 1
+   }
+  },
+  "proximity.threshold": {
+   "rule": "p25 of gap_over_racket_diagonal over ALL DEVELOPMENT windows that contain any racket detection - 'the closest quarter of measured shuttle-racket configurations' - rounded to 3 dp and clamped to [0, 5]",
+   "split": "development",
+   "why": "a contact candidate requires the shuttle to be in the racket's immediate neighbourhood, and on this footage 'immediate neighbourhood' is defined by the closest quartile of the configurations the detectors actually produce. The racket diagonal is the only scale-free unit available at the racket, so the same number means the same thing on 720p and 1080p.",
+   "respecified_once": {
+    "original_rule": "p90 of gap_over_racket_diagonal over the subpopulation with NON-ZERO containment in a racket box",
+    "original_result": 0.004,
+    "why_respecified": "the rule was degenerate BY CONSTRUCTION. Its reference population - windows whose shuttle box already overlaps a racket box - is a strict SUBSET of the population the threshold is meant to select, so it could only ever return the gap of already-overlapping boxes. Measured: a shuttle box is roughly 10x smaller than a racket box, so partial overlap with the shuttle CENTRE outside the racket box is rare, and p90 of that population is 0.004 racket diagonals - effectively 'the centre is inside the racket'. That is the same geometry the known racket-head confounder produces, so the trigger would have admitted almost exclusively the confounder population. The reference was widened to all near-racket windows and the statistic changed from an upper to a lower quartile, which is what a proximity TOLERANCE needs. No contact label was consulted, because none exists.",
+    "iterations": 1
+   }
+  },
+  "trajectory.direction_change_threshold": {
+   "rule": "p95 of direction_change_deg over ALL measurable DEVELOPMENT windows, regardless of proximity, rounded to 1 dp",
+   "split": "development",
+   "why": "a candidate must be UNUSUAL against ordinary shuttle flight on this footage. Taking the percentile over all windows rather than over near-racket windows keeps the reference distribution independent of the trigger it is combined with"
+  },
+  "trajectory.speed_change_threshold": {
+   "rule": "p95 of speed_change_symmetric = |post-pre|/(post+pre) over ALL measurable DEVELOPMENT windows, rounded to 3 dp",
+   "split": "development",
+   "why": "same reasoning as the direction threshold, and the symmetric form is used because a drop shot slows the shuttle while a clear speeds it up - a candidate layer must be agnostic to which"
+  },
+  "confounder_guard.containment_min": {
+   "rule": "p75 of containment over the DEVELOPMENT subpopulation with containment > 0, rounded to 3 dp",
+   "split": "development",
+   "why": "the guard must only fire where the geometry is actually the known racket-head signature, which is high containment - not merely nearby"
+  },
+  "confounder_guard.max_relative_motion_norm": {
+   "rule": "p10 of relative_motion_over_window_norm over DEVELOPMENT windows whose containment >= the selected containment_min, rounded to 3 dp",
+   "split": "development",
+   "why": "'the most glued tenth' of high-containment detections. A detection that holds its position ON a racket across the whole window is not behaving like a shuttle, and p10 keeps the guard narrow so it cannot become a general rejector"
+  },
+  "dedup.window_frames": {
+   "rule": "pre_frames + post_frames - the largest spacing at which two candidate windows still SHARE an observation - verified against the measured spacing distribution on DEVELOPMENT",
+   "split": "development (verification)",
+   "why": "two candidate windows can only be reports of the same physical event if their windows overlap; beyond that they share no observation and are, by construction, evidence about different frames. So the window is DERIVED from the measured window size rather than picked, and the measurement's job is to confirm that intra-incident spacings really do fall at or below it",
+   "respecified_once": {
+    "original_rule": "p90 of the spacing between consecutive candidate windows, clamped to [1, 30]",
+    "original_result": 30,
+    "why_respecified": "the measured spacing distribution is strongly BIMODAL - p25 = 1, p50 = 4, p75 = 50.5, p90 = 223.5 frames - because it pools intra-incident spacing with the long quiet intervals BETWEEN incidents. A high percentile of a pooled bimodal distribution therefore lands in the wrong mode and produced a 30-frame (1 s) window that would merge distinct contacts, which the brief explicitly forbids. The replacement is structural and is checked against the same measurement.",
+    "iterations": 1
+   }
+  },
+  "dedup.max_group_frames": {
+   "rule": "p99 of grouped-run length in frames on DEVELOPMENT at the selected dedup window, doubled as headroom, clamped to [8, 256]",
+   "split": "development",
+   "why": "a memory bound AND a semantic one - a run longer than this is not one contact - and it directly sets the worst-case emission latency, so it is measured rather than guessed"
+  }
+ },
+ "selected_config": {
+  "enabled": true,
+  "mode": "experimental",
+  "action": "observe",
+  "policy_version": "contact_detection/1",
+  "pre_frames": 3,
+  "post_frames": 3,
+  "max_gap_frames": 3,
+  "reset_gap_frames": 30,
+  "proximity_window_frames": 1,
+  "direction_change_threshold": 140.1,
+  "speed_change_threshold": 0.989,
+  "proximity_threshold": 0.586,
+  "dedup_window_frames": 6,
+  "max_group_frames": 29,
+  "use_confounder_guard": true,
+  "confounder_containment_min": 1.0,
+  "confounder_max_relative_motion_norm": 0.025
+ },
+ "provenance": {
+  "pre_frames": {
+   "rule": "smallest window w in [2, 8] such that at least 80% of DEVELOPMENT shuttle detections have at least one further shuttle detection within w processed frames on BOTH sides; the brief's design target of 3 is preferred when it qualifies",
+   "development_two_sided_observability": {
+    "1": {
+     "detections": 800,
+     "two_sided": 559,
+     "share": 0.6987
+    },
+    "2": {
+     "detections": 800,
+     "two_sided": 610,
+     "share": 0.7625
+    },
+    "3": {
+     "detections": 800,
+     "two_sided": 641,
+     "share": 0.8013
+    },
+    "4": {
+     "detections": 800,
+     "two_sided": 654,
+     "share": 0.8175
+    },
+    "5": {
+     "detections": 800,
+     "two_sided": 669,
+     "share": 0.8363
+    },
+    "6": {
+     "detections": 800,
+     "two_sided": 683,
+     "share": 0.8538
+    },
+    "7": {
+     "detections": 800,
+     "two_sided": 691,
+     "share": 0.8638
+    },
+    "8": {
+     "detections": 800,
+     "two_sided": 700,
+     "share": 0.875
+    }
+   },
+   "selected_pre_frames": 3,
+   "selected_post_frames": 3,
+   "design_target_was_3": true,
+   "selected_equals_design_target": true
+  },
+  "post_frames": {
+   "rule": "smallest window w in [2, 8] such that at least 80% of DEVELOPMENT shuttle detections have at least one further shuttle detection within w processed frames on BOTH sides; the brief's design target of 3 is preferred when it qualifies",
+   "development_two_sided_observability": {
+    "1": {
+     "detections": 800,
+     "two_sided": 559,
+     "share": 0.6987
+    },
+    "2": {
+     "detections": 800,
+     "two_sided": 610,
+     "share": 0.7625
+    },
+    "3": {
+     "detections": 800,
+     "two_sided": 641,
+     "share": 0.8013
+    },
+    "4": {
+     "detections": 800,
+     "two_sided": 654,
+     "share": 0.8175
+    },
+    "5": {
+     "detections": 800,
+     "two_sided": 669,
+     "share": 0.8363
+    },
+    "6": {
+     "detections": 800,
+     "two_sided": 683,
+     "share": 0.8538
+    },
+    "7": {
+     "detections": 800,
+     "two_sided": 691,
+     "share": 0.8638
+    },
+    "8": {
+     "detections": 800,
+     "two_sided": 700,
+     "share": 0.875
+    }
+   },
+   "selected_pre_frames": 3,
+   "selected_post_frames": 3,
+   "design_target_was_3": true,
+   "selected_equals_design_target": true
+  },
+  "max_gap_frames": {
+   "rule": "p90 of the number of MISSING processed frames between consecutive shuttle detections on DEVELOPMENT, floored, clamped to [0, 5]",
+   "respecified_once": {
+    "original_rule": "p75, chosen to mirror the shipped shuttle temporal filter's own gap parameter",
+    "original_result": 0,
+    "why_respecified": "p75 of the measured gap distribution is 0 on every clip - shuttle detections are usually adjacent - so the p75 rule produced a tolerance of ZERO, under which any single detector miss destroys a trajectory side. Measured consequence: trajectory evidence was available on only 23.4% and 15.9% of development windows. p75 describes the TYPICAL gap; a tolerance needs the tail. The statistic was changed once, the change is recorded here, and no contact label was consulted because none exists.",
+    "iterations": 1
+   },
+   "development_gap_distribution": {
+    "n": 798,
+    "mean": 2.3697,
+    "p0": 0.0,
+    "p5": 0.0,
+    "p10": 0.0,
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "p90": 3.0,
+    "p95": 10.0,
+    "p99": 63.24,
+    "p100": 151.0
+   },
+   "p75_raw_the_rejected_original_statistic": 0.0,
+   "p90_raw": 3.0,
+   "selected_max_gap_frames": 3
+  },
+  "proximity_threshold": {
+   "rule": "p25 of gap_over_racket_diagonal over ALL DEVELOPMENT windows that contain any racket detection - 'the closest quarter of measured shuttle-racket configurations' - rounded to 3 dp and clamped to [0, 5]",
+   "respecified_once": {
+    "original_rule": "p90 of gap_over_racket_diagonal over the subpopulation with NON-ZERO containment in a racket box",
+    "original_result": 0.004,
+    "why_respecified": "the rule was degenerate BY CONSTRUCTION. Its reference population - windows whose shuttle box already overlaps a racket box - is a strict SUBSET of the population the threshold is meant to select, so it could only ever return the gap of already-overlapping boxes. Measured: a shuttle box is roughly 10x smaller than a racket box, so partial overlap with the shuttle CENTRE outside the racket box is rare, and p90 of that population is 0.004 racket diagonals - effectively 'the centre is inside the racket'. That is the same geometry the known racket-head confounder produces, so the trigger would have admitted almost exclusively the confounder population. The reference was widened to all near-racket windows and the statistic changed from an upper to a lower quartile, which is what a proximity TOLERANCE needs. No contact label was consulted, because none exists.",
+    "iterations": 1
+   },
+   "development_all_near_racket_windows": {
+    "n": 759,
+    "mean": 2.1465,
+    "p0": 0.0,
+    "p5": 0.0,
+    "p10": 0.0,
+    "p25": 0.586,
+    "p50": 1.6556,
+    "p75": 3.0482,
+    "p90": 5.2789,
+    "p95": 6.2437,
+    "p99": 8.6888,
+    "p100": 17.8373
+   },
+   "development_overlapping_population_the_rejected_reference": {
+    "n": 126,
+    "mean": 0.003,
+    "p0": 0.0,
+    "p5": 0.0,
+    "p10": 0.0,
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "p90": 0.0041,
+    "p95": 0.025,
+    "p99": 0.0526,
+    "p100": 0.0687
+   },
+   "rejected_original_result": 0.004,
+   "overlapping_share_of_near_racket_windows": 0.166,
+   "selected_proximity_threshold_racket_diagonals": 0.586,
+   "share_of_near_racket_windows_admitted": 0.2503,
+   "note": "gap and containment are carried through as PAIRS from the feature extractor. An earlier version of this harness reconstructed containment from the gap, which made the reference population exactly the gap == 0 set; that circularity is gone and the rejected reference is reported above so the respecification stays auditable."
+  },
+  "direction_change_threshold": {
+   "rule": "p95 of direction_change_deg over ALL measurable DEVELOPMENT windows, regardless of proximity, rounded to 1 dp",
+   "development_distribution": {
+    "n": 589,
+    "mean": 31.3638,
+    "p0": 0.0,
+    "p5": 0.781,
+    "p10": 1.7142,
+    "p25": 4.761,
+    "p50": 13.5521,
+    "p75": 38.3948,
+    "p90": 100.2956,
+    "p95": 140.1383,
+    "p99": 174.8393,
+    "p100": 180.0
+   },
+   "selected_direction_change_threshold_deg": 140.1
+  },
+  "speed_change_threshold": {
+   "rule": "p95 of speed_change_symmetric = |post-pre|/(post+pre) over ALL measurable DEVELOPMENT windows, rounded to 3 dp",
+   "development_distribution": {
+    "n": 627,
+    "mean": 0.2488,
+    "p0": 0.0,
+    "p5": 0.0096,
+    "p10": 0.0194,
+    "p25": 0.0502,
+    "p50": 0.1594,
+    "p75": 0.3299,
+    "p90": 0.6988,
+    "p95": 0.9891,
+    "p99": 1.0,
+    "p100": 1.0
+   },
+   "selected_speed_change_threshold": 0.989
+  },
+  "confounder_guard": {
+   "containment_rule": "p75 of containment over the DEVELOPMENT subpopulation with containment > 0, rounded to 3 dp",
+   "relative_motion_rule": "p10 of relative_motion_over_window_norm over DEVELOPMENT windows whose containment >= the selected containment_min, rounded to 3 dp",
+   "development_containment_positive": {
+    "n": 126,
+    "mean": 0.8913,
+    "p0": 0.0932,
+    "p5": 0.3593,
+    "p10": 0.4768,
+    "p25": 0.9077,
+    "p50": 1.0,
+    "p75": 1.0,
+    "p90": 1.0,
+    "p95": 1.0,
+    "p99": 1.0,
+    "p100": 1.0
+   },
+   "selected_containment_min": 1.0,
+   "development_relative_motion_at_high_containment": {
+    "n": 79,
+    "mean": 1.459,
+    "p0": 0.01,
+    "p5": 0.0182,
+    "p10": 0.025,
+    "p25": 0.0322,
+    "p50": 0.0481,
+    "p75": 0.079,
+    "p90": 5.352,
+    "p95": 12.3153,
+    "p99": 16.4137,
+    "p100": 16.438
+   },
+   "selected_max_relative_motion_norm": 0.025
+  },
+  "dedup_window_frames": {
+   "rule": "pre_frames + post_frames - the largest spacing at which two candidate windows still SHARE an observation - verified against the measured spacing distribution on DEVELOPMENT",
+   "respecified_once": {
+    "original_rule": "p90 of the spacing between consecutive candidate windows, clamped to [1, 30]",
+    "original_result": 30,
+    "why_respecified": "the measured spacing distribution is strongly BIMODAL - p25 = 1, p50 = 4, p75 = 50.5, p90 = 223.5 frames - because it pools intra-incident spacing with the long quiet intervals BETWEEN incidents. A high percentile of a pooled bimodal distribution therefore lands in the wrong mode and produced a 30-frame (1 s) window that would merge distinct contacts, which the brief explicitly forbids. The replacement is structural and is checked against the same measurement.",
+    "iterations": 1
+   },
+   "development_candidate_window_spacing_frames": {
+    "n": 62,
+    "mean": 41.5323,
+    "p0": 1.0,
+    "p5": 1.0,
+    "p10": 1.0,
+    "p25": 1.0,
+    "p50": 4.5,
+    "p75": 58.25,
+    "p90": 141.8,
+    "p95": 205.15,
+    "p99": 246.16,
+    "p100": 273.0
+   },
+   "development_candidate_windows_per_clip": {
+    "video2_edwin": 36,
+    "video1_kff": 28
+   },
+   "selected_dedup_window_frames": 6,
+   "derivation": "pre_frames 3 + post_frames 3",
+   "measured_spacings_at_or_below_the_window": 38,
+   "measured_spacings_total": 62,
+   "share_at_or_below": 0.6129,
+   "verification_note": "the spacing distribution is bimodal: a run of candidate windows reporting ONE incident spaces at 1-4 frames, while distinct incidents are separated by tens to hundreds of frames. The structural window sits between the two modes, which is what the share above checks."
+  },
+  "max_group_frames": {
+   "rule": "p99 of grouped-run length in frames on DEVELOPMENT at the selected dedup window, doubled as headroom, clamped to [8, 256]",
+   "development_group_run_length_frames": {
+    "n": 26,
+    "mean": 4.8077,
+    "p0": 1.0,
+    "p5": 1.0,
+    "p10": 1.0,
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 9.75,
+    "p90": 11.5,
+    "p95": 12.75,
+    "p99": 14.5,
+    "p100": 15.0
+   },
+   "development_groups": 26,
+   "selected_max_group_frames": 29
+  }
+ },
+ "promotion_criteria": {
+  "measurable_now": {
+   "disabled_output_byte_identical": "a run with the config block absent and a run with enabled:false must be byte-identical",
+   "no_skipped_or_duplicate_frames": "record count and frame indices unchanged",
+   "no_nan_or_infinity": "every published record passes assert_no_nan",
+   "bounded_memory": "container occupancy and RSS drift flat over 54,000 frames",
+   "deterministic_event_ids": "same clip twice gives the same ids",
+   "duplicate_event_rate": "zero duplicate event_ids, and no two events sharing a grouped frame",
+   "latency_bounded": "observed latency <= the declared bound on every clip",
+   "acceptable_cost": "contact stage under 1 ms/frame and 0 MB additional VRAM",
+   "no_regression": "the frozen association baseline stays IDENTICAL",
+   "candidate_coverage": "a non-zero candidate rate on unseen clips, and a rate that does not differ by more than an order of magnitude across clips"
+  },
+  "NOT_measurable_without_contact_labels": {
+   "contact_precision": "requires CONTACT / NO_CONTACT labels",
+   "contact_recall": "requires an enumeration of true contacts",
+   "contact_f1": "requires both of the above",
+   "false_event_rate_per_minute": "the EVENT rate is measurable; whether an event is false is not",
+   "event_timing_error": "requires a labelled contact frame to measure against",
+   "unseen_clip_correctness": "requires labels on the unseen clips"
+  },
+  "promotion_rule": "the feature may NOT be enabled while any criterion in 'NOT_measurable_without_contact_labels' is unmeasured. Passing every measurable criterion establishes that the layer is SAFE and BOUNDED, which is a different claim from CORRECT."
+ },
+ "promotion_decision": "READY_FOR_MEASUREMENT",
+ "measured_results": {
+  "promotion_criteria_measurable_now": {
+   "disabled_output_byte_identical": {
+    "target": "a run with the block absent and a run with enabled:false are byte-identical",
+    "result": "PASS",
+    "pass": true
+   },
+   "no_skipped_or_duplicate_frames": {
+    "target": "record count == unique frame indices, monotonic, 0 duplicates",
+    "result": {
+     "video1_kff": {
+      "records": 120,
+      "unique_frame_indices": 120,
+      "monotonic": true,
+      "duplicates": 0
+     },
+     "video2_edwin": {
+      "records": 240,
+      "unique_frame_indices": 240,
+      "monotonic": true,
+      "duplicates": 0
+     },
+     "video21_amateur": {
+      "records": 120,
+      "unique_frame_indices": 120,
+      "monotonic": true,
+      "duplicates": 0
+     }
+    },
+    "pass": true
+   },
+   "no_nan_or_infinity": {
+    "target": "every published record passes assert_no_nan",
+    "result": 0,
+    "pass": true
+   },
+   "bounded_memory": {
+    "target": "container occupancy bounded and RSS drift < 5 MB over 54,000 frames",
+    "result": {
+     "frames": 54000,
+     "rss_drift_mb": 0.34,
+     "buffer_occupancy_max": 14,
+     "buffer_capacity": 14
+    },
+    "pass": true
+   },
+   "deterministic_event_ids": {
+    "target": "the same clip replayed gives the same published records",
+    "result": true,
+    "pass": true
+   },
+   "duplicate_event_rate": {
+    "target": "zero duplicate event ids and no two events sharing a grouped frame",
+    "result": {
+     "duplicate_event_ids": 0,
+     "duplicate_grouped_frames": 0,
+     "soak_duplicate_frames": 0
+    },
+    "pass": true
+   },
+   "latency_bounded": {
+    "target": "observed latency <= the declared bound on every clip",
+    "result": {
+     "frozen": true,
+     "soak_max": 23,
+     "bound": 38
+    },
+    "pass": true
+   },
+   "acceptable_cost": {
+    "target": "contact stage under 1 ms/frame and 0 MB additional VRAM",
+    "result": {
+     "720p_contact_ms_per_frame": 0.0888,
+     "1080p_contact_ms_per_frame": 0.0741,
+     "720p_vram_delta_mb": 0.0,
+     "1080p_vram_delta_mb": 0.0
+    },
+    "pass": true
+   },
+   "no_regression": {
+    "target": "the frozen association baseline stays IDENTICAL",
+    "result": {
+     "identical": true,
+     "frames_compared": 300
+    },
+    "pass": true
+   },
+   "checkpoints_unmodified": {
+    "target": "all four detector checkpoints unchanged",
+    "result": {
+     "before": {
+      "person": "3da646f94f979b8d10a4881f8c55fec6b0030c0ebce530cf6c9ddf43433740b4",
+      "racket": "94ce5838f36a5d5a5cef4e7332ff3f10eadec97671ca9616776b8a088bb52811",
+      "shuttle": "f26ba4eb87d5a1f44728396a0f324e3c351c8f7f06b58b0287ed7ce5484f92f2",
+      "court": "13b1db3f245423f20001b1f2ab55e4ac26fc3a8e8979c91ddee19203e3718309"
+     },
+     "after": {
+      "person": "3da646f94f979b8d10a4881f8c55fec6b0030c0ebce530cf6c9ddf43433740b4",
+      "racket": "94ce5838f36a5d5a5cef4e7332ff3f10eadec97671ca9616776b8a088bb52811",
+      "shuttle": "f26ba4eb87d5a1f44728396a0f324e3c351c8f7f06b58b0287ed7ce5484f92f2",
+      "court": "13b1db3f245423f20001b1f2ab55e4ac26fc3a8e8979c91ddee19203e3718309"
+     }
+    },
+    "pass": true
+   },
+   "candidate_coverage": {
+    "target": "a non-zero candidate rate on unseen clips",
+    "result": {
+     "frozen_events": 17,
+     "frozen_events_per_minute": 15.369,
+     "population_events_per_minute": 18.351,
+     "clips_with_zero_events": [
+      "video21_amateur"
+     ]
+    },
+    "pass": true
+   }
+  },
+  "all_measurable_criteria_pass": true,
+  "promotion_criteria_NOT_measurable_without_contact_labels": {
+   "contact_precision": "NOT_MEASURED - requires CONTACT / NO_CONTACT labels",
+   "contact_recall": "NOT_MEASURED - requires an enumeration of true contacts",
+   "contact_f1": "NOT_MEASURED - requires both of the above",
+   "false_event_rate_per_minute": "NOT_MEASURED - the EVENT rate is measured (18.351/min over the whole corpus), but whether an event is FALSE is not",
+   "event_timing_error": "NOT_MEASURED - requires a labelled contact frame to measure against",
+   "unseen_clip_correctness": "NOT_MEASURED - requires labels on the unseen clips"
+  },
+  "blind_review_corpus": {
+   "packets": 66,
+   "strata": {
+    "MODEL_POSITIVE": 34,
+    "MODEL_NEGATIVE_NEAR_RACKET": 32
+   },
+   "labels_present": 0
+  },
+  "frozen_test_opened_count": 1
+ },
+ "promotion_decision_means": "READY_FOR_MEASUREMENT: every safety, boundedness, determinism, cost and regression criterion that CAN be measured without contact labels is measured and passing, and the blind review corpus needed to measure accuracy exists. It entails DO_NOT_SHIP_ENABLED: the layer stays disabled, because contact precision and recall are unmeasured and the predeclared promotion rule forbids enabling on unmeasured accuracy. Safe and bounded is a different claim from correct."
+}

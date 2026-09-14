@@ -1,0 +1,112 @@
+{
+  "sessions_audited": 11,
+  "contaminated_reference_sessions": [
+    "s_allindia",
+    "s_edwin_kerala",
+    "s_kff_singapore",
+    "s_lindan",
+    "s_pixel6_night",
+    "s_usopen"
+  ],
+  "findings": [
+    {
+      "severity": "UNVERIFIED",
+      "method": "PIXEL_OVERLAP",
+      "session": "s_ardor_2026",
+      "reason": "requires decoding both sides frame by frame; not performed"
+    },
+    {
+      "severity": "UNVERIFIED",
+      "method": "PERCEPTUAL_OVERLAP",
+      "session": "s_ardor_2026",
+      "reason": "requires decoding both sides frame by frame; not performed"
+    },
+    {
+      "severity": "UNVERIFIED",
+      "method": "TEMPORAL_SUBSEQUENCE",
+      "session": "s_ardor_2026",
+      "reason": "requires decoding both sides frame by frame; not performed"
+    },
+    {
+      "severity": "UNVERIFIED",
+      "method": "PIXEL_OVERLAP",
+      "session": "s_ardor_2027",
+      "reason": "requires decoding both sides frame by frame; not performed"
+    },
+    {
+      "severity": "UNVERIFIED",
+      "method": "PERCEPTUAL_OVERLAP",
+      "session": "s_ardor_2027",
+      "reason": "requires decoding both sides frame by frame; not performed"
+    },
+    {
+      "severity": "UNVERIFIED",
+      "method": "TEMPORAL_SUBSEQUENCE",
+      "session": "s_ardor_2027",
+      "reason": "requires decoding both sides frame by frame; not performed"
+    },
+    {
+      "severity": "UNVERIFIED",
+      "method": "PIXEL_OVERLAP",
+      "session": "s_whatsapp_0720",
+      "reason": "requires decoding both sides frame by frame; not performed"
+    },
+    {
+      "severity": "UNVERIFIED",
+      "method": "PERCEPTUAL_OVERLAP",
+      "session": "s_whatsapp_0720",
+      "reason": "requires decoding both sides frame by frame; not performed"
+    },
+    {
+      "severity": "UNVERIFIED",
+      "method": "TEMPORAL_SUBSEQUENCE",
+      "session": "s_whatsapp_0720",
+      "reason": "requires decoding both sides frame by frame; not performed"
+    },
+    {
+      "severity": "UNVERIFIED",
+      "method": "PIXEL_OVERLAP",
+      "session": "s_whatsapp_0725",
+      "reason": "requires decoding both sides frame by frame; not performed"
+    },
+    {
+      "severity": "UNVERIFIED",
+      "method": "PERCEPTUAL_OVERLAP",
+      "session": "s_whatsapp_0725",
+      "reason": "requires decoding both sides frame by frame; not performed"
+    },
+    {
+      "severity": "UNVERIFIED",
+      "method": "TEMPORAL_SUBSEQUENCE",
+      "session": "s_whatsapp_0725",
+      "reason": "requires decoding both sides frame by frame; not performed"
+    },
+    {
+      "severity": "UNVERIFIED",
+      "method": "PIXEL_OVERLAP",
+      "session": "s_attribution_corpus",
+      "reason": "requires decoding both sides frame by frame; not performed"
+    },
+    {
+      "severity": "UNVERIFIED",
+      "method": "PERCEPTUAL_OVERLAP",
+      "session": "s_attribution_corpus",
+      "reason": "requires decoding both sides frame by frame; not performed"
+    },
+    {
+      "severity": "UNVERIFIED",
+      "method": "TEMPORAL_SUBSEQUENCE",
+      "session": "s_attribution_corpus",
+      "reason": "requires decoding both sides frame by frame; not performed"
+    }
+  ],
+  "counts": {
+    "BLOCKING": 0,
+    "UNVERIFIED": 15,
+    "total": 15
+  },
+  "comparison_performed": true,
+  "independent": false,
+  "vacuous": false,
+  "why_not_independent": "15 checks are UNVERIFIED. Pixel, perceptual and temporal overlap need both sides decoded, which has not been done. An unverified check is not a passed one, and treating it as one is how leakage survives an audit."
+}

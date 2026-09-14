@@ -1,0 +1,148 @@
+{
+  "layer": "MATCH_ANALYTICS",
+  "policy_version": "match_analytics/1",
+  "analytics_is_downstream": "this record is a FUNCTION of the components above. It is therefore not evidence about any of them, and is never used to validate rally segmentation, contact events, attribution, shot classification, a threshold or a quality score.",
+  "upstream_components": {
+    "court_geometry": "ENABLED",
+    "player_tracking": "ENABLED",
+    "pose_estimation": "NOT_OBSERVED",
+    "racket_detection": "ENABLED",
+    "shuttle_detection": "ENABLED",
+    "rally_segmentation": "ENABLED",
+    "player_performance_analytics": "DISABLED",
+    "contact_event_segmentation": "UNKNOWN",
+    "contact_event_attribution": "UNKNOWN",
+    "shot_feature_extraction": "UNKNOWN",
+    "shot_classification": "UNKNOWN"
+  },
+  "upstream_statuses": {
+    "rally_segmentation": "READY_FOR_MEASUREMENT_BOUNDARY_ACCURACY_NOT_MEASURED",
+    "player_performance_analytics": "READY_FOR_MEASUREMENT_METRIC_CORRECTNESS_NOT_MEASURED",
+    "contact_event_segmentation": "DO_NOT_SHIP_ENABLED_ACCURACY_NOT_MEASURED",
+    "contact_event_promotion": "REFUSED",
+    "contact_event_attribution": "DO_NOT_SHIP_ENABLED_ACCURACY_NOT_MEASURED",
+    "shot_feature_extraction": "READY_FOR_MEASUREMENT_MEASURED_GEOMETRY_ONLY",
+    "shot_classification": "READY_FOR_MEASUREMENT_ONLY_ACTIVE_LABEL_IS_CANDIDATE",
+    "cross_shot_identity": "DO_NOT_SHIP_NOT_CONFIRMABLE_ON_THIS_FOOTAGE",
+    "court_geometry": "PRODUCTION",
+    "player_tracking": "PRODUCTION",
+    "shuttle_detection": "PRODUCTION_THRESHOLD_0.55",
+    "pose_estimation": "PROMOTED_BEHIND_A_QUALITY_GATE"
+  },
+  "upstream_status_propagation": {
+    "rally_segmentation": "RALLY_CANDIDATES_MEASURED",
+    "rally_validation": "RALLY_ANALYTICS_NOT_VALIDATED",
+    "contact_event_segmentation": "CONTACT_UNAVAILABLE",
+    "contact_event_attribution": "PLAYER_CONTACT_UNAVAILABLE",
+    "shot_classification": "SHOT_ANALYTICS_UNAVAILABLE",
+    "player_performance_analytics": "MOVEMENT_ANALYTICS_UNAVAILABLE",
+    "court_geometry": "COURT_MEASUREMENT_MEASURED"
+  },
+  "validation_status_of_every_dependency": {
+    "court_detection": {
+      "enabled": true,
+      "validated": true,
+      "note": "production; the court model's own validity criterion, not metric correctness"
+    },
+    "player_tracking": {
+      "enabled": true,
+      "validated": true,
+      "note": "production; measured player-count and recovery results"
+    },
+    "pose_estimation": {
+      "enabled": true,
+      "validated": true,
+      "note": "PROMOTED behind a quality gate"
+    },
+    "racket_detection": {
+      "enabled": true,
+      "validated": true
+    },
+    "shuttle_detection": {
+      "enabled": true,
+      "validated": true,
+      "note": "threshold 0.55, promoted on measured evidence"
+    },
+    "shuttle_temporal_filter": {
+      "enabled": false,
+      "validated": false
+    },
+    "shuttle_validity_gate": {
+      "enabled": false,
+      "validated": false
+    },
+    "racket_association": {
+      "enabled": false,
+      "validated": false
+    },
+    "player_racket_shuttle_association": {
+      "enabled": false,
+      "validated": false
+    },
+    "contact_detection": {
+      "enabled": false,
+      "validated": false
+    },
+    "contact_event_segmentation": {
+      "enabled": false,
+      "validated": false,
+      "note": "DO_NOT_SHIP_ENABLED"
+    },
+    "validated_contact_promotion": {
+      "enabled": false,
+      "validated": false,
+      "note": "REFUSED"
+    },
+    "player_racket_attribution": {
+      "enabled": false,
+      "validated": false
+    },
+    "contact_event_attribution": {
+      "enabled": false,
+      "validated": false,
+      "note": "accuracy structurally NOT_MEASURED"
+    },
+    "shot_feature_extraction": {
+      "enabled": false,
+      "validated": false,
+      "note": "READY_FOR_MEASUREMENT"
+    },
+    "shot_classification": {
+      "enabled": false,
+      "validated": false,
+      "note": "only active label is SHOT_CANDIDATE"
+    },
+    "rally_segmentation": {
+      "enabled": false,
+      "validated": false,
+      "note": "READY_FOR_MEASUREMENT, boundary accuracy NOT_MEASURED"
+    },
+    "player_performance_analytics": {
+      "enabled": false,
+      "validated": false,
+      "note": "READY_FOR_MEASUREMENT, metric correctness NOT_MEASURED"
+    },
+    "cross_shot_identity": {
+      "enabled": false,
+      "validated": false,
+      "note": "DO_NOT_SHIP; not confirmable on this footage"
+    }
+  },
+  "configuration_digest_of_shipped_block": "1aa2d65f4bb3df1b",
+  "model_digests": {
+    "status": "NOT_SUPPLIED",
+    "reason": "A_REQUIRED_PROVENANCE_FIELD_WAS_NOT_SUPPLIED",
+    "note": "model metadata was not passed to this layer. It is reported as absent rather than filled in with a plausible digest."
+  },
+  "video_digest_policy": {
+    "kind": "IDENTITY_DIGEST_NOT_CONTENT_HASH",
+    "derived_from": [
+      "basename",
+      "size_bytes",
+      "mtime"
+    ],
+    "why": "hashing multi-gigabyte footage on every run would cost more than the whole layer. It detects a swapped file; it does NOT certify the bytes, and is labelled so nobody reads it as a content guarantee."
+  },
+  "arm_upstream_enabled": [],
+  "no_validated_claim": "no field in this record asserts a score, a winner, a point, a player contact count or a tactical pattern."
+}

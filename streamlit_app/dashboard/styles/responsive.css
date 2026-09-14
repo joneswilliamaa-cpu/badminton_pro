@@ -1,0 +1,92 @@
+/*
+ * Responsive rules.
+ *
+ * Streamlit columns already collapse to a single column on narrow screens, so this file
+ * handles the two things it does not: the navigation swap, and the type scale.
+ *
+ * Both navigations are always rendered. Which one you see is decided by CSS, because a
+ * server-side guess at the viewport is wrong for exactly the person whose screen is
+ * unusual, and a dashboard that guesses wrong has no navigation at all.
+ */
+
+/* ------------------------------------------------------------------ desktop
+ * The bottom bar is a keyed Streamlit container (`st-key-bd_bottomnav`), not markup of
+ * ours: it holds real buttons, because a link would reload the page and a Streamlit
+ * reload starts a new session — which would discard the loaded analysis on every tap.
+ */
+.st-key-bd_bottomnav { display: none; }
+
+@media (min-width: 861px) {
+  .bd-metric .v { font-size: 2.0rem; }
+}
+
+/* ------------------------------------------------------------------ tablet */
+@media (max-width: 1100px) {
+  .block-container { padding-left: 1.1rem !important; padding-right: 1.1rem !important; }
+  .bd-player .primary { font-size: 1.8rem; }
+}
+
+/* ------------------------------------------------------------------ mobile */
+@media (max-width: 860px) {
+  .block-container {
+    padding-top: .9rem !important;
+    /* Room for the fixed bottom bar, plus the iOS home indicator. */
+    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* The sidebar is the desktop navigation. On a phone it is a drawer nobody opens. */
+  [data-testid="stSidebar"] { display: none !important; }
+  [data-testid="stSidebarCollapsedControl"] { display: none !important; }
+
+  .bd-title { font-size: 1.3rem; }
+  .bd-metric .v { font-size: 1.62rem; }
+  .bd-player .primary { font-size: 1.72rem; }
+  .bd-card { padding: 14px 15px; }
+  .bd-insight { padding: 16px 17px; }
+
+  .st-key-bd_bottomnav {
+    display: block;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 9990;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -2px 14px rgba(15, 23, 42, .07);
+    padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0px));
+  }
+  /* Streamlit collapses columns to one per row below its own breakpoint, which turns
+     the bar into a vertical stack down the page. The bar must stay a row. */
+  .st-key-bd_bottomnav [data-testid="stHorizontalBlock"] {
+    flex-wrap: nowrap !important;
+    gap: 2px;
+  }
+  .st-key-bd_bottomnav [data-testid="stColumn"] {
+    flex: 1 1 0 !important;
+    width: auto !important;
+    min-width: 0 !important;
+  }
+  .st-key-bd_bottomnav .stButton > button {
+    flex-direction: column;
+    padding: 5px 0 3px;
+    min-height: 0;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--ink-3);
+    font-size: .62rem;
+    line-height: 1.15;
+    font-weight: 650;
+  }
+  .st-key-bd_bottomnav .stButton > button[kind="primary"] {
+    background: var(--brand-soft) !important;
+    color: #14532d !important;
+  }
+  .st-key-bd_bottomnav .stButton > button p { font-size: .62rem; margin: 0; }
+  .st-key-bd_bottomnav .stButton > button p:first-child { font-size: 1.18rem; }
+}
+
+/* Very small phones: the labels go, the icons stay. Six labels stop fitting somewhere
+   below a 360px viewport, which is narrower than any current mainstream phone. */
+@media (max-width: 359px) {
+  .st-key-bd_bottomnav .stButton > button p:last-child { display: none; }
+  .st-key-bd_bottomnav .stButton > button p:first-child { font-size: 1.3rem; }
+  .bd-metric .v { font-size: 1.5rem; }
+}

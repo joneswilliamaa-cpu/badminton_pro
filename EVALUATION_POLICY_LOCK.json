@@ -1,0 +1,33 @@
+{
+  "lock_version": "evaluation_policy_lock/1",
+  "fields": {
+    "dataset_digest": null,
+    "session_digest": "c7d96e0bb97f2189",
+    "split_digest": null,
+    "annotation_digest": null,
+    "adjudication_digest": null,
+    "protocol_digest": "annotation_protocol/1",
+    "model_digest": null,
+    "checkpoint_digests": null,
+    "config_digest": null,
+    "threshold_digest": null,
+    "code_version": "ground_truth_workflow/1",
+    "environment_version": "3.13.14"
+  },
+  "missing_fields": [
+    "dataset_digest",
+    "split_digest",
+    "annotation_digest",
+    "adjudication_digest",
+    "model_digest",
+    "checkpoint_digests",
+    "config_digest",
+    "threshold_digest"
+  ],
+  "complete": false,
+  "locked": false,
+  "authority_approved": false,
+  "locked_at": null,
+  "lock_digest": "bb12776d29f83ea90959fd015ba2f946",
+  "invalidation_rule": "any change to any field above invalidates this lock. Re-locking after a change is legitimate; evaluating against a stale lock is not, because the thing evaluated would no longer be the thing that was locked."
+}

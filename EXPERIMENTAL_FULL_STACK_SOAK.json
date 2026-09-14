@@ -1,0 +1,50 @@
+{
+  "accuracy": "NOT_MEASURED",
+  "frames": 54000,
+  "wall_seconds": 6.61,
+  "retained_observations": 300,
+  "retained_capacity": 300,
+  "active_rallies": 0,
+  "rallies_opened": 271,
+  "rallies_closed": 271,
+  "rally_ids_reused": 0,
+  "player_analytics_tracked": 2,
+  "player_analytics_bounded": true,
+  "match_rallies_tracked": 271,
+  "match_players_bounded": true,
+  "match_rallies_bounded": true,
+  "duplicate_rally_ids": 0,
+  "contact_events": 0,
+  "player_records": 2,
+  "no_nan_or_infinity": true,
+  "rss_start_mb": 28.945,
+  "rss_end_mb": 37.734,
+  "rss_drift_mb": 8.789,
+  "rss_peak_mb": 37.648,
+  "memory_scaling": [
+    {
+      "frames": 54000,
+      "drift_mb": 7.496,
+      "rally_open": 271,
+      "tracked_players": 2,
+      "match_rallies": 271
+    },
+    {
+      "frames": 108000,
+      "drift_mb": 2.309,
+      "rally_open": 541,
+      "tracked_players": 2,
+      "match_rallies": 541
+    },
+    {
+      "frames": 216000,
+      "drift_mb": 1.684,
+      "rally_open": 1081,
+      "tracked_players": 2,
+      "match_rallies": 1024
+    }
+  ],
+  "memory_scaling_bounded": true,
+  "memory_scaling_note": "the same workload at 1x, 2x and 4x. A bounded working set reaches its caps and stays there, so drift must NOT scale with run length.",
+  "verdict": "PASS"
+}

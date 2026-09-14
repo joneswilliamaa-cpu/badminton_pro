@@ -1,0 +1,246 @@
+{
+  "schema_version": "experimental_full_stack/1",
+  "pipeline_modes": [
+    "production",
+    "experimental_full_stack"
+  ],
+  "namespaces": {
+    "frame_level": "experimental_analytics",
+    "player_level": "experimental_player_analytics",
+    "match_level": "experimental_match_analytics",
+    "rule": "NEW top-level keys. No existing production key is renamed, moved or written, and a production run creates none of them."
+  },
+  "evidence_statuses": [
+    "MEASURED",
+    "NOT_MEASURED",
+    "NOT_VALIDATED",
+    "UNAVAILABLE",
+    "AMBIGUOUS",
+    "REJECTED",
+    "MISSING"
+  ],
+  "value_bearing_statuses": [
+    "MEASURED"
+  ],
+  "status_strength": {
+    "UNAVAILABLE": 0,
+    "NOT_MEASURED": 0,
+    "MISSING": 0,
+    "REJECTED": 1,
+    "AMBIGUOUS": 1,
+    "NOT_VALIDATED": 2,
+    "MEASURED": 3
+  },
+  "allowed_downgrades": {
+    "MEASURED": [
+      "MEASURED",
+      "NOT_VALIDATED",
+      "AMBIGUOUS",
+      "UNAVAILABLE",
+      "MISSING",
+      "NOT_MEASURED",
+      "REJECTED"
+    ],
+    "NOT_VALIDATED": [
+      "NOT_VALIDATED",
+      "AMBIGUOUS",
+      "UNAVAILABLE",
+      "MISSING",
+      "NOT_MEASURED",
+      "REJECTED"
+    ],
+    "AMBIGUOUS": [
+      "AMBIGUOUS",
+      "UNAVAILABLE",
+      "MISSING",
+      "NOT_MEASURED",
+      "REJECTED"
+    ],
+    "REJECTED": [
+      "REJECTED",
+      "UNAVAILABLE",
+      "MISSING",
+      "NOT_MEASURED"
+    ],
+    "UNAVAILABLE": [
+      "UNAVAILABLE",
+      "NOT_MEASURED",
+      "MISSING"
+    ],
+    "MISSING": [
+      "MISSING",
+      "UNAVAILABLE",
+      "NOT_MEASURED"
+    ],
+    "NOT_MEASURED": [
+      "NOT_MEASURED",
+      "UNAVAILABLE",
+      "MISSING"
+    ]
+  },
+  "status_rule": "a downstream status may equal or weaken its upstream, never strengthen it. NOT_VALIDATED contact -> VALIDATED shot is refused at construction.",
+  "evidence_envelope_fields": [
+    "record_id",
+    "pipeline_mode",
+    "layer",
+    "status",
+    "semantic_status",
+    "upstream",
+    "config_digest",
+    "model_lineage",
+    "experimental",
+    "production_claims_allowed",
+    "validated"
+  ],
+  "refused_config_keys": [
+    "enable_all",
+    "skip_validation",
+    "skip_layer_validation",
+    "force",
+    "override",
+    "bypass",
+    "allow_unvalidated",
+    "promote",
+    "mark_validated",
+    "production_claims",
+    "trust_upstream",
+    "disable_evidence_check",
+    "auto_promote"
+  ],
+  "config_defaults": {
+    "enabled": false,
+    "mode": "observe",
+    "allow_experimental_execution": false,
+    "policy_version": "experimental_full_stack/1",
+    "layers": null,
+    "domain_sport": null,
+    "domain_declared": false
+  },
+  "declared_parameters": {
+    "contact_detection": {
+      "enabled": true,
+      "mode": "experimental",
+      "action": "observe",
+      "proximity": {
+        "threshold": 0.08
+      },
+      "temporal": {
+        "pre_frames": 3,
+        "post_frames": 3,
+        "max_gap_frames": 2
+      },
+      "trajectory": {
+        "direction_change_threshold": 35.0,
+        "speed_change_threshold": 0.45
+      },
+      "dedup": {
+        "window_frames": 5
+      },
+      "confounder_guard": {
+        "containment_min": 0.6,
+        "max_relative_motion_norm": 0.35
+      }
+    },
+    "contact_event_segmentation": {
+      "enabled": true,
+      "mode": "experimental",
+      "action": "observe",
+      "grouping": {
+        "max_gap_frames": 3,
+        "max_event_duration_frames": 20
+      },
+      "support": {
+        "min_support_count": 2
+      }
+    },
+    "player_racket_attribution": {
+      "enabled": true,
+      "mode": "experimental",
+      "action": "observe",
+      "attribution_threshold": 0.55,
+      "ambiguity_margin": 0.1,
+      "min_consecutive_support": 2,
+      "max_gap_player_heights": 1.5
+    },
+    "contact_event_attribution": {
+      "enabled": true,
+      "mode": "experimental",
+      "action": "observe",
+      "min_interval_overlap_frames": 1
+    },
+    "shot_feature_extraction": {
+      "enabled": true,
+      "mode": "experimental",
+      "action": "observe",
+      "pre_window_seconds": 0.25,
+      "post_window_seconds": 0.25,
+      "min_pre_observations": 2,
+      "min_post_observations": 2,
+      "min_temporal_coverage": 0.5
+    },
+    "shot_classification": {
+      "enabled": true,
+      "mode": "experimental",
+      "action": "observe",
+      "research_harness": true,
+      "model_version": "rule_based_experimental/1",
+      "label_set_version": "shot_active_labels/1",
+      "decision_policy_version": "shot_decision_policy/1",
+      "required_feature_policy": "shot_feature_contract/1",
+      "provenance_digest": null,
+      "inference_contract": "RESEARCH_EXPERIMENTAL"
+    },
+    "rally_segmentation": {
+      "enabled": true,
+      "mode": "experimental",
+      "action": "observe",
+      "evidence_mode": "OBSERVATIONAL",
+      "start_threshold": 0.6,
+      "end_gap_seconds": 1.0,
+      "minimum_duration_seconds": 0.5,
+      "minimum_evidence_frames": 8,
+      "ambiguity_margin": 0.0
+    },
+    "player_performance_analytics": {
+      "enabled": true,
+      "mode": "experimental",
+      "action": "observe"
+    },
+    "match_analytics": {
+      "enabled": true,
+      "mode": "experimental",
+      "action": "observe"
+    }
+  },
+  "parameter_class": {
+    "contact_detection.proximity.threshold": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "contact_detection.temporal.pre_frames": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "contact_detection.temporal.post_frames": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "contact_detection.temporal.max_gap_frames": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "contact_detection.trajectory.direction_change_threshold": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "contact_detection.trajectory.speed_change_threshold": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "contact_detection.dedup.window_frames": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "contact_event_segmentation.grouping.max_gap_frames": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "contact_event_segmentation.grouping.max_event_duration_frames": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "contact_event_segmentation.support.min_support_count": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "player_racket_attribution.attribution_threshold": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "player_racket_attribution.ambiguity_margin": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "player_racket_attribution.min_consecutive_support": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "player_racket_attribution.max_gap_player_heights": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "contact_event_attribution.min_interval_overlap_frames": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "shot_feature_extraction.pre_window_seconds": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "shot_feature_extraction.post_window_seconds": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "shot_feature_extraction.min_pre_observations": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "shot_feature_extraction.min_post_observations": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "shot_feature_extraction.min_temporal_coverage": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "rally_segmentation.start_threshold": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "rally_segmentation.end_gap_seconds": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "rally_segmentation.minimum_duration_seconds": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "rally_segmentation.minimum_evidence_frames": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "rally_segmentation.ambiguity_margin": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "player_performance_analytics.domain_declaration": "DECLARED_BY_OPERATOR_NOT_INFERRED",
+    "match_analytics.domain_sport": "DECLARED_BY_OPERATOR_NOT_INFERRED",
+    "match_analytics.domain_declared": "DECLARED_BY_OPERATOR_NOT_INFERRED",
+    "shot_classification.research_harness": "EXPLICIT_MEASUREMENT_GATE"
+  }
+}

@@ -1,0 +1,2386 @@
+{
+ "schema_version": "attribution_ground_truth/1",
+ "corpus_constants": {
+  "max_gap_frames": {
+   "value": 5,
+   "origin": "MANUALLY_CONFIGURED",
+   "why": "the attribution layer's own temporal_expiry_frames"
+  },
+  "min_incident_spacing_frames": {
+   "value": 30,
+   "origin": "MANUALLY_CONFIGURED",
+   "why": "one second at 30 fps, applied GLOBALLY across every stratum at once"
+  },
+  "context_frames": {
+   "value": 6,
+   "origin": "MANUALLY_CONFIGURED",
+   "why": "0.2 s either side of the peak"
+  },
+  "candidate_gap_max_player_heights": {
+   "value": 1.0,
+   "origin": "MANUALLY_CONFIGURED",
+   "why": "four times looser than the layer's own 0.25 gate, so rackets the layer rejects stay in the corpus"
+  }
+ },
+ "measurement_policy": {
+  "enabled": true,
+  "attribution_threshold": 0.8,
+  "ambiguity_margin": 0.1,
+  "max_gap_player_heights": 0.25,
+  "min_consecutive_support": 2,
+  "use_temporal_evidence": true,
+  "temporal_weight": 0.5,
+  "temporal_expiry_frames": 5,
+  "max_retained_profiles": 16,
+  "max_retained_intervals": 64
+ },
+ "measurement_policy_disclosure": "these values are a MEASUREMENT HARNESS policy, not a calibration and not a promotion. They are the smallest values that let the mechanism run so its behaviour can be observed; they were not selected against any label, they are not written to the production configuration, and PLAYER_RACKET_ATTRIBUTION_MODEL.json ships every one of them as null.",
+ "candidate_rows": 2156,
+ "rows_per_clip": {
+  "nf_backhand_clear_0001": 57,
+  "nf_backhand_clear_0002": 36,
+  "nf_backhand_clear_0003": 68,
+  "nf_backhand_clear_0005": 64,
+  "nf_backhand_drive_0005": 36,
+  "nf_backhand_drive_0006": 41,
+  "nf_backhand_drive_0007": 61,
+  "nf_backhand_drive_0009": 94,
+  "nf_backhand_drive_0012": 126,
+  "nf_backhand_drive_0013": 102,
+  "nf_backhand_drop_0001": 61,
+  "nf_backhand_lift_0008": 136,
+  "nf_backhand_lift_0009": 86,
+  "nf_backhand_net_shot_0003": 123,
+  "nf_backhand_net_shot_0004": 103,
+  "nf_backhand_net_shot_0005": 115,
+  "nf_backhand_net_shot_0006": 70,
+  "nf_backhand_net_shot_0011": 71,
+  "nf_backhand_net_shot_0013": 106,
+  "nf_backhand_net_shot_0014": 82,
+  "nf_backhand_net_shot_0049": 82,
+  "nf_forehand_drive_0006": 48,
+  "nf_forehand_drive_0007": 82,
+  "nf_forehand_drive_0008": 64,
+  "nf_forehand_drive_0012": 96,
+  "nf_forehand_drive_0013": 54,
+  "nf_forehand_drive_0017": 82,
+  "nf_forehand_lift_0022": 2,
+  "nf_forehand_lift_0024": 2,
+  "nf_forehand_lift_0026": 6
+ },
+ "events": [
+  {
+   "event_id": "ai_nf_backhand_clear_0001_002_000002",
+   "clip_id": "nf_backhand_clear_0001",
+   "player_track_id": 2,
+   "temporal_start": 2,
+   "temporal_end": 12,
+   "peak_frame": 6,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_clear_0001_000002",
+   "status_counts": {
+    "ATTRIBUTED": 6,
+    "UNAVAILABLE": 1
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_002"
+  },
+  {
+   "event_id": "ai_nf_backhand_clear_0001_001_000005",
+   "clip_id": "nf_backhand_clear_0001",
+   "player_track_id": 1,
+   "temporal_start": 5,
+   "temporal_end": 17,
+   "peak_frame": 11,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_clear_0001_000005",
+   "status_counts": {
+    "ATTRIBUTED": 8,
+    "REJECTED": 4
+   },
+   "frames": 12,
+   "contact_event_ids": [],
+   "session_id": "session_002"
+  },
+  {
+   "event_id": "ai_nf_backhand_clear_0001_001_000036",
+   "clip_id": "nf_backhand_clear_0001",
+   "player_track_id": 1,
+   "temporal_start": 36,
+   "temporal_end": 45,
+   "peak_frame": 39,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_clear_0001_000036",
+   "status_counts": {
+    "ATTRIBUTED": 2,
+    "REJECTED": 3,
+    "UNAVAILABLE": 2
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_002"
+  },
+  {
+   "event_id": "ai_nf_backhand_clear_0001_002_000036",
+   "clip_id": "nf_backhand_clear_0001",
+   "player_track_id": 2,
+   "temporal_start": 36,
+   "temporal_end": 42,
+   "peak_frame": 36,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_UNAVAILABLE",
+   "group_id": "grp_nf_backhand_clear_0001_000036",
+   "status_counts": {
+    "ATTRIBUTED": 1,
+    "UNAVAILABLE": 3
+   },
+   "frames": 4,
+   "contact_event_ids": [],
+   "session_id": "session_002"
+  },
+  {
+   "event_id": "ai_nf_backhand_clear_0002_001_000008",
+   "clip_id": "nf_backhand_clear_0002",
+   "player_track_id": 1,
+   "temporal_start": 8,
+   "temporal_end": 20,
+   "peak_frame": 14,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_clear_0002_000008",
+   "status_counts": {
+    "ATTRIBUTED": 11,
+    "REJECTED": 2
+   },
+   "frames": 13,
+   "contact_event_ids": [],
+   "session_id": "session_002"
+  },
+  {
+   "event_id": "ai_nf_backhand_clear_0002_001_000030",
+   "clip_id": "nf_backhand_clear_0002",
+   "player_track_id": 1,
+   "temporal_start": 30,
+   "temporal_end": 30,
+   "peak_frame": 30,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_REJECTED",
+   "group_id": "grp_nf_backhand_clear_0002_000030",
+   "status_counts": {
+    "REJECTED": 1
+   },
+   "frames": 1,
+   "contact_event_ids": [],
+   "session_id": "session_002"
+  },
+  {
+   "event_id": "ai_nf_backhand_clear_0002_002_000035",
+   "clip_id": "nf_backhand_clear_0002",
+   "player_track_id": 2,
+   "temporal_start": 35,
+   "temporal_end": 42,
+   "peak_frame": 41,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_clear_0002_000035",
+   "status_counts": {
+    "ATTRIBUTED": 3,
+    "REJECTED": 1,
+    "UNAVAILABLE": 2
+   },
+   "frames": 6,
+   "contact_event_ids": [],
+   "session_id": "session_002"
+  },
+  {
+   "event_id": "ai_nf_backhand_clear_0003_002_000002",
+   "clip_id": "nf_backhand_clear_0003",
+   "player_track_id": 2,
+   "temporal_start": 2,
+   "temporal_end": 7,
+   "peak_frame": 3,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_clear_0003_000002",
+   "status_counts": {
+    "ATTRIBUTED": 6
+   },
+   "frames": 6,
+   "contact_event_ids": [],
+   "session_id": "session_002"
+  },
+  {
+   "event_id": "ai_nf_backhand_clear_0003_001_000003",
+   "clip_id": "nf_backhand_clear_0003",
+   "player_track_id": 1,
+   "temporal_start": 3,
+   "temporal_end": 15,
+   "peak_frame": 9,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_clear_0003_000003",
+   "status_counts": {
+    "ATTRIBUTED": 8,
+    "REJECTED": 3
+   },
+   "frames": 11,
+   "contact_event_ids": [],
+   "session_id": "session_002"
+  },
+  {
+   "event_id": "ai_nf_backhand_clear_0003_001_000030",
+   "clip_id": "nf_backhand_clear_0003",
+   "player_track_id": 1,
+   "temporal_start": 30,
+   "temporal_end": 34,
+   "peak_frame": 30,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_clear_0003_000030",
+   "status_counts": {
+    "ATTRIBUTED": 5
+   },
+   "frames": 5,
+   "contact_event_ids": [],
+   "session_id": "session_002"
+  },
+  {
+   "event_id": "ai_nf_backhand_clear_0003_002_000030",
+   "clip_id": "nf_backhand_clear_0003",
+   "player_track_id": 2,
+   "temporal_start": 30,
+   "temporal_end": 32,
+   "peak_frame": 30,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_clear_0003_000030",
+   "status_counts": {
+    "ATTRIBUTED": 2
+   },
+   "frames": 2,
+   "contact_event_ids": [],
+   "session_id": "session_002"
+  },
+  {
+   "event_id": "ai_nf_backhand_clear_0005_001_000002",
+   "clip_id": "nf_backhand_clear_0005",
+   "player_track_id": 1,
+   "temporal_start": 2,
+   "temporal_end": 7,
+   "peak_frame": 3,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_clear_0005_000002",
+   "status_counts": {
+    "ATTRIBUTED": 6
+   },
+   "frames": 6,
+   "contact_event_ids": [],
+   "session_id": "session_004"
+  },
+  {
+   "event_id": "ai_nf_backhand_clear_0005_002_000003",
+   "clip_id": "nf_backhand_clear_0005",
+   "player_track_id": 2,
+   "temporal_start": 3,
+   "temporal_end": 9,
+   "peak_frame": 3,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_clear_0005_000003",
+   "status_counts": {
+    "ATTRIBUTED": 6,
+    "REJECTED": 1
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_004"
+  },
+  {
+   "event_id": "ai_nf_backhand_clear_0005_001_000030",
+   "clip_id": "nf_backhand_clear_0005",
+   "player_track_id": 1,
+   "temporal_start": 30,
+   "temporal_end": 31,
+   "peak_frame": 30,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_clear_0005_000030",
+   "status_counts": {
+    "ATTRIBUTED": 2
+   },
+   "frames": 2,
+   "contact_event_ids": [],
+   "session_id": "session_004"
+  },
+  {
+   "event_id": "ai_nf_backhand_clear_0005_002_000030",
+   "clip_id": "nf_backhand_clear_0005",
+   "player_track_id": 2,
+   "temporal_start": 30,
+   "temporal_end": 37,
+   "peak_frame": 31,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_clear_0005_000030",
+   "status_counts": {
+    "ATTRIBUTED": 8
+   },
+   "frames": 8,
+   "contact_event_ids": [],
+   "session_id": "session_004"
+  },
+  {
+   "event_id": "ai_nf_backhand_drive_0005_001_000002",
+   "clip_id": "nf_backhand_drive_0005",
+   "player_track_id": 1,
+   "temporal_start": 2,
+   "temporal_end": 8,
+   "peak_frame": 2,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_drive_0005_000002",
+   "status_counts": {
+    "ATTRIBUTED": 7
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_009"
+  },
+  {
+   "event_id": "ai_nf_backhand_drive_0005_001_000030",
+   "clip_id": "nf_backhand_drive_0005",
+   "player_track_id": 1,
+   "temporal_start": 30,
+   "temporal_end": 36,
+   "peak_frame": 30,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_drive_0005_000030",
+   "status_counts": {
+    "ATTRIBUTED": 7
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_009"
+  },
+  {
+   "event_id": "ai_nf_backhand_drive_0006_001_000002",
+   "clip_id": "nf_backhand_drive_0006",
+   "player_track_id": 1,
+   "temporal_start": 2,
+   "temporal_end": 8,
+   "peak_frame": 2,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_drive_0006_000002",
+   "status_counts": {
+    "ATTRIBUTED": 7
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_009"
+  },
+  {
+   "event_id": "ai_nf_backhand_drive_0006_001_000030",
+   "clip_id": "nf_backhand_drive_0006",
+   "player_track_id": 1,
+   "temporal_start": 30,
+   "temporal_end": 38,
+   "peak_frame": 32,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_drive_0006_000030",
+   "status_counts": {
+    "ATTRIBUTED": 9
+   },
+   "frames": 9,
+   "contact_event_ids": [],
+   "session_id": "session_009"
+  },
+  {
+   "event_id": "ai_nf_backhand_drive_0007_001_000002",
+   "clip_id": "nf_backhand_drive_0007",
+   "player_track_id": 1,
+   "temporal_start": 2,
+   "temporal_end": 8,
+   "peak_frame": 2,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_drive_0007_000002",
+   "status_counts": {
+    "ATTRIBUTED": 7
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_009"
+  },
+  {
+   "event_id": "ai_nf_backhand_drive_0007_001_000030",
+   "clip_id": "nf_backhand_drive_0007",
+   "player_track_id": 1,
+   "temporal_start": 30,
+   "temporal_end": 36,
+   "peak_frame": 30,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_drive_0007_000030",
+   "status_counts": {
+    "ATTRIBUTED": 7
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_009"
+  },
+  {
+   "event_id": "ai_nf_backhand_drive_0007_001_000060",
+   "clip_id": "nf_backhand_drive_0007",
+   "player_track_id": 1,
+   "temporal_start": 60,
+   "temporal_end": 62,
+   "peak_frame": 60,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_drive_0007_000060",
+   "status_counts": {
+    "ATTRIBUTED": 3
+   },
+   "frames": 3,
+   "contact_event_ids": [],
+   "session_id": "session_009"
+  },
+  {
+   "event_id": "ai_nf_backhand_drive_0009_001_000002",
+   "clip_id": "nf_backhand_drive_0009",
+   "player_track_id": 1,
+   "temporal_start": 2,
+   "temporal_end": 8,
+   "peak_frame": 2,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_drive_0009_000002",
+   "status_counts": {
+    "ATTRIBUTED": 4,
+    "UNAVAILABLE": 3
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_001"
+  },
+  {
+   "event_id": "ai_nf_backhand_drive_0009_002_000002",
+   "clip_id": "nf_backhand_drive_0009",
+   "player_track_id": 2,
+   "temporal_start": 2,
+   "temporal_end": 8,
+   "peak_frame": 2,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_drive_0009_000002",
+   "status_counts": {
+    "ATTRIBUTED": 7
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_001"
+  },
+  {
+   "event_id": "ai_nf_backhand_drive_0009_001_000033",
+   "clip_id": "nf_backhand_drive_0009",
+   "player_track_id": 1,
+   "temporal_start": 33,
+   "temporal_end": 45,
+   "peak_frame": 39,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_drive_0009_000033",
+   "status_counts": {
+    "ATTRIBUTED": 7,
+    "UNAVAILABLE": 6
+   },
+   "frames": 13,
+   "contact_event_ids": [],
+   "session_id": "session_001"
+  },
+  {
+   "event_id": "ai_nf_backhand_drive_0009_002_000045",
+   "clip_id": "nf_backhand_drive_0009",
+   "player_track_id": 2,
+   "temporal_start": 45,
+   "temporal_end": 54,
+   "peak_frame": 51,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_drive_0009_000045",
+   "status_counts": {
+    "ATTRIBUTED": 4,
+    "UNAVAILABLE": 6
+   },
+   "frames": 10,
+   "contact_event_ids": [],
+   "session_id": "session_001"
+  },
+  {
+   "event_id": "ai_nf_backhand_drive_0012_001_000002",
+   "clip_id": "nf_backhand_drive_0012",
+   "player_track_id": 1,
+   "temporal_start": 2,
+   "temporal_end": 9,
+   "peak_frame": 3,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_drive_0012_000002",
+   "status_counts": {
+    "ATTRIBUTED": 6,
+    "UNAVAILABLE": 2
+   },
+   "frames": 8,
+   "contact_event_ids": [],
+   "session_id": "session_001"
+  },
+  {
+   "event_id": "ai_nf_backhand_drive_0012_002_000002",
+   "clip_id": "nf_backhand_drive_0012",
+   "player_track_id": 2,
+   "temporal_start": 2,
+   "temporal_end": 8,
+   "peak_frame": 2,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_drive_0012_000002",
+   "status_counts": {
+    "ATTRIBUTED": 2,
+    "REJECTED": 3,
+    "UNAVAILABLE": 2
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_001"
+  },
+  {
+   "event_id": "ai_nf_backhand_drive_0012_001_000030",
+   "clip_id": "nf_backhand_drive_0012",
+   "player_track_id": 1,
+   "temporal_start": 30,
+   "temporal_end": 36,
+   "peak_frame": 30,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_drive_0012_000030",
+   "status_counts": {
+    "ATTRIBUTED": 7
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_001"
+  },
+  {
+   "event_id": "ai_nf_backhand_drive_0012_002_000030",
+   "clip_id": "nf_backhand_drive_0012",
+   "player_track_id": 2,
+   "temporal_start": 30,
+   "temporal_end": 36,
+   "peak_frame": 30,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_drive_0012_000030",
+   "status_counts": {
+    "ATTRIBUTED": 3,
+    "REJECTED": 2,
+    "UNAVAILABLE": 2
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_001"
+  },
+  {
+   "event_id": "ai_nf_backhand_drive_0012_002_000060",
+   "clip_id": "nf_backhand_drive_0012",
+   "player_track_id": 2,
+   "temporal_start": 60,
+   "temporal_end": 66,
+   "peak_frame": 60,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_REJECTED",
+   "group_id": "grp_nf_backhand_drive_0012_000060",
+   "status_counts": {
+    "ATTRIBUTED": 3,
+    "REJECTED": 1
+   },
+   "frames": 4,
+   "contact_event_ids": [],
+   "session_id": "session_001"
+  },
+  {
+   "event_id": "ai_nf_backhand_drive_0012_001_000061",
+   "clip_id": "nf_backhand_drive_0012",
+   "player_track_id": 1,
+   "temporal_start": 61,
+   "temporal_end": 71,
+   "peak_frame": 67,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_drive_0012_000061",
+   "status_counts": {
+    "ATTRIBUTED": 6,
+    "REJECTED": 5
+   },
+   "frames": 11,
+   "contact_event_ids": [],
+   "session_id": "session_001"
+  },
+  {
+   "event_id": "ai_nf_backhand_drive_0013_001_000002",
+   "clip_id": "nf_backhand_drive_0013",
+   "player_track_id": 1,
+   "temporal_start": 2,
+   "temporal_end": 8,
+   "peak_frame": 2,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_drive_0013_000002",
+   "status_counts": {
+    "ATTRIBUTED": 7
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_001"
+  },
+  {
+   "event_id": "ai_nf_backhand_drive_0013_002_000002",
+   "clip_id": "nf_backhand_drive_0013",
+   "player_track_id": 2,
+   "temporal_start": 2,
+   "temporal_end": 10,
+   "peak_frame": 5,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_drive_0013_000002",
+   "status_counts": {
+    "ATTRIBUTED": 6,
+    "UNAVAILABLE": 3
+   },
+   "frames": 9,
+   "contact_event_ids": [],
+   "session_id": "session_001"
+  },
+  {
+   "event_id": "ai_nf_backhand_drive_0013_001_000030",
+   "clip_id": "nf_backhand_drive_0013",
+   "player_track_id": 1,
+   "temporal_start": 30,
+   "temporal_end": 37,
+   "peak_frame": 31,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_drive_0013_000030",
+   "status_counts": {
+    "ATTRIBUTED": 7,
+    "UNAVAILABLE": 1
+   },
+   "frames": 8,
+   "contact_event_ids": [],
+   "session_id": "session_001"
+  },
+  {
+   "event_id": "ai_nf_backhand_drive_0013_002_000030",
+   "clip_id": "nf_backhand_drive_0013",
+   "player_track_id": 2,
+   "temporal_start": 30,
+   "temporal_end": 36,
+   "peak_frame": 30,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_drive_0013_000030",
+   "status_counts": {
+    "ATTRIBUTED": 7
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_001"
+  },
+  {
+   "event_id": "ai_nf_backhand_drive_0013_001_000060",
+   "clip_id": "nf_backhand_drive_0013",
+   "player_track_id": 1,
+   "temporal_start": 60,
+   "temporal_end": 61,
+   "peak_frame": 60,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_drive_0013_000060",
+   "status_counts": {
+    "ATTRIBUTED": 2
+   },
+   "frames": 2,
+   "contact_event_ids": [],
+   "session_id": "session_001"
+  },
+  {
+   "event_id": "ai_nf_backhand_drive_0013_002_000060",
+   "clip_id": "nf_backhand_drive_0013",
+   "player_track_id": 2,
+   "temporal_start": 60,
+   "temporal_end": 61,
+   "peak_frame": 60,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.821019,
+   "sampling_stratum": "MODEL_UNAVAILABLE",
+   "group_id": "grp_nf_backhand_drive_0013_000060",
+   "status_counts": {
+    "UNAVAILABLE": 2
+   },
+   "frames": 2,
+   "contact_event_ids": [],
+   "session_id": "session_001"
+  },
+  {
+   "event_id": "ai_nf_backhand_drop_0001_001_000002",
+   "clip_id": "nf_backhand_drop_0001",
+   "player_track_id": 1,
+   "temporal_start": 2,
+   "temporal_end": 8,
+   "peak_frame": 2,
+   "peak_racket_index": 2,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_drop_0001_000002",
+   "status_counts": {
+    "ATTRIBUTED": 1,
+    "REJECTED": 2
+   },
+   "frames": 3,
+   "contact_event_ids": [],
+   "session_id": "session_004"
+  },
+  {
+   "event_id": "ai_nf_backhand_drop_0001_002_000002",
+   "clip_id": "nf_backhand_drop_0001",
+   "player_track_id": 2,
+   "temporal_start": 2,
+   "temporal_end": 12,
+   "peak_frame": 6,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_REJECTED",
+   "group_id": "grp_nf_backhand_drop_0001_000002",
+   "status_counts": {
+    "ATTRIBUTED": 6,
+    "REJECTED": 5
+   },
+   "frames": 11,
+   "contact_event_ids": [],
+   "session_id": "session_004"
+  },
+  {
+   "event_id": "ai_nf_backhand_drop_0001_001_000030",
+   "clip_id": "nf_backhand_drop_0001",
+   "player_track_id": 1,
+   "temporal_start": 30,
+   "temporal_end": 39,
+   "peak_frame": 35,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_drop_0001_000030",
+   "status_counts": {
+    "ATTRIBUTED": 8,
+    "REJECTED": 1,
+    "UNAVAILABLE": 1
+   },
+   "frames": 10,
+   "contact_event_ids": [],
+   "session_id": "session_004"
+  },
+  {
+   "event_id": "ai_nf_backhand_drop_0001_002_000030",
+   "clip_id": "nf_backhand_drop_0001",
+   "player_track_id": 2,
+   "temporal_start": 30,
+   "temporal_end": 37,
+   "peak_frame": 31,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_drop_0001_000030",
+   "status_counts": {
+    "ATTRIBUTED": 6,
+    "UNAVAILABLE": 2
+   },
+   "frames": 8,
+   "contact_event_ids": [],
+   "session_id": "session_004"
+  },
+  {
+   "event_id": "ai_nf_backhand_lift_0008_002_000002",
+   "clip_id": "nf_backhand_lift_0008",
+   "player_track_id": 2,
+   "temporal_start": 2,
+   "temporal_end": 13,
+   "peak_frame": 7,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_lift_0008_000002",
+   "status_counts": {
+    "ATTRIBUTED": 7,
+    "UNAVAILABLE": 5
+   },
+   "frames": 12,
+   "contact_event_ids": [],
+   "session_id": "session_005"
+  },
+  {
+   "event_id": "ai_nf_backhand_lift_0008_001_000010",
+   "clip_id": "nf_backhand_lift_0008",
+   "player_track_id": 1,
+   "temporal_start": 10,
+   "temporal_end": 18,
+   "peak_frame": 12,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_lift_0008_000010",
+   "status_counts": {
+    "ATTRIBUTED": 6,
+    "REJECTED": 2,
+    "UNAVAILABLE": 1
+   },
+   "frames": 9,
+   "contact_event_ids": [],
+   "session_id": "session_005"
+  },
+  {
+   "event_id": "ai_nf_backhand_lift_0008_001_000030",
+   "clip_id": "nf_backhand_lift_0008",
+   "player_track_id": 1,
+   "temporal_start": 30,
+   "temporal_end": 36,
+   "peak_frame": 30,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_lift_0008_000030",
+   "status_counts": {
+    "ATTRIBUTED": 3,
+    "REJECTED": 4
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_005"
+  },
+  {
+   "event_id": "ai_nf_backhand_lift_0008_002_000030",
+   "clip_id": "nf_backhand_lift_0008",
+   "player_track_id": 2,
+   "temporal_start": 30,
+   "temporal_end": 36,
+   "peak_frame": 30,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_lift_0008_000030",
+   "status_counts": {
+    "ATTRIBUTED": 7
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_005"
+  },
+  {
+   "event_id": "ai_nf_backhand_lift_0008_001_000060",
+   "clip_id": "nf_backhand_lift_0008",
+   "player_track_id": 1,
+   "temporal_start": 60,
+   "temporal_end": 66,
+   "peak_frame": 60,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_lift_0008_000060",
+   "status_counts": {
+    "ATTRIBUTED": 7
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_005"
+  },
+  {
+   "event_id": "ai_nf_backhand_lift_0008_002_000060",
+   "clip_id": "nf_backhand_lift_0008",
+   "player_track_id": 2,
+   "temporal_start": 60,
+   "temporal_end": 66,
+   "peak_frame": 60,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_lift_0008_000060",
+   "status_counts": {
+    "ATTRIBUTED": 7
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_005"
+  },
+  {
+   "event_id": "ai_nf_backhand_lift_0009_001_000002",
+   "clip_id": "nf_backhand_lift_0009",
+   "player_track_id": 1,
+   "temporal_start": 2,
+   "temporal_end": 8,
+   "peak_frame": 2,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_lift_0009_000002",
+   "status_counts": {
+    "ATTRIBUTED": 7
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_004"
+  },
+  {
+   "event_id": "ai_nf_backhand_lift_0009_002_000003",
+   "clip_id": "nf_backhand_lift_0009",
+   "player_track_id": 2,
+   "temporal_start": 3,
+   "temporal_end": 15,
+   "peak_frame": 9,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_lift_0009_000003",
+   "status_counts": {
+    "ATTRIBUTED": 12
+   },
+   "frames": 12,
+   "contact_event_ids": [],
+   "session_id": "session_004"
+  },
+  {
+   "event_id": "ai_nf_backhand_lift_0009_001_000030",
+   "clip_id": "nf_backhand_lift_0009",
+   "player_track_id": 1,
+   "temporal_start": 30,
+   "temporal_end": 36,
+   "peak_frame": 30,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_lift_0009_000030",
+   "status_counts": {
+    "ATTRIBUTED": 7
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_004"
+  },
+  {
+   "event_id": "ai_nf_backhand_lift_0009_002_000030",
+   "clip_id": "nf_backhand_lift_0009",
+   "player_track_id": 2,
+   "temporal_start": 30,
+   "temporal_end": 31,
+   "peak_frame": 30,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_REJECTED",
+   "group_id": "grp_nf_backhand_lift_0009_000030",
+   "status_counts": {
+    "ATTRIBUTED": 1,
+    "REJECTED": 1
+   },
+   "frames": 2,
+   "contact_event_ids": [],
+   "session_id": "session_004"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0003_001_000002",
+   "clip_id": "nf_backhand_net_shot_0003",
+   "player_track_id": 1,
+   "temporal_start": 2,
+   "temporal_end": 8,
+   "peak_frame": 2,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_AMBIGUOUS",
+   "group_id": "grp_nf_backhand_net_shot_0003_000002",
+   "status_counts": {
+    "AMBIGUOUS": 7
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_007"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0003_002_000011",
+   "clip_id": "nf_backhand_net_shot_0003",
+   "player_track_id": 2,
+   "temporal_start": 11,
+   "temporal_end": 23,
+   "peak_frame": 17,
+   "peak_racket_index": 2,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_AMBIGUOUS",
+   "group_id": "grp_nf_backhand_net_shot_0003_000011",
+   "status_counts": {
+    "AMBIGUOUS": 13
+   },
+   "frames": 13,
+   "contact_event_ids": [],
+   "session_id": "session_007"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0003_001_000030",
+   "clip_id": "nf_backhand_net_shot_0003",
+   "player_track_id": 1,
+   "temporal_start": 30,
+   "temporal_end": 36,
+   "peak_frame": 30,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_AMBIGUOUS",
+   "group_id": "grp_nf_backhand_net_shot_0003_000030",
+   "status_counts": {
+    "AMBIGUOUS": 7
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_007"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0003_002_000030",
+   "clip_id": "nf_backhand_net_shot_0003",
+   "player_track_id": 2,
+   "temporal_start": 30,
+   "temporal_end": 36,
+   "peak_frame": 30,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_AMBIGUOUS",
+   "group_id": "grp_nf_backhand_net_shot_0003_000030",
+   "status_counts": {
+    "AMBIGUOUS": 7
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_007"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0003_003_000048",
+   "clip_id": "nf_backhand_net_shot_0003",
+   "player_track_id": 3,
+   "temporal_start": 48,
+   "temporal_end": 54,
+   "peak_frame": 54,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.264482,
+   "sampling_stratum": "MODEL_UNAVAILABLE",
+   "group_id": "grp_nf_backhand_net_shot_0003_000048",
+   "status_counts": {
+    "UNAVAILABLE": 7
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_007"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0004_001_000002",
+   "clip_id": "nf_backhand_net_shot_0004",
+   "player_track_id": 1,
+   "temporal_start": 2,
+   "temporal_end": 10,
+   "peak_frame": 4,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_AMBIGUOUS",
+   "group_id": "grp_nf_backhand_net_shot_0004_000002",
+   "status_counts": {
+    "AMBIGUOUS": 3,
+    "ATTRIBUTED": 1,
+    "REJECTED": 3,
+    "UNAVAILABLE": 2
+   },
+   "frames": 9,
+   "contact_event_ids": [],
+   "session_id": "session_007"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0004_002_000002",
+   "clip_id": "nf_backhand_net_shot_0004",
+   "player_track_id": 2,
+   "temporal_start": 2,
+   "temporal_end": 8,
+   "peak_frame": 2,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_net_shot_0004_000002",
+   "status_counts": {
+    "AMBIGUOUS": 3,
+    "ATTRIBUTED": 3,
+    "REJECTED": 1
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_007"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0004_001_000030",
+   "clip_id": "nf_backhand_net_shot_0004",
+   "player_track_id": 1,
+   "temporal_start": 30,
+   "temporal_end": 36,
+   "peak_frame": 30,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_REJECTED",
+   "group_id": "grp_nf_backhand_net_shot_0004_000030",
+   "status_counts": {
+    "AMBIGUOUS": 2,
+    "ATTRIBUTED": 1,
+    "REJECTED": 3
+   },
+   "frames": 6,
+   "contact_event_ids": [],
+   "session_id": "session_007"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0004_002_000030",
+   "clip_id": "nf_backhand_net_shot_0004",
+   "player_track_id": 2,
+   "temporal_start": 30,
+   "temporal_end": 36,
+   "peak_frame": 30,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_net_shot_0004_000030",
+   "status_counts": {
+    "AMBIGUOUS": 2,
+    "ATTRIBUTED": 5
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_007"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0004_003_000030",
+   "clip_id": "nf_backhand_net_shot_0004",
+   "player_track_id": 3,
+   "temporal_start": 30,
+   "temporal_end": 31,
+   "peak_frame": 31,
+   "peak_racket_index": 2,
+   "peak_gap_norm": 0.283426,
+   "sampling_stratum": "MODEL_UNAVAILABLE",
+   "group_id": "grp_nf_backhand_net_shot_0004_000030",
+   "status_counts": {
+    "UNAVAILABLE": 2
+   },
+   "frames": 2,
+   "contact_event_ids": [],
+   "session_id": "session_007"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0005_002_000002",
+   "clip_id": "nf_backhand_net_shot_0005",
+   "player_track_id": 2,
+   "temporal_start": 2,
+   "temporal_end": 8,
+   "peak_frame": 2,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.017996,
+   "sampling_stratum": "MODEL_AMBIGUOUS",
+   "group_id": "grp_nf_backhand_net_shot_0005_000002",
+   "status_counts": {
+    "AMBIGUOUS": 3,
+    "ATTRIBUTED": 1,
+    "REJECTED": 3
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_008"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0005_003_000002",
+   "clip_id": "nf_backhand_net_shot_0005",
+   "player_track_id": 3,
+   "temporal_start": 2,
+   "temporal_end": 8,
+   "peak_frame": 2,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.517716,
+   "sampling_stratum": "MODEL_UNAVAILABLE",
+   "group_id": "grp_nf_backhand_net_shot_0005_000002",
+   "status_counts": {
+    "UNAVAILABLE": 7
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_008"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0005_001_000015",
+   "clip_id": "nf_backhand_net_shot_0005",
+   "player_track_id": 1,
+   "temporal_start": 15,
+   "temporal_end": 27,
+   "peak_frame": 21,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_AMBIGUOUS",
+   "group_id": "grp_nf_backhand_net_shot_0005_000015",
+   "status_counts": {
+    "AMBIGUOUS": 4,
+    "ATTRIBUTED": 2,
+    "REJECTED": 7
+   },
+   "frames": 13,
+   "contact_event_ids": [],
+   "session_id": "session_008"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0005_001_000030",
+   "clip_id": "nf_backhand_net_shot_0005",
+   "player_track_id": 1,
+   "temporal_start": 30,
+   "temporal_end": 38,
+   "peak_frame": 35,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_net_shot_0005_000030",
+   "status_counts": {
+    "AMBIGUOUS": 3,
+    "ATTRIBUTED": 4,
+    "REJECTED": 2
+   },
+   "frames": 9,
+   "contact_event_ids": [],
+   "session_id": "session_008"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0005_002_000030",
+   "clip_id": "nf_backhand_net_shot_0005",
+   "player_track_id": 2,
+   "temporal_start": 30,
+   "temporal_end": 38,
+   "peak_frame": 35,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_UNAVAILABLE",
+   "group_id": "grp_nf_backhand_net_shot_0005_000030",
+   "status_counts": {
+    "AMBIGUOUS": 3,
+    "REJECTED": 1,
+    "UNAVAILABLE": 5
+   },
+   "frames": 9,
+   "contact_event_ids": [],
+   "session_id": "session_008"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0005_003_000030",
+   "clip_id": "nf_backhand_net_shot_0005",
+   "player_track_id": 3,
+   "temporal_start": 30,
+   "temporal_end": 36,
+   "peak_frame": 30,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.800408,
+   "sampling_stratum": "MODEL_UNAVAILABLE",
+   "group_id": "grp_nf_backhand_net_shot_0005_000030",
+   "status_counts": {
+    "UNAVAILABLE": 7
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_008"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0005_004_000033",
+   "clip_id": "nf_backhand_net_shot_0005",
+   "player_track_id": 4,
+   "temporal_start": 33,
+   "temporal_end": 38,
+   "peak_frame": 36,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.553815,
+   "sampling_stratum": "MODEL_UNAVAILABLE",
+   "group_id": "grp_nf_backhand_net_shot_0005_000033",
+   "status_counts": {
+    "UNAVAILABLE": 5
+   },
+   "frames": 5,
+   "contact_event_ids": [],
+   "session_id": "session_008"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0006_001_000002",
+   "clip_id": "nf_backhand_net_shot_0006",
+   "player_track_id": 1,
+   "temporal_start": 2,
+   "temporal_end": 13,
+   "peak_frame": 7,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_net_shot_0006_000002",
+   "status_counts": {
+    "ATTRIBUTED": 10,
+    "UNAVAILABLE": 2
+   },
+   "frames": 12,
+   "contact_event_ids": [],
+   "session_id": "session_008"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0006_002_000015",
+   "clip_id": "nf_backhand_net_shot_0006",
+   "player_track_id": 2,
+   "temporal_start": 15,
+   "temporal_end": 21,
+   "peak_frame": 15,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_AMBIGUOUS",
+   "group_id": "grp_nf_backhand_net_shot_0006_000015",
+   "status_counts": {
+    "AMBIGUOUS": 2,
+    "ATTRIBUTED": 4,
+    "REJECTED": 1
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_008"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0006_001_000030",
+   "clip_id": "nf_backhand_net_shot_0006",
+   "player_track_id": 1,
+   "temporal_start": 30,
+   "temporal_end": 36,
+   "peak_frame": 30,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_REJECTED",
+   "group_id": "grp_nf_backhand_net_shot_0006_000030",
+   "status_counts": {
+    "AMBIGUOUS": 2,
+    "ATTRIBUTED": 1,
+    "REJECTED": 4
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_008"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0006_002_000030",
+   "clip_id": "nf_backhand_net_shot_0006",
+   "player_track_id": 2,
+   "temporal_start": 30,
+   "temporal_end": 37,
+   "peak_frame": 31,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.087759,
+   "sampling_stratum": "MODEL_REJECTED",
+   "group_id": "grp_nf_backhand_net_shot_0006_000030",
+   "status_counts": {
+    "AMBIGUOUS": 2,
+    "REJECTED": 6
+   },
+   "frames": 8,
+   "contact_event_ids": [],
+   "session_id": "session_008"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0011_001_000002",
+   "clip_id": "nf_backhand_net_shot_0011",
+   "player_track_id": 1,
+   "temporal_start": 2,
+   "temporal_end": 8,
+   "peak_frame": 2,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_net_shot_0011_000002",
+   "status_counts": {
+    "ATTRIBUTED": 7
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_005"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0011_002_000005",
+   "clip_id": "nf_backhand_net_shot_0011",
+   "player_track_id": 2,
+   "temporal_start": 5,
+   "temporal_end": 11,
+   "peak_frame": 5,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_net_shot_0011_000005",
+   "status_counts": {
+    "ATTRIBUTED": 7
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_005"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0011_002_000030",
+   "clip_id": "nf_backhand_net_shot_0011",
+   "player_track_id": 2,
+   "temporal_start": 30,
+   "temporal_end": 37,
+   "peak_frame": 31,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.010302,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_net_shot_0011_000030",
+   "status_counts": {
+    "ATTRIBUTED": 2,
+    "REJECTED": 3,
+    "UNAVAILABLE": 3
+   },
+   "frames": 8,
+   "contact_event_ids": [],
+   "session_id": "session_005"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0011_001_000032",
+   "clip_id": "nf_backhand_net_shot_0011",
+   "player_track_id": 1,
+   "temporal_start": 32,
+   "temporal_end": 39,
+   "peak_frame": 38,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.02923,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_net_shot_0011_000032",
+   "status_counts": {
+    "ATTRIBUTED": 8
+   },
+   "frames": 8,
+   "contact_event_ids": [],
+   "session_id": "session_005"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0013_001_000003",
+   "clip_id": "nf_backhand_net_shot_0013",
+   "player_track_id": 1,
+   "temporal_start": 3,
+   "temporal_end": 15,
+   "peak_frame": 9,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_AMBIGUOUS",
+   "group_id": "grp_nf_backhand_net_shot_0013_000003",
+   "status_counts": {
+    "AMBIGUOUS": 13
+   },
+   "frames": 13,
+   "contact_event_ids": [],
+   "session_id": "session_008"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0013_002_000011",
+   "clip_id": "nf_backhand_net_shot_0013",
+   "player_track_id": 2,
+   "temporal_start": 11,
+   "temporal_end": 23,
+   "peak_frame": 17,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.023636,
+   "sampling_stratum": "MODEL_AMBIGUOUS",
+   "group_id": "grp_nf_backhand_net_shot_0013_000011",
+   "status_counts": {
+    "AMBIGUOUS": 13
+   },
+   "frames": 13,
+   "contact_event_ids": [],
+   "session_id": "session_008"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0013_001_000030",
+   "clip_id": "nf_backhand_net_shot_0013",
+   "player_track_id": 1,
+   "temporal_start": 30,
+   "temporal_end": 36,
+   "peak_frame": 30,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_net_shot_0013_000030",
+   "status_counts": {
+    "AMBIGUOUS": 1,
+    "ATTRIBUTED": 6
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_008"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0013_002_000043",
+   "clip_id": "nf_backhand_net_shot_0013",
+   "player_track_id": 2,
+   "temporal_start": 43,
+   "temporal_end": 54,
+   "peak_frame": 49,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.037367,
+   "sampling_stratum": "MODEL_UNAVAILABLE",
+   "group_id": "grp_nf_backhand_net_shot_0013_000043",
+   "status_counts": {
+    "AMBIGUOUS": 3,
+    "ATTRIBUTED": 1,
+    "REJECTED": 3,
+    "UNAVAILABLE": 5
+   },
+   "frames": 12,
+   "contact_event_ids": [],
+   "session_id": "session_008"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0014_001_000002",
+   "clip_id": "nf_backhand_net_shot_0014",
+   "player_track_id": 1,
+   "temporal_start": 2,
+   "temporal_end": 8,
+   "peak_frame": 2,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_net_shot_0014_000002",
+   "status_counts": {
+    "ATTRIBUTED": 7
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_007"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0014_002_000002",
+   "clip_id": "nf_backhand_net_shot_0014",
+   "player_track_id": 2,
+   "temporal_start": 2,
+   "temporal_end": 8,
+   "peak_frame": 2,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.548186,
+   "sampling_stratum": "MODEL_UNAVAILABLE",
+   "group_id": "grp_nf_backhand_net_shot_0014_000002",
+   "status_counts": {
+    "UNAVAILABLE": 7
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_007"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0014_003_000015",
+   "clip_id": "nf_backhand_net_shot_0014",
+   "player_track_id": 3,
+   "temporal_start": 15,
+   "temporal_end": 21,
+   "peak_frame": 15,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.219279,
+   "sampling_stratum": "MODEL_REJECTED",
+   "group_id": "grp_nf_backhand_net_shot_0014_000015",
+   "status_counts": {
+    "REJECTED": 6,
+    "UNAVAILABLE": 1
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_007"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0014_001_000030",
+   "clip_id": "nf_backhand_net_shot_0014",
+   "player_track_id": 1,
+   "temporal_start": 30,
+   "temporal_end": 37,
+   "peak_frame": 31,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_REJECTED",
+   "group_id": "grp_nf_backhand_net_shot_0014_000030",
+   "status_counts": {
+    "ATTRIBUTED": 4,
+    "REJECTED": 3,
+    "UNAVAILABLE": 1
+   },
+   "frames": 8,
+   "contact_event_ids": [],
+   "session_id": "session_007"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0014_002_000030",
+   "clip_id": "nf_backhand_net_shot_0014",
+   "player_track_id": 2,
+   "temporal_start": 30,
+   "temporal_end": 36,
+   "peak_frame": 34,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.079206,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_net_shot_0014_000030",
+   "status_counts": {
+    "ATTRIBUTED": 2,
+    "UNAVAILABLE": 2
+   },
+   "frames": 4,
+   "contact_event_ids": [],
+   "session_id": "session_007"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0014_003_000030",
+   "clip_id": "nf_backhand_net_shot_0014",
+   "player_track_id": 3,
+   "temporal_start": 30,
+   "temporal_end": 30,
+   "peak_frame": 30,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.258253,
+   "sampling_stratum": "MODEL_UNAVAILABLE",
+   "group_id": "grp_nf_backhand_net_shot_0014_000030",
+   "status_counts": {
+    "UNAVAILABLE": 1
+   },
+   "frames": 1,
+   "contact_event_ids": [],
+   "session_id": "session_007"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0049_001_000002",
+   "clip_id": "nf_backhand_net_shot_0049",
+   "player_track_id": 1,
+   "temporal_start": 2,
+   "temporal_end": 8,
+   "peak_frame": 2,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_net_shot_0049_000002",
+   "status_counts": {
+    "ATTRIBUTED": 7
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_005"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0049_002_000002",
+   "clip_id": "nf_backhand_net_shot_0049",
+   "player_track_id": 2,
+   "temporal_start": 2,
+   "temporal_end": 8,
+   "peak_frame": 2,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_net_shot_0049_000002",
+   "status_counts": {
+    "ATTRIBUTED": 6,
+    "UNAVAILABLE": 1
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_005"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0049_001_000030",
+   "clip_id": "nf_backhand_net_shot_0049",
+   "player_track_id": 1,
+   "temporal_start": 30,
+   "temporal_end": 36,
+   "peak_frame": 30,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_net_shot_0049_000030",
+   "status_counts": {
+    "ATTRIBUTED": 7
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_005"
+  },
+  {
+   "event_id": "ai_nf_backhand_net_shot_0049_002_000030",
+   "clip_id": "nf_backhand_net_shot_0049",
+   "player_track_id": 2,
+   "temporal_start": 30,
+   "temporal_end": 41,
+   "peak_frame": 35,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_backhand_net_shot_0049_000030",
+   "status_counts": {
+    "ATTRIBUTED": 9,
+    "REJECTED": 3
+   },
+   "frames": 12,
+   "contact_event_ids": [],
+   "session_id": "session_005"
+  },
+  {
+   "event_id": "ai_nf_forehand_drive_0006_001_000002",
+   "clip_id": "nf_forehand_drive_0006",
+   "player_track_id": 1,
+   "temporal_start": 2,
+   "temporal_end": 8,
+   "peak_frame": 2,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_forehand_drive_0006_000002",
+   "status_counts": {
+    "ATTRIBUTED": 2,
+    "UNAVAILABLE": 5
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_003"
+  },
+  {
+   "event_id": "ai_nf_forehand_drive_0006_002_000002",
+   "clip_id": "nf_forehand_drive_0006",
+   "player_track_id": 2,
+   "temporal_start": 2,
+   "temporal_end": 8,
+   "peak_frame": 2,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_forehand_drive_0006_000002",
+   "status_counts": {
+    "ATTRIBUTED": 7
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_003"
+  },
+  {
+   "event_id": "ai_nf_forehand_drive_0006_001_000030",
+   "clip_id": "nf_forehand_drive_0006",
+   "player_track_id": 1,
+   "temporal_start": 30,
+   "temporal_end": 34,
+   "peak_frame": 30,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_REJECTED",
+   "group_id": "grp_nf_forehand_drive_0006_000030",
+   "status_counts": {
+    "ATTRIBUTED": 1,
+    "REJECTED": 2,
+    "UNAVAILABLE": 1
+   },
+   "frames": 4,
+   "contact_event_ids": [],
+   "session_id": "session_003"
+  },
+  {
+   "event_id": "ai_nf_forehand_drive_0006_002_000030",
+   "clip_id": "nf_forehand_drive_0006",
+   "player_track_id": 2,
+   "temporal_start": 30,
+   "temporal_end": 34,
+   "peak_frame": 31,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_forehand_drive_0006_000030",
+   "status_counts": {
+    "ATTRIBUTED": 3,
+    "UNAVAILABLE": 1
+   },
+   "frames": 4,
+   "contact_event_ids": [],
+   "session_id": "session_003"
+  },
+  {
+   "event_id": "ai_nf_forehand_drive_0007_001_000002",
+   "clip_id": "nf_forehand_drive_0007",
+   "player_track_id": 1,
+   "temporal_start": 2,
+   "temporal_end": 8,
+   "peak_frame": 2,
+   "peak_racket_index": 2,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_forehand_drive_0007_000002",
+   "status_counts": {
+    "ATTRIBUTED": 6
+   },
+   "frames": 6,
+   "contact_event_ids": [],
+   "session_id": "session_010"
+  },
+  {
+   "event_id": "ai_nf_forehand_drive_0007_002_000002",
+   "clip_id": "nf_forehand_drive_0007",
+   "player_track_id": 2,
+   "temporal_start": 2,
+   "temporal_end": 8,
+   "peak_frame": 2,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.012641,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_forehand_drive_0007_000002",
+   "status_counts": {
+    "ATTRIBUTED": 7
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_010"
+  },
+  {
+   "event_id": "ai_nf_forehand_drive_0007_002_000030",
+   "clip_id": "nf_forehand_drive_0007",
+   "player_track_id": 2,
+   "temporal_start": 30,
+   "temporal_end": 36,
+   "peak_frame": 32,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_forehand_drive_0007_000030",
+   "status_counts": {
+    "ATTRIBUTED": 7
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_010"
+  },
+  {
+   "event_id": "ai_nf_forehand_drive_0007_001_000031",
+   "clip_id": "nf_forehand_drive_0007",
+   "player_track_id": 1,
+   "temporal_start": 31,
+   "temporal_end": 37,
+   "peak_frame": 31,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_REJECTED",
+   "group_id": "grp_nf_forehand_drive_0007_000031",
+   "status_counts": {
+    "ATTRIBUTED": 4,
+    "REJECTED": 3
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_010"
+  },
+  {
+   "event_id": "ai_nf_forehand_drive_0008_001_000002",
+   "clip_id": "nf_forehand_drive_0008",
+   "player_track_id": 1,
+   "temporal_start": 2,
+   "temporal_end": 10,
+   "peak_frame": 4,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_forehand_drive_0008_000002",
+   "status_counts": {
+    "ATTRIBUTED": 9
+   },
+   "frames": 9,
+   "contact_event_ids": [],
+   "session_id": "session_003"
+  },
+  {
+   "event_id": "ai_nf_forehand_drive_0008_002_000016",
+   "clip_id": "nf_forehand_drive_0008",
+   "player_track_id": 2,
+   "temporal_start": 16,
+   "temporal_end": 28,
+   "peak_frame": 22,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_forehand_drive_0008_000016",
+   "status_counts": {
+    "ATTRIBUTED": 6,
+    "UNAVAILABLE": 7
+   },
+   "frames": 13,
+   "contact_event_ids": [],
+   "session_id": "session_003"
+  },
+  {
+   "event_id": "ai_nf_forehand_drive_0008_001_000030",
+   "clip_id": "nf_forehand_drive_0008",
+   "player_track_id": 1,
+   "temporal_start": 30,
+   "temporal_end": 34,
+   "peak_frame": 30,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_forehand_drive_0008_000030",
+   "status_counts": {
+    "ATTRIBUTED": 5
+   },
+   "frames": 5,
+   "contact_event_ids": [],
+   "session_id": "session_003"
+  },
+  {
+   "event_id": "ai_nf_forehand_drive_0008_002_000030",
+   "clip_id": "nf_forehand_drive_0008",
+   "player_track_id": 2,
+   "temporal_start": 30,
+   "temporal_end": 34,
+   "peak_frame": 30,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_forehand_drive_0008_000030",
+   "status_counts": {
+    "ATTRIBUTED": 2,
+    "UNAVAILABLE": 3
+   },
+   "frames": 5,
+   "contact_event_ids": [],
+   "session_id": "session_003"
+  },
+  {
+   "event_id": "ai_nf_forehand_drive_0012_001_000002",
+   "clip_id": "nf_forehand_drive_0012",
+   "player_track_id": 1,
+   "temporal_start": 2,
+   "temporal_end": 8,
+   "peak_frame": 2,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_forehand_drive_0012_000002",
+   "status_counts": {
+    "ATTRIBUTED": 7
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_010"
+  },
+  {
+   "event_id": "ai_nf_forehand_drive_0012_002_000002",
+   "clip_id": "nf_forehand_drive_0012",
+   "player_track_id": 2,
+   "temporal_start": 2,
+   "temporal_end": 14,
+   "peak_frame": 8,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_forehand_drive_0012_000002",
+   "status_counts": {
+    "ATTRIBUTED": 12,
+    "REJECTED": 1
+   },
+   "frames": 13,
+   "contact_event_ids": [],
+   "session_id": "session_010"
+  },
+  {
+   "event_id": "ai_nf_forehand_drive_0012_001_000030",
+   "clip_id": "nf_forehand_drive_0012",
+   "player_track_id": 1,
+   "temporal_start": 30,
+   "temporal_end": 36,
+   "peak_frame": 30,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_forehand_drive_0012_000030",
+   "status_counts": {
+    "ATTRIBUTED": 5
+   },
+   "frames": 5,
+   "contact_event_ids": [],
+   "session_id": "session_010"
+  },
+  {
+   "event_id": "ai_nf_forehand_drive_0012_002_000031",
+   "clip_id": "nf_forehand_drive_0012",
+   "player_track_id": 2,
+   "temporal_start": 31,
+   "temporal_end": 43,
+   "peak_frame": 37,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_forehand_drive_0012_000031",
+   "status_counts": {
+    "ATTRIBUTED": 12
+   },
+   "frames": 12,
+   "contact_event_ids": [],
+   "session_id": "session_010"
+  },
+  {
+   "event_id": "ai_nf_forehand_drive_0013_001_000002",
+   "clip_id": "nf_forehand_drive_0013",
+   "player_track_id": 1,
+   "temporal_start": 2,
+   "temporal_end": 9,
+   "peak_frame": 3,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_forehand_drive_0013_000002",
+   "status_counts": {
+    "ATTRIBUTED": 8
+   },
+   "frames": 8,
+   "contact_event_ids": [],
+   "session_id": "session_003"
+  },
+  {
+   "event_id": "ai_nf_forehand_drive_0013_003_000004",
+   "clip_id": "nf_forehand_drive_0013",
+   "player_track_id": 3,
+   "temporal_start": 4,
+   "temporal_end": 16,
+   "peak_frame": 10,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_forehand_drive_0013_000004",
+   "status_counts": {
+    "ATTRIBUTED": 1,
+    "UNAVAILABLE": 11
+   },
+   "frames": 12,
+   "contact_event_ids": [],
+   "session_id": "session_003"
+  },
+  {
+   "event_id": "ai_nf_forehand_drive_0013_001_000030",
+   "clip_id": "nf_forehand_drive_0013",
+   "player_track_id": 1,
+   "temporal_start": 30,
+   "temporal_end": 30,
+   "peak_frame": 30,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.960408,
+   "sampling_stratum": "MODEL_UNAVAILABLE",
+   "group_id": "grp_nf_forehand_drive_0013_000030",
+   "status_counts": {
+    "UNAVAILABLE": 1
+   },
+   "frames": 1,
+   "contact_event_ids": [],
+   "session_id": "session_003"
+  },
+  {
+   "event_id": "ai_nf_forehand_drive_0013_003_000030",
+   "clip_id": "nf_forehand_drive_0013",
+   "player_track_id": 3,
+   "temporal_start": 30,
+   "temporal_end": 30,
+   "peak_frame": 30,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_forehand_drive_0013_000030",
+   "status_counts": {
+    "ATTRIBUTED": 1
+   },
+   "frames": 1,
+   "contact_event_ids": [],
+   "session_id": "session_003"
+  },
+  {
+   "event_id": "ai_nf_forehand_drive_0017_001_000002",
+   "clip_id": "nf_forehand_drive_0017",
+   "player_track_id": 1,
+   "temporal_start": 2,
+   "temporal_end": 10,
+   "peak_frame": 4,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_forehand_drive_0017_000002",
+   "status_counts": {
+    "ATTRIBUTED": 7,
+    "UNAVAILABLE": 1
+   },
+   "frames": 8,
+   "contact_event_ids": [],
+   "session_id": "session_010"
+  },
+  {
+   "event_id": "ai_nf_forehand_drive_0017_002_000002",
+   "clip_id": "nf_forehand_drive_0017",
+   "player_track_id": 2,
+   "temporal_start": 2,
+   "temporal_end": 11,
+   "peak_frame": 5,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.024678,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_forehand_drive_0017_000002",
+   "status_counts": {
+    "ATTRIBUTED": 10
+   },
+   "frames": 10,
+   "contact_event_ids": [],
+   "session_id": "session_010"
+  },
+  {
+   "event_id": "ai_nf_forehand_drive_0017_001_000030",
+   "clip_id": "nf_forehand_drive_0017",
+   "player_track_id": 1,
+   "temporal_start": 30,
+   "temporal_end": 36,
+   "peak_frame": 30,
+   "peak_racket_index": 1,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_forehand_drive_0017_000030",
+   "status_counts": {
+    "ATTRIBUTED": 5
+   },
+   "frames": 5,
+   "contact_event_ids": [],
+   "session_id": "session_010"
+  },
+  {
+   "event_id": "ai_nf_forehand_drive_0017_002_000030",
+   "clip_id": "nf_forehand_drive_0017",
+   "player_track_id": 2,
+   "temporal_start": 30,
+   "temporal_end": 38,
+   "peak_frame": 32,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_forehand_drive_0017_000030",
+   "status_counts": {
+    "ATTRIBUTED": 6,
+    "REJECTED": 1
+   },
+   "frames": 7,
+   "contact_event_ids": [],
+   "session_id": "session_010"
+  },
+  {
+   "event_id": "ai_nf_forehand_lift_0022_002_000021",
+   "clip_id": "nf_forehand_lift_0022",
+   "player_track_id": 2,
+   "temporal_start": 21,
+   "temporal_end": 21,
+   "peak_frame": 21,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.136589,
+   "sampling_stratum": "MODEL_REJECTED",
+   "group_id": "grp_nf_forehand_lift_0022_000021",
+   "status_counts": {
+    "REJECTED": 1
+   },
+   "frames": 1,
+   "contact_event_ids": [],
+   "session_id": "session_006"
+  },
+  {
+   "event_id": "ai_nf_forehand_lift_0022_003_000021",
+   "clip_id": "nf_forehand_lift_0022",
+   "player_track_id": 3,
+   "temporal_start": 21,
+   "temporal_end": 21,
+   "peak_frame": 21,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.956088,
+   "sampling_stratum": "MODEL_UNAVAILABLE",
+   "group_id": "grp_nf_forehand_lift_0022_000021",
+   "status_counts": {
+    "UNAVAILABLE": 1
+   },
+   "frames": 1,
+   "contact_event_ids": [],
+   "session_id": "session_006"
+  },
+  {
+   "event_id": "ai_nf_forehand_lift_0024_001_000019",
+   "clip_id": "nf_forehand_lift_0024",
+   "player_track_id": 1,
+   "temporal_start": 19,
+   "temporal_end": 19,
+   "peak_frame": 19,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.118015,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_forehand_lift_0024_000019",
+   "status_counts": {
+    "ATTRIBUTED": 1
+   },
+   "frames": 1,
+   "contact_event_ids": [],
+   "session_id": "session_006"
+  },
+  {
+   "event_id": "ai_nf_forehand_lift_0024_002_000019",
+   "clip_id": "nf_forehand_lift_0024",
+   "player_track_id": 2,
+   "temporal_start": 19,
+   "temporal_end": 19,
+   "peak_frame": 19,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.995414,
+   "sampling_stratum": "MODEL_UNAVAILABLE",
+   "group_id": "grp_nf_forehand_lift_0024_000019",
+   "status_counts": {
+    "UNAVAILABLE": 1
+   },
+   "frames": 1,
+   "contact_event_ids": [],
+   "session_id": "session_006"
+  },
+  {
+   "event_id": "ai_nf_forehand_lift_0026_002_000016",
+   "clip_id": "nf_forehand_lift_0026",
+   "player_track_id": 2,
+   "temporal_start": 16,
+   "temporal_end": 18,
+   "peak_frame": 16,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.938851,
+   "sampling_stratum": "MODEL_UNAVAILABLE",
+   "group_id": "grp_nf_forehand_lift_0026_000016",
+   "status_counts": {
+    "UNAVAILABLE": 2
+   },
+   "frames": 2,
+   "contact_event_ids": [],
+   "session_id": "session_006"
+  },
+  {
+   "event_id": "ai_nf_forehand_lift_0026_001_000026",
+   "clip_id": "nf_forehand_lift_0026",
+   "player_track_id": 1,
+   "temporal_start": 26,
+   "temporal_end": 26,
+   "peak_frame": 26,
+   "peak_racket_index": 0,
+   "peak_gap_norm": 0.0,
+   "sampling_stratum": "MODEL_ATTRIBUTED",
+   "group_id": "grp_nf_forehand_lift_0026_000026",
+   "status_counts": {
+    "ATTRIBUTED": 1
+   },
+   "frames": 1,
+   "contact_event_ids": [],
+   "session_id": "session_006"
+  }
+ ],
+ "event_count": 121,
+ "events_per_clip": {
+  "nf_backhand_clear_0001": 4,
+  "nf_backhand_clear_0002": 3,
+  "nf_backhand_clear_0003": 4,
+  "nf_backhand_clear_0005": 4,
+  "nf_backhand_drive_0005": 2,
+  "nf_backhand_drive_0006": 2,
+  "nf_backhand_drive_0007": 3,
+  "nf_backhand_drive_0009": 4,
+  "nf_backhand_drive_0012": 6,
+  "nf_backhand_drive_0013": 6,
+  "nf_backhand_drop_0001": 4,
+  "nf_backhand_lift_0008": 6,
+  "nf_backhand_lift_0009": 4,
+  "nf_backhand_net_shot_0003": 5,
+  "nf_backhand_net_shot_0004": 5,
+  "nf_backhand_net_shot_0005": 7,
+  "nf_backhand_net_shot_0006": 4,
+  "nf_backhand_net_shot_0011": 4,
+  "nf_backhand_net_shot_0013": 4,
+  "nf_backhand_net_shot_0014": 6,
+  "nf_backhand_net_shot_0049": 4,
+  "nf_forehand_drive_0006": 4,
+  "nf_forehand_drive_0007": 4,
+  "nf_forehand_drive_0008": 4,
+  "nf_forehand_drive_0012": 4,
+  "nf_forehand_drive_0013": 4,
+  "nf_forehand_drive_0017": 4,
+  "nf_forehand_lift_0022": 2,
+  "nf_forehand_lift_0024": 2,
+  "nf_forehand_lift_0026": 2
+ },
+ "events_per_session": {
+  "session_001": 16,
+  "session_002": 11,
+  "session_003": 12,
+  "session_004": 12,
+  "session_005": 14,
+  "session_006": 6,
+  "session_007": 16,
+  "session_008": 15,
+  "session_009": 7,
+  "session_010": 12
+ },
+ "events_per_stratum": {
+  "MODEL_AMBIGUOUS": 10,
+  "MODEL_ATTRIBUTED": 84,
+  "MODEL_REJECTED": 12,
+  "MODEL_UNAVAILABLE": 15
+ },
+ "grouping_checks": {
+  "events": 121,
+  "problems": [],
+  "ok": true
+ },
+ "cross_stratum_rule": "strata are assigned to INCIDENTS, never to frames, and spacing is applied globally across all strata at once. A model positive and a model negative one frame apart cannot become two evaluation samples.",
+ "built_at_local_time": "2026-08-27 22:01:02"
+}

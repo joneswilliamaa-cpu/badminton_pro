@@ -1,0 +1,102 @@
+{
+ "service_version": "bfmd_freeze_audit/1",
+ "duplicate_event_frames": 0,
+ "events_clean": true,
+ "per_match_events": [
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "events": 838,
+   "distinct_peak_frames": 838,
+   "frames_with_more_than_one_event": 0,
+   "worst_multiplicity": 1
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "events": 868,
+   "distinct_peak_frames": 868,
+   "frames_with_more_than_one_event": 0,
+   "worst_multiplicity": 1
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "events": 1040,
+   "distinct_peak_frames": 1040,
+   "frames_with_more_than_one_event": 0,
+   "worst_multiplicity": 1
+  },
+  {
+   "match_id": "PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF",
+   "events": 852,
+   "distinct_peak_frames": 852,
+   "frames_with_more_than_one_event": 0,
+   "worst_multiplicity": 1
+  },
+  {
+   "match_id": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "events": 528,
+   "distinct_peak_frames": 528,
+   "frames_with_more_than_one_event": 0,
+   "worst_multiplicity": 1
+  },
+  {
+   "match_id": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF",
+   "events": 897,
+   "distinct_peak_frames": 897,
+   "frames_with_more_than_one_event": 0,
+   "worst_multiplicity": 1
+  },
+  {
+   "match_id": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+   "events": 365,
+   "distinct_peak_frames": 365,
+   "frames_with_more_than_one_event": 0,
+   "worst_multiplicity": 1
+  },
+  {
+   "match_id": "VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F",
+   "events": 592,
+   "distinct_peak_frames": 592,
+   "frames_with_more_than_one_event": 0,
+   "worst_multiplicity": 1
+  },
+  {
+   "match_id": "VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF",
+   "events": 396,
+   "distinct_peak_frames": 396,
+   "frames_with_more_than_one_event": 0,
+   "worst_multiplicity": 1
+  },
+  {
+   "match_id": "YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF",
+   "events": 606,
+   "distinct_peak_frames": 606,
+   "frames_with_more_than_one_event": 0,
+   "worst_multiplicity": 1
+  },
+  {
+   "match_id": "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F",
+   "events": 545,
+   "distinct_peak_frames": 545,
+   "frames_with_more_than_one_event": 0,
+   "worst_multiplicity": 1
+  },
+  {
+   "match_id": "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-6-SF",
+   "events": 949,
+   "distinct_peak_frames": 949,
+   "frames_with_more_than_one_event": 0,
+   "worst_multiplicity": 1
+  }
+ ],
+ "duplicate_shot_ids": 0,
+ "duplicate_source_fingerprints": 0,
+ "duplicate_provenance_fingerprints": 0,
+ "duplicate_match_hit_frames": 0,
+ "reused_project_event_ids": 711,
+ "reused_event_note": "A project event may legitimately be the nearest to two BFMD hits a few frames apart. It is reported, not treated as corruption.",
+ "colliding_output_files": [],
+ "per_rally_output_files": 1058,
+ "session_collision_fixed": true,
+ "clean": true,
+ "generated_at": "2026-09-13T18:43:00.951726+00:00"
+}

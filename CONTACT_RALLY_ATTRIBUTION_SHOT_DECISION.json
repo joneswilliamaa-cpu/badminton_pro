@@ -1,0 +1,79 @@
+{
+  "cycle": "ground_truth_evaluation_cycle_1",
+  "overall": "REFUSED_INSUFFICIENT_EVIDENCE",
+  "overall_reason": "the workflow ran end to end and refused before the frozen evaluation. Two inputs are missing and neither can be produced by code: human labels and an evaluation authority. Every other component of the workflow is implemented and tested.",
+  "secondary_refusals": [
+    {
+      "state": "REFUSED_SELECTION_CONTAMINATION",
+      "detail": "5 of the repository's original clips are contaminated through transitive parameter provenance"
+    },
+    {
+      "state": "REFUSED_NOT_LOCKED",
+      "detail": "no authority has declared thresholds, so no criterion could be applied even if metrics existed"
+    }
+  ],
+  "per_layer": {
+    "contact": {
+      "state": "REFUSED_INSUFFICIENT_EVIDENCE",
+      "reason": "no human-annotated ground truth exists for this domain, so no evaluation could be attempted",
+      "accuracy": "NOT_MEASURED",
+      "evaluator_implemented": true,
+      "evaluator_tested_on_synthetic_fixtures": true
+    },
+    "rally": {
+      "state": "REFUSED_INSUFFICIENT_EVIDENCE",
+      "reason": "no human-annotated ground truth exists for this domain, so no evaluation could be attempted",
+      "accuracy": "NOT_MEASURED",
+      "evaluator_implemented": true,
+      "evaluator_tested_on_synthetic_fixtures": true
+    },
+    "player_racket_attribution": {
+      "state": "REFUSED_INSUFFICIENT_EVIDENCE",
+      "reason": "no human-annotated ground truth exists for this domain, so no evaluation could be attempted",
+      "accuracy": "NOT_MEASURED",
+      "evaluator_implemented": true,
+      "evaluator_tested_on_synthetic_fixtures": true
+    },
+    "contact_event_attribution": {
+      "state": "REFUSED_INSUFFICIENT_EVIDENCE",
+      "reason": "no human-annotated ground truth exists for this domain, so no evaluation could be attempted",
+      "accuracy": "NOT_MEASURED",
+      "evaluator_implemented": true,
+      "evaluator_tested_on_synthetic_fixtures": true
+    },
+    "shot_classification": {
+      "state": "REFUSED_INSUFFICIENT_EVIDENCE",
+      "reason": "no human-annotated ground truth exists for this domain, so no evaluation could be attempted",
+      "accuracy": "NOT_MEASURED",
+      "evaluator_implemented": true,
+      "evaluator_tested_on_synthetic_fixtures": true
+    },
+    "player_performance": {
+      "state": "REFUSED_INSUFFICIENT_EVIDENCE",
+      "reason": "no human-annotated ground truth exists for this domain, so no evaluation could be attempted",
+      "accuracy": "NOT_MEASURED",
+      "evaluator_implemented": true,
+      "evaluator_tested_on_synthetic_fixtures": true
+    },
+    "match_analytics": {
+      "state": "REFUSED_INSUFFICIENT_EVIDENCE",
+      "reason": "no human-annotated ground truth exists for this domain, so no evaluation could be attempted",
+      "accuracy": "NOT_MEASURED",
+      "evaluator_implemented": true,
+      "evaluator_tested_on_synthetic_fixtures": true
+    }
+  },
+  "frozen_budget_spent": 0,
+  "frozen_budget_remaining": 1,
+  "promotion_eligible_layers": [],
+  "production_configuration_written": false,
+  "production_rule": "a VALIDATED verdict would still not flip `enabled` anywhere. Promotion requires an approved decision artefact and a matching model/config digest; this cycle produced neither.",
+  "exact_blocker": "zero independent human reviewers. Everything downstream of annotation is built, tested and waiting.",
+  "minimum_action_to_remove_it": [
+    "register two genuinely independent human reviewers (distinct identity keys)",
+    "have them label blind against the four protocols already written",
+    "adjudicate disagreements with a third reviewer",
+    "obtain a named authority to declare the thresholds and tolerances in EVALUATION_POLICY.json",
+    "acquire footage from at least three distinct SESSIONS - the 848 independent clips resolve to one, and a session-disjoint three-way split needs three"
+  ]
+}

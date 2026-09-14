@@ -1,0 +1,72 @@
+{
+ "status": "NOT_MEASURED",
+ "reason": "there are no classified errors because there is no frozen result to classify. An empty taxonomy is not a clean bill of health.",
+ "false_contact": {},
+ "missed_contact": {},
+ "temporal_failure": {},
+ "classified": 0,
+ "unknown": 0,
+ "unknown_share": null,
+ "vocabularies": {
+  "FALSE_CONTACT": [
+   "RACKET_HEAD_CONFOUNDER",
+   "STATIC_FALSE_SHUTTLE",
+   "PLAYER_BODY_CONFUSION",
+   "BACKGROUND_OBJECT",
+   "DUPLICATE_EVENT",
+   "MERGED_EVENT",
+   "OTHER",
+   "UNKNOWN"
+  ],
+  "MISSED_CONTACT": [
+   "NO_SHUTTLE_DETECTION",
+   "NO_RACKET_DETECTION",
+   "CANDIDATE_GENERATION_FAILURE",
+   "TEMPORAL_SEGMENTATION_FAILURE",
+   "AMBIGUITY",
+   "TIMING_MISMATCH",
+   "OTHER",
+   "UNKNOWN"
+  ],
+  "TEMPORAL_FAILURE": [
+   "EARLY",
+   "LATE",
+   "SPLIT_EVENT",
+   "MERGED_EVENTS",
+   "DUPLICATE_EVENTS",
+   "UNKNOWN"
+  ]
+ },
+ "classified_at_local_time": "2026-08-27 09:07:55",
+ "frozen_result_available": false,
+ "diagnostics_used": {
+  "confounder_containment_min": null,
+  "confounder_max_relative_motion_norm": null,
+  "static_displacement_max_norm": null,
+  "provenance": "taken from CONTACT_DETECTION_MODEL.json. These attribute a CAUSE and never change a PASS/FAIL. static_displacement_max_norm is null because no such threshold is locked; that branch therefore yields UNKNOWN."
+ },
+ "unverified_mechanism_hypotheses": [
+  {
+   "clip": "video4_allindia",
+   "hypothesis": "STATIC_FALSE_SHUTTLE",
+   "evidence": {
+    "detection_rate": 0.7089,
+    "median_displacement_px": 0.035,
+    "p75_displacement_px": 0.2865
+   },
+   "status": "UNVERIFIED_HYPOTHESIS",
+   "why_not_a_classified_error": "no ground-truth label exists for this clip, so no emitted event on it is known to be a false positive. A detected object that does not move is suspicious, not wrong."
+  },
+  {
+   "clip": "video3_usopen",
+   "hypothesis": "TRACK_IDENTITY_LOSS",
+   "evidence": {
+    "detection_rate": 0.1633,
+    "p90_displacement_px": 1277.9798
+   },
+   "status": "UNVERIFIED_HYPOTHESIS",
+   "why_not_a_classified_error": "a large frame-to-frame jump indicates the tracked object changed identity. Without labels this cannot be attributed to a specific false contact."
+  }
+ ],
+ "hypothesis_rule": "a hypothesis is never counted in the taxonomy tallies. The taxonomy counts CLASSIFIED errors, and an error can only be classified once something is known to be wrong."
+}

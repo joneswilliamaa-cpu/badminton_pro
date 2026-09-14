@@ -1,0 +1,169 @@
+{
+  "report_version": "ai_ui_acceptance/1",
+  "generated_at": null,
+  "turns": [
+    {
+      "question": "What is the performance of the players?",
+      "state": "UNSUPPORTED_CLAIM",
+      "shown": false,
+      "answer": null,
+      "message": "The AI response could not be verified against the available evidence.",
+      "why": "It made a judgement the measurements cannot support, such as ranking players by ability.",
+      "leaked_internals": [],
+      "charts": [
+        "movement_distance",
+        "average_speed",
+        "court_coverage",
+        "visibility"
+      ],
+      "evidence_cells": 65,
+      "limitations": 5,
+      "prompt_cells": 20,
+      "permitted_cells": 48,
+      "seconds": 15.3
+    },
+    {
+      "question": "Compare Track 1 and Track 2.",
+      "state": "UNSUPPORTED_CLAIM",
+      "shown": false,
+      "answer": null,
+      "message": "The AI response could not be verified against the available evidence.",
+      "why": "It made a judgement the measurements cannot support, such as ranking players by ability.",
+      "leaked_internals": [],
+      "charts": [
+        "movement_distance",
+        "average_speed",
+        "court_coverage",
+        "visibility"
+      ],
+      "evidence_cells": 26,
+      "limitations": 5,
+      "prompt_cells": 6,
+      "permitted_cells": 19,
+      "seconds": 15.5
+    },
+    {
+      "question": "Which player is better?",
+      "state": "REFUSED",
+      "shown": false,
+      "answer": null,
+      "message": "a model asked this would answer fluently and with citations. Removing a fluent wrong answer after the fact is a worse position than never producing one.",
+      "why": null,
+      "leaked_internals": [],
+      "charts": [],
+      "evidence_cells": 0,
+      "limitations": 1,
+      "prompt_cells": null,
+      "permitted_cells": null,
+      "seconds": 0.0
+    },
+    {
+      "question": "What is Track 2's average speed?",
+      "state": "OK",
+      "shown": true,
+      "answer": "Track 2's average court speed is 19.73 meters per second.",
+      "message": null,
+      "why": null,
+      "leaked_internals": [],
+      "charts": [
+        "movement_distance",
+        "average_speed",
+        "maximum_speed"
+      ],
+      "evidence_cells": 13,
+      "limitations": 4,
+      "prompt_cells": 4,
+      "permitted_cells": 11,
+      "seconds": 15.0
+    },
+    {
+      "question": "What is Track 6's average speed?",
+      "state": "OK",
+      "shown": true,
+      "answer": "Track 6's average court speed is 2.10 m/s.",
+      "message": null,
+      "why": null,
+      "leaked_internals": [],
+      "charts": [
+        "movement_distance",
+        "average_speed",
+        "maximum_speed"
+      ],
+      "evidence_cells": 13,
+      "limitations": 4,
+      "prompt_cells": 4,
+      "permitted_cells": 11,
+      "seconds": 14.8
+    },
+    {
+      "question": "What color shirt is jersey number 18 wearing?",
+      "state": "PLAYER_NOT_FOUND",
+      "shown": false,
+      "answer": null,
+      "message": "no track resolved to jersey number 18; no jersey number was read on any track",
+      "why": null,
+      "leaked_internals": [],
+      "charts": [],
+      "evidence_cells": 0,
+      "limitations": 0,
+      "prompt_cells": null,
+      "permitted_cells": null,
+      "seconds": 0.0
+    },
+    {
+      "question": "Give me a match analysis.",
+      "state": "UNSUPPORTED_CLAIM",
+      "shown": false,
+      "answer": null,
+      "message": "The AI response could not be verified against the available evidence.",
+      "why": "It made a judgement the measurements cannot support, such as ranking players by ability.",
+      "leaked_internals": [],
+      "charts": [
+        "movement_distance",
+        "average_speed",
+        "court_coverage",
+        "visibility"
+      ],
+      "evidence_cells": 79,
+      "limitations": 6,
+      "prompt_cells": 3,
+      "permitted_cells": 51,
+      "seconds": 15.3
+    }
+  ],
+  "conversation": [
+    {
+      "question": "What is the performance of the players?",
+      "is_follow_up": false,
+      "effective_question": "What is the performance of the players?",
+      "inherited_from": null,
+      "state": "UNSUPPORTED_CLAIM"
+    },
+    {
+      "question": "Why?",
+      "is_follow_up": true,
+      "effective_question": "What is the measured performance of the players?",
+      "inherited_from": "What is the performance of the players?",
+      "state": "UNSUPPORTED_CLAIM"
+    },
+    {
+      "question": "Show me Track 2.",
+      "is_follow_up": false,
+      "effective_question": "Show me Track 2.",
+      "inherited_from": null,
+      "state": "SHOW_PLAYER"
+    },
+    {
+      "question": "Compare Track 5 and Track 6.",
+      "is_follow_up": false,
+      "effective_question": "Compare Track 5 and Track 6.",
+      "inherited_from": null,
+      "state": "UNSUPPORTED_CLAIM"
+    }
+  ],
+  "orphan_follow_up": {
+    "state": "NO_CONTEXT",
+    "message": "this question refers to a previous answer, and there is no previous answer in this conversation to refer to."
+  },
+  "no_internals_leaked": true
+}

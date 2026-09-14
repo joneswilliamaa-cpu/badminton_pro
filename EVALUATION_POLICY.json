@@ -1,0 +1,62 @@
+{
+  "policy_id": "badminton_full_stack_v1",
+  "policy_version": "evaluation_policy/1",
+  "owner": null,
+  "authority": null,
+  "authority_kind": null,
+  "approval_timestamp": null,
+  "approval_digest": null,
+  "approved": false,
+  "thresholds": {
+    "contact": {
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "timing_tolerance_frames": null,
+      "ambiguity_limit": null
+    },
+    "rally": {
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "boundary_tolerance_frames": null
+    },
+    "attribution": {
+      "accuracy": null,
+      "false_attribution_rate": null,
+      "ambiguity_limit": null
+    },
+    "shot": {
+      "macro_f1": null,
+      "per_class_recall": null,
+      "ambiguity_handling": null
+    },
+    "global": {
+      "minimum_sample_size": null,
+      "minimum_sessions": null,
+      "clip_dominance_limit": null,
+      "frozen_integrity": null,
+      "generalization_requirement": null
+    }
+  },
+  "derivation_rule": "no value here may be derived from a model result. A threshold chosen after seeing the scores is a description of the outcome, not a test of it.",
+  "unfilled": "every threshold is null and must be supplied by the approving authority. There are deliberately no defaults, because a default is a pass mark nobody chose.",
+  "approval_refused": [
+    "no authority named",
+    "20 threshold(s) unfilled or provisional: ['contact.precision', 'contact.recall', 'contact.f1', 'contact.timing_tolerance_frames', 'contact.ambiguity_limit', 'rally.precision']...",
+    "no owner named"
+  ],
+  "load_state": "NOT_APPROVED",
+  "load_problems": [
+    "missing owner",
+    "missing authority",
+    "missing approval_timestamp",
+    "missing approval_digest",
+    "no authority named",
+    "unfilled contact.precision",
+    "unfilled contact.recall",
+    "unfilled contact.f1",
+    "unfilled contact.timing_tolerance_frames",
+    "unfilled contact.ambiguity_limit"
+  ]
+}

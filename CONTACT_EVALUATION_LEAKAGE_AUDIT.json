@@ -1,0 +1,38 @@
+{
+ "audit_version": "contact_evaluation_corpus/1",
+ "leak_types_audited": [
+  "EXACT_PACKET_IDENTITY",
+  "EVENT_IDENTITY",
+  "FRAME_OVERLAP",
+  "TEMPORAL_OVERLAP",
+  "NEAR_DUPLICATE_IMAGE",
+  "SAME_CLIP",
+  "SELECTION_HISTORY_CONTAMINATION"
+ ],
+ "findings": [],
+ "finding_count": 0,
+ "findings_by_type": {
+  "EXACT_PACKET_IDENTITY": 0,
+  "EVENT_IDENTITY": 0,
+  "FRAME_OVERLAP": 0,
+  "TEMPORAL_OVERLAP": 0,
+  "NEAR_DUPLICATE_IMAGE": 0,
+  "SAME_CLIP": 0,
+  "SELECTION_HISTORY_CONTAMINATION": 0
+ },
+ "critical_findings": 0,
+ "LEAKAGE_STATUS": "CLEAN",
+ "sha256_alone_not_trusted": "exact identity is one signal of seven. A re-export or a renamed file can carry the same frames, so frame ranges, temporal proximity and a pixel probe are audited too.",
+ "pixel_probe_role": "CORROBORATING ONLY. Same-clip sheets share a static court, so a low pixel difference is suggestive and a high one is not exculpatory. Temporal grouping is primary.",
+ "candidate_assignment_audited": {
+  "night_portrait": "FROZEN_ELIGIBLE",
+  "video1_kff": "DEVELOPMENT",
+  "video21_amateur": "FROZEN_ELIGIBLE",
+  "video2_edwin": "DEVELOPMENT",
+  "video3_usopen": "VALIDATION",
+  "video4_allindia": "VALIDATION",
+  "video5_lindan": "FROZEN_ELIGIBLE"
+ },
+ "note": "audited over the assignment IMPLIED BY THE REGISTRY, not over the superseded split manifest. Auditing the superseded assignment would report leakage that no future evaluation would ever use.",
+ "audited_at_local_time": "2026-08-27 14:19:02"
+}

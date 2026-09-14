@@ -1,0 +1,8 @@
+{
+  "records": [],
+  "count": 0,
+  "state": "NOT_APPLICABLE",
+  "reason": "adjudication resolves disagreements between two reviewers. With zero reviewers there are no disagreements to resolve.",
+  "preservation_rule": "an adjudication never overwrites either original annotation. Both survive alongside the adjudicated result, its adjudicator and its reason.",
+  "adjudicator_may_not_be_a_model": "identity and label disputes are decided by a person. A model adjudicating labels used to test a model is the same circularity in a different place."
+}

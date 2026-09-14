@@ -1,0 +1,146 @@
+{
+ "service_version": "bfmd_audit_service/1",
+ "authoritative_source": "annotations/hit_inferred",
+ "why_that_source": "The dataset's own README names it the one recommended for direct use, it carries a player and a rally on every record, and it agrees exactly with the caption layer. The shot_type timeline is the raw manual annotation and contains more typed intervals than became hits.",
+ "labels_are_verbatim": "No label was lower-cased, merged, renamed or discarded. `other` is kept as `other` and generic markers are kept apart from typed shots.",
+ "distinct_labels": 12,
+ "total_records": 11301,
+ "by_label": [
+  {
+   "raw_label": "net_shot",
+   "count": 2875,
+   "percentage": 25.4402,
+   "matches": 12,
+   "rallies": 850
+  },
+  {
+   "raw_label": "lift",
+   "count": 2098,
+   "percentage": 18.5647,
+   "matches": 12,
+   "rallies": 824
+  },
+  {
+   "raw_label": "smash",
+   "count": 1354,
+   "percentage": 11.9812,
+   "matches": 12,
+   "rallies": 716
+  },
+  {
+   "raw_label": "block",
+   "count": 919,
+   "percentage": 8.132,
+   "matches": 12,
+   "rallies": 529
+  },
+  {
+   "raw_label": "drop",
+   "count": 905,
+   "percentage": 8.0081,
+   "matches": 12,
+   "rallies": 477
+  },
+  {
+   "raw_label": "drive",
+   "count": 868,
+   "percentage": 7.6807,
+   "matches": 12,
+   "rallies": 456
+  },
+  {
+   "raw_label": "serve",
+   "count": 833,
+   "percentage": 7.371,
+   "matches": 12,
+   "rallies": 831
+  },
+  {
+   "raw_label": "clear",
+   "count": 606,
+   "percentage": 5.3624,
+   "matches": 12,
+   "rallies": 328
+  },
+  {
+   "raw_label": "push",
+   "count": 510,
+   "percentage": 4.5129,
+   "matches": 12,
+   "rallies": 379
+  },
+  {
+   "raw_label": "press",
+   "count": 155,
+   "percentage": 1.3716,
+   "matches": 12,
+   "rallies": 132
+  },
+  {
+   "raw_label": "net_kill",
+   "count": 93,
+   "percentage": 0.8229,
+   "matches": 12,
+   "rallies": 92
+  },
+  {
+   "raw_label": "flick_serve",
+   "count": 85,
+   "percentage": 0.7521,
+   "matches": 12,
+   "rallies": 85
+  }
+ ],
+ "second_source": {
+  "source": "annotations/shot_type",
+  "typed_counts": {
+   "net_shot": 3079,
+   "lift": 2124,
+   "smash": 1403,
+   "drop": 925,
+   "block": 919,
+   "drive": 881,
+   "serve": 866,
+   "clear": 607,
+   "push": 576,
+   "press": 182,
+   "net_kill": 102,
+   "flick_serve": 85
+  },
+  "generic_markers": {
+   "hit": 11301,
+   "bounce": 973,
+   "net_hit": 210,
+   "other": 3
+  },
+  "structural_intervals": {
+   "Rally": 1054,
+   "replay": 514,
+   "hawk_eye_challenge": 38,
+   "11-point interval": 24,
+   "21-point interval": 14
+  },
+  "typed_total": 11749,
+  "disagreement_with_authoritative": 448,
+  "disagreement_note": "The manual timeline carries more typed shot intervals than the inferred hit list contains records. Neither is corrected against the other here; both counts are published and the authoritative one is named."
+ },
+ "doubles": {
+  "files": 7,
+  "intervals": 7197,
+  "labels": {
+   "replay": 281,
+   "bounce": 583,
+   "hit": 5450,
+   "Rally": 634,
+   "net_hit": 209,
+   "hawk_eye_challenge": 14,
+   "11-point interval": 15,
+   "21-point interval": 8,
+   "court_cleaning": 3
+  },
+  "typed_shot_labels": {},
+  "rally_intervals": 634,
+  "carries_typed_shot_labels": false
+ },
+ "generated_at": "2026-09-11T12:58:36.114300+00:00"
+}

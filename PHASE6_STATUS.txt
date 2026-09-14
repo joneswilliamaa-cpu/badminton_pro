@@ -1,0 +1,57 @@
+==========================================================================
+PHASE 6 - FINAL STROKE TRAINING DATASET - STATUS
+==========================================================================
+
+SOURCE_ANNOTATIONS:            88,840
+MAPPED:                        37,672
+DOMAIN_APPROVED:               0
+VIDEO_EXACT:                   39   (public 0 / project 39)
+FRAME_EXACT:                   0
+CONTACT_EVENT_EXACT:           48   (public 0 / project 48)
+FEATURES_EXTRACTED:            18   (public 0 / project 18)
+FEATURES_VALID:                18   (public 0 / project 18)
+DUPLICATES:                    6,901   8 matches present in both datasets
+AMBIGUOUS:                     0   measured over an EMPTY corpus
+UNOBSERVABLE:                  0   measured over an EMPTY corpus
+UNKNOWN:                       2,485   source label 'unknown shot type'
+TRAINING_ELIGIBLE:             0
+BLOCKED:                       88,840
+EXCLUDED:                      8,992
+
+TRAIN_ROWS:                    0
+VALIDATION_ROWS:               0
+TEST_ROWS:                     0
+TRAIN_GROUPS:                  63   (94 public + 10 project groups in total)
+VALIDATION_GROUPS:             21
+TEST_GROUPS:                   20
+
+TRAIN/VALIDATION OVERLAP:      0   group=0 match=0 match_name=0 source_video=0 set=0
+TRAIN/TEST OVERLAP:            0   group=0 match=0 match_name=0 source_video=0 set=0
+VALIDATION/TEST OVERLAP:       0   group=0 match=0 match_name=0 source_video=0 set=0
+
+DATASET_READY:                 NO
+MODEL_TRAINED:                 NO
+MODEL_EVALUATED:               NO
+ACTIVATION_APPROVED:           NO
+PRODUCTION_VALIDATED:          NO
+DEFINITION_APPROVED:           NO
+
+ACTIVE_LABELS:                 ('SHOT_CANDIDATE',)
+SERVE_STATUS:                  DECLARED_INACTIVE
+UNDECLARED_SERVE_SUBTYPES:     HIGH_SERVE (NOT_DECLARED), LOW_SERVE (NOT_DECLARED), FLICK_SERVE (NOT_DECLARED)
+VALIDATION_STATUS:             NOT_VALIDATED
+TRAINING_PERMITTED:            False
+FREEZE_DIGEST:                 8ce0503459095a9e
+
+PRIMARY_BLOCKERS
+   public    88,840  DOMAIN_MAPPING_NOT_APPROVED
+   project       25  FEATURE_EXTRACTION_UNAVAILABLE
+   project       14  FEATURE_COMPLETENESS_POLICY_NOT_APPROVED
+   project        9  VIDEO_IDENTITY_UNRESOLVED
+
+BLOCKERS NO DECISION CAN CLEAR
+   public    88,840  VIDEO_UNAVAILABLE
+   project       25  FEATURE_EXTRACTION_UNAVAILABLE
+   project       14  NO_INDEPENDENT_STROKE_LABEL
+   project        9  VIDEO_IDENTITY_UNRESOLVED
+==========================================================================

@@ -1,0 +1,357 @@
+{
+ "registry_version": "contact_evaluation_corpus/1",
+ "lineage_id": "v1_current",
+ "append_only": true,
+ "canonical": true,
+ "canonical_note": "exactly one registry governs eligibility. Split artefacts on disk record history; this registry records eligibility.",
+ "clips": {
+  "night_portrait": {
+   "clip_id": "night_portrait",
+   "lineage_id": "v1_current",
+   "selection_status": [
+    "FROZEN_ELIGIBLE",
+    "PREVIOUSLY_OBSERVED"
+   ],
+   "selection_contaminated": false,
+   "contamination_reasons": [],
+   "selection_dependencies": [],
+   "split_conflicts": [
+    "SC01",
+    "SC02",
+    "SC03",
+    "SC04"
+   ],
+   "label_status": "UNLABELLED",
+   "event_count": 1,
+   "packet_count": 1,
+   "content_digest": "1f1ea59f47d5093acc4727ff90bc827ff22ec96205de80f8343b6891240d45fd",
+   "content_class": "BADMINTON",
+   "previously_observed": true,
+   "previously_observed_detail": {
+    "detector_corpus_note": null,
+    "read_by_contact_detection_frozen_population": true
+   },
+   "frozen_eligible": true
+  },
+  "video1_kff": {
+   "clip_id": "video1_kff",
+   "lineage_id": "v1_current",
+   "selection_status": [
+    "DEVELOPMENT",
+    "DISQUALIFIED",
+    "SELECTION_USED"
+   ],
+   "selection_contaminated": true,
+   "contamination_reasons": [
+    "contact_detection.confounder_guard.containment_min (DATA_CALIBRATED) was selected on the development split, which includes this clip. Chain: contact_detection.confounder_guard.containment_min <- shuttle.threshold",
+    "contact_detection.confounder_guard.max_relative_motion_norm (DATA_CALIBRATED) was selected on the development split, which includes this clip. Chain: contact_detection.confounder_guard.max_relative_motion_norm <- shuttle.threshold",
+    "contact_detection.dedup.max_group_frames (DATA_CALIBRATED) was selected on the development split, which includes this clip. Chain: contact_detection.dedup.max_group_frames <- shuttle.threshold",
+    "contact_detection.dedup.window_frames (DATA_CALIBRATED) was selected on the development (verification) split, which includes this clip. Chain: contact_detection.dedup.window_frames <- shuttle.threshold",
+    "contact_detection.max_gap_frames (DATA_CALIBRATED) was selected on the development split, which includes this clip. Chain: contact_detection.max_gap_frames <- shuttle.threshold",
+    "contact_detection.pre_frames/post_frames (DATA_CALIBRATED) was selected on the development split, which includes this clip. Chain: contact_detection.pre_frames/post_frames <- shuttle.threshold",
+    "contact_detection.proximity.threshold (DATA_CALIBRATED) was selected on the development split, which includes this clip. Chain: contact_detection.proximity.threshold <- shuttle.threshold",
+    "contact_detection.trajectory.direction_change_threshold (DATA_CALIBRATED) was selected on the development split, which includes this clip. Chain: contact_detection.trajectory.direction_change_threshold <- shuttle.threshold",
+    "contact_detection.trajectory.speed_change_threshold (DATA_CALIBRATED) was selected on the development split, which includes this clip. Chain: contact_detection.trajectory.speed_change_threshold <- shuttle.threshold",
+    "contact_event_segmentation.max_event_duration_frames (INHERITED_CALIBRATION) was selected on the none directly - see parent parameters split, which includes this clip. Chain: contact_event_segmentation.max_event_duration_frames <- contact_event_segmentation.max_gap_frames <- contact_detection.pre_frames/post_frames <- shuttle.threshold",
+    "contact_event_segmentation.max_gap_frames (INHERITED_CALIBRATION) was selected on the none directly - see parent parameters split, which includes this clip. Chain: contact_event_segmentation.max_gap_frames <- contact_detection.pre_frames/post_frames <- shuttle.threshold",
+    "contact_event_segmentation.reset_gap_frames (INHERITED_CALIBRATION) was selected on the none directly - see parent parameters split, which includes this clip. Chain: contact_event_segmentation.reset_gap_frames <- contact_detection.max_gap_frames <- shuttle.threshold"
+   ],
+   "selection_dependencies": [
+    "contact_detection.confounder_guard.containment_min",
+    "contact_detection.confounder_guard.max_relative_motion_norm",
+    "contact_detection.dedup.max_group_frames",
+    "contact_detection.dedup.window_frames",
+    "contact_detection.max_gap_frames",
+    "contact_detection.pre_frames/post_frames",
+    "contact_detection.proximity.threshold",
+    "contact_detection.trajectory.direction_change_threshold",
+    "contact_detection.trajectory.speed_change_threshold",
+    "contact_event_segmentation.max_event_duration_frames",
+    "contact_event_segmentation.max_gap_frames",
+    "contact_event_segmentation.reset_gap_frames"
+   ],
+   "split_conflicts": [
+    "SC01",
+    "SC02",
+    "SC03"
+   ],
+   "label_status": "UNLABELLED",
+   "event_count": 8,
+   "packet_count": 16,
+   "content_digest": "32396fc97faa850e746c10b0e78d03a42d079c89ea8bfa6b61b1df8a4830e73b",
+   "content_class": "BADMINTON",
+   "previously_observed": false,
+   "previously_observed_detail": null,
+   "frozen_eligible": false
+  },
+  "video21_amateur": {
+   "clip_id": "video21_amateur",
+   "lineage_id": "v1_current",
+   "selection_status": [
+    "FROZEN_ELIGIBLE",
+    "PREVIOUSLY_OBSERVED"
+   ],
+   "selection_contaminated": false,
+   "contamination_reasons": [],
+   "selection_dependencies": [],
+   "split_conflicts": [],
+   "label_status": "UNLABELLED",
+   "event_count": 0,
+   "packet_count": 0,
+   "content_digest": "579a570fe8e6f084a81bea5441d1d37797b98c5ea43e7c29b2609f7ddec3aecd",
+   "content_class": "NEGATIVE_CONTROL",
+   "previously_observed": true,
+   "previously_observed_detail": {
+    "detector_corpus_note": null,
+    "read_by_contact_detection_frozen_population": true
+   },
+   "frozen_eligible": true
+  },
+  "video2_edwin": {
+   "clip_id": "video2_edwin",
+   "lineage_id": "v1_current",
+   "selection_status": [
+    "DEVELOPMENT",
+    "DISQUALIFIED",
+    "SELECTION_USED"
+   ],
+   "selection_contaminated": true,
+   "contamination_reasons": [
+    "contact_detection.confounder_guard.containment_min (DATA_CALIBRATED) was selected on the development split, which includes this clip. Chain: contact_detection.confounder_guard.containment_min <- shuttle.threshold",
+    "contact_detection.confounder_guard.max_relative_motion_norm (DATA_CALIBRATED) was selected on the development split, which includes this clip. Chain: contact_detection.confounder_guard.max_relative_motion_norm <- shuttle.threshold",
+    "contact_detection.dedup.max_group_frames (DATA_CALIBRATED) was selected on the development split, which includes this clip. Chain: contact_detection.dedup.max_group_frames <- shuttle.threshold",
+    "contact_detection.dedup.window_frames (DATA_CALIBRATED) was selected on the development (verification) split, which includes this clip. Chain: contact_detection.dedup.window_frames <- shuttle.threshold",
+    "contact_detection.max_gap_frames (DATA_CALIBRATED) was selected on the development split, which includes this clip. Chain: contact_detection.max_gap_frames <- shuttle.threshold",
+    "contact_detection.pre_frames/post_frames (DATA_CALIBRATED) was selected on the development split, which includes this clip. Chain: contact_detection.pre_frames/post_frames <- shuttle.threshold",
+    "contact_detection.proximity.threshold (DATA_CALIBRATED) was selected on the development split, which includes this clip. Chain: contact_detection.proximity.threshold <- shuttle.threshold",
+    "contact_detection.trajectory.direction_change_threshold (DATA_CALIBRATED) was selected on the development split, which includes this clip. Chain: contact_detection.trajectory.direction_change_threshold <- shuttle.threshold",
+    "contact_detection.trajectory.speed_change_threshold (DATA_CALIBRATED) was selected on the development split, which includes this clip. Chain: contact_detection.trajectory.speed_change_threshold <- shuttle.threshold",
+    "contact_event_segmentation.max_event_duration_frames (INHERITED_CALIBRATION) was selected on the none directly - see parent parameters split, which includes this clip. Chain: contact_event_segmentation.max_event_duration_frames <- contact_event_segmentation.max_gap_frames <- contact_detection.pre_frames/post_frames <- shuttle.threshold",
+    "contact_event_segmentation.max_gap_frames (INHERITED_CALIBRATION) was selected on the none directly - see parent parameters split, which includes this clip. Chain: contact_event_segmentation.max_gap_frames <- contact_detection.pre_frames/post_frames <- shuttle.threshold",
+    "contact_event_segmentation.reset_gap_frames (INHERITED_CALIBRATION) was selected on the none directly - see parent parameters split, which includes this clip. Chain: contact_event_segmentation.reset_gap_frames <- contact_detection.max_gap_frames <- shuttle.threshold"
+   ],
+   "selection_dependencies": [
+    "contact_detection.confounder_guard.containment_min",
+    "contact_detection.confounder_guard.max_relative_motion_norm",
+    "contact_detection.dedup.max_group_frames",
+    "contact_detection.dedup.window_frames",
+    "contact_detection.max_gap_frames",
+    "contact_detection.pre_frames/post_frames",
+    "contact_detection.proximity.threshold",
+    "contact_detection.trajectory.direction_change_threshold",
+    "contact_detection.trajectory.speed_change_threshold",
+    "contact_event_segmentation.max_event_duration_frames",
+    "contact_event_segmentation.max_gap_frames",
+    "contact_event_segmentation.reset_gap_frames"
+   ],
+   "split_conflicts": [
+    "SC01",
+    "SC02",
+    "SC03"
+   ],
+   "label_status": "UNLABELLED",
+   "event_count": 12,
+   "packet_count": 16,
+   "content_digest": "218c026591d3af1763b2592b2d271d7408d2440834ce214c4f7f73b0abcd8d43",
+   "content_class": "BADMINTON",
+   "previously_observed": false,
+   "previously_observed_detail": null,
+   "frozen_eligible": false
+  },
+  "video3_usopen": {
+   "clip_id": "video3_usopen",
+   "lineage_id": "v1_current",
+   "selection_status": [
+    "DISQUALIFIED",
+    "VALIDATION"
+   ],
+   "selection_contaminated": true,
+   "contamination_reasons": [
+    "used as the VALIDATION split for the contact operating point. A frozen clip must be disjoint from development AND validation."
+   ],
+   "selection_dependencies": [],
+   "split_conflicts": [
+    "SC01",
+    "SC02",
+    "SC03"
+   ],
+   "label_status": "UNLABELLED",
+   "event_count": 1,
+   "packet_count": 1,
+   "content_digest": "63528ffdc6a1a43df334e647c7560c82cd44bb67cd778aae5ff48956ae3bacf8",
+   "content_class": "BADMINTON",
+   "previously_observed": false,
+   "previously_observed_detail": null,
+   "frozen_eligible": false
+  },
+  "video4_allindia": {
+   "clip_id": "video4_allindia",
+   "lineage_id": "v1_current",
+   "selection_status": [
+    "DISQUALIFIED",
+    "VALIDATION"
+   ],
+   "selection_contaminated": true,
+   "contamination_reasons": [
+    "used as the VALIDATION split for the contact operating point. A frozen clip must be disjoint from development AND validation."
+   ],
+   "selection_dependencies": [],
+   "split_conflicts": [
+    "SC01",
+    "SC02",
+    "SC03"
+   ],
+   "label_status": "UNLABELLED",
+   "event_count": 10,
+   "packet_count": 16,
+   "content_digest": "810b22e58b3374f499f8d06a003729b76312409639b0b2dbefed375a183182ca",
+   "content_class": "BADMINTON",
+   "previously_observed": false,
+   "previously_observed_detail": null,
+   "frozen_eligible": false
+  },
+  "video5_lindan": {
+   "clip_id": "video5_lindan",
+   "lineage_id": "v1_current",
+   "selection_status": [
+    "FROZEN_ELIGIBLE",
+    "PREVIOUSLY_OBSERVED"
+   ],
+   "selection_contaminated": false,
+   "contamination_reasons": [],
+   "selection_dependencies": [],
+   "split_conflicts": [
+    "SC01",
+    "SC02",
+    "SC03",
+    "SC04"
+   ],
+   "label_status": "UNLABELLED",
+   "event_count": 13,
+   "packet_count": 16,
+   "content_digest": "7c4c97adbd74d335afb6d0af3a53d30bb3a19817de4165fa0aa6d6c9e6069735",
+   "content_class": "BADMINTON",
+   "previously_observed": true,
+   "previously_observed_detail": {
+    "detector_corpus_note": null,
+    "read_by_contact_detection_frozen_population": true
+   },
+   "frozen_eligible": true
+  }
+ },
+ "history": [
+  {
+   "clip_id": "night_portrait",
+   "lineage_id": "v1_current",
+   "previous_selection_status": null,
+   "new_selection_status": [
+    "FROZEN_ELIGIBLE",
+    "PREVIOUSLY_OBSERVED"
+   ],
+   "recorded_at_local_time": "2026-08-27 11:12:29",
+   "note": "first registration"
+  },
+  {
+   "clip_id": "video1_kff",
+   "lineage_id": "v1_current",
+   "previous_selection_status": null,
+   "new_selection_status": [
+    "DEVELOPMENT",
+    "DISQUALIFIED",
+    "SELECTION_USED"
+   ],
+   "recorded_at_local_time": "2026-08-27 11:12:29",
+   "note": "first registration"
+  },
+  {
+   "clip_id": "video21_amateur",
+   "lineage_id": "v1_current",
+   "previous_selection_status": null,
+   "new_selection_status": [
+    "DISQUALIFIED",
+    "PREVIOUSLY_OBSERVED"
+   ],
+   "recorded_at_local_time": "2026-08-27 11:12:29",
+   "note": "first registration"
+  },
+  {
+   "clip_id": "video2_edwin",
+   "lineage_id": "v1_current",
+   "previous_selection_status": null,
+   "new_selection_status": [
+    "DEVELOPMENT",
+    "DISQUALIFIED",
+    "SELECTION_USED"
+   ],
+   "recorded_at_local_time": "2026-08-27 11:12:29",
+   "note": "first registration"
+  },
+  {
+   "clip_id": "video3_usopen",
+   "lineage_id": "v1_current",
+   "previous_selection_status": null,
+   "new_selection_status": [
+    "DISQUALIFIED",
+    "VALIDATION"
+   ],
+   "recorded_at_local_time": "2026-08-27 11:12:29",
+   "note": "first registration"
+  },
+  {
+   "clip_id": "video4_allindia",
+   "lineage_id": "v1_current",
+   "previous_selection_status": null,
+   "new_selection_status": [
+    "DISQUALIFIED",
+    "VALIDATION"
+   ],
+   "recorded_at_local_time": "2026-08-27 11:12:29",
+   "note": "first registration"
+  },
+  {
+   "clip_id": "video5_lindan",
+   "lineage_id": "v1_current",
+   "previous_selection_status": null,
+   "new_selection_status": [
+    "FROZEN_ELIGIBLE",
+    "PREVIOUSLY_OBSERVED"
+   ],
+   "recorded_at_local_time": "2026-08-27 11:12:29",
+   "note": "first registration"
+  },
+  {
+   "clip_id": "video21_amateur",
+   "lineage_id": "v1_current",
+   "previous_selection_status": [
+    "DISQUALIFIED",
+    "PREVIOUSLY_OBSERVED"
+   ],
+   "new_selection_status": [
+    "FROZEN_ELIGIBLE",
+    "PREVIOUSLY_OBSERVED"
+   ],
+   "recorded_at_local_time": "2026-08-27 14:19:02",
+   "note": "status extended. Prior status retained in this history entry; the registry row is replaced only after the change is recorded."
+  }
+ ],
+ "frozen_eligible_clips": [
+  "night_portrait",
+  "video21_amateur",
+  "video5_lindan"
+ ],
+ "frozen_eligible_count": 3,
+ "contaminated_clips": [
+  "video1_kff",
+  "video2_edwin",
+  "video3_usopen",
+  "video4_allindia"
+ ],
+ "previously_observed_clips": [
+  "night_portrait",
+  "video21_amateur",
+  "video5_lindan"
+ ],
+ "eligibility_rule": "FROZEN_ELIGIBLE requires absence from the transitive provenance of every parameter of THIS lineage, absence from development and validation, fully known parameter provenance, no unresolved split conflict, and an undisputed content class. Absence from the current development split alone is NOT sufficient.",
+ "append_only_rule": "a clip recorded SELECTION_USED for a lineage can never become FROZEN_ELIGIBLE for that lineage. Recalibration creates a NEW lineage id with independent eligibility, and no historical record is overwritten.",
+ "built_at_local_time": "2026-08-27 14:19:02"
+}

@@ -1,0 +1,146 @@
+{
+ "service_version": "bfmd_freeze_audit/1",
+ "checks": [
+  {
+   "check": "duplicate_event_frames_zero",
+   "status": "PASS",
+   "value": 0
+  },
+  {
+   "check": "colliding_outputs_zero",
+   "status": "PASS",
+   "value": 0
+  },
+  {
+   "check": "orphan_records_zero",
+   "status": "PASS",
+   "value": 0
+  },
+  {
+   "check": "project_corpus_leaks_zero",
+   "status": "PASS",
+   "value": 0
+  },
+  {
+   "check": "project_corpus_file_count_equals_baseline",
+   "status": "PASS",
+   "value": "20 vs baseline 20"
+  },
+  {
+   "check": "dataset_fingerprint_deterministic",
+   "status": "PASS",
+   "value": "40e22e01950a9e4f"
+  },
+  {
+   "check": "feature_schema_is_stroke_feature_schema_1",
+   "status": "PASS",
+   "value": "stroke_feature_schema/1"
+  },
+  {
+   "check": "exactly_19_production_features",
+   "status": "PASS",
+   "value": 19
+  },
+  {
+   "check": "no_bfmd_feature_values_copied",
+   "status": "PASS",
+   "value": "every complete vector carries the production schema"
+  },
+  {
+   "check": "no_synthetic_feature_values",
+   "status": "PASS",
+   "value": "record counts reconcile exactly"
+  },
+  {
+   "check": "no_synthetic_labels",
+   "status": "PASS",
+   "value": 0
+  },
+  {
+   "check": "no_bfmd_label_automatically_approved",
+   "status": "PASS",
+   "value": 0
+  },
+  {
+   "check": "no_ambiguous_event_promoted",
+   "status": "PASS",
+   "value": "0 matches on a non-CANDIDATE event"
+  },
+  {
+   "check": "nearest_event_searches_may_disagree_on_ties",
+   "status": "PASS",
+   "value": "2 shots where the 90-frame diagnostic search found a closer AMBIGUOUS event than the CANDIDATE production matched - REPORTED, not corrected: changing the tie-break would alter measured evidence in a closing audit"
+  },
+  {
+   "check": "no_diagnostic_window_event_promoted",
+   "status": "PASS",
+   "value": 0
+  },
+  {
+   "check": "production_matching_window_unchanged",
+   "status": "PASS",
+   "value": 15
+  },
+  {
+   "check": "no_training_occurred",
+   "status": "PASS",
+   "value": 0
+  },
+  {
+   "check": "fit_calls_zero",
+   "status": "PASS",
+   "value": "fit 0 / test reads 0"
+  }
+ ],
+ "passed": 18,
+ "total": 18,
+ "failing": [],
+ "all_passed": true,
+ "label_separation_violations": 0,
+ "mapping_status": "NOT_AUTHORISED",
+ "generated_at": "2026-09-13T18:43:00.951726+00:00",
+ "decision": {
+  "service_version": "bfmd_freeze_audit/1",
+  "decisions": [
+   "CORPUS_COMPLETE_ENGINEERING_BLOCKED",
+   "CORPUS_COMPLETE_GOVERNANCE_BLOCKED",
+   "CORPUS_INCOMPLETE"
+  ],
+  "FINAL_DECISION": "CORPUS_COMPLETE_ENGINEERING_BLOCKED",
+  "decision_rule": "12 rallies terminated in COURT_VALIDITY_INVARIANT_FAILURE and no policy accepts terminal failed units inside an engineering freeze",
+  "terminal_failures_accepted_by_policy": false,
+  "terminal_failure_policy_evidence": "No configuration, service or document in this repository declares terminal failed rallies acceptable for an engineering freeze. Absent such a policy the failures block the engineering corpus rather than being waived by default.",
+  "successful_measurements": {
+   "rallies_processed": 1046,
+   "shots_in_processed_windows": 11082,
+   "contact_matched": 4158,
+   "feature_records": 8476,
+   "feature_complete": 1157
+  },
+  "terminal_failures": {
+   "count": 12,
+   "classification": "COURT_VALIDITY_INVARIANT_FAILURE",
+   "shots_inside_them": 219,
+   "yield_impact": "These rallies produced no records, so their contact correspondence and feature yield are UNKNOWN. Whether repairing the invariant would add usable training candidates has not been measured and is not claimed."
+  },
+  "governance_blockers": [
+   "LABEL_MAPPING_APPROVED",
+   "GOVERNANCE_PERMITS_TRAINING"
+  ],
+  "governance_gates": {
+   "HUMAN_ANNOTATED": "BLOCKED",
+   "DEFINITIONS_APPROVED": "BLOCKED",
+   "DOMAIN_QUESTIONS_RESOLVED": "BLOCKED",
+   "INTER_RATER_POLICY_APPROVED": "BLOCKED",
+   "GROUND_TRUTH_APPROVED": "BLOCKED",
+   "FEATURE_SCHEMA_COMPATIBLE": "PASS",
+   "FEATURE_VECTOR_IMMUTABLE": "NOT_CHECKED",
+   "PROVENANCE_COMPLETE": "NOT_CHECKED",
+   "SPLIT_ISOLATION_VERIFIED": "PASS",
+   "EVALUATION_POLICY_APPROVED": "BLOCKED"
+  },
+  "integrity_checks_passed": "18 / 18",
+  "integrity_failing": [],
+  "three_things_kept_apart": "What the pipeline measured, what it refused, and what a domain reviewer must approve. Folding any two together would let a reader think the third had been addressed."
+ }
+}

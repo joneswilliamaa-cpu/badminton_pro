@@ -1,0 +1,53 @@
+{
+  "decision_version": "player_identity_appearance_decision/1",
+  "generated_at": null,
+  "promotion_state": "IMPLEMENTED",
+  "promotion_reason": "the subsystem runs, is deterministic, is bounded and refuses what it cannot support. None of that is validation: no attribute has been compared to a human label.",
+  "runtime_status": "ENABLED_ON_REQUEST_DEFAULT_OFF",
+  "evidence_status": "NOT_VALIDATED",
+  "production_mode": "REFUSED",
+  "production_refusal_reason": "production semantics would present a read jersey number as an established identity",
+  "verification": {
+    "determinism": "PASS",
+    "soak": "PASS",
+    "negative_control": "PASS",
+    "evaluation": "REFUSED_INSUFFICIENT_EVIDENCE"
+  },
+  "measured_on_real_footage": {
+    "tracks": 4,
+    "attribute_distribution": {
+      "jersey_number": {
+        "UNAVAILABLE": 2,
+        "AMBIGUOUS": 2
+      },
+      "shirt_color": {
+        "MEASURED": 4
+      },
+      "shorts_color": {
+        "AMBIGUOUS": 1,
+        "MEASURED": 3
+      },
+      "shoe_color": {
+        "AMBIGUOUS": 4
+      },
+      "identity_mapping": {
+        "UNAVAILABLE": 2,
+        "AMBIGUOUS": 2
+      }
+    }
+  },
+  "blockers_to_validation": [
+    "no valid human annotations exist",
+    "0 independent reviewers, 2 required",
+    "no locked evaluation policy with authority-approved thresholds",
+    "no annotation protocol has been executed by any human"
+  ],
+  "what_would_change_this": [
+    "two independent human reviewers annotating jersey numbers, colours and identity mapping blind to the extractor output",
+    "an adjudication for disagreements",
+    "an authority-approved, locked evaluation policy",
+    "a measured evaluation against it"
+  ],
+  "validated_attributes": 0,
+  "accuracy": "NOT_MEASURED"
+}

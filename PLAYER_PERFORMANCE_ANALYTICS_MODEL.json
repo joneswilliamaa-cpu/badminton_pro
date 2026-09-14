@@ -1,0 +1,147 @@
+{
+  "layer": "PLAYER_PERFORMANCE_ANALYTICS",
+  "policy_version": "player_performance_analytics/1",
+  "schema_version": "player_performance/1",
+  "production_state": "READY_FOR_MEASUREMENT",
+  "production_recommendation": "DO_NOT_SHIP_ENABLED",
+  "shipped_enabled": false,
+  "METRIC_CORRECTNESS": "NOT_MEASURED",
+  "metric_correctness_note": "no metric in this layer has been validated against ground truth. There is no annotated distance, no annotated speed and no annotated court position anywhere in this repository, so every number this layer emits describes what it COMPUTED from the tracker's output, not whether that is right.",
+  "what_this_layer_measures": [
+    "how many frames each local track was observed on, and over what span",
+    "how far the tracker's ground-contact point for that track moved, in pixels",
+    "the same in court metres, when and only when a homography validated",
+    "which geometric court cells and regions those court positions fell in",
+    "how continuous the track and its pose availability were"
+  ],
+  "what_this_layer_refuses_to_measure": [
+    "shots, hits, contacts, rallies, points, winners, serves",
+    "skill, technique, fatigue, balance, injury risk, tactical positioning",
+    "any ranking or ordering of two players",
+    "who a player is, beyond a local track id inside one clip"
+  ],
+  "evidence_states": [
+    "MEASURED",
+    "VALIDATED",
+    "CANDIDATE",
+    "AMBIGUOUS",
+    "MISSING",
+    "UNAVAILABLE",
+    "NOT_VALIDATED"
+  ],
+  "value_bearing_states": [
+    "MEASURED",
+    "VALIDATED",
+    "CANDIDATE"
+  ],
+  "validated_sources": [],
+  "validated_is_reachable": false,
+  "identity": {
+    "analytics_player_id_format": "<video_id>:track_<local_track_id>",
+    "identity_scope": "LOCAL_TRACK",
+    "identity_status": "NOT_GLOBAL",
+    "global_player_id": null,
+    "global_player_analytics": "NOT_AVAILABLE",
+    "cross_video_merge": "REFUSED_BY_RAISE"
+  },
+  "domain": {
+    "declaration_default": "NOT_DECLARED",
+    "declaration_provenance": "DECLARED_BY_CONFIGURATION_NOT_MEASURED",
+    "inferred": false,
+    "why_not_inferred": "court validity was measured as a domain discriminator and failed: the football control validated on 1% of frames and real 1080p broadcast badminton on 2%."
+  },
+  "calibrated_parameters": {
+    "domain_declaration": {
+      "value": "NOT_DECLARED",
+      "evidence_class": "DECLARED_NOT_MEASURED"
+    },
+    "stationary_speed_px_per_s": {
+      "value": null,
+      "evidence_class": "NOT_CALIBRATED"
+    },
+    "stationary_speed_m_per_s": {
+      "value": null,
+      "evidence_class": "NOT_CALIBRATED"
+    },
+    "burst_speed_px_per_s": {
+      "value": null,
+      "evidence_class": "NOT_CALIBRATED"
+    },
+    "burst_speed_m_per_s": {
+      "value": null,
+      "evidence_class": "NOT_CALIBRATED"
+    },
+    "minimum_burst_duration_seconds": {
+      "value": null,
+      "evidence_class": "NOT_CALIBRATED"
+    },
+    "max_tracked_players": {
+      "value": 256,
+      "evidence_class": "DECLARED_STRUCTURAL"
+    },
+    "court_grid_cols": {
+      "value": 6,
+      "evidence_class": "DECLARED_STRUCTURAL"
+    },
+    "court_grid_rows": {
+      "value": 12,
+      "evidence_class": "DECLARED_STRUCTURAL"
+    },
+    "speed_histogram_bin_px_per_s": {
+      "value": 25.0,
+      "evidence_class": "DECLARED_STRUCTURAL"
+    },
+    "speed_histogram_bins": {
+      "value": 200,
+      "evidence_class": "DECLARED_STRUCTURAL"
+    },
+    "court_speed_histogram_bin_m_per_s": {
+      "value": 0.25,
+      "evidence_class": "DECLARED_STRUCTURAL"
+    },
+    "court_speed_histogram_bins": {
+      "value": 80,
+      "evidence_class": "DECLARED_STRUCTURAL"
+    },
+    "max_displacement_gap_frames": {
+      "value": 15,
+      "evidence_class": "DECLARED_STRUCTURAL"
+    },
+    "max_camera_shots_tracked": {
+      "value": 32,
+      "evidence_class": "DECLARED_STRUCTURAL"
+    },
+    "include_non_players": {
+      "value": false,
+      "evidence_class": "DECLARED_STRUCTURAL"
+    }
+  },
+  "external_references": {
+    "human_sprint_record_m_per_s": 12.42,
+    "provenance": "EXTERNAL_PUBLISHED_CONSTANT_NOT_FITTED_TO_THIS_DATASET_AND_USED_ONLY_TO_COUNT_NEVER_TO_FILTER",
+    "used_for": "COUNTING_ONLY_NEVER_FILTERING"
+  },
+  "measured": {
+    "arm_abc_verdict": "PASS",
+    "determinism_verdict": "PASS",
+    "failure_injection_verdict": "PASS",
+    "soak_verdict": "PASS",
+    "negative_control_verdict": "PASS",
+    "observe_ms_per_frame_720p": 0.01064,
+    "observe_ms_per_frame_1080p": 0.01054,
+    "finalize_ms_per_player_720p": 0.06691,
+    "vram_delta_mb": 0,
+    "soak_frames": 54000,
+    "soak_rss_drift_mb": 1.801,
+    "memory_scaling_bounded": true
+  },
+  "tests": {
+    "total": 1761,
+    "new": 173,
+    "failed": 0
+  },
+  "promotion": {
+    "decision": "NOT_PROMOTED",
+    "reason": "no validation workflow has been run. This is not a failed evaluation - no evaluation was attempted, because the corpus it would need does not exist."
+  }
+}

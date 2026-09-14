@@ -1,0 +1,14 @@
+{
+ "agreement_version": "attribution_footage_audit/1",
+ "independent_human_reviewers": 0,
+ "independent_humans_with_labels": [],
+ "unit": "PHYSICAL EVENT",
+ "unit_note": "agreement is computed once per event. Packets and frames from one incident are one opinion, not several.",
+ "INTER_REVIEWER_AGREEMENT": "NOT_MEASURED",
+ "structural_reason": "0 independent human reviewer(s) submitted labels. Agreement between fewer than two independent reviewers is not a quantity, and a second pass by one reviewer is self-consistency under another name.",
+ "per_dimension": null,
+ "labels_total": 0,
+ "labels_by_reviewer_type": {},
+ "model_assisted_excluded": 0,
+ "built_at_local_time": "2026-08-27 22:02:31"
+}

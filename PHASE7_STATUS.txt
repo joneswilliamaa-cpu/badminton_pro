@@ -1,0 +1,59 @@
+==========================================================================
+PHASE 7 - TRAIN + BENCHMARK STROKE CLASSIFIERS - STATUS
+==========================================================================
+
+TRAINING_ELIGIBLE:             0
+TRAIN_ROWS:                    0
+VALIDATION_ROWS:               0
+TEST_ROWS:                     0
+
+TRAINING_PERMITTED:            NO
+
+LOGISTIC_REGRESSION:
+    TRAINED:                   NO
+    EVALUATED:                 NO
+    STATE:                     NOT_ATTEMPTED  (DATASET_NOT_READY)
+RANDOM_FOREST:
+    TRAINED:                   NO
+    EVALUATED:                 NO
+    STATE:                     NOT_ATTEMPTED  (DATASET_NOT_READY)
+XGBOOST:
+    TRAINED:                   NO
+    EVALUATED:                 NO
+    STATE:                     UNAVAILABLE  (XGBOOST_UNAVAILABLE)
+
+SELECTED_MODEL:                none
+
+MODEL_TRAINED:                 NO
+MODEL_EVALUATED:               NO
+ACTIVATION_APPROVED:           NO
+PRODUCTION_VALIDATED:          NO
+
+ACTIVE_LABELS:                 ('SHOT_CANDIDATE',)
+SERVE_STATUS:                  DECLARED_INACTIVE
+UNDECLARED_SERVE_SUBTYPES:     HIGH_SERVE (NOT_DECLARED), LOW_SERVE (NOT_DECLARED), FLICK_SERVE (NOT_DECLARED)
+VALIDATION_STATUS:             NOT_VALIDATED
+
+TRAINING_BLOCKERS
+   DATASET_NOT_READY
+   NO_ELIGIBLE_TRAINING_ROWS
+   DOMAIN_MAPPING_NOT_APPROVED
+   INSUFFICIENT_SPLIT_DATA
+   EVALUATION_POLICY_NOT_APPROVED
+
+UPSTREAM BLOCKERS (from the frozen dataset)
+   APPROVED_TAXONOMY: an approved stroke definition for at least one target class
+   APPROVED_MAPPINGS: a domain-approved source-to-target mapping
+   EXACT_FRAME_ALIGNMENT: an annotation frame that maps exactly to a project frame
+   APPROVED_COMPLETENESS_POLICY: an approved feature-completeness requirement
+   VALID_TARGET_LABELS: at least one approved target class
+   AT_LEAST_ONE_ELIGIBLE_ROW: a row that clears all twelve gates
+
+FIT_CALLS:                     0
+TEST_PARTITION_READ:           False
+DATASET_FREEZE_DIGEST:         8ce0503459095a9e
+
+NO ESTIMATOR WAS FIT.
+NO MODEL METRICS WERE FABRICATED.
+NO MODEL ARTIFACT WAS CREATED AS A TRAINED MODEL.
+==========================================================================

@@ -1,0 +1,80 @@
+{
+ "before": {
+  "audit_version": "contact_evaluation_corpus/1",
+  "phase": "before_split_build",
+  "per_log": {
+   "CONTACT_FROZEN_ACCESS_LOG.json": 0,
+   "outputs/contact_ground_truth/frozen_evaluation_access_log.json": 0
+  },
+  "access_count": 0,
+  "logs_agree": true,
+  "budget_unspent": true,
+  "frozen_evaluation_opened_by_this_workflow": false,
+  "frozen_metrics_computed_by_this_workflow": false,
+  "frozen_labels_read_for_threshold_derivation": false,
+  "frozen_evaluation_artefacts_created_by_this_workflow": false,
+  "frozen_evaluation_code_invoked": false,
+  "paths_read_for_provenance": [
+   "CONTACT_DETECTION_MODEL.json",
+   "CONTACT_EVENT_SEGMENTATION_DECISION_LOCK.json",
+   "outputs/contact_detection/keys/packet_key.json",
+   "outputs/contact_detection/measurement/step4_distributions.json",
+   "CONTACT_SPLIT_MANIFEST.json",
+   "CONTACT_EVENT_GROUPS.json",
+   "outputs/shuttle_association/capture/manifest.json",
+   "outputs/shuttle_improvement/shuttle_split_manifest.json",
+   "config/unified_pipeline.yaml"
+  ],
+  "paths_refused_for_selection": [
+   "CONTACT_FROZEN_EVALUATION.json",
+   "CONTACT_FROZEN_METRICS.json",
+   "outputs/contact_promotion/frozen_predicted_events.json"
+  ],
+  "refusal_rule": "eligibility is decided from model artefacts, configuration, decision locks and split definitions. Frozen evaluation OUTPUTS are never consulted, because reading a result to choose a split is the inversion this workflow exists to prevent.",
+  "structural_metadata_read_from_frozen_clips": "clip metadata (resolution, fps, frame count, packet and event counts) for the frozen-eligible clips IS read. That is structural provenance, not a result, and it spends no budget.",
+  "access_count_before": 0,
+  "access_count_after": 0,
+  "budget_unchanged": true
+ },
+ "after": {
+  "audit_version": "contact_evaluation_corpus/1",
+  "phase": "after_split_build",
+  "per_log": {
+   "CONTACT_FROZEN_ACCESS_LOG.json": 0,
+   "outputs/contact_ground_truth/frozen_evaluation_access_log.json": 0
+  },
+  "access_count": 0,
+  "logs_agree": true,
+  "budget_unspent": true,
+  "frozen_evaluation_opened_by_this_workflow": false,
+  "frozen_metrics_computed_by_this_workflow": false,
+  "frozen_labels_read_for_threshold_derivation": false,
+  "frozen_evaluation_artefacts_created_by_this_workflow": false,
+  "frozen_evaluation_code_invoked": false,
+  "paths_read_for_provenance": [
+   "CONTACT_DETECTION_MODEL.json",
+   "CONTACT_EVENT_SEGMENTATION_DECISION_LOCK.json",
+   "outputs/contact_detection/keys/packet_key.json",
+   "outputs/contact_detection/measurement/step4_distributions.json",
+   "CONTACT_SPLIT_MANIFEST.json",
+   "CONTACT_EVENT_GROUPS.json",
+   "outputs/shuttle_association/capture/manifest.json",
+   "outputs/shuttle_improvement/shuttle_split_manifest.json",
+   "config/unified_pipeline.yaml"
+  ],
+  "paths_refused_for_selection": [
+   "CONTACT_FROZEN_EVALUATION.json",
+   "CONTACT_FROZEN_METRICS.json",
+   "outputs/contact_promotion/frozen_predicted_events.json"
+  ],
+  "refusal_rule": "eligibility is decided from model artefacts, configuration, decision locks and split definitions. Frozen evaluation OUTPUTS are never consulted, because reading a result to choose a split is the inversion this workflow exists to prevent.",
+  "structural_metadata_read_from_frozen_clips": "clip metadata (resolution, fps, frame count, packet and event counts) for the frozen-eligible clips IS read. That is structural provenance, not a result, and it spends no budget.",
+  "access_count_before": 0,
+  "access_count_after": 0,
+  "budget_unchanged": true
+ },
+ "access_count_before": 0,
+ "access_count_after": 0,
+ "budget_unchanged": true,
+ "audited_at_local_time": "2026-08-27 14:19:02"
+}

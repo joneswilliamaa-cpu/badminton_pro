@@ -1,0 +1,340 @@
+{
+ "generated_at": "2026-09-11T09:58:58.533927+00:00",
+ "pose_feature_schema_version": "pose_feature_schema/1",
+ "combined_representation_version": "experimental_stroke_pose_representation/1",
+ "production_schema_is_unchanged": {
+  "version": "stroke_feature_schema/1",
+  "count": 19,
+  "names": [
+   "motion.pre_contact_speed",
+   "motion.pre_contact_direction",
+   "motion.pre_observation_count",
+   "motion.post_contact_speed",
+   "motion.post_contact_direction",
+   "motion.post_observation_count",
+   "motion.direction_change",
+   "motion.curvature_pre",
+   "motion.curvature_post",
+   "court_geometry.shuttle_court_x",
+   "court_geometry.shuttle_court_y",
+   "court_geometry.player_court_x",
+   "court_geometry.player_court_y",
+   "court_geometry.distance_to_net",
+   "player_geometry.pose_body_extent_x",
+   "player_geometry.pose_body_extent_y",
+   "player_geometry.pose_coverage",
+   "shuttle_geometry.approach_direction",
+   "shuttle_geometry.departure_direction"
+  ],
+  "count_source": "len(stroke_dataset_service.FEATURE_SCHEMA), read at call time",
+  "unchanged_by_this_phase": true
+ },
+ "why_separate": "stroke_feature_schema/1 is cited by name in the freeze manifest, the split manifest and every dataset artefact. A schema that gains members without gaining a version makes every one of those citations ambiguous after the fact.",
+ "missing_value_semantics": "a feature that was not measured carries None together with its own state. It is never filled with 0, and a row is never admitted because a zero made the vector look complete.",
+ "no_zero_fallback": "An unavailable quantity is reported with its state, never with 0. Zero is a measurement that happens to be small; UNAVAILABLE is the absence of one, and a reader who cannot tell them apart will average them together.",
+ "computability_states": [
+  "COMPUTABLE",
+  "RESTRICTED_BY_POSE_GATE"
+ ],
+ "restricted_families": [
+  "wrist_trajectory",
+  "left_right_identity",
+  "racket_hand_identity",
+  "forehand_backhand_classification",
+  "shuttle_contact_determination",
+  "occlusion_reasoning"
+ ],
+ "gate_authority": "src.components.pose_quality decides which families are reliable at which status. This catalogue reads that decision; it does not take one.",
+ "temporal_source": "Every temporal feature is computed from the PROJECT's analysis frames, which are ordered and timestamped. The keypoint corpus supplies none of them: it is still images with no time.",
+ "no_feature_is_claimed_to_separate_strokes": "Computability is not discriminative power. Nothing here has been measured against a labelled stroke, because no labelled project stroke exists.",
+ "feature_catalogue_size": 19,
+ "computable_count": 13,
+ "restricted_count": 6,
+ "features": [
+  {
+   "feature_name": "pose.torso_inclination_contact",
+   "definition": "Angle between the shoulder-midpoint-to-hip-midpoint vector and image vertical, at the contact frame. Large when the player is leaning or lunging.",
+   "input_keypoints": [
+    "left-shoulder",
+    "right-shoulder",
+    "left-hip",
+    "right-hip"
+   ],
+   "temporal_window": "contact frame only",
+   "missing_data_behavior": "Returns None together with its state. Never 0 - a zero here would read as a measured absence of motion.",
+   "normalization": "an angle in degrees; scale-free already",
+   "validity_condition": "pose status HIGH (this family is restricted at MEDIUM and below)",
+   "pose_gate_family": "torso_posture",
+   "computability": "COMPUTABLE"
+  },
+  {
+   "feature_name": "pose.trunk_rotation_magnitude_contact",
+   "definition": "Unsigned angle between the shoulder axis and the hip axis - how far the upper body is turned relative to the pelvis. MAGNITUDE ONLY: the sign would say which way, and which way requires left/right identity.",
+   "input_keypoints": [
+    "left-shoulder",
+    "right-shoulder",
+    "left-hip",
+    "right-hip"
+   ],
+   "temporal_window": "contact frame only",
+   "missing_data_behavior": "Returns None together with its state. Never 0 - a zero here would read as a measured absence of motion.",
+   "normalization": "an angle in degrees",
+   "validity_condition": "pose status HIGH (this family is restricted at MEDIUM and below)",
+   "pose_gate_family": "torso_posture",
+   "computability": "COMPUTABLE"
+  },
+  {
+   "feature_name": "pose.torso_inclination_delta_pre",
+   "definition": "Change in torso inclination across the pre-contact window - the wind-up.",
+   "input_keypoints": [
+    "left-shoulder",
+    "right-shoulder",
+    "left-hip",
+    "right-hip"
+   ],
+   "temporal_window": "pre-contact window",
+   "missing_data_behavior": "Returns None together with its state. Never 0 - a zero here would read as a measured absence of motion.",
+   "normalization": "degrees per frame",
+   "validity_condition": "pose status HIGH (this family is restricted at MEDIUM and below) on EVERY frame of the window",
+   "pose_gate_family": "torso_posture",
+   "computability": "COMPUTABLE"
+  },
+  {
+   "feature_name": "pose.torso_inclination_delta_post",
+   "definition": "Change in torso inclination across the post-contact window - the follow through, as far as the trunk shows it.",
+   "input_keypoints": [
+    "left-shoulder",
+    "right-shoulder",
+    "left-hip",
+    "right-hip"
+   ],
+   "temporal_window": "post-contact window",
+   "missing_data_behavior": "Returns None together with its state. Never 0 - a zero here would read as a measured absence of motion.",
+   "normalization": "degrees per frame",
+   "validity_condition": "pose status HIGH (this family is restricted at MEDIUM and below) on EVERY frame of the window",
+   "pose_gate_family": "torso_posture",
+   "computability": "COMPUTABLE"
+  },
+  {
+   "feature_name": "pose.body_centre_speed_pre",
+   "definition": "Displacement of the hip midpoint per frame over the pre-contact window.",
+   "input_keypoints": [
+    "left-hip",
+    "right-hip"
+   ],
+   "temporal_window": "pre-contact window",
+   "missing_data_behavior": "Returns None together with its state. Never 0 - a zero here would read as a measured absence of motion.",
+   "normalization": "divided by max(box_width, box_height), the same quantity the PCK uses, per frame",
+   "validity_condition": "pose status HIGH or MEDIUM",
+   "pose_gate_family": "player_movement",
+   "computability": "COMPUTABLE"
+  },
+  {
+   "feature_name": "pose.body_centre_speed_post",
+   "definition": "Displacement of the hip midpoint per frame over the post-contact window.",
+   "input_keypoints": [
+    "left-hip",
+    "right-hip"
+   ],
+   "temporal_window": "post-contact window",
+   "missing_data_behavior": "Returns None together with its state. Never 0 - a zero here would read as a measured absence of motion.",
+   "normalization": "divided by max(box_width, box_height), the same quantity the PCK uses, per frame",
+   "validity_condition": "pose status HIGH or MEDIUM",
+   "pose_gate_family": "player_movement",
+   "computability": "COMPUTABLE"
+  },
+  {
+   "feature_name": "pose.body_centre_acceleration",
+   "definition": "Post-contact speed minus pre-contact speed. Positive when the player is still accelerating through the shot.",
+   "input_keypoints": [
+    "left-hip",
+    "right-hip"
+   ],
+   "temporal_window": "both windows",
+   "missing_data_behavior": "Returns None together with its state. Never 0 - a zero here would read as a measured absence of motion.",
+   "normalization": "divided by max(box_width, box_height), the same quantity the PCK uses, per frame squared",
+   "validity_condition": "both windows must satisfy pose status HIGH or MEDIUM",
+   "pose_gate_family": "player_movement",
+   "computability": "COMPUTABLE"
+  },
+  {
+   "feature_name": "pose.body_centre_vertical_delta",
+   "definition": "Signed vertical displacement of the hip midpoint across the whole window. Image-vertical, not court-vertical; a jump and a camera tilt look alike.",
+   "input_keypoints": [
+    "left-hip",
+    "right-hip"
+   ],
+   "temporal_window": "full window",
+   "missing_data_behavior": "Returns None together with its state. Never 0 - a zero here would read as a measured absence of motion.",
+   "normalization": "divided by max(box_width, box_height), the same quantity the PCK uses",
+   "validity_condition": "pose status HIGH or MEDIUM",
+   "pose_gate_family": "player_movement",
+   "computability": "COMPUTABLE"
+  },
+  {
+   "feature_name": "pose.stance_width_contact",
+   "definition": "Distance between the two ankles at the contact frame.",
+   "input_keypoints": [
+    "left-ankle",
+    "right-ankle"
+   ],
+   "temporal_window": "contact frame only",
+   "missing_data_behavior": "Returns None together with its state. Never 0 - a zero here would read as a measured absence of motion.",
+   "normalization": "divided by max(box_width, box_height), the same quantity the PCK uses",
+   "validity_condition": "pose status HIGH or MEDIUM",
+   "pose_gate_family": "lower_body_geometry",
+   "computability": "COMPUTABLE"
+  },
+  {
+   "feature_name": "pose.knee_flexion_min_contact",
+   "definition": "The smaller of the two knee angles at contact - how deep the deeper knee is bent. Side-agnostic by taking the minimum, so a left/right exchange cannot change the value.",
+   "input_keypoints": [
+    "left-hip",
+    "left-knee",
+    "left-ankle",
+    "right-hip",
+    "right-knee",
+    "right-ankle"
+   ],
+   "temporal_window": "contact frame only",
+   "missing_data_behavior": "Returns None together with its state. Never 0 - a zero here would read as a measured absence of motion.",
+   "normalization": "an angle in degrees",
+   "validity_condition": "pose status HIGH or MEDIUM",
+   "pose_gate_family": "lower_body_geometry",
+   "computability": "COMPUTABLE"
+  },
+  {
+   "feature_name": "pose.vertical_extension_contact",
+   "definition": "Hip midpoint to ankle midpoint along image-vertical: how extended the legs are. Near its maximum in a jump, small in a deep lunge.",
+   "input_keypoints": [
+    "left-hip",
+    "right-hip",
+    "left-ankle",
+    "right-ankle"
+   ],
+   "temporal_window": "contact frame only",
+   "missing_data_behavior": "Returns None together with its state. Never 0 - a zero here would read as a measured absence of motion.",
+   "normalization": "divided by max(box_width, box_height), the same quantity the PCK uses",
+   "validity_condition": "pose status HIGH or MEDIUM",
+   "pose_gate_family": "lower_body_geometry",
+   "computability": "COMPUTABLE"
+  },
+  {
+   "feature_name": "pose.footwork_envelope_area",
+   "definition": "Area of the axis-aligned box enclosing both ankles across the window - how much ground the feet covered.",
+   "input_keypoints": [
+    "left-ankle",
+    "right-ankle"
+   ],
+   "temporal_window": "full window",
+   "missing_data_behavior": "Returns None together with its state. Never 0 - a zero here would read as a measured absence of motion.",
+   "normalization": "divided by max(box_width, box_height) squared",
+   "validity_condition": "pose status HIGH (this family is restricted at MEDIUM and below) on EVERY frame of the window",
+   "pose_gate_family": "footwork_envelope",
+   "computability": "COMPUTABLE"
+  },
+  {
+   "feature_name": "pose.ankle_path_length",
+   "definition": "Summed frame-to-frame movement of both ankles across the window. Separates a player who shuffled from one who stood and swung.",
+   "input_keypoints": [
+    "left-ankle",
+    "right-ankle"
+   ],
+   "temporal_window": "full window",
+   "missing_data_behavior": "Returns None together with its state. Never 0 - a zero here would read as a measured absence of motion.",
+   "normalization": "divided by max(box_width, box_height), the same quantity the PCK uses",
+   "validity_condition": "pose status HIGH (this family is restricted at MEDIUM and below) on EVERY frame of the window",
+   "pose_gate_family": "fine_footwork",
+   "computability": "COMPUTABLE"
+  },
+  {
+   "feature_name": "pose.racket_arm_elbow_angle_contact",
+   "definition": "Elbow angle of the racket-holding arm at contact. WOULD BE the single most informative pose feature for stroke type, and cannot be computed: naming one arm the racket arm requires racket-hand identity.",
+   "input_keypoints": [
+    "shoulder",
+    "elbow",
+    "wrist",
+    "on the racket side"
+   ],
+   "temporal_window": "contact frame only",
+   "missing_data_behavior": "Not computed at all. No fallback arm is chosen - picking the right arm by convention would be wrong for every left-handed player and silently so.",
+   "normalization": "divided by max(box_width, box_height), the same quantity the PCK uses",
+   "validity_condition": "never satisfied at any pose quality",
+   "pose_gate_family": "racket_hand_identity",
+   "computability": "RESTRICTED_BY_POSE_GATE"
+  },
+  {
+   "feature_name": "pose.wrist_speed_pre",
+   "definition": "Wrist displacement per frame before contact - the racket-head proxy.",
+   "input_keypoints": [
+    "left-wrist",
+    "right-wrist"
+   ],
+   "temporal_window": "pre-contact window",
+   "missing_data_behavior": "Not computed at all.",
+   "normalization": "divided by max(box_width, box_height), the same quantity the PCK uses, per frame",
+   "validity_condition": "never satisfied: wrist_trajectory is restricted at every quality level",
+   "pose_gate_family": "wrist_trajectory",
+   "computability": "RESTRICTED_BY_POSE_GATE"
+  },
+  {
+   "feature_name": "pose.wrist_path_curvature",
+   "definition": "Curvature of the wrist path through contact.",
+   "input_keypoints": [
+    "left-wrist",
+    "right-wrist"
+   ],
+   "temporal_window": "full window",
+   "missing_data_behavior": "Not computed at all.",
+   "normalization": "divided by max(box_width, box_height), the same quantity the PCK uses",
+   "validity_condition": "never satisfied: wrist_trajectory is restricted at every quality level",
+   "pose_gate_family": "wrist_trajectory",
+   "computability": "RESTRICTED_BY_POSE_GATE"
+  },
+  {
+   "feature_name": "pose.arm_extension_ratio_contact",
+   "definition": "Shoulder-to-wrist distance over shoulder-to-elbow distance: how straight the hitting arm is. Depends on the wrist, so it inherits the wrist restriction.",
+   "input_keypoints": [
+    "shoulder",
+    "elbow",
+    "wrist"
+   ],
+   "temporal_window": "contact frame only",
+   "missing_data_behavior": "Not computed at all.",
+   "normalization": "ratio; scale-free",
+   "validity_condition": "never satisfied while wrist_trajectory is restricted",
+   "pose_gate_family": "wrist_trajectory",
+   "computability": "RESTRICTED_BY_POSE_GATE"
+  },
+  {
+   "feature_name": "pose.stroke_side",
+   "definition": "Whether the stroke was played on the forehand or backhand side.",
+   "input_keypoints": [
+    "left-shoulder",
+    "right-shoulder",
+    "left-wrist",
+    "right-wrist"
+   ],
+   "temporal_window": "contact frame only",
+   "missing_data_behavior": "Not computed at all.",
+   "normalization": "categorical",
+   "validity_condition": "never satisfied: this is the restricted family itself",
+   "pose_gate_family": "forehand_backhand_classification",
+   "computability": "RESTRICTED_BY_POSE_GATE"
+  },
+  {
+   "feature_name": "pose.contact_frame_refinement",
+   "definition": "Adjusting the contact frame to the pose's moment of peak wrist extension.",
+   "input_keypoints": [
+    "left-wrist",
+    "right-wrist"
+   ],
+   "temporal_window": "full window",
+   "missing_data_behavior": "Not computed at all.",
+   "normalization": "NOT_APPLICABLE",
+   "validity_condition": "never satisfied, and it would also mutate a canonical contact event",
+   "pose_gate_family": "shuttle_contact_determination",
+   "computability": "RESTRICTED_BY_POSE_GATE"
+  }
+ ]
+}

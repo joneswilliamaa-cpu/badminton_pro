@@ -1,0 +1,211 @@
+{
+ "generated_at": "2026-09-13T22:00:33.342062+00:00",
+ "phase": 25,
+ "checklist_version": "training_approval_gates/1",
+ "purpose": "The gates that must ALL pass before stroke-classifier training may be approved. This file records state; it grants nothing.",
+ "gate_count": 17,
+ "passed": 2,
+ "blocked": 15,
+ "all_gates_satisfied": false,
+ "TRAINING_ELIGIBLE": 0,
+ "STROKE_CLASSIFIER_TRAINING_APPROVED": false,
+ "FIT_CALLS": 0,
+ "rule": "If any gate is not PASS, TRAINING_ELIGIBLE stays 0, STROKE_CLASSIFIER_TRAINING_APPROVED stays false and FIT_CALLS stays 0. Gates are not waived by quantity of data, and a BLOCKED gate is a true statement about the world rather than a defect to work around.",
+ "categories": {
+  "ENGINEERING": 4,
+  "DOMAIN": 8,
+  "VERIFICATION": 5
+ },
+ "no_reviewer_invented": "Every DOMAIN gate names the registered badminton domain reviewer role. None is registered, so those gates stay blocked. No person or team was invented.",
+ "gates": [
+  {
+   "gate_id": "G01",
+   "title": "Duplicate-contact ownership policy approved",
+   "category": "ENGINEERING",
+   "status": "BLOCKED",
+   "owner": "UNASSIGNED",
+   "evidence": "ENG-001-DUPLICATE-CONTACT-OWNERSHIP is UNRESOLVED; no ownership rule exists for the 711 contested events",
+   "blocking": true,
+   "satisfied": false
+  },
+  {
+   "gate_id": "G02",
+   "title": "Temporal-resolution policy approved",
+   "category": "ENGINEERING",
+   "status": "BLOCKED",
+   "owner": "UNASSIGNED",
+   "evidence": "The detector emits 1 event where BFMD annotates 2-3 consecutive strokes. No policy reconciles the two resolutions. See RESOLUTION_MISMATCH_ENGINEERING_RECORD.json",
+   "blocking": true,
+   "satisfied": false
+  },
+  {
+   "gate_id": "G03",
+   "title": "BFMD source-label policy approved",
+   "category": "DOMAIN",
+   "status": "BLOCKED",
+   "owner": "registered badminton domain reviewer (NONE REGISTERED)",
+   "evidence": "12 source labels; none carries an approved project mapping",
+   "blocking": true,
+   "satisfied": false
+  },
+  {
+   "gate_id": "G04",
+   "title": "Project taxonomy mappings approved",
+   "category": "DOMAIN",
+   "status": "BLOCKED",
+   "owner": "registered badminton domain reviewer (NONE REGISTERED)",
+   "evidence": "LABEL_MAPPING_APPROVED = BLOCKED; six proposed mappings all NOT_APPROVED, six labels have no proposal",
+   "blocking": true,
+   "satisfied": false
+  },
+  {
+   "gate_id": "G05",
+   "title": "SERVE reviewed",
+   "category": "DOMAIN",
+   "status": "BLOCKED",
+   "owner": "registered badminton domain reviewer (NONE REGISTERED)",
+   "evidence": "SERVE is a level-3 taxonomy label with 833 BFMD annotations but is absent from the seven pending definitions and has no proposed mapping",
+   "blocking": true,
+   "satisfied": false
+  },
+  {
+   "gate_id": "G06",
+   "title": "DEFENCE reviewed and established or explicitly excluded",
+   "category": "DOMAIN",
+   "status": "BLOCKED",
+   "owner": "registered badminton domain reviewer (NONE REGISTERED)",
+   "evidence": "DEFENCE = NOT_ESTABLISHED; block/push/press/net_kill each explicitly refused as sources and none mapped",
+   "blocking": true,
+   "satisfied": false
+  },
+  {
+   "gate_id": "G07",
+   "title": "Contradictory collision handling approved",
+   "category": "ENGINEERING",
+   "status": "BLOCKED",
+   "owner": "UNASSIGNED",
+   "evidence": "662 contradictory groups; all rows held at INELIGIBLE_DUPLICATE pending a decision",
+   "blocking": true,
+   "satisfied": false
+  },
+  {
+   "gate_id": "G08",
+   "title": "Source disagreement reviewed",
+   "category": "DOMAIN",
+   "status": "BLOCKED",
+   "owner": "registered badminton domain reviewer (NONE REGISTERED)",
+   "evidence": "hit_inferred 11,301 vs shot_type timeline 11,749 typed intervals; 10 of 12 labels disagree, net_shot by +204",
+   "blocking": true,
+   "satisfied": false
+  },
+  {
+   "gate_id": "G09",
+   "title": "Leakage checks pass",
+   "category": "VERIFICATION",
+   "status": "BLOCKED",
+   "owner": "UNASSIGNED",
+   "evidence": "leakage_checks_passed = False; failing check is no_feature_record_reused_across_conflicting_labels",
+   "blocking": true,
+   "satisfied": false
+  },
+  {
+   "gate_id": "G10",
+   "title": "One-vector / one-label invariant passes",
+   "category": "VERIFICATION",
+   "status": "BLOCKED",
+   "owner": "UNASSIGNED",
+   "evidence": "662 project events carry one feature vector but 2-3 differing candidate labels",
+   "blocking": true,
+   "satisfied": false
+  },
+  {
+   "gate_id": "G11",
+   "title": "Cross-video isolation passes",
+   "category": "VERIFICATION",
+   "status": "PASS",
+   "owner": "UNASSIGNED",
+   "evidence": "0 annotations matched to a different video; 0 videos in multiple partitions",
+   "blocking": true,
+   "satisfied": true
+  },
+  {
+   "gate_id": "G12",
+   "title": "Duplicate and collision checks pass",
+   "category": "VERIFICATION",
+   "status": "BLOCKED",
+   "owner": "UNASSIGNED",
+   "evidence": "duplicate candidate IDs 0 and output collisions 0 PASS, but 711 one-to-many event collisions remain unresolved",
+   "blocking": true,
+   "satisfied": false
+  },
+  {
+   "gate_id": "G13",
+   "title": "Complete 19-feature schema verified",
+   "category": "VERIFICATION",
+   "status": "PASS",
+   "owner": "UNASSIGNED",
+   "evidence": "stroke_feature_schema/1 width 19; PRODUCTION_SCHEMA_UNCHANGED = PASS",
+   "blocking": true,
+   "satisfied": true
+  },
+  {
+   "gate_id": "G14",
+   "title": "Human / domain review completed",
+   "category": "DOMAIN",
+   "status": "BLOCKED",
+   "owner": "registered badminton domain reviewer (NONE REGISTERED)",
+   "evidence": "0 reviewers registered with role BADMINTON_DOMAIN_REVIEWER or APPROVING_AUTHORITY; 5 human-ground-truth gates BLOCKED; Q1-Q12 all OPEN",
+   "blocking": true,
+   "satisfied": false
+  },
+  {
+   "gate_id": "G15",
+   "title": "Training split policy approved",
+   "category": "ENGINEERING",
+   "status": "BLOCKED",
+   "owner": "UNASSIGNED",
+   "evidence": "A match-level split is PROPOSED and frozen by nothing; no split policy is approved and no partition may be read",
+   "blocking": true,
+   "satisfied": false
+  },
+  {
+   "gate_id": "G16",
+   "title": "Evaluation protocol approved",
+   "category": "DOMAIN",
+   "status": "BLOCKED",
+   "owner": "registered badminton domain reviewer (NONE REGISTERED)",
+   "evidence": "EVALUATION_POLICY_APPROVED = BLOCKED; 20 thresholds unset",
+   "blocking": true,
+   "satisfied": false
+  },
+  {
+   "gate_id": "G17",
+   "title": "Training authorization explicitly recorded",
+   "category": "DOMAIN",
+   "status": "BLOCKED",
+   "owner": "registered badminton domain reviewer (NONE REGISTERED)",
+   "evidence": "GOVERNANCE_PERMITS_TRAINING = BLOCKED; training_permitted = False",
+   "blocking": true,
+   "satisfied": false
+  }
+ ],
+ "dry_run": {
+  "what_was_called": "stroke_model_training_service.training_gate()",
+  "what_was_NOT_called": [
+   "train_all",
+   "_fit_estimator",
+   "model.fit",
+   "select",
+   "evaluate_test"
+  ],
+  "training_permitted": false,
+  "first_blocker": "DATASET_NOT_READY",
+  "fit_calls_before": 0,
+  "fit_calls_after": 0,
+  "fit_calls_unchanged": true,
+  "test_reads_before": 0,
+  "test_reads_after": 0,
+  "test_reads_unchanged": true,
+  "proof": "The only site that fits an estimator is _fit_estimator, which increments the counter and refuses unless gate['training_permitted'] is true. The counter is 0 before and after this phase, and training_permitted is False."
+ }
+}

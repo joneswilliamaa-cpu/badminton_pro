@@ -1,0 +1,25 @@
+{
+ "service_version": "bfmd_freeze_audit/1",
+ "duplicate_event_frames": 0,
+ "events_clean": true,
+ "per_match_events": [
+  {
+   "match_id": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+   "events": 42,
+   "distinct_peak_frames": 42,
+   "frames_with_more_than_one_event": 0,
+   "worst_multiplicity": 1
+  }
+ ],
+ "duplicate_shot_ids": 0,
+ "duplicate_source_fingerprints": 0,
+ "duplicate_provenance_fingerprints": 0,
+ "duplicate_match_hit_frames": 0,
+ "reused_project_event_ids": 9,
+ "reused_event_note": "A project event may legitimately be the nearest to two BFMD hits a few frames apart. It is reported, not treated as corruption.",
+ "colliding_output_files": [],
+ "per_rally_output_files": 11,
+ "session_collision_fixed": true,
+ "clean": true,
+ "generated_at": "2026-09-12T01:49:26.609316+00:00"
+}

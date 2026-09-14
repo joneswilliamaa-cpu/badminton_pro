@@ -1,0 +1,172 @@
+{
+ "generated_at": "2026-09-11T15:09:44.189926+00:00",
+ "phase": 16,
+ "bridge_schema_version": "bfmd_project_bridge/1",
+ "states": [
+  "COMPATIBLE",
+  "PARTIAL",
+  "UNAVAILABLE",
+  "REQUIRES_PROJECT_MEASUREMENT",
+  "REJECTED"
+ ],
+ "required_context": {
+  "service_version": "bfmd_bridge_service/1",
+  "bridge_schema_version": "bfmd_project_bridge/1",
+  "states": [
+   "COMPATIBLE",
+   "PARTIAL",
+   "UNAVAILABLE",
+   "REQUIRES_PROJECT_MEASUREMENT",
+   "REJECTED"
+  ],
+  "layers": [
+   {
+    "context_layer": "match_identity",
+    "state": "COMPATIBLE",
+    "what_bfmd_supplies": "BFMD publishes a stable match name on every file and record.",
+    "what_would_unblock_it": null
+   },
+   {
+    "context_layer": "hit_frame",
+    "state": "COMPATIBLE",
+    "what_bfmd_supplies": "0-based decode order over the same broadcast file the pose and shuttle layers use, so a frame number means one thing across every layer.",
+    "what_would_unblock_it": null
+   },
+   {
+    "context_layer": "temporal_context",
+    "state": "COMPATIBLE",
+    "what_bfmd_supplies": "Frames either side of a hit exist within the rally interval, and the project's own window (0.2667 s each side, read from its analysis records) fits inside it.",
+    "what_would_unblock_it": null
+   },
+   {
+    "context_layer": "shuttle_observations",
+    "state": "COMPATIBLE",
+    "what_bfmd_supplies": "TrackNet boxes in percent coordinates convert to pixels losslessly and enter as observations, exactly as the project's own shuttle detector output does.",
+    "what_would_unblock_it": null
+   },
+   {
+    "context_layer": "pose_observations",
+    "state": "PARTIAL",
+    "what_bfmd_supplies": "Seventeen joints per person exist, but the joint ORDER is declared nowhere in the data and the persons carry no identity, so pose can be used as a body box and not as named joints.",
+    "what_would_unblock_it": "BFMD would have to declare its keypoint order, or it must be established by evidence outside the README."
+   },
+   {
+    "context_layer": "player_identity",
+    "state": "UNAVAILABLE",
+    "what_bfmd_supplies": "BFMD names a human and a court side; the project attributes a TRACK inside one video. No local video corresponds to any BFMD match, so there is no track to map onto.",
+    "what_would_unblock_it": "Decode the BFMD video through this pipeline to produce tracks."
+   },
+   {
+    "context_layer": "racket_observations",
+    "state": "UNAVAILABLE",
+    "what_bfmd_supplies": "BFMD HAS NO RACKET LAYER. Not a sparse one - none at all.",
+    "what_would_unblock_it": "Run the project's racket detector over the BFMD video."
+   },
+   {
+    "context_layer": "court_homography",
+    "state": "REQUIRES_PROJECT_MEASUREMENT",
+    "what_bfmd_supplies": "BFMD publishes court CORNERS in pixels; the project's metric features need a validated homography, which its calibration produces from the video.",
+    "what_would_unblock_it": "Run the project's calibration over the BFMD video."
+   },
+   {
+    "context_layer": "contact_event_status",
+    "state": "REQUIRES_PROJECT_MEASUREMENT",
+    "what_bfmd_supplies": "A project contact event carries a status its detector assigned. BFMD publishes hit moments as fact, with no grading and no racket geometry for a grading to read.",
+    "what_would_unblock_it": "Run the project's contact detection over the BFMD video."
+   },
+   {
+    "context_layer": "provenance",
+    "state": "COMPATIBLE",
+    "what_bfmd_supplies": "Dataset, commit, file, record index, match, set, rally and frame are all present, and a deterministic fingerprint is already built from them.",
+    "what_would_unblock_it": null
+   }
+  ],
+  "state_counts": {
+   "COMPATIBLE": 5,
+   "PARTIAL": 1,
+   "UNAVAILABLE": 2,
+   "REQUIRES_PROJECT_MEASUREMENT": 2
+  },
+  "overall_state": "PARTIAL",
+  "overall_reason": "Four layers are compatible today, one is partial, two are unavailable and two require a project measurement. A shot needs all of them, so the overall state is the weakest link and not an average.",
+  "a_bfmd_annotation_is_not_a_contact_event": "Nothing in this module assigns a project contact status to a BFMD record. The feature layer's own refusal - CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE - is the measured evidence, not an assertion made here.",
+  "everything_unavailable_needs_the_video": "Player identity, rackets, homography and contact status all resolve the same way: decode the BFMD video through this pipeline. That is one task, not four, and it is the whole of the engineering gap."
+ },
+ "source_event_example": {
+  "bridge_schema_version": "bfmd_project_bridge/1",
+  "record_type": "BFMD_SOURCE_EVENT",
+  "is_a_project_contact_event": false,
+  "source_dataset": "BFMD",
+  "dataset_version": "c7c7e8e4c815085dda42746f16e07f1172503312",
+  "source_file": "annotations/hit_inferred/KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F.json",
+  "source_record_id": 0,
+  "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+  "set_id": 1,
+  "bfmd_rally_grouping_key": "g1:r0",
+  "hit_frame": 16201,
+  "source_label": "serve",
+  "source_player_name": "Chou Tien Chen",
+  "source_side": "top",
+  "record_fingerprint": "a9d66a3c33581adb",
+  "mapping_status": "NOT_AUTHORISED",
+  "approved_target_label": null,
+  "ground_truth_label": null
+ },
+ "candidate_schema": {
+  "service_version": "bfmd_bridge_service/1",
+  "schema_version": "bfmd_training_candidate/1",
+  "required_fields": [
+   "dataset",
+   "dataset_version",
+   "source_file",
+   "source_record_id",
+   "match_id",
+   "rally_grouping_key",
+   "shot_id",
+   "hit_frame",
+   "source_label",
+   "mapping_status",
+   "approved_target_label",
+   "ground_truth_label",
+   "feature_schema_version",
+   "pose_feature_schema_version",
+   "record_fingerprint"
+  ],
+  "field_meaning": {
+   "dataset": "always the literal BFMD",
+   "dataset_version": "the source commit; BFMD publishes no tag",
+   "source_file": "path relative to the package root",
+   "source_record_id": "index within that file's hits array",
+   "match_id": "the BFMD match name",
+   "rally_grouping_key": "(set_id, rally_index) - BFMD's rally numbering restarts each game, so the pair is the identity",
+   "shot_id": "DERIVED here; BFMD publishes no shot identifier",
+   "hit_frame": "0-based decode order",
+   "source_label": "BFMD's word, verbatim, never rewritten",
+   "mapping_status": "one of NOT_AUTHORISED / an approved state; today always NOT_AUTHORISED",
+   "approved_target_label": "null until governance authorises a mapping",
+   "ground_truth_label": "null. Project ground truth comes from a registered reviewer looking at PROJECT footage, which this is not",
+   "feature_schema_version": "stroke_feature_schema/1",
+   "pose_feature_schema_version": "pose_feature_schema/1",
+   "record_fingerprint": "deterministic over source coordinates only"
+  },
+  "populated_rows": 0,
+  "populated_rows_note": "The schema is a design. No row is written as an approved candidate, because no gate currently permits one.",
+  "four_states_never_collapsed": "source annotation -> domain mapping -> approved target label -> project ground truth. Each arrow is a decision somebody has to make, and none of them is made by this module."
+ },
+ "candidate_states": [
+  "CANDIDATE",
+  "BLOCKED",
+  "UNAVAILABLE",
+  "REQUIRES_REVIEW"
+ ],
+ "ground_truth_separation": {
+  "service_version": "bfmd_bridge_service/1",
+  "project_ground_truth_records": 0,
+  "project_ground_truth_state": "EMPTY",
+  "bfmd_contributed": 0,
+  "separation": "Four states, three arrows, and each arrow is a decision a person makes:\n  SOURCE ANNOTATION   what BFMD's annotators wrote about BFMD's footage\n  DOMAIN MAPPING      a reviewer's ruling that a BFMD word means a project class\n  APPROVED TARGET     the project class that ruling assigns\n  PROJECT GROUND TRUTH  what a registered reviewer recorded about PROJECT footage\nThe last is not downstream of the first three. It is about different footage, and no quantity of external annotation produces one row of it.",
+  "bfmd_is_a_source_annotation": true,
+  "bfmd_is_project_ground_truth": false,
+  "why": "Project ground truth is a statement about footage this project analysed, made by a reviewer this project registered. BFMD is neither. Importing it would not be a shortcut to ground truth; it would be a different claim wearing the same field name."
+ }
+}

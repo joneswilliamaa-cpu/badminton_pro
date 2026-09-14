@@ -1,0 +1,232 @@
+# Player detection + tracking configuration.
+#
+# Values marked TUNED were changed from the library default after measuring on badminton
+# footage; the measurement is named. Values marked DEFAULT are the standard ByteTrack /
+# SORT settings, kept because nothing measured justified moving them yet. Nothing here
+# is an invented "production" number.
+
+detector:
+  # existing checkpoint, NOT retrained - see report section 2 for why detection was
+  # measured first and found not to be the bottleneck
+  weights: runs/person_medium_768/checkpoint_best_total.pth
+  resolution: 768
+  num_queries: 30
+  # DEFAULT 0.50 in pipeline.py. Lowered so ByteTrack's second stage has low-confidence
+  # boxes to recover tracks from; anything below this is never seen by the tracker.
+  min_confidence: 0.10          # TUNED: feeds stage 2, not track creation
+  max_detections: 40
+
+tracker:
+  # ByteTrack default is 0.6/0.1. Raised the high gate because badminton broadcast has
+  # a dense crowd behind the court: crowd boxes cluster at 0.3-0.5, players sit above
+  # 0.7 on this footage, so 0.60 keeps crowd out of track creation.
+  high_confidence_threshold: 0.60      # DEFAULT (ByteTrack 0.6)
+  low_confidence_threshold: 0.10       # TUNED: matches detector.min_confidence
+  # New IDs are gated harder than association. A track may be ASSOCIATED at 0.60 but
+  # only CREATED at 0.70, so a marginal box extends an existing player rather than
+  # inventing a new one.
+  new_track_confidence_threshold: 0.70 # TUNED: ID-switch reduction
+  match_iou_threshold: 0.20            # TUNED: loosened from 0.3, court term disambiguates
+  low_match_iou_threshold: 0.15        # TUNED: stage 2 is recovery, gate is looser
+  # 30 fps * 1.0 s. A badminton rally occlusion at the net lasts well under a second;
+  # beyond this the track is more likely gone than occluded.
+  max_lost_frames: 30                  # TUNED: 1.0 s at 30 fps
+  min_confirmed_frames: 3              # DEFAULT
+  use_court_coordinates: true
+
+court:
+  checkpoint: outputs/court_full/production_all_clips/model/best.pt
+  # Court is trusted only when its own fit residual says it should be. 0.50 m is the
+  # gate validated in court_train_full.py: correct courts measure 4-6 cm, wrong courts
+  # metres, so anywhere in between separates. Same constant, kept in one place.
+  max_fit_residual_m: 0.50
+  keypoint_confidence_floor: 0.15
+  # Re-running the court model every frame is what makes court coords pan-invariant.
+  # Set >1 only if latency forces it; interpolation between fixes is NOT implemented.
+  every_n_frames: 1
+
+court_association:
+  enabled: true
+  # Weight on the court term in the fused cost. 0.5 gives court and IoU equal say;
+  # measured sweep in evaluation/tracking_report.json.
+  weight: 0.5
+  # Two detections of the SAME player one frame apart are < 0.5 m apart on the ground
+  # even during a lunge. 2.0 m allows a fast recovery after a multi-frame miss while
+  # still separating two players who are metres apart across the net.
+  max_distance_m: 2.0
+
+player_filter:
+  # Court margin: a lunging player's foot lands outside the sideline, and a jumping
+  # player's box-bottom projects past the baseline. 1.5 m absorbs both.
+  court_margin_m: 1.5
+  ema_alpha: 0.10                # ~10-frame time constant at 30 fps
+  promote_threshold: 0.60        # hysteresis: hard to become a player
+  demote_threshold: 0.30         # hysteresis: harder to stop being one
+  expected_players:
+    singles: 2
+    doubles: 4
+
+id_switch_heuristic:
+  # Detects the SIGNATURE of an ID switch without ground truth. Reported as POSSIBLE.
+  # Corrected after the Video 2 event audit; see ID_SWITCH_REGRESSION_FIX_REPORT.md.
+  window_frames: 45
+  iou_threshold: 0.30
+  court_distance_m: 1.5
+  # The court position stored at removal ages. Comparing a 44-frame-old position (0.73 s
+  # at 60 fps) against a current one with a fixed 1.5 m bound compared two different
+  # instants: 4 of the 7 Video 2 flags fired this way, on pairs 240-273 px apart in the
+  # image. The bound now grows with the gap at a plausible player speed.
+  scale_court_with_gap: true
+  max_player_speed_mps: 6.0        # sprinting badminton player, generous upper bound
+  # Once the reachable radius exceeds this the criterion cannot discriminate between the
+  # four players on court and is dropped entirely. Set from the measured distribution of
+  # pairwise DISTINCT-player court distances on Video 2: p05 = 1.55 m, p25 = 2.45 m.
+  court_criterion_max_useful_m: 2.45
+
+output:
+  draw_court: true
+  draw_court_position: true
+  draw_non_players: true         # drawn dimmed, so filtering is auditable on the render
+
+shot_boundary:
+  # Bhattacharyya distance on 8x8x8 BGR histograms of a 160x90 downscale.
+  # NOT a library default: swept on the actual test clip (see report section 6).
+  # The distribution is bimodal - ordinary motion below 0.15, real cuts above 0.45 -
+  # so any value inside that gap gives the same answer. 0.45 sits at the low edge of
+  # the gap, biasing toward calling a boundary, because a missed cut lets recovery run
+  # across a camera change and a spurious cut only costs some track continuity.
+  histogram_distance_threshold: 0.45
+  # Suppresses the double-trigger on dissolves and graphic wipes, which otherwise fire
+  # on consecutive frames and shred every track twice.
+  min_shot_frames: 8
+  # Dissolves/graphic wipes never spike above the hard-cut threshold. On the test clip
+  # every one produced a RUN of 4 consecutive frames at 0.27-0.40 (verified by eye:
+  # HSBC BWF World Tour wipe cards at frames 498-501, 720-723, 1183-1186, 1320-1323).
+  # A single-spike rule misses all of them, and a missed dissolve lets recovery run
+  # across a genuine change of shot.
+  dissolve_distance_threshold: 0.20
+  dissolve_min_run_frames: 3
+
+detection_recovery:
+  enabled: true
+  # Lower bound on detector confidence a candidate must clear to be considered at all.
+  # Below this RF-DETR output is dominated by texture noise; measured in
+  # analysis/confidence_analysis.json.
+  min_candidate_confidence: 0.10
+  # A recovered candidate must NOT reach the high threshold - if it did, stage 1 would
+  # already have taken it. This is the upper edge of the recovery band.
+  max_candidate_confidence: 0.60
+  # --- gates. All must pass. ---
+  # IoU against the Kalman-predicted box.
+  min_iou_with_prediction: 0.15
+  # Centre distance from prediction, as a multiple of the predicted box height. Scale
+  # relative rather than absolute pixels, because a far-court player is half the size
+  # of a near-court one at the same real displacement.
+  max_center_distance_h: 1.20
+  # Box geometry must stay plausible for the same human across a few frames.
+  max_height_ratio: 1.60
+  min_height_ratio: 0.62
+  max_aspect_ratio_change: 1.80
+  # Court-plane distance when the homography validates. Disabled automatically when it
+  # does not - court absence must not block recovery.
+  max_court_distance_m: 2.5
+  # Recovery is refused after this many frames without real detector evidence.
+  #
+  # ROOT CAUSE OF THE VIDEO 2 ID-SWITCH REGRESSION. This was 12 while the tracker keeps
+  # a LOST track alive for max_lost_frames: 30. Frames 13-30 were therefore a dead zone:
+  # the tracker still held the track, but recovery refused to rescue it, so it coasted
+  # on pure Kalman until removal and a NEW id was born on the same player. All five
+  # replaced tracks on Video 2 (2, 3, 8, 16, 19) were killed this way - 98 staleness
+  # rejections across 10 tracks at a median of 23 frames.
+  #
+  # The two numbers express ONE policy - how long may we still claim this is the same
+  # player - so they must agree. `null` binds it to tracker.max_lost_frames; an explicit
+  # integer overrides. The other gates (IoU, geometry, court) still constrain every
+  # candidate, so this is not a loosening of evidence standards.
+  max_frames_since_real_detection: null
+
+  # STEP 4 - ambiguity rejection. When a candidate fits two tracks almost equally well,
+  # picking the better one is a coin flip, and a coin flip is how an ID switch happens.
+  # Rejecting outright preserves normal tracker behaviour and an honest `predicted` row.
+  # Margin threshold is set from the measured score-margin distribution of accepted
+  # recoveries, not guessed; see the report.
+  # IMPLEMENTED, TESTED, AND OFF BY DEFAULT - on measured evidence, not preference.
+  # The Video 2 event audit found ZERO switches caused by ambiguous association: all
+  # three recovery-introduced episodes were staleness deaths. Enabling it costs
+  # evidenced availability on both clips and prevents nothing that was measured:
+  #     video 1   0.8722 -> 0.8582   (-1.4 pp)
+  #     video 2   0.6926 -> 0.6710   (-2.2 pp)
+  # Turn it on if a future audit finds a genuine ambiguity-caused switch; the mechanism
+  # and its tests are in place for exactly that.
+  ambiguity_rejection: false
+  # SET FROM DATA, not guessed. Score margins over 297 accepted recoveries on Video 1:
+  # min 0.011, p1 0.047, p5 0.133, median 0.529. Genuine recoveries win by a wide
+  # margin, so the tie band is narrow. 0.02 sits BELOW the 1st percentile and rejects
+  # 0.7% of proposals - only true coin flips. The first guess of 0.05 sat ABOVE p1 and
+  # cost 1.4 pp of evidenced availability on Video 1 while preventing zero measured
+  # switches, which is the wrong trade.
+  min_score_margin: 0.02
+  # Recovery never crosses a shot boundary.
+  block_across_cuts: true
+  # Recovery may only extend an EXISTING confirmed player track, never create one and
+  # never promote a track the player filter classifies as a non-player.
+  confirmed_tracks_only: true
+
+identity_continuity:
+  # CPU-only analysis layer. It observes, scores and labels; it NEVER merges track ids.
+  # Analysing is a separate decision from stitching, and stitching should not be
+  # attempted until these numbers say the classification can be trusted.
+  enabled: true
+
+  # Candidate search window. Twice the tracker's lost-track lifetime: a continuation
+  # further apart than that has no tracker state left to argue from.
+  max_continuation_gap_frames: 60
+
+  # Score shape constants. Each is a decay length, not a cut-off, so a component
+  # degrades smoothly rather than switching on and off at an arbitrary line.
+  position_tau_h: 1.0        # prediction error of one player-height scores e^-1
+  scale_tau_log: 0.35        # a 1.42x height change scores e^-1
+  court_tau_m: 2.0           # 2 m of ground displacement scores e^-1
+
+  # Component weights. Position and temporal continuity dominate because they are the
+  # only two always available; court and motion are absent whenever the homography is
+  # rejected, and a scheme that leaned on them would degrade exactly when the court
+  # model does.
+  weights:
+    temporal_score: 1.0
+    position_score: 2.0
+    motion_score: 0.5
+    scale_score: 1.0
+    court_score: 1.0
+
+  # A live track moving more than this many of its own heights in ONE frame has not
+  # moved - it has been reassigned. This is the TRUE_ID_SWITCH signature.
+  teleport_distance_h: 2.5
+
+  frame_edge_margin_frac: 0.03
+  tail_window: 10
+
+  thresholds:
+    # CALIBRATED from the 14 candidate pairs measured across both clips
+    # (--calibrate output, events/*_calibration_pairs.json). Sorted scores were:
+    #   0.796 | 0.555 0.470 0.382 0.359 0.346 0.343 0.317 0.316 0.302 0.220 0.213
+    #         | 0.201 0.120
+    # and the corresponding prediction distances were bimodal with a wide empty band:
+    #   20 px, 102 px, 156 px, then nothing until 344 px and up to 1154 px.
+    #
+    # The largest gap in the score distribution is 0.555 -> 0.796. 0.65 sits inside it,
+    # so the fragmentation class is separated from everything else by the widest margin
+    # the data actually offers rather than by a round number.
+    fragmentation_min_score: 0.65
+    # Below this a pair is not a continuation at all: every pair at or under 0.50 had a
+    # prediction error of 156 px or more, i.e. the new track appeared at least one and a
+    # half player-widths from where the tracker said the old one should be.
+    different_player_max_score: 0.50
+    # Between the two the verdict is AMBIGUOUS, which is a real answer, not a failure.
+    #
+    # Competing-candidate margins observed: 0.019 (two weak candidates for track 21) and
+    # 0.435 (a strong and a weak candidate for track 16). 0.10 sits in that gap.
+    min_score_margin: 0.10
+    exit_reentry_min_gap_frames: 20
+    switch_window_frames: 5
+    switch_landing_distance_h: 1.5

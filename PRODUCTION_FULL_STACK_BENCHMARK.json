@@ -1,0 +1,192 @@
+{
+  "accuracy": "NOT_MEASURED",
+  "frames": 6000,
+  "downstream_stack_per_frame": {
+    "samples": 6000,
+    "p50_ms": 0.1748,
+    "p95_ms": 0.2549,
+    "p99_ms": 0.3159,
+    "mean_ms": 0.19172,
+    "max_ms": 56.3888,
+    "max_note": "the maximum is a single frame and is typically a garbage collection pause or a first-call import, not a property of the layers. Quote p50/p95/p99."
+  },
+  "downstream_finalize_ms_per_match": 0.6538,
+  "downstream_device": "CPU - these layers load no model and read no pixel",
+  "perception": {
+    "state": "MEASURED_ON_REAL_FOOTAGE",
+    "ms_per_frame_by_stage": {
+      "assemble_validate": {
+        "video2_edwin": 33.8509,
+        "video1_kff": 24.9146,
+        "video4_allindia": 26.0291,
+        "video21_amateur": 19.2792
+      },
+      "contact_detection": {
+        "video2_edwin": 0.0981,
+        "video1_kff": 0.0701,
+        "video4_allindia": 0.1023,
+        "video21_amateur": 0.0597
+      },
+      "contact_event_attribution": {
+        "video2_edwin": 0.0086,
+        "video1_kff": 0.0081,
+        "video4_allindia": 0.008,
+        "video21_amateur": 0.0085
+      },
+      "contact_event_segmentation": {
+        "video2_edwin": 0.0159,
+        "video1_kff": 0.0132,
+        "video4_allindia": 0.0144,
+        "video21_amateur": 0.0138
+      },
+      "continuity_observe": {
+        "video2_edwin": 0.0439,
+        "video1_kff": 0.0394,
+        "video4_allindia": 0.0347,
+        "video21_amateur": 0.0343
+      },
+      "court_inference": {
+        "video2_edwin": 17.6089,
+        "video1_kff": 45.7662,
+        "video4_allindia": 18.1326,
+        "video21_amateur": 32.6997
+      },
+      "end_to_end_frame": {
+        "video2_edwin": 312.2828,
+        "video1_kff": 334.3105,
+        "video4_allindia": 307.6957,
+        "video21_amateur": 317.1006
+      },
+      "identity": {
+        "video2_edwin": 0.0878,
+        "video1_kff": 0.0758,
+        "video4_allindia": 0.0741,
+        "video21_amateur": 0.0619
+      },
+      "match_analytics": {
+        "video2_edwin": 0.0301,
+        "video1_kff": 0.029,
+        "video4_allindia": 0.0264,
+        "video21_amateur": 0.0289
+      },
+      "person_inference": {
+        "video2_edwin": 14.4154,
+        "video1_kff": 15.0286,
+        "video4_allindia": 15.1044,
+        "video21_amateur": 14.9404
+      },
+      "player_filter": {
+        "video2_edwin": 0.0107,
+        "video1_kff": 0.0044,
+        "video4_allindia": 0.009,
+        "video21_amateur": 0.0042
+      },
+      "player_performance_analytics": {
+        "video2_edwin": 0.0835,
+        "video1_kff": 0.0447,
+        "video4_allindia": 0.0627,
+        "video21_amateur": 0.041
+      },
+      "player_racket_attribution": {
+        "video2_edwin": 0.0974,
+        "video1_kff": 0.0667,
+        "video4_allindia": 0.0497,
+        "video21_amateur": 0.0248
+      },
+      "pose": {
+        "video2_edwin": 32.1591,
+        "video1_kff": 23.4759,
+        "video4_allindia": 24.519,
+        "video21_amateur": 17.8988
+      },
+      "pose_quality_gate": {
+        "video2_edwin": 0.5479,
+        "video1_kff": 0.3552,
+        "video4_allindia": 0.3982,
+        "video21_amateur": 0.2716
+      },
+      "preprocess_court": {
+        "video2_edwin": 9.0259,
+        "video1_kff": 9.6066,
+        "video4_allindia": 9.5444,
+        "video21_amateur": 10.2115
+      },
+      "preprocess_detect": {
+        "video2_edwin": 1.0759,
+        "video1_kff": 1.7518,
+        "video4_allindia": 1.12,
+        "video21_amateur": 1.7475
+      },
+      "racket_inference": {
+        "video2_edwin": 31.3059,
+        "video1_kff": 31.3345,
+        "video4_allindia": 31.4562,
+        "video21_amateur": 31.2979
+      },
+      "shot_boundary": {
+        "video2_edwin": 0.7973,
+        "video1_kff": 1.4472,
+        "video4_allindia": 0.7644,
+        "video21_amateur": 1.5377
+      },
+      "shuttle_inference": {
+        "video2_edwin": 203.0595,
+        "video1_kff": 203.611,
+        "video4_allindia": 204.4414,
+        "video21_amateur": 204.4737
+      },
+      "shuttle_temporal_filter": {
+        "video2_edwin": 0.007,
+        "video1_kff": 0.0072,
+        "video4_allindia": 0.0081,
+        "video21_amateur": 0.0069
+      },
+      "tracker_update": {
+        "video2_edwin": 0.5284,
+        "video1_kff": 0.3602,
+        "video4_allindia": 0.4525,
+        "video21_amateur": 0.3465
+      }
+    },
+    "fps_end_to_end_by_clip": {
+      "video2_edwin": 3.186,
+      "video1_kff": 2.961,
+      "video4_allindia": 3.233,
+      "video21_amateur": 3.119
+    },
+    "peak_vram_mb_by_clip": {
+      "video2_edwin": 2116.4,
+      "video1_kff": 2116.4,
+      "video4_allindia": 2116.4,
+      "video21_amateur": 2116.4
+    },
+    "percentiles": "NOT_MEASURED",
+    "percentiles_reason": "the pipeline records a mean per stage per run, not a per-frame series, so a p95 here would be invented rather than measured."
+  },
+  "resources": {
+    "rss_start_mb": 623.87,
+    "rss_end_mb": 684.64,
+    "rss_delta_mb": 60.77,
+    "rss_baseline_note": "the baseline is taken after the synthetic frames are built AND after the VRAM probe has imported torch, so the delta is the stack's working set rather than the fixture's or the CUDA runtime's. The authoritative bounded-memory evidence is the soak's cap-exhaustion measurement, not this delta: RSS on a warm allocator understates growth, because freed arenas are reused without returning to the OS.",
+    "cpu_percent_before": 58.4,
+    "cpu_percent_during": 86.4,
+    "vram_before": {
+      "available": true,
+      "total_mb": 12287.5,
+      "free_mb": 11243.0,
+      "used_mb": 1044.5
+    },
+    "vram_after": {
+      "available": true,
+      "total_mb": 12287.5,
+      "free_mb": 11243.0,
+      "used_mb": 1044.5
+    },
+    "vram_delta_mb": 0.0
+  },
+  "player_records": 2,
+  "match_present": true,
+  "sum_rule": "the downstream figure and the perception figures are NOT added. They are measured on different inputs - synthetic frames and real footage - and a sum would be a number that was never observed.",
+  "real_time_claim": "NONE",
+  "real_time_reason": "measured end-to-end on real footage is about 3.0-3.2 frames per second against 30 and 60 fps sources, roughly a tenth of real time. The downstream layers are not what makes it slow, and speeding them up would not change it."
+}

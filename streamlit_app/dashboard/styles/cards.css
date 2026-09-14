@@ -1,0 +1,201 @@
+/*
+ * Cards. One shape, three densities.
+ *
+ * The value and its status share a card and are laid out so neither can be read without
+ * the other: a large number with no qualifier beside it reads as a fact somebody checked.
+ */
+.bd-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 16px 18px;
+  height: 100%;
+}
+.bd-card.pad-lg { padding: 20px 22px; }
+
+/* ---------------------------------------------------------------- metric card */
+.bd-metric .k {
+  display: flex; align-items: center; gap: 6px;
+  font-size: .74rem; font-weight: 650; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--ink-3);
+}
+.bd-metric .v {
+  font-size: 1.9rem; font-weight: 760; line-height: 1.15;
+  margin: 8px 0 6px; color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+/* An absent measurement is smaller and grey. It is not a number and must not read
+   as one — and it is never rendered as 0. */
+.bd-metric .v.na { font-size: 1.02rem; font-weight: 600; color: var(--ink-3); }
+.bd-metric .c { color: var(--ink-3); font-size: .78rem; }
+
+/* ---------------------------------------------------------------- quality badge */
+.bd-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  border-radius: 999px; padding: 3px 9px;
+  font-size: .72rem; font-weight: 650; white-space: nowrap;
+}
+.bd-badge.ok    { background: var(--brand-soft); color: #14532d; }
+.bd-badge.diag  { background: var(--warn-soft);  color: #7c2d12; }
+.bd-badge.none  { background: var(--mute-soft);  color: var(--ink-2); }
+.bd-badge.info  { background: var(--accent-soft); color: #1e3a8a; }
+
+/* ---------------------------------------------------------------- player card */
+.bd-player { display: flex; flex-direction: column; gap: 2px; }
+.bd-player .top { display: flex; align-items: center; gap: 12px; }
+.bd-player .avatar {
+  width: 44px; height: 44px; border-radius: 12px;
+  display: grid; place-items: center; font-size: 1.35rem;
+  background: var(--surface-2); border: 1px solid var(--line);
+}
+.bd-player .who { font-size: 1.02rem; font-weight: 700; color: var(--ink); }
+.bd-player .desc { font-size: .8rem; color: var(--ink-2); }
+.bd-player .primary {
+  margin: 14px 0 2px; font-size: 2.05rem; font-weight: 780;
+  color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.1;
+}
+.bd-player .primary.na { font-size: 1.05rem; font-weight: 600; color: var(--ink-3); }
+.bd-player .primary-k {
+  font-size: .74rem; font-weight: 650; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--ink-3);
+}
+.bd-player > .bd-badge { align-self: flex-start; }
+.bd-player .rule { border-top: 1px solid var(--line); margin: 14px 0 12px; }
+.bd-player .sec { display: flex; justify-content: space-between; align-items: baseline;
+                  padding: 5px 0; }
+.bd-player .sec .lbl { font-size: .82rem; color: var(--ink-2); }
+.bd-player .sec .val { font-size: .95rem; font-weight: 680; color: var(--ink);
+                       font-variant-numeric: tabular-nums; }
+.bd-player .sec .val.na { font-size: .82rem; font-weight: 500; color: var(--ink-3); }
+
+/* ---------------------------------------------------------------- insight card */
+.bd-insight {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+  border: 1px solid var(--accent-soft);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px 22px;
+}
+.bd-insight .hdr {
+  display: flex; align-items: center; gap: 8px;
+  font-weight: 720; color: var(--ink); font-size: 1.02rem; margin-bottom: 2px;
+}
+.bd-insight .kicker {
+  font-size: .72rem; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--accent); margin: 12px 0 8px;
+}
+.bd-insight p { color: var(--ink); font-size: .95rem; line-height: 1.6; margin: 0 0 8px; }
+.bd-insight .src { color: var(--ink-3); font-size: .76rem; margin-top: 10px; }
+
+/* ---------------------------------------------------------------- comparison */
+.bd-vs { text-align: center; }
+.bd-vs .who { font-size: 1.05rem; font-weight: 720; color: var(--ink); }
+.bd-vs .desc { font-size: .8rem; color: var(--ink-2); }
+.bd-vs .avatar {
+  width: 54px; height: 54px; border-radius: 14px; margin: 0 auto 8px;
+  display: grid; place-items: center; font-size: 1.6rem;
+  background: var(--surface-2); border: 1px solid var(--line);
+}
+.bd-vs-mark {
+  display: grid; place-items: center; height: 100%;
+  font-weight: 800; color: var(--ink-3); letter-spacing: .1em; font-size: 1.05rem;
+}
+
+.bd-bar-row { margin: 10px 0 4px; }
+.bd-bar-row .lbl {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: .84rem; color: var(--ink-2); margin-bottom: 4px;
+}
+.bd-bar-row .lbl b { color: var(--ink); font-size: .92rem;
+                     font-variant-numeric: tabular-nums; }
+.bd-bar-track {
+  background: var(--surface-2); border-radius: 999px; height: 12px; overflow: hidden;
+}
+.bd-bar-fill { height: 100%; border-radius: 999px; background: var(--brand); }
+.bd-bar-fill.b { background: var(--accent); }
+/* No fill at all when there is no measurement. A zero-width bar and a zero measurement
+   look identical, so the row says so in words instead. */
+.bd-bar-none { font-size: .82rem; color: var(--ink-3); padding: 2px 0; }
+
+/* ---------------------------------------------------------------- empty state */
+.bd-empty {
+  background: var(--surface); border: 1px dashed var(--line);
+  border-radius: var(--radius); padding: 34px 22px; text-align: center;
+}
+.bd-empty .icon { font-size: 2.1rem; }
+.bd-empty .t { font-weight: 700; color: var(--ink); margin-top: 8px; font-size: 1.05rem; }
+.bd-empty .d { color: var(--ink-2); font-size: .88rem; margin-top: 4px; }
+
+/* ---------------------------------------------------------------- chat */
+.bd-msg { display: flex; gap: 10px; margin: 10px 0; }
+.bd-msg .who {
+  width: 30px; height: 30px; border-radius: 9px; flex: 0 0 30px;
+  display: grid; place-items: center; font-size: .95rem;
+  background: var(--surface-2); border: 1px solid var(--line);
+}
+.bd-msg .body {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 12px; padding: 11px 14px; font-size: .93rem;
+  color: var(--ink); line-height: 1.55; flex: 1 1 auto;
+}
+.bd-msg.user .body { background: var(--surface-2); }
+
+/* ---------------------------------------------------------------- pillars */
+.bd-pillar-head { margin: 6px 0 14px; }
+.bd-pillar-title { font-size: 1.32rem; font-weight: 760; margin: 0; color: var(--ink);
+                   letter-spacing: -.015em; }
+.bd-pillar-sub { color: var(--ink-2); font-size: .9rem; margin: 3px 0 0; }
+
+.bd-insight-head {
+  font-size: .82rem; font-weight: 700; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--ink-3);
+  margin: 0 0 10px; padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+/* The insight column is a stack of small cards rather than one long block: a reader
+   scanning for one observation should be able to stop at it. */
+.bd-insight-card { padding: 14px 16px; margin-bottom: 10px; }
+.bd-insight-card p { font-size: .9rem; margin: 0 0 6px; }
+.bd-insight-card p:last-child { margin-bottom: 0; }
+
+/* ---------------------------------------------------------------- court zones */
+.bd-zone-title {
+  font-size: .74rem; font-weight: 650; letter-spacing: .05em;
+  text-transform: uppercase; color: var(--ink-3); margin: 10px 0 6px;
+}
+.bd-zone { display: flex; align-items: center; gap: 10px; margin: 5px 0; }
+.bd-zone-k { flex: 0 0 62px; font-size: .82rem; color: var(--ink-2); }
+.bd-zone-track { flex: 1 1 auto; background: var(--surface-2);
+                 border-radius: 999px; height: 10px; overflow: hidden; }
+.bd-zone-fill { height: 100%; border-radius: 999px; background: var(--brand); }
+.bd-zone-v { flex: 0 0 40px; text-align: right; font-size: .82rem;
+             font-weight: 650; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* ---------------------------------------------------------------- stat block */
+.bd-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.bd-stat { background: var(--surface-2); border-radius: var(--radius-sm);
+           padding: 10px 12px; }
+.bd-stat-k { font-size: .72rem; font-weight: 650; color: var(--ink-3);
+             text-transform: uppercase; letter-spacing: .04em; }
+.bd-stat-v { font-size: 1.32rem; font-weight: 740; color: var(--ink);
+             margin: 4px 0 5px; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.bd-stat-v.na { font-size: .88rem; font-weight: 600; color: var(--ink-3); }
+.bd-stat-why { font-size: .72rem; color: var(--ink-3); margin-top: 5px; line-height: 1.4; }
+
+@media (max-width: 700px) {
+  .bd-stats { grid-template-columns: 1fr; }
+}
+
+/* ---------------------------------------------------------------- coach header */
+.bd-coachbar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.bd-coachbar > div { display: flex; flex-direction: column; gap: 3px; }
+.bd-coachbar .k {
+  font-size: .72rem; font-weight: 650; letter-spacing: .04em;
+  text-transform: uppercase; color: var(--ink-3);
+}
+.bd-coachbar .v { font-size: .95rem; font-weight: 680; color: var(--ink); }

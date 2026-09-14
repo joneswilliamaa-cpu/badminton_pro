@@ -1,0 +1,233 @@
+{
+ "generated_at": "2026-09-11T15:09:44.189926+00:00",
+ "production_schema": {
+  "version": "stroke_feature_schema/1",
+  "count": 19,
+  "unchanged_by_this_phase": true
+ },
+ "pose_feature_schema_version": "pose_feature_schema/1",
+ "combined_experimental_version": "experimental_stroke_pose_representation/1",
+ "experiment": {
+  "service_version": "bfmd_bridge_service/1",
+  "precomputed_by": "scripts/probe_bfmd_features.py",
+  "sample_matches": [
+   "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF"
+  ],
+  "rallies_used": 18,
+  "frames_fed": 4535,
+  "bfmd_shots_attempted": 167,
+  "bfmd_shots_with_sufficient_context": 154,
+  "run_a": {
+   "what_it_is": "BFMD's own event status, which is what actually happens",
+   "status_counts": {
+    "UNAVAILABLE": 167
+   },
+   "reason_counts": {
+    "CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE": 167,
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY": 167,
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD": 167
+   },
+   "shots_producing_base_features": 0,
+   "verdict": "Every shot is refused with CONTACT_EVENT_STATUS_IS_NOT_A_CANDIDATE. The project's feature layer will not read a BFMD annotation, and that is the correct behaviour rather than a defect to work around."
+  },
+  "run_b": {
+   "what_it_is": "A CAPABILITY PROBE. The project's CONTACT_EVENT_CANDIDATE status was stamped onto the event so the feature layer would proceed. This measures the FEATURE LAYER against BFMD inputs. Nothing it produced is a training candidate and nothing it produced was kept.",
+   "status_counts": {
+    "PARTIAL": 167
+   },
+   "reason_counts": {
+    "COURT_HOMOGRAPHY_IS_NOT_VALID_SO_METRIC_FEATURES_ARE_WITHHELD": 167,
+    "LEFT_RIGHT_DEPENDENT_FEATURES_ARE_RESTRICTED_BY_POLICY": 167,
+    "MEASURED_GEOMETRY_ONLY_NO_VALIDATED_SHOT_EVIDENCE_AND_NO_SHOT_TYPE_IS_IMPLIED_BY_ANY_VALUE_IN_THIS_RECORD": 167,
+    "NO_ATTRIBUTED_PLAYER_FOR_THIS_EVENT": 167,
+    "NO_RACKET_OBSERVATION_IN_THE_WINDOW": 167,
+    "FEWER_PRE_EVENT_OBSERVATIONS_THAN_THE_POLICY_MINIMUM": 7,
+    "TEMPORAL_COVERAGE_BELOW_THE_POLICY_MINIMUM": 7,
+    "FEWER_POST_EVENT_OBSERVATIONS_THAN_THE_POLICY_MINIMUM": 2,
+    "NO_SHUTTLE_OBSERVATION_IN_THE_WINDOW": 2
+   },
+   "measured_feature_count_distribution": {
+    "2": 3,
+    "4": 1,
+    "5": 13,
+    "9": 150
+   },
+   "features_measured": {
+    "motion.pre_contact_speed": 150,
+    "motion.pre_contact_direction": 150,
+    "motion.pre_observation_count": 167,
+    "motion.post_contact_speed": 164,
+    "motion.post_contact_direction": 164,
+    "motion.post_observation_count": 167,
+    "motion.direction_change": 150,
+    "motion.curvature_pre": 150,
+    "motion.curvature_post": 163
+   },
+   "features_measured_count": 9,
+   "features_withheld": [
+    "court_geometry.shuttle_court_x",
+    "court_geometry.shuttle_court_y",
+    "court_geometry.player_court_x",
+    "court_geometry.player_court_y",
+    "court_geometry.distance_to_net",
+    "player_geometry.pose_body_extent_x",
+    "player_geometry.pose_body_extent_y",
+    "player_geometry.pose_coverage",
+    "shuttle_geometry.approach_direction",
+    "shuttle_geometry.departure_direction"
+   ],
+   "features_withheld_count": 10,
+   "probe_policy": {
+    "enabled": true,
+    "mode": "experimental",
+    "action": "observe",
+    "policy_version": "shot_feature_extraction/1",
+    "pre_window_seconds": 0.25,
+    "post_window_seconds": 0.25,
+    "min_pre_observations": 2,
+    "min_post_observations": 2,
+    "min_temporal_coverage": 0.5,
+    "default_fps": 30.0,
+    "max_retained_frames": 240,
+    "max_active_events": 8,
+    "emit_metric_when_court_valid": true,
+    "require_attribution_for_player_features": true
+   },
+   "probe_policy_note": "The probe runs under the AUTHORITATIVE production runtime config, read from experimental_full_stack.build_production_config() rather than retyped, so it cannot drift from the pipeline it is measuring. Its observation minimums are therefore the real ones, and the withholding reasons below include genuine policy refusals rather than only data shortfalls."
+  },
+  "the_nine_and_the_ten": {
+   "supplied_by_bfmd": [
+    "motion.curvature_post",
+    "motion.curvature_pre",
+    "motion.direction_change",
+    "motion.post_contact_direction",
+    "motion.post_contact_speed",
+    "motion.post_observation_count",
+    "motion.pre_contact_direction",
+    "motion.pre_contact_speed",
+    "motion.pre_observation_count"
+   ],
+   "withheld": [
+    "court_geometry.shuttle_court_x",
+    "court_geometry.shuttle_court_y",
+    "court_geometry.player_court_x",
+    "court_geometry.player_court_y",
+    "court_geometry.distance_to_net",
+    "player_geometry.pose_body_extent_x",
+    "player_geometry.pose_body_extent_y",
+    "player_geometry.pose_coverage",
+    "shuttle_geometry.approach_direction",
+    "shuttle_geometry.departure_direction"
+   ],
+   "why_withheld": {
+    "court_geometry.*": "5 features. 'no validated homography at the event frame, so no metric court feature may be produced. Near/far court position is deliberately not guessed.' BFMD ships corners in pixels, not a homography.",
+    "player_geometry.*": "3 features. POSE_UNAVAILABLE - not because BFMD lacks pose, but because the project binds pose to the ATTRIBUTED player and no attribution exists.",
+    "shuttle_geometry.approach_direction / departure_direction": "2 features. 'no frame in the window carries both a shuttle and a racket detection.' BFMD has no racket layer at all."
+   }
+  },
+  "no_bfmd_value_was_copied_into_a_project_feature": "BFMD's shuttle and pose boxes entered as OBSERVATIONS. Every feature value counted above was computed by the project's own ShotFeatureExtractor from those observations. No BFMD number was written into a feature field.",
+  "configuration": {
+   "authoritative": "PRODUCTION_RUNTIME_CONFIG",
+   "production_runtime_config": {
+    "enabled": true,
+    "mode": "experimental",
+    "action": "observe",
+    "policy_version": "shot_feature_extraction/1",
+    "pre_window_seconds": 0.25,
+    "post_window_seconds": 0.25,
+    "min_pre_observations": 2,
+    "min_post_observations": 2,
+    "min_temporal_coverage": 0.5,
+    "default_fps": 30.0,
+    "max_retained_frames": 240,
+    "max_active_events": 8,
+    "emit_metric_when_court_valid": true,
+    "require_attribution_for_player_features": true
+   },
+   "produced_by": "experimental_full_stack.build_production_config(), which is what scripts/analyse_video.py executes",
+   "base_config": "config/unified_pipeline.yaml. A BASE only - it is expanded by build_production_config before anything runs, and its values are not what the pipeline uses.",
+   "which_one_governs": "The production runtime config is authoritative for every analyse_video.py execution. The shot feature layer is ENABLED there, with declared windows of 0.25 s either side and real observation minimums, which is why the project's own analyses carry features.",
+   "an_observed_window_is_not_a_configured_one": "A 0.2667 s span read out of an analysis record is an OBSERVED, frame-derived value - 8 frames at the source frame rate - and must not be described as the configured window. The configured window is 0.25 s."
+  }
+ },
+ "pose_schema": {
+  "service_version": "bfmd_bridge_service/1",
+  "POSE_SCHEMA_STATUS": "UNVERIFIED",
+  "bfmd_declares_names": false,
+  "bfmd_declares_order": false,
+  "bfmd_order_source": "ASSERTED_BY_README_PROSE_ONLY",
+  "project_order_source": "Both orders are read from their own declarations at call time. Neither is written down in this module.",
+  "counts_agree": true,
+  "explicit_mapping_established": false,
+  "mapping_version": null,
+  "mapping_rows": [],
+  "why_no_mapping": "An explicit mapping needs two declared orders to map BETWEEN. BFMD declares none, so any mapping written now would encode this author's guess and would look identical to a verified one once written down.",
+  "consequence": "Pose values must not be used in any way that depends on JOINT IDENTITY - no elbow angle, no wrist path, no shoulder-hip rotation. The person's bounding box and the overall keypoint extent do not depend on which joint is which, and those remain usable.",
+  "what_would_verify_it": [
+   "BFMD publishing a keypoint_names / skeleton block in the data",
+   "an upstream statement of the exact pose model and its output order",
+   "a controlled comparison against an independently posed frame of the same footage, which requires the video"
+  ],
+  "no_permutation_was_guessed": true
+ },
+ "trajectory": {
+  "service_version": "bfmd_bridge_service/1",
+  "TRAJECTORY_COMPATIBILITY": "UNVERIFIED",
+  "coordinate_system": "percent 0-100 of frame width/height",
+  "coordinate_conversion": "x*W/100, y*H/100; centre = (x+width/2, y+height/2)",
+  "conversion_is_lossless": true,
+  "frame_reference": "0-based decode order, shared with the pose and hit layers; the dataset records the shift that produced it",
+  "court_reference": "NONE - shuttle coordinates are image-relative, never metric",
+  "units": "percent of frame width/height",
+  "normalisation": "percent 0-100; multiply by W/100 and H/100 for pixels",
+  "player_relationship": "NONE - the shuttle layer names no player",
+  "producer": "TrackNet predictions, not human annotation",
+  "what_is_provable": [
+   "the unit conversion, exactly",
+   "the frame correspondence, because the numbering is shared"
+  ],
+  "what_is_not_provable": [
+   "that a TrackNet box and this project's shuttle detection mean the same thing",
+   "a miss rate, because absent frames are absent rather than marked missing",
+   "any confidence, because the layer publishes none"
+  ],
+  "why_unverified_still_allowed_as_an_observation": "In the experiment these boxes entered the OBSERVATION slot, which is where a detector's output belongs, and the project computed its own features from them. That is different from copying a BFMD value into a feature field, which nothing here does. UNVERIFIED governs whether the resulting numbers may be TRUSTED, and the answer is not yet.",
+  "canonical_implementation_unchanged": true
+ },
+ "player_alignment": {
+  "service_version": "bfmd_bridge_service/1",
+  "PLAYER_ALIGNMENT": "UNAVAILABLE",
+  "central_resolver": "player_display_service/1",
+  "this_module_defines_no_resolver": true,
+  "bfmd_identifies_the_hitter_by": [
+   "player (a real human name)",
+   "side (top / bottom of frame)"
+  ],
+  "blocked_by": [
+   "no local video corresponds to any BFMD match, so there is no track to map a BFMD name onto",
+   "BFMD pose persons carry no identity, so even within BFMD the hitter is not keyed to a pose entry"
+  ],
+  "player_numbering_is_not_assumed": "BFMD's player1_name/player2_name are slots in a match record. This project's Player 1 is a track in one video. Equating them would be an assumption the source metadata does not support, and it is not made here.",
+  "what_would_make_it_verified": "Decode a BFMD video through this pipeline to produce tracks, then use `side` together with metadata.gameN_top_player to bind a track to a BFMD name. Both halves are available; neither has been done."
+ },
+ "readiness": {
+  "service_version": "bfmd_bridge_service/1",
+  "answers": {
+   "BFMD_CONTACT_COMPATIBILITY": false,
+   "BFMD_POSE_COMPATIBILITY": false,
+   "BFMD_TRAJECTORY_COMPATIBILITY": false,
+   "BFMD_PLAYER_ALIGNMENT": false,
+   "BFMD_FEATURE_COMPATIBILITY": false,
+   "BFMD_LABEL_MAPPING": false,
+   "BFMD_BRIDGE_READY": false
+  },
+  "overall_bridge_state": "PARTIAL",
+  "features_supplied_by_bfmd": 9,
+  "features_withheld": 10,
+  "STROKE_CLASSIFIER_TRAINING_READY": false,
+  "why_not": "Nine of nineteen features, no approved mapping, no project contact event and no project ground truth. The nine are real and they are not a classifier.",
+  "governance_untouched": true
+ }
+}

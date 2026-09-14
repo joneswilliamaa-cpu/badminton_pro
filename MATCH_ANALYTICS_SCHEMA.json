@@ -1,0 +1,956 @@
+{
+  "schema_version": "match_analytics/1",
+  "policy_version": "match_analytics/1",
+  "records": {
+    "per_frame_node": {
+      "location": "system.match_analytics",
+      "present_when": "the layer is enabled; ABSENT otherwise, which is what keeps a disabled run byte-identical",
+      "validated_by": "perception_schema._validate_match_analytics",
+      "example": {
+        "schema_version": "match_analytics/1",
+        "policy_version": "match_analytics/1",
+        "status": "UNAVAILABLE",
+        "validation_status": "NOT_VALIDATED",
+        "domain_status": "DOMAIN_NOT_DECLARED",
+        "frame_accumulated": false,
+        "reason_codes": [
+          "AGGREGATED_OBSERVATIONS_ARE_NOT_MATCH_FACTS_AND_NO_SCORE_WINNER_OR_TACTIC_IS_CLAIMED",
+          "MATCH_ANALYTICS_ACCURACY_IS_NOT_MEASURED_AGAINST_ANY_GROUND_TRUTH",
+          "MATCH_ANALYTICS_DISABLED"
+        ],
+        "diagnostics": {
+          "frames_seen": 1,
+          "frames_accumulated": 0,
+          "tracked_players": 0,
+          "tracked_rally_candidates": 0,
+          "match_record_published_here": false
+        }
+      }
+    },
+    "match_record": {
+      "location": "manifest.match_analytics.record",
+      "produced_by": "finalize(), once per video, never per frame",
+      "validated_by": "perception_schema.validate_match_analytics_record",
+      "example": {
+        "schema_version": "match_analytics/1",
+        "policy_version": "match_analytics/1",
+        "video_id": "example",
+        "analysis_id": "match_545a2ec6c1983ff4",
+        "domain_status": "BADMINTON",
+        "domain": {
+          "sport": "badminton",
+          "declared": true,
+          "declaration_provenance": "DECLARED_BY_CONFIGURATION_NOT_INFERRED_FROM_ANY_SIGNAL",
+          "badminton_semantics_permitted": true,
+          "why_not_inferred": "court validity was measured as a domain discriminator and failed - the football control validated on 1% of frames and real 1080p broadcast badminton on 2%. Racket and shuttle detectors fire on football too, and a filename is not evidence."
+        },
+        "MATCH_ANALYTICS_ACCURACY": "NOT_MEASURED",
+        "accuracy_note": "no independently annotated match-level ground truth exists in this repository. No precision or recall is computed for score, winner, rally boundaries, player identity or tactics, because there is nothing to compute them against. A mechanism rate is not an accuracy metric.",
+        "observation_summary": {
+          "frames_observed": {
+            "value": 60,
+            "unit": "frames",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "unified_pipeline",
+              "upstream_status": "ENABLED"
+            }
+          },
+          "frames_offered": {
+            "value": 60,
+            "unit": "frames",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "unified_pipeline",
+              "upstream_status": "ENABLED"
+            },
+            "note": "frames handed to this layer, including any it refused; the difference from frames_observed is the refusal count"
+          },
+          "duration_seconds": {
+            "value": 1.9667,
+            "unit": "seconds",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "unified_pipeline",
+              "upstream_status": "ENABLED"
+            }
+          },
+          "source_frame_rate": {
+            "value": 30.0,
+            "unit": "frames_per_second",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "unified_pipeline",
+              "upstream_status": "ENABLED"
+            }
+          },
+          "fps_status": {
+            "value": "MEASURED",
+            "unit": "none",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "unified_pipeline",
+              "upstream_status": "ENABLED"
+            }
+          },
+          "frame_gaps": {
+            "value": 0,
+            "unit": "count",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "unified_pipeline",
+              "upstream_status": "ENABLED"
+            }
+          },
+          "maximum_frame_gap": {
+            "value": 0,
+            "unit": "frames",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "unified_pipeline",
+              "upstream_status": "ENABLED"
+            }
+          },
+          "timestamp_status": {
+            "value": "MONOTONIC",
+            "unit": "none",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "unified_pipeline",
+              "upstream_status": "ENABLED"
+            }
+          },
+          "timestamp_regressions": {
+            "value": 0,
+            "unit": "count",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "unified_pipeline",
+              "upstream_status": "ENABLED"
+            }
+          },
+          "frames_refused": {
+            "value": {
+              "duplicate": 0,
+              "out_of_order": 0,
+              "timestamp_regression": 0,
+              "non_finite": 0,
+              "missing_timestamp": 0
+            },
+            "unit": "count",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "unified_pipeline",
+              "upstream_status": "ENABLED"
+            }
+          }
+        },
+        "rally_summary": {
+          "rally_candidate_count": {
+            "value": 1,
+            "unit": "count",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "rally_segmentation",
+              "upstream_status": "ENABLED"
+            },
+            "note": "CANDIDATES. Rally boundary accuracy is NOT_MEASURED; a temporally coherent segment is not a rally, and this count is not a rally count."
+          },
+          "rally_duration_distribution": {
+            "value": {
+              "count": 1,
+              "min": 0.9667,
+              "max": 0.9667,
+              "mean": 0.9667,
+              "p50": 0.9667,
+              "p95": 0.9667
+            },
+            "unit": "seconds",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "rally_segmentation",
+              "upstream_status": "ENABLED"
+            },
+            "note": "exact five-number summary"
+          },
+          "rally_gap_distribution": {
+            "value": null,
+            "unit": "seconds",
+            "measurement_status": "MISSING",
+            "provenance": {
+              "source": "rally_segmentation",
+              "upstream_status": "ENABLED"
+            },
+            "reason": "TOO_FEW_OBSERVATIONS_TO_COMPUTE_THIS_AGGREGATE"
+          },
+          "rally_observation_coverage": {
+            "value": 0.5,
+            "unit": "fraction",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "rally_segmentation",
+              "upstream_status": "ENABLED"
+            },
+            "note": "fraction of observed frames on which a rally candidate was open"
+          },
+          "rally_status_distribution": {
+            "value": {
+              "RALLY_CANDIDATE": 30
+            },
+            "unit": "count",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "rally_segmentation",
+              "upstream_status": "ENABLED"
+            },
+            "note": "the rally layer's OWN published statuses, carried through unchanged"
+          },
+          "rally_validation_status": {
+            "value": "RALLY_ANALYTICS_NOT_VALIDATED",
+            "unit": "none",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "rally_segmentation",
+              "upstream_status": "ENABLED"
+            }
+          },
+          "rally_candidates_evicted": {
+            "value": 0,
+            "unit": "count",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "rally_segmentation",
+              "upstream_status": "ENABLED"
+            }
+          },
+          "duplicate_rally_ids": {
+            "value": 0,
+            "unit": "count",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "rally_segmentation",
+              "upstream_status": "ENABLED"
+            }
+          },
+          "overlapping_rally_candidates": {
+            "value": 0,
+            "unit": "count",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "rally_segmentation",
+              "upstream_status": "ENABLED"
+            }
+          }
+        },
+        "player_track_summary": {
+          "player_track_count": {
+            "value": 1,
+            "unit": "count",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "player_tracking",
+              "upstream_status": "ENABLED"
+            }
+          },
+          "observed_track_count": {
+            "value": 1,
+            "unit": "count",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "player_tracking",
+              "upstream_status": "ENABLED"
+            }
+          },
+          "fragmented_track_count": {
+            "value": 0,
+            "unit": "count",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "player_tracking",
+              "upstream_status": "ENABLED"
+            }
+          },
+          "track_gap_statistics": {
+            "value": {
+              "count": 1,
+              "min": 0.0,
+              "max": 0.0,
+              "mean": 0.0,
+              "p50": 0.0,
+              "p95": 0.0
+            },
+            "unit": "frames",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "player_tracking",
+              "upstream_status": "ENABLED"
+            },
+            "note": "exact five-number summary"
+          },
+          "track_visibility_distribution": {
+            "value": {
+              "count": 1,
+              "min": 1.0,
+              "max": 1.0,
+              "mean": 1.0,
+              "p50": 1.0,
+              "p95": 1.0
+            },
+            "unit": "fraction",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "player_tracking",
+              "upstream_status": "ENABLED"
+            },
+            "note": "exact five-number summary"
+          },
+          "track_frame_coverage": {
+            "value": {
+              "count": 1,
+              "min": 60.0,
+              "max": 60.0,
+              "mean": 60.0,
+              "p50": 60.0,
+              "p95": 60.0
+            },
+            "unit": "frames",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "player_tracking",
+              "upstream_status": "ENABLED"
+            },
+            "note": "exact five-number summary"
+          },
+          "identity_status": {
+            "value": "LOCAL_TRACK_ONLY",
+            "unit": "none",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "player_tracking",
+              "upstream_status": "ENABLED"
+            },
+            "note": "track ids are local to this video and do not persist across camera cuts. Fragmented tracks are COUNTED, never summed into one player."
+          },
+          "global_player_identity": {
+            "value": null,
+            "unit": "count",
+            "measurement_status": "UNAVAILABLE",
+            "provenance": {
+              "source": "cross_shot_identity",
+              "upstream_status": "DISABLED"
+            },
+            "reason": "PLAYER_IDENTITY_IS_LOCAL_TO_ONE_VIDEO_SO_A_CROSS_VIDEO_COMPARISON_IS_NOT_COMPARABLE"
+          },
+          "tracks_evicted": {
+            "value": 0,
+            "unit": "count",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "player_tracking",
+              "upstream_status": "ENABLED"
+            }
+          },
+          "duplicate_track_ids_refused": {
+            "value": 0,
+            "unit": "count",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "player_tracking",
+              "upstream_status": "ENABLED"
+            }
+          }
+        },
+        "court_observation_summary": {
+          "valid_court_frame_fraction": {
+            "value": 1.0,
+            "unit": "fraction",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "court_geometry",
+              "upstream_status": "ENABLED"
+            }
+          },
+          "valid_court_frames": {
+            "value": 60,
+            "unit": "frames",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "court_geometry",
+              "upstream_status": "ENABLED"
+            }
+          },
+          "valid_homography_fraction": {
+            "value": 1.0,
+            "unit": "fraction",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "court_geometry",
+              "upstream_status": "ENABLED"
+            },
+            "note": "measured separately from court validity on purpose: the schema guarantees a homography exactly when the court validated, so a divergence between these two rows would be a defect worth seeing"
+          },
+          "court_measurement_status": {
+            "value": "COURT_MEASUREMENT_MEASURED",
+            "unit": "none",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "court_geometry",
+              "upstream_status": "ENABLED"
+            },
+            "note": "court MEASUREMENT requires both a validated homography and a declared badminton domain. Court VALIDITY above is reported either way."
+          },
+          "court_metrics_permitted": {
+            "value": true,
+            "unit": "none",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "court_geometry",
+              "upstream_status": "ENABLED"
+            }
+          }
+        },
+        "player_movement_summary": {
+          "measured_player_count": {
+            "value": null,
+            "unit": "count",
+            "measurement_status": "UNAVAILABLE",
+            "provenance": {
+              "source": "player_performance_analytics",
+              "upstream_status": "DISABLED",
+              "metric_correctness": "NOT_MEASURED"
+            },
+            "reason": "PLAYER_PERFORMANCE_ANALYTICS_IS_DISABLED_WHICH_IS_NOT_THE_SAME_AS_NO_MOVEMENT"
+          },
+          "pixel_distance_summary": {
+            "value": null,
+            "unit": "pixels",
+            "measurement_status": "UNAVAILABLE",
+            "provenance": {
+              "source": "player_performance_analytics",
+              "upstream_status": "DISABLED",
+              "metric_correctness": "NOT_MEASURED"
+            },
+            "reason": "PLAYER_PERFORMANCE_ANALYTICS_IS_DISABLED_WHICH_IS_NOT_THE_SAME_AS_NO_MOVEMENT"
+          },
+          "pixel_speed_summary": {
+            "value": null,
+            "unit": "pixels_per_second",
+            "measurement_status": "UNAVAILABLE",
+            "provenance": {
+              "source": "player_performance_analytics",
+              "upstream_status": "DISABLED",
+              "metric_correctness": "NOT_MEASURED"
+            },
+            "reason": "PLAYER_PERFORMANCE_ANALYTICS_IS_DISABLED_WHICH_IS_NOT_THE_SAME_AS_NO_MOVEMENT"
+          },
+          "court_distance_summary": {
+            "value": null,
+            "unit": "meters",
+            "measurement_status": "UNAVAILABLE",
+            "provenance": {
+              "source": "player_performance_analytics",
+              "upstream_status": "DISABLED",
+              "metric_correctness": "NOT_MEASURED"
+            },
+            "reason": "PLAYER_PERFORMANCE_ANALYTICS_IS_DISABLED_WHICH_IS_NOT_THE_SAME_AS_NO_MOVEMENT"
+          },
+          "court_speed_summary": {
+            "value": null,
+            "unit": "meters_per_second",
+            "measurement_status": "UNAVAILABLE",
+            "provenance": {
+              "source": "player_performance_analytics",
+              "upstream_status": "DISABLED",
+              "metric_correctness": "NOT_MEASURED"
+            },
+            "reason": "PLAYER_PERFORMANCE_ANALYTICS_IS_DISABLED_WHICH_IS_NOT_THE_SAME_AS_NO_MOVEMENT"
+          },
+          "movement_quality_status": {
+            "value": "MOVEMENT_ANALYTICS_UNAVAILABLE",
+            "unit": "none",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "player_performance_analytics",
+              "upstream_status": "DISABLED",
+              "metric_correctness": "NOT_MEASURED"
+            }
+          }
+        },
+        "contact_summary": {
+          "status": {
+            "value": "CONTACT_UNAVAILABLE",
+            "unit": "none",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "contact_event_segmentation",
+              "upstream_status": "UNKNOWN",
+              "promotion": "REFUSED"
+            }
+          },
+          "observed_contact_candidates": {
+            "value": null,
+            "unit": "count",
+            "measurement_status": "UNAVAILABLE",
+            "provenance": {
+              "source": "contact_event_segmentation",
+              "upstream_status": "UNKNOWN",
+              "promotion": "REFUSED"
+            },
+            "reason": "CONTACT_LAYER_DISABLED_WHICH_IS_NOT_THE_SAME_AS_NO_CONTACT"
+          },
+          "validated_contact_count": {
+            "value": null,
+            "unit": "count",
+            "measurement_status": "UNAVAILABLE",
+            "provenance": {
+              "source": "contact_event_segmentation",
+              "upstream_status": "UNKNOWN",
+              "promotion": "REFUSED"
+            },
+            "reason": "VALIDATED_CONTACT_PROMOTION_IS_REFUSED_SO_NO_CONTACT_IS_CONFIRMED"
+          },
+          "reason": {
+            "value": "CONTACT_LAYER_DISABLED_WHICH_IS_NOT_THE_SAME_AS_NO_CONTACT",
+            "unit": "none",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "contact_event_segmentation",
+              "upstream_status": "UNKNOWN",
+              "promotion": "REFUSED"
+            }
+          }
+        },
+        "attribution_summary": {
+          "status": {
+            "value": "PLAYER_CONTACT_UNAVAILABLE",
+            "unit": "none",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "contact_event_attribution",
+              "upstream_status": "UNKNOWN"
+            }
+          },
+          "attributed_events": {
+            "value": null,
+            "unit": "count",
+            "measurement_status": "UNAVAILABLE",
+            "provenance": {
+              "source": "contact_event_attribution",
+              "upstream_status": "UNKNOWN"
+            },
+            "reason": "CONTACT_ATTRIBUTION_IS_NOT_VALIDATED_SO_NO_PER_PLAYER_CONTACT_COUNT_EXISTS"
+          },
+          "ambiguous_events": {
+            "value": null,
+            "unit": "count",
+            "measurement_status": "UNAVAILABLE",
+            "provenance": {
+              "source": "contact_event_attribution",
+              "upstream_status": "UNKNOWN"
+            },
+            "reason": "CONTACT_ATTRIBUTION_IS_NOT_VALIDATED_SO_NO_PER_PLAYER_CONTACT_COUNT_EXISTS"
+          },
+          "unavailable_events": {
+            "value": null,
+            "unit": "count",
+            "measurement_status": "UNAVAILABLE",
+            "provenance": {
+              "source": "contact_event_attribution",
+              "upstream_status": "UNKNOWN"
+            },
+            "reason": "CONTACT_ATTRIBUTION_IS_NOT_VALIDATED_SO_NO_PER_PLAYER_CONTACT_COUNT_EXISTS"
+          },
+          "attribution_validation_status": {
+            "value": "NOT_VALIDATED",
+            "unit": "none",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "contact_event_attribution",
+              "upstream_status": "UNKNOWN"
+            },
+            "note": "attribution accuracy is structurally NOT_MEASURED"
+          }
+        },
+        "shot_summary": {
+          "status": {
+            "value": "SHOT_ANALYTICS_UNAVAILABLE",
+            "unit": "none",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "shot_classification",
+              "upstream_status": "UNKNOWN",
+              "active_labels": "SHOT_CANDIDATE"
+            }
+          },
+          "measured_feature_events": {
+            "value": null,
+            "unit": "count",
+            "measurement_status": "UNAVAILABLE",
+            "provenance": {
+              "source": "shot_classification",
+              "upstream_status": "UNKNOWN",
+              "active_labels": "SHOT_CANDIDATE"
+            },
+            "reason": "SHOT_CLASSIFICATION_IS_DISABLED_AND_ITS_ONLY_ACTIVE_LABEL_IS_A_CANDIDATE"
+          },
+          "validated_shot_events": {
+            "value": null,
+            "unit": "count",
+            "measurement_status": "UNAVAILABLE",
+            "provenance": {
+              "source": "shot_classification",
+              "upstream_status": "UNKNOWN",
+              "active_labels": "SHOT_CANDIDATE"
+            },
+            "reason": "SHOT_CLASSIFICATION_IS_DISABLED_AND_ITS_ONLY_ACTIVE_LABEL_IS_A_CANDIDATE"
+          },
+          "classification_status": {
+            "value": "SHOT_ANALYTICS_UNAVAILABLE",
+            "unit": "none",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "shot_classification",
+              "upstream_status": "UNKNOWN",
+              "active_labels": "SHOT_CANDIDATE"
+            },
+            "note": "the shot classifier's only active label is SHOT_CANDIDATE. No smash, clear or drop label exists to count."
+          }
+        },
+        "match_observability": {
+          "player_visibility_fraction": {
+            "value": 1.0,
+            "unit": "fraction",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "unified_pipeline",
+              "upstream_status": "ENABLED"
+            }
+          },
+          "shuttle_detection_fraction": {
+            "value": 1.0,
+            "unit": "fraction",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "shuttle_detection",
+              "upstream_status": "ENABLED",
+              "threshold": 0.55
+            }
+          },
+          "court_valid_fraction": {
+            "value": 1.0,
+            "unit": "fraction",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "court_geometry",
+              "upstream_status": "ENABLED"
+            }
+          },
+          "pose_availability_fraction": {
+            "value": null,
+            "unit": "fraction",
+            "measurement_status": "UNAVAILABLE",
+            "provenance": {
+              "source": "pose_estimation",
+              "upstream_status": "DISABLED"
+            },
+            "reason": "POSE_LAYER_IS_NOT_ENABLED_WHICH_IS_NOT_THE_SAME_AS_NO_POSE"
+          },
+          "rally_candidate_coverage": {
+            "value": 0.5,
+            "unit": "fraction",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "rally_segmentation",
+              "upstream_status": "ENABLED"
+            }
+          },
+          "not_a_quality_score": {
+            "value": "OBSERVABILITY_IS_NOT_QUALITY",
+            "unit": "none",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "unified_pipeline",
+              "upstream_status": "ENABLED"
+            },
+            "note": "these fractions describe how much the pipeline could SEE. They are not combined into a score, because no quality metric has been defined, calibrated or validated, and a weighted sum of availability fractions would be an invented one."
+          }
+        },
+        "match_interpretation": {
+          "score_status": {
+            "value": null,
+            "unit": "none",
+            "measurement_status": "UNAVAILABLE",
+            "provenance": {
+              "source": "validated_rally_outcome",
+              "upstream_status": "DOES_NOT_EXIST"
+            },
+            "reason": "NO_VALIDATED_RALLY_OUTCOME_EXISTS_SO_NO_POINT_CAN_BE_AWARDED"
+          },
+          "winner_status": {
+            "value": null,
+            "unit": "none",
+            "measurement_status": "UNAVAILABLE",
+            "provenance": {
+              "source": "validated_rally_outcome",
+              "upstream_status": "DOES_NOT_EXIST"
+            },
+            "reason": "A_WINNER_REQUIRES_A_SCORE_AND_NO_SCORE_EXISTS"
+          },
+          "tactical_status": {
+            "value": null,
+            "unit": "none",
+            "measurement_status": "UNAVAILABLE",
+            "provenance": {
+              "source": "shot_classification",
+              "upstream_status": "DISABLED"
+            },
+            "reason": "NO_VALIDATED_SHOT_OR_POSITION_SEMANTICS_EXIST_SO_NO_TACTICAL_CLAIM_IS_POSSIBLE"
+          },
+          "performance_comparison_status": {
+            "value": null,
+            "unit": "none",
+            "measurement_status": "NOT_COMPARABLE",
+            "provenance": {
+              "source": "cross_shot_identity",
+              "upstream_status": "DISABLED"
+            },
+            "reason": "PLAYER_IDENTITY_IS_LOCAL_TO_ONE_VIDEO_SO_A_CROSS_VIDEO_COMPARISON_IS_NOT_COMPARABLE",
+            "note": "within one video the player performance layer compares tracks and refuses to rank them. Across videos there is no identity to compare."
+          },
+          "interpretation_note": {
+            "value": "NO_MATCH_FACT_IS_DERIVABLE_FROM_THE_CURRENT_EVIDENCE",
+            "unit": "none",
+            "measurement_status": "MEASURED",
+            "provenance": {
+              "source": "match_analytics",
+              "upstream_status": "ENABLED"
+            },
+            "note": "a score needs points; a point needs a rally outcome; a rally outcome needs a validated rally, contact and attribution. All are DISABLED or NOT_PROMOTED, so the chain is broken at every link, not just one."
+          }
+        },
+        "upstream_status_propagation": {
+          "rally_segmentation": "RALLY_CANDIDATES_MEASURED",
+          "rally_validation": "RALLY_ANALYTICS_NOT_VALIDATED",
+          "contact_event_segmentation": "CONTACT_UNAVAILABLE",
+          "contact_event_attribution": "PLAYER_CONTACT_UNAVAILABLE",
+          "shot_classification": "SHOT_ANALYTICS_UNAVAILABLE",
+          "player_performance_analytics": "MOVEMENT_ANALYTICS_UNAVAILABLE",
+          "court_geometry": "COURT_MEASUREMENT_MEASURED"
+        },
+        "measurement_status_summary": {
+          "measured_count": 45,
+          "missing_count": 1,
+          "unavailable_count": 17,
+          "ambiguous_count": 0,
+          "not_validated_count": 0,
+          "not_comparable_count": 1,
+          "total_metrics": 64
+        },
+        "provenance": {
+          "upstream_components": {
+            "court_geometry": "ENABLED",
+            "player_tracking": "ENABLED",
+            "pose_estimation": "NOT_OBSERVED",
+            "racket_detection": "ENABLED",
+            "shuttle_detection": "ENABLED",
+            "rally_segmentation": "ENABLED",
+            "player_performance_analytics": "DISABLED",
+            "contact_event_segmentation": "UNKNOWN",
+            "contact_event_attribution": "UNKNOWN",
+            "shot_feature_extraction": "UNKNOWN",
+            "shot_classification": "UNKNOWN"
+          },
+          "upstream_statuses": {
+            "rally_segmentation": "READY_FOR_MEASUREMENT_BOUNDARY_ACCURACY_NOT_MEASURED",
+            "player_performance_analytics": "READY_FOR_MEASUREMENT_METRIC_CORRECTNESS_NOT_MEASURED",
+            "contact_event_segmentation": "DO_NOT_SHIP_ENABLED_ACCURACY_NOT_MEASURED",
+            "contact_event_promotion": "REFUSED",
+            "contact_event_attribution": "DO_NOT_SHIP_ENABLED_ACCURACY_NOT_MEASURED",
+            "shot_feature_extraction": "READY_FOR_MEASUREMENT_MEASURED_GEOMETRY_ONLY",
+            "shot_classification": "READY_FOR_MEASUREMENT_ONLY_ACTIVE_LABEL_IS_CANDIDATE",
+            "cross_shot_identity": "DO_NOT_SHIP_NOT_CONFIRMABLE_ON_THIS_FOOTAGE",
+            "court_geometry": "PRODUCTION",
+            "player_tracking": "PRODUCTION",
+            "shuttle_detection": "PRODUCTION_THRESHOLD_0.55",
+            "pose_estimation": "PROMOTED_BEHIND_A_QUALITY_GATE"
+          },
+          "configuration_digest": "61486cd6b31e96c2",
+          "configuration_digest_source": "the RESOLVED match_analytics configuration",
+          "model_digests": {
+            "status": "NOT_SUPPLIED",
+            "reason": "A_REQUIRED_PROVENANCE_FIELD_WAS_NOT_SUPPLIED",
+            "note": "model metadata was not passed to this layer. It is reported as absent rather than filled in with a plausible digest."
+          },
+          "source_frame_range": [
+            0,
+            59
+          ],
+          "source_frame_rate": 30.0,
+          "video_digest": {
+            "status": "NOT_SUPPLIED",
+            "reason": "A_REQUIRED_PROVENANCE_FIELD_WAS_NOT_SUPPLIED",
+            "kind": "IDENTITY_DIGEST_NOT_CONTENT_HASH"
+          },
+          "analytics_is_downstream": "this record is a FUNCTION of the components above. It is therefore not evidence about any of them, and is never used to validate rally segmentation, contact events, attribution, shot classification, a threshold or a quality score.",
+          "no_validated_claim": "no field in this record asserts a score, a winner, a point, a player contact count or a tactical pattern."
+        },
+        "reason_codes": [
+          "AGGREGATED_OBSERVATIONS_ARE_NOT_MATCH_FACTS_AND_NO_SCORE_WINNER_OR_TACTIC_IS_CLAIMED",
+          "A_WINNER_REQUIRES_A_SCORE_AND_NO_SCORE_EXISTS",
+          "CONTACT_ATTRIBUTION_IS_NOT_VALIDATED_SO_NO_PER_PLAYER_CONTACT_COUNT_EXISTS",
+          "CONTACT_LAYER_DISABLED_WHICH_IS_NOT_THE_SAME_AS_NO_CONTACT",
+          "MATCH_ANALYTICS_ACCURACY_IS_NOT_MEASURED_AGAINST_ANY_GROUND_TRUTH",
+          "NO_VALIDATED_RALLY_OUTCOME_EXISTS_SO_NO_POINT_CAN_BE_AWARDED",
+          "NO_VALIDATED_SHOT_OR_POSITION_SEMANTICS_EXIST_SO_NO_TACTICAL_CLAIM_IS_POSSIBLE",
+          "PLAYER_PERFORMANCE_ANALYTICS_IS_DISABLED_WHICH_IS_NOT_THE_SAME_AS_NO_MOVEMENT",
+          "RALLY_BOUNDARY_ACCURACY_IS_NOT_MEASURED_SO_A_CANDIDATE_IS_NOT_A_RALLY",
+          "SHOT_CLASSIFICATION_IS_DISABLED_AND_ITS_ONLY_ACTIVE_LABEL_IS_A_CANDIDATE",
+          "VALIDATED_CONTACT_PROMOTION_IS_REFUSED_SO_NO_CONTACT_IS_CONFIRMED"
+        ],
+        "validation_status": "NOT_VALIDATED",
+        "generated_at": null
+      }
+    },
+    "cross_video_query": {
+      "produced_by": "compare_across_videos",
+      "always_returns": "NOT_COMPARABLE",
+      "example": {
+        "query": "cross_video_player_comparison",
+        "player_a": "a:track_1",
+        "player_b": "b:track_1",
+        "comparison_status": "NOT_COMPARABLE",
+        "reason": "PLAYER_IDENTITY_IS_LOCAL_TO_ONE_VIDEO_SO_A_CROSS_VIDEO_COMPARISON_IS_NOT_COMPARABLE",
+        "validation_status": "NOT_VALIDATED",
+        "what_would_be_required": "a separately validated cross-video identity layer. Cross-shot identity is DO_NOT_SHIP and could not be confirmed on this footage, so there is no basis on which two track ids from two videos could be the same person.",
+        "comparisons": []
+      }
+    }
+  },
+  "metric_cell": {
+    "keys": [
+      "value",
+      "unit",
+      "measurement_status",
+      "provenance",
+      "reason?",
+      "note?"
+    ],
+    "rule": "value is non-null ONLY under MEASURED. Every other status carries value null AND a reason. Provenance is mandatory on every cell, including an absent one."
+  },
+  "measurement_statuses": {
+    "MEASURED": "directly computed from available pipeline evidence",
+    "MISSING": "expected source data was absent",
+    "UNAVAILABLE": "the required upstream capability is unavailable",
+    "AMBIGUOUS": "evidence exists but cannot resolve one interpretation",
+    "NOT_VALIDATED": "an observation exists but its correctness is unknown",
+    "NOT_COMPARABLE": "the comparison itself is not well formed"
+  },
+  "sections": [
+    "observation_summary",
+    "rally_summary",
+    "player_track_summary",
+    "court_observation_summary",
+    "player_movement_summary",
+    "contact_summary",
+    "attribution_summary",
+    "shot_summary",
+    "match_observability",
+    "match_interpretation"
+  ],
+  "units": [
+    "frames",
+    "seconds",
+    "count",
+    "fraction",
+    "pixels",
+    "pixels_per_second",
+    "meters",
+    "meters_per_second",
+    "frames_per_second",
+    "none"
+  ],
+  "reason_codes": [
+    "MATCH_ANALYTICS_DISABLED",
+    "MATCH_ANALYTICS_COMPONENT_FAILED",
+    "MATCH_ANALYTICS_ACCURACY_IS_NOT_MEASURED_AGAINST_ANY_GROUND_TRUTH",
+    "AGGREGATED_OBSERVATIONS_ARE_NOT_MATCH_FACTS_AND_NO_SCORE_WINNER_OR_TACTIC_IS_CLAIMED",
+    "BADMINTON_DOMAIN_WAS_NOT_DECLARED_SO_BADMINTON_METRICS_ARE_WITHHELD",
+    "INPUT_IS_DECLARED_NON_BADMINTON_SO_BADMINTON_SEMANTICS_ARE_WITHHELD",
+    "COURT_GEOMETRY_WAS_NOT_VALID_ON_ANY_OBSERVED_FRAME",
+    "RALLY_SEGMENTATION_IS_DISABLED_WHICH_IS_NOT_THE_SAME_AS_NO_RALLIES",
+    "RALLY_BOUNDARY_ACCURACY_IS_NOT_MEASURED_SO_A_CANDIDATE_IS_NOT_A_RALLY",
+    "PLAYER_PERFORMANCE_ANALYTICS_IS_DISABLED_WHICH_IS_NOT_THE_SAME_AS_NO_MOVEMENT",
+    "PLAYER_MOVEMENT_METRIC_CORRECTNESS_IS_NOT_MEASURED",
+    "CONTACT_LAYER_DISABLED_WHICH_IS_NOT_THE_SAME_AS_NO_CONTACT",
+    "VALIDATED_CONTACT_PROMOTION_IS_REFUSED_SO_NO_CONTACT_IS_CONFIRMED",
+    "CONTACT_ATTRIBUTION_IS_NOT_VALIDATED_SO_NO_PER_PLAYER_CONTACT_COUNT_EXISTS",
+    "SHOT_CLASSIFICATION_IS_DISABLED_AND_ITS_ONLY_ACTIVE_LABEL_IS_A_CANDIDATE",
+    "POSE_LAYER_IS_NOT_ENABLED_WHICH_IS_NOT_THE_SAME_AS_NO_POSE",
+    "NO_VALIDATED_RALLY_OUTCOME_EXISTS_SO_NO_POINT_CAN_BE_AWARDED",
+    "A_WINNER_REQUIRES_A_SCORE_AND_NO_SCORE_EXISTS",
+    "NO_VALIDATED_SHOT_OR_POSITION_SEMANTICS_EXIST_SO_NO_TACTICAL_CLAIM_IS_POSSIBLE",
+    "PLAYER_IDENTITY_IS_LOCAL_TO_ONE_VIDEO_SO_A_CROSS_VIDEO_COMPARISON_IS_NOT_COMPARABLE",
+    "FRAME_RATE_UNAVAILABLE_OR_INVALID_SO_TIME_DERIVED_METRICS_ARE_WITHHELD",
+    "NO_USABLE_TIMESTAMP_ON_THIS_FRAME",
+    "TIMESTAMP_WENT_BACKWARDS_AND_THE_FRAME_WAS_REFUSED",
+    "FRAME_ARRIVED_OUT_OF_ORDER_AND_WAS_REFUSED",
+    "DUPLICATE_FRAME_INDEX_WAS_REFUSED",
+    "DUPLICATE_LOCAL_TRACK_ID_WITHIN_ONE_FRAME_WAS_REFUSED",
+    "A_RALLY_ID_REAPPEARED_AFTER_ITS_CANDIDATE_CLOSED",
+    "TWO_RALLY_CANDIDATES_OVERLAP_IN_TIME_WHICH_A_SINGLE_TIMELINE_CANNOT",
+    "A_NON_FINITE_INPUT_WAS_DISCARDED",
+    "A_DEGENERATE_OR_INVALID_BOUNDING_BOX_WAS_DISCARDED",
+    "A_RECORD_FROM_ANOTHER_VIDEO_WAS_REFUSED",
+    "TOO_FEW_OBSERVATIONS_TO_COMPUTE_THIS_AGGREGATE",
+    "THE_TRACK_MAP_REACHED_ITS_CAP_AND_THE_OLDEST_ENTRY_WAS_EVICTED",
+    "THE_RALLY_MAP_REACHED_ITS_CAP_AND_THE_OLDEST_ENTRY_WAS_EVICTED",
+    "AN_UPSTREAM_STATUS_VALUE_WAS_NOT_RECOGNISED_AND_WAS_NOT_COERCED",
+    "A_REQUIRED_PROVENANCE_FIELD_WAS_NOT_SUPPLIED",
+    "A_TRACK_WAS_LAST_SEEN_LONG_BEFORE_THE_END_OF_THE_VIDEO"
+  ],
+  "upstream_status_codes": [
+    "RALLY_ANALYTICS_UNAVAILABLE",
+    "RALLY_CANDIDATES_MEASURED",
+    "RALLY_ANALYTICS_NOT_VALIDATED",
+    "CONTACT_UNAVAILABLE",
+    "PLAYER_CONTACT_UNAVAILABLE",
+    "SHOT_ANALYTICS_UNAVAILABLE",
+    "MOVEMENT_ANALYTICS_UNAVAILABLE",
+    "MOVEMENT_MEASURED_NOT_VALIDATED",
+    "COURT_MEASUREMENT_UNAVAILABLE",
+    "COURT_MEASUREMENT_MEASURED"
+  ],
+  "forbidden_keys": [
+    "rally_winner",
+    "point_winner",
+    "match_winner",
+    "shot_winner",
+    "winner",
+    "score",
+    "point_score",
+    "games_won",
+    "sets_won",
+    "player_shot_count",
+    "player_hit_count",
+    "player_contact_count",
+    "player_possession",
+    "shot_distribution",
+    "smash_count",
+    "clear_count",
+    "drop_count",
+    "serve_count",
+    "unforced_error",
+    "unforced_errors",
+    "forced_error",
+    "tactical_effectiveness",
+    "tactical_pattern",
+    "dominance",
+    "player_dominance",
+    "fatigue",
+    "endurance_ranking",
+    "match_quality",
+    "quality_score",
+    "player_ranking",
+    "cross_clip_comparison"
+  ]
+}

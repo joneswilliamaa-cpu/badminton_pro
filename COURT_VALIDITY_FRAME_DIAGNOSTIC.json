@@ -1,0 +1,248 @@
+{
+ "generated_at": "2026-09-13T19:45:52.336812+00:00",
+ "investigation_id": "COURT_VALIDITY_INVARIANT/1",
+ "diagnostic_id": "COURT_VALIDITY_FRAME_DIAGNOSTIC/1",
+ "INVESTIGATION_ONLY": true,
+ "NOT_PRODUCTION_MEASUREMENT": true,
+ "NOT_FOR_TRAINING": true,
+ "reruns_performed": 0,
+ "method": "Read-only. Reads the partial record files the 12 refused runs left on disk plus their checkpoints. Writes nothing into the corpus, adds no candidate, no feature vector and no contact, and does not touch the production configuration or matcher. Deterministic: the same files give the same output.",
+ "measured": {
+  "records_carrying_a_contact_event": 70,
+  "emitting_frame_equals_peak_frame": 0,
+  "emitting_frame_differs_from_peak_frame": 70,
+  "emitting_minus_peak_offset_histogram_frames": {
+   "5": 1,
+   "7": 40,
+   "8": 20,
+   "9": 8,
+   "10": 1
+  },
+  "offset_min": 5,
+  "offset_max": 10,
+  "offset_mode": 7,
+  "written_records_with_court_geometry_value_and_court_invalid": 0,
+  "rallies_with_a_valid_court_frame_in_the_peak_offset_band": 12,
+  "rallies_whose_event_frame_minus_1_was_invalid": 10
+ },
+ "measured_notes": {
+  "zero_violations_among_written_records_is_a_selection_effect": "0 written records carry a court_geometry value while court.valid is false. That is tautological, not evidence of rarity: any such record would have been refused and would have stopped the run, which is exactly what happened 12 times. The written records are the ones that passed."
+ },
+ "hypothetical": {
+  "label": "HYPOTHETICAL - NOT A MEASUREMENT",
+  "statement": "The refused record was never written, so the peak_frame of the event that carried the geometry is unrecoverable. The peak-offset band (event_frame-5 .. event_frame-10) is derived from the measured offset distribution of events that WERE written. That 12 of 12 rallies contain a valid court frame inside that band is consistent with the traced mechanism. It does not identify the peak frame of any specific refused event, and no value in this block may be treated as a measured production output."
+ },
+ "rows": [
+  {
+   "bfmd_rally_key": "game2_r023_106576_107334",
+   "event_frame": 107340,
+   "court_valid_at_event_frame_minus_1": false,
+   "court_valid_in_peak_offset_band": {
+    "event_frame-5": true,
+    "event_frame-6": true,
+    "event_frame-7": true,
+    "event_frame-8": true,
+    "event_frame-9": true,
+    "event_frame-10": true
+   },
+   "any_valid_court_in_band": true,
+   "observed_emitting_minus_peak_offsets": {
+    "7": 11,
+    "8": 6,
+    "9": 4,
+    "10": 1
+   }
+  },
+  {
+   "bfmd_rally_key": "game1_r028_40837_41161",
+   "event_frame": 40832,
+   "court_valid_at_event_frame_minus_1": true,
+   "court_valid_in_peak_offset_band": {
+    "event_frame-5": false,
+    "event_frame-6": true,
+    "event_frame-7": false,
+    "event_frame-8": false,
+    "event_frame-9": false,
+    "event_frame-10": true
+   },
+   "any_valid_court_in_band": true,
+   "observed_emitting_minus_peak_offsets": {}
+  },
+  {
+   "bfmd_rally_key": "game2_r036_84531_84594",
+   "event_frame": 84579,
+   "court_valid_at_event_frame_minus_1": false,
+   "court_valid_in_peak_offset_band": {
+    "event_frame-5": false,
+    "event_frame-6": true,
+    "event_frame-7": true,
+    "event_frame-8": true,
+    "event_frame-9": true,
+    "event_frame-10": true
+   },
+   "any_valid_court_in_band": true,
+   "observed_emitting_minus_peak_offsets": {}
+  },
+  {
+   "bfmd_rally_key": "game1_r029_42408_42532",
+   "event_frame": 42439,
+   "court_valid_at_event_frame_minus_1": false,
+   "court_valid_in_peak_offset_band": {
+    "event_frame-5": true,
+    "event_frame-6": true,
+    "event_frame-7": false,
+    "event_frame-8": false,
+    "event_frame-9": true,
+    "event_frame-10": false
+   },
+   "any_valid_court_in_band": true,
+   "observed_emitting_minus_peak_offsets": {}
+  },
+  {
+   "bfmd_rally_key": "game2_r015_65440_65944",
+   "event_frame": 65868,
+   "court_valid_at_event_frame_minus_1": false,
+   "court_valid_in_peak_offset_band": {
+    "event_frame-5": true,
+    "event_frame-6": true,
+    "event_frame-7": true,
+    "event_frame-8": true,
+    "event_frame-9": true,
+    "event_frame-10": true
+   },
+   "any_valid_court_in_band": true,
+   "observed_emitting_minus_peak_offsets": {
+    "7": 3
+   }
+  },
+  {
+   "bfmd_rally_key": "game3_r018_110830_111022",
+   "event_frame": 110841,
+   "court_valid_at_event_frame_minus_1": false,
+   "court_valid_in_peak_offset_band": {
+    "event_frame-5": false,
+    "event_frame-6": false,
+    "event_frame-7": false,
+    "event_frame-8": true,
+    "event_frame-9": true,
+    "event_frame-10": true
+   },
+   "any_valid_court_in_band": true,
+   "observed_emitting_minus_peak_offsets": {
+    "7": 1
+   }
+  },
+  {
+   "bfmd_rally_key": "game3_r027_120370_120896",
+   "event_frame": 120771,
+   "court_valid_at_event_frame_minus_1": false,
+   "court_valid_in_peak_offset_band": {
+    "event_frame-5": false,
+    "event_frame-6": false,
+    "event_frame-7": false,
+    "event_frame-8": true,
+    "event_frame-9": false,
+    "event_frame-10": false
+   },
+   "any_valid_court_in_band": true,
+   "observed_emitting_minus_peak_offsets": {
+    "7": 2,
+    "8": 6
+   }
+  },
+  {
+   "bfmd_rally_key": "game2_r009_75438_75801",
+   "event_frame": 75479,
+   "court_valid_at_event_frame_minus_1": false,
+   "court_valid_in_peak_offset_band": {
+    "event_frame-5": true,
+    "event_frame-6": true,
+    "event_frame-7": true,
+    "event_frame-8": true,
+    "event_frame-9": false,
+    "event_frame-10": true
+   },
+   "any_valid_court_in_band": true,
+   "observed_emitting_minus_peak_offsets": {
+    "7": 1
+   }
+  },
+  {
+   "bfmd_rally_key": "game2_r016_69186_69825",
+   "event_frame": 69725,
+   "court_valid_at_event_frame_minus_1": false,
+   "court_valid_in_peak_offset_band": {
+    "event_frame-5": false,
+    "event_frame-6": false,
+    "event_frame-7": true,
+    "event_frame-8": true,
+    "event_frame-9": true,
+    "event_frame-10": true
+   },
+   "any_valid_court_in_band": true,
+   "observed_emitting_minus_peak_offsets": {
+    "7": 5,
+    "8": 1,
+    "9": 1
+   }
+  },
+  {
+   "bfmd_rally_key": "game2_r010_66030_66720",
+   "event_frame": 66092,
+   "court_valid_at_event_frame_minus_1": false,
+   "court_valid_in_peak_offset_band": {
+    "event_frame-5": true,
+    "event_frame-6": true,
+    "event_frame-7": true,
+    "event_frame-8": true,
+    "event_frame-9": false,
+    "event_frame-10": false
+   },
+   "any_valid_court_in_band": true,
+   "observed_emitting_minus_peak_offsets": {
+    "7": 1
+   }
+  },
+  {
+   "bfmd_rally_key": "game2_r025_87934_88282",
+   "event_frame": 88111,
+   "court_valid_at_event_frame_minus_1": false,
+   "court_valid_in_peak_offset_band": {
+    "event_frame-5": true,
+    "event_frame-6": true,
+    "event_frame-7": true,
+    "event_frame-8": true,
+    "event_frame-9": true,
+    "event_frame-10": true
+   },
+   "any_valid_court_in_band": true,
+   "observed_emitting_minus_peak_offsets": {
+    "8": 2,
+    "9": 1
+   }
+  },
+  {
+   "bfmd_rally_key": "game2_r025_71369_73184",
+   "event_frame": 73012,
+   "court_valid_at_event_frame_minus_1": true,
+   "court_valid_in_peak_offset_band": {
+    "event_frame-5": true,
+    "event_frame-6": true,
+    "event_frame-7": true,
+    "event_frame-8": true,
+    "event_frame-9": true,
+    "event_frame-10": true
+   },
+   "any_valid_court_in_band": true,
+   "observed_emitting_minus_peak_offsets": {
+    "5": 1,
+    "7": 16,
+    "8": 5,
+    "9": 2
+   }
+  }
+ ],
+ "row_key_note": "Rows are keyed by 'bfmd_rally_key', the BFMD rally key as recorded in the harness checkpoint ('rally_key'). It is deliberately NOT named 'rally_id': that key is part of this repository's rally-annotation vocabulary, and a JSON file carrying it is classified by src/eval/rally_corpus.scan_for_rally_labels as a candidate rally corpus. These rows are a failure log, not a rally annotation and not project rally ground truth, so they must not present themselves as one. The companion CSV carries the 'rally_id' column required by the Step 3 report specification; a CSV header is unquoted and is not part of that vocabulary scan.",
+ "is_project_rally_ground_truth": false,
+ "is_a_rally_annotation": false
+}

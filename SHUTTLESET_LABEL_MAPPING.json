@@ -1,0 +1,380 @@
+{
+ "mapping_version": "shuttleset_label_mapping/1",
+ "source_dataset": "ShuttleSet (KDD 2023) + ShuttleSet22 (IJCAI 2023/24)",
+ "source_url": "https://github.com/wywyWang/CoachAI-Projects/tree/main/ShuttleSet",
+ "target_taxonomy": [
+  "SMASH",
+  "CLEAR",
+  "DROP",
+  "DRIVE",
+  "LIFT",
+  "NET_SHOT",
+  "DEFENCE"
+ ],
+ "statuses": [
+  "MAPPED",
+  "EXCLUDED",
+  "REQUIRES_REVIEW",
+  "AMBIGUOUS"
+ ],
+ "authority": null,
+ "approved": false,
+ "approval_note": "No mapping is approved. Approval requires an eligible domain reviewer — BADMINTON_DOMAIN_REVIEWER or APPROVING_AUTHORITY under domain_review_service — and none is registered. A SOFTWARE_DEVELOPER, a REPOSITORY_AUTHOR, a model or this process may not approve a badminton-domain mapping. Until then every entry, including the five exact-identity ones, converts nothing.",
+ "decision_rule": "MAPPED only where the source gloss and the target label name the same stroke. Any merge of two differently-named source strokes into one target is a domain judgement and is left REQUIRES_REVIEW with the specific question stated.",
+ "entries": [
+  {
+   "source_label": "放小球",
+   "source_label_english": "net shot",
+   "target_label": "NET_SHOT",
+   "mapping_status": "MAPPED",
+   "source_strokes": 15552,
+   "source_counts": {
+    "ShuttleSet": 6290,
+    "ShuttleSet22": 9262
+   },
+   "datasets": [
+    "ShuttleSet",
+    "ShuttleSet22"
+   ],
+   "review_required": false,
+   "mapping_basis": "Exact semantic match: gloss 'net shot', target NET_SHOT."
+  },
+  {
+   "source_label": "挑球",
+   "source_label_english": "lob",
+   "target_label": null,
+   "mapping_status": "REQUIRES_REVIEW",
+   "source_strokes": 14162,
+   "source_counts": {
+    "ShuttleSet": 5331,
+    "ShuttleSet22": 8831
+   },
+   "datasets": [
+    "ShuttleSet",
+    "ShuttleSet22"
+   ],
+   "review_required": true,
+   "mapping_basis": "Gloss 'lob'. LIFT and lob are often used synonymously, but ShuttleSet keeps 挑球 and 防守回挑 separate and the target taxonomy has one LIFT class. Whether both source labels collapse into LIFT is a domain decision."
+  },
+  {
+   "source_label": "擋小球",
+   "source_label_english": "return net",
+   "target_label": null,
+   "mapping_status": "REQUIRES_REVIEW",
+   "source_strokes": 9248,
+   "source_counts": {
+    "ShuttleSet": 3620,
+    "ShuttleSet22": 5628
+   },
+   "datasets": [
+    "ShuttleSet",
+    "ShuttleSet22"
+   ],
+   "review_required": true,
+   "mapping_basis": "Gloss 'return net'. Plausibly NET_SHOT, but ShuttleSet distinguishes it from 放小球 and it is the third most frequent label in the corpus (3,620 strokes). Merging it would nearly double the NET_SHOT class."
+  },
+  {
+   "source_label": "長球",
+   "source_label_english": "clear",
+   "target_label": "CLEAR",
+   "mapping_status": "MAPPED",
+   "source_strokes": 7922,
+   "source_counts": {
+    "ShuttleSet": 2922,
+    "ShuttleSet22": 5000
+   },
+   "datasets": [
+    "ShuttleSet",
+    "ShuttleSet22"
+   ],
+   "review_required": false,
+   "mapping_basis": "Exact semantic match: gloss 'clear', target CLEAR."
+  },
+  {
+   "source_label": "殺球",
+   "source_label_english": "smash",
+   "target_label": "SMASH",
+   "mapping_status": "MAPPED",
+   "source_strokes": 6618,
+   "source_counts": {
+    "ShuttleSet": 2586,
+    "ShuttleSet22": 4032
+   },
+   "datasets": [
+    "ShuttleSet",
+    "ShuttleSet22"
+   ],
+   "review_required": false,
+   "mapping_basis": "Exact semantic match: the ShuttleSet gloss is 'smash' and the target label is SMASH. No merge and no interpretation involved."
+  },
+  {
+   "source_label": "切球",
+   "source_label_english": "drop",
+   "target_label": "DROP",
+   "mapping_status": "MAPPED",
+   "source_strokes": 6086,
+   "source_counts": {
+    "ShuttleSet": 2144,
+    "ShuttleSet22": 3942
+   },
+   "datasets": [
+    "ShuttleSet",
+    "ShuttleSet22"
+   ],
+   "review_required": false,
+   "mapping_basis": "Exact semantic match: gloss 'drop', target DROP."
+  },
+  {
+   "source_label": "推球",
+   "source_label_english": "push",
+   "target_label": null,
+   "mapping_status": "REQUIRES_REVIEW",
+   "source_strokes": 5722,
+   "source_counts": {
+    "ShuttleSet": 2925,
+    "ShuttleSet22": 2797
+   },
+   "datasets": [
+    "ShuttleSet",
+    "ShuttleSet22"
+   ],
+   "review_required": true,
+   "mapping_basis": "Gloss 'push'. A push is not a drive; assigning it to DRIVE would merge two strokes the source keeps apart, and 2,925 strokes is large enough to change what DRIVE means."
+  },
+  {
+   "source_label": "發短球",
+   "source_label_english": "short service",
+   "target_label": null,
+   "mapping_status": "EXCLUDED",
+   "source_strokes": 5105,
+   "source_counts": {
+    "ShuttleSet": 2051,
+    "ShuttleSet22": 3054
+   },
+   "datasets": [
+    "ShuttleSet",
+    "ShuttleSet22"
+   ],
+   "review_required": true,
+   "mapping_basis": "Gloss 'short service'. SERVE is DECLARED_INACTIVE in the project taxonomy and HIGH_SERVE / LOW_SERVE / FLICK_SERVE are NOT_DECLARED, so there is no target label to map a service to."
+  },
+  {
+   "source_label": "點扣",
+   "source_label_english": "wrist smash",
+   "target_label": null,
+   "mapping_status": "REQUIRES_REVIEW",
+   "source_strokes": 4019,
+   "source_counts": {
+    "ShuttleSet": 1648,
+    "ShuttleSet22": 2371
+   },
+   "datasets": [
+    "ShuttleSet",
+    "ShuttleSet22"
+   ],
+   "review_required": true,
+   "mapping_basis": "Gloss 'wrist smash'. Plausibly SMASH, but a wrist smash is a distinct stroke in the BLSR representation and merging it into SMASH changes what a SMASH count means. A badminton authority must decide whether the target SMASH class includes wrist smashes."
+  },
+  {
+   "source_label": "未知球種",
+   "source_label_english": "unknown shot type",
+   "target_label": null,
+   "mapping_status": "EXCLUDED",
+   "source_strokes": 2485,
+   "source_counts": {
+    "ShuttleSet": 1407,
+    "ShuttleSet22": 1078
+   },
+   "datasets": [
+    "ShuttleSet",
+    "ShuttleSet22"
+   ],
+   "review_required": true,
+   "mapping_basis": "Gloss 'unknown shot type'. The annotators' own refusal to name the stroke. It is not in the README's translation table at all. Mapping it to any target would convert an explicit unknown into a label."
+  },
+  {
+   "source_label": "過度切球",
+   "source_label_english": "passive drop",
+   "target_label": null,
+   "mapping_status": "REQUIRES_REVIEW",
+   "source_strokes": 2443,
+   "source_counts": {
+    "ShuttleSet": 1356,
+    "ShuttleSet22": 1087
+   },
+   "datasets": [
+    "ShuttleSet",
+    "ShuttleSet22"
+   ],
+   "review_required": true,
+   "mapping_basis": "Gloss 'passive drop'. Plausibly DROP. NOTE: the README's translation table spells this 過渡切球; the data contains 過度切球. See the audit."
+  },
+  {
+   "source_label": "勾球",
+   "source_label_english": "cross-court net shot",
+   "target_label": null,
+   "mapping_status": "REQUIRES_REVIEW",
+   "source_strokes": 2248,
+   "source_counts": {
+    "ShuttleSet": 1371,
+    "ShuttleSet22": 877
+   },
+   "datasets": [
+    "ShuttleSet",
+    "ShuttleSet22"
+   ],
+   "review_required": true,
+   "mapping_basis": "Gloss 'cross-court net shot'. Direction-qualified variant of a net shot; whether the target NET_SHOT class is direction-agnostic is undecided."
+  },
+  {
+   "source_label": "平球",
+   "source_label_english": "drive",
+   "target_label": "DRIVE",
+   "mapping_status": "MAPPED",
+   "source_strokes": 1494,
+   "source_counts": {
+    "ShuttleSet": 700,
+    "ShuttleSet22": 794
+   },
+   "datasets": [
+    "ShuttleSet",
+    "ShuttleSet22"
+   ],
+   "review_required": false,
+   "mapping_basis": "Exact semantic match: gloss 'drive', target DRIVE."
+  },
+  {
+   "source_label": "發長球",
+   "source_label_english": "long service",
+   "target_label": null,
+   "mapping_status": "EXCLUDED",
+   "source_strokes": 1402,
+   "source_counts": {
+    "ShuttleSet": 373,
+    "ShuttleSet22": 1029
+   },
+   "datasets": [
+    "ShuttleSet",
+    "ShuttleSet22"
+   ],
+   "review_required": true,
+   "mapping_basis": "Gloss 'long service'. Same as 發短球."
+  },
+  {
+   "source_label": "後場抽平球",
+   "source_label_english": "back-court drive",
+   "target_label": null,
+   "mapping_status": "REQUIRES_REVIEW",
+   "source_strokes": 1256,
+   "source_counts": {
+    "ShuttleSet": 473,
+    "ShuttleSet22": 783
+   },
+   "datasets": [
+    "ShuttleSet",
+    "ShuttleSet22"
+   ],
+   "review_required": true,
+   "mapping_basis": "Gloss 'back-court drive'. Court-position-qualified variant of a drive; whether DRIVE is position-agnostic is undecided."
+  },
+  {
+   "source_label": "撲球",
+   "source_label_english": "rush",
+   "target_label": null,
+   "mapping_status": "REQUIRES_REVIEW",
+   "source_strokes": 1172,
+   "source_counts": {
+    "ShuttleSet": 512,
+    "ShuttleSet22": 660
+   },
+   "datasets": [
+    "ShuttleSet",
+    "ShuttleSet22"
+   ],
+   "review_required": true,
+   "mapping_basis": "Gloss 'rush'. Played at the net but as an attacking kill; NET_SHOT and SMASH are both arguable and the target taxonomy has no RUSH."
+  },
+  {
+   "source_label": "防守回挑",
+   "source_label_english": "defensive return lob",
+   "target_label": null,
+   "mapping_status": "REQUIRES_REVIEW",
+   "source_strokes": 913,
+   "source_counts": {
+    "ShuttleSet": 301,
+    "ShuttleSet22": 612
+   },
+   "datasets": [
+    "ShuttleSet",
+    "ShuttleSet22"
+   ],
+   "review_required": true,
+   "mapping_basis": "Gloss 'defensive return lob'. TWO plausible targets — LIFT (by stroke shape) or DEFENCE (by situation). The target taxonomy contains both, so this label cannot be assigned without deciding which axis DEFENCE names."
+  },
+  {
+   "source_label": "防守回抽",
+   "source_label_english": "defensive return drive",
+   "target_label": null,
+   "mapping_status": "REQUIRES_REVIEW",
+   "source_strokes": 899,
+   "source_counts": {
+    "ShuttleSet": 406,
+    "ShuttleSet22": 493
+   },
+   "datasets": [
+    "ShuttleSet",
+    "ShuttleSet22"
+   ],
+   "review_required": true,
+   "mapping_basis": "Gloss 'defensive return drive'. Same two-axis problem as 防守回挑: DRIVE by shape, DEFENCE by situation."
+  },
+  {
+   "source_label": "小平球",
+   "source_label_english": "driven flight",
+   "target_label": null,
+   "mapping_status": "REQUIRES_REVIEW",
+   "source_strokes": 94,
+   "source_counts": {
+    "ShuttleSet": 68,
+    "ShuttleSet22": 26
+   },
+   "datasets": [
+    "ShuttleSet",
+    "ShuttleSet22"
+   ],
+   "review_required": true,
+   "mapping_basis": "Gloss 'driven flight'. Plausibly DRIVE; a distinct source label with 68 strokes, which is below any usable class support on its own."
+  }
+ ],
+ "totals": {
+  "source_labels": 19,
+  "mapped": 5,
+  "requires_review": 11,
+  "excluded": 3,
+  "ambiguous": 0,
+  "strokes_total": 88840,
+  "strokes_mapped": 37672,
+  "strokes_requires_review": 42176,
+  "strokes_excluded": 8992,
+  "strokes_by_dataset": {
+   "ShuttleSet": 36484,
+   "ShuttleSet22": 52356
+  }
+ },
+ "mapped_support_per_target": {
+  "NET_SHOT": 15552,
+  "CLEAR": 7922,
+  "SMASH": 6618,
+  "DROP": 6086,
+  "DRIVE": 1494
+ },
+ "targets_with_no_mapped_source": [
+  "LIFT",
+  "DEFENCE"
+ ],
+ "source_urls": [
+  "https://github.com/wywyWang/CoachAI-Projects/tree/main/ShuttleSet",
+  "https://github.com/wywyWang/CoachAI-Projects/tree/main/CoachAI-Challenge-IJCAI2023/ShuttleSet22"
+ ],
+ "identical_vocabularies": "Both datasets use the same 19 `type` values, including 未知球種 and the 過度切球 spelling. A per-dataset mapping decision would be the same decision written twice, so the decisions are shared and the support is reported per dataset."
+}

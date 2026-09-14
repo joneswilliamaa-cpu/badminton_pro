@@ -1,0 +1,42 @@
+{
+ "service_version": "bfmd_freeze_audit/1",
+ "records": 11301,
+ "required_fields": [
+  "source_dataset",
+  "dataset_version",
+  "source_match_id",
+  "source_rally_grouping_key",
+  "source_shot_id",
+  "source_hit_frame",
+  "source_file",
+  "source_record_id",
+  "source_fingerprint",
+  "provenance_fingerprint"
+ ],
+ "orphan_records": 0,
+ "missing_field_counts": {},
+ "records_with_a_project_event": 44,
+ "events_without_source_provenance": 0,
+ "chain": [
+  "BFMD",
+  "match",
+  "video",
+  "rally",
+  "source shot",
+  "source frame",
+  "project contact event",
+  "project feature extraction",
+  "feature fingerprint"
+ ],
+ "complete": true,
+ "generated_at": "2026-09-12T01:49:26.609316+00:00",
+ "dataset_fingerprint": {
+  "service_version": "bfmd_freeze_audit/1",
+  "dataset_fingerprint": "0197d6e77e4869a7a65612dd155cca2711f3980c1634c067f331bb0f97d4e8fc",
+  "records": 11301,
+  "recomputed": "0197d6e77e4869a7a65612dd155cca2711f3980c1634c067f331bb0f97d4e8fc",
+  "stable": true,
+  "DATASET_NONDETERMINISM": false,
+  "definition": "SHA-256 over the sorted per-record 'shot|source|event|feature' fingerprint lines"
+ }
+}

@@ -1,0 +1,67 @@
+{
+  "MATCH_ANALYTICS_ACCURACY": "NOT_MEASURED",
+  "frames": 54000,
+  "wall_seconds": 0.29,
+  "finalize_seconds": 0.00023,
+  "retained_rally_references": 128,
+  "retained_rally_capacity": 128,
+  "retained_rally_durations": 142,
+  "rally_durations_dropped": 0,
+  "retained_player_records": 64,
+  "retained_player_capacity": 64,
+  "players_bounded": true,
+  "rallies_bounded": true,
+  "evicted_tracks": 7746,
+  "evicted_rallies": 7,
+  "closed_rally_candidates": 135,
+  "duplicate_rally_ids": 0,
+  "active_aggregation_state": {
+    "per_track_slots": 15,
+    "per_rally_slots": 8,
+    "per_frame_history_retained": 0,
+    "note": "per-track and per-rally state is fixed-width; there is no sample list to grow. The only bounded collections are the two maps and the two duration deques, and every eviction is counted."
+  },
+  "finalized_match_state": {
+    "sections": 10,
+    "metrics": 64,
+    "analysis_id": "match_ea773963dcb779df"
+  },
+  "no_nan_or_infinity": true,
+  "analytics_failures": 0,
+  "scope_violations": 0,
+  "rss_start_mb": 27.953,
+  "rss_end_mb": 28.094,
+  "rss_drift_mb": 0.141,
+  "rss_peak_mb": 28.062,
+  "rss_note": "drift is end minus start. Peak is the high-water mark. A peak that returns is a working set; a drift that does not is a leak.",
+  "memory_scaling": [
+    {
+      "frames": 54000,
+      "drift_mb": 0.082,
+      "tracked_players": 64,
+      "tracked_rally_candidates": 128,
+      "evicted_tracks": 7746,
+      "evicted_rallies": 7
+    },
+    {
+      "frames": 108000,
+      "drift_mb": 0.016,
+      "tracked_players": 64,
+      "tracked_rally_candidates": 128,
+      "evicted_tracks": 15554,
+      "evicted_rallies": 142
+    },
+    {
+      "frames": 216000,
+      "drift_mb": 0.016,
+      "tracked_players": 64,
+      "tracked_rally_candidates": 128,
+      "evicted_tracks": 31172,
+      "evicted_rallies": 412
+    }
+  ],
+  "memory_scaling_bounded": true,
+  "memory_scaling_note": "the same workload at 1x, 2x and 4x the frame count. A bounded working set reaches its caps and stays there, so drift must NOT scale with run length.",
+  "workload": "one long-lived track for the whole run, a fresh short-lived track every 7 frames, empty frames every 300, predicted-only intervals, and a rally candidate open for 250 of every 400 frames.",
+  "verdict": "PASS"
+}

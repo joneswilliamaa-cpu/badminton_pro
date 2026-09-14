@@ -1,0 +1,195 @@
+{
+ "split_version": "attribution_split/1",
+ "SPLIT_STATUS": "REFUSED_REVIEWER_EVIDENCE",
+ "structural_checks": [
+  {
+   "requirement": "clips_registered_before_inspection",
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "requirement": "footage_leakage_audit_clean",
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "requirement": "event_leakage_audit_clean",
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "requirement": "selection_history_independent",
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "requirement": "valid_badminton_content",
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "requirement": "minimum_independent_sessions",
+   "required": 2,
+   "result": "PASS"
+  },
+  {
+   "requirement": "two_independent_human_reviewers",
+   "required": 2,
+   "result": "FAIL"
+  },
+  {
+   "requirement": "settled_ground_truth_labels",
+   "required": 1,
+   "result": "FAIL"
+  },
+  {
+   "requirement": "sample_adequacy_thresholds_approved",
+   "required": true,
+   "result": "FAIL"
+  }
+ ],
+ "failed_requirements": [
+  "two_independent_human_reviewers",
+  "settled_ground_truth_labels",
+  "sample_adequacy_thresholds_approved"
+ ],
+ "independent_sessions_with_events": [
+  "session_001",
+  "session_002",
+  "session_003",
+  "session_004",
+  "session_005",
+  "session_006",
+  "session_007",
+  "session_008",
+  "session_010"
+ ],
+ "clips_with_events": [
+  "nf_backhand_clear_0001",
+  "nf_backhand_clear_0003",
+  "nf_backhand_clear_0005",
+  "nf_backhand_drive_0009",
+  "nf_backhand_drive_0012",
+  "nf_backhand_drive_0013",
+  "nf_backhand_drop_0001",
+  "nf_backhand_lift_0008",
+  "nf_backhand_lift_0009",
+  "nf_backhand_net_shot_0003",
+  "nf_backhand_net_shot_0004",
+  "nf_backhand_net_shot_0005",
+  "nf_backhand_net_shot_0006",
+  "nf_backhand_net_shot_0011",
+  "nf_backhand_net_shot_0013",
+  "nf_backhand_net_shot_0014",
+  "nf_backhand_net_shot_0049",
+  "nf_forehand_drive_0006",
+  "nf_forehand_drive_0007",
+  "nf_forehand_drive_0008",
+  "nf_forehand_drive_0012",
+  "nf_forehand_drive_0013",
+  "nf_forehand_drive_0017",
+  "nf_forehand_lift_0022",
+  "nf_forehand_lift_0024",
+  "nf_forehand_lift_0026"
+ ],
+ "events_per_clip": {
+  "nf_backhand_clear_0001": 4,
+  "nf_backhand_clear_0002": 3,
+  "nf_backhand_clear_0003": 4,
+  "nf_backhand_clear_0005": 4,
+  "nf_backhand_drive_0005": 2,
+  "nf_backhand_drive_0006": 2,
+  "nf_backhand_drive_0007": 3,
+  "nf_backhand_drive_0009": 4,
+  "nf_backhand_drive_0012": 6,
+  "nf_backhand_drive_0013": 6,
+  "nf_backhand_drop_0001": 4,
+  "nf_backhand_lift_0008": 6,
+  "nf_backhand_lift_0009": 4,
+  "nf_backhand_net_shot_0003": 5,
+  "nf_backhand_net_shot_0004": 5,
+  "nf_backhand_net_shot_0005": 7,
+  "nf_backhand_net_shot_0006": 4,
+  "nf_backhand_net_shot_0011": 4,
+  "nf_backhand_net_shot_0013": 4,
+  "nf_backhand_net_shot_0014": 6,
+  "nf_backhand_net_shot_0049": 4,
+  "nf_forehand_drive_0006": 4,
+  "nf_forehand_drive_0007": 4,
+  "nf_forehand_drive_0008": 4,
+  "nf_forehand_drive_0012": 4,
+  "nf_forehand_drive_0013": 4,
+  "nf_forehand_drive_0017": 4,
+  "nf_forehand_lift_0022": 2,
+  "nf_forehand_lift_0024": 2,
+  "nf_forehand_lift_0026": 2
+ },
+ "events_per_session": {
+  "session_001": 16,
+  "session_002": 11,
+  "session_003": 12,
+  "session_004": 12,
+  "session_005": 14,
+  "session_006": 6,
+  "session_007": 16,
+  "session_008": 15,
+  "session_009": 7,
+  "session_010": 12
+ },
+ "independent_human_reviewers": 0,
+ "settled_labels": 0,
+ "sample_adequacy": {
+  "checks": [
+   {
+    "check": "minimum_meaningful_frozen_clips",
+    "threshold": null,
+    "measured": 26,
+    "result": "NOT_MEASURED",
+    "threshold_authority": "NOT_APPROVED"
+   },
+   {
+    "check": "minimum_events_per_meaningful_clip",
+    "threshold": null,
+    "measured": 2,
+    "result": "NOT_MEASURED",
+    "threshold_authority": "NOT_APPROVED"
+   },
+   {
+    "check": "no_single_clip_dominates_positives",
+    "threshold": null,
+    "measured": 0.08,
+    "result": "NOT_MEASURED",
+    "threshold_authority": "NOT_APPROVED"
+   },
+   {
+    "check": "multi_player_events",
+    "threshold": null,
+    "measured": 121,
+    "result": "NOT_MEASURED",
+    "threshold_authority": "NOT_APPROVED"
+   },
+   {
+    "check": "ambiguity_events",
+    "threshold": null,
+    "measured": 10,
+    "result": "NOT_MEASURED",
+    "threshold_authority": "NOT_APPROVED"
+   }
+  ],
+  "unapproved_thresholds": [
+   "minimum_meaningful_frozen_clips",
+   "minimum_events_per_meaningful_clip",
+   "no_single_clip_dominates_positives",
+   "multi_player_events",
+   "ambiguity_events"
+  ],
+  "failed": [],
+  "SAMPLE_ADEQUACY": "NOT_APPROVED",
+  "rule": "thresholds must come from an approved product requirement, a documented evaluation standard, or an explicitly approved policy. A threshold derived from the measured result would guarantee a pass.",
+  "authority_note": "no approved authority exists for any of these thresholds. CONTACT_GROUND_TRUTH_FINAL.json records its own acceptance criteria as 'PROPOSED', which is not an approval, and no product requirement or evaluation standard in this repository sets a bar for attribution. They stay null and SAMPLE_ADEQUACY reports NOT_APPROVED."
+ },
+ "split_unit": "SESSION (>= CLIP). No event from one session may appear in both development and frozen.",
+ "built_at_local_time": "2026-08-27 22:02:31",
+ "no_manifest_written": true,
+ "note": "no ATTRIBUTION_EVALUATION_SPLIT_MANIFEST.json was written. A manifest naming a frozen split that does not validly exist would make every later number look supported by held-out evidence."
+}

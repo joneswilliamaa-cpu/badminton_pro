@@ -1,0 +1,60 @@
+{
+  "layer": "PLAYER_PERFORMANCE_ANALYTICS",
+  "state": "READY_FOR_MEASUREMENT",
+  "production": "DO_NOT_SHIP_ENABLED",
+  "promotion": "NOT_PROMOTED",
+  "promotion_reason": "NOT_PROMOTED is accurate here and REFUSED_NOT_LOCKED would not be: the layer is structurally complete and measurable, and the reason it is not promoted is that the validation workflow has not been run. No promotion decision was attempted and none failed.",
+  "safe_to_ship_disabled": true,
+  "blockers": [
+    {
+      "requirement": "metric correctness established against ground truth",
+      "status": "MISSING",
+      "detail": "no annotated distance, speed or court position exists in this repository. Nothing has been compared to a true value."
+    },
+    {
+      "requirement": "identity correctness for the intended scope",
+      "status": "MISSING",
+      "detail": "analytics are keyed to local track ids. Track fragmentation and id switches are known and unquantified for this use, so a per-player total may be split across ids or pooled across people."
+    },
+    {
+      "requirement": "court-coordinate correctness",
+      "status": "MISSING",
+      "detail": "the homography is validated per frame by the court model's own criterion, which is not the same as being metrically correct. No measured court position has been checked against a surveyed point."
+    },
+    {
+      "requirement": "player comparison validity",
+      "status": "MISSING",
+      "detail": "no validated evaluation policy defines what a comparison means. The engine reports HIGHER/TIE/NOT_COMPARABLE and refuses to rank."
+    },
+    {
+      "requirement": "appropriate evaluation corpus",
+      "status": "MISSING",
+      "detail": "would need per-frame annotated player positions on real match footage. None exists."
+    },
+    {
+      "requirement": "clip-disjoint evaluation",
+      "status": "MISSING",
+      "detail": "not attempted; there is no corpus to split."
+    },
+    {
+      "requirement": "predeclared promotion policy",
+      "status": "MISSING",
+      "detail": "no thresholds have been declared, deliberately. Inventing one to make promotion reachable is the failure mode this refuses."
+    },
+    {
+      "requirement": "frozen evaluation",
+      "status": "MISSING",
+      "detail": "not attempted. No frozen access budget has been opened or spent."
+    }
+  ],
+  "blockers_missing": 8,
+  "blockers_total": 8,
+  "measured_verdicts": {
+    "arm_abc": "PASS",
+    "determinism": "PASS",
+    "failure_injection": "PASS",
+    "soak": "PASS",
+    "negative_control": "PASS"
+  },
+  "recommended_next_step": "annotate player ground-contact positions on real match footage, at a sampled frame rate, with two independent reviewers, and measure court-coordinate error against surveyed court points. Without that, every number this layer emits stays a statement about the tracker rather than about a player."
+}

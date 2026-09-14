@@ -1,0 +1,14 @@
+{
+ "agreement_statistic": "Cohen's kappa",
+ "statistic_justification": "two fixed raters, one nominal three-category scale, every item rated by both. Percentage agreement alone is inflated by the marginal distribution.",
+ "reviewers_round_1": [],
+ "reviewers_round_2": [],
+ "independent_reviewer_count": 0,
+ "MULTI_REVIEWER_AGREEMENT": "NOT_MEASURED",
+ "reason": "round 1 has 0 reviewer(s) and round 2 has 0. Agreement between fewer than two independent reviewers is not a quantity. No agreement figure is reported, and none is inferred.",
+ "packet_level": null,
+ "event_level": null,
+ "registered_reviewers": [],
+ "annotations_round_1": 0,
+ "annotations_round_2": 0
+}

@@ -1,0 +1,133 @@
+{
+  "decision_version": "production_full_stack_decision/1",
+  "generated_at": null,
+  "runtime_status": "ENABLED",
+  "evidence_status": "NOT_VALIDATED",
+  "two_dimensions_are_independent": "RUNTIME_STATUS says whether the component executes. EVIDENCE_STATUS says whether anyone has checked that what it emits is true. This enablement moved the first and could not move the second.",
+  "headline": "Enabled for production runtime does not mean validated for analytical correctness.",
+  "perception": {
+    "court_detection": {
+      "runtime": "ENABLED",
+      "evidence": "MEASURED"
+    },
+    "player_tracking": {
+      "runtime": "ENABLED",
+      "evidence": "MEASURED"
+    },
+    "pose": {
+      "runtime": "ENABLED",
+      "evidence": "MEASURED"
+    },
+    "racket_detection": {
+      "runtime": "ENABLED",
+      "evidence": "MEASURED"
+    },
+    "shuttle_detection": {
+      "runtime": "ENABLED",
+      "evidence": "MEASURED"
+    }
+  },
+  "components": {
+    "contact_detection": {
+      "runtime": "ENABLED",
+      "evidence": "NOT_VALIDATED",
+      "accuracy": "NOT_MEASURED",
+      "ground_truth_available": false
+    },
+    "contact_event_segmentation": {
+      "runtime": "ENABLED",
+      "evidence": "NOT_VALIDATED",
+      "accuracy": "NOT_MEASURED",
+      "ground_truth_available": false
+    },
+    "player_racket_attribution": {
+      "runtime": "ENABLED",
+      "evidence": "NOT_VALIDATED",
+      "accuracy": "NOT_MEASURED",
+      "ground_truth_available": false
+    },
+    "contact_event_attribution": {
+      "runtime": "ENABLED",
+      "evidence": "NOT_VALIDATED",
+      "accuracy": "NOT_MEASURED",
+      "ground_truth_available": false
+    },
+    "shot_feature_extraction": {
+      "runtime": "ENABLED",
+      "evidence": "NOT_VALIDATED",
+      "accuracy": "NOT_MEASURED",
+      "ground_truth_available": false
+    },
+    "shot_classification": {
+      "runtime": "ENABLED",
+      "evidence": "NOT_VALIDATED",
+      "accuracy": "NOT_MEASURED",
+      "ground_truth_available": false
+    },
+    "rally_segmentation": {
+      "runtime": "ENABLED",
+      "evidence": "NOT_VALIDATED",
+      "accuracy": "NOT_MEASURED",
+      "ground_truth_available": false
+    },
+    "player_performance_analytics": {
+      "runtime": "ENABLED",
+      "evidence": "NOT_VALIDATED",
+      "accuracy": "NOT_MEASURED",
+      "ground_truth_available": false
+    },
+    "match_analytics": {
+      "runtime": "ENABLED",
+      "evidence": "NOT_VALIDATED",
+      "accuracy": "NOT_MEASURED",
+      "ground_truth_available": false
+    },
+    "llm_performance_analysis": {
+      "runtime": "ENABLED",
+      "evidence": "NOT_VALIDATED",
+      "accuracy": "NOT_MEASURED",
+      "ground_truth_available": false,
+      "grounding": "ENFORCED",
+      "effective_runtime": "FAIL_CLOSED_MODEL_ABSENT",
+      "declared_model": "Qwen2.5-1.5B",
+      "substitute_used": false
+    }
+  },
+  "verification": {
+    "regression_suite": "PASS",
+    "tests_passed": 2201,
+    "tests_failed": 0,
+    "existing_tests_modified": 0,
+    "end_to_end": "PASS",
+    "determinism": "PASS",
+    "negative_control": "PASS",
+    "soak": "PASS",
+    "rollback": "PASS",
+    "production_mutation": "PASS",
+    "production_mutation_detail": {
+      "config_unchanged": true,
+      "base_config_unchanged": true,
+      "checkpoints_unchanged": true,
+      "llm_model_unchanged": true,
+      "shipped_config_file_untouched": true
+    },
+    "clips_run": {
+      "video2_edwin": "PASS",
+      "video1_kff": "PASS",
+      "video4_allindia": "PASS",
+      "video21_amateur": "PASS"
+    }
+  },
+  "not_claimed": {
+    "real_time": "measured 3.0-3.2 fps on 30/60 fps sources",
+    "accuracy": "no ground truth exists for any downstream layer",
+    "validated_analytics": "zero, structurally",
+    "llm_quality": "the declared model is absent; the layer fails closed"
+  },
+  "blocking_for_validation": [
+    "zero independent human reviewers",
+    "no locked evaluation policy or threshold authority",
+    "footage resolves to a single session, so no session-disjoint split exists",
+    "Qwen2.5-1.5B is not present on this machine"
+  ]
+}

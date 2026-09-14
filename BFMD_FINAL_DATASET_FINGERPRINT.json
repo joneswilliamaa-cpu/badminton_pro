@@ -1,0 +1,10 @@
+{
+ "service_version": "bfmd_freeze_audit/1",
+ "dataset_fingerprint": "40e22e01950a9e4f6dbeec15abbf07df0e11a93f03ada0b645bbdfd2f36f497c",
+ "records": 11301,
+ "recomputed": "40e22e01950a9e4f6dbeec15abbf07df0e11a93f03ada0b645bbdfd2f36f497c",
+ "stable": true,
+ "DATASET_NONDETERMINISM": false,
+ "definition": "SHA-256 over the sorted per-record 'shot|source|event|feature' fingerprint lines",
+ "generated_at": "2026-09-13T18:43:00.951726+00:00"
+}

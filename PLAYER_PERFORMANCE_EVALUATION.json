@@ -1,0 +1,38 @@
+{
+  "layer": "player_performance",
+  "metrics": {
+    "validated_contact_count": {
+      "status": "NOT_MEASURED",
+      "validated": false,
+      "depends_on": [
+        "contact",
+        "attribution"
+      ],
+      "dependency_statuses": {
+        "contact": "NOT_MEASURED",
+        "attribution": "NOT_MEASURED"
+      },
+      "note": "every dependency must be VALIDATED before this can be; the weakest dependency sets the ceiling"
+    },
+    "movement_distance_px": {
+      "status": "MEASURED",
+      "validated": false,
+      "depends_on": [],
+      "note": "measured by perception; measuring is not validating"
+    },
+    "court_coverage_m": {
+      "status": "UNAVAILABLE",
+      "validated": false,
+      "depends_on": [
+        "court_calibration"
+      ],
+      "dependency_statuses": {
+        "court_calibration": "UNAVAILABLE"
+      },
+      "note": "every dependency must be VALIDATED before this can be; the weakest dependency sets the ceiling"
+    }
+  },
+  "validated_metrics": 0,
+  "state": "NOT_VALIDATED",
+  "propagation_rule": "a downstream metric is at most as validated as its least-validated dependency. Nothing is promoted because the layer above it ran."
+}

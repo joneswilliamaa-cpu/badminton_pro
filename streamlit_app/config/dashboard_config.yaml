@@ -1,0 +1,97 @@
+# =============================================================================
+# DASHBOARD CONFIGURATION
+#
+# This configures the UI ONLY. It cannot enable a pipeline component, change a
+# threshold, alter a checkpoint, or promote anything: those live in
+# config/unified_pipeline.yaml and the promotion artefacts, and the dashboard is
+# a consumer of them.
+#
+# There is deliberately no key here that turns a component on. If such a key
+# existed, the dashboard would become a second place where enablement is decided,
+# and the two would drift.
+# =============================================================================
+
+schema_version: dashboard_config/1
+
+app:
+  title: "Badminton AI Analytics"
+  icon: "🏸"
+  layout: wide
+  # Loopback only. Streamlit's default binds every interface, and this app exposes
+  # analysis controls and a local model.
+  bind_address: "127.0.0.1"
+  port: 8501
+
+upload:
+  allowed_extensions: [".mp4", ".mov", ".avi", ".mkv"]
+  max_bytes: 2147483648           # 2 GB
+  directory: "outputs/uploads"
+  # Identity is the content digest. A filename is a label, never an identity:
+  # two uploads of the same bytes are the same video whatever they are called.
+  identity: "sha256_content_digest"
+  cleanup_after_seconds: 86400
+
+analysis:
+  default_seconds: 10.0
+  min_seconds: 2.0
+  max_seconds: 120.0
+  timeout_seconds: 3600
+  # Measured on this machine over real clips. Used only to predict how long a run
+  # will take. It is not a target and not a claim about real-time operation.
+  measured_throughput_fps: 3.1
+  concurrent_runs_per_video: 1
+  output_directory: "outputs/analysis"
+  annotated_directory: "outputs/annotated"
+
+# Overlay toggles map onto the pipeline renderer's own draw_* switches. The
+# dashboard never draws; it asks the pipeline to.
+overlays:
+  renderer: [court, players, rackets, shuttle]
+  inspector: [player_ids, contact_candidates, contact_events, rally_boundaries,
+              shot_labels]
+
+llm:
+  declared_model: "Qwen2.5-1.5B"
+  # Never substituted, whatever the circumstances. Qwen3-VL-8B-Instruct is cached
+  # on this machine and is a different model of a different size and modality.
+  forbidden_substitutes:
+    - "Qwen3-VL-8B-Instruct"
+    - "Qwen2.5-1.5B-Instruct"
+    - "Qwen2.5-7B"
+    - "Qwen2-1.5B"
+  max_new_tokens: 256
+  timeout_seconds: 300
+  # Only value-bearing evidence cells are sent. An UNAVAILABLE metric is reported
+  # by the dashboard itself; giving it to a model invites it to fill the gap.
+  send_only_value_bearing_evidence: true
+  require_evidence_id_per_claim: true
+
+cache:
+  # Every component that could change the answer is in the key. A cache keyed on
+  # the video alone returns yesterday's analytics for today's configuration and
+  # nothing on screen looks wrong.
+  key_components: [video_digest, pipeline_version, config_digest, model_digest]
+  ttl_seconds: 3600
+
+security:
+  sanitise_filenames: true
+  refuse_path_traversal: true
+  execute_uploads: false
+  # Model paths and filesystem internals are never rendered to the page.
+  expose_filesystem_paths: false
+  expose_model_paths: false
+
+# What this dashboard is forbidden from doing. Enforced in code and by tests, not
+# by convention.
+production_safety:
+  may_change_checkpoints: false
+  may_change_model_weights: false
+  may_change_pipeline_config: false
+  may_modify_evaluation_policy: false
+  may_modify_ground_truth: false
+  may_open_frozen_evaluation: false
+  may_promote_a_component: false
+  note: >
+    The dashboard is a consumer of the pipeline. Promotion remains an explicit
+    backend operation with its own evidence requirements, and no button here can
+    perform one.

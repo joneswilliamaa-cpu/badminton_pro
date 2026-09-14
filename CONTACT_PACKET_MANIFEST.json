@@ -1,0 +1,1279 @@
+{
+ "manifest_version": "contact_packet_manifest/1",
+ "packets": 66,
+ "unique_packet_ids": 66,
+ "duplicate_packet_ids": [],
+ "exact_duplicate_content_digests": [],
+ "clips": [
+  "night_portrait",
+  "video1_kff",
+  "video2_edwin",
+  "video3_usopen",
+  "video4_allindia",
+  "video5_lindan"
+ ],
+ "clip_count": 6,
+ "labels_present": 0,
+ "leak_count": 0,
+ "leaks": [],
+ "sanitised_reviewer_packets_written": 66,
+ "sanitised_reviewer_packet_dir": "outputs\\contact_ground_truth\\reviewer_packets",
+ "originals_modified": false,
+ "stratum_asymmetry_probe": {
+  "measured": true,
+  "frame_count": {
+   "values_per_stratum": {
+    "MODEL_POSITIVE": [
+     19,
+     25
+    ],
+    "MODEL_NEGATIVE_NEAR_RACKET": [
+     25
+    ]
+   },
+   "separates": false,
+   "severity": "NONE"
+  },
+  "centre_shuttle_detected": {
+   "values_per_stratum": {
+    "MODEL_POSITIVE": [
+     true
+    ],
+    "MODEL_NEGATIVE_NEAR_RACKET": [
+     true
+    ]
+   },
+   "separates": false,
+   "severity": "NONE"
+  },
+  "shuttle_states_present": {
+   "values_per_stratum": {
+    "MODEL_POSITIVE": [
+     [
+      "DETECTED"
+     ],
+     [
+      "DETECTED",
+      "NO_DETECTION"
+     ]
+    ],
+    "MODEL_NEGATIVE_NEAR_RACKET": [
+     [
+      "DETECTED"
+     ],
+     [
+      "DETECTED",
+      "NO_DETECTION"
+     ]
+    ]
+   },
+   "separates": false,
+   "severity": "NONE"
+  },
+  "context_frames_each_side": {
+   "values_per_stratum": {
+    "MODEL_POSITIVE": [
+     12
+    ],
+    "MODEL_NEGATIVE_NEAR_RACKET": [
+     12
+    ]
+   },
+   "separates": false,
+   "severity": "NONE"
+  },
+  "note": "a property whose value sets are DISJOINT across strata separates them perfectly and is a HIGH-severity leak. Overlapping value sets are not a leak, though a strong distributional difference would still be worth recording."
+ },
+ "event_id_available_in_packet": false,
+ "event_id_note": "packets deliberately carry NO event_id: it is derived from the model's own peak frame and would let a reviewer join a packet to the model output before labelling. Event identity is reconstructed independently in STEP 6 from clip and frame chronology.",
+ "packet_rows": [
+  {
+   "packet_id": "cp_0001",
+   "clip": "video5_lindan",
+   "centre_frame_index": 87,
+   "frame_range": [
+    75,
+    99
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 30.000933605116156,
+   "content_digest": "2df54ef2b167f4849331be42591fa93e36b01596ac057c25859569ca0b56a9e5",
+   "reviewer_view_digest": "0e14f995239b5c47f3b7f9762e4ff86fd61814ca911e8ebd7b779b93b0d33829",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0002",
+   "clip": "video2_edwin",
+   "centre_frame_index": 18136,
+   "frame_range": [
+    18124,
+    18148
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 60.0,
+   "content_digest": "d2b93121ddd2a4d38c7dcf6a9fb3115009166be8ec5fbd6e1767ad15f8624d71",
+   "reviewer_view_digest": "fcd815fe1e81dd302369070a6313cb4b5908bf2cce8dab55bbc615b1bfc51b94",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0003",
+   "clip": "video5_lindan",
+   "centre_frame_index": 84,
+   "frame_range": [
+    72,
+    96
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 30.000933605116156,
+   "content_digest": "f6be4e59ffbe9cd45bf4be2874b424ed960188d5221b9790e23a440fac6704ca",
+   "reviewer_view_digest": "ea01624692c6b623e8b072e01769dc4d795ba4288da1a7d736afcda24d16a560",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0004",
+   "clip": "video2_edwin",
+   "centre_frame_index": 18006,
+   "frame_range": [
+    18000,
+    18018
+   ],
+   "frame_count": 19,
+   "width": 1280,
+   "height": 720,
+   "fps": 60.0,
+   "content_digest": "504a735e44dfc20fe7174a144bb0f2c5b84bc2bcdc5e33f78762f452f656bccb",
+   "reviewer_view_digest": "5b7532dddcb217e3e6ebda036483bff7a8a0c56f613d10cca4511c85371db1cc",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0005",
+   "clip": "video1_kff",
+   "centre_frame_index": 6247,
+   "frame_range": [
+    6235,
+    6259
+   ],
+   "frame_count": 25,
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.001408695585962,
+   "content_digest": "1de91948d92ff6ae0e9071015f8facd89a5b1e9bb53f1739005ed62102426624",
+   "reviewer_view_digest": "f269cab4812b0bfe0bde550d5a499e0d351348732c96d5c5fcace6ddc8cc31f2",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0006",
+   "clip": "video1_kff",
+   "centre_frame_index": 6416,
+   "frame_range": [
+    6404,
+    6428
+   ],
+   "frame_count": 25,
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.001408695585962,
+   "content_digest": "c99b88d5f4f9fdddb844eff121c11a48cbb168670c3741f575d44aa21f4744e6",
+   "reviewer_view_digest": "5484f0511b94beab3f393e3bf2e1cdc847d93ba4af66f7a74d2428371800e5f2",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0007",
+   "clip": "video2_edwin",
+   "centre_frame_index": 18400,
+   "frame_range": [
+    18388,
+    18412
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 60.0,
+   "content_digest": "59b9aad8f415c63122f5274e7cca120e8d95f5811350952b256af8279a14fbb6",
+   "reviewer_view_digest": "4521eb2470d849713db0f69328e11d082da355ec3de2b08cf5f4f0ffbde75e22",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0008",
+   "clip": "video5_lindan",
+   "centre_frame_index": 353,
+   "frame_range": [
+    341,
+    365
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 30.000933605116156,
+   "content_digest": "fd1f4024957f2f61eef401125e341ab7e074196931c2db1183b5a36f56144838",
+   "reviewer_view_digest": "953cc69dcc6444b90ab914d9ebbc716344bce1fb1b746756833e2d46da2e8492",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0009",
+   "clip": "video4_allindia",
+   "centre_frame_index": 1860,
+   "frame_range": [
+    1848,
+    1872
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 30.00288408888567,
+   "content_digest": "a63cf7f1ed1c20c9794dcd9d3fc0770a36d46df19f3b41d6fe3893881dab48af",
+   "reviewer_view_digest": "b34336b1d379889b49d127d37dc93494dd4f1e61df088c25cb78a03da87e96b4",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0010",
+   "clip": "video1_kff",
+   "centre_frame_index": 6415,
+   "frame_range": [
+    6403,
+    6427
+   ],
+   "frame_count": 25,
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.001408695585962,
+   "content_digest": "f3be189d3caf9ca10d8be4342c7761d8a9d0b25f0b977715427f5b89462cb47b",
+   "reviewer_view_digest": "5bcc1404677e73c3ce8807c8f064944859fde811aa7a520ce5338f24ad09736a",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0011",
+   "clip": "video1_kff",
+   "centre_frame_index": 6634,
+   "frame_range": [
+    6622,
+    6646
+   ],
+   "frame_count": 25,
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.001408695585962,
+   "content_digest": "aefb55e50ef5aac09d4b710e91fd63bec7925c0bb3b1d8dd007af90871e358cd",
+   "reviewer_view_digest": "89e8342f37a54f9f5e6784eb9d47e5c5178799258b6eb257332b86c80df544c0",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0012",
+   "clip": "video5_lindan",
+   "centre_frame_index": 212,
+   "frame_range": [
+    200,
+    224
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 30.000933605116156,
+   "content_digest": "a6ea4d97bcf9672d14b89844425e16bf6f3597551e93d85f128b3bc185ba7d6d",
+   "reviewer_view_digest": "78e9b0c7d453e9254e38f28ffeec622d66c01d8a2ccee5dd6e86b8af339595a3",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0013",
+   "clip": "video4_allindia",
+   "centre_frame_index": 1885,
+   "frame_range": [
+    1873,
+    1897
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 30.00288408888567,
+   "content_digest": "ea1e404f6d9a9df90036a688688580bb03d112753cf4a02c58e5b0bf847f8c15",
+   "reviewer_view_digest": "b09a57db2c2d02e6d696a67068e85fe56260b41481b4c3531f0596cfb8db12b4",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0014",
+   "clip": "video1_kff",
+   "centre_frame_index": 6622,
+   "frame_range": [
+    6610,
+    6634
+   ],
+   "frame_count": 25,
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.001408695585962,
+   "content_digest": "04cb04db62125460851358d75c6e79cb33a7aab61ebef662d3e4ebbc65ec84b2",
+   "reviewer_view_digest": "4e6b8ca7034da12ef26c1edcf853845c93f911e9341ca21122ee1b40e5c09778",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0015",
+   "clip": "video2_edwin",
+   "centre_frame_index": 18450,
+   "frame_range": [
+    18438,
+    18462
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 60.0,
+   "content_digest": "4362e87c461d2b94f88aee59c972e9140baf24fe7f35a7130378b03971974903",
+   "reviewer_view_digest": "fab65db7fd043f01c22332cfa8f4485771d5b00a4e0c96e0914d084b1698393b",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0016",
+   "clip": "video4_allindia",
+   "centre_frame_index": 2059,
+   "frame_range": [
+    2047,
+    2071
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 30.00288408888567,
+   "content_digest": "e5504212ea6da747433b8f0340ee1408a3ec4a72e4f940a86c4709ae9363a8b7",
+   "reviewer_view_digest": "6e60df10fb9209f477402c17ff127efb47267bf3b2cecd5ee47652c9dea820da",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0017",
+   "clip": "video1_kff",
+   "centre_frame_index": 6754,
+   "frame_range": [
+    6742,
+    6766
+   ],
+   "frame_count": 25,
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.001408695585962,
+   "content_digest": "29d8464e38af04cc89ce7ff48c4525789e599580fed228b3c577aa465fa1ec48",
+   "reviewer_view_digest": "19f9b17b2f419b9112ca9a580d83b82ae529ad1f3b1f753c3a2f661ebf590824",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0018",
+   "clip": "video4_allindia",
+   "centre_frame_index": 1426,
+   "frame_range": [
+    1414,
+    1438
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 30.00288408888567,
+   "content_digest": "8430d94040866210cf9745f22b738f4788a84391e51d3a4fa8b71c06973f8e71",
+   "reviewer_view_digest": "a99ebb8816dce7ef16d098abdda495d07120997e274cfeb922e07c9ed895763f",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0019",
+   "clip": "video5_lindan",
+   "centre_frame_index": 213,
+   "frame_range": [
+    201,
+    225
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 30.000933605116156,
+   "content_digest": "994688519b36b630c97bd873c2ca854b0da101651fc4cd8f641e401bf575ae49",
+   "reviewer_view_digest": "10aadfc335f1fffd0fd551cdaa3cb1573b467c9764d201a5d2b63086cb67e1d9",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0020",
+   "clip": "video4_allindia",
+   "centre_frame_index": 1494,
+   "frame_range": [
+    1482,
+    1506
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 30.00288408888567,
+   "content_digest": "69797a1be5ee86ff6c782c59b4e6e10a85177df5936b22733f15ec7daa400f35",
+   "reviewer_view_digest": "3c552e5b48b43beadeeef0567714fc6a2c94b555d11b653116ce0f88f364897a",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0021",
+   "clip": "video5_lindan",
+   "centre_frame_index": 227,
+   "frame_range": [
+    215,
+    239
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 30.000933605116156,
+   "content_digest": "3d703a950052789babe850fb164edd6b41c31390c62b5761bb99aee3cdbd9f24",
+   "reviewer_view_digest": "3cf488977af6c2152dead47febe063129aa5c2617d9b09621406b2ec6c788fa7",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0022",
+   "clip": "video1_kff",
+   "centre_frame_index": 6354,
+   "frame_range": [
+    6342,
+    6366
+   ],
+   "frame_count": 25,
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.001408695585962,
+   "content_digest": "8d8893a11fa522997c60326ec2c8a2f75045c8bebec850da09b7b8715ec7379e",
+   "reviewer_view_digest": "ebabe7f67f64bcfcbd79ce1d5f7f09ed8e79b58d0bf905097bcb8c8e5daa5a9d",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0023",
+   "clip": "video5_lindan",
+   "centre_frame_index": 247,
+   "frame_range": [
+    235,
+    259
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 30.000933605116156,
+   "content_digest": "dd6996b5eb81c12a06e2571de77f3576c44f1e2711628b86eaafb8836cdec3e7",
+   "reviewer_view_digest": "25f859c1ee6eda8476345a4d2165cddd59e149f96e4a8ef7e8fd7537c0040a08",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0024",
+   "clip": "video1_kff",
+   "centre_frame_index": 6255,
+   "frame_range": [
+    6243,
+    6267
+   ],
+   "frame_count": 25,
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.001408695585962,
+   "content_digest": "7821367aa831a1275c7fa0e4905aadae64d0b624e67083d9da3d672b8679cdbc",
+   "reviewer_view_digest": "612b33aab963ebe94cacd19eeb076426b2282d50ce623f5f05525667f6c68371",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0025",
+   "clip": "video5_lindan",
+   "centre_frame_index": 182,
+   "frame_range": [
+    170,
+    194
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 30.000933605116156,
+   "content_digest": "b5fb2ee014940769aa8c5d1d24da5d67fa4b32b63a99466d8aeee666cb03c048",
+   "reviewer_view_digest": "1127f6423ed3fe7e72ca63db6078399bd584f8ac2767fda0cd4f767ede0b938e",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0026",
+   "clip": "video4_allindia",
+   "centre_frame_index": 1999,
+   "frame_range": [
+    1987,
+    2011
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 30.00288408888567,
+   "content_digest": "50669d94b5961e0f8f0d81a95be7a2d398026ad93c260bed681bf48aca136f4c",
+   "reviewer_view_digest": "e46922e4994c904048e76ebb75d445cf5531bbe9dc8d3701584533286dca5412",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0027",
+   "clip": "video4_allindia",
+   "centre_frame_index": 1466,
+   "frame_range": [
+    1454,
+    1478
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 30.00288408888567,
+   "content_digest": "ddee60a063055ad968d12dc551952397791c8d1b1d59d64fb806232a428e556e",
+   "reviewer_view_digest": "2d232e7ba283201607d15928b6b4e3b578eca3eb62ca635656fc9fc7156c5507",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0028",
+   "clip": "video4_allindia",
+   "centre_frame_index": 1576,
+   "frame_range": [
+    1564,
+    1588
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 30.00288408888567,
+   "content_digest": "a7750629599d0f334e4a0b35859513220fec91878cf7dfc5a5d359da91528f99",
+   "reviewer_view_digest": "f2c592bd1e2b8ef3814dd0a064fa4446c2bdf0c2a07a332b52f7a30aed72f30e",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0029",
+   "clip": "video1_kff",
+   "centre_frame_index": 6025,
+   "frame_range": [
+    6013,
+    6037
+   ],
+   "frame_count": 25,
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.001408695585962,
+   "content_digest": "a30a3119e359bded505440628b86c632dbdbc27241464d51f47770937d022afb",
+   "reviewer_view_digest": "be91a3dd580d98d2d95aaaa7b62c6d82a739cfb0d1da1cfd3b366659d70c4765",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0030",
+   "clip": "video4_allindia",
+   "centre_frame_index": 1423,
+   "frame_range": [
+    1411,
+    1435
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 30.00288408888567,
+   "content_digest": "3d6a2dbd9721fda1ed98dddc5b4495761e2d44bc672730e399157b9d988097b4",
+   "reviewer_view_digest": "cf45ae5bb9807cf8dc01ef25d688201980d71ef04b13545f9f230c556738704d",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0031",
+   "clip": "video1_kff",
+   "centre_frame_index": 6355,
+   "frame_range": [
+    6343,
+    6367
+   ],
+   "frame_count": 25,
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.001408695585962,
+   "content_digest": "12d0146e02877dbefbcb9865a5641070c409d6e8b00f557ec7552e17a5635b23",
+   "reviewer_view_digest": "4b32e30ea6716f5ee3264a494900a9c4ae518d95853627fa667e1923b95c120c",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0032",
+   "clip": "video1_kff",
+   "centre_frame_index": 6026,
+   "frame_range": [
+    6014,
+    6038
+   ],
+   "frame_count": 25,
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.001408695585962,
+   "content_digest": "eb050c5b27cafebf73732192db3df81ab7c99cf5b126d14ded3e277cad2a8ff1",
+   "reviewer_view_digest": "c8875129c40a3947664bcdaaeb9fcbc5033bce5b882d0de574dda2b37236d0af",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0033",
+   "clip": "video2_edwin",
+   "centre_frame_index": 19258,
+   "frame_range": [
+    19246,
+    19270
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 60.0,
+   "content_digest": "560e36fa3d597adc6f9dc8b81384191e1cdccef6d3085500c38c283e6f702828",
+   "reviewer_view_digest": "93050ab7a321b5777cbce138977e0858c9adba4b4b206e5340631e24f9fb87e0",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0034",
+   "clip": "video2_edwin",
+   "centre_frame_index": 18262,
+   "frame_range": [
+    18250,
+    18274
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 60.0,
+   "content_digest": "67165dbe8e008daf2e2796680ab68b22a05087756d5d80a37062d054cdc399e4",
+   "reviewer_view_digest": "1fb2c6c135b1fe11e990f7a9d34890a2221095ba78aba14ba704ac8de7255f32",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0035",
+   "clip": "video4_allindia",
+   "centre_frame_index": 1824,
+   "frame_range": [
+    1812,
+    1836
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 30.00288408888567,
+   "content_digest": "6cc5b4f60ef3677dad738d4894b5da4a553d7780f07c0286f71b30ef98b46e21",
+   "reviewer_view_digest": "1825f6b511680c754433cbf0a70c5373d52d7fb8f0300f8f5ac8c5b4251f22b4",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0036",
+   "clip": "video1_kff",
+   "centre_frame_index": 6235,
+   "frame_range": [
+    6223,
+    6247
+   ],
+   "frame_count": 25,
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.001408695585962,
+   "content_digest": "b3cf09d0bff1ce70a7a9846160719481c2f7973896942bf0a90634fd05250bfa",
+   "reviewer_view_digest": "29068c0efde3f0365c6ccc6b952263cfbb84fb4c9a3e5d712001e004ea4ba1b8",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0037",
+   "clip": "video5_lindan",
+   "centre_frame_index": 454,
+   "frame_range": [
+    442,
+    466
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 30.000933605116156,
+   "content_digest": "a458d25a3cc085d56e7cf500e52f8312a87cb4847440db0e8e4a04c7910b224b",
+   "reviewer_view_digest": "60bd11cfa5409aca025d5c66a689b7c5a2cca8cb3872c2f396e01a8ae7027c51",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0038",
+   "clip": "video4_allindia",
+   "centre_frame_index": 1481,
+   "frame_range": [
+    1469,
+    1493
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 30.00288408888567,
+   "content_digest": "5179b4157cd7b09d0e17b273621d681b8562a5316c373356d3bf697e1abc6fff",
+   "reviewer_view_digest": "c0bba3e10d540042567ccc8c861f74b7b1c743da562b181fd680fd05f2b58295",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0039",
+   "clip": "video1_kff",
+   "centre_frame_index": 6631,
+   "frame_range": [
+    6619,
+    6643
+   ],
+   "frame_count": 25,
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.001408695585962,
+   "content_digest": "da4e90fae24ab6d3d68242622575d5b6888afcbf054d9546a04287c28d216c10",
+   "reviewer_view_digest": "512a54472cff0ec78af9af32bcecb6e9a9203db408c31a39d31d6e4c42e5c1eb",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0040",
+   "clip": "video4_allindia",
+   "centre_frame_index": 1435,
+   "frame_range": [
+    1423,
+    1447
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 30.00288408888567,
+   "content_digest": "80e73c0cc049d0ea26dc7ab4cc632e35928052f392a55eb40166438c37f0d467",
+   "reviewer_view_digest": "1673fa22735818dc97a4d67e85048bd43465f29d3fcaa582a9b0be176507e730",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0041",
+   "clip": "video3_usopen",
+   "centre_frame_index": 6090,
+   "frame_range": [
+    6078,
+    6102
+   ],
+   "frame_count": 25,
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.000400036105823,
+   "content_digest": "d64c2d04af0f64602e34cc2d839b2f83fca7c34a332a27f39b5dda43c8b92c15",
+   "reviewer_view_digest": "040bac1916c30a4bfa796f5701f77862c8c1f5032aaa824b7ba8ca1041f62a7f",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0042",
+   "clip": "video2_edwin",
+   "centre_frame_index": 19097,
+   "frame_range": [
+    19085,
+    19109
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 60.0,
+   "content_digest": "aa91cffa3b368a818b83509e02c755c003bac0f74143014b4f8540ed3b55a912",
+   "reviewer_view_digest": "e41bf96e66b0be08d21b2796014540d1eed6d0df17caa320697dfeac4f0f05d8",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0043",
+   "clip": "video1_kff",
+   "centre_frame_index": 6863,
+   "frame_range": [
+    6851,
+    6875
+   ],
+   "frame_count": 25,
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.001408695585962,
+   "content_digest": "e77d87f9c209259a20d53366a93086c7787ac24a4eb66fce56491d420c71b51d",
+   "reviewer_view_digest": "726c158099a2f2b54a7a6a67e2dc5ba3f3ef42454df9f6139bb1d829b06e764f",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0044",
+   "clip": "video5_lindan",
+   "centre_frame_index": 299,
+   "frame_range": [
+    287,
+    311
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 30.000933605116156,
+   "content_digest": "9a55adcab58845728287c17c27eda5a72d12b50ee2d24471fc71a4dbd3ebfa2f",
+   "reviewer_view_digest": "3bc7d02c801bf088f225f090c975e6d0ed30194f347ca3d208359c8c11826b72",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0045",
+   "clip": "video4_allindia",
+   "centre_frame_index": 1482,
+   "frame_range": [
+    1470,
+    1494
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 30.00288408888567,
+   "content_digest": "61ea6ce635eaf416369ebdde6d19f5172c2b0113ca7a4c62211bccf18b71a6e0",
+   "reviewer_view_digest": "215f862f0777231f96e9029668527386a78acfa09380f97dd1bde421b6c20cc4",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0046",
+   "clip": "video5_lindan",
+   "centre_frame_index": 135,
+   "frame_range": [
+    123,
+    147
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 30.000933605116156,
+   "content_digest": "dad1b27b9f822bdba878ebc0b549f91e4c459afc53ae27f209a0cc58376d4748",
+   "reviewer_view_digest": "fae2ab0d533cbe894300f1d06c47089c1df96c82f36e77a4181c9bddc2f951f6",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0047",
+   "clip": "night_portrait",
+   "centre_frame_index": 176,
+   "frame_range": [
+    164,
+    188
+   ],
+   "frame_count": 25,
+   "width": 720,
+   "height": 1280,
+   "fps": 30.0,
+   "content_digest": "20eee0ebba33409d58a0d36710ac870ae7b3bdc9720b984582587dcfdd61602b",
+   "reviewer_view_digest": "2a6778274ba064b0aa7bbd27a4df2f27665679fa92789d24e5c4e15fb11c4cc9",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0048",
+   "clip": "video5_lindan",
+   "centre_frame_index": 712,
+   "frame_range": [
+    700,
+    724
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 30.000933605116156,
+   "content_digest": "0e5821a3b43a5e6a2905048efa0256ac184da83ffa15cdea9d8d2cb562f81720",
+   "reviewer_view_digest": "f11410aacdf7c5c413c315500c5a4259592fbe4c3fa4f82d59f0e5d64f97ce1b",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0049",
+   "clip": "video5_lindan",
+   "centre_frame_index": 326,
+   "frame_range": [
+    314,
+    338
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 30.000933605116156,
+   "content_digest": "a90cd85f53ef1a91de115e7e9e2d021e6a3dc4c5bf4d96c1ece6f8e17e33e335",
+   "reviewer_view_digest": "59939c41315445a61c5c21a16c6d6103e87c18fde89036f47601f9b3a8487acf",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0050",
+   "clip": "video5_lindan",
+   "centre_frame_index": 132,
+   "frame_range": [
+    120,
+    144
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 30.000933605116156,
+   "content_digest": "78cdff66081fa0aa0fbae13f0c82310194bbf79a6308ecb792dca95d240e6b7a",
+   "reviewer_view_digest": "b34b20eaa495f0b6177f3bae3e43af0b694aa3a1dbd85b5c72cc512fbf0e8c9a",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0051",
+   "clip": "video2_edwin",
+   "centre_frame_index": 18157,
+   "frame_range": [
+    18145,
+    18169
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 60.0,
+   "content_digest": "245da900fde5f7b6d4a4249656ccbf1ef2a3318d4ce04a9d7d44d21db0e39fa5",
+   "reviewer_view_digest": "957696889d4b41c25c0d060325fee16d4f1b5a0141532733115ce4d9fc5c3caf",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0052",
+   "clip": "video4_allindia",
+   "centre_frame_index": 1579,
+   "frame_range": [
+    1567,
+    1591
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 30.00288408888567,
+   "content_digest": "f04f7d86478568d6f47369ec1d52a83d1397376f03b147ae09f6e3575b1d31c6",
+   "reviewer_view_digest": "6e3cb3a5cf0512a7344c1a77ef0860ee63558b0adcecad2e6150553f882e58c1",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0053",
+   "clip": "video2_edwin",
+   "centre_frame_index": 18418,
+   "frame_range": [
+    18406,
+    18430
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 60.0,
+   "content_digest": "2e86c20249f4de672634465039cf46dc5cc8e6399d4aad9bcbbc819a5981084d",
+   "reviewer_view_digest": "d75bce70221ffbd6b24b67c76f7575bb50a3359ab8b0cf9b76badd0c2e952279",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0054",
+   "clip": "video2_edwin",
+   "centre_frame_index": 18424,
+   "frame_range": [
+    18412,
+    18436
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 60.0,
+   "content_digest": "8c182dafa0b76d05524d601ede9451ee4bb9be61ee547f38d265f53d0d1e5deb",
+   "reviewer_view_digest": "13102d1e480f3cae2692976abeef5ae91868b74749faf54d32fcfb8d211296f9",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0055",
+   "clip": "video2_edwin",
+   "centre_frame_index": 18361,
+   "frame_range": [
+    18349,
+    18373
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 60.0,
+   "content_digest": "3964f5722c1079a917b7fcddd8531e20f9d8597d954b8eb9cbfedde845d39000",
+   "reviewer_view_digest": "d6e102f6d3809514be801ecb12b5cf20155166354b2c0e201292e9630f641819",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0056",
+   "clip": "video1_kff",
+   "centre_frame_index": 6234,
+   "frame_range": [
+    6222,
+    6246
+   ],
+   "frame_count": 25,
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.001408695585962,
+   "content_digest": "cf6216eab8e385076e8b925945e0751302fa3e7c79b495ba68f63c53493a06df",
+   "reviewer_view_digest": "2dc211bf0de50eb72c62c46f6a3b3d90da3002b6616f2456d5a9bfdf0cb8a3b0",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0057",
+   "clip": "video2_edwin",
+   "centre_frame_index": 18436,
+   "frame_range": [
+    18424,
+    18448
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 60.0,
+   "content_digest": "e18de1e5f2cddd5cb2fa191a356509da569848e4f639c6bda069fb1e65302ba7",
+   "reviewer_view_digest": "4b4840bd44ab747760c89acd19f6df5fbfb9ab1c55383c4ae3f362509207f16b",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0058",
+   "clip": "video2_edwin",
+   "centre_frame_index": 18263,
+   "frame_range": [
+    18251,
+    18275
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 60.0,
+   "content_digest": "b002a0675c7d11b40e86075a5a59189bad7f3988a6981a8b99dbc176e96253ac",
+   "reviewer_view_digest": "3f81be407e59bbf16a2bd7f09c87aff8f563ca1c7ad60b330435617d1ab2c7dc",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0059",
+   "clip": "video2_edwin",
+   "centre_frame_index": 18856,
+   "frame_range": [
+    18844,
+    18868
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 60.0,
+   "content_digest": "481ab5a9d1ee901d65c6b1d043f32444a4e5e89c20a198ffb3b4086e42840f95",
+   "reviewer_view_digest": "c7daf16a0d1efa209142e2c9b1ac8999af5460cc7d168b695a7d9d005278503c",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0060",
+   "clip": "video4_allindia",
+   "centre_frame_index": 1314,
+   "frame_range": [
+    1302,
+    1326
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 30.00288408888567,
+   "content_digest": "c7ea2f323c872f37c4569597665c4c712f111e797e073d6eda81b424d68554d0",
+   "reviewer_view_digest": "c4d2f3c40b717099ba6d199cbdd0c81501736a1dd77ee7ef07ae6c2cc3190061",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0061",
+   "clip": "video5_lindan",
+   "centre_frame_index": 526,
+   "frame_range": [
+    514,
+    538
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 30.000933605116156,
+   "content_digest": "130d4f8fef1689cdf0b8004bf2f9a7af7e7be2c6ffb3cb62a5eace36bdf65630",
+   "reviewer_view_digest": "fe358147251fa98afd1a7761bc281a3bef8166e22695d68587eccb483b02aa65",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0062",
+   "clip": "video1_kff",
+   "centre_frame_index": 6272,
+   "frame_range": [
+    6260,
+    6284
+   ],
+   "frame_count": 25,
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.001408695585962,
+   "content_digest": "44b96de895e538fd7e856d29352ce76ea6ac7e9e107ab47a1d7e5a9748686e15",
+   "reviewer_view_digest": "facc4c16f051f94a71868bf40fe4bba8577e4ffb0a7c23693a31018a182fc0cf",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0063",
+   "clip": "video4_allindia",
+   "centre_frame_index": 1317,
+   "frame_range": [
+    1305,
+    1329
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 30.00288408888567,
+   "content_digest": "fd1f81211f10a54d35e15815bbd8ec432a365ec8ee8e8546b883704b44fbee60",
+   "reviewer_view_digest": "3d6502721114bfcef95dd45e2211673d330b7187187088b6882893a61b19ed01",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0064",
+   "clip": "video2_edwin",
+   "centre_frame_index": 18376,
+   "frame_range": [
+    18364,
+    18388
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 60.0,
+   "content_digest": "381c2d01de829898649b9173d1ba5a314512ba4369426a194f591e30a5490ec1",
+   "reviewer_view_digest": "30d94940e1c1430654e41f6e8eed06b049d9e46b7aad1554650578861901b5b7",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0065",
+   "clip": "video2_edwin",
+   "centre_frame_index": 18375,
+   "frame_range": [
+    18363,
+    18387
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 60.0,
+   "content_digest": "de4c2c46a75a33765cc5d2f47eb5285f4d6fe0890824f123a568f73f236c8011",
+   "reviewer_view_digest": "bd80202c3e6530e40ae5b26d239f99b9294fb67c8d56ebf14c90693f63123e23",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  },
+  {
+   "packet_id": "cp_0066",
+   "clip": "video5_lindan",
+   "centre_frame_index": 282,
+   "frame_range": [
+    270,
+    294
+   ],
+   "frame_count": 25,
+   "width": 1280,
+   "height": 720,
+   "fps": 30.000933605116156,
+   "content_digest": "58a29526ca9dd27034605b91e66d83ca1ba31315658f33331efa145c7679790c",
+   "reviewer_view_digest": "6131647ae5e32667d1f7c1d27c72c873dcf7f7288d2b72b0b8ffdb722f0fd515",
+   "leaks": [],
+   "label_present": false,
+   "reviewer_present": false
+  }
+ ]
+}

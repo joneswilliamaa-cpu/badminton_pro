@@ -1,0 +1,47 @@
+{
+ "shot_feature_accuracy": "NOT_MEASURED",
+ "measurement_policy": {
+  "enabled": true,
+  "pre_window_seconds": 0.2,
+  "post_window_seconds": 0.2,
+  "min_pre_observations": 2,
+  "min_post_observations": 2,
+  "min_temporal_coverage": 0.5,
+  "max_retained_frames": 120,
+  "max_active_events": 8
+ },
+ "measurement_policy_disclosure": "a MEASUREMENT HARNESS policy, not a calibration and not a promotion. These are the smallest values that let the extractor run so its behaviour can be observed; they were not selected against any label, they are not written to the production configuration, and SHOT_FEATURE_MODEL.json ships every one of them as null.",
+ "stages": {
+  "720p": {
+   "frames": 20000,
+   "events": 44,
+   "observe_ms_per_frame": 0.0123,
+   "extract_ms_per_event": 0.13141,
+   "combined_ms_per_frame": 0.01273,
+   "fps_equivalent": 78579.1,
+   "vram_delta_mb": 0,
+   "device": "CPU"
+  },
+  "1080p": {
+   "frames": 20000,
+   "events": 44,
+   "observe_ms_per_frame": 0.01234,
+   "extract_ms_per_event": 0.13513,
+   "combined_ms_per_frame": 0.01277,
+   "fps_equivalent": 78279.7,
+   "vram_delta_mb": 0,
+   "device": "CPU"
+  }
+ },
+ "vram_delta_mb": 0,
+ "device": "CPU only - the extractor loads no model and reads no pixel",
+ "end_to_end_claim": "NONE. At this cost the delta is far inside GPU variance and the harness runs no detector, so no end-to-end speed difference is claimed in either direction.",
+ "resolution_note": "the two rows differ only in coordinate magnitude. The extractor is resolution-independent by construction, and reporting a resolution-dependent cost it does not have would be inventing a number.",
+ "checkpoints_sha256": {
+  "racket": "94ce5838f36a5d5a5cef4e7332ff3f10eadec97671ca9616776b8a088bb52811",
+  "shuttle": "f26ba4eb87d5a1f44728396a0f324e3c351c8f7f06b58b0287ed7ce5484f92f2",
+  "person": "3da646f94f979b8d10a4881f8c55fec6b0030c0ebce530cf6c9ddf43433740b4",
+  "court": "13b1db3f245423f20001b1f2ab55e4ac26fc3a8e8979c91ddee19203e3718309"
+ },
+ "shuttle_threshold": 0.55
+}

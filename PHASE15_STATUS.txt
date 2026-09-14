@@ -1,0 +1,68 @@
+==========================================================================
+PHASE 15 STATUS
+==========================================================================
+
+BFMD_FOUND                         = YES
+BFMD_VERSION                       = NO_TAGGED_RELEASE (commit c7c7e8e4c815085dda42746f16e07f1172503312)
+BFMD_LICENCE                       = NO_SPDX_LICENCE_DECLARED
+BFMD_DATASET_DIGEST                = f3c60947b8fe6ddb9c43639319f584030cf6f23943d7cc90da2ccf046a44c029
+BFMD_RECORDS                       = 11,301
+BFMD_MATCHES                       = 12
+BFMD_RALLIES                       = 1053
+
+CLASS COUNTS (hit_inferred, authoritative)
+   CLEAR_COUNT                     = 606
+   DROP_COUNT                      = 905
+   SMASH_COUNT                     = 1354
+   DRIVE_COUNT                     = 868
+   LIFT_COUNT                      = 2098
+   NET_SHOT_COUNT                  = 2875
+   BLOCK_COUNT                     = 919
+   DEFENCE_COUNT                   = NOT_ESTABLISHED
+   UNRESOLVED                      = 1676 (serve 833, push 510, press 155, net_kill 93, flick_serve 85)
+
+COMPATIBILITY
+   POSE_COMPATIBLE                 = COUNTS_AGREE_ORDER_UNDECLARED
+   POSE_ALIGNMENT                  = EXACT 10871 / 11301 (96.19%)
+   PLAYER_ALIGNMENT                = UNAVAILABLE
+   TRAJECTORY_COMPATIBLE           = PRESENT_BUT_MODEL_OUTPUT_NOT_GROUND_TRUTH
+   FEATURE_COMPATIBLE              = NO (blocking layer: CONTACT_EVENTS)
+
+   LABEL_MAPPING_STATUS            = NOT_AUTHORISED (6 lexical matches, 0 authorised)
+   VIDEO_STATUS                    = REFERENCED_NOT_REDISTRIBUTED (0 downloaded)
+   SPLIT_STATUS                    = NOT_PROVIDED
+
+READINESS
+   BFMD_ANNOTATIONS_READY          = True
+   BFMD_VIDEO_READY                = False
+   BFMD_POSE_READY                 = False
+   BFMD_ALIGNMENT_READY            = True
+   BFMD_FEATURE_READY              = False
+   BFMD_LABEL_MAPPING_READY        = False
+   BFMD_TRAINING_READY             = False
+   STROKE_CLASSIFIER_TRAINING_READY= False
+
+TRAINING_EXECUTED                  = NO
+FIT_CALLS                          = 0
+TEST_READ_COUNT                    = 0
+ACTIVE_LABELS                      = ('SHOT_CANDIDATE',)
+
+GOVERNANCE (read, not modified)
+   HUMAN_ANNOTATED                 = BLOCKED
+   DEFINITIONS_APPROVED            = BLOCKED
+   DOMAIN_QUESTIONS_RESOLVED       = BLOCKED
+   INTER_RATER_POLICY_APPROVED     = BLOCKED
+   GROUND_TRUTH_APPROVED           = BLOCKED
+   FEATURE_SCHEMA_COMPATIBLE       = PASS
+   FEATURE_VECTOR_IMMUTABLE        = NOT_CHECKED
+   PROVENANCE_COMPLETE             = NOT_CHECKED
+   SPLIT_ISOLATION_VERIFIED        = PASS
+   EVALUATION_POLICY_APPROVED      = BLOCKED
+
+PRODUCTION SCHEMA                  = stroke_feature_schema/1, 19 features, UNCHANGED
+POSE SCHEMA                        = pose_feature_schema/1, UNCHANGED
+
+NO LABEL WAS MAPPED. block WAS NOT MAPPED TO DEFENCE.
+NO SOURCE LABEL BECAME GROUND TRUTH. NO KEYPOINT WAS REORDERED.
+NO MODEL WAS TRAINED. NO VIDEO WAS DOWNLOADED.
+==========================================================================

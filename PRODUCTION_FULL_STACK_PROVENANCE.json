@@ -1,0 +1,228 @@
+{
+  "snapshot_before": {
+    "shipped_config_digest": "9af77b44cc4a77e6",
+    "base_config_digest": "49118a53b8cf2666",
+    "checkpoints": {
+      "racket.weights": {
+        "sha256_32": "94ce5838f36a5d5a5cef4e7332ff3f10",
+        "size": 135866643
+      },
+      "shuttle.weights": {
+        "sha256_32": "f26ba4eb87d5a1f44728396a0f324e3c",
+        "size": 134093907
+      },
+      "detector.weights": {
+        "sha256_32": "3da646f94f979b8d10a4881f8c55fec6",
+        "size": 131611795
+      },
+      "court.checkpoint": {
+        "sha256_32": "13b1db3f245423f20001b1f2ab55e4ac",
+        "size": 56948651
+      }
+    },
+    "llm_model_probe": {
+      "declared_model": "Qwen2.5-1.5B",
+      "resolved_path_kind": "NOT_FOUND",
+      "present": false,
+      "network_used": false,
+      "substitute_considered": false,
+      "weight_digest": null,
+      "config_digest": null,
+      "files": [],
+      "reason": "Qwen2.5-1.5B is not present in the local model cache and this runtime never downloads. Generation is UNAVAILABLE; every model-dependent metric is NOT_MEASURED."
+    }
+  },
+  "snapshot_after": {
+    "shipped_config_digest": "9af77b44cc4a77e6",
+    "base_config_digest": "49118a53b8cf2666",
+    "checkpoints": {
+      "racket.weights": {
+        "sha256_32": "94ce5838f36a5d5a5cef4e7332ff3f10",
+        "size": 135866643
+      },
+      "shuttle.weights": {
+        "sha256_32": "f26ba4eb87d5a1f44728396a0f324e3c",
+        "size": 134093907
+      },
+      "detector.weights": {
+        "sha256_32": "3da646f94f979b8d10a4881f8c55fec6",
+        "size": 131611795
+      },
+      "court.checkpoint": {
+        "sha256_32": "13b1db3f245423f20001b1f2ab55e4ac",
+        "size": 56948651
+      }
+    },
+    "llm_model_probe": {
+      "declared_model": "Qwen2.5-1.5B",
+      "resolved_path_kind": "NOT_FOUND",
+      "present": false,
+      "network_used": false,
+      "substitute_considered": false,
+      "weight_digest": null,
+      "config_digest": null,
+      "files": [],
+      "reason": "Qwen2.5-1.5B is not present in the local model cache and this runtime never downloads. Generation is UNAVAILABLE; every model-dependent metric is NOT_MEASURED."
+    }
+  },
+  "mutation": {
+    "config_digest_before": "9af77b44cc4a77e6",
+    "config_digest_after": "9af77b44cc4a77e6",
+    "config_unchanged": true,
+    "base_config_unchanged": true,
+    "checkpoints_unchanged": true,
+    "checkpoint_count": 4,
+    "llm_model_unchanged": true,
+    "shipped_config_file_untouched": true,
+    "note": "the production configuration is BUILT IN MEMORY from the shipped file by `build_production_config`. The shipped file itself is never rewritten, which is what makes rollback a one-line change rather than a restore."
+  },
+  "components_enabled": [
+    "contact_detection",
+    "contact_event_segmentation",
+    "player_racket_attribution",
+    "contact_event_attribution",
+    "shot_feature_extraction",
+    "shot_classification",
+    "rally_segmentation",
+    "player_performance_analytics",
+    "match_analytics",
+    "llm_performance_analysis"
+  ],
+  "declared_parameters": {
+    "contact_detection": {
+      "enabled": true,
+      "mode": "experimental",
+      "action": "observe",
+      "proximity": {
+        "threshold": 0.08
+      },
+      "temporal": {
+        "pre_frames": 3,
+        "post_frames": 3,
+        "max_gap_frames": 2
+      },
+      "trajectory": {
+        "direction_change_threshold": 35.0,
+        "speed_change_threshold": 0.45
+      },
+      "dedup": {
+        "window_frames": 5
+      },
+      "confounder_guard": {
+        "containment_min": 0.6,
+        "max_relative_motion_norm": 0.35
+      }
+    },
+    "contact_event_segmentation": {
+      "enabled": true,
+      "mode": "experimental",
+      "action": "observe",
+      "grouping": {
+        "max_gap_frames": 3,
+        "max_event_duration_frames": 20
+      },
+      "support": {
+        "min_support_count": 2
+      }
+    },
+    "player_racket_attribution": {
+      "enabled": true,
+      "mode": "experimental",
+      "action": "observe",
+      "attribution_threshold": 0.55,
+      "ambiguity_margin": 0.1,
+      "min_consecutive_support": 2,
+      "max_gap_player_heights": 1.5
+    },
+    "contact_event_attribution": {
+      "enabled": true,
+      "mode": "experimental",
+      "action": "observe",
+      "min_interval_overlap_frames": 1
+    },
+    "shot_feature_extraction": {
+      "enabled": true,
+      "mode": "experimental",
+      "action": "observe",
+      "pre_window_seconds": 0.25,
+      "post_window_seconds": 0.25,
+      "min_pre_observations": 2,
+      "min_post_observations": 2,
+      "min_temporal_coverage": 0.5
+    },
+    "shot_classification": {
+      "enabled": true,
+      "mode": "experimental",
+      "action": "observe",
+      "research_harness": true,
+      "model_version": "rule_based_experimental/1",
+      "label_set_version": "shot_active_labels/1",
+      "decision_policy_version": "shot_decision_policy/1",
+      "required_feature_policy": "shot_feature_contract/1",
+      "provenance_digest": null,
+      "inference_contract": "RESEARCH_EXPERIMENTAL"
+    },
+    "rally_segmentation": {
+      "enabled": true,
+      "mode": "experimental",
+      "action": "observe",
+      "evidence_mode": "OBSERVATIONAL",
+      "start_threshold": 0.6,
+      "end_gap_seconds": 1.0,
+      "minimum_duration_seconds": 0.5,
+      "minimum_evidence_frames": 8,
+      "ambiguity_margin": 0.0
+    },
+    "player_performance_analytics": {
+      "enabled": true,
+      "mode": "experimental",
+      "action": "observe"
+    },
+    "match_analytics": {
+      "enabled": true,
+      "mode": "experimental",
+      "action": "observe"
+    }
+  },
+  "declared_llm_generation": {
+    "max_new_tokens": 512,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "repetition_penalty": 1.0,
+    "seed": 0,
+    "timeout_seconds": 60.0
+  },
+  "parameter_class": {
+    "contact_detection.proximity.threshold": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "contact_detection.temporal.pre_frames": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "contact_detection.temporal.post_frames": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "contact_detection.temporal.max_gap_frames": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "contact_detection.trajectory.direction_change_threshold": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "contact_detection.trajectory.speed_change_threshold": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "contact_detection.dedup.window_frames": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "contact_event_segmentation.grouping.max_gap_frames": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "contact_event_segmentation.grouping.max_event_duration_frames": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "contact_event_segmentation.support.min_support_count": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "player_racket_attribution.attribution_threshold": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "player_racket_attribution.ambiguity_margin": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "player_racket_attribution.min_consecutive_support": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "player_racket_attribution.max_gap_player_heights": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "contact_event_attribution.min_interval_overlap_frames": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "shot_feature_extraction.pre_window_seconds": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "shot_feature_extraction.post_window_seconds": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "shot_feature_extraction.min_pre_observations": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "shot_feature_extraction.min_post_observations": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "shot_feature_extraction.min_temporal_coverage": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "rally_segmentation.start_threshold": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "rally_segmentation.end_gap_seconds": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "rally_segmentation.minimum_duration_seconds": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "rally_segmentation.minimum_evidence_frames": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "rally_segmentation.ambiguity_margin": "DECLARED_FOR_MEASUREMENT_NOT_CALIBRATED",
+    "player_performance_analytics.domain_declaration": "DECLARED_BY_OPERATOR_NOT_INFERRED",
+    "match_analytics.domain_sport": "DECLARED_BY_OPERATOR_NOT_INFERRED",
+    "match_analytics.domain_declared": "DECLARED_BY_OPERATOR_NOT_INFERRED",
+    "shot_classification.research_harness": "EXPLICIT_MEASUREMENT_GATE"
+  },
+  "declared_not_calibrated": "every parameter above was declared to make execution possible. None was selected by a measurement.",
+  "transitive_contamination": "no metric this stack produces is independent of the footage it ran on: the shuttle detector was tuned on 5 of the 7 original clips and the cut detector on 2, and every downstream layer consumes one or both."
+}

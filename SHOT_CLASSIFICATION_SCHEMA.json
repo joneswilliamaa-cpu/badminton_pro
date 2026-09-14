@@ -1,0 +1,246 @@
+{
+  "schema_version": "shot_classification/1",
+  "status_vocabulary": [
+    "UNAVAILABLE",
+    "MISSING_FEATURES",
+    "AMBIGUOUS",
+    "REJECTED",
+    "CANDIDATE",
+    "NOT_VALIDATED"
+  ],
+  "decision_vocabulary": [
+    "SHOT_CLASSIFICATION_UNAVAILABLE",
+    "SHOT_CLASSIFICATION_AMBIGUOUS",
+    "NO_SHOT_DECISION",
+    "SHOT_CANDIDATE_NOT_VALIDATED"
+  ],
+  "observation_states": [
+    "OBSERVE_ONLY"
+  ],
+  "model_states": [
+    "READY_FOR_MEASUREMENT",
+    "NOT_PROMOTED",
+    "PROMOTED"
+  ],
+  "feature_value_states": [
+    "MEASURED",
+    "MISSING",
+    "UNAVAILABLE",
+    "AMBIGUOUS",
+    "NOT_VALIDATED"
+  ],
+  "feature_contract_states": [
+    "SATISFIED",
+    "INCOMPLETE",
+    "VIOLATED",
+    "ABSENT"
+  ],
+  "contact_trust_ladder": [
+    "NO_CONTACT_EVIDENCE",
+    "CONTACT_CANDIDATE",
+    "CONTACT_EVENT_CANDIDATE",
+    "VALIDATED_CONTACT_EVENT"
+  ],
+  "attribution_trust_ladder": [
+    "NO_ATTRIBUTION_EVIDENCE",
+    "ATTRIBUTION_NOT_VALIDATED",
+    "ATTRIBUTED",
+    "VALIDATED_HITTER"
+  ],
+  "inference_contracts": {
+    "CONTACT_ANCHORED": {
+      "contact": "VALIDATED_CONTACT_EVENT",
+      "attribution": "NO_ATTRIBUTION_EVIDENCE"
+    },
+    "HITTER_ANCHORED": {
+      "contact": "VALIDATED_CONTACT_EVENT",
+      "attribution": "VALIDATED_HITTER"
+    },
+    "RESEARCH_EXPERIMENTAL": {
+      "contact": "CONTACT_EVENT_CANDIDATE",
+      "attribution": "NO_ATTRIBUTION_EVIDENCE"
+    }
+  },
+  "reason_codes": [
+    "SHOT_CLASSIFICATION_DISABLED",
+    "NO_VALIDATED_CONTACT_EVENT",
+    "NO_VALIDATED_HITTER_EVIDENCE",
+    "NO_EVENT_RECORD_TO_CLASSIFY",
+    "NO_SHOT_FEATURE_RECORD_ATTACHED_TO_THIS_EVENT",
+    "FEATURE_CONTRACT_VIOLATED",
+    "REQUIRED_FEATURES_ARE_NOT_MEASURED",
+    "FEATURE_RECORD_EVENT_ID_DOES_NOT_MATCH_THE_EVENT",
+    "EVENT_RECORD_CARRIES_NO_EVENT_ID",
+    "EVENT_ID_ALREADY_CLASSIFIED_IN_THIS_VIDEO",
+    "EVENT_IS_OLDER_THAN_THE_RETENTION_WINDOW",
+    "A_FEATURE_VALUE_WAS_NOT_FINITE",
+    "A_NON_MEASURED_FEATURE_CARRIED_A_VALUE_AND_WAS_REFUSED",
+    "COURT_IS_NOT_VALID_SO_COURT_DEPENDENT_FEATURES_ARE_UNAVAILABLE",
+    "SCORES_TIED_WITHIN_EPSILON_SO_NO_TOP_CANDIDATE_WAS_CHOSEN",
+    "TAXONOMY_VERSION_IS_NOT_SUPPORTED_BY_THIS_BUILD",
+    "LABEL_SET_VERSION_IS_NOT_SUPPORTED_BY_THIS_BUILD",
+    "MODEL_CONFIG_DIGEST_MISMATCH",
+    "MODEL_PROVENANCE_DIGEST_IS_MISSING",
+    "SHOT_CLASSIFICATION_COMPONENT_FAILED",
+    "EVERY_VALUE_IN_THIS_RECORD_IS_EXPERIMENTAL_NO_SHOT_TYPE_IS_CLAIMED_AND_NO_CONTACT_OR_HITTER_IS_CONFIRMED",
+    "MODEL_ACCURACY_IS_NOT_MEASURED_AGAINST_ANY_GROUND_TRUTH",
+    "SIDE_DEPENDENT_CLASSES_ARE_STRUCTURALLY_BLOCKED"
+  ],
+  "error_codes": [
+    "CONTACT_UNCERTAIN",
+    "ATTRIBUTION_UNCERTAIN",
+    "SHUTTLE_TRACK_FRAGMENTATION",
+    "RACKET_FALSE_POSITIVE",
+    "PLAYER_OCCLUSION",
+    "POSE_LOW_QUALITY",
+    "COURT_INVALID",
+    "MISSING_TRAJECTORY",
+    "AMBIGUOUS_VISUAL_EVIDENCE",
+    "MULTIPLE_PLAUSIBLE_SHOTS",
+    "LABEL_AMBIGUITY",
+    "OUT_OF_TAXONOMY"
+  ],
+  "score_kind": "MODEL_SCORE_UNCALIBRATED",
+  "score_decimals": 6,
+  "required_features": [
+    "temporal.event_frame",
+    "temporal.frame_rate",
+    "motion.measurement_support"
+  ],
+  "optional_features": [
+    "motion.pre_contact_speed",
+    "motion.post_contact_speed",
+    "motion.speed_ratio",
+    "motion.direction_change",
+    "motion.curvature_pre",
+    "motion.curvature_post",
+    "motion.trajectory_length_pre",
+    "motion.trajectory_length_post",
+    "shuttle_geometry.shuttle_to_racket_box_gap",
+    "shuttle_geometry.approach_direction",
+    "shuttle_geometry.departure_direction",
+    "court_geometry.distance_to_net"
+  ],
+  "forbidden_record_keys": [
+    "confirmed_shot_type",
+    "confirmed_contact",
+    "confirmed_hitter",
+    "shot_type",
+    "stroke_type",
+    "racket_hand",
+    "handedness",
+    "is_forehand",
+    "is_backhand",
+    "hitter",
+    "probability",
+    "shot_probability"
+  ],
+  "refused_shot_labels": [
+    "CLEAR",
+    "DROP",
+    "SMASH",
+    "DRIVE",
+    "LIFT",
+    "NET_SHOT",
+    "FOREHAND",
+    "BACKHAND",
+    "SERVE"
+  ],
+  "blocked_axes": [
+    "FOREHAND",
+    "BACKHAND"
+  ],
+  "invariants": [
+    "UNAVAILABLE cannot contain a candidate label",
+    "MISSING_FEATURES cannot contain imputed numeric feature values - feature_availability carries states only, never values",
+    "AMBIGUOUS must preserve the ambiguity reason",
+    "CANDIDATE must not imply correctness - every candidate carries validated:false",
+    "confidence is never named probability and declares calibrated:false",
+    "candidate_labels are deterministic",
+    "label ordering is deterministic: descending score, then ascending label",
+    "non-finite values are forbidden",
+    "NOT_VALIDATED is explicit while upstream evidence is only measured",
+    "no field may imply a confirmed hitter, confirmed contact, racket hand, left/right identity, or a validated shot"
+  ],
+  "example_disabled_record": {
+    "schema_version": "shot_classification/1",
+    "event_id": null,
+    "status": "UNAVAILABLE",
+    "observation_state": "OBSERVE_ONLY",
+    "model_state": "READY_FOR_MEASUREMENT",
+    "validation_state": "NOT_VALIDATED",
+    "taxonomy_version": "shot_taxonomy/1",
+    "label_set_version": "shot_active_labels/1",
+    "model_version": "rule_based_experimental/1",
+    "decision_policy_version": "shot_decision_policy/1",
+    "feature_contract_status": "ABSENT",
+    "feature_contract_version": "shot_feature_contract/1",
+    "feature_availability": {},
+    "feature_availability_counts": {
+      "MEASURED": 0,
+      "MISSING": 0,
+      "UNAVAILABLE": 0,
+      "AMBIGUOUS": 0,
+      "NOT_VALIDATED": 0
+    },
+    "candidate_labels": [],
+    "top_candidate": null,
+    "decision": "SHOT_CLASSIFICATION_UNAVAILABLE",
+    "confidence": {
+      "value": null,
+      "kind": "MODEL_SCORE_UNCALIBRATED",
+      "calibrated": false,
+      "is_probability": false,
+      "note": "an uncalibrated model score. It is not a probability that the classification is correct, and no calibration has been performed."
+    },
+    "upstream_trust": {
+      "inference_contract": "CONTACT_ANCHORED",
+      "contact_rung": "NO_CONTACT_EVIDENCE",
+      "attribution_rung": "NO_ATTRIBUTION_EVIDENCE",
+      "satisfied": false
+    },
+    "provenance": {
+      "layer": "shot_classification/1",
+      "model_contract_digest": "76d5f5ea97c4a5f08761e73d4dcb799442b40c3c9de874476c2c7412c35fe4f8",
+      "taxonomy_digest": "3216b2ee3367e17b37efbcb4e81ee54cec456fe43dc469af894fb2dbc804a513",
+      "inference_contract": "CONTACT_ANCHORED",
+      "mode": "experimental",
+      "action": "observe",
+      "research_harness": false,
+      "accuracy": "NOT_MEASURED"
+    },
+    "ambiguity_reason": null,
+    "error_codes": [],
+    "reasons": [
+      "EVERY_VALUE_IN_THIS_RECORD_IS_EXPERIMENTAL_NO_SHOT_TYPE_IS_CLAIMED_AND_NO_CONTACT_OR_HITTER_IS_CONFIRMED",
+      "MODEL_ACCURACY_IS_NOT_MEASURED_AGAINST_ANY_GROUND_TRUTH",
+      "SHOT_CLASSIFICATION_DISABLED",
+      "SIDE_DEPENDENT_CLASSES_ARE_STRUCTURALLY_BLOCKED"
+    ],
+    "diagnostics": {
+      "required_features_measured": 0,
+      "required_features_total": 3,
+      "features_measured": 0,
+      "contract_violations": [],
+      "not_a_confidence_score": "every number in this block is a count. None is calibrated and none is a confidence."
+    },
+    "refused_outputs": {
+      "shot_type_labels": [
+        "CLEAR",
+        "DROP",
+        "SMASH",
+        "DRIVE",
+        "LIFT",
+        "NET_SHOT",
+        "FOREHAND",
+        "BACKHAND",
+        "SERVE"
+      ],
+      "blocked_axes": [
+        "FOREHAND",
+        "BACKHAND"
+      ],
+      "why": "these labels are INACTIVE or BLOCKED in the taxonomy. They are named here to record what this layer refuses to emit; naming them in a refusal is not emitting them."
+    }
+  }
+}

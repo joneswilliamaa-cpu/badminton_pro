@@ -1,0 +1,54 @@
+{
+  "accuracy": "NOT_MEASURED",
+  "per_layer": {
+    "contact_detection": {
+      "total_seconds": 0.9348,
+      "ms_per_frame": 0.04674,
+      "units": 20000,
+      "unit_kind": "frame"
+    },
+    "contact_event_segmentation": {
+      "total_seconds": 1.0337,
+      "ms_per_frame": 0.05168,
+      "units": 20000,
+      "unit_kind": "frame"
+    },
+    "rally_segmentation": {
+      "total_seconds": 0.517,
+      "ms_per_frame": 0.02585,
+      "units": 20000,
+      "unit_kind": "frame"
+    },
+    "player_performance_analytics": {
+      "total_seconds": 0.2287,
+      "ms_per_frame": 0.01144,
+      "units": 20000,
+      "unit_kind": "frame"
+    },
+    "match_analytics": {
+      "total_seconds": 0.0959,
+      "ms_per_frame": 0.00479,
+      "units": 20000,
+      "unit_kind": "frame"
+    },
+    "shot_feature_extraction": {
+      "total_seconds": 0.0004,
+      "ms_per_event": 0.002,
+      "units": 200,
+      "unit_kind": "event"
+    },
+    "shot_classification": {
+      "total_seconds": 0.0054,
+      "ms_per_event": 0.027,
+      "units": 200,
+      "unit_kind": "event"
+    }
+  },
+  "full_stack_ms_per_frame": 0.12543,
+  "finalize_ms_per_match": 0.3602,
+  "frames": 20000,
+  "vram_delta_mb": 0,
+  "device": "CPU - none of these layers loads a model or reads a pixel",
+  "sum_note": "the per-layer rows are each measured on their own clock over the same frames, so they do NOT sum to the full-stack row: the segmentation row includes a contact pass to feed it, and each row pays its own setup. The full-stack figure is the one to quote for overhead.",
+  "end_to_end_claim": "NONE. These layers are CPU-only and cost far less than a detector pass; no end-to-end FPS change is claimed in either direction, because this harness runs no detector."
+}

@@ -1,0 +1,58 @@
+{
+ "lineage_version": "contact_evaluation_corpus/1",
+ "lineage_id": "v1_current",
+ "detector_checkpoints": {
+  "person": "3da646f94f979b8d10a4881f8c55fec6b0030c0ebce530cf6c9ddf43433740b4",
+  "racket": "94ce5838f36a5d5a5cef4e7332ff3f10eadec97671ca9616776b8a088bb52811",
+  "shuttle": "f26ba4eb87d5a1f44728396a0f324e3c351c8f7f06b58b0287ed7ce5484f92f2",
+  "court": "13b1db3f245423f20001b1f2ab55e4ac26fc3a8e8979c91ddee19203e3718309"
+ },
+ "shuttle_threshold": 0.55,
+ "contact_candidate_parameters": {
+  "enabled": true,
+  "mode": "experimental",
+  "action": "observe",
+  "policy_version": "contact_detection/1",
+  "pre_frames": 3,
+  "post_frames": 3,
+  "max_gap_frames": 3,
+  "reset_gap_frames": 30,
+  "proximity_window_frames": 1,
+  "direction_change_threshold": 140.1,
+  "speed_change_threshold": 0.989,
+  "proximity_threshold": 0.586,
+  "dedup_window_frames": 6,
+  "max_group_frames": 29,
+  "use_confounder_guard": true,
+  "confounder_containment_min": 1.0,
+  "confounder_max_relative_motion_norm": 0.025
+ },
+ "contact_candidate_artefact_sha256": "166020cd09d86fbc087b3567e98aa6b321258fd8a791ee9f91b2c68cfd75fab2",
+ "temporal_segmentation_parameters": {
+  "enabled": true,
+  "mode": "experimental",
+  "action": "observe",
+  "policy_version": "contact_event_segmentation/1",
+  "max_gap_frames": 6,
+  "max_gap_seconds": null,
+  "max_event_duration_frames": 13,
+  "min_support_count": 2,
+  "separate_on_racket_change": true,
+  "reset_gap_frames": 30,
+  "max_retained_observations": 64,
+  "max_active_events": 1
+ },
+ "temporal_segmentation_artefact_sha256": "f34afe3c2bb24f2703c8e34054e6e218f76c0766fa41b747db93467cb1c56418",
+ "selection_provenance_digest": "c2cacde58648ee9cf21ae6621ffd6f53f91b2d814398694f20fb3db9397b534a",
+ "code_digests": {
+  "src/components/contact_detection.py": "386d0a76d21abe1180a8b9935014b6e421cf9ee5eb283d67f7396850d9fcbc5c",
+  "src/components/contact_event_segmentation.py": "77c2e465c2b1bf1b698df1927206fa0ed1844747f8034f16487b6ce2b322beed",
+  "src/eval/contact_corpus_provenance.py": "54847a5411fedfd4d52d04a86a708f6e5e5435cb7f5631af740e1a3e53fe7958",
+  "src/config_validation.py": "fde6fe1c8cfabfdf0023166fa57718fd968f1b306bdc76a78f96eaf0b7065e29"
+ },
+ "configuration_digest": "0c4727f1db72ddfbeee3868b93ca36c27471ac338423af6495aa42cacc040091",
+ "lineage_digest": "07759f9e9cbfc8cf54454d24840bfbbf8a5cb20db990b3e5d8a25d94567e7dd1",
+ "eligibility_is_relative_to_this_lineage": true,
+ "recalibration_rule": "any change to a calibrated contact parameter, to the selection provenance, or to the detector checkpoints produces a DIFFERENT lineage digest and therefore requires a NEW lineage id. Eligibility is then evaluated independently for that lineage, and the v1_current records are never overwritten.",
+ "cross_lineage_rule": "a clip contaminated for this lineage may be independently eligible for a future lineage, but only if it was not used in selecting that future lineage. Contamination does not transfer; neither does cleanliness."
+}

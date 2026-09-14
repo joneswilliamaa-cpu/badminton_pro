@@ -1,0 +1,20 @@
+# Bind to loopback only. Streamlit's default binds every interface, and the launch log
+# printed a public External URL: this dashboard exposes run controls and a local model,
+# so it should not be reachable from outside the machine without a deliberate decision.
+[server]
+address = "127.0.0.1"
+port = 8501
+headless = true
+fileWatcherType = "poll"
+# THE limit that is actually enforced. Streamlit defaults to 200 MB and rejects a larger
+# file in the browser, before any application code runs - so the app looks broken rather
+# than saying no. This must stay in step with upload.max_bytes in
+# streamlit_app/config/dashboard_config.yaml; a test asserts they agree.
+maxUploadSize = 2048
+maxMessageSize = 2048
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"

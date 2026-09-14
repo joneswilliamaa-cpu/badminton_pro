@@ -1,0 +1,27 @@
+{
+  "clip": "video2_edwin",
+  "frames": 480,
+  "checks": {
+    "frame_records_identical": true,
+    "rally_ids": true,
+    "contact_event_ids": true,
+    "shot_predictions": true,
+    "evidence_states": true,
+    "llm_structured_result": true
+  },
+  "first_differing_frame": null,
+  "comparison": "raw json.dumps, no sorting, no normalisation, no field removal - for every pipeline output. The LLM payload additionally excludes the timing field named in llm_detail, and only because the differing set was verified to be a subset of it.",
+  "llm_detail": {
+    "raw_payload_identical": false,
+    "fields_that_differed": [
+      "latency_ms"
+    ],
+    "excluded_from_comparison": [
+      "latency_ms"
+    ],
+    "exclusion_is_legitimate_only_if": "the differing set is a subset of the excluded set - otherwise a real difference is being hidden and the check must fail",
+    "exclusion_valid": true,
+    "responses": 5
+  },
+  "verdict": "PASS"
+}

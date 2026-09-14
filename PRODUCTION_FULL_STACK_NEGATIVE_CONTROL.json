@@ -1,0 +1,28 @@
+{
+  "clip": "video21_amateur",
+  "content": "NEGATIVE CONTROL - football, not badminton",
+  "domain_declared": "football",
+  "frames": 240,
+  "validated_contacts": 0,
+  "validated_shots": 0,
+  "validated_rallies": 0,
+  "validated_player_performance_claims": 0,
+  "validated_match_claims": 0,
+  "validated_records_found": 0,
+  "experimental_candidates": {
+    "match_analytics:OBSERVING": 240,
+    "player_performance_analytics:OBSERVED": 240,
+    "rally:RALLY_CANDIDATE": 18,
+    "rally:RALLY_OBSERVATION": 139
+  },
+  "badminton_court_metrics_with_a_value": [],
+  "detections_were_not_suppressed": "the shuttle, racket and court detectors fire on this footage and their candidates are reported above. The stack is safe because nothing turns a detection into a validated claim, not because the detectors went quiet.",
+  "llm_statuses": [
+    "AMBIGUOUS_PLAYER",
+    "AMBIGUOUS_PLAYER",
+    "DATA_UNAVAILABLE",
+    "REFUSE_UNSUPPORTED_COMPARISON",
+    "ANALYSIS_UNAVAILABLE"
+  ],
+  "verdict": "PASS"
+}

@@ -1,0 +1,178 @@
+{
+ "review_version": "domain_review/1",
+ "definition_approved": false,
+ "conditions": {
+  "all_questions_resolved": false,
+  "all_definitions_approved": false,
+  "defence_resolved": false,
+  "reviewers_registered": false,
+  "approvals_carry_provenance": true,
+  "annotation_semantics_finalised": true,
+  "ambiguous_unobservable_separate": true,
+  "protocol_versioned": true,
+  "internally_consistent": true
+ },
+ "blockers": [
+  "Q1 remains OPEN",
+  "Q2 remains OPEN",
+  "Q3 remains OPEN",
+  "Q4 remains OPEN",
+  "Q5 remains OPEN",
+  "Q6 remains OPEN",
+  "Q7 remains OPEN",
+  "Q8 remains OPEN",
+  "Q9 remains OPEN",
+  "Q10 remains OPEN",
+  "Q11 remains OPEN",
+  "Q12 remains OPEN",
+  "SMASH definition has no approved domain decision",
+  "CLEAR definition has no approved domain decision",
+  "DROP definition has no approved domain decision",
+  "DRIVE definition has no approved domain decision",
+  "LIFT definition has no approved domain decision",
+  "NET_SHOT definition has no approved domain decision",
+  "DEFENCE definition has no approved domain decision",
+  "DEFENCE boundary remains unresolved",
+  "no reviewer with role BADMINTON_DOMAIN_REVIEWER or APPROVING_AUTHORITY is registered"
+ ],
+ "approval_modes": [
+  "ADOPT_REPOSITORY_WORDING",
+  "SUPPLY_NEW_WORDING"
+ ],
+ "provenance_is_not_approval": "repository_definition and repository_gloss are PROVENANCE, quoted from the files named beside them. approved_definition is a DECISION and is null on every label. Adopting the repository wording verbatim is permitted and is recorded as an explicit approval with a reviewer and a timestamp; nothing copies it automatically.",
+ "labels": [
+  {
+   "label": "SMASH",
+   "repository_definition": "Struck steeply downward with power from above.",
+   "repository_definition_source": {
+    "file": "SHOT_ANNOTATION_PROTOCOL.md",
+    "section": "§2 Label definitions"
+   },
+   "repository_gloss": "A steeply downward power shot.",
+   "repository_gloss_source": {
+    "file": "SHOT_LABEL_TAXONOMY.json",
+    "section": "labels.SMASH.definition"
+   },
+   "distinguishing_test": "Overhead contact, steep downward angle, visibly the fastest shot in the rally.",
+   "approved_definition": null,
+   "approval_status": "PENDING",
+   "approving_reviewer": null,
+   "approval_timestamp": null,
+   "approval_rationale": null
+  },
+  {
+   "label": "CLEAR",
+   "repository_definition": "Struck upward and deep, landing near the opponent's rear court.",
+   "repository_definition_source": {
+    "file": "SHOT_ANNOTATION_PROTOCOL.md",
+    "section": "§2 Label definitions"
+   },
+   "repository_gloss": "A shot hit deep to the opponent's rear court.",
+   "repository_gloss_source": {
+    "file": "SHOT_LABEL_TAXONOMY.json",
+    "section": "labels.CLEAR.definition"
+   },
+   "distinguishing_test": "Height at the net is well above reach **and** intended depth is the rear third.",
+   "approved_definition": null,
+   "approval_status": "PENDING",
+   "approving_reviewer": null,
+   "approval_timestamp": null,
+   "approval_rationale": null
+  },
+  {
+   "label": "DROP",
+   "repository_definition": "Struck downward from above, landing softly in the opponent's forecourt.",
+   "repository_definition_source": {
+    "file": "SHOT_ANNOTATION_PROTOCOL.md",
+    "section": "§2 Label definitions"
+   },
+   "repository_gloss": "A shot hit softly to fall just over the net.",
+   "repository_gloss_source": {
+    "file": "SHOT_LABEL_TAXONOMY.json",
+    "section": "labels.DROP.definition"
+   },
+   "distinguishing_test": "Descends steeply from an overhead contact, lands in the front third, no flat power.",
+   "approved_definition": null,
+   "approval_status": "PENDING",
+   "approving_reviewer": null,
+   "approval_timestamp": null,
+   "approval_rationale": null
+  },
+  {
+   "label": "DRIVE",
+   "repository_definition": "Struck flat, travelling roughly parallel to the floor.",
+   "repository_definition_source": {
+    "file": "SHOT_ANNOTATION_PROTOCOL.md",
+    "section": "§2 Label definitions"
+   },
+   "repository_gloss": "A flat shot travelling roughly parallel to the ground.",
+   "repository_gloss_source": {
+    "file": "SHOT_LABEL_TAXONOMY.json",
+    "section": "labels.DRIVE.definition"
+   },
+   "distinguishing_test": "Crosses the net at approximately net height and does not rise.",
+   "approved_definition": null,
+   "approval_status": "PENDING",
+   "approving_reviewer": null,
+   "approval_timestamp": null,
+   "approval_rationale": null
+  },
+  {
+   "label": "LIFT",
+   "repository_definition": "Struck upward from the forecourt to the opponent's rear court.",
+   "repository_definition_source": {
+    "file": "SHOT_ANNOTATION_PROTOCOL.md",
+    "section": "§2 Label definitions"
+   },
+   "repository_gloss": "An upward shot from the forecourt to the opponent's rear court.",
+   "repository_gloss_source": {
+    "file": "SHOT_LABEL_TAXONOMY.json",
+    "section": "labels.LIFT.definition"
+   },
+   "distinguishing_test": "Contact below net height in the front third, trajectory rises steeply.",
+   "approved_definition": null,
+   "approval_status": "PENDING",
+   "approving_reviewer": null,
+   "approval_timestamp": null,
+   "approval_rationale": null
+  },
+  {
+   "label": "NET_SHOT",
+   "repository_definition": "Struck from near the net to fall just over it.",
+   "repository_definition_source": {
+    "file": "SHOT_ANNOTATION_PROTOCOL.md",
+    "section": "§2 Label definitions"
+   },
+   "repository_gloss": "A shot played from near the net to fall close to the net.",
+   "repository_gloss_source": {
+    "file": "SHOT_LABEL_TAXONOMY.json",
+    "section": "labels.NET_SHOT.definition"
+   },
+   "distinguishing_test": "Contact and landing both in the front third, minimal height gain.",
+   "approved_definition": null,
+   "approval_status": "PENDING",
+   "approving_reviewer": null,
+   "approval_timestamp": null,
+   "approval_rationale": null
+  },
+  {
+   "label": "DEFENCE",
+   "repository_definition": "A return played under pressure from a low or reaching posture.",
+   "repository_definition_source": {
+    "file": "SHOT_ANNOTATION_PROTOCOL.md",
+    "section": "§2 Label definitions"
+   },
+   "repository_gloss": "A defensive return, as labelled by the source corpus.",
+   "repository_gloss_source": {
+    "file": "SHOT_LABEL_TAXONOMY.json",
+    "section": "labels.DEFENCE.definition"
+   },
+   "distinguishing_test": "See §3 — this label is definitionally contested.",
+   "approved_definition": null,
+   "approval_status": "PENDING",
+   "approving_reviewer": null,
+   "approval_timestamp": null,
+   "approval_rationale": null
+  }
+ ]
+}

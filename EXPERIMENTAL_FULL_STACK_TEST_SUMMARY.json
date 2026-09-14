@@ -1,0 +1,24 @@
+{
+  "layer": "EXPERIMENTAL_FULL_STACK",
+  "before": 1996,
+  "new": 62,
+  "after": 2058,
+  "failures": 0,
+  "modules_after": 35,
+  "new_module": "src/tests/test_experimental_full_stack.py",
+  "existing_tests_modified": 0,
+  "existing_tests_weakened": 0,
+  "additive_only": true,
+  "suites_run": [
+    "full existing suite",
+    "new experimental tests",
+    "configuration validation",
+    "A/B/C comparison",
+    "determinism",
+    "negative control",
+    "failure injection",
+    "soak",
+    "provenance integrity",
+    "schema validation"
+  ]
+}

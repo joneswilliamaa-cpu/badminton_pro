@@ -1,0 +1,128 @@
+{
+ "generated_at": "2026-09-12T02:54:01.729794+00:00",
+ "section_a_engineering": {
+  "corpus_status": "CORPUS_INCOMPLETE",
+  "matches_total": 12,
+  "matches_processed": 0,
+  "matches_partial": 1,
+  "matches_not_started": 11,
+  "videos_acquired": 12,
+  "videos_verified": 12,
+  "rallies_processed": 41,
+  "rallies_total": 1058,
+  "shots_in_processed_windows": 357,
+  "contact_exact": 31,
+  "contact_within_window": 137,
+  "contact_correspondence": 0.4706,
+  "feature_records": 212,
+  "feature_complete": 44,
+  "duplicate_event_frames": 0,
+  "orphan_records": 0,
+  "dataset_nondeterminism": false,
+  "project_corpus_leaks": 0,
+  "dataset_fingerprint": "a3177a91c98ab522908c33cae18ef51edf0f11d71cdba7ae37abbb4f690af8b2"
+ },
+ "section_b_governance": {
+  "blockers": [
+   {
+    "BLOCKER": "LABEL_MAPPING_APPROVED",
+    "WHY_IT_EXISTS": "A mapping asserts that BFMD's `clear` and this project's CLEAR describe the same stroke. That is a claim about two definitions, and one of them does not exist yet: all seven of this project's stroke definitions are PENDING. There is nothing for a BFMD label to be checked against.",
+    "EVIDENCE_AVAILABLE": "8,706 BFMD annotations across six labels whose spellings match six target classes exactly; BFMD's README naming its annotation task; this project's STROKE_DEFINITION_APPROVAL.json listing seven PENDING definitions.",
+    "HUMAN_DECISION_REQUIRED": "A registered badminton domain reviewer must (a) approve this project's seven stroke definitions, then (b) rule, per label, whether BFMD's annotation of that label satisfies the approved definition.",
+    "SOFTWARE_MUST_NOT_ASSUME": "That a shared spelling is a shared definition. Six exact matches are a fact about orthography and carry no information about what either annotator meant."
+   },
+   {
+    "BLOCKER": "GOVERNANCE_PERMITS_TRAINING",
+    "WHY_IT_EXISTS": "Training requires HUMAN_ANNOTATED, DEFINITIONS_APPROVED, DOMAIN_QUESTIONS_RESOLVED, GROUND_TRUTH_APPROVED and EVALUATION_POLICY_APPROVED. All five refuse. They ask about human annotation of PROJECT footage, and BFMD is an external corpus annotating its own.",
+    "EVIDENCE_AVAILABLE": "The persistent governance store, empty of reviewers; the twelve domain questions, none resolved; the evaluation policy with twenty unset thresholds.",
+    "HUMAN_DECISION_REQUIRED": "Register a badminton domain reviewer; resolve the twelve domain questions; approve the inter-rater policy; produce and approve project ground truth; set the twenty evaluation thresholds.",
+    "SOFTWARE_MUST_NOT_ASSUME": "That a large external corpus substitutes for a registered reviewer. It does not matter how many annotations BFMD has; none of them is a statement about this project's footage by a reviewer this project registered."
+   },
+   {
+    "BLOCKER": "DEFENCE_NOT_ESTABLISHED",
+    "WHY_IT_EXISTS": "The project declares seven target classes. BFMD supplies no label that spells DEFENCE, and the nearest candidates - block, push, press, net_kill - each describe something narrower or different. DEFENCE has no approved definition either, so there is nothing to test a candidate against.",
+    "EVIDENCE_AVAILABLE": "919 `block`, 510 `push`, 155 `press`, 93 `net_kill` annotations in BFMD; no DEFENCE definition in STROKE_DEFINITION_APPROVAL.json.",
+    "HUMAN_DECISION_REQUIRED": "A domain reviewer must define DEFENCE for this project and then rule whether any BFMD label - or a combination - satisfies it. Both halves are needed; the second is meaningless without the first.",
+    "SOFTWARE_MUST_NOT_ASSUME": "That `block` is DEFENCE. It is the most inviting equation in the corpus and the only one that would manufacture the class nobody has evidence for."
+   },
+   {
+    "BLOCKER": "CORPUS_COMPLETE",
+    "WHY_IT_EXISTS": "1017 of 1058 rallies remain unprocessed. This is the one blocker that is NOT a domain question - it is compute time.",
+    "EVIDENCE_AVAILABLE": "Match-level checkpoints showing 41 rallies complete; measured throughput of 3.15 frames/s end-to-end.",
+    "HUMAN_DECISION_REQUIRED": "None. Re-run `python scripts/build_bfmd_candidates.py`; it resumes from the checkpoints and skips completed rallies.",
+    "SOFTWARE_MUST_NOT_ASSUME": "That the processed rallies are representative of the rest. They are the cheapest ones, chosen deliberately, and nothing is extrapolated from them."
+   }
+  ],
+  "label_mapping": [
+   {
+    "source_label": "clear",
+    "proposed_target_label": "CLEAR",
+    "mapping_status": "NOT_AUTHORISED",
+    "evidence": "606 annotations in BFMD's own corpus. The spelling matches the project's CLEAR exactly. BFMD's annotation protocol for this label is not published beyond the README, and no comparison against this project's definition of CLEAR exists - because that definition is itself PENDING.",
+    "approval_status": "NOT_APPROVED"
+   },
+   {
+    "source_label": "drop",
+    "proposed_target_label": "DROP",
+    "mapping_status": "NOT_AUTHORISED",
+    "evidence": "905 annotations in BFMD's own corpus. The spelling matches the project's DROP exactly. BFMD's annotation protocol for this label is not published beyond the README, and no comparison against this project's definition of DROP exists - because that definition is itself PENDING.",
+    "approval_status": "NOT_APPROVED"
+   },
+   {
+    "source_label": "smash",
+    "proposed_target_label": "SMASH",
+    "mapping_status": "NOT_AUTHORISED",
+    "evidence": "1354 annotations in BFMD's own corpus. The spelling matches the project's SMASH exactly. BFMD's annotation protocol for this label is not published beyond the README, and no comparison against this project's definition of SMASH exists - because that definition is itself PENDING.",
+    "approval_status": "NOT_APPROVED"
+   },
+   {
+    "source_label": "drive",
+    "proposed_target_label": "DRIVE",
+    "mapping_status": "NOT_AUTHORISED",
+    "evidence": "868 annotations in BFMD's own corpus. The spelling matches the project's DRIVE exactly. BFMD's annotation protocol for this label is not published beyond the README, and no comparison against this project's definition of DRIVE exists - because that definition is itself PENDING.",
+    "approval_status": "NOT_APPROVED"
+   },
+   {
+    "source_label": "lift",
+    "proposed_target_label": "LIFT",
+    "mapping_status": "NOT_AUTHORISED",
+    "evidence": "2098 annotations in BFMD's own corpus. The spelling matches the project's LIFT exactly. BFMD's annotation protocol for this label is not published beyond the README, and no comparison against this project's definition of LIFT exists - because that definition is itself PENDING.",
+    "approval_status": "NOT_APPROVED"
+   },
+   {
+    "source_label": "net_shot",
+    "proposed_target_label": "NET_SHOT",
+    "mapping_status": "NOT_AUTHORISED",
+    "evidence": "2875 annotations in BFMD's own corpus. The spelling matches the project's NET_SHOT exactly. BFMD's annotation protocol for this label is not published beyond the README, and no comparison against this project's definition of NET_SHOT exists - because that definition is itself PENDING.",
+    "approval_status": "NOT_APPROVED"
+   }
+  ],
+  "defence": {
+   "state": "NOT_ESTABLISHED",
+   "sources_refused": [
+    "block",
+    "push",
+    "press",
+    "net_kill",
+    "hit"
+   ],
+   "why": "A block is a specific reply - a short, soft return of a smash, usually played in front of the body toward the net. DEFENCE, as this project declares it, has no approved definition yet, so there is nothing for `block` to be equal to. Mapping the two would not be a translation; it would be an act of definition, performed by a script, for the one class in the taxonomy that has no evidence behind it."
+  },
+  "human_ground_truth": {
+   "BFMD_SOURCE_ANNOTATIONS": "AVAILABLE",
+   "PROJECT_GROUND_TRUTH": {
+    "HUMAN_ANNOTATED": "BLOCKED",
+    "DEFINITIONS_APPROVED": "BLOCKED",
+    "DOMAIN_QUESTIONS_RESOLVED": "BLOCKED",
+    "INTER_RATER_POLICY_APPROVED": "BLOCKED",
+    "GROUND_TRUTH_APPROVED": "BLOCKED",
+    "FEATURE_SCHEMA_COMPATIBLE": "PASS",
+    "FEATURE_VECTOR_IMMUTABLE": "NOT_CHECKED",
+    "PROVENANCE_COMPLETE": "NOT_CHECKED",
+    "SPLIT_ISOLATION_VERIFIED": "PASS",
+    "EVALUATION_POLICY_APPROVED": "BLOCKED"
+   },
+   "they_are_separate": "BFMD is an external corpus annotated by its authors for their own task. It is not a registered reviewer of this project's footage, and attaching its annotation to a project event does not answer HUMAN_ANNOTATED."
+  }
+ }
+}

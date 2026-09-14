@@ -1,0 +1,69 @@
+{
+ "service_version": "bfmd_audit_service/1",
+ "SPLIT_STATUS": "NOT_PROVIDED",
+ "evidence": "No file in the package carries a split, fold, partition or subset field. The only occurrences of the word 'valid' are court_perframe FLAG values meaning the court corners were reliable on that frame.",
+ "no_split_was_invented": true,
+ "train_matches": null,
+ "validation_matches": null,
+ "test_matches": null,
+ "counts_are_null_not_zero": "A split that does not exist has no sizes. Zero would claim an empty partition, which is a different and false statement.",
+ "authoritative_grouping_unit": "match_id",
+ "grouping_units": {
+  "match_id": {
+   "present": true,
+   "distinct": 12,
+   "source": "file name and the match_name field"
+  },
+  "set_id": {
+   "present": true,
+   "distinct": 29,
+   "source": "the `game` field, 1..3"
+  },
+  "rally_grouping": {
+   "present": true,
+   "distinct": 1053,
+   "source": "the `rally` field, 0-based WITHIN a game",
+   "globally_unique": false,
+   "note": "rally numbering restarts every game, so it identifies a rally only together with its match and game"
+  },
+  "video_id": {
+   "present": true,
+   "distinct": 12,
+   "source": "one mp4 per match; same identity as match_id"
+  },
+  "clip_id": {
+   "present": false,
+   "source": null
+  }
+ },
+ "player_recurrence": {
+  "distinct_players": 9,
+  "matches": 12,
+  "players_in_more_than_one_match": 6,
+  "most_frequent": [
+   {
+    "player": "Shi Yu Qi",
+    "matches": 7
+   },
+   {
+    "player": "Anders Antonsen",
+    "matches": 5
+   },
+   {
+    "player": "Chou Tien Chen",
+    "matches": 3
+   },
+   {
+    "player": "Li Shi Feng",
+    "matches": 2
+   },
+   {
+    "player": "Wang Zheng Xing",
+    "matches": 2
+   }
+  ],
+  "match_level_split_is_not_player_disjoint": true,
+  "why_it_matters": "Nine players produce twelve matches and one appears in seven of them. Splitting by match still lets the same player appear on both sides, so a classifier can learn a person's habits and score it as stroke recognition. A player-disjoint split is possible but would cost most of the corpus."
+ },
+ "generated_at": "2026-09-11T12:58:36.114300+00:00"
+}

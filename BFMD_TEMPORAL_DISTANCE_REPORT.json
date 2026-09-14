@@ -1,0 +1,37 @@
+{
+ "service_version": "bfmd_contact_recall_audit/1",
+ "distribution_abs_frames": {
+  "2": 2,
+  "11-15": 2,
+  "4": 3,
+  "0": 3,
+  "1": 3,
+  "16-30": 3,
+  "6-10": 1,
+  "3": 1,
+  ">30": 2,
+  "none": 2
+ },
+ "median_abs": 4.0,
+ "mean_abs": 13.5,
+ "p90_abs": 29,
+ "max_abs": 87,
+ "signed_median": -1.0,
+ "signed_mean": -4.7,
+ "side_counts": {
+  "BOTH": 14,
+  "BEFORE": 5,
+  "AFTER": 1,
+  "NONE": 2
+ },
+ "systematic_offset": {
+  "verdict": "NO_SYSTEMATIC_OFFSET_DETECTED",
+  "n": 20,
+  "signed_mean": -4.7,
+  "signed_median": -1.0,
+  "threshold": "abs(mean) > 3 and abs(median) > 3 frames",
+  "not_corrected": "No frame is shifted on this evidence. A consistent offset may be a synchronisation difference or a definitional one - where a corpus marks the moment of contact versus where a detector's support peaks - and telling those apart needs independent validation this audit does not have."
+ },
+ "production_window_unchanged": 15,
+ "generated_at": "2026-09-12T01:39:33.508776+00:00"
+}

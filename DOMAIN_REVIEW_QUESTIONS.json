@@ -1,0 +1,247 @@
+{
+ "review_version": "domain_review/1",
+ "source": "STROKE_LABEL_SPECIFICATION.json open_questions",
+ "loaded_not_invented": "Every question here was loaded from the specification. This file adds review fields; it does not add, reword or remove a question.",
+ "statuses": [
+  "OPEN",
+  "APPROVED",
+  "REJECTED",
+  "NEEDS_REVISION"
+ ],
+ "resolved_statuses": [
+  "APPROVED",
+  "REJECTED"
+ ],
+ "needs_revision_note": "NEEDS_REVISION is an outcome that does not resolve a question: somebody looked and asked for more. It does not clear the approval gate.",
+ "question_count": 12,
+ "open_count": 12,
+ "defence_boundary_questions": [
+  "Q1",
+  "Q2",
+  "Q10"
+ ],
+ "questions": [
+  {
+   "question_id": "Q1",
+   "question": "What exactly qualifies as DEFENCE?",
+   "affected_labels": [
+    "DEFENCE"
+   ],
+   "source_file": "STROKE_LABEL_SPECIFICATION.json",
+   "source_section": "open_questions",
+   "raised_by": "brief §13.1",
+   "status": "OPEN",
+   "decision": null,
+   "rationale": null,
+   "reviewer_id": null,
+   "reviewer_role": null,
+   "reviewed_at": null,
+   "is_defence_boundary": true
+  },
+  {
+   "question_id": "Q2",
+   "question": "Is DEFENCE a stroke type or a tactical/contextual classification?",
+   "affected_labels": [
+    "DEFENCE",
+    "LIFT",
+    "DRIVE"
+   ],
+   "source_file": "STROKE_LABEL_SPECIFICATION.json",
+   "source_section": "open_questions",
+   "raised_by": "brief §13.2 and SHOT_ANNOTATION_PROTOCOL.md §3, which states the two axes overlap and that leaving DEFENCE as a sibling manufactures disagreement that looks like reviewer noise but is a specification defect",
+   "status": "OPEN",
+   "decision": null,
+   "rationale": null,
+   "reviewer_id": null,
+   "reviewer_role": null,
+   "reviewed_at": null,
+   "is_defence_boundary": true
+  },
+  {
+   "question_id": "Q3",
+   "question": "Does LIFT correspond to a specific observable stroke form?",
+   "affected_labels": [
+    "LIFT"
+   ],
+   "source_file": "STROKE_LABEL_SPECIFICATION.json",
+   "source_section": "open_questions",
+   "raised_by": "brief §13.3",
+   "status": "OPEN",
+   "decision": null,
+   "rationale": null,
+   "reviewer_id": null,
+   "reviewer_role": null,
+   "reviewed_at": null,
+   "is_defence_boundary": false
+  },
+  {
+   "question_id": "Q4",
+   "question": "Should WRIST SMASH be included in SMASH?",
+   "affected_labels": [
+    "SMASH"
+   ],
+   "source_file": "STROKE_LABEL_SPECIFICATION.json",
+   "source_section": "open_questions",
+   "raised_by": "brief §13.4",
+   "status": "OPEN",
+   "decision": null,
+   "rationale": null,
+   "reviewer_id": null,
+   "reviewer_role": null,
+   "reviewed_at": null,
+   "is_defence_boundary": false
+  },
+  {
+   "question_id": "Q5",
+   "question": "Should PASSIVE DROP be included in DROP?",
+   "affected_labels": [
+    "DROP"
+   ],
+   "source_file": "STROKE_LABEL_SPECIFICATION.json",
+   "source_section": "open_questions",
+   "raised_by": "brief §13.5",
+   "status": "OPEN",
+   "decision": null,
+   "rationale": null,
+   "reviewer_id": null,
+   "reviewer_role": null,
+   "reviewed_at": null,
+   "is_defence_boundary": false
+  },
+  {
+   "question_id": "Q6",
+   "question": "Should CROSS-COURT NET SHOT be included in NET_SHOT?",
+   "affected_labels": [
+    "NET_SHOT"
+   ],
+   "source_file": "STROKE_LABEL_SPECIFICATION.json",
+   "source_section": "open_questions",
+   "raised_by": "brief §13.6",
+   "status": "OPEN",
+   "decision": null,
+   "rationale": null,
+   "reviewer_id": null,
+   "reviewer_role": null,
+   "reviewed_at": null,
+   "is_defence_boundary": false
+  },
+  {
+   "question_id": "Q7",
+   "question": "How should PUSH be treated?",
+   "affected_labels": [
+    "DRIVE",
+    "NET_SHOT"
+   ],
+   "source_file": "STROKE_LABEL_SPECIFICATION.json",
+   "source_section": "open_questions",
+   "raised_by": "brief §13.7",
+   "status": "OPEN",
+   "decision": null,
+   "rationale": null,
+   "reviewer_id": null,
+   "reviewer_role": null,
+   "reviewed_at": null,
+   "is_defence_boundary": false
+  },
+  {
+   "question_id": "Q8",
+   "question": "How should RUSH be treated?",
+   "affected_labels": [
+    "NET_SHOT",
+    "SMASH"
+   ],
+   "source_file": "STROKE_LABEL_SPECIFICATION.json",
+   "source_section": "open_questions",
+   "raised_by": "brief §13.8",
+   "status": "OPEN",
+   "decision": null,
+   "rationale": null,
+   "reviewer_id": null,
+   "reviewer_role": null,
+   "reviewed_at": null,
+   "is_defence_boundary": false
+  },
+  {
+   "question_id": "Q9",
+   "question": "How should LOB be treated?",
+   "affected_labels": [
+    "LIFT"
+   ],
+   "source_file": "STROKE_LABEL_SPECIFICATION.json",
+   "source_section": "open_questions",
+   "raised_by": "brief §13.9",
+   "status": "OPEN",
+   "decision": null,
+   "rationale": null,
+   "reviewer_id": null,
+   "reviewer_role": null,
+   "reviewed_at": null,
+   "is_defence_boundary": false
+  },
+  {
+   "question_id": "Q10",
+   "question": "How should defensive return variants be treated?",
+   "affected_labels": [
+    "DEFENCE",
+    "LIFT",
+    "DRIVE"
+   ],
+   "source_file": "STROKE_LABEL_SPECIFICATION.json",
+   "source_section": "open_questions",
+   "raised_by": "brief §13.10",
+   "status": "OPEN",
+   "decision": null,
+   "rationale": null,
+   "reviewer_id": null,
+   "reviewer_role": null,
+   "reviewed_at": null,
+   "is_defence_boundary": true
+  },
+  {
+   "question_id": "Q11",
+   "question": "Are the SHOT_ANNOTATION_PROTOCOL §2 definitions adopted as the approved definitions, amended, or replaced?",
+   "affected_labels": [
+    "SMASH",
+    "CLEAR",
+    "DROP",
+    "DRIVE",
+    "LIFT",
+    "NET_SHOT",
+    "DEFENCE"
+   ],
+   "source_file": "STROKE_LABEL_SPECIFICATION.json",
+   "source_section": "open_questions",
+   "raised_by": "this specification — the protocol calls them binding on reviewers but names no approving authority",
+   "status": "OPEN",
+   "decision": null,
+   "rationale": null,
+   "reviewer_id": null,
+   "reviewer_role": null,
+   "reviewed_at": null,
+   "is_defence_boundary": false
+  },
+  {
+   "question_id": "Q12",
+   "question": "Is a measurable definition required before annotation, or is the reviewer's judgement the definition?",
+   "affected_labels": [
+    "SMASH",
+    "CLEAR",
+    "DROP",
+    "DRIVE",
+    "LIFT",
+    "NET_SHOT",
+    "DEFENCE"
+   ],
+   "source_file": "STROKE_LABEL_SPECIFICATION.json",
+   "source_section": "open_questions",
+   "raised_by": "SHOT_LABEL_TAXONOMY.json, where measurable_definition is null on every label",
+   "status": "OPEN",
+   "decision": null,
+   "rationale": null,
+   "reviewer_id": null,
+   "reviewer_role": null,
+   "reviewed_at": null,
+   "is_defence_boundary": false
+  }
+ ]
+}

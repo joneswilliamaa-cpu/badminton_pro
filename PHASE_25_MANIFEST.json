@@ -1,0 +1,433 @@
+{
+ "phase": 25,
+ "phase_name": "Training Readiness Closure and Safe Exploratory Preparation",
+ "status": "COMPLETE",
+ "generated_at": "2026-09-13T22:04:42.269807+00:00",
+ "phase_24_test_results": {
+  "command": ".venv313/Scripts/python.exe -u scripts/run_tests.py test_duplicate_contact_collisions test_bfmd_bridge test_bfmd_dataset test_bfmd_freeze_audit test_rally_segmentation test_stroke_model_training test_final_training_dataset",
+  "runner": "scripts/run_tests.py (project runner, one subprocess per module)",
+  "started": "2026-09-14T02:25:15",
+  "finished": "2026-09-14T03:30:09",
+  "duration_seconds": 3894,
+  "duration_human": "1h 04m 54s",
+  "modules": [
+   {
+    "module": "test_bfmd_bridge.py",
+    "passed": 47,
+    "failed": 0,
+    "skipped": 0,
+    "status": "ok"
+   },
+   {
+    "module": "test_bfmd_dataset.py",
+    "passed": 38,
+    "failed": 0,
+    "skipped": 0,
+    "status": "ok"
+   },
+   {
+    "module": "test_bfmd_freeze_audit.py",
+    "passed": 37,
+    "failed": 0,
+    "skipped": 0,
+    "status": "ok"
+   },
+   {
+    "module": "test_duplicate_contact_collisions.py",
+    "passed": 25,
+    "failed": 0,
+    "skipped": 0,
+    "status": "ok"
+   },
+   {
+    "module": "test_final_training_dataset.py",
+    "passed": 77,
+    "failed": 0,
+    "skipped": 0,
+    "status": "ok"
+   },
+   {
+    "module": "test_rally_segmentation.py",
+    "passed": 113,
+    "failed": 0,
+    "skipped": 0,
+    "status": "ok"
+   },
+   {
+    "module": "test_stroke_model_training.py",
+    "passed": 71,
+    "failed": 0,
+    "skipped": 0,
+    "status": "ok"
+   }
+  ],
+  "module_count": 7,
+  "passed": 408,
+  "failed": 0,
+  "skipped": 0,
+  "skipped_note": "The project runner reports pass/fail only; it has no skip state, so skipped is 0 by construction rather than by measurement.",
+  "failure_details": [],
+  "failures_introduced_by_phase_24": 0,
+  "pre_existing_failures_in_these_modules": 0,
+  "all_clean": true
+ },
+ "phase_25_test_results": {
+  "command": ".venv313/Scripts/python.exe -u scripts/run_tests.py test_duplicate_contact_collisions test_bfmd_bridge test_rally_segmentation",
+  "runner": "scripts/run_tests.py",
+  "duration_seconds": 129,
+  "module_count": 3,
+  "modules": [
+   {
+    "module": "test_bfmd_bridge.py",
+    "passed": 47,
+    "failed": 0,
+    "skipped": 0,
+    "status": "ok"
+   },
+   {
+    "module": "test_duplicate_contact_collisions.py",
+    "passed": 25,
+    "failed": 0,
+    "skipped": 0,
+    "status": "ok"
+   },
+   {
+    "module": "test_rally_segmentation.py",
+    "passed": 113,
+    "failed": 0,
+    "skipped": 0,
+    "status": "ok"
+   }
+  ],
+  "passed": 185,
+  "failed": 0,
+  "skipped": 0,
+  "failure_details": [],
+  "scope_note": "Phase 25 added artefacts and no code, so the modules re-run are those its new root-level files could affect: the rally-corpus scanner (test_bfmd_bridge, test_rally_segmentation) and the Phase 24 preservation tests (test_duplicate_contact_collisions). The full 7-module set was run at the end of Phase 24 and is recorded as phase_24_test_results.",
+  "skipped_note": "The project runner has no skip state; skipped is 0 by construction.",
+  "all_clean": true
+ },
+ "preserved_counts": {
+  "phase_23": {
+   "bfmd_annotations": 11301,
+   "matched_correspondences": 4158,
+   "exact_matches": 427,
+   "within_window_matches": 3731,
+   "complete_19_correspondences": 1139,
+   "distinct_events_with_complete_19": 1027,
+   "review_eligible_rows": 759,
+   "correspondence_rows": 7468,
+   "feature_records": 8476,
+   "source_labels": 12
+  },
+  "phase_24": {
+   "collision_groups": 711,
+   "contradictory_groups": 662,
+   "same_label_groups": 49,
+   "involved_rows": 1433,
+   "distinct_label_combinations": 47,
+   "top_pair": "block + smash",
+   "top_pair_groups": 249,
+   "provenance_violations": 0
+  }
+ },
+ "collision_counts": {
+  "collision_groups": 711,
+  "contradictory_groups": 662,
+  "same_label_groups": 49,
+  "involved_annotations": 1433,
+  "consecutive_strokes_contradictory": "662 of 662",
+  "eligible_rows_inside_collisions": 0,
+  "groups_fully_rejected_as_duplicate": 711
+ },
+ "window_sweep_evidence": {
+  "production_window_frames": 15,
+  "production_window_changed": false,
+  "sweep_is_hypothetical": true,
+  "sweep_note": "Computed by truncating existing matches. Exact for 'would this row still match this event'; does not model re-grading. No window was changed.",
+  "only_window_removing_all_collisions": 1,
+  "cost_at_window_1": "1975 of 4158 matched correspondences lost (47.5%)",
+  "sweep": [
+   {
+    "window_frames": 15,
+    "collisions_remaining": 711,
+    "matched_retained": 4158,
+    "matched_lost": 0,
+    "is_production": true
+   },
+   {
+    "window_frames": 12,
+    "collisions_remaining": 329,
+    "matched_retained": 3909,
+    "matched_lost": 249,
+    "is_production": false
+   },
+   {
+    "window_frames": 10,
+    "collisions_remaining": 123,
+    "matched_retained": 3748,
+    "matched_lost": 410,
+    "is_production": false
+   },
+   {
+    "window_frames": 8,
+    "collisions_remaining": 30,
+    "matched_retained": 3657,
+    "matched_lost": 501,
+    "is_production": false
+   },
+   {
+    "window_frames": 5,
+    "collisions_remaining": 3,
+    "matched_retained": 3554,
+    "matched_lost": 604,
+    "is_production": false
+   },
+   {
+    "window_frames": 3,
+    "collisions_remaining": 1,
+    "matched_retained": 3425,
+    "matched_lost": 733,
+    "is_production": false
+   },
+   {
+    "window_frames": 1,
+    "collisions_remaining": 0,
+    "matched_retained": 2183,
+    "matched_lost": 1975,
+    "is_production": false
+   },
+   {
+    "window_frames": 0,
+    "collisions_remaining": 0,
+    "matched_retained": 427,
+    "matched_lost": 3731,
+    "is_production": false
+   }
+  ]
+ },
+ "production_changes": 0,
+ "tie_breaks_applied": 0,
+ "training_calls": 0,
+ "approved_training_rows": 0,
+ "approval_gates": {
+  "G01": {
+   "title": "Duplicate-contact ownership policy approved",
+   "category": "ENGINEERING",
+   "status": "BLOCKED",
+   "owner": "UNASSIGNED"
+  },
+  "G02": {
+   "title": "Temporal-resolution policy approved",
+   "category": "ENGINEERING",
+   "status": "BLOCKED",
+   "owner": "UNASSIGNED"
+  },
+  "G03": {
+   "title": "BFMD source-label policy approved",
+   "category": "DOMAIN",
+   "status": "BLOCKED",
+   "owner": "registered badminton domain reviewer (NONE REGISTERED)"
+  },
+  "G04": {
+   "title": "Project taxonomy mappings approved",
+   "category": "DOMAIN",
+   "status": "BLOCKED",
+   "owner": "registered badminton domain reviewer (NONE REGISTERED)"
+  },
+  "G05": {
+   "title": "SERVE reviewed",
+   "category": "DOMAIN",
+   "status": "BLOCKED",
+   "owner": "registered badminton domain reviewer (NONE REGISTERED)"
+  },
+  "G06": {
+   "title": "DEFENCE reviewed and established or explicitly excluded",
+   "category": "DOMAIN",
+   "status": "BLOCKED",
+   "owner": "registered badminton domain reviewer (NONE REGISTERED)"
+  },
+  "G07": {
+   "title": "Contradictory collision handling approved",
+   "category": "ENGINEERING",
+   "status": "BLOCKED",
+   "owner": "UNASSIGNED"
+  },
+  "G08": {
+   "title": "Source disagreement reviewed",
+   "category": "DOMAIN",
+   "status": "BLOCKED",
+   "owner": "registered badminton domain reviewer (NONE REGISTERED)"
+  },
+  "G09": {
+   "title": "Leakage checks pass",
+   "category": "VERIFICATION",
+   "status": "BLOCKED",
+   "owner": "UNASSIGNED"
+  },
+  "G10": {
+   "title": "One-vector / one-label invariant passes",
+   "category": "VERIFICATION",
+   "status": "BLOCKED",
+   "owner": "UNASSIGNED"
+  },
+  "G11": {
+   "title": "Cross-video isolation passes",
+   "category": "VERIFICATION",
+   "status": "PASS",
+   "owner": "UNASSIGNED"
+  },
+  "G12": {
+   "title": "Duplicate and collision checks pass",
+   "category": "VERIFICATION",
+   "status": "BLOCKED",
+   "owner": "UNASSIGNED"
+  },
+  "G13": {
+   "title": "Complete 19-feature schema verified",
+   "category": "VERIFICATION",
+   "status": "PASS",
+   "owner": "UNASSIGNED"
+  },
+  "G14": {
+   "title": "Human / domain review completed",
+   "category": "DOMAIN",
+   "status": "BLOCKED",
+   "owner": "registered badminton domain reviewer (NONE REGISTERED)"
+  },
+  "G15": {
+   "title": "Training split policy approved",
+   "category": "ENGINEERING",
+   "status": "BLOCKED",
+   "owner": "UNASSIGNED"
+  },
+  "G16": {
+   "title": "Evaluation protocol approved",
+   "category": "DOMAIN",
+   "status": "BLOCKED",
+   "owner": "registered badminton domain reviewer (NONE REGISTERED)"
+  },
+  "G17": {
+   "title": "Training authorization explicitly recorded",
+   "category": "DOMAIN",
+   "status": "BLOCKED",
+   "owner": "registered badminton domain reviewer (NONE REGISTERED)"
+  }
+ },
+ "approval_gate_summary": {
+  "total": 17,
+  "passed": 2,
+  "blocked": 15,
+  "all_satisfied": false
+ },
+ "unresolved_engineering_decisions": [
+  {
+   "action_id": "ENG-001-DUPLICATE-CONTACT-OWNERSHIP",
+   "title": "Decide duplicate-contact ownership and collision handling",
+   "owner": "UNASSIGNED",
+   "status": "UNRESOLVED"
+  }
+ ],
+ "unresolved_governance_decisions": [
+  "HUMAN_ANNOTATED",
+  "DEFINITIONS_APPROVED",
+  "DOMAIN_QUESTIONS_RESOLVED",
+  "INTER_RATER_POLICY_APPROVED",
+  "GROUND_TRUTH_APPROVED",
+  "FEATURE_VECTOR_IMMUTABLE",
+  "PROVENANCE_COMPLETE",
+  "EVALUATION_POLICY_APPROVED"
+ ],
+ "dataset_fingerprint": "40e22e01950a9e4f6dbeec15abbf07df0e11a93f03ada0b645bbdfd2f36f497c",
+ "immutable_purge_count": 491,
+ "feature_schema": {
+  "v": "stroke_feature_schema/1",
+  "n": 19
+ },
+ "preserved_values": {
+  "PRODUCTION_MATCHING_CHANGED": false,
+  "TIE_BREAKS_APPLIED": 0,
+  "TRAINING_LABEL_EXPORT_APPROVED": false,
+  "TRAINING_ELIGIBLE": 0,
+  "FIT_CALLS": 0,
+  "STROKE_CLASSIFIER_TRAINING_APPROVED": false,
+  "LEAKAGE_CHECKS_PASSED": false,
+  "GOVERNANCE_REVIEW_REQUIRED": true,
+  "STROKE_CLASSIFICATION_DATA_VERIFIED": true,
+  "RESOLUTION_MISMATCH": "CONFIRMED"
+ },
+ "preservation_checks": {
+  "production_matching_unchanged": true,
+  "matching_window_still_15": true,
+  "tie_breaks_zero": true,
+  "training_eligible_zero": true,
+  "fit_calls_zero": true,
+  "training_not_approved": true,
+  "leakage_checks_still_failing": true,
+  "governance_review_required": true,
+  "dataset_fingerprint_unchanged": true,
+  "immutable_purge_count_491": true,
+  "feature_schema_19_unchanged": true,
+  "defence_not_established": true,
+  "phase23_artefacts_unchanged": true,
+  "collision_counts_reconcile": true,
+  "mismatch_record_reconciles": true,
+  "no_collision_row_is_eligible": true,
+  "all_collision_groups_rejected": true,
+  "dry_run_left_fit_calls_zero": true
+ },
+ "all_preservation_checks_pass": true,
+ "failing_preservation_checks": [],
+ "phase23_artefacts_unchanged": {
+  "BFMD_STROKE_CLASSIFICATION_CANDIDATES.jsonl": true,
+  "BFMD_STROKE_LABEL_COUNTS.json": true,
+  "BFMD_STROKE_LABEL_COUNTS.csv": true,
+  "BFMD_STROKE_CLASSIFICATION_READINESS.json": true,
+  "PHASE_23_MANIFEST.json": true
+ },
+ "artefact_hashes": {
+  "BFMD_STROKE_CLASSIFICATION_CANDIDATES.jsonl": "114520a7fb2061d7d839ee1d8ae8435167b69e10ff65cb0e0a4523570022a175",
+  "BFMD_STROKE_LABEL_COUNTS.json": "917f38acdaf4e2b49708031743b176b7b696484fbf0ead28817f32de2207eba5",
+  "BFMD_STROKE_LABEL_COUNTS.csv": "28d8268546182c7bb94adecf70a5a6b681fcf002bd62ea052c072765445dd1b4",
+  "BFMD_STROKE_CLASSIFICATION_READINESS.json": "c2aa8697acb8b2d0bb08c8b84f1657bcab93df4a8d1a7b41c24bd7335ac0f2d4",
+  "PHASE_23_MANIFEST.json": "2da3c4d1a113e415eea2763f157ed437a244a3e9b8dc0cd06e34c84a0df14c99",
+  "DUPLICATE_CONTACT_COLLISION_GROUPS.json": "552833c2eee39e66876504109ae554405004818b524e4cdcdaa129f622163d8c",
+  "DUPLICATE_CONTACT_COLLISION_GROUPS.csv": "29ffcb38798711e7030e043e4b18aad6cc89aec1847895294c5aa8bdb88e589b",
+  "DUPLICATE_LABEL_PAIR_COUNTS.json": "25db718719dd5f2a07b7419796a82014b3bc5149190da34ff23a13b3671ea3bc",
+  "PENDING_ENGINEERING_DECISIONS.json": "24d5b5cf5fb1e67621756360023432355956a8365a14ff70b0dfcbcf6f2227e8",
+  "PHASE_24_MANIFEST.json": "a337f57e857890ceab2e7f10e6242d218f48f45f199a685abc26c118ca20a9cd",
+  "RESOLUTION_MISMATCH_ENGINEERING_RECORD.json": "e4ef47cdf572a27b2d3c3812d0b0bdb448cf987b18fe818921031b8e69f99b7e",
+  "RESOLUTION_MISMATCH_ENGINEERING_RECORD.csv": "856f85121b46365dca03780a35faa1b3ef3ed6252aff6ff2f701a96a7f978f9b",
+  "TRAINING_APPROVAL_GATES.json": "de2a8a4458d82a2686c0269370ebda5c2d96b73a98f10226ed162494d1942339",
+  "TRAINING_READINESS_BLOCKERS.json": "4d6c4f1563e389b9e4c519dd1d988d512b25dc3dbb08d48a00773d719c40ace0"
+ },
+ "dry_run": {
+  "what_was_called": "stroke_model_training_service.training_gate()",
+  "what_was_NOT_called": [
+   "train_all",
+   "_fit_estimator",
+   "model.fit",
+   "select",
+   "evaluate_test"
+  ],
+  "training_permitted": false,
+  "first_blocker": "DATASET_NOT_READY",
+  "fit_calls_before": 0,
+  "fit_calls_after": 0,
+  "fit_calls_unchanged": true,
+  "test_reads_before": 0,
+  "test_reads_after": 0,
+  "test_reads_unchanged": true,
+  "proof": "The only site that fits an estimator is _fit_estimator, which increments the counter and refuses unless gate['training_permitted'] is true. The counter is 0 before and after this phase, and training_permitted is False."
+ },
+ "final_readiness_state": "TRAINING_BLOCKED_PENDING_ENGINEERING_AND_GOVERNANCE",
+ "deliverables": [
+  "PHASE_25_TRAINING_READINESS_CLOSURE.md",
+  "RESOLUTION_MISMATCH_ENGINEERING_RECORD.json",
+  "RESOLUTION_MISMATCH_ENGINEERING_RECORD.csv",
+  "MATCHING_POLICY_OPTIONS_ANALYSIS.md",
+  "TRAINING_APPROVAL_GATES.json",
+  "TRAINING_READINESS_BLOCKERS.json",
+  "PHASE_25_MANIFEST.json"
+ ]
+}

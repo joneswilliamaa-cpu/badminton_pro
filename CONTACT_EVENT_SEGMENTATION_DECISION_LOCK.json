@@ -1,0 +1,312 @@
+{
+ "component": "TEMPORAL_CONTACT_EVENT_SEGMENTATION",
+ "policy_version": "contact_event_segmentation/1",
+ "upstream_component": "MULTI_FRAME_CONTACT_CANDIDATE_DETECTION",
+ "upstream_policy_version": "contact_detection/1",
+ "upstream_production_decision": "READY_FOR_MEASUREMENT / DO_NOT_SHIP_ENABLED",
+ "upstream_operating_point": {
+  "enabled": true,
+  "mode": "experimental",
+  "action": "observe",
+  "policy_version": "contact_detection/1",
+  "pre_frames": 3,
+  "post_frames": 3,
+  "max_gap_frames": 3,
+  "reset_gap_frames": 30,
+  "proximity_window_frames": 1,
+  "direction_change_threshold": 140.1,
+  "speed_change_threshold": 0.989,
+  "proximity_threshold": 0.586,
+  "dedup_window_frames": 6,
+  "max_group_frames": 29,
+  "use_confounder_guard": true,
+  "confounder_containment_min": 1.0,
+  "confounder_max_relative_motion_norm": 0.025
+ },
+ "locked": true,
+ "locked_before_frozen_evaluation_was_opened": true,
+ "frozen_evaluation_never_used_to_select_parameters": true,
+ "parameters_selected_on": "the upstream layer's frozen window geometry only - no evaluation split was consulted, because there is nothing to tune against",
+ "these_values_are_NOT_in_the_production_config": true,
+ "shipped_state": {
+  "enabled": false,
+  "mode": "experimental",
+  "action": "observe",
+  "every_required_value_in_config": null
+ },
+ "contact_event_generation": "MEASURED",
+ "contact_classification": "NOT_MEASURED",
+ "contact_accuracy": "NOT_MEASURED",
+ "why_not_measured": "there is no shuttle-contact ground truth in this repository. The upstream layer already reports CONTACT_CLASSIFICATION = NOT_MEASURED, and segmenting unlabelled candidates into temporally tidier groups creates no evidence about whether any of them is a real contact. No precision, recall, F1, timing accuracy or player attribution accuracy is claimed anywhere.",
+ "selected_config": {
+  "enabled": true,
+  "mode": "experimental",
+  "action": "observe",
+  "policy_version": "contact_event_segmentation/1",
+  "max_gap_frames": 6,
+  "max_gap_seconds": null,
+  "max_event_duration_frames": 13,
+  "min_support_count": 2,
+  "separate_on_racket_change": true,
+  "reset_gap_frames": 30,
+  "max_retained_observations": 64,
+  "max_active_events": 1
+ },
+ "parameter_derivation": {
+  "max_gap_frames": {
+   "value": 6,
+   "evidence_class": "MEASURED_STRUCTURAL",
+   "derivation": "upstream pre_frames 3 + post_frames 3",
+   "why": "the span over which two upstream windows still SHARE an observation. Beyond it two observations rest on disjoint evidence and are statements about different frames, so continuing an incident across it would join evidence that never overlapped. Derived from the upstream layer's frozen geometry, not selected on any split."
+  },
+  "max_event_duration_frames": {
+   "value": 13,
+   "evidence_class": "MEASURED_STRUCTURAL",
+   "derivation": "pre 3 + 1 + post 3 + max_gap_frames 6",
+   "why": "the widest span a single incident's candidate windows can cover: one full window plus one continuation gap. A run longer than this is not one contact, so it is SPLIT and the split is recorded."
+  },
+  "min_support_count": {
+   "value": 2,
+   "evidence_class": "NOT_CALIBRATED",
+   "derivation": "the structural minimum for a TEMPORAL event",
+   "why": "a single observation has no temporal extent at all, so 2 is the smallest value for which the word 'segmentation' means anything. It is NOT calibrated: no contact labels exist, so nothing establishes how much support a real contact produces. The failure direction is deliberately conservative - below this an event is DEMOTED to CONTACT_EVENT_AMBIGUOUS, never deleted, so the event rate stays measurable and thin evidence stays visible."
+  },
+  "max_gap_seconds": {
+   "value": null,
+   "evidence_class": "MEASURED_STRUCTURAL",
+   "derivation": "NOT SUPPLIED",
+   "why": "the physical form of the continuation rule. Left null because the upstream window it is derived from is itself in FRAMES and was selected on a corpus mixing 30 and 60 fps, so any seconds value would inherit that ambiguity rather than resolve it. The consequence is a DECLARED FPS dependence: the same physical event segments differently at 30 and 60 fps, which test_27_the_same_physical_event_at_30_and_60_fps asserts rather than hides. Every gap is published in both frames and seconds so the effect is measurable."
+  },
+  "separate_on_racket_change": {
+   "value": true,
+   "evidence_class": "MEASURED_STRUCTURAL",
+   "derivation": "threshold-free: IoU > 0 between consecutive candidate racket boxes",
+   "why": "two observations whose candidate racket boxes do not overlap AT ALL are about different rackets - two players striking in quick succession - so merging them would fabricate one incident out of two. There is no threshold to calibrate: the test is overlap versus no overlap."
+  },
+  "reset_gap_frames": {
+   "value": 30,
+   "evidence_class": "MEASURED_STRUCTURAL",
+   "derivation": "mirrors the upstream reset window",
+   "why": "1.0 s at 30 fps; beyond it no prior observation constrains anything."
+  },
+  "max_retained_observations": {
+   "value": 64,
+   "evidence_class": "MEASURED_STRUCTURAL",
+   "derivation": "memory bound, and a semantic one",
+   "why": "a run of observations longer than this is not one incident. Reaching it CLOSES the event and records the fact, rather than silently discarding the overflow, which would misreport the event's own duration."
+  },
+  "max_active_events": {
+   "value": 1,
+   "evidence_class": "MEASURED_STRUCTURAL",
+   "derivation": "at most one shuttle per frame",
+   "why": "at most one incident can be accumulating. Range-checked to exactly 1: nothing has measured a case for more."
+  }
+ },
+ "grouping_semantics": "Observations are grouped by temporal adjacency in the OBSERVATION clock. An incident continues while (a) the frame gap to the next observation is <= max_gap_frames, (b) the physical gap is <= max_gap_seconds when that is set, and (c) the candidate racket boxes of the two observations overlap at all. It closes on the first violation, on reaching max_event_duration_frames, on reaching max_retained_observations, on a shot boundary, on a sequence fault, or at end of video. A NONE-status observation is a valid statement that the upstream layer evaluated a window and found no candidate: it neither opens nor closes an incident. A frame with no observation at all means the upstream window was incomplete and likewise closes nothing on its own - only the measured GAP between two observations does.",
+ "gap_semantics": "Gaps are measured between OBSERVATION frame indices, and expiry is evaluated in the OBSERVATION clock: an observation about frame e arrives on frame e + upstream_latency, and the offset is LEARNED from the observations rather than assumed. Comparing the emitting frame against an observation frame directly expires every event upstream_latency frames early, which the short-gap and 30-vs-60-fps tests caught during development.",
+ "peak_selection_rule": "Closest measured approach (the smallest gap_over_racket_diagonal), among the STRONGEST STATUS CLASS present in the event. Ties break on higher upstream score, then higher temporal support, then earliest frame index - a total order, so the choice is never arbitrary, and the rule that decided is named in the reasons. The criterion is the UPSTREAM layer's own: that layer recorded, as its failure mode 3, that ranking a group by score misplaces event timing because trajectory change is smeared across the window while the closest approach is not. This layer PRESERVES that peak evidence and cannot recompute it - it never sees a pixel.",
+ "status_aggregation_semantics": "CONTRADICTION-AWARE, not best-rank. every observation REJECTED -> CONTACT_EVENT_REJECTED; any positive AND any REJECTED -> CONTACT_EVENT_AMBIGUOUS; any positive with no REJECTED -> CONTACT_EVENT_CANDIDATE; only AMBIGUOUS -> CONTACT_EVENT_AMBIGUOUS. Support below min_support_count DEMOTES to CONTACT_EVENT_AMBIGUOUS. This is the specific difference from the upstream de-duplication, which takes max over a status RANK and therefore lets a CANDIDATE observation hide a REJECTED one in the same group - the upstream report's failure mode 4. Here a rejection demotes the event and is preserved in both the counts and the named provenance, and the SCHEMA refuses a CANDIDATE event containing a rejection so a future caller cannot reintroduce it.",
+ "event_id_semantics": "'ce_' + sha1(video_id | policy_version | peak_frame)[:16]. Deterministic and reproducible for identical input; independent of counters, object identity, wall clock and random seeds. Scoped to ONE video and ONE policy version - no identity is claimed across videos, and two different policies that happened to pick the same peak are not the same event. The prefix is deliberately NOT the upstream 'ct_': those ids partition the SAME observations differently, and a shared prefix would invite joining two groupings as if they agreed. Reset semantics: all state is discarded on a shot boundary, a sequence fault, a long gap and between videos, and an event whose observations straddle a reset is DISCARDED, never emitted.",
+ "acceptance_criteria": {
+  "measurable_without_contact_labels": [
+   "existing tests unchanged and all tests pass",
+   "disabled arms A (block absent) and B (enabled:false) byte-identical",
+   "observe mode changes zero existing production fields",
+   "no skipped frames, no duplicate frames, no stale event carry-forward",
+   "event ids and event boundaries deterministic across identical runs",
+   "video/shot resets clear state and discard the open event",
+   "state bounded: max retained observations and max active events within their configured capacities, RSS drift bounded over 54,000 frames",
+   "config rejects bool-as-numeric, NaN, Infinity, negative gaps, invalid enums, unsupported policy versions, uncalibrated enable, and enable without the upstream layer",
+   "internal failure fails open and changes no other field",
+   "a REJECTED observation is never hidden inside a CANDIDATE event",
+   "720p and 1080p benchmarks completed; segmentation stage cost reported separately",
+   "the frozen evaluation is policy-locked before access and the access is recorded"
+  ],
+  "NOT_measurable_without_contact_labels": [
+   "contact precision",
+   "contact recall",
+   "contact F1",
+   "hit timing accuracy",
+   "player attribution accuracy",
+   "whether any segmented event corresponds to a real shuttle-racket contact"
+  ],
+  "promotion_rule": "The layer may NOT be enabled while any accuracy criterion is unmeasured. Passing every measurable criterion establishes that segmentation is SAFE, BOUNDED and DETERMINISTIC - which is a different claim from CORRECT."
+ },
+ "promotion_decision": "READY_FOR_MEASUREMENT",
+ "measured_results": {
+  "acceptance_criteria_measurable_now": {
+   "disabled_arms_byte_identical": {
+    "target": "A (block absent) == B (enabled:false), byte for byte",
+    "result": "PASS",
+    "pass": true
+   },
+   "observe_mode_changes_no_existing_field": {
+    "target": "zero existing production fields changed; only contact_event added",
+    "result": {
+     "changed": 0,
+     "extra_keys": [
+      "contact_event"
+     ]
+    },
+    "pass": true
+   },
+   "no_skipped_or_duplicate_frames": {
+    "target": "record count == unique frame indices, monotonic, 0 duplicates",
+    "result": {
+     "video1_kff": {
+      "records": 120,
+      "unique_frame_indices": 120,
+      "monotonic": true,
+      "duplicates": 0
+     },
+     "video2_edwin": {
+      "records": 240,
+      "unique_frame_indices": 240,
+      "monotonic": true,
+      "duplicates": 0
+     },
+     "video21_amateur": {
+      "records": 120,
+      "unique_frame_indices": 120,
+      "monotonic": true,
+      "duplicates": 0
+     }
+    },
+    "pass": true
+   },
+   "event_ids_and_boundaries_deterministic": {
+    "target": "identical input twice gives identical ids, boundaries, statuses, provenance and ordering",
+    "result": "PASS",
+    "pass": true
+   },
+   "no_stale_event_carry_forward": {
+    "target": "no frame appears in two events, on any clip",
+    "result": {
+     "population": 0,
+     "frozen": 0
+    },
+    "pass": true
+   },
+   "resets_clear_state": {
+    "target": "an event whose observations straddle a reset is discarded, never emitted",
+    "result": {
+     "hunting": "state surviving a video or shot boundary",
+     "status_at_boundary": "NONE",
+     "discarded": 1,
+     "emitted": 0,
+     "flushed_after_reset": 0,
+     "pass": true
+    },
+    "pass": true
+   },
+   "state_bounded": {
+    "target": "retained observations and active events within capacity; RSS drift < 5 MB over 54,000 frames",
+    "result": {
+     "frames": 54000,
+     "rss_drift_mb": 0.203,
+     "max_observations_held": 5,
+     "max_observations_capacity": 64,
+     "max_active_events_held": 1,
+     "growth_by_event_count": {
+      "measured": true,
+      "first_quarter_mean_observations_held": 1.0,
+      "last_quarter_mean_observations_held": 1.0,
+      "first_quarter_mean_rss_mb": 28.126,
+      "last_quarter_mean_rss_mb": 28.275
+     }
+    },
+    "pass": true
+   },
+   "no_nan_or_infinity": {
+    "target": "every published record passes assert_no_nan",
+    "result": 0,
+    "pass": true
+   },
+   "rejected_evidence_is_never_hidden": {
+    "target": "no CONTACT_EVENT_CANDIDATE contains a REJECTED observation, anywhere",
+    "result": {
+     "population": 0,
+     "frozen": 0,
+     "ab": 0,
+     "probe": true
+    },
+    "pass": true
+   },
+   "internal_failure_fails_open": {
+    "target": "a raise degrades one field and changes nothing else",
+    "result": "asserted by test_22_an_internal_exception_fails_open",
+    "pass": true
+   },
+   "adversarial_probes": {
+    "target": "over-merging, over-splitting, peak displacement, status hiding, stale state, video contamination, FPS dependence",
+    "result": "PASS",
+    "pass": true
+   },
+   "no_regression_to_the_existing_pipeline": {
+    "target": "the frozen association baseline stays IDENTICAL",
+    "result": {
+     "identical": true,
+     "frames": 300
+    },
+    "pass": true
+   },
+   "checkpoints_unmodified": {
+    "target": "all four detector checkpoints unchanged",
+    "result": {
+     "before": {
+      "person": "3da646f94f979b8d10a4881f8c55fec6b0030c0ebce530cf6c9ddf43433740b4",
+      "racket": "94ce5838f36a5d5a5cef4e7332ff3f10eadec97671ca9616776b8a088bb52811",
+      "shuttle": "f26ba4eb87d5a1f44728396a0f324e3c351c8f7f06b58b0287ed7ce5484f92f2",
+      "court": "13b1db3f245423f20001b1f2ab55e4ac26fc3a8e8979c91ddee19203e3718309"
+     },
+     "after": {
+      "person": "3da646f94f979b8d10a4881f8c55fec6b0030c0ebce530cf6c9ddf43433740b4",
+      "racket": "94ce5838f36a5d5a5cef4e7332ff3f10eadec97671ca9616776b8a088bb52811",
+      "shuttle": "f26ba4eb87d5a1f44728396a0f324e3c351c8f7f06b58b0287ed7ce5484f92f2",
+      "court": "13b1db3f245423f20001b1f2ab55e4ac26fc3a8e8979c91ddee19203e3718309"
+     }
+    },
+    "pass": true
+   },
+   "benchmarks_completed": {
+    "target": "720p and 1080p measured; segmentation stage reported separately",
+    "result": {
+     "720p_stage_ms_per_frame": 0.0159,
+     "1080p_stage_ms_per_frame": 0.0159,
+     "720p_vram_delta_mb": 0.0,
+     "1080p_vram_delta_mb": 0.0
+    },
+    "pass": true
+   },
+   "frozen_evaluation_locked_before_access": {
+    "target": "the decision lock exists and asserts it preceded access; access count recorded",
+    "result": {
+     "opened": 1,
+     "structural_verdict": "STRUCTURAL_PASS"
+    },
+    "pass": true
+   },
+   "event_generation_measured_on_unseen_clips": {
+    "target": "a non-zero event rate on unseen clips, with the zero-event clips named",
+    "result": {
+     "frozen_events": 18,
+     "clips_with_zero_events": [
+      "video21_amateur"
+     ]
+    },
+    "pass": true
+   }
+  },
+  "all_measurable_criteria_pass": true,
+  "acceptance_criteria_NOT_measurable_without_contact_labels": {
+   "contact_precision": "NOT_MEASURED - requires shuttle-contact labels",
+   "contact_recall": "NOT_MEASURED - requires an enumeration of true contacts",
+   "contact_f1": "NOT_MEASURED - requires both of the above",
+   "hit_timing_accuracy": "NOT_MEASURED - the peak frame is deterministic and its rule is documented, but nothing establishes that it coincides with a real contact instant",
+   "player_attribution_accuracy": "NOT_MEASURED - this layer attributes nothing to any player, and both association layers are disabled",
+   "event_boundary_accuracy": "NOT_MEASURED - boundaries are reproducible and structurally checked; whether they match a real incident's extent is unknown"
+  },
+  "frozen_evaluation_opened_count": 1
+ },
+ "promotion_decision_means": "READY_FOR_MEASUREMENT: every structural, safety, determinism, boundedness, cost and regression criterion that CAN be checked without contact labels is measured and passing. It entails DO_NOT_SHIP_ENABLED: the layer stays disabled, because no segmented event has been shown to correspond to a real shuttle-racket contact and the predeclared promotion rule forbids enabling on unmeasured accuracy. Safe, bounded and deterministic is a different claim from correct."
+}

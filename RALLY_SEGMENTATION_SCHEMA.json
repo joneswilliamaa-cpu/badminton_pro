@@ -1,0 +1,199 @@
+{
+  "schema_version": "rally/1",
+  "lifecycle_states": [
+    "NO_RALLY",
+    "RALLY_CANDIDATE",
+    "RALLY_ACTIVE",
+    "RALLY_AMBIGUOUS",
+    "RALLY_ENDED",
+    "RALLY_UNAVAILABLE"
+  ],
+  "open_states": [
+    "RALLY_CANDIDATE",
+    "RALLY_ACTIVE",
+    "RALLY_AMBIGUOUS"
+  ],
+  "published_statuses": [
+    "RALLY_CANDIDATE",
+    "RALLY_OBSERVATION",
+    "NO_RALLY",
+    "RALLY_UNAVAILABLE"
+  ],
+  "start_statuses": [
+    "START_CANDIDATE",
+    "START_OBSERVED",
+    "START_VALIDATED"
+  ],
+  "end_statuses": [
+    "END_CANDIDATE",
+    "END_OBSERVED",
+    "END_VALIDATED",
+    "ONGOING"
+  ],
+  "validated_boundary_statuses_unreachable_in_this_build": [
+    "START_VALIDATED",
+    "END_VALIDATED"
+  ],
+  "availability_states": [
+    "MEASURED",
+    "MISSING",
+    "UNAVAILABLE",
+    "AMBIGUOUS"
+  ],
+  "evidence_classes": [
+    "VALIDATED_EVIDENCE",
+    "MEASURED_EXPERIMENTAL_EVIDENCE",
+    "MISSING",
+    "UNAVAILABLE",
+    "AMBIGUOUS"
+  ],
+  "signals": [
+    "SHUTTLE_PRESENT",
+    "SHUTTLE_CONTINUOUS",
+    "SHUTTLE_MOTION_AVAILABLE",
+    "PLAYER_ACTIVITY_PRESENT",
+    "MULTIPLE_PLAYERS_PRESENT",
+    "COURT_VALID",
+    "CAMERA_SHOT_CONTINUOUS",
+    "EXPERIMENTAL_CONTACT_CANDIDATE",
+    "VALIDATED_CONTACT_EVENT"
+  ],
+  "supporting_signals": [
+    "SHUTTLE_PRESENT",
+    "SHUTTLE_CONTINUOUS",
+    "SHUTTLE_MOTION_AVAILABLE",
+    "PLAYER_ACTIVITY_PRESENT",
+    "MULTIPLE_PLAYERS_PRESENT"
+  ],
+  "reason_codes": [
+    "RALLY_SEGMENTATION_DISABLED",
+    "RALLY_SEGMENTATION_POLICY_NOT_MEASURED",
+    "RALLY_SEGMENTATION_COMPONENT_FAILED",
+    "NO_EVIDENCE_AVAILABLE_ON_THIS_FRAME",
+    "SUPPORTING_EVIDENCE_BEGAN",
+    "TEMPORALLY_COHERENT_SHUTTLE_ACTIVITY",
+    "EVIDENCE_SUSTAINED_PAST_THE_MINIMUM_DURATION",
+    "SHUTTLE_OBSERVATION_GAP",
+    "SHUTTLE_NOT_DETECTED_ON_THIS_FRAME",
+    "NO_PLAYER_TRACK_ON_THIS_FRAME",
+    "COURT_NOT_VALID_SO_COURT_DEPENDENT_EVIDENCE_IS_UNAVAILABLE",
+    "CONTACT_EVIDENCE_UNAVAILABLE",
+    "CONTACT_LAYER_DISABLED_WHICH_IS_NOT_THE_SAME_AS_NO_CONTACT",
+    "EVIDENCE_GAP_EXCEEDED_THE_DECLARED_MAXIMUM",
+    "CAMERA_SHOT_BOUNDARY_A_RALLY_CANNOT_SPAN_A_CUT",
+    "VIDEO_ENDED_WHILE_THE_RALLY_WAS_OPEN",
+    "CLOSED_BEFORE_REACHING_THE_MINIMUM_DURATION",
+    "CONTRADICTORY_EVIDENCE",
+    "EVIDENCE_FOR_AND_AGAINST_ARE_EQUAL_WITHIN_THE_AMBIGUITY_MARGIN",
+    "SUPPORTING_EVIDENCE_BELOW_THE_START_THRESHOLD",
+    "EVIDENCE_RECOVERED_AFTER_AN_AMBIGUOUS_PERIOD",
+    "EVERY_BOUNDARY_IN_THIS_RECORD_IS_OBSERVED_NOT_VALIDATED_AND_NO_RALLY_POINT_OR_WINNER_IS_CLAIMED",
+    "RALLY_BOUNDARY_ACCURACY_IS_NOT_MEASURED_AGAINST_ANY_GROUND_TRUTH",
+    "FRAME_ARRIVED_OUT_OF_ORDER_AND_WAS_REFUSED",
+    "DUPLICATE_FRAME_INDEX_REPLACED_THE_PREVIOUS_OBSERVATION",
+    "A_NON_FINITE_INPUT_WAS_DISCARDED",
+    "ANCHORED_MODE_REQUIRES_A_VALIDATED_CONTACT_EVENT_AND_NONE_EXISTS"
+  ],
+  "legal_transitions": {
+    "NO_RALLY": [
+      "NO_RALLY",
+      "RALLY_CANDIDATE",
+      "RALLY_UNAVAILABLE"
+    ],
+    "RALLY_CANDIDATE": [
+      "RALLY_CANDIDATE",
+      "RALLY_ACTIVE",
+      "RALLY_AMBIGUOUS",
+      "RALLY_ENDED"
+    ],
+    "RALLY_ACTIVE": [
+      "RALLY_ACTIVE",
+      "RALLY_AMBIGUOUS",
+      "RALLY_ENDED"
+    ],
+    "RALLY_AMBIGUOUS": [
+      "RALLY_AMBIGUOUS",
+      "RALLY_ACTIVE",
+      "RALLY_CANDIDATE",
+      "RALLY_ENDED"
+    ],
+    "RALLY_ENDED": [
+      "NO_RALLY",
+      "RALLY_UNAVAILABLE"
+    ],
+    "RALLY_UNAVAILABLE": [
+      "RALLY_UNAVAILABLE",
+      "NO_RALLY"
+    ]
+  },
+  "evidence_score_kind": "UNCALIBRATED_EVIDENCE_COVERAGE",
+  "duration_status": "MEASURED_RALLY_CANDIDATE",
+  "forbidden_keys": [
+    "confirmed",
+    "confirmed_rally",
+    "rally_winner",
+    "point_winner",
+    "score",
+    "player_shot_count",
+    "player_hit_count",
+    "smash_count",
+    "rally_winner_probability",
+    "player_possession",
+    "validated_rally_duration",
+    "rally_duration",
+    "point",
+    "winner",
+    "serve",
+    "hitter"
+  ],
+  "invariants": [
+    "the published status can never assert a confirmation",
+    "a validated boundary cannot appear while no validated contact event exists",
+    "an open rally carries no final duration",
+    "a closed rally carries an end reason",
+    "NO_RALLY carries no rally id; an open state must carry one",
+    "no point, winner, score or shot count anywhere in the tree",
+    "a non-MEASURED signal never carries a value",
+    "the evidence scalar never replaces the per-signal columns",
+    "RALLY_ENDED is terminal and auto-resets to NO_RALLY; a closed rally cannot reopen",
+    "NO_RALLY cannot transition directly to RALLY_ACTIVE"
+  ],
+  "example_disabled_record": {
+    "schema_version": "rally/1",
+    "policy_version": "rally_segmentation/1",
+    "evidence_mode": "OBSERVATIONAL",
+    "rally_id": null,
+    "sequence": null,
+    "status": "RALLY_UNAVAILABLE",
+    "lifecycle_state": "RALLY_UNAVAILABLE",
+    "validation_status": "NOT_VALIDATED",
+    "start": {
+      "frame": null,
+      "timestamp_sec": null,
+      "status": null
+    },
+    "end": {
+      "frame": null,
+      "timestamp_sec": null,
+      "status": "ONGOING"
+    },
+    "evidence": {},
+    "evidence_provenance": [],
+    "evidence_score": null,
+    "evidence_score_kind": "UNCALIBRATED_EVIDENCE_COVERAGE",
+    "evidence_supporting": null,
+    "evidence_available": null,
+    "reason_codes": [
+      "EVERY_BOUNDARY_IN_THIS_RECORD_IS_OBSERVED_NOT_VALIDATED_AND_NO_RALLY_POINT_OR_WINNER_IS_CLAIMED",
+      "RALLY_BOUNDARY_ACCURACY_IS_NOT_MEASURED_AGAINST_ANY_GROUND_TRUTH",
+      "RALLY_SEGMENTATION_DISABLED"
+    ],
+    "diagnostics": {
+      "frames_seen": 1,
+      "open_rally_frames": null,
+      "open_rally_support_frames": null,
+      "closed_rally_count": 0,
+      "not_a_confidence_score": "evidence_score is the fraction of AVAILABLE supporting signals that were measured true. It is a coverage ratio, not a calibrated confidence and not a probability that a rally is in progress."
+    }
+  }
+}

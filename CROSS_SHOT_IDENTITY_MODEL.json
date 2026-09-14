@@ -1,0 +1,160 @@
+{
+ "schema": 1,
+ "component": "CROSS_SHOT_STABLE_PLAYER_IDENTITY",
+ "status": "NOT_MEASURED",
+ "decision": "DO_NOT_SHIP",
+ "enabled": false,
+ "decision_lock": {
+  "locked": true,
+  "locked_at": "2026-08-24T21:40:00+00:00",
+  "frozen_test_used_for_selection": false,
+  "note": "There was no selection to protect the frozen test from. No threshold was fitted, because the corpus contains no positive class to fit one against.",
+  "thresholds_are_null_because": "not measured, not withheld"
+ },
+ "parameters": {
+  "max_gap_frames": null,
+  "court_distance_threshold_m": null,
+  "ambiguity_margin": null,
+  "min_observations": 3,
+  "require_valid_court": true,
+  "allow_dissolve": false,
+  "player_format": "auto"
+ },
+ "which_parameters_are_calibrated": {
+  "calibrated": [],
+  "structural_not_calibrated": [
+   "min_observations - says how much evidence must exist before a decision is attempted, not where the boundary sits",
+   "require_valid_court - a refusal to guess court coordinates",
+   "allow_dissolve - a statement about which camera transitions are permitted at all",
+   "player_format - a structural cardinality constraint"
+  ],
+  "not_measured": [
+   "max_gap_frames",
+   "court_distance_threshold_m",
+   "ambiguity_margin"
+  ]
+ },
+ "dataset": {
+  "mining_rule_declared_before_labelling": true,
+  "population_cross_shot_candidate_pairs": 89,
+  "population_by_video": {
+   "video1": 89,
+   "video2": 0,
+   "video3": 0,
+   "video4": 0,
+   "video5": 0
+  },
+  "sampled": 56,
+  "labelled": 42,
+  "unlabelled": 14,
+  "label_counts": {
+   "SAME_PLAYER": 0,
+   "DIFFERENT_PLAYER": 25,
+   "UNCERTAIN": 17
+  },
+  "second_pass_performed": false,
+  "labelling_pass_was_blind": false,
+  "labelling_mitigation": "verdicts taken only from evidence independent of court position - kit colour, role, build; any same-kit pair is UNCERTAIN rather than resolved on position"
+ },
+ "promotion_criteria": {
+  "declared_before_evaluation": true,
+  "C1_sufficient_cross_shot_ground_truth": {
+   "required": ">= 100 validated episodes with a non-empty SAME_PLAYER class",
+   "measured": "42 labelled, 0 SAME_PLAYER",
+   "pass": false
+  },
+  "C2_validation_and_frozen_test_are_video_disjoint": {
+   "required": ">= 3 videos with >= 5 cross-shot episodes each",
+   "measured": "1 video (video1) has any cross-shot episodes at all",
+   "pass": false
+  },
+  "C3_same_player_recall_better_than_creating_a_new_id": {
+   "required": "measurable improvement over always creating a new identity",
+   "measured": "unmeasurable - the baseline and any model score identically on a corpus with no positives",
+   "pass": false
+  },
+  "C4_false_merge_rate_below_ceiling": {
+   "required": "<= 0.05 of DIFFERENT_PLAYER episodes",
+   "measured": "0 false merges, but only because the policy is disabled and refuses every pair; the number carries no information about an enabled policy",
+   "pass": false
+  },
+  "C5_ambiguity_rejection_works": {
+   "required": "near-tied candidates resolve to AMBIGUOUS rather than to the best one",
+   "measured": "verified by unit test on synthetic input; on real data 4 of 12 candidate groups have their top two within 0.09 m, so the mechanism is load-bearing",
+   "pass": true
+  },
+  "C6_no_confirmed_systematic_camera_cut_failure": {
+   "required": "no reproducible failure mode attributable to camera cuts",
+   "measured": "NOT_MEASURED - cannot be assessed without positives",
+   "pass": null
+  },
+  "C7_unseen_video_result_consistent": {
+   "required": "consistent behaviour on a video not used in development",
+   "measured": "run on video4 (unseen): 0 cross-shot candidate pairs generated, so the path never executed",
+   "pass": null
+  },
+  "C8_all_tests_pass": {
+   "required": "the full suite green, no existing assertion weakened",
+   "measured": "469 passed, 0 failed - 417 pre-existing plus 52 new, exactly additive",
+   "pass": true
+  },
+  "C9_no_regression_to_same_shot_identity": {
+   "required": "same-shot output byte-identical with cross_shot disabled",
+   "measured": "identical field-for-field INCLUDING the identity object, across 630 frames of four clips, against a config with the same_shot/cross_shot blocks removed entirely. Track ids unchanged.",
+   "pass": true
+  },
+  "C10_performance_within_budget": {
+   "required": "no measurable per-frame cost when disabled",
+   "measured": "identity layer 0.04-0.12 ms/frame against a ~320 ms frame (~0.03% of frame time); A-vs-B differences go both ways and are run-to-run noise. No GPU allocation. Memory flat after the fix.",
+   "pass": true
+  },
+  "verdict": "C1, C2, C3 and C4 fail. The promotion rule requires all of them, so cross_shot.enabled stays false."
+ },
+ "measured_findings": {
+  "court_distance_separates_teams_not_teammates": {
+   "grouped_by": "TEAM (the part of the identification before the '__' suffix), not the full identification string. Grouping on the full string put the two Chinese Taipei players in different buckets whenever one had a legible shirt back, and flattered the separation.",
+   "different_team_or_role": {"n": 27, "min": 0.721, "p25": 3.065, "median": 4.807, "p75": 8.078, "max": 10.796},
+   "same_team": {"n": 15, "min": 0.058, "p25": 1.825, "median": 3.375, "p75": 4.258, "max": 10.014},
+   "different_player_range_m": [0.721, 10.796],
+   "uncertain_range_m": [0.058, 10.355],
+   "overlap": "the two distributions overlap across almost their whole range; the same-team p75 (4.26 m) sits just below the different-team median (4.81 m), and both span 0-10 m",
+   "interpretation": "the two sides of a badminton court are 13.4 m apart along the length, so cross-team pairs are geometrically far. Teammates share a half and are not separated by court position. This caps what court-plane evidence alone can decide in doubles.",
+   "no_safe_operating_point": "a CONFIRMED DIFFERENT_PLAYER pair sits at 0.721 m. Any threshold loose enough to admit a genuine continuation - a player who moved at all during several seconds of close-up - already merges that pair. Court distance alone has no safe operating point across a cut on this evidence."
+  },
+  "ambiguity_is_load_bearing": {
+   "candidate_groups_with_multiple_candidates": 12,
+   "groups_with_top_two_within_0.5_m": 4,
+   "tightest_separations_m": [0.023, 0.023, 0.083, 0.091],
+   "interpretation": "where a new track has several eligible old identities, the top two are typically the two players on the same side of the net and are near-tied. Ambiguity rejection, not the distance threshold, is what prevents a false merge there."
+  },
+  "the_naive_endpoint_comparison_is_unusable_here": {
+   "episodes_with_a_profile_distance": 42,
+   "episodes_with_an_endpoint_distance": 0,
+   "interpretation": "a cross-shot episode exists because the camera changed, so the old track almost always dies inside a close-up where the homography does not solve. Last-frame-to-first-frame court distance is undefined for every labelled episode; the robust profile is the only computable comparison."
+  },
+  "identity_memory_was_not_bounded_and_now_is": {
+   "found_by": "scripts/benchmark_cross_shot_memory.py, 54000-frame soak",
+   "defect_location": "the SHIPPED same-shot _retire, not the new cross-shot path",
+   "cause": "a profile was dropped only when its track was absent from by_track, but a track given a stable id stays there for as long as its identity lives",
+   "before": {"profiles_retained": 2344, "identity_bytes_second_half": 10413472, "ms_per_frame": 0.7035},
+   "after": {"profiles_retained": 8, "identity_bytes_second_half": 10896, "ms_per_frame": 0.1996},
+   "second_fix": "the two diagnostic event logs are now bounded deques with true totals kept in counters",
+   "why_it_was_missed": "the previous task's bounded-memory claim rested on 630 frames; 180-frame clips cannot distinguish a bounded structure from one that grows slowly"
+  },
+  "no_labelled_gap_showed_match_play": {
+   "intervening_scene": {"CLOSE_UP": 40, "GRAPHIC": 2, "MATCH_PLAY": 0},
+   "interpretation": "every cross-shot gap in this corpus is exactly the footage STEP 5 says identity must not be carried through without explicit evidence."
+  }
+ },
+ "what_would_change_this_decision": [
+  "cross-shot episodes from at least 3 further videos, each contributing >= 5",
+  "a non-empty SAME_PLAYER class, which requires footage where a continuation is HUMANLY CONFIRMABLE - singles, or doubles with per-player distinguishable kit, or legible shirt numbers in the wide shot",
+  "an independent second labelling pass by a reviewer who has not seen the candidate table"
+ ],
+ "related": {
+  "report": "CROSS_SHOT_IDENTITY_REPORT.md",
+  "dataset_spec": "CROSS_SHOT_IDENTITY_DATASET_SPEC.md",
+  "same_shot_model": "identity_model.json",
+  "same_shot_report": "STABLE_GLOBAL_PLAYER_IDENTITY_REPORT.md"
+ }
+}

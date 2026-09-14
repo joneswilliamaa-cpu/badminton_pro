@@ -1,0 +1,292 @@
+{
+ "generated_at": "2026-09-11T15:24:31.772026+00:00",
+ "chain": [
+  "BFMD",
+  "match",
+  "video",
+  "source file",
+  "shot id",
+  "hit frame",
+  "project contact event",
+  "project features",
+  "feature fingerprint"
+ ],
+ "dataset_version": "c7c7e8e4c815085dda42746f16e07f1172503312",
+ "source_repository": "https://github.com/Ning-D/BFMD",
+ "licence_state": "NO_SPDX_LICENCE_DECLARED",
+ "licence_terms": "The dataset page states: provided solely for non-commercial academic research and must not be redistributed. Video copyright belongs to BWF TV. The GitHub repository carries no licence file of any kind.",
+ "video_identity": {
+  "service_version": "bfmd_dataset_service/1",
+  "videos": {
+   "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F": {
+    "VIDEO_IDENTITY": "VERIFIED",
+    "bytes": 951110863,
+    "checks": {
+     "channel_is_bwf_tv": true,
+     "duration_matches_declared": true,
+     "fps_is_30": true,
+     "frame_count_consistent": true,
+     "resolution_is_1280x720": true
+    },
+    "declared_duration_seconds": 4865.0,
+    "duration_delta_seconds": 0.0,
+    "duration_seconds": 4865.0,
+    "evidence_note": "Identity rests on duration, fps, resolution, frame count and channel. The filename is not evidence and is not used.",
+    "fps": 30.0,
+    "frame_count": 145950,
+    "resolution": "1280x720",
+    "sha256": "bacad333eac979ca3fec0afa8515b2e99dc95dde2393dc3e3cc04856f52b5132",
+    "youtube_url": "https://www.youtube.com/watch?v=PSEgVtdtLJ0"
+   },
+   "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF": {
+    "VIDEO_IDENTITY": "VERIFIED",
+    "bytes": 873692946,
+    "checks": {
+     "channel_is_bwf_tv": true,
+     "duration_matches_declared": true,
+     "fps_is_30": true,
+     "frame_count_consistent": true,
+     "resolution_is_1280x720": true
+    },
+    "declared_duration_seconds": 4155.0,
+    "duration_delta_seconds": 0.0,
+    "duration_seconds": 4155.0,
+    "evidence_note": "Identity rests on duration, fps, resolution, frame count and channel. The filename is not evidence and is not used.",
+    "fps": 30.0,
+    "frame_count": 124650,
+    "resolution": "1280x720",
+    "sha256": "27e848072e9bbf2acea81a99bbdc529a5c764fe08c7e71f1ece6f2650bac853a",
+    "youtube_url": "https://www.youtube.com/watch?v=ISFs9Gku1LA"
+   },
+   "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF": {
+    "VIDEO_IDENTITY": "VERIFIED",
+    "bytes": 1013499635,
+    "checks": {
+     "channel_is_bwf_tv": true,
+     "duration_matches_declared": true,
+     "fps_is_30": true,
+     "frame_count_consistent": true,
+     "resolution_is_1280x720": true
+    },
+    "declared_duration_seconds": 4690.0,
+    "duration_delta_seconds": 0.0,
+    "duration_seconds": 4690.0,
+    "evidence_note": "Identity rests on duration, fps, resolution, frame count and channel. The filename is not evidence and is not used.",
+    "fps": 30.0,
+    "frame_count": 140700,
+    "resolution": "1280x720",
+    "sha256": "a6215524493bc9bb2730d0cd31b5fec44dcfa5f4a442339d2dcb207e1a9fb6c9",
+    "youtube_url": "https://www.youtube.com/watch?v=67HGajaYmUM"
+   },
+   "PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF": {
+    "VIDEO_IDENTITY": "VERIFIED",
+    "bytes": 687409178,
+    "checks": {
+     "channel_is_bwf_tv": true,
+     "duration_matches_declared": true,
+     "fps_is_30": true,
+     "frame_count_consistent": true,
+     "resolution_is_1280x720": true
+    },
+    "declared_duration_seconds": 4135.0,
+    "duration_delta_seconds": 0.0,
+    "duration_seconds": 4135.0,
+    "evidence_note": "Identity rests on duration, fps, resolution, frame count and channel. The filename is not evidence and is not used.",
+    "fps": 30.0,
+    "frame_count": 124050,
+    "resolution": "1280x720",
+    "sha256": "9cec8cc5432e2f3095fa8d37262677c7117b4abde8d37cf8d6a418dec03fd7b3",
+    "youtube_url": "https://www.youtube.com/watch?v=Bxhh21Rsk0E"
+   },
+   "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F": {
+    "VIDEO_IDENTITY": "VERIFIED",
+    "bytes": 594748389,
+    "checks": {
+     "channel_is_bwf_tv": true,
+     "duration_matches_declared": true,
+     "fps_is_30": true,
+     "frame_count_consistent": true,
+     "resolution_is_1280x720": true
+    },
+    "declared_duration_seconds": 3215.0,
+    "duration_delta_seconds": 0.0,
+    "duration_seconds": 3215.0,
+    "evidence_note": "Identity rests on duration, fps, resolution, frame count and channel. The filename is not evidence and is not used.",
+    "fps": 30.0,
+    "frame_count": 96450,
+    "resolution": "1280x720",
+    "sha256": "251a7b61db3eff992aff7fb4f9a04149fae9eb135512db21894efb46a7eb34ba",
+    "youtube_url": "https://www.youtube.com/watch?v=eKPtHLGFxLE"
+   },
+   "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF": {
+    "VIDEO_IDENTITY": "VERIFIED",
+    "bytes": 786558376,
+    "checks": {
+     "channel_is_bwf_tv": true,
+     "duration_matches_declared": true,
+     "fps_is_30": true,
+     "frame_count_consistent": true,
+     "resolution_is_1280x720": true
+    },
+    "declared_duration_seconds": 4490.0,
+    "duration_delta_seconds": 0.0,
+    "duration_seconds": 4490.0,
+    "evidence_note": "Identity rests on duration, fps, resolution, frame count and channel. The filename is not evidence and is not used.",
+    "fps": 30.0,
+    "frame_count": 134700,
+    "resolution": "1280x720",
+    "sha256": "c328441670a207c190fd13b55765c38fda2bb71ff1a789c4f211727d022b5098",
+    "youtube_url": "https://www.youtube.com/watch?v=TDn26B6iAjg"
+   },
+   "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF": {
+    "VIDEO_IDENTITY": "VERIFIED",
+    "bytes": 366973776,
+    "checks": {
+     "channel_is_bwf_tv": true,
+     "duration_matches_declared": true,
+     "fps_is_30": true,
+     "frame_count_consistent": true,
+     "resolution_is_1280x720": true
+    },
+    "declared_duration_seconds": 3420.0,
+    "duration_delta_seconds": 0.033,
+    "duration_seconds": 3420.03,
+    "evidence_note": "Identity rests on duration, fps, resolution, frame count and channel. The filename is not evidence and is not used.",
+    "fps": 30.0,
+    "frame_count": 102601,
+    "resolution": "1280x720",
+    "sha256": "85301b979d0e97c080ba150124ff8c897b3923c8081103b7b2bce1076470919c",
+    "youtube_url": "https://www.youtube.com/watch?v=_lcVkJifJnA"
+   },
+   "VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F": {
+    "VIDEO_IDENTITY": "VERIFIED",
+    "bytes": 547403137,
+    "checks": {
+     "channel_is_bwf_tv": true,
+     "duration_matches_declared": true,
+     "fps_is_30": true,
+     "frame_count_consistent": true,
+     "resolution_is_1280x720": true
+    },
+    "declared_duration_seconds": 4965.0,
+    "duration_delta_seconds": 0.0,
+    "duration_seconds": 4965.0,
+    "evidence_note": "Identity rests on duration, fps, resolution, frame count and channel. The filename is not evidence and is not used.",
+    "fps": 30.0,
+    "frame_count": 148950,
+    "resolution": "1280x720",
+    "sha256": "40fe3ba967842e0b43bdafb3c4e2f5653a5d9b5fb4b921a45ed90b3717281e22",
+    "youtube_url": "https://www.youtube.com/watch?v=voPcKnC2KgY"
+   },
+   "VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF": {
+    "VIDEO_IDENTITY": "VERIFIED",
+    "bytes": 381536141,
+    "checks": {
+     "channel_is_bwf_tv": true,
+     "duration_matches_declared": true,
+     "fps_is_30": true,
+     "frame_count_consistent": true,
+     "resolution_is_1280x720": true
+    },
+    "declared_duration_seconds": 3665.0,
+    "duration_delta_seconds": 0.0,
+    "duration_seconds": 3665.0,
+    "evidence_note": "Identity rests on duration, fps, resolution, frame count and channel. The filename is not evidence and is not used.",
+    "fps": 30.0,
+    "frame_count": 109950,
+    "resolution": "1280x720",
+    "sha256": "131a35fbee8595619398d55aa5a300c2747efc87d74e453e4657ab95b38be05d",
+    "youtube_url": "https://www.youtube.com/watch?v=y-YPKEW5VUs"
+   },
+   "YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF": {
+    "VIDEO_IDENTITY": "VERIFIED",
+    "bytes": 919904335,
+    "checks": {
+     "channel_is_bwf_tv": true,
+     "duration_matches_declared": true,
+     "fps_is_30": true,
+     "frame_count_consistent": true,
+     "resolution_is_1280x720": true
+    },
+    "declared_duration_seconds": 4805.0,
+    "duration_delta_seconds": 0.0,
+    "duration_seconds": 4805.0,
+    "evidence_note": "Identity rests on duration, fps, resolution, frame count and channel. The filename is not evidence and is not used.",
+    "fps": 30.0,
+    "frame_count": 144150,
+    "resolution": "1280x720",
+    "sha256": "e9d6ba28d2c347fd903a7b3a8fc1026d98911f43f3b6721592f56e197c99e402",
+    "youtube_url": "https://www.youtube.com/watch?v=L7fSFiWnwRk"
+   },
+   "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F": {
+    "VIDEO_IDENTITY": "VERIFIED",
+    "bytes": 496912944,
+    "checks": {
+     "channel_is_bwf_tv": true,
+     "duration_matches_declared": true,
+     "fps_is_30": true,
+     "frame_count_consistent": true,
+     "resolution_is_1280x720": true
+    },
+    "declared_duration_seconds": 4430.0,
+    "duration_delta_seconds": 0.0,
+    "duration_seconds": 4430.0,
+    "evidence_note": "Identity rests on duration, fps, resolution, frame count and channel. The filename is not evidence and is not used.",
+    "fps": 30.0,
+    "frame_count": 132900,
+    "resolution": "1280x720",
+    "sha256": "4dc9559bc6aa44eae6e9825807d204cc7ed365a4052e1cb291ca5a43def60bf0",
+    "youtube_url": "https://www.youtube.com/watch?v=rie6e0WhOB8"
+   },
+   "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-6-SF": {
+    "VIDEO_IDENTITY": "VERIFIED",
+    "bytes": 1084275234,
+    "checks": {
+     "channel_is_bwf_tv": true,
+     "duration_matches_declared": true,
+     "fps_is_30": true,
+     "frame_count_consistent": true,
+     "resolution_is_1280x720": true
+    },
+    "declared_duration_seconds": 5320.0,
+    "duration_delta_seconds": 0.0,
+    "duration_seconds": 5320.0,
+    "evidence_note": "Identity rests on duration, fps, resolution, frame count and channel. The filename is not evidence and is not used.",
+    "fps": 30.0,
+    "frame_count": 159600,
+    "resolution": "1280x720",
+    "sha256": "a77307da9649498688365352a65d0a745d297d9f30c028e4b9543646cb03a443",
+    "youtube_url": "https://www.youtube.com/watch?v=wNAPckJigDo"
+   }
+  },
+  "verified": 12,
+  "uncertain": 0,
+  "rule": "VERIFIED requires declared duration, fps and resolution all to agree with the acquired file, plus a recorded SHA-256. Filename is never used as evidence."
+ },
+ "determinism": {
+  "service_version": "bfmd_dataset_service/1",
+  "records_compared": 11301,
+  "fields_compared": [
+   "source_fingerprint",
+   "event_fingerprint",
+   "feature_fingerprint",
+   "provenance_fingerprint",
+   "source_shot_id",
+   "project_contact_event_id"
+  ],
+  "mismatches": [],
+  "mismatch_count": 0,
+  "deterministic": true,
+  "DETERMINISM_FAILURE": false,
+  "scope": "this phase's joins and fingerprints over completed pipeline output; it does not re-run the pipeline"
+ },
+ "immutability": {
+  "service_version": "bfmd_dataset_service/1",
+  "records": 11301,
+  "mismatches": [],
+  "mismatch_count": 0,
+  "immutable": true,
+  "rule": "provenance_fingerprint = digest of (source, event, feature) fingerprints. Changing any input changes it."
+ },
+ "fingerprint_rule": "provenance_fingerprint = digest of (source, event, feature) fingerprints. Changing any input changes it."
+}

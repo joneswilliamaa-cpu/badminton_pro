@@ -1,0 +1,24 @@
+{
+  "checks": {
+    "labels_created_without_model_predictions": "UNVERIFIED",
+    "reviewers_did_not_see_model_output": "UNVERIFIED",
+    "adjudicators_did_not_use_model_output": "UNVERIFIED",
+    "labels_not_generated_by_the_pipeline": "UNVERIFIED",
+    "labels_not_copied_from_model_output": "UNVERIFIED",
+    "no_frozen_label_influenced_parameter_selection": "UNVERIFIED"
+  },
+  "failed": [],
+  "unverified": [
+    "labels_created_without_model_predictions",
+    "reviewers_did_not_see_model_output",
+    "adjudicators_did_not_use_model_output",
+    "labels_not_generated_by_the_pipeline",
+    "labels_not_copied_from_model_output",
+    "no_frozen_label_influenced_parameter_selection"
+  ],
+  "model_sourced_annotations": 0,
+  "usable_as_ground_truth": false,
+  "note": "an UNVERIFIED check blocks use as ground truth exactly as a FAIL does. Nobody asserting that reviewers were blind is not the same as them having been blind.",
+  "annotations_audited": 0,
+  "conclusion": "every check is UNVERIFIED because there are no labels and no process asserting how they were made. UNVERIFIED blocks use as ground truth exactly as FAIL does."
+}

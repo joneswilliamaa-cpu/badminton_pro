@@ -1,0 +1,640 @@
+{
+ "service_version": "bfmd_audit_service/1",
+ "states": [
+  "EXACT",
+  "WITHIN_WINDOW",
+  "UNALIGNED"
+ ],
+ "shots_checked": 11301,
+ "status_counts": {
+  "UNALIGNED": 343,
+  "EXACT": 10871,
+  "WITHIN_WINDOW": 87
+ },
+ "status_shares": {
+  "UNALIGNED": 3.0351,
+  "EXACT": 96.195,
+  "WITHIN_WINDOW": 0.7698
+ },
+ "offsets": {
+  "None": 343,
+  "0": 10871,
+  "4": 20,
+  "5": 12,
+  "-2": 6,
+  "-1": 10,
+  "3": 14,
+  "-5": 4,
+  "2": 10,
+  "-3": 2,
+  "1": 8,
+  "-4": 1
+ },
+ "window_half_width": 5,
+ "no_frames_were_shifted": "A shot whose frame has no pose is reported UNALIGNED or WITHIN_WINDOW with its measured offset. No record was moved onto a neighbouring frame to make it align.",
+ "rows_sample": [
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 0,
+   "shot_index": 0,
+   "shot_label": "serve",
+   "hit_frame": 16201,
+   "pose_frame_available": false,
+   "alignment_offset": null,
+   "alignment_status": "UNALIGNED"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 0,
+   "shot_index": 1,
+   "shot_label": "push",
+   "hit_frame": 16226,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 0,
+   "shot_index": 2,
+   "shot_label": "smash",
+   "hit_frame": 16253,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 0,
+   "shot_index": 3,
+   "shot_label": "block",
+   "hit_frame": 16265,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 0,
+   "shot_index": 4,
+   "shot_label": "net_shot",
+   "hit_frame": 16293,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 0,
+   "shot_index": 5,
+   "shot_label": "push",
+   "hit_frame": 16314,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 0,
+   "shot_index": 6,
+   "shot_label": "drive",
+   "hit_frame": 16355,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 0,
+   "shot_index": 7,
+   "shot_label": "push",
+   "hit_frame": 16371,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 0,
+   "shot_index": 8,
+   "shot_label": "press",
+   "hit_frame": 16385,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 0,
+   "shot_index": 9,
+   "shot_label": "block",
+   "hit_frame": 16397,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 0,
+   "shot_index": 10,
+   "shot_label": "lift",
+   "hit_frame": 16419,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 0,
+   "shot_index": 11,
+   "shot_label": "smash",
+   "hit_frame": 16459,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 0,
+   "shot_index": 12,
+   "shot_label": "block",
+   "hit_frame": 16472,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 0,
+   "shot_index": 13,
+   "shot_label": "net_shot",
+   "hit_frame": 16495,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 0,
+   "shot_index": 14,
+   "shot_label": "lift",
+   "hit_frame": 16522,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 0,
+   "shot_index": 15,
+   "shot_label": "smash",
+   "hit_frame": 16566,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 0,
+   "shot_index": 16,
+   "shot_label": "block",
+   "hit_frame": 16584,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 0,
+   "shot_index": 17,
+   "shot_label": "net_shot",
+   "hit_frame": 16609,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 0,
+   "shot_index": 18,
+   "shot_label": "net_shot",
+   "hit_frame": 16637,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 0,
+   "shot_index": 19,
+   "shot_label": "net_shot",
+   "hit_frame": 16663,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 0,
+   "shot_index": 20,
+   "shot_label": "lift",
+   "hit_frame": 16692,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 0,
+   "shot_index": 21,
+   "shot_label": "smash",
+   "hit_frame": 16743,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 0,
+   "shot_index": 22,
+   "shot_label": "block",
+   "hit_frame": 16755,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 0,
+   "shot_index": 23,
+   "shot_label": "lift",
+   "hit_frame": 16784,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 0,
+   "shot_index": 24,
+   "shot_label": "net_kill",
+   "hit_frame": 16802,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 1,
+   "shot_index": 25,
+   "shot_label": "serve",
+   "hit_frame": 17691,
+   "pose_frame_available": false,
+   "alignment_offset": null,
+   "alignment_status": "UNALIGNED"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 1,
+   "shot_index": 26,
+   "shot_label": "net_shot",
+   "hit_frame": 17716,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 1,
+   "shot_index": 27,
+   "shot_label": "press",
+   "hit_frame": 17736,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 1,
+   "shot_index": 28,
+   "shot_label": "drive",
+   "hit_frame": 17747,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 2,
+   "shot_index": 29,
+   "shot_label": "flick_serve",
+   "hit_frame": 19169,
+   "pose_frame_available": false,
+   "alignment_offset": 4,
+   "alignment_status": "WITHIN_WINDOW"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 2,
+   "shot_index": 30,
+   "shot_label": "clear",
+   "hit_frame": 19208,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 2,
+   "shot_index": 31,
+   "shot_label": "smash",
+   "hit_frame": 19260,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 2,
+   "shot_index": 32,
+   "shot_label": "drive",
+   "hit_frame": 19270,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 2,
+   "shot_index": 33,
+   "shot_label": "lift",
+   "hit_frame": 19315,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 2,
+   "shot_index": 34,
+   "shot_label": "smash",
+   "hit_frame": 19339,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 3,
+   "shot_index": 35,
+   "shot_label": "serve",
+   "hit_frame": 20082,
+   "pose_frame_available": false,
+   "alignment_offset": null,
+   "alignment_status": "UNALIGNED"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 3,
+   "shot_index": 36,
+   "shot_label": "net_shot",
+   "hit_frame": 20099,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 3,
+   "shot_index": 37,
+   "shot_label": "net_shot",
+   "hit_frame": 20123,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 4,
+   "shot_index": 38,
+   "shot_label": "serve",
+   "hit_frame": 20747,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 4,
+   "shot_index": 39,
+   "shot_label": "net_shot",
+   "hit_frame": 20768,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 4,
+   "shot_index": 40,
+   "shot_label": "lift",
+   "hit_frame": 20792,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 4,
+   "shot_index": 41,
+   "shot_label": "drop",
+   "hit_frame": 20828,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 4,
+   "shot_index": 42,
+   "shot_label": "lift",
+   "hit_frame": 20855,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 4,
+   "shot_index": 43,
+   "shot_label": "drop",
+   "hit_frame": 20880,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 4,
+   "shot_index": 44,
+   "shot_label": "net_shot",
+   "hit_frame": 20905,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 4,
+   "shot_index": 45,
+   "shot_label": "lift",
+   "hit_frame": 20937,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 4,
+   "shot_index": 46,
+   "shot_label": "smash",
+   "hit_frame": 20972,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 4,
+   "shot_index": 47,
+   "shot_label": "block",
+   "hit_frame": 20984,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 4,
+   "shot_index": 48,
+   "shot_label": "push",
+   "hit_frame": 21007,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  },
+  {
+   "match_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "game": 1,
+   "rally": 4,
+   "shot_index": 49,
+   "shot_label": "net_shot",
+   "hit_frame": 21024,
+   "pose_frame_available": true,
+   "alignment_offset": 0,
+   "alignment_status": "EXACT"
+  }
+ ],
+ "rows_total": 11301,
+ "interpretation": "Alignment is essentially free because both layers are keyed to the same 0-based decode frame numbering of the same broadcast file. The residual UNALIGNED cases are hits annotated just outside the pose rally interval.",
+ "generated_at": "2026-09-11T12:58:36.114300+00:00",
+ "player_alignment": {
+  "service_version": "bfmd_audit_service/1",
+  "bfmd_identifies_the_hitter_by": [
+   "player (a real human name)",
+   "side (top / bottom of frame)"
+  ],
+  "distinct_player_names": 9,
+  "side_values": {
+   "top": 5640,
+   "bottom": 5661
+  },
+  "side_is_not_a_player": "`side` is where on screen the hitter stood. metadata carries game1_top_player, and sides swap between games, so side alone identifies nobody without reading that field.",
+  "central_resolver": "player_display_service/1",
+  "this_module_defines_no_resolver": true,
+  "player_1_is_not_Player_1": "BFMD's player1_name/player2_name are slots in a match record. This project's Player 1 is a track in one video. Equating them would be an assumption the source metadata does not support, and it is not made here.",
+  "mapping_state": "UNAVAILABLE",
+  "mapping_blocked_by": [
+   "no local video corresponds to any BFMD match, so there is no track to map a BFMD name onto",
+   "BFMD pose persons carry no identity, so even within BFMD the hitter is not keyed to a pose entry"
+  ],
+  "what_a_mapping_would_need": "The BFMD video decoded through this pipeline, producing tracks; then side plus metadata.gameN_top_player to associate a track with a BFMD name. Every step is possible and none has been done.",
+  "never_display": "If BFMD names ever reach a surface they go through the central resolver like every other player label."
+ },
+ "contact_event_compatibility": {
+  "service_version": "bfmd_audit_service/1",
+  "states": [
+   "EXACT_MATCH",
+   "CANDIDATE",
+   "UNMATCHED"
+  ],
+  "bfmd_shot_annotations": 11301,
+  "project_contact_events_on_bfmd_footage": 0,
+  "pairs_examined": 0,
+  "EXACT_MATCH": 0,
+  "CANDIDATE": 0,
+  "UNMATCHED": 11301,
+  "why_everything_is_unmatched": "No BFMD video has been decoded by this pipeline, so no contact event exists for any BFMD frame. Every shot is UNMATCHED because there is nothing on the other side of the pairing - not because a comparison failed.",
+  "no_candidate_was_manufactured": "CANDIDATE would assert that some project event might be this shot. With zero events on the other side there is nothing that might be.",
+  "contact_detection_unchanged": true,
+  "structural_compatibility": {
+   "frame_index": "compatible - both are 0-based decode order",
+   "one_event_per_hit": "compatible - BFMD has one record per hit moment",
+   "player_attribution": "BFMD names a person, the project attributes a track; these need the mapping that does not exist yet",
+   "contact_status": "BFMD publishes hits as fact; the project grades its own as CANDIDATE / AMBIGUOUS / REJECTED. A BFMD hit carries no equivalent grade, so importing one as a CANDIDATE would overstate what the project knows"
+  },
+  "local_match_evidence": {
+   "EXACT_MATCHES": 0,
+   "LOCAL_VIDEOS": 25
+  }
+ }
+}
