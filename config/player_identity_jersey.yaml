@@ -1,0 +1,48 @@
+# Jersey text (name / number) providers for player identity V6 (brief sections 9-11, 40).
+#
+# Same rule as config/player_identity_reid.yaml: a provider is used for identity only when
+# `approval.status: APPROVED` (by the project owner) and its model hashes match; a
+# `LICENCE_VERIFIED_NOT_APPROVED` provider may be used only by the benchmark scripts. Nothing is
+# downloaded (EasyOCR runs with download_enabled=False; Ollama is never asked to pull).
+schema: player_identity_jersey_registry/1
+providers:
+  - name: qwen3_vl_8b_ollama
+    kind: VISION_LANGUAGE_MODEL_OCR
+    model: qwen3-vl:8b (Qwen3-VL-8B-Thinking, Q4_K_M GGUF build; Ollama renderer qwen3-vl-thinking)
+    renderer: qwen3-vl-thinking
+    inference_mode: "raw prompt in the model's chat format ([img-0] = the chat endpoint's exact token count) with the reasoning block pre-filled empty; temperature 0, seed 0, format json, num_predict 96. Reason: the thinking model ignores think=false and reasoned past 512 and 2048 tokens without answering on 15 of 72 crops"
+    runtime: Ollama 0.34.4, HTTP on localhost (no data leaves the machine)
+    url: http://127.0.0.1:11434
+    source: Ollama library qwen3-vl:8b, pulled 2026-07-11 (already on disk before V6)
+    model_blob_sha256: ed12a4674d727a74ac4816c906094ea9d3119fbea46ca93288c3ce4ffbe38c55
+    license_blob_sha256: 7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2
+    license: "Apache-2.0 (licence layer of the Ollama manifest; HF model card license apache-2.0); Ollama runtime MIT"
+    license_compatibility: compatible with commercial use; training data undisclosed by the publisher (provenance risk noted)
+    training_data: not disclosed (Qwen team, web-scale image-text data)
+    input: one upper-body crop, height >= 256 px (upscaled), JPEG q92
+    device: GPU through Ollama (about 6-8 GB VRAM while loaded); CPU fallback is Ollama's own
+    package: "none in Python (urllib HTTP); new RUNTIME dependency: an Ollama server"
+    approval:
+      status: LICENCE_VERIFIED_NOT_APPROVED
+      approved_by: null
+      approved_at: null
+      note: benchmark-only until the owner approves; see reports/PLAYER_IDENTITY_V6_JERSEY.md
+  - name: easyocr_en
+    kind: TEXT_OCR
+    model: EasyOCR 1.7.2 (CRAFT detector craft_mlt_25k + english_g2 recogniser)
+    runtime: python package easyocr 1.7.2 in .venv313
+    source: weights already in %USERPROFILE%/.EasyOCR/model (2026-08-29); download disabled
+    weights_sha256:
+      craft_mlt_25k.pth: 4a5efbfb48b4081100544e75e1e2b57f8de3d84f213004b14b85fd4b3748db17
+      english_g2.pth: e2272681d9d67a04e2dff396b6e95077bc19001f8f6d3593c307b9852e1c29e8
+    license: Apache-2.0 (easyocr); CRAFT weights from Clova AI's CRAFT-pytorch (MIT)
+    license_compatibility: compatible with commercial use
+    training_data: EasyOCR / CRAFT synthetic and public text datasets (per upstream)
+    input: one upper-body crop, upscaled
+    device: cuda if available, else cpu
+    package: easyocr 1.7.2 (already installed; pulls opencv-python-headless, scikit-image, shapely)
+    approval:
+      status: LICENCE_VERIFIED_NOT_APPROVED
+      approved_by: null
+      approved_at: null
+      note: benchmark-only; failed the V6 feasibility probe (curved text on fabric)

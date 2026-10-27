@@ -1,0 +1,169 @@
+{
+  "schema_version": "footage_rights_declaration/1",
+  "purpose": "The gate every new serve sample passes before it may be ingested. A video that is not declared here cannot enter the collection pipeline, and the pipeline refuses rather than warns.",
+  "why_a_declaration_and_not_a_scan": "Ownership is not discoverable from a file. Container metadata can show that footage came from a camera, but it cannot show who holds the rights to it or whether the people filmed consented. Only the person who obtained the footage knows that. So this file is filled in by a human, and the coding agent never writes an entry into it.",
+  "declarations": [],
+  "declaration_count": 0,
+  "declaration_state": "EMPTY",
+  "declaration_state_note": "Derived from `declarations`, not stored as an independent claim. EMPTY means no video is cleared for serve collection, which is the current state.",
+  "no_declaration_was_invented": "Every entry must be added by the person who obtained the footage. The agent that built this file added none, and 23 candidate videos were found and left undeclared.",
+  "required_fields": {
+    "video_path": "path as held on disk",
+    "video_sha256": "digest of the exact bytes being cleared; a re-encode is a different video",
+    "declared_by": "the real person making the declaration",
+    "declared_at": "ISO-8601, set when the declaration is actually made",
+    "rights_basis": "one of the rights_basis_values below",
+    "rights_evidence": "what makes the basis true - a contract, a venue permission, 'I recorded it myself on my own phone', a written consent form reference",
+    "commercial_training_permitted": "true | false | UNKNOWN",
+    "deployment_permitted": "true | false | UNKNOWN",
+    "derived_clip_redistribution_permitted": "true | false | UNKNOWN",
+    "third_party_upload_permitted": "true | false | UNKNOWN - governs whether clips may go to Roboflow",
+    "player_consent_obtained": "true | false | UNKNOWN - separate from copyright; identifiable people have likeness rights that a copyright licence does not convey",
+    "player_consent_evidence": "how consent was obtained, or null"
+  },
+  "rights_basis_values": [
+    "SELF_RECORDED_OWN_EQUIPMENT",
+    "SELF_RECORDED_VENUE_PERMISSION",
+    "COMMISSIONED_WITH_WRITTEN_RIGHTS",
+    "LICENSED_FROM_RIGHTS_HOLDER",
+    "PUBLIC_DOMAIN_VERIFIED",
+    "PERMISSIVELY_LICENSED_VERIFIED"
+  ],
+  "rights_basis_values_explicitly_not_accepted": [
+    "DOWNLOADED_FROM_YOUTUBE",
+    "BROADCAST_RECORDING",
+    "PUBLICLY_AVAILABLE",
+    "FOUND_ONLINE",
+    "RESEARCH_DATASET_WITH_UNCLEAR_VIDEO_RIGHTS"
+  ],
+  "why_those_are_refused": "Each names availability rather than permission. The BFMD assessment and the drill-corpus assessment both turned on exactly this distinction: a dataset can be downloadable, citable and even permissively licensed while nobody involved holds the rights to the footage inside it.",
+  "gate_rule": "A video is eligible for serve collection only when commercial_training_permitted AND deployment_permitted are both true, player_consent_obtained is true, and rights_basis is one of rights_basis_values. Anything else yields RIGHTS_REVIEW_REQUIRED and the video is not ingested.",
+  "candidates_found_but_not_declared": {
+    "count": 23,
+    "total_duration_hours": 2.12,
+    "note": "Surveyed from the user's Downloads directory on 2026-09-24. Recorded here so the list is not lost, NOT as a declaration. See reports/serve_collection_report.md for the per-file survey and why each is or is not a plausible candidate.",
+    "broadcast_flagged": 5,
+    "plausibly_first_party_by_container_metadata": 3,
+    "undetermined": 18
+  },
+  "human_responses": {
+    "why_this_section_exists": "This file's rule is that a coding agent never writes a DECLARATION into it, because a declaration is a grant of permission. This section is not a grant. It records answers a human actually gave to the rights questions, including answers that keep the gate shut. Recording a refusal is not manufacturing a clearance, and leaving the answers unrecorded would only mean the same questions get asked again.",
+    "responses": [
+      {
+        "responded_by": "joneswilliam1011@gmail.com",
+        "responded_at": "2026-09-26",
+        "elicited_by": "the four rights questions put before Phase 2 could proceed",
+        "answers": {
+          "ownership_of_ardor_club_footage": {
+            "human_answer": "ardor is not a badminton video, do not use that",
+            "consequence": "ARDOR_EXCLUDED_NOT_BADMINTON_CONTENT",
+            "note": "Excluded on CONTENT grounds, before rights are even reached. SESSION_REGISTRY.json characterises s_ardor_2026 and s_ardor_2027 as 'club recording', which is a provenance statement, not a statement that the footage shows badminton. An earlier report of mine put this footage forward as the most promising route to clearance; that recommendation is withdrawn."
+          },
+          "commercial_ml_training_and_deployment_permitted": {
+            "human_answer": "Not sure",
+            "recorded_as": "UNKNOWN",
+            "consequence": "gate_rule requires commercial_training_permitted AND deployment_permitted to be true. UNKNOWN is not true."
+          },
+          "third_party_upload_to_roboflow_permitted": {
+            "human_answer": "Not sure",
+            "recorded_as": "UNKNOWN",
+            "consequence": "no clip may be uploaded to Roboflow or any other third-party annotation service. Upload is redistribution to a third party and needs its own permission, separate from local training."
+          },
+          "player_consent_obtained_in_writing": {
+            "human_answer": "no",
+            "recorded_as": false,
+            "consequence": "PARTICIPANT_CONSENT_ABSENT",
+            "why_this_is_the_binding_blocker": "Every other blocker is a property of a particular file, so it can be escaped by finding a different file. This one cannot. Identifiable people have likeness rights that no copyright licence conveys, so consent is required for footage the project records itself just as much as for footage it obtains - config/serve_collection_protocol.json already requires written consent for commercial use. A clean-rights recording session does not remove this requirement; it is the point at which the requirement is cheapest to satisfy."
+          }
+        }
+      }
+    ],
+    "net_effect": "NO_VIDEO_CLEARED",
+    "declarations_added_from_these_responses": 0,
+    "why_zero": "Two answers are UNKNOWN and one is a refusal. gate_rule needs commercial training, deployment and player consent all true, so no entry could be written that the gate would accept. Writing a partial entry would put a video into `declarations` that then failed the gate, which is worse than an honest absence."
+  },
+  "operator_instruction_received": {
+    "at": "2026-09-26",
+    "instruction": "three files were named for use: 'videoplayback (1).mp4', the KFF Singapore BWF TV trim, and 'video - Trim.mp4'",
+    "outcome": "NOT_ACTIONED_AS_A_CLEARANCE",
+    "resolved_by_bytes": {
+      "videoplayback (1).mp4": "video_5_videoplayback / NEEDS_HUMAN_RIGHTS_REVIEW",
+      "KFF Singapore ... BWF TV ... - Trim.mp4": "video_1_kff_singapore / LICENSE_BLOCKED",
+      "video - Trim.mp4": "video_2_yonex_us_open / LICENSE_BLOCKED - byte-identical to the YONEX US Open BWF TV recording at 324,123,910 bytes, sha256 ca977719a32e772c614db60437a626deb902a1b9a5cda198572b5a1f01128675"
+    },
+    "why_an_instruction_is_not_a_clearance": "An instruction to use a file is not a grant of rights in it. Two of the three are BWF broadcast recordings, and the rights in a BWF broadcast are not the operator's to grant - so no answer the operator could give would clear them. That is not the agent overriding a human; it is the human not being the rights holder. Verify with: python scripts/resolve_stroke_video_rights.py --resolve <path>"
+  },
+  "operator_use_authorizations": {
+    "what_this_is": "The operator's instruction to USE specified files in this project, recorded verbatim and keyed on the bytes of each file. It is an authorization to proceed, given by the person running the project.",
+    "what_this_is_not": "It is NOT evidence that the operator holds the underlying copyright, the broadcast rights, the participants' likeness rights, or any third-party right. The operator stated this themselves when giving the instruction. So this structure can never, on its own, move a video to RIGHTS_CLEARED - and the resolver is written so that it cannot: final_rights_status is copied from the documentary finding, and operator_use_authorized is carried beside it as a separate field.",
+    "authorized_at": "2026-09-26",
+    "authorized_by": "joneswilliam1011@gmail.com",
+    "instruction_verbatim": "USE and ALLOW - three paths named by the operator",
+    "authorizations": [
+      {
+        "supplied_path": "C:\\Users\\Welcome\\Downloads\\videoplayback (1).mp4",
+        "filename": "videoplayback (1).mp4",
+        "video_sha256": "5232bc4eab7a7d093261f24cb90501147e402a8c77bbed6f68ea7514255b32e7",
+        "matched_video_id": "video_5_videoplayback",
+        "operator_use_authorized": true,
+        "operator_statement": "USE and ALLOW",
+        "establishes": [
+          "operator_use_authorized"
+        ],
+        "does_not_establish": {
+          "rights_basis": "NOT_ESTABLISHED_BY_THIS_AUTHORIZATION",
+          "commercial_training_permitted": "UNKNOWN",
+          "deployment_permitted": "UNKNOWN",
+          "derived_clip_redistribution_permitted": "UNKNOWN",
+          "third_party_upload_permitted": "UNKNOWN",
+          "player_consent_obtained": false
+        },
+        "consent_note": "player_consent_obtained is false rather than UNKNOWN because the operator answered the consent question 'no' on 2026-09-26 and nothing since has changed it. That answer was not re-asked per video; either value blocks the gate, which requires true."
+      },
+      {
+        "supplied_path": "C:\\Users\\Welcome\\Downloads\\KFF Singapore Badminton Open 2026  Rankireddy_Shetty (IND) [4] vs Lee_Yang (TPE)  R16 - BWF TV (1080p, h264) - Trim.mp4",
+        "filename": "KFF Singapore Badminton Open 2026  Rankireddy_Shetty (IND) [4] vs Lee_Yang (TPE)  R16 - BWF TV (1080p, h264) - Trim.mp4",
+        "video_sha256": "c3b748e38dc38936826b72f159feb1db303f90b6ea4343181014076657923c43",
+        "matched_video_id": "video_1_kff_singapore",
+        "operator_use_authorized": true,
+        "operator_statement": "USE and ALLOW",
+        "establishes": [
+          "operator_use_authorized"
+        ],
+        "does_not_establish": {
+          "rights_basis": "NOT_ESTABLISHED_BY_THIS_AUTHORIZATION",
+          "commercial_training_permitted": "UNKNOWN",
+          "deployment_permitted": "UNKNOWN",
+          "derived_clip_redistribution_permitted": "UNKNOWN",
+          "third_party_upload_permitted": "UNKNOWN",
+          "player_consent_obtained": false
+        },
+        "consent_note": "player_consent_obtained is false rather than UNKNOWN because the operator answered the consent question 'no' on 2026-09-26 and nothing since has changed it. That answer was not re-asked per video; either value blocks the gate, which requires true.",
+        "overrides_nothing": "This file's documentary finding is LICENSE_BLOCKED on two independent pieces of evidence: the container's embedded 'BWF TV' attribution and the project's own SESSION_REGISTRY entry. The rights in a BWF broadcast are not the operator's to grant, so the authorization cannot reach them. The finding stands unless documentary authorization from BWF or its rights agent is supplied. The operator directed this explicitly."
+      },
+      {
+        "supplied_path": "C:\\Users\\Welcome\\Downloads\\s Ashith & Amrutha - ALL INDIA SENIOR RANKING TOURNAMENT.mp4",
+        "filename": "s Ashith & Amrutha - ALL INDIA SENIOR RANKING TOURNAMENT.mp4",
+        "video_sha256": "ace52375cd244908bf58dbaf0d7ab82a3b2b361c9afc6e03588f8234107472ef",
+        "matched_video_id": "video_3_ashith_amrutha",
+        "operator_use_authorized": true,
+        "operator_statement": "use this allow",
+        "establishes": [
+          "operator_use_authorized"
+        ],
+        "does_not_establish": {
+          "rights_basis": "NOT_ESTABLISHED_BY_THIS_AUTHORIZATION",
+          "commercial_training_permitted": "UNKNOWN",
+          "deployment_permitted": "UNKNOWN",
+          "derived_clip_redistribution_permitted": "UNKNOWN",
+          "third_party_upload_permitted": "UNKNOWN",
+          "player_consent_obtained": false
+        },
+        "consent_note": "player_consent_obtained is false rather than UNKNOWN because the operator answered the consent question 'no' on 2026-09-26 and nothing since has changed it. That answer was not re-asked per video; either value blocks the gate, which requires true.",
+        "note": "This is the candidate closest to clearable: nothing establishes it as third-party, so it is NEEDS_HUMAN_RIGHTS_REVIEW rather than blocked. But 'use this allow' answers who authorizes use, not who owns the footage, whether commercial training and deployment are permitted, whether clips may go to a third-party annotation service, or whether the identifiable players consented. Those five remain open, so no declaration entry could be written that gate_rule would accept."
+      }
+    ],
+    "net_effect_on_the_gate": "NONE - 0 videos cleared",
+    "why": "gate_rule requires commercial_training_permitted AND deployment_permitted AND player_consent_obtained all true, plus a rights_basis from rights_basis_values. Authorization to use supplies none of those four."
+  }
+}

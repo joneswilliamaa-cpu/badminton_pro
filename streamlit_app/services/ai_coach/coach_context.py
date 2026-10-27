@@ -67,6 +67,45 @@ def _metric_entries(bundle: Dict[str, Any]) -> List[Dict[str, Any]]:
     return out
 
 
+def _identity_status(bundle: Dict[str, Any]) -> str:
+    """KNOWN identity vs a raw tracker id - the model must be able to tell them apart."""
+    ident = (bundle or {}).get("identity") or {}
+    scope = ident.get("identity_scope")
+    if scope == "PERSISTENT_PLAYER":
+        base = ("CONFIRMED_PERSISTENT_PLAYER: one physical participant within this video, "
+                "assembled from tracklets the identity layer could attribute; tracklets it "
+                "could not attribute are excluded, not credited to anybody")
+        cert = ident.get("identity_certainty") or {}
+        share = cert.get("uncertain_share")
+        if cert.get("status") == "PARTLY_UNCERTAIN" and share is not None:
+            cuts = cert.get("camera_cuts_in_span") or 0
+            base = ("PERSISTENT_PLAYER_IDENTITY_PARTLY_UNCERTAIN: one physical participant "
+                    f"within this video, but for {round(100 * share)}% of its tracked time the "
+                    "identity is uncertain or still being confirmed (after a camera cut or an "
+                    "unverifiable crossing" + (f"; {cuts} camera cut(s) fall inside its span"
+                                                if cuts else "") +
+                    "), so player-level statistics for those intervals are not reliable")
+        if cert and not cert.get("identity_validated", False):
+            base += ("; the identity itself is NOT validated against human-verified ground "
+                     "truth")
+        return base
+    return ("RAW_TRACK_ONLY: a temporary tracker trajectory, NOT a confirmed person - it may "
+            "be part of a player, or follow two people")
+
+
+def _measurement_validity(bundle: Dict[str, Any]) -> str:
+    """VALIDATED-STEP measurement vs raw measurement vs missing evidence."""
+    kv = (bundle or {}).get("kinematic_validity")
+    if isinstance(kv, dict) and kv.get("enabled"):
+        steps = kv.get("steps") or {}
+        bad = int(steps.get("INVALID", 0)) + int(steps.get("UNCERTAIN", 0))
+        return (f"speed and distance use VALID court steps only; {bad} physically impossible "
+                f"or unverifiable step(s) were excluded and must not be described as "
+                f"movement")
+    return ("speed and distance are RAW: they can contain tracking and court-fit artefacts "
+            "and must be described as unverified")
+
+
 def build(question: str, mode: str,
           players: Optional[Sequence[Dict[str, Any]]] = None,
           bundles: Optional[Sequence[Dict[str, Any]]] = None,
@@ -88,6 +127,8 @@ def build(question: str, mode: str,
         entries.append({
             "label": player.get("label") or player.get("track_label"),
             "track_id": player.get("track_id"),
+            "identity_status": _identity_status(bundle),
+            "measurement_validity": _measurement_validity(bundle),
             "metrics": _metric_entries(bundle),
         })
 

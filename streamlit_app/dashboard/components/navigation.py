@@ -14,42 +14,98 @@ from __future__ import annotations
 
 import streamlit as st
 
+# THE PRODUCTION NAVIGATION IS A SUBSET OF THIS REGISTRY, NOT THE WHOLE OF IT.
+#
+# `production: True` rows are the ones a user sees. The rest are retained research and
+# development screens: they still route, still answer a `?section=` deep link and are
+# still exercised by tests, but they are not offered in the sidebar or the mobile bar.
+#
+# They are kept rather than deleted because several tests walk `KEYS` and assert every
+# key resolves to a view, the AI Coach navigates by key, and the research workflow reaches
+# them directly. Deleting the rows would break routing; hiding them is what was asked for.
 SECTIONS = (
+    # ---------------------------------------------------------------- production
     {"key": "overview", "icon": "🏠", "label": "Overview",
-     "title": "Match Overview", "sub": "What this video contains"},
-    # `owns_title` marks a section whose view renders a pillar with its own heading.
-    # Those get a compact breadcrumb here, because printing the same title twice down
-    # the page reads as two sections rather than one.
-    {"key": "performance", "icon": "📈", "label": "Performance",
-     "title": "Performance Analytics", "sub": "Movement, speed and court activity",
-     "owns_title": True},
+     "title": "Match Overview", "sub": "What this video contains",
+     "production": True},
+    {"key": "shots", "icon": "🎥", "label": "Video Analysis",
+     "title": "Video Analysis",
+     "sub": "Upload a match and run the analysis",
+     "production": True},
+    {"key": "events", "icon": "🎯", "label": "Contact & Stroke",
+     "title": "Contact & Stroke Analysis",
+     "sub": "Detected contacts, classified strokes, rallies and player analytics",
+     "production": True},
+    {"key": "rallies", "icon": "🏸", "label": "Rallies",
+     "title": "Rally Analysis",
+     "sub": "Rallies, their durations and their stroke sequences",
+     "production": True},
     {"key": "players", "icon": "👤", "label": "Players",
      "title": "Players", "sub": "Every tracked player in this video",
-     "owns_title": True},
-    {"key": "compare", "icon": "⚔️", "label": "Compare",
+     "owns_title": True, "production": True},
+    {"key": "performance", "icon": "📊", "label": "Performance",
+     "title": "Performance Analytics",
+     "sub": "Strokes, rallies, movement and court activity",
+     "owns_title": True, "production": True},
+    {"key": "reports", "icon": "📄", "label": "Reports",
+     "title": "Reports", "sub": "Download the analysis as PDF, JSON or CSV",
+     "production": True},
+    {"key": "coach", "icon": "🤖", "label": "AI Coach",
+     "title": "AI Coach", "sub": "Ask about the current match",
+     "production": True},
+    # Optional by the brief, kept because it renders cleanly with and without an
+    # analysis loaded - which is the test the brief set for it.
+    {"key": "compare", "icon": "⚖️", "label": "Compare",
      "title": "Player Comparison", "sub": "Measured values, side by side",
-     "owns_title": True},
-    # The event layers. Added to THIS registry rather than to a second one, so a section
-    # cannot exist in the sidebar and not in the router, or the reverse.
-    {"key": "strokes", "icon": "🏸", "label": "Strokes",
-     "title": "Stroke Analysis", "sub": "Stroke events, and what can be named"},
-    {"key": "shots", "icon": "🎯", "label": "Shots",
-     "title": "Shot & Serve Classification",
-     "sub": "The taxonomy, its states, and what is not declared"},
-    {"key": "rallies", "icon": "🔄", "label": "Rallies",
-     "title": "Rally Analysis", "sub": "Detected rallies and measured durations"},
+     "owns_title": True, "production": True},
+
+    # ---------------------------------------------- retained, not in the navigation
+    # Research and development screens. Reachable by `?section=<key>` and by tests;
+    # absent from the sidebar and the mobile bar.
+    {"key": "strokes", "icon": "🏸", "label": "Taxonomy",
+     "title": "Stroke Taxonomy", "sub": "Stroke categories, and what can be named",
+     "production": False},
     {"key": "story", "icon": "📖", "label": "Match Story",
-     "title": "Match Story", "sub": "The analysis in sentences, including the gaps"},
+     "title": "Match Story", "sub": "The analysis in sentences, including the gaps",
+     "production": False},
     {"key": "journey", "icon": "📈", "label": "Journey",
-     "title": "Player Journey", "sub": "One player through the video"},
+     "title": "Player Journey", "sub": "One player through the video",
+     "production": False},
     {"key": "training", "icon": "🎯", "label": "Training",
-     "title": "Training Suggestions", "sub": "Only where a measurement supports one"},
+     "title": "Training Suggestions", "sub": "Only where a measurement supports one",
+     "production": False},
+    {"key": "stroke_classification", "icon": "🏸", "label": "Classifier",
+     "title": "Research Classifier Validation",
+     "sub": "Held-out testing only; not the video workflow",
+     "owns_title": True, "production": False},
+    {"key": "stroke_analyst", "icon": "🧪", "label": "Analyst",
+     "title": "Stroke Analyst Workspace",
+     "sub": "Confidence, corrections, rallies; research analytics only",
+     "owns_title": True, "production": False},
     {"key": "analytics", "icon": "📊", "label": "Analytics",
      "title": "Match Analytics", "sub": "Charts across the whole match",
-     "owns_title": True},
-    {"key": "coach", "icon": "🤖", "label": "AI Coach",
-     "title": "AI Coach", "sub": "Ask about the current match"},
+     "owns_title": True, "production": False},
+    # The persistent identity manager's human-assisted fallback. Not in the navigation while
+    # `persistent` is not the production identity mode; reachable by `?section=identity`.
+    {"key": "identity", "icon": "🧩", "label": "Identity review",
+     "title": "Identity Review", "sub": "The AI asks when it is not sure who a player is",
+     "production": False},
+    # Hybrid identity (config/hybrid_identity.yaml). Not in the navigation; reachable by
+    # `?section=whoami`, and it asks nothing unless rollout is `hybrid`.
+    {"key": "whoami", "icon": "🙋", "label": "Help us identify you",
+     "title": "Help Us Identify You", "sub": "One question, only when we are not sure",
+     "production": False},
+    # Engineering diagnostics of identity decisions (multi-cue evidence). Not in the
+    # navigation; reachable by `?section=identity_diagnostics`; read-only.
+    {"key": "identity_diagnostics", "icon": "🔎", "label": "Identity diagnostics",
+     "title": "Identity Diagnostics", "sub": "Why identities were linked, or withheld",
+     "production": False},
 )
+
+# What the sidebar and the mobile bar render. Everything else still routes.
+PRODUCTION_SECTIONS = tuple(s for s in SECTIONS if s.get("production"))
+PRODUCTION_KEYS = tuple(s["key"] for s in PRODUCTION_SECTIONS)
+HIDDEN_KEYS = tuple(s["key"] for s in SECTIONS if not s.get("production"))
 
 KEYS = tuple(s["key"] for s in SECTIONS)
 DEFAULT = KEYS[0]
@@ -99,7 +155,7 @@ def sidebar(active: str, status=None) -> None:
             "🏸 Badminton AI Coach</div>"
             "<div class='bd-dim' style='margin-bottom:14px'>Sports analytics</div>",
             unsafe_allow_html=True)
-        for section in SECTIONS:
+        for section in PRODUCTION_SECTIONS:
             on = section["key"] == active
             if st.button(f"{section['icon']}  {section['label']}",
                          key=f"nav_{section['key']}", width="stretch",
@@ -129,8 +185,8 @@ def bottom(active: str) -> None:
         a real handle and does not have to guess at Streamlit's generated classes.
     """
     with st.container(key=BOTTOM_KEY):
-        columns = st.columns(len(SECTIONS))
-        for column, section in zip(columns, SECTIONS):
+        columns = st.columns(len(PRODUCTION_SECTIONS))
+        for column, section in zip(columns, PRODUCTION_SECTIONS):
             on = section["key"] == active
             if column.button(f"{section['icon']}\n\n{section['label']}",
                              key=f"bnav_{section['key']}", width="stretch",

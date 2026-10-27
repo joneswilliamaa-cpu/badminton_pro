@@ -1,0 +1,71 @@
+# ShuttleSet22 — OPTION_B_5_FEATURE, COMPARISON SCOPE ONLY.
+#
+# This is not the project's baseline. The official strategy is OPTION_B_10_FEATURE and
+# this file does not change it: the approval that permits this run lives in
+# reports/comparison_scope_decision.json, in comparison scope, and nothing here can write
+# to the official strategy record.
+#
+# EVERY FIELD BELOW EXCEPT THE FEATURE SET IS COPIED FROM THE OFFICIAL CONFIG UNCHANGED.
+# That is the whole design of a controlled comparison: if the seed, the grouping, the
+# label policy, the audit rules, the candidates or the selection rule differed, the gap
+# between the two results would be that difference plus the feature change, inseparably.
+# `comparison_scope.evaluate()` checks these against the official config and fails
+# `comparison_protocol_compatible` if any of them drifts.
+
+experiment:
+  name: shuttleset22_b5_comparison
+  seed: 20260916                            # identical to the official run
+  feature_set: OPTION_B_5_FEATURE           # THE ONLY INTENDED DIFFERENCE
+  feature_schema_version: shuttleset22_option_b_5/1
+
+# Comparison metadata. The official config has no such block, because it is the official
+# one; a run started from this file is a comparison and says so in every artifact.
+comparison:
+  strategy_name: OPTION_B_5_FEATURE
+  scope: comparison
+  comparison_target: OPTION_B_10_FEATURE
+  official_strategy: OPTION_B_10_FEATURE
+  approval_record: reports/comparison_scope_decision.json
+  baseline_run: artifacts/shuttleset22/20260916T045933Z
+  supersedes_official: false
+  may_become_official_without_new_approval: false
+  # Stated here so a reader of the results does not have to reconstruct it: B-5 was
+  # expected to restore the serve classes and does NOT. ShuttleSet22 records no
+  # hit_x/hit_y for any serve, and both shuttle_court features come from those columns.
+  # Both strategies represent the same 16 of 18 classes.
+  recovers_serve_classes: false
+  represented_classes: 16
+
+data:
+  data_dir: data/shuttleset22
+  label_policy: reports/label_review/shuttleset22_label_decisions.json
+  official_split_available: false
+
+split:
+  unit: match
+  grouping: connected_components_over_shared_players
+  validation_share: 0.20
+  train_test_player_disjoint: true
+  train_validation_player_disjoint: false
+
+labels:
+  keep_as_own_class: ["過度切球"]
+  exclude_from_training: ["未知球種"]
+
+model:
+  candidates:
+    - logistic_regression
+    - random_forest
+    - hist_gradient_boosting
+  class_weight: balanced
+  selection_metric: macro_f1
+  selection_partition: VALIDATION           # the test split is never read for selection
+
+audits:
+  block_training_on: [FAIL]
+
+output:
+  root: artifacts
+  dataset_dir: artifacts/dataset
+  audit_dir: artifacts/audits
+  baseline_dir: artifacts/baseline

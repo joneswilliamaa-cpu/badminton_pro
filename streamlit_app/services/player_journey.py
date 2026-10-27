@@ -148,7 +148,13 @@ def _position_events(records: Optional[Sequence[dict]] = None,
         region = CINT.court_region(VD.describe_position(inside))
         if not region["named"]:
             continue
+        # `named` can be true while BOTH depth and side are None - the region was
+        # named by some other component of the descriptor. `area` was then None and
+        # `.replace` raised AttributeError on a page the reader could not leave. An
+        # unnamed area is skipped rather than printed as "None position observed".
         area = region["depth"] or region["side"]
+        if not area:
+            continue
         out.append({"at": start, "kind": COURT_POSITION,
                     "icon": EVENT_ICON[COURT_POSITION],
                     "text": f"{area.replace('-', ' ').title()} position observed",

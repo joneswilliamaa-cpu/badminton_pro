@@ -127,8 +127,12 @@ def frame_inspector(records: Sequence[dict], overlays: Dict[str, bool],
         if players:
             rows = []
             for p in players:
-                label = (f"P#{p.get('local_track_id')}" if overlays.get("player_ids")
-                         else "player")
+                # the persistent player id when the identity layer named this box; the raw
+                # tracker id only as the debug suffix, never as a player number
+                pid = p.get("player_id")
+                label = ((f"{pid} | T{p.get('local_track_id')}" if pid
+                          else f"unassigned | T{p.get('local_track_id')}")
+                         if overlays.get("player_ids") else "player")
                 cp = p.get("court_position") or {}
                 rows.append([
                     label,

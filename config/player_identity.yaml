@@ -1,0 +1,367 @@
+# PERSISTENT PLAYER IDENTITY configuration.
+#
+# Its own file, loaded and validated by src/config_validation.py::resolve_player_identity_config
+# (the project's existing config system). It is deliberately NOT a section of
+# config/unified_pipeline.yaml: that file's sha256 is pinned by regression tests and is part of
+# the pipeline fingerprint the frozen stroke model and the Phase 5F dataset are verified
+# against, and identity resolution is a post-pass that must not move either.
+# A `player_identity:` section passed in a runtime config dict still overrides this file.
+# PERSISTENT PLAYER IDENTITY - tracklets -> physical match participants.
+#
+# Sits between tracking and every analytic. track_id is NEVER a player_id: a player is a set
+# of tracklet SEGMENTS, mapped (track_id, start_frame, end_frame) -> player_id, because raw
+# tracks are measurably impure (the dashboard reproduction carried T8/T10/T16 across
+# undetected dissolves; video2 has tracker switches between teammates). The layer runs over
+# the finished frame records (scripts/analyse_video.py, scripts/resolve_player_identity.py),
+# so re-resolving identity never repeats the perception pass.
+# See reports/PLAYER_IDENTITY_ARCHITECTURE.md.
+#
+# WHERE THE NUMBERS COME FROM. Association/decision values: configuration D selected on the
+# DEVELOPMENT videos only (video1 + video2 of the frozen identity corpus) by a rule fixed
+# before the search: zero false merges on the dev DIFFERENT_PLAYER episodes, then maximum
+# SAME_PLAYER recall (4/8 at 0 false merges; 45 anchor identities over six 2-minute segments
+# vs 219 for motion+court). Pose weight is a pre-declared prior - the dev corpus has no pose.
+#
+# APPEARANCE v2 (shirt-only crop). v1 embedded the full-width torso band; on the held-out
+# dashboard reproduction (green court) pink / light-blue / navy kits then scored 0.84-0.87
+# against each other, no impure track was split and stitching merged different players
+# (IDF1 0.335, 4 false merges - kept in benchmark_results_v1_FAILED.json). v2 crops the
+# shoulder-hip rectangle from pose, else the central core of the box. Its thresholds come from
+# the DEV corpus with that crop (dev_crop_comparison.json): within-track null p1 = 0.59 ->
+# split below 0.60; dev SAME >= 0.84 (one outlier) -> cross-scene re-identification >= 0.80.
+# HARDENING v3 (reports/PLAYER_IDENTITY_PRODUCTION_READINESS.md). Every v3 number below was
+# selected on the DEVELOPMENT clip only (upload_85833c4c32 + the video1/video2 dev segments) by
+# rules written into scripts/player_identity_hardening_calibrate.py before the search; the
+# encounter labels come from a documented visual review of that clip (the frozen v1 labels missed
+# teammate swaps - ground_truth/reviews/upload_85833c4c32.review_v1_1.json).
+#   mode: candidate   the hardened layer, published as NOT production-validated.
+#         legacy      BASELINE v1 exactly (verified identical track_map on the dev clip).
+#         production  refused by config validation unless outputs/player_identity_benchmark/
+#                     PRODUCTION_READINESS.json says PRODUCTION_READY with every gate PASS.
+player_identity:
+  enabled: true
+  # DEFAULT legacy (= BASELINE v1, production). Other modes:
+  #   candidate     V4 - tracker-preserving identity (the `v4:` section below). Opt-in only.
+  #   v3_rejected   the V3 hardening exactly as benchmarked; it FAILED (final test IDF1 0.264
+  #                 vs 0.810, Tokyo singles 0.214 vs 0.995) and is kept only for reproduction.
+  #   v5            V4 inside every shot + persistent-player re-identification across camera
+  #                 cuts (the `v5:` section below). Opt-in only.
+  #   v5_1          V5 hardened against same-kit teammate swaps across cuts (F-V5-1): identity
+  #                 inertia, same-kit protection, temporal confirmation, gallery protection
+  #                 (the `v5_1:` section below). Opt-in only.
+  #   v6            V5.1 + jersey-text and identity-embedding evidence from keyframe crops
+  #                 (the `v6:` section below). Opt-in only; both sources ship OFF.
+  #   v6_production V6 + track purity (the `v6_production:` section below). Opt-in only.
+  #   persistent    the persistent identity MANAGER: V6-P's automatic stages + user-confirmed
+  #                 anchors, provenance, confidence categories and a review queue (the
+  #                 `persistent:` section below). Opt-in only. ROLLBACK = this one line:
+  #                 `mode: legacy` (identity is a post-pass; perception is never re-run).
+  #   production    refused unless PRODUCTION_READINESS.json says READY with every gate PASS.
+  mode: legacy
+  match_mode: auto            # singles | doubles | auto (declared metadata wins)
+  court_geometry: true
+  motion: true
+  pose: true
+  appearance: true            # HSV torso histogram on real crops; NOT a learned ReID
+  ocr: false                  # no jersey OCR wired: badminton kit is mostly unnumbered
+  lower_body: true            # shorts / shins+socks / shoes HSV crops from pose keypoints
+  reid: false                 # no trained person-ReID is approved (ImageNet AUC 0.57-0.59 on dev teammates)
+  association:
+    court_weight: 1.0
+    motion_weight: 1.0
+    temporal_weight: 0.0      # a gate, not a score: gap length is anti-predictive (AUC 0.244)
+    pose_weight: 0.5          # scaled by pose quality per pair
+    appearance_weight: 1.0    # decides only RE-IDENTIFICATION; vetoes geometric joins
+    history_weight: 0.5
+    ocr_weight: 0.0
+    lower_body_weight: 0.0    # dev grid {0,.25,.5,1}: no effect on association; simplest kept
+    tracklet_weight: 0.0      # measured only: tracker continuity across a cut is not identity
+  decision:
+    min_identity_confidence: 0.55
+    ambiguity_margin: 0.20
+    conflict_floor: 0.15
+    long_gap_seconds: 3.0
+    long_gap_extra_confidence: 0.10
+    cross_scene_requires_appearance: true
+    min_cross_scene_appearance: 0.80
+  stitching:
+    max_gap_seconds: 10.0     # positional continuity window (v2 dev selection)
+    max_reid_gap_seconds: 60.0  # appearance re-identification window; never indefinite
+    max_speed_mps: 8.0
+    position_slack_m: 1.5
+  candidate:
+    min_duration_seconds: 0.5
+    min_valid_observations: 10
+    confirm_duration_seconds: 2.0
+    confirm_valid_observations: 45
+  appearance_encoder:
+    backend: hsv_histogram
+    crop: core                # shirt pixels only (pose shoulder-hip box, else box core)
+    similarity_low: 0.60
+    similarity_high: 0.95
+  purity:
+    detect_scene_cuts_in_pixels: true
+    appearance_split_similarity: 0.60
+    occlusion_iou: 0.50       # fraction of the box covered by another box
+    kinematic_split: true     # dev: GT-continuous max 0.75 box heights / 2 frames; hijack 1.01-1.05
+    kinematic_jump_box_heights: 0.9
+    kinematic_max_gap_frames: 2
+  lower_body_encoder:
+    min_box_height_px: 80.0
+    min_sharpness: 152.0      # 1st percentile of dev lower-body patch sharpness (Laplacian var)
+  gallery:
+    drift_action: refuse      # a join the kit contradicts is not made (v1: made and flagged)
+    trusted_min_confidence: 0.70
+    contamination_margin: 0.02
+  swap:
+    enabled: true
+    encounter_coverage: 0.25
+    context_seconds: 1.5
+    continue_threshold: -0.203  # max dev swap Delta (-0.253) + 0.05
+    swap_threshold: -0.232      # min dev continue Delta (-0.182) - 0.05
+    motion_weight: 0.0          # correlated with the tracker's own errors (dev E3, E14)
+    require_appearance_channel: true
+    unverifiable: uncertain     # dev: 3 swaps among 11 labelled unmeasurable crossings; on the
+                                # held-out clips this policy is the main coverage loss
+  temporal:
+    enabled: true
+    identity_switch_confirmation_frames: 15
+    identity_recovery_window: 10.0
+    identity_history_decay: 0.0
+    ambiguity_margin: 0.30      # no dev recovery went the wrong way; rule fallback value
+    minimum_confirmation_frames: 15
+  # V4 (mode: candidate): a crossing triggers a hypothesis test, never a split. Weak or
+  # unmeasurable evidence keeps the tracker's identity (IDENTITY_UNCERTAIN interval); only a
+  # strong, multi-channel, sustained contradiction reassociates (reports/PLAYER_IDENTITY_V4_*).
+  # Evidence channels/weights are the swap.*_weight ones. Values: strong threshold from the
+  # dev encounter distribution under the V4 windows (min reviewed continue Delta -0.184 - 0.05,
+  # the V3 rule); the rest declared or inherited from V3, never fitted
+  # (scripts/player_identity_v4_calibrate.py -> v4_dev_selection.json, development data only).
+  v4:
+    tracker_consistency: true
+    # investigate a contradiction over the A-X-C window. OFF: the pre-declared simplest-arm
+    # rule (v4_selection.json) chose F (lower body, no temporal reassociation) - F and G are
+    # identical on every development / regression metric. Implemented and tested (test_v08).
+    temporal_reassociation: false
+    preserve_tracker_on_ambiguity: true
+    tracker_continuity_weight: 1.0
+    contradiction_threshold: 0.10         # Delta below -0.10: investigate
+    strong_contradiction_threshold: 0.234 # Delta at/below -0.234: strong (no dev continue)
+    ambiguity_margin: 0.10                # preserved with Delta < 0.10: IDENTITY_UNCERTAIN
+    min_contradicting_channels: 2         # independent channels that must each disagree
+    channel_contradiction_floor: 0.05
+    context_frames: 45                    # 1.5 s at 30 fps, the V3 dev context
+    reassociation_window_frames: 300      # 10 s, the V3 recovery window
+    identity_switch_confirmation_frames: 15
+    short_track_existing_player_attach: true
+    drift_action: flag                    # one contradicting channel never refuses a join
+  # V5 (mode: v5): across a camera cut, the chains V4 built inside each shot are assigned
+  # JOINTLY to persistent players (Hungarian per batch; a player never owns two chains on screen
+  # at once), with a joint-margin test, a recovery window and contamination-protected galleries
+  # (src/identity/player_identity_v5.py, reports/PLAYER_IDENTITY_V5_*). One value is selected on
+  # development data (recovery.ambiguity_margin, v5_dev_selection.json); every other value is
+  # inherited from v1 / V4 or declared before any V5 run (scripts/player_identity_v5_calibrate.py).
+  v5:
+    enabled: true
+    camera_cut:
+      enabled: true
+      confidence_threshold: 0.5           # below: LOW_CONFIDENCE_BOUNDARY (still a scene edge)
+    cross_cut_reid:
+      enabled: false                      # no approved person-ReID model (config/reid_models.json)
+      provider: none
+    recovery:
+      window_frames: 30                   # first evidence window after a cut (doubling)
+      confirmation_frames: 15             # fewer real frames: RECOVERY_PENDING
+      ambiguity_margin: 0.13              # dev rule: largest wrong joint margin 0.080 + 0.05
+      min_identity_score: 0.65            # v1 0.55 + long-gap 0.10 (a cut is a long gap)
+      new_player_max_score: 0.35          # v1 0.55 - margin 0.20: "resembles somebody" below
+      max_gap_seconds: 600.0              # persistent-gallery horizon
+      history_tau_seconds: 120.0
+      temporal_recovery: true             # re-run the joint assignment on the final galleries
+    gallery:
+      max_samples_per_player: 16
+      min_quality: 60.0                   # minimum crop height (px) for gallery evidence
+      update_confidence: 0.70             # = v1 gallery.trusted_min_confidence
+      contamination_margin: 0.02          # = v1 gallery.contamination_margin
+      temporal_decay_per_minute: 0.0      # = v1 temporal.identity_history_decay
+    assignment:
+      method: global                      # independent nearest-neighbour is refused
+      max_candidates: 4
+      batch_window_frames: 30             # chains born this close in one scene: one batch
+      handover_overlap_frames: 8          # overlap at a tracker hand-over is not two people
+    weights:                              # only MEASURED components carry weight
+      reid: 1.0
+      appearance: 1.0
+      lower_body: 1.0
+      pose: 0.5
+      body_shape: 0.0                     # UNAVAILABLE: no camera-independent stature estimate
+      gallery: 0.5
+      court_context: 0.5
+      history: 0.25
+    constraints:
+      min_cross_cut_appearance: 0.80      # = v1 min_cross_scene_appearance (cross-team guard)
+      change_of_ends_min_seconds: 30.0    # opposite half sooner: evidence against (not a veto)
+  # V5.1 (mode: v5_1) - V5's evidence, V5.1's acceptance (src/identity/player_identity_v5_1.py,
+  # reports/PLAYER_IDENTITY_V5_1_ARCHITECTURE.md). "dev rule" values come from
+  # scripts/player_identity_v5_1_calibrate.py (development data only; v5_1_dev_selection.json).
+  v5_1:
+    enabled: true                         # within mode v5_1; false = V5 exactly
+    identity_inertia:                     # a raw track continuing across a cut has a current identity
+      enabled: true
+      max_gap_frames: 450                 # continuity older than 15 s is not continuity
+      switch_margin: 0.0641               # dev rule: largest WRONG switch margin (0.0141) + 0.05
+      switch_cost: 0.05                   # dev rule: grid value with the fewest WRONG links
+    temporal_confirmation:
+      enabled: true
+      window_frames: 30                   # = v5.recovery.window_frames
+      min_window_frames: 10
+      min_windows: 2                      # fewer evidence windows: not checked
+      min_support: 0.75                   # share of windows that must favour the decision
+    same_kit:
+      conflict_detection: true
+      kit_similarity: 0.80                # = the cross-team guard: it cannot separate these shirts
+      appearance_dominance_limit: 0.3546  # dev rule: the chain's OWN appearance-type margin over a teammate
+      exclusion: true                     # the other teammate of a decisive chain of the same post-cut batch
+      guard_competitor: true              # a teammate the cross-team guard removed still competes
+    recovery:                             # V5.1 changes acceptance, not these (= v5.recovery)
+      window_frames: 30
+      confirmation_frames: 15
+      ambiguity_margin: 0.13
+    assignment:
+      method: global
+      one_to_one_active_players: true     # two people on screen at once are never one player
+      unmatched_policy: PENDING_IF_RESEMBLES_KNOWN   # roster full + resembles a known player: pending, not new
+    gallery:
+      update_only_confirmed: true         # never from pending / uncertain / conflict
+      no_update_from_exclusion: true
+      post_cut_update_delay: 15           # first frames after a cut never enter a gallery
+      min_quality: 60.0
+    body_crops:
+      adaptive_selection: false           # best_visible_body_crop() for partly occluded boxes
+      upper_body: true
+      lower_body: true
+      shoes: true
+      min_visibility: 0.80
+    reid:
+      enabled: false                      # no approved person-ReID model exists
+  # V6 (mode: v6) - V5.1 (the `v5_1:` section applies unchanged) + new identity evidence
+  # (src/identity/player_identity_v6.py, reports/PLAYER_IDENTITY_V6_ARCHITECTURE.md). A provider
+  # must be listed in config/player_identity_jersey.yaml / player_identity_reid.yaml and is used
+  # for identity only when the owner APPROVED it there. Nothing is approved: both sources OFF.
+  v6:
+    enabled: true                         # within mode v6; false = V5.1 exactly
+    evaluation_only: false                # benchmark scripts only; config validation refuses true
+    crops:                                # keyframes, never every frame
+      stride_frames: 10
+      min_height_px: 150.0                # smaller players carry no readable text
+      max_occlusion: 0.10
+      min_sharpness: 60.0                 # Laplacian variance of the shirt region
+      jpeg_quality: 92
+    jersey:
+      enabled: false                      # no approved jersey-text provider
+      provider: none
+      max_reads_per_chain: 4              # best keyframes per chain (BACK-facing first)
+      founding_max_reads: 12              # a founding / new-player chain names the player: 3x
+      consensus:                          # one read is never identity
+        cluster_similarity: 0.70
+        min_reads: 2
+        min_agreement: 0.66               # 2 of 3 agree; 1 of 2 does not
+      match_similarity: 0.70              # chain name vs player name: MEASURED match
+      mismatch_similarity: 0.45           # below: MEASURED mismatch; between: AMBIGUOUS
+      name_weight: 2.0                    # numbers are read and reported, never scored
+    reid:
+      enabled: false                      # no approved identity embedding (none separates teammates)
+      provider: none
+      weight: 1.0                         # one weighted component; never decides alone
+  # V6-P (mode: v6_production) - THE PRODUCTION CANDIDATE. V6 exactly (the `v6:` section above
+  # applies unchanged) plus TRACK PURITY as a first-class component: the analyzer in
+  # src/identity/track_purity.py asks whether a tracking unit is ONE PERSON, and gates the
+  # privileges that caused F-V6-1 on the answer.
+  #
+  # Production mode stays `legacy`. This section is read only by mode v6_production.
+  # Design and the measurement behind every threshold:
+  #   reports/PLAYER_IDENTITY_PRODUCTION_ARCHITECTURE.md
+  #   reports/PLAYER_IDENTITY_TRACK_PURITY.md
+  #   outputs/player_identity_benchmark/purity_probe.json, purity_probe_w45.json
+  v6_production:
+    enabled: true                         # within mode v6_production; false = V6 exactly
+    purity:
+      enabled: true
+      # A window is a TIME SPAN, not an observation count: appearance is embedded every
+      # 0.2 s, so an 8-observation window holds 1-2 crops and its mean is essentially one
+      # crop. 45 frames holds ~4 and triples the precision at the same threshold.
+      window_frames: 45
+      min_samples_per_side: 2
+      stride: 3                           # a real discontinuity fires a RUN of boundaries
+      suspect_similarity: 0.80            # measured best-recall point with acceptable cost
+      impure_similarity: 0.70             # measured best-precision point on BOTH dev clips
+      min_votes: 2                        # corroboration across channels (never one channel)
+      min_measured_channels: 2            # below this: TRACK_UNCERTAIN, never TRACK_PURE
+      persistence: 2                      # never act on a single boundary
+      # Measured: splitting cannot be afforded here. At the best precision observed (0.385)
+      # it makes 8 spurious cuts to catch 5 of 30 real changes, and reaching recall 0.73
+      # costs 158 spurious cuts on a clip with 25 tracks. So purity SCORES and withholds
+      # privileges instead of cutting. `true` is the fragmentation ablation arm.
+      split: false
+      min_segment_observations: 6
+    # The asymmetry is deliberate. Granting a privilege that PROPAGATES and cannot be undone
+    # (naming a player; handing an identity over by elimination) requires purity to be
+    # POSITIVELY ESTABLISHED. Removing an already-guarded incremental privilege (a gallery
+    # write, which first passes five V5/V5.1 checks) requires ADVERSE evidence - otherwise a
+    # clip whose purity is simply unmeasurable would be penalised for an unobservable.
+    #
+    # WHICH GATE DOES WHAT was measured, not assumed
+    # (outputs/player_identity_benchmark/production_attribution.json, all three labelled
+    # clips; P0_no_gallery came out byte-identical to V5.1, P0_no_naming and P0_no_exclusion
+    # byte-identical to P0_all_gates):
+    #   gallery    the ONLY source of every regression round 1 measured. Shipped OFF.
+    #   naming     } no measured effect on any metric, and together they are what contains
+    #   exclusion  } F-V6-1. Shipped ON.
+    privileges:
+      purity_gates_gallery: false         # measured harmful on development data; switchable
+      purity_gates_naming: true           # purity not established: no name for a player
+      purity_gates_exclusion: true        # purity not established: no exclusion anchor
+    jersey:
+      stratify_keyframes: true            # read across the chain's span, not one end of it
+      strata: 3
+      conflict_stop: true                 # reads that keep disagreeing stop (OCR_CONFLICT)
+      conflict_min_reads: 3               # ... after this many
+      skip_when_resolved: true            # no read when cheaper evidence already decided
+  # PERSISTENT (mode: persistent) - src/identity/persistent_identity_manager.py,
+  # reports/PLAYER_IDENTITY_MIGRATION.md. A mechanism switch is a KILL switch for the V5 / V5.1 /
+  # V6-P keys it governs (false forces them off; true leaves their own sections in force); the
+  # two model switches are authoritative. Every feature's version, model, thresholds,
+  # licence and approval are reported in each resolution (`persistent.features`); a model's
+  # licence and approval come from config/player_identity_jersey.yaml / player_identity_reid.yaml
+  # only - a copy here would be a second, forgeable approval.
+  persistent:
+    automatic_assignment: true            # false: automatic cross-cut decisions are suggestions
+    user_confirmation: true               # a person's answers are applied as anchors
+    confirmations_dir: outputs/identity_confirmations     # append-only, one file per video
+    registry_path: outputs/identity_registry/user_players.json   # cross-video, confirmed only
+    camera_cut_recovery:
+      enabled: true                       # V5 cross-cut assignment (off: suggestions only)
+    tracklet_stitching:
+      enabled: true                       # within-shot gap bridging (off: no gap is bridged)
+    same_kit_protection:
+      enabled: true                       # V5.1 same-kit checks and exclusion
+    false_merge_protection:
+      enabled: true                       # V5.1 inertia + temporal confirmation + V6-P purity
+    jersey_ocr:
+      enabled: false                      # no approved provider (PLAYER_IDENTITY_V6_JERSEY.md)
+      provider: none
+    reid:
+      enabled: false                      # no approved provider (PLAYER_IDENTITY_V6_REID.md)
+      provider: none
+    confidence:                           # identity_score bands - declared, NOT calibrated;
+      high: 0.85                          # identity_score is not a probability
+      medium: 0.70
+    review:
+      max_items: 12                       # segments offered to a person at once
+      max_frames: 8                       # representative frames per segment, never dozens
+      min_frame_separation_s: 0.5
+      min_segment_observations: 15        # shorter pieces are not worth a person's time
+    propagation:
+      user_anchors_seed_exclusion: true   # a confirmed chain anchors V5.1's teammate exclusion
+    cross_video:
+      proposal_min_similarity: 0.90       # a SUGGESTION threshold; links need a person

@@ -1,0 +1,38 @@
+{
+ "schema": "four_player_labeling_guidance/1",
+ "id": "four_player_doubles_guidance_draft",
+ "version": "draft-1",
+ "status": "DRAFT_NOT_APPROVED",
+ "for_taxonomy": {"id": "four_player_doubles_draft", "version": "draft-1"},
+ "note": "Provisional descriptions for annotation review. They are NOT approved definitions and they approve no taxonomy. The project owner decides the final class list (six or seven classes) after reviewing examples, definitions, annotation consistency and coverage.",
+ "labels": {
+  "smash": "An attacking overhead stroke hit forcefully with a downward trajectory.",
+  "clear": "A stroke intended to travel high and deep toward the opponent's backcourt.",
+  "drop": "A stroke intended to travel over the net and fall into the opponent's front court.",
+  "drive": "A fast, relatively flat stroke travelling across the court.",
+  "net_shot": "A controlled stroke played close to the net, intended to remain near the opponent's net area.",
+  "lift": "An upward stroke from the front or lower court area intended to send the shuttle toward the opponent's backcourt.",
+  "serve": "The stroke that initiates a rally."
+ },
+ "general_rules": [
+  "Choose a draft label only when the video evidence supports it. Otherwise set the stroke to UNKNOWN and record why.",
+  "Do not infer a stroke solely from where the shuttle lands. Use the video around the contact and the intended trajectory where it can reasonably be established.",
+  "Record the hitter separately from the stroke. If the hitter cannot be identified, set it to UNKNOWN and record why. Never store a guessed slot as the hitter; name the possible slots as candidates instead.",
+  "When an example sits between two draft labels, do not force one: set the stroke to UNKNOWN with reason BETWEEN_CANDIDATES and name both.",
+  "When the stroke is not one of the draft labels (for example a block or a net kill), set it to UNKNOWN with reason NOT_A_CANDIDATE_LABEL and describe it in the note.",
+  "When a chosen draft label's definition boundary is unclear, keep the label and add reason DEFINITION_UNCLEAR, so the example goes to the owner's taxonomy review.",
+  "UNKNOWN, UNRESOLVED and out-of-scope are statuses, never stroke classes."
+ ],
+ "push_rush": {
+  "status": "UNRESOLVED_PENDING_EXPLICIT_REVIEW",
+  "rule": "Push / rush is not a draft label and is not mapped to drive, net_shot or any other label. Record such a stroke as UNKNOWN with reason POSSIBLE_PUSH_RUSH; you may name the labels it resembles as candidates. The owner reviews these examples."
+ },
+ "overlaps_for_review": [
+  {"between": ["drive", "push/rush"], "question": "Where does a flat mid-court drive end and a push / rush begin?"},
+  {"between": ["net_shot", "push/rush"], "question": "Is a pushed or rushed shot from the forecourt a net shot, or something else?"},
+  {"between": ["drop", "net_shot"], "question": "A drop falls into the front court; a net shot is played close to the net. How is a soft shot played from mid-court, near the service line, recorded?"},
+  {"between": ["clear", "lift"], "question": "Both travel high and deep: does the distinction rest on the hitting position (overhead vs from below) or on the trajectory?"},
+  {"between": ["smash", "drop"], "question": "How are deceptive overhead strokes recorded when the swing looks like a smash and the shuttle travels like a drop?"},
+  {"between": ["serve", "net_shot"], "question": "A low serve resembles a net shot; serve is defined by rally position. Are serve subtypes (high / low / flick) needed?"}
+ ]
+}

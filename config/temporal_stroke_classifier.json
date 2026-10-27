@@ -1,0 +1,104 @@
+{
+  "config_version": "temporal_stroke_classifier_v1",
+  "taxonomy_version": "production_9_class_v1",
+  "classifier_version": "temporal_stroke_classifier/1",
+  "fusion_policy_version": "temporal_rule_fusion/1",
+
+  "order_of_authority": [
+    "perception (existing, unchanged)",
+    "temporal evidence: 31-frame window, 104 features",
+    "TEMPORAL CLASSIFIER - primary",
+    "rule/physics validation - validator, not a competitor",
+    "abstention when uncertain",
+    "final stroke event",
+    "Laya/LLM - optional, for coaching and reasoning only"
+  ],
+  "laya_is_not_required": "Stroke inference completes with Laya absent. Laya is never consulted in this path, and no code here imports it.",
+
+  "architecture": {
+    "source": "src/stroke/model.py, reused unchanged",
+    "arch": "tcn",
+    "arch_choices": ["mlp", "gru", "tcn"],
+    "why_tcn": "dilated temporal convolution over 31 frames gives the whole window a receptive field in a few layers, trains on an RTX 3060 in minutes rather than hours, and has no recurrent state to get wrong at inference. The repository already implements it, so choosing it adds no new architecture to maintain.",
+    "hidden": 128,
+    "dropout": 0.3,
+    "n_classes": 9,
+    "window_frames": 31,
+    "pre_frames": 15,
+    "post_frames": 15,
+    "n_features": 104,
+    "model_size_note": "a 128-hidden TCN over 31x104 is a few hundred thousand parameters. Deliberately small: the dataset it must learn from does not exist yet, and a larger model would overfit whatever first arrives."
+  },
+
+  "modalities": {
+    "available": ["pose", "joint_kinematics", "shuttle", "player", "court"],
+    "empty": ["racket"],
+    "racket_absent_reason": "src/stroke/feature_builder.py records racket_features_present=false: BFMD publishes no racket annotation family, and training on detector output while serving detector output would be a train/inference distribution mismatch. Wrist speed and acceleration stand in.",
+    "columns": {"pose": 51, "joint_kinematics": 16, "shuttle": 11, "player": 12,
+                "court": 14, "racket": 0},
+    "masking": "a masked modality's values become NaN and its presence flags become 0.0. Never 0.0 values - 0.0 is a legitimate court coordinate and a legitimate speed."
+  },
+
+  "fusion": {
+    "min_model_confidence": {"value": 0.55, "unit": "ratio",
+      "note": "below this the model has not committed; the result is UNCERTAIN. NOT a probability threshold - the head is uncalibrated."},
+    "min_feature_quality": {"value": 0.5, "unit": "ratio",
+      "note": "fraction of the 13 decision features that were MEASURED"},
+    "require_rule_support": {"value": false,
+      "note": "when true, a model decision with no rule verdict becomes INSUFFICIENT_EVIDENCE. Left false so the model can stand alone on footage where shuttle tracking fails, with physical_consistency recorded as NOT_ASSESSED. Set true for a stricter deployment."},
+    "contradiction_tolerance": {"value": 0.3, "unit": "ratio",
+      "note": "if the rules prefer another class but still support the model's class at or above this, the outcome is AMBIGUOUS with PARTIAL_SUPPORT rather than a flat contradiction. Both outcomes abstain; the distinction is for error analysis."},
+    "agreement_blend": {"model_weight": 0.6,
+      "note": "when model and rules agree, decision_confidence is 0.6*model + 0.4*rule. The model is weighted higher because it is the primary system; the split is a stated policy, not a fitted value."},
+    "disagreement_is_ambiguous": {"value": true,
+      "note": "a contradiction is never resolved. Choosing between an uncalibrated softmax and an uncalibrated rule score would be arbitrary."}
+  },
+
+  "training": {
+    "status": "BLOCKED_NO_APPROVED_ANNOTATIONS",
+    "blocked_reason": "the dataset contract requires rights_status=VERIFIED and annotation_status=APPROVED. The project holds 0 samples meeting either.",
+    "optimiser": "adam",
+    "learning_rate": 0.001,
+    "batch_size": 32,
+    "max_epochs": 60,
+    "early_stopping_patience": 8,
+    "loss": "focal",
+    "loss_note": "src/stroke/model.py already implements class-weighted FocalLoss for imbalance. gamma=0 reduces it to weighted cross-entropy, so both are one code path.",
+    "focal_gamma": 1.0,
+    "seed": 17,
+    "deterministic": true,
+    "device": "cuda",
+    "vram_budget_mb": 12000,
+    "vram_note": "RTX 3060 12 GB. A 128-hidden TCN over 31x104 at batch 32 is far below this; the perception pipeline's measured peak was 2.1 GB and it dominates."
+  },
+
+  "augmentation": {
+    "allowed": [
+      {"name": "temporal_shift", "max_frames": 2,
+       "note": "shifts the window within the available frames. Never crosses the contact out of the window."},
+      {"name": "controlled_frame_dropout", "max_fraction": 0.1,
+       "note": "drops frames by setting presence flags to 0, which is what a real detection miss looks like. Values become NaN, not 0."},
+      {"name": "feature_noise", "sigma_ratio": 0.01,
+       "note": "small Gaussian noise on normalised coordinates"}
+    ],
+    "forbidden": [
+      {"name": "horizontal_flip",
+       "why": "the court coordinate system is signed about the net and service courts are left/right specific. Flipping without remapping every court feature AND the service-court context would invert the geometry while keeping the label - silently teaching the model a mirrored court."},
+      {"name": "temporal_reversal",
+       "why": "destroys causality. A reversed smash looks like a lift."},
+      {"name": "large_spatial_crop",
+       "why": "court features are normalised to the court; cropping changes what the normalisation means."},
+      {"name": "trajectory_smoothing",
+       "why": "the shuttle's post-contact acceleration is signal, not noise."}
+    ],
+    "status": "DEFINED_NOT_APPLIED",
+    "status_note": "no augmentation has run, because there is nothing to augment."
+  },
+
+  "splitting": {
+    "policy": "MATCH_DISJOINT",
+    "train_matches": 8, "val_matches": 2, "test_matches": 2,
+    "why_not_random": "neighbouring frames of one stroke would straddle the boundary, and two strokes from one match share camera, lighting and players. A random frame split measures memorisation.",
+    "player_independence": "measured per dataset, never assumed. Reported false unless the player graph has at least 3 connected components."
+  }
+}

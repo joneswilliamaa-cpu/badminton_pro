@@ -104,7 +104,8 @@ def movement_timeline(timeline: Dict[str, Any], height: int = 300) -> None:
         st.caption("plotly is unavailable, so the timeline is not rendered.")
         return
     import pandas as pd
-    pos = pd.DataFrame(timeline["samples"])
+    # INVALID positions (a flipped court fit, an off-court projection) are never drawn
+    pos = pd.DataFrame([s for s in timeline["samples"] if s.get("status") != "INVALID"])
     fig = px.scatter(pos, x="x", y="y", color="timestamp", height=height,
                      title="Court position over time — MEASURED",
                      labels={"x": "court x (m)", "y": "court y (m)"})

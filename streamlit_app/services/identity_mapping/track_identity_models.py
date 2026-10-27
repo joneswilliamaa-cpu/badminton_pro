@@ -59,4 +59,8 @@ def display_name(track_id: Optional[str]) -> str:
         return "Unknown track"
     if track.lower().startswith("track_"):
         return "Track " + track.split("_", 1)[1]
+    if len(track) > 1 and track[0] == "P" and track[1:].isdigit():
+        # a PERSISTENT player id from the identity layer (a set of tracklets), not a track
+        # and not a name
+        return f"Persistent player {track}"
     return f"Track {track}"

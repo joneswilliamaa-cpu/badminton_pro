@@ -1,0 +1,94 @@
+# Production stroke training configuration — 9-class taxonomy
+#
+# STATUS: WRITTEN, NEVER EXECUTED.
+#
+# The release gate stopped before training at its hard requirement: high_serve and
+# low_serve have zero instances in every corpus in this repository. Training on this
+# config today would produce a 7-class model wearing a 9-class label, which is the exact
+# failure the gate exists to prevent.
+#
+# It is committed anyway, for two reasons. It records what a compliant run would have to
+# do, and it fixes the settings now — while nobody is under pressure to make a number
+# look better — rather than later.
+
+taxonomy:
+  config: config/stroke_taxonomy.production.json
+  version: stroke-9-class-v1
+  class_count: 9
+
+model:
+  # Matches the existing temporal architecture, because the feature domain is the one the
+  # live pipeline produces. Changing the architecture AND the taxonomy in one step would
+  # make a regression impossible to attribute.
+  architecture: tcn
+  hidden: 128
+  dropout: 0.3
+  window_mode: offline          # reads frames after the contact
+  window_frames: 31             # pre 15 / contact / post 15
+  features_per_frame: 104
+  feature_schema: stroke_temporal_features/1
+  input_format: "float32 [batch, 31, 104]"
+  normalisation: per-feature standardisation, fitted on TRAIN ONLY, stored in buffers
+
+data:
+  split_manifest: data/stroke_production/manifests/split_assignment.json
+  split_unit: MATCH
+  split_rule: >
+    Every frame of a match lands in exactly one split. Frame-level random splitting is
+    forbidden: frames from one match are near-duplicates, so a random split measures
+    memorisation of a match rather than recognition of a stroke.
+  balancing:
+    # Section 8: establish the raw distribution first. Nothing is balanced by default.
+    oversampling: false
+    weighted_loss: false
+    augmentation: false
+    never_balance: [validation, test]
+
+training:
+  epochs: 60
+  batch_size: 32
+  effective_batch_size: 32
+  gradient_accumulation: 1
+  optimizer: adamw
+  learning_rate: 0.0003
+  scheduler: cosine
+  weight_decay: 0.01
+  early_stopping:
+    monitor: val_macro_f1
+    patience: 10
+    mode: max
+  checkpoint_policy:
+    select_on: val_macro_f1
+    # Section 12. The test split is opened exactly once, after training is frozen.
+    never_select_on_test: true
+  precision: float32
+  device: cuda
+  num_workers: 4
+
+reproducibility:
+  random_seed: 20260922
+  deterministic_algorithms: true
+  cudnn_benchmark: false
+  note: >
+    torch.use_deterministic_algorithms(True) and cudnn.benchmark=False are set because the
+    production audit found perception determinism NOT ESTABLISHED. A new model release
+    should not inherit that gap.
+
+environment_to_record_at_run_time:
+  - python_version
+  - torch_version
+  - cuda_version
+  - gpu_name
+  - git_commit
+  - dataset_hash          # from reports/stroke_dataset_audit.json
+  - taxonomy_hash         # sha256 of config/stroke_taxonomy.production.json
+  - training_config_hash  # sha256 of this file
+
+outputs:
+  candidate_dir: artifacts/stroke_9class_candidate/
+  must_not_overwrite: outputs/stroke_models/BFMD_offline_tcn.pt
+  overwrite_rule: >
+    The legacy checkpoint is replaced only after the candidate passes taxonomy validation,
+    test evaluation, unseen-match evaluation and hash validation. Until then it stays where
+    it is, because rejecting it for the 9-class contract is not the same as having
+    something better to serve.

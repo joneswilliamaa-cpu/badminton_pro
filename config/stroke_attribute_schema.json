@@ -1,0 +1,494 @@
+{
+  "schema_version": "stroke_attribute_schema/1",
+  "taxonomy_version": "production_9_class_v1",
+  "purpose": "The canonical three-layer event representation for Phase 4, and the single place every source label is normalised. The builder reads this file; no mapping is hard-coded in Python, so the table below IS the mapping and can be audited as a document.",
+  "three_layers": {
+    "event": "WHAT HAPPENED. A contact, a serve, a bounce, a net contact, a rally boundary. Every canonical record has exactly one event_type.",
+    "stroke": "WHICH OF THE NINE. Only for CONTACT and SERVE events, and only when the source label maps defensibly or a serve subtype is evidenced. Otherwise null, with classification_status saying why.",
+    "attributes": "HOW IT WAS PLAYED. Forehand/backhand, defence, court position, direction, landing zone. Never a class. A source label that is 'a lift, played defensively' becomes stroke=lift plus attack_defence_state=DEFENCE, rather than a tenth class."
+  },
+  "event_types": [
+    "CONTACT",
+    "SERVE",
+    "BOUNCE",
+    "NET_CONTACT",
+    "RALLY_START",
+    "RALLY_END",
+    "PLAYER_ACTION",
+    "PLAYER_STATE"
+  ],
+  "stroke_classes": [
+    "smash",
+    "drop",
+    "clear",
+    "drive",
+    "lift",
+    "net_shot",
+    "high_serve",
+    "flick_serve",
+    "low_serve"
+  ],
+  "stroke_display": {
+    "smash": "Smash",
+    "drop": "Drop",
+    "clear": "Clear",
+    "drive": "Drive",
+    "lift": "Lift",
+    "net_shot": "Net Shot",
+    "high_serve": "High Serve",
+    "flick_serve": "Flick Serve",
+    "low_serve": "Low Serve"
+  },
+  "never_a_production_class": [
+    "block",
+    "push",
+    "net_kill",
+    "press",
+    "lob",
+    "serve",
+    "generic_serve",
+    "hit",
+    "net_hit",
+    "forehand",
+    "backhand",
+    "react",
+    "inaction",
+    "kill",
+    "unknown",
+    "unlabeled",
+    "ambiguous",
+    "review_required"
+  ],
+  "classification_status_values": {
+    "CLASSIFIED": "stroke_class is one of the nine and the mapping is recorded below as defensible",
+    "REVIEW_REQUIRED": "the source label exists but has no defensible mapping (Block, Push, Net Kill, Press, a kill, a long serve whose subtype is unevidenced). stroke_class is null and source_label is kept",
+    "MANUAL_REQUIRED": "a generic serve. The subtype must be decided by a person from the video",
+    "INSUFFICIENT_EVIDENCE": "the source itself says it does not know (e.g. ShuttleSet's 'unknown stroke')",
+    "NOT_A_STROKE": "an event that is not a stroke - BOUNCE, NET_CONTACT, rally boundaries. stroke_class is always null"
+  },
+  "label_normalisation": {
+    "_how_to_read": "source_label -> event_type, stroke_class, classification_status, attributes. A mapping appears here ONLY where it is semantically defensible; `why` records the argument. Everything else is REVIEW_REQUIRED with the label preserved.",
+    "ShuttleSet": {
+      "殺球": {
+        "en": "smash",
+        "event": "CONTACT",
+        "stroke": "smash",
+        "status": "CLASSIFIED",
+        "why": "identical concept"
+      },
+      "挑球": {
+        "en": "lift",
+        "event": "CONTACT",
+        "stroke": "lift",
+        "status": "CLASSIFIED",
+        "why": "identical concept"
+      },
+      "防守回挑": {
+        "en": "defensive lift",
+        "event": "CONTACT",
+        "stroke": "lift",
+        "status": "CLASSIFIED",
+        "attributes": {
+          "attack_defence_state": "DEFENCE"
+        },
+        "why": "it is a lift - underarm, high and deep - played in defence. The defence is an attribute; the stroke is a lift"
+      },
+      "長球": {
+        "en": "clear",
+        "event": "CONTACT",
+        "stroke": "clear",
+        "status": "CLASSIFIED",
+        "why": "identical concept"
+      },
+      "平球": {
+        "en": "drive",
+        "event": "CONTACT",
+        "stroke": "drive",
+        "status": "CLASSIFIED",
+        "why": "identical concept"
+      },
+      "小平球": {
+        "en": "short drive",
+        "event": "CONTACT",
+        "stroke": "drive",
+        "status": "CLASSIFIED",
+        "attributes": {
+          "court_position": "FRONT_OR_MID"
+        },
+        "why": "a flat, fast stroke played short. Flat and fast is the definition of a drive; the length is an attribute"
+      },
+      "後場抽平球": {
+        "en": "rear-court drive",
+        "event": "CONTACT",
+        "stroke": "drive",
+        "status": "CLASSIFIED",
+        "attributes": {
+          "court_position": "REAR"
+        },
+        "why": "a drive played from the rear court"
+      },
+      "防守回抽": {
+        "en": "defensive drive",
+        "event": "CONTACT",
+        "stroke": "drive",
+        "status": "CLASSIFIED",
+        "attributes": {
+          "attack_defence_state": "DEFENCE"
+        },
+        "why": "a flat drive returned in defence"
+      },
+      "切球": {
+        "en": "drop (slice)",
+        "event": "CONTACT",
+        "stroke": "drop",
+        "status": "CLASSIFIED",
+        "why": "ShuttleSet's slice is the drop: an overhead stroke played to fall short"
+      },
+      "過度切球": {
+        "en": "transitional drop",
+        "event": "CONTACT",
+        "stroke": "drop",
+        "status": "CLASSIFIED",
+        "attributes": {
+          "rally_phase": "TRANSITION"
+        },
+        "why": "a drop used as a transition shot. The intent is an attribute; the stroke is a drop"
+      },
+      "放小球": {
+        "en": "net shot",
+        "event": "CONTACT",
+        "stroke": "net_shot",
+        "status": "CLASSIFIED",
+        "why": "identical concept"
+      },
+      "勾球": {
+        "en": "cross-court net shot",
+        "event": "CONTACT",
+        "stroke": "net_shot",
+        "status": "CLASSIFIED",
+        "attributes": {
+          "shuttle_direction": "CROSS_COURT"
+        },
+        "why": "a net shot hooked across the court. Direction is an attribute"
+      },
+      "擋小球": {
+        "en": "block",
+        "event": "CONTACT",
+        "stroke": null,
+        "status": "REVIEW_REQUIRED",
+        "why": "Block is not a production class. Mapping it to net_shot or drive is exactly the unsafe mapping the brief forbids"
+      },
+      "推球": {
+        "en": "push",
+        "event": "CONTACT",
+        "stroke": null,
+        "status": "REVIEW_REQUIRED",
+        "why": "Push is not a production class; Push -> Drive is forbidden"
+      },
+      "撲球": {
+        "en": "rush / net kill",
+        "event": "CONTACT",
+        "stroke": null,
+        "status": "REVIEW_REQUIRED",
+        "why": "Net Kill is not a production class; Net Kill -> Smash is forbidden"
+      },
+      "點扣": {
+        "en": "tap / stick kill",
+        "event": "CONTACT",
+        "stroke": null,
+        "status": "REVIEW_REQUIRED",
+        "why": "a short, sharp downward kill. The brief forbids Kill -> Smash, and this is a kill rather than a full smash, so it is not mapped"
+      },
+      "發短球": {
+        "en": "short serve",
+        "event": "SERVE",
+        "stroke": "low_serve",
+        "status": "EVIDENCE_REQUIRED",
+        "evidence_rule": "LOW_SERVE_BY_LANDING_HEIGHT",
+        "why": "a short serve is a low serve by definition, but the brief requires evidence rather than a label. Accepted only when landing_height says the receiver met the shuttle below the net; otherwise REVIEW_REQUIRED"
+      },
+      "發長球": {
+        "en": "long serve",
+        "event": "SERVE",
+        "stroke": null,
+        "status": "REVIEW_REQUIRED",
+        "why": "a long serve is EITHER a high serve OR a flick serve, and nothing in the annotation separates them: both arrive above the net (landing_height=1 on 97%) and both land deep. The subtype needs the shuttle trajectory, which no source annotates"
+      },
+      "未知球種": {
+        "en": "unknown stroke",
+        "event": "CONTACT",
+        "stroke": null,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "why": "the source itself records that the stroke was not identified"
+      }
+    },
+    "S2": {
+      "_note": "S2 uses the ShuttleSet vocabulary with two differences, listed here; every other label falls through to the ShuttleSet table.",
+      "網前小球": {
+        "en": "net-front small ball",
+        "event": "CONTACT",
+        "stroke": "net_shot",
+        "status": "CLASSIFIED",
+        "why": "S2's name for the net shot"
+      },
+      "推撲球": {
+        "en": "push / rush (merged)",
+        "event": "CONTACT",
+        "stroke": null,
+        "status": "REVIEW_REQUIRED",
+        "why": "S2 merges Push and Net Kill into one label. Neither is a production class, and the merge could not be undone even if one were"
+      }
+    },
+    "BFMD": {
+      "smash": {
+        "event": "CONTACT",
+        "stroke": "smash",
+        "status": "CLASSIFIED",
+        "why": "identical concept"
+      },
+      "drop": {
+        "event": "CONTACT",
+        "stroke": "drop",
+        "status": "CLASSIFIED",
+        "why": "identical concept"
+      },
+      "clear": {
+        "event": "CONTACT",
+        "stroke": "clear",
+        "status": "CLASSIFIED",
+        "why": "identical concept"
+      },
+      "drive": {
+        "event": "CONTACT",
+        "stroke": "drive",
+        "status": "CLASSIFIED",
+        "why": "identical concept"
+      },
+      "lift": {
+        "event": "CONTACT",
+        "stroke": "lift",
+        "status": "CLASSIFIED",
+        "why": "identical concept"
+      },
+      "net_shot": {
+        "event": "CONTACT",
+        "stroke": "net_shot",
+        "status": "CLASSIFIED",
+        "why": "identical concept"
+      },
+      "flick_serve": {
+        "event": "SERVE",
+        "stroke": "flick_serve",
+        "status": "CLASSIFIED",
+        "why": "BFMD annotates the subtype directly. The only source of Flick Serve labels in the project"
+      },
+      "serve": {
+        "event": "SERVE",
+        "stroke": null,
+        "status": "MANUAL_REQUIRED",
+        "why": "a generic serve. The brief forbids choosing a subtype without evidence"
+      },
+      "block": {
+        "event": "CONTACT",
+        "stroke": null,
+        "status": "REVIEW_REQUIRED",
+        "why": "Block is not a production class"
+      },
+      "push": {
+        "event": "CONTACT",
+        "stroke": null,
+        "status": "REVIEW_REQUIRED",
+        "why": "Push is not a production class"
+      },
+      "press": {
+        "event": "CONTACT",
+        "stroke": null,
+        "status": "REVIEW_REQUIRED",
+        "why": "Press is not a production class"
+      },
+      "net_kill": {
+        "event": "CONTACT",
+        "stroke": null,
+        "status": "REVIEW_REQUIRED",
+        "why": "Net Kill is not a production class"
+      }
+    },
+    "BFMD_timeline": {
+      "_note": "BFMD's Label Studio timelines carry the EVENT layer. `replay`, `hawk_eye_challenge`, `court_cleaning` and the point-interval markers are broadcast or match-management segments, not player events, and produce no canonical record.",
+      "hit": {
+        "event": "CONTACT",
+        "stroke": null,
+        "status": "NOT_A_STROKE",
+        "why": "a contact marker. The stroke type, where BFMD has one, arrives through the stroke annotations for the same contact"
+      },
+      "bounce": {
+        "event": "BOUNCE",
+        "stroke": null,
+        "status": "NOT_A_STROKE",
+        "why": "the shuttle landing"
+      },
+      "net_hit": {
+        "event": "NET_CONTACT",
+        "stroke": null,
+        "status": "NOT_A_STROKE",
+        "why": "the shuttle striking the net"
+      },
+      "Rally": {
+        "event": "RALLY",
+        "stroke": null,
+        "status": "NOT_A_STROKE",
+        "why": "a rally span; emits a RALLY_START at its first frame and a RALLY_END at its last"
+      }
+    },
+    "BadmintonDB": {
+      "_note": "BadmintonDB encodes hand as a '-Bh' suffix. The builder strips it into the hand attribute BEFORE lookup, so 'Net-Shot-Bh' is looked up as 'Net-Shot' with hand=BACKHAND. the '-Bh' suffix is BadmintonDB's backhand marker; it becomes hand=BACKHAND, never part of the class",
+      "Smash": {
+        "event": "CONTACT",
+        "stroke": "smash",
+        "status": "CLASSIFIED",
+        "why": "identical concept"
+      },
+      "Clear": {
+        "event": "CONTACT",
+        "stroke": "clear",
+        "status": "CLASSIFIED",
+        "why": "identical concept"
+      },
+      "Drive": {
+        "event": "CONTACT",
+        "stroke": "drive",
+        "status": "CLASSIFIED",
+        "why": "identical concept"
+      },
+      "Dropshot": {
+        "event": "CONTACT",
+        "stroke": "drop",
+        "status": "CLASSIFIED",
+        "why": "identical concept"
+      },
+      "Net-Shot": {
+        "event": "CONTACT",
+        "stroke": "net_shot",
+        "status": "CLASSIFIED",
+        "why": "identical concept"
+      },
+      "Net-Lift": {
+        "event": "CONTACT",
+        "stroke": "lift",
+        "status": "CLASSIFIED",
+        "attributes": {
+          "court_position": "FRONT"
+        },
+        "why": "a lift played from the net. Underarm, high and deep is a lift; where it was played from is an attribute"
+      },
+      "Flick-Serve": {
+        "event": "SERVE",
+        "stroke": "flick_serve",
+        "status": "CLASSIFIED",
+        "why": "BadmintonDB annotates the subtype directly - the project's second Flick Serve source"
+      },
+      "Serve": {
+        "event": "SERVE",
+        "stroke": null,
+        "status": "MANUAL_REQUIRED",
+        "why": "a generic serve; the subtype must come from evidence"
+      },
+      "Block": {
+        "event": "CONTACT",
+        "stroke": null,
+        "status": "REVIEW_REQUIRED",
+        "why": "Block is not a production class"
+      },
+      "Net-Kill": {
+        "event": "CONTACT",
+        "stroke": null,
+        "status": "REVIEW_REQUIRED",
+        "why": "Net Kill is not a production class; Net Kill -> Smash is forbidden"
+      },
+      "FAULT": {
+        "event": "CONTACT",
+        "stroke": null,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "why": "the source records that the stroke was a fault, not what stroke it was"
+      },
+      "None": {
+        "event": "CONTACT",
+        "stroke": null,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "why": "the source left the stroke type empty"
+      }
+    }
+  },
+  "serve_evidence_rules": {
+    "LOW_SERVE_BY_LANDING_HEIGHT": {
+      "applies_to": "ShuttleSet / ShuttleSet22 '發短球' via landing_height; S2 '發短球' via return_height",
+      "field": "landing_height",
+      "documented_meaning": "ShuttleSet README: 'if the shuttle destinations is hit above (1) or below (0) the net'",
+      "observed_encoding": "the data carries 1 and 2, never 0. 1 = above the net; 2 = below. The README and the data disagree on the encoding of 'below'; the meaning of 1 is consistent across both",
+      "accept_when": "landing_height is 2 (below the net): the receiver met the shuttle low, which is what a low serve produces",
+      "otherwise": "REVIEW_REQUIRED - a 'short serve' the receiver met ABOVE the net contradicts itself, and 104 of 3,054 do",
+      "measured": {
+        "short_serve_below_net": 2930,
+        "short_serve_above_net": 104,
+        "long_serve_above_net": 998,
+        "long_serve_below_net": 2
+      },
+      "s2_field": {
+        "field": "return_height",
+        "documented_meaning": "S2 README: 'returning/landing height (1: over net, 2: below net)'",
+        "why_it_counts": "the same measurement under another name. S2 documents the 1/2 encoding that ShuttleSet's DATA uses, which independently corroborates reading ShuttleSet's 2 as 'below' against ShuttleSet's own README (which says 0).",
+        "measured": {
+          "short_serve_below_net": 143,
+          "short_serve_above_net": 30,
+          "long_serve_above_net": 28,
+          "long_serve_below_net": 6
+        },
+        "doubles_caveat": "noisier than singles (83% vs 96% below-net) because doubles receivers routinely attack a serve above the net. That is exactly why 'met above the net' yields REVIEW rather than a rejection: a low serve attacked early is still a low serve, but the annotation alone cannot show it."
+      },
+      "missing_field": "ShuttleSet main has 439 short serves with an EMPTY landing_height. They are REVIEW_REQUIRED: no evidence, no class."
+    },
+    "HIGH_VS_FLICK": {
+      "status": "UNRESOLVABLE_FROM_ANY_ANNOTATION",
+      "why": "high and flick serves both travel long and both arrive above the net. The separator is trajectory shape - a high serve climbs steeply, a flick is flatter and faster - and no source annotates the trajectory. The downloaded videos make it MEASURABLE (shuttle tracking over the 31-frame window), which is a Phase 5 measurement, not a label that exists today"
+    }
+  },
+  "attribute_evidence_states": {
+    "MEASURED": "the value was measured, or a source annotation of it was independently verified against the video",
+    "MISSING": "the dataset has this field but this row leaves it empty",
+    "UNAVAILABLE": "the dataset does not provide this field at all",
+    "AMBIGUOUS": "the evidence was weighed and did not settle",
+    "NOT_VALIDATED": "a source annotation exists but has not been checked against the video"
+  },
+  "principle": "MISSING EVIDENCE IS MASKED, NOT IMPUTED. A value is never filled in because a neighbouring row, a class prior or a typical value suggests it.",
+  "attributes": [
+    "hand",
+    "around_head",
+    "contact_height",
+    "contact_position",
+    "player_position",
+    "opponent_position",
+    "shuttle_speed",
+    "shuttle_direction",
+    "landing_zone",
+    "landing_height",
+    "court_position",
+    "rally_phase",
+    "attack_defence_state",
+    "serve_court",
+    "court_geometry",
+    "pose",
+    "racket"
+  ],
+  "hand_restriction": "FOREHAND/BACKHAND is carried as an attribute, never a class. src/components/shot_features.py lists handedness and stroke_side under RESTRICTED_FEATURES (NOT_RELIABLE_LEFT_RIGHT) for MEASURED features. A human annotation of backhand is a different thing from a measured one, so it is carried - but as NOT_VALIDATED, and it must not be fed to the classifier until that restriction is lifted.",
+  "window": {
+    "frames": 31,
+    "pre": 15,
+    "post": 15,
+    "rule": "window_end - window_start + 1 == 31, contact_frame - window_start == 15, window_start >= 0, window_end < video frame_count. Never padded, never extrapolated."
+  },
+  "event_identity": {
+    "canonical": "video_sha256 + contact_frame + normalized_player_id",
+    "without_a_video": "IDENTITY_UNVERIFIED - the record is keyed provisionally on its partition key, and is flagged",
+    "duplicates_keep_provenance": "a duplicate event is merged, not deleted: its sources are kept in provenance.sources"
+  }
+}

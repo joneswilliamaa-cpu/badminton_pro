@@ -127,34 +127,71 @@ def _finite(v) -> bool:
 
 # ============================================================ 1. label audit
 def scan_for_rally_labels(root: str,
-                          extensions: Sequence[str] = (".json", ".csv", ".txt", ".yaml",
-                                                       ".yml", ".srt", ".vtt")) -> dict:
+                          extensions: Sequence[str] = (".json", ".jsonl", ".csv", ".txt",
+                                                       ".yaml", ".yml", ".srt",
+                                                       ".vtt")) -> dict:
     """
     Find every file carrying a rally/point/scoreboard annotation KEY.
 
     Searches for KEYS, not prose. "rally" appears in dozens of comments in this repository
     describing why events inside one rally are correlated; none of those is a label. A
     substring scan would return every one of them and bury a real corpus if one existed.
+
+    `.jsonl` WAS MISSING FROM THIS LIST, AND THAT WAS THE BUG.
+        The entire unified annotation corpus is JSON Lines. With the old list this function
+        returned 12 candidates; with `.jsonl` it returns over a thousand, among them
+        `badminton_dataset/unified/annotations/rallies/rally_annotations.jsonl` - 6,209
+        rally intervals, 1,265 of them with source-provided frame boundaries. Every
+        downstream refusal that said "no rally ground truth exists anywhere in this
+        repository" inherited that miss. The gate was working; its input was wrong.
+
+    CSV COLUMN HEADERS ARE NOW MATCHED TOO.
+        The quoted-key regex cannot see `Score,UpCourt,DownCourt,Start,End,Comment`, which
+        is how S2 publishes real rally boundaries in `RallySeg.csv`. A tabular corpus is
+        still a corpus, so a header row is checked separately - and only on the FIRST line,
+        so a data row that happens to contain the word `rally` is not counted as a schema.
+
+    WHAT DID NOT CHANGE
+        Nothing about whether a found label may be USED. `label_usability`,
+        `build_split_or_refuse`, `FrozenAccessLedger` and `promotion_decision` are
+        untouched, so the AUTHORITY blocker and the undeclared matching tolerance still
+        refuse promotion exactly as before. This function's job is detection, and it was
+        under-detecting.
     """
     hits: List[dict] = []
     excluded: List[str] = []
-    skip = {".git", ".venv", ".venv313", "node_modules", "__pycache__", "runs"}
+    skip = {".git", ".venv", ".venv313", ".venv-gui", ".venv-bench", "node_modules",
+            "__pycache__", "runs"}
     import re
     pattern = re.compile(
         r'"(' + "|".join(re.escape(k) for k in RALLY_LABEL_KEYS) + r')"', re.I)
+    # Tabular equivalents of the same vocabulary. Matched against a CSV HEADER ROW only.
+    csv_columns = {"rally", "rally_id", "rally_index", "rally_number", "start", "end",
+                   "start_frame", "end_frame", "score", "getpoint_player", "win_reason",
+                   "lose_reason"}
     # THIS AUDIT'S OWN OUTPUT DIRECTORY. The scan artefact records the keys it searched
     # for, so a second run finds its own search list and reports it as a corpus. Observed,
     # not hypothesised - and the tenth time this shape of self-reference has appeared in
     # this project. `outputs/` as a whole is NOT skipped: a real rally annotation could
     # legitimately be written there, and excluding it wholesale would hide one.
-    own_output = os.path.join("outputs", "rally_segmentation") + os.sep
-    # The match analytics audit directory, for the same reason: its evidence audit records
-    # forged match-fact keys as PROBES that the schema must refuse, so scanning it would
-    # find the refusals and call them labels.
-    other_output = os.path.join("outputs", "match_analytics") + os.sep
-    # the experimental stack's run artefacts, for the same reason: they record the rally
-    # candidates a run produced, which are predictions and not labels
-    stack_output = os.path.join("outputs", "experimental_full_stack") + os.sep
+    # A PIPELINE RUN'S OWN OUTPUT. Widening the extension list to `.jsonl` made the
+    # analysis upload artefacts visible, and those carry the rally CANDIDATE ids a run
+    # produced. Treating a system's own predictions as ground truth is the most circular
+    # failure available, so these are excluded by directory - the twelfth occurrence of
+    # this shape in the project, and the first caused by fixing a different bug.
+    #
+    # Every directory below holds what a RUN produced - rally candidate ids, per-rally
+    # analysis files, diagnostic tables. Counting them would report the system's own output
+    # as ground truth, which is the most circular failure available and the reason
+    # `outputs/rally_segmentation` was already excluded before `.jsonl` was added.
+    # `outputs/` as a whole is still NOT skipped: a real annotation could legitimately be
+    # written there, and excluding it wholesale would hide one.
+    prediction_dirs = tuple(
+        os.path.join("outputs", d) + os.sep for d in (
+            "rally_segmentation", "match_analytics", "experimental_full_stack",
+            "analysis", "stroke_inference", "bfmd_analysis", "production_full_stack",
+            "racket_shuttle_validation", "shuttle_improvement", "integration",
+            "stroke_windows", "stroke_models", "stroke_eval", "rally"))
     for dirpath, dirnames, filenames in os.walk(root):
         dirnames[:] = [d for d in dirnames if d not in skip]
         for fn in sorted(filenames):
@@ -163,8 +200,7 @@ def scan_for_rally_labels(root: str,
             full = os.path.join(dirpath, fn)
             rel = os.path.relpath(full, root)
             norm = rel.replace("/", os.sep)
-            if norm.startswith(own_output) or norm.startswith(other_output) \
-                    or norm.startswith(stack_output) \
+            if any(norm.startswith(p) for p in prediction_dirs) \
                     or any(norm.endswith(p) for p in SELF_REFERENCE_PATHS):
                 excluded.append(rel)
                 continue
@@ -174,11 +210,25 @@ def scan_for_rally_labels(root: str,
             except OSError:
                 continue
             found = sorted({m.group(1).lower() for m in pattern.finditer(text)})
-            if found:
+            # A tabular corpus declares its schema in the header row, not in quoted keys.
+            # Only the first line is considered, so a data row containing the word `rally`
+            # cannot be mistaken for a column declaration.
+            csv_found: List[str] = []
+            if os.path.splitext(fn)[1].lower() == ".csv" and text:
+                header = text.split("\n", 1)[0].lstrip("\ufeff")
+                cols = {c.strip().strip('"').lower() for c in header.split(",")}
+                csv_found = sorted(cols & csv_columns)
+            if found or csv_found:
                 hits.append({"path": rel, "keys": found,
+                             "csv_columns": csv_found,
+                             "match_kind": ("json_key" if found and not csv_found
+                                            else "csv_column" if csv_found and not found
+                                            else "json_key+csv_column"),
                              "bytes": os.path.getsize(full)})
     return {"audit_version": AUDIT_VERSION, "root": os.path.abspath(root),
             "searched_keys": list(RALLY_LABEL_KEYS),
+            "searched_csv_columns": sorted(csv_columns),
+            "searched_extensions": list(extensions),
             "candidates": sorted(hits, key=lambda h: h["path"]),
             "candidate_count": len(hits),
             "excluded_self_reference": sorted(excluded),
@@ -186,7 +236,13 @@ def scan_for_rally_labels(root: str,
                 "KEYS are searched, not prose. The word 'rally' appears throughout this "
                 "repository in comments explaining why frames within one rally are "
                 "correlated; none of those is an annotation, and a substring scan would "
-                "bury a real corpus under them."}
+                "bury a real corpus under them. CSV header COLUMNS are matched separately, "
+                "because a tabular corpus declares its schema in a header row rather than "
+                "in quoted keys.",
+            "jsonl_note":
+                ".jsonl is in the extension list. It was absent, which is why every "
+                "earlier scan reported 12 candidates and missed the 6,209-interval "
+                "rally corpus stored as JSON Lines."}
 
 
 # ============================================ 1b. whose rally annotation is it?
@@ -222,6 +278,138 @@ DECLARED_EXTERNAL_CORPORA = (
                              "video by duration: 0 exact and 0 possible matches, and the "
                              "longest local video is shorter than the shortest BFMD "
                              "match."),
+        "approved_as_project_ground_truth": False,
+    },
+    # ---- DECLARED WHEN `.jsonl` WAS ADDED TO THE SCAN.
+    #
+    # Widening the extension list made three corpora visible that were always on disk. They
+    # are declared here rather than hidden in SELF_REFERENCE_PATHS, so the scan still counts
+    # every one of them and this list says whose footage each annotates. None annotates the
+    # project's own clips, which is the fact the promotion gate rests on.
+    {
+        "corpus": "ShuttleSet22",
+        "root": os.path.join("badminton_dataset", "raw", "shuttleset"),
+        "annotates": "58 BWF matches published as stroke tables by the corpus authors",
+        "overlaps_project_footage": False,
+        "overlap_evidence": ("the corpus ships NO video at all - it is 52,356 stroke rows "
+                             "over 58 matches - so it cannot annotate any footage this "
+                             "project has analysed."),
+        "approved_as_project_ground_truth": False,
+    },
+    {
+        "corpus": "ShuttleSet22_fetched",
+        "root": os.path.join("data", "shuttleset22"),
+        "annotates": "the same 58 published matches, fetched by scripts/fetch_shuttleset.py",
+        "overlaps_project_footage": False,
+        "overlap_evidence": "same corpus as ShuttleSet22; no video ships with it.",
+        "approved_as_project_ground_truth": False,
+    },
+    {
+        "corpus": "S2_doubles",
+        "root": os.path.join("badminton_dataset", "raw", "s2_doubles"),
+        "annotates": "3 doubles matches published by the corpus authors",
+        "overlaps_project_footage": False,
+        "overlap_evidence": ("the corpus ships NO video - 1,907 stroke rows and per-rally "
+                             "TrackNet tables over 3 matches - so it cannot annotate any "
+                             "footage this project has analysed."),
+        "approved_as_project_ground_truth": False,
+    },
+    # ---- PROJECT-GENERATED DERIVATIONS OVER AN EXTERNAL CORPUS.
+    #
+    # These were written by this project, so the temptation is to call them project ground
+    # truth. They are not: each row names an EXTERNAL corpus row, and the claim was verified
+    # row by row rather than assumed. They carry a `rally_id` because they copied one, and a
+    # copied id is not an annotation of this project's footage.
+    #
+    # Declared as files rather than directories because they sit at the repository root. The
+    # prefix match in `classify_rally_candidates` handles a filename as readily as a
+    # directory, and listing them individually keeps each one's evidence attached to it.
+    {
+        "corpus": "ShuttleSet_review_queues",
+        "root": "DEFENCE_CANDIDATES.jsonl",
+        "annotates": "ShuttleSet / ShuttleSet22 stroke rows awaiting domain review",
+        "overlaps_project_footage": False,
+        "overlap_evidence": ("verified row by row: all 1,678 data rows carry "
+                             "source_dataset in {ShuttleSet, ShuttleSet22} and none names "
+                             "a project video."),
+        "approved_as_project_ground_truth": False,
+    },
+    {
+        "corpus": "ShuttleSet_review_queues",
+        "root": "EXTERNAL_DATA_MANIFEST.jsonl",
+        "annotates": "ShuttleSet / ShuttleSet22 stroke rows awaiting domain review",
+        "overlaps_project_footage": False,
+        "overlap_evidence": ("verified row by row: all 23,610 data rows carry "
+                             "source_dataset in {ShuttleSet, ShuttleSet22}."),
+        "approved_as_project_ground_truth": False,
+    },
+    {
+        "corpus": "ShuttleSet_review_queues",
+        "root": "NEEDS_REVIEW.jsonl",
+        "annotates": "ShuttleSet / ShuttleSet22 stroke rows awaiting domain review",
+        "overlaps_project_footage": False,
+        "overlap_evidence": ("verified row by row: all 15,851 data rows carry "
+                             "source_dataset in {ShuttleSet, ShuttleSet22}."),
+        "approved_as_project_ground_truth": False,
+    },
+    {
+        "corpus": "ShuttleSet_review_queues",
+        "root": "RELATED_DEFENCE_REVIEW.jsonl",
+        "annotates": "ShuttleSet / ShuttleSet22 stroke rows awaiting domain review",
+        "overlaps_project_footage": False,
+        "overlap_evidence": ("verified row by row: all 15,851 data rows carry "
+                             "source_dataset in {ShuttleSet, ShuttleSet22}."),
+        "approved_as_project_ground_truth": False,
+    },
+    {
+        "corpus": "ShuttleSet_review_queues",
+        "root": "SERVE_CANDIDATES.jsonl",
+        "annotates": "ShuttleSet / ShuttleSet22 stroke rows awaiting domain review",
+        "overlaps_project_footage": False,
+        "overlap_evidence": ("verified row by row: all 6,081 data rows carry "
+                             "source_dataset in {ShuttleSet, ShuttleSet22}."),
+        "approved_as_project_ground_truth": False,
+    },
+    {
+        "corpus": "ShuttleSet_review_queues",
+        "root": "SERVE_DEFENCE_REVIEW_QUEUE.jsonl",
+        "annotates": "ShuttleSet / ShuttleSet22 stroke rows awaiting domain review",
+        "overlaps_project_footage": False,
+        "overlap_evidence": ("verified row by row: all 23,610 data rows carry "
+                             "source_dataset in {ShuttleSet, ShuttleSet22}."),
+        "approved_as_project_ground_truth": False,
+    },
+    {
+        "corpus": "BFMD_pipeline_diagnostics",
+        "root": "CONTACT_DETECTOR_DIAGNOSTIC_SET.csv",
+        "annotates": ("contact-detector diagnostics over BFMD footage. Its rally_id column "
+                      "is a DERIVED id embedding the frame range, and its label columns are "
+                      "named bfmd_source_label_UNAPPROVED."),
+        "overlaps_project_footage": False,
+        "overlap_evidence": ("verified row by row: all 79 rows name one of the 12 BFMD "
+                             "videos and none names a project clip."),
+        "approved_as_project_ground_truth": False,
+    },
+    {
+        "corpus": "BFMD_pipeline_diagnostics",
+        "root": "COURT_VALIDITY_INVARIANT_FAILURES.csv",
+        "annotates": "court-validity failures recorded while processing BFMD footage",
+        "overlaps_project_footage": False,
+        "overlap_evidence": ("verified row by row: all 12 rows name one of the 12 BFMD "
+                             "videos."),
+        "approved_as_project_ground_truth": False,
+    },
+    {
+        "corpus": "unified_conversion_of_the_three_external_corpora",
+        "root": os.path.join("badminton_dataset", "unified", "annotations"),
+        "annotates": ("a re-serialisation of BFMD + ShuttleSet22 + S2. Every row carries a "
+                      "`dataset` field naming which of the three it came from, and a "
+                      "`source` field naming the file inside that corpus."),
+        "overlaps_project_footage": False,
+        "overlap_evidence": ("measured: the `dataset` field takes exactly three values - "
+                             "BFMD, ShuttleSet22, S2 - and no row names a project clip. "
+                             "Converting an external annotation does not make it an "
+                             "annotation of this project's footage."),
         "approved_as_project_ground_truth": False,
     },
 )

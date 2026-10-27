@@ -278,7 +278,8 @@ def _player_event_lines(records, tracks, names, result):
     """
     from streamlit_app.services import shot_event_service as SE
 
-    counts = SE.player_shot_counts(records, names)
+    from streamlit_app.services import player_identity_service as PIDS
+    counts = PIDS.player_shot_counts(records, names)
     per_track = counts["counts"]
     label = dict(names or {})
 

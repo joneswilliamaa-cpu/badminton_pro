@@ -1,0 +1,8 @@
+{
+ "schema": "four_player_stroke_adapter_config/1",
+ "status": "DISABLED_NOT_CONNECTED",
+ "enabled": false,
+ "status_note": "Off by default and fails closed. The adapter (src/stroke_doubles/four_player_stroke_adapter.py) is imported by nothing but its own tests. It gives the served two-player temporal classifier a single-hitter view of four-player records. Turning this switch on does NOT make it predict: trained weights stay refused while production_model_manifest.json records the checkpoint licence as UNRESOLVED, and the masked opponent group stays refused until a validation record is supplied below. See reports/FOUR_PLAYER_ADAPTER_IMPLEMENTATION.md.",
+ "opponent_masking_validation": null,
+ "opponent_masking_validation_note": "null = not validated, so every event is rejected (OPPONENT_MASKING_NOT_VALIDATED). A record must be an object with schema opponent_masking_validation/1, protocol opponent_masking_compatibility/1, the served checkpoint's sha256, evaluated_on AUTHORISED_LABELLED_SINGLES, is_doubles_evaluation false, decision MASKING_ACCEPTED_BY_OWNER and the owner's approval reference. No such record exists; the experiment that would produce one has not been run and no acceptance value has been set."
+}

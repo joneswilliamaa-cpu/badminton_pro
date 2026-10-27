@@ -311,7 +311,21 @@ def data_quality_flags(analysis: Dict[str, Any]) -> List[Dict[str, Any]]:
         mv = p.get("movement") or {}
         over = (mv.get("court_speed_samples_above_human_sprint_record") or {}).get("value")
         peak = (mv.get("peak_court_speed_mps") or {}).get("value")
-        if over:
+        kv = p.get("kinematic_validity") or {}
+        if kv.get("enabled"):
+            bad = (kv.get("steps") or {}).get("INVALID", 0) + \
+                (kv.get("steps") or {}).get("UNCERTAIN", 0)
+            if bad:
+                flags.append({
+                    "severity": "MEDIUM", "player": pid, "flag": "INVALID_KINEMATICS_EXCLUDED",
+                    "detail": (f"{bad} court step(s) were INVALID or UNCERTAIN "
+                               f"({', '.join(f'{k} {v}' for k, v in (kv.get('invalid_reasons') or {}).items())}); "
+                               f"raw peak {kv.get('raw_peak_speed_mps')} m/s"),
+                    "meaning": "these steps are EXCLUDED from distance, speed, duration and "
+                               "the heatmap (never clamped); the published speeds use VALID "
+                               "steps only. The raw values are kept in the record's "
+                               "kinematic_validity block."})
+        if over and not kv.get("enabled"):
             flags.append({
                 "severity": "HIGH", "player": pid, "flag": "IMPOSSIBLE_SPEED_SAMPLES",
                 "detail": (f"{over} sample(s) exceed the {HUMAN_SPRINT_RECORD_MPS} m/s "

@@ -349,6 +349,10 @@ def manifest_consistency() -> Dict[str, Any]:
                   "split_version", "split_unit", "dataset_ready"):
         if live.get(field) != stored.get(field):
             problems.append(f"{field}: {stored.get(field)!r} frozen, {live.get(field)!r} live")
+    # Diagnostics only (2026-10-12): WHICH parts of the freeze moved. They change neither
+    # `consistent` nor the blocking - a stale freeze stays stale. This service never regenerates
+    # the split (test_09); which sessions moved is reported by
+    # scripts/stroke_readiness_diagnostic.py, outside it.
     return {
         "service_version": SERVICE_VERSION,
         "consistent": not problems,
@@ -362,7 +366,48 @@ def manifest_consistency() -> Dict[str, Any]:
                            "dataset_ready"],
         "note": "a mismatch is reported and blocks training. It is never repaired by "
                 "re-freezing, which would make the check unable to fail.",
+        "differing_fields": freeze_field_differences(stored, live),
     }
+
+
+_NOT_COMPARED = ("created_at", "reproducibility_digest", "service_version",
+                 "timestamp_is_excluded_from_the_digest")
+
+
+def freeze_field_differences(stored: Dict[str, Any], live: Dict[str, Any]) -> List[str]:
+    """Every freeze field (and checksum) whose value differs, by name. Diagnostic only."""
+    out = []
+    for key in sorted((set(stored) | set(live)) - set(_NOT_COMPARED)):
+        a, b = stored.get(key), live.get(key)
+        if key == "checksums" and isinstance(a, dict) and isinstance(b, dict):
+            out.extend("checksums.%s" % k for k in sorted(set(a) | set(b)) if a.get(k) != b.get(k))
+        elif a != b:
+            out.append(key)
+    return out
+
+
+def split_changes(frozen_split: Dict[str, Any], live_split: Dict[str, Any]) -> Dict[str, Any]:
+    """Per partition key: added since the freeze, removed, or MOVED between partitions.
+
+    A move is the hazard to look for: the split assigns partitions by position in a sorted list
+    (ORDERED_MODULO_5_OVER_SORTED_PARTITION_KEYS), so adding one session can shift existing
+    sessions - a session that was TRAIN can become TEST. Diagnostic only: a pure comparison of
+    two split documents. It is called from scripts/stroke_readiness_diagnostic.py, never with a
+    split this service generated."""
+    roles = ("TRAIN", "VALIDATION", "TEST")
+
+    def where(split):
+        return {key: role for role in roles
+                for key in (split.get(f"{role.lower()}_groups") or [])}
+    before, now = where(frozen_split), where(live_split)
+    moved = {k: {"frozen": before[k], "live": now[k]} for k in sorted(set(before) & set(now))
+             if before[k] != now[k]}
+    return {"frozen_split_present": bool(frozen_split),
+            "added": sorted(set(now) - set(before)),
+            "removed": sorted(set(before) - set(now)),
+            "moved": moved,
+            "moved_into_test_from_train": sorted(k for k, v in moved.items()
+                                                 if v == {"frozen": "TRAIN", "live": "TEST"})}
 
 
 def evaluation_policy() -> Dict[str, Any]:

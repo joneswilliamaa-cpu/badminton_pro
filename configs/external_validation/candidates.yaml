@@ -1,0 +1,110 @@
+# External-validation candidate footage. Written from a content triage (one middle frame per
+# file was looked at to see WHAT the footage is - no stroke was labelled). Every candidate still
+# goes through the leakage check; nothing here is a claim that a video is clean or licensed.
+#
+# copy: true  -> the file lives outside the repository and is copied into validation_external/raw/
+#                (temporary, removable). copy: false -> an existing local dataset, referenced in
+#                place and NEVER deleted by cleanup.
+# rights / consent: recorded as found. "Evaluation only" never means production-safe.
+candidates:
+  # ---------------------------------------------------------------- GROUP A: different source
+  - {id: EV-A01, group: A, copy: false, source: "Fine-Badminton (Zenodo)",
+     path: "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/*Chong Wei Lee vs. Peter Hoeg Gade*",
+     rights: "annotations CC BY-NC 4.0 (dataset LICENSE); video = BWF broadcast, no rights grant found",
+     source_annotations: "badminton_dataset/raw/fine_badminton_zenodo/extract/annotations"}
+  - {id: EV-A02, group: A, copy: false, source: "Fine-Badminton (Zenodo)",
+     path: "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/*Dan Lin vs. Kenichi Tago*",
+     rights: "annotations CC BY-NC 4.0; video = BWF broadcast, no rights grant found",
+     source_annotations: "badminton_dataset/raw/fine_badminton_zenodo/extract/annotations"}
+  - {id: EV-A03, group: A, copy: false, source: "Fine-Badminton (Zenodo)",
+     path: "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/*Simon Santoso*",
+     rights: "annotations CC BY-NC 4.0; video = BWF broadcast, no rights grant found",
+     source_annotations: "badminton_dataset/raw/fine_badminton_zenodo/extract/annotations"}
+  - {id: EV-A04, group: A, copy: false, source: "Fine-Badminton (Zenodo)",
+     path: "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/*China Open*Chou Tien Chen*",
+     rights: "annotations CC BY-NC 4.0; video = BWF broadcast, no rights grant found",
+     source_annotations: "badminton_dataset/raw/fine_badminton_zenodo/extract/annotations"}
+  - {id: EV-A05, group: A, copy: false, source: "Fine-Badminton (Zenodo)",
+     path: "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/*Viktor Axelsen*",
+     rights: "annotations CC BY-NC 4.0; video = BWF broadcast, no rights grant found",
+     source_annotations: "badminton_dataset/raw/fine_badminton_zenodo/extract/annotations"}
+  - {id: EV-A06, group: A, copy: false, source: "Fine-Badminton (Zenodo)",
+     path: "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/*Kento Momota*",
+     rights: "annotations CC BY-NC 4.0; video = BWF broadcast, no rights grant found",
+     source_annotations: "badminton_dataset/raw/fine_badminton_zenodo/extract/annotations"}
+  - {id: EV-A07, group: A, copy: false, source: "Fine-Badminton (Zenodo)",
+     path: "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/*2011 World Championships*",
+     rights: "annotations CC BY-NC 4.0; video = BWF broadcast, no rights grant found",
+     source_annotations: "badminton_dataset/raw/fine_badminton_zenodo/extract/annotations"}
+  - {id: EV-A08, group: A, copy: false, source: "Fine-Badminton (Zenodo)",
+     path: "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/*2010 Asian Games*",
+     rights: "annotations CC BY-NC 4.0; video = BWF broadcast, no rights grant found",
+     source_annotations: "badminton_dataset/raw/fine_badminton_zenodo/extract/annotations"}
+  - {id: EV-A09, group: A, copy: false, source: "Fine-Badminton (Zenodo)",
+     path: "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/*2014 Asian Games*",
+     rights: "annotations CC BY-NC 4.0; video = BWF broadcast, no rights grant found",
+     source_annotations: "badminton_dataset/raw/fine_badminton_zenodo/extract/annotations"}
+  - {id: EV-A10, group: A, copy: false, source: "Fine-Badminton (Zenodo)",
+     path: "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/*videoplayback (1) copy*",
+     rights: "annotations CC BY-NC 4.0; video = broadcast of unknown origin, no rights grant found",
+     source_annotations: "badminton_dataset/raw/fine_badminton_zenodo/extract/annotations"}
+  - {id: EV-A11, group: A, copy: true, source: "YouTube highlight compilation (user download)",
+     path: "C:/Users/Welcome/Downloads/Lin Dan Vs. Lee Chong Wei - best rallies and highlights from Asian Championship.mp4",
+     rights: "unknown - downloaded by the user; no licence or rights record",
+     note: "highlight reel: edited, contains cuts between rallies"}
+  - {id: EV-A12, group: A, copy: false, source: "dashboard upload (Tokyo 2020 Olympics clip)",
+     path: "outputs/uploads/a7fda09d8f8d02b9a6f1b23f9626a12e.mp4",
+     rights: "unknown - user upload; Olympic broadcast footage",
+     note: "vertical 720x1280 crop of a broadcast"}
+  # ---------------------------------------------------------------- GROUP B: different match / players
+  - {id: EV-B01, group: B, copy: true, source: "BWF TV (user download)",
+     path: "C:/Users/Welcome/Downloads/KFF Singapore Badminton Open 2026  Rankireddy_Shetty (IND) [4] vs Lee_Yang (TPE)  R16 - BWF TV (1080p, h264) - Trim.mp4",
+     rights: "unknown - BWF broadcast downloaded by the user; no rights grant",
+     note: "men's doubles 2026 (the training corpus is singles strokes)"}
+  - {id: EV-B02, group: B, copy: true, source: "BWF broadcast (user download, match not identified)",
+     path: "C:/Users/Welcome/Downloads/video - Trim.mp4",
+     rights: "unknown - no licence or rights record", note: "singles; HSBC/Yonex boards"}
+  - {id: EV-B03, group: B, copy: true, source: "broadcast (user download, match not identified)",
+     path: "C:/Users/Welcome/Downloads/videoplayback (1).mp4",
+     rights: "unknown - no licence or rights record", note: "doubles"}
+  - {id: EV-B04, group: B, copy: false, source: "dashboard upload (HSBC broadcast)",
+     path: "outputs/uploads/c3b748e38dc38936826b72f159feb1db.mp4",
+     rights: "unknown - user upload", note: "doubles"}
+  - {id: EV-B05, group: B, copy: false, source: "dashboard upload (broadcast, LEE vs LIN scoreboard)",
+     path: "outputs/uploads/6cf5c762e49fe077cf50def1b2784fe6.mp4",
+     rights: "unknown - user upload", note: "may overlap Fine-Badminton Lin Dan vs Lee Chong Wei"}
+  - {id: EV-B06, group: B, copy: false, source: "BFMD doubles (not in the singles training corpus)",
+     path: "dataset/BFMD_data/videos_doubles/*",
+     rights: "BFMD - LICENSE_BLOCKED (see BFMD rights determination)",
+     note: "same SOURCE as training, different matches; doubles"}
+  # ---------------------------------------------------------------- GROUP C: different real-world recording
+  - {id: EV-C01, group: C, copy: true, source: "Indian domestic tournament stream (zeetius TV)",
+     path: "C:/Users/Welcome/Downloads/s Ashith & Amrutha - ALL INDIA SENIOR RANKING TOURNAMENT.mp4",
+     rights: "unknown - downloaded by the user; no rights or participant-consent record",
+     note: "non-BWF production, 1280x720, wooden court"}
+  - {id: EV-C02, group: C, copy: true, source: "phone recording (Pixel 6 night test)",
+     path: "C:/Users/Welcome/Downloads/Pixel 6 Night video test Badminton Gameplay.mp4",
+     rights: "unknown - no rights or participant-consent record",
+     note: "vertical phone video, night, 11 s"}
+  - {id: EV-C03, group: C, copy: false, source: "dashboard upload (vertical phone recording)",
+     path: "outputs/uploads/8a92b8d4b56845d4c996317c43d102ae.mp4",
+     rights: "unknown - user upload; no participant-consent record", note: "vertical 720x1280"}
+  - {id: EV-C04, group: C, copy: false, source: "dashboard upload (zeetius stream clip)",
+     path: "outputs/uploads/3df0dca45e088917c14eee13c5647239.mp4",
+     rights: "unknown - user upload", note: "looks like a clip of EV-C01 - duplicate check decides"}
+  - {id: EV-C05, group: C, copy: false, source: "dashboard upload (LEE vs LIN clip)",
+     path: "outputs/uploads/ea675ebaca6c1b955b6d18eb74f7d5ca.mp4",
+     rights: "unknown - user upload", note: "looks like a clip of EV-B05 - duplicate check decides"}
+excluded_by_triage:
+  - {path: "C:/Users/Welcome/Downloads/21_ Video.mp4", reason: "screen recording of a football application - not badminton"}
+  - {path: "C:/Users/Welcome/Downloads/analysis_video.mp4", reason: "football analysis overlay - not badminton"}
+  - {path: "C:/Users/Welcome/Downloads/WhatsApp Video 2026-07-20 at 3.57.48 PM.mp4", reason: "football drill - not badminton"}
+  - {path: "C:/Users/Welcome/Downloads/WhatsApp Video 2026-07-25 at 2.12.21 PM.mp4", reason: "football drill - not badminton"}
+  - {path: "C:/Users/Welcome/Downloads/WhatsApp Video 2026-07-25 at 2.12.25 PM.mp4", reason: "football drill - not badminton"}
+  - {path: "C:/Users/Welcome/Downloads/1. Ardor 04-07-2026 - Trim.mp4", reason: "football pitch recording - not badminton"}
+  - {path: "C:/Users/Welcome/Downloads/1. Ardor 04-07-2027- Trim.mp4", reason: "football pitch recording - not badminton"}
+  - {path: "C:/Users/Welcome/Downloads/Highlights  Colombia 0-0 Portugal  FIFA World Cup 2026™ - FIFA (1080p, h264).mp4", reason: "football - not badminton"}
+  - {path: "*_detected*.mp4 / *_tiled*.mp4 / outputs/**/annotated.mp4", reason: "rendered overlays, not raw footage"}
+  - {path: "C:/Users/Welcome/Downloads/* - Trim - Trim.mp4 and * - Trim.mp4 of a listed full video", reason: "sub-clips of a listed candidate"}
+  - {path: "badminton_dataset/raw/videobadminton/**", reason: "serve clips start at contact: no pre-contact frames for a 31-frame window (Phase 5 serve-source audit)"}
+  - {path: "badminton_dataset/raw/finebadminton/videos/**", reason: "FineBadminton-20K: 9 broadcast twins of training videos, 3 High Serves in the training corpus, and its 5 human-confirmed High Serve contacts were collected for TRAINING - kept out so validation can never consume training material"}

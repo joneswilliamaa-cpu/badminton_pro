@@ -24,10 +24,11 @@ if ROOT not in sys.path:
 
 from streamlit_app.services import analysis_capability as CAP              # noqa: E402
 from streamlit_app.services import rally_service as RLY                    # noqa: E402
+from streamlit_app.services import video_analysis_service as VA           # noqa: E402
 from streamlit_app.dashboard.components import capability_panel as CP      # noqa: E402
-from streamlit_app.dashboard.components import empty_state as ES           # noqa: E402
 from streamlit_app.dashboard.components import metric_card as MC           # noqa: E402
 from streamlit_app.dashboard.pillars import pillar_layout as PLR           # noqa: E402
+from streamlit_app.dashboard.components import navigation as NAV       # noqa: E402
 
 
 def _cards(summary) -> None:
@@ -115,10 +116,49 @@ def _details(ctx, summary) -> None:
     st.caption(detail["never_named"])
 
 
+def _from_shots(ctx) -> None:
+    """
+    The rally table, read from the analysis the Shots page produced.
+
+    This page runs no pipeline of its own. It reads the same `ctx` every other screen
+    reads, so a rally shown here and a rally shown on Shots cannot disagree.
+    """
+    rallies = VA.rally_rows(ctx["frames"])
+    st.markdown("<div class='bd-sub-head'>Rallies in this analysis</div>",
+                unsafe_allow_html=True)
+    if not rallies["available"]:
+        st.info(rallies["message"])
+        return
+    st.dataframe(rallies["rallies"], width="stretch")
+    options = {}
+    for row in rallies["rallies"]:
+        if row.get("start_seconds") is not None:
+            begin = row["start_seconds"]
+            options[f"{row['rally_ref']} at {begin}s"] = begin
+    if not options:
+        st.caption("No rally carries a start timestamp, so none can be opened on the "
+                   "video.")
+        return
+    columns = st.columns([3, 2])
+    chosen = columns[0].selectbox("Open on the video", list(options), key="rl_seek")
+    if columns[1].button("Go to Shots", key="rl_goto", width="stretch"):
+        st.session_state["sh_seek_request"] = VA.seek_seconds(options[chosen])
+        NAV.go("shots")
+        st.rerun()
+    st.caption("Opens the Shots page, where the uploaded video and its markers live.")
+
+
 def render(ctx) -> None:
     if ctx["analysis"] is None:
-        ES.no_analysis()
+        st.info("No video analysis is available yet.\n\n"
+                "Upload and process a video from the Shots page.")
+        if st.button("Go to Shots", key="rl_empty_goto", type="primary"):
+            NAV.go("shots")
+            st.rerun()
         return
+
+    _from_shots(ctx)
+    st.divider()
 
     capability = CAP.rally_capability(ctx["frames"])
     CP.engine_vs_data("Rally detection", capability["engine"], capability["state"])

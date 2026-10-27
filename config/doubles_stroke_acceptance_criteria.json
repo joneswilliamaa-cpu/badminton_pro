@@ -1,0 +1,38 @@
+{
+ "schema": "doubles_stroke_acceptance_criteria/1",
+ "status": "PROPOSED_NOT_APPROVED",
+ "status_note": "Which metrics a singles and a doubles evaluation must report, and the direction each must meet. EVERY threshold value is null: only the project owner sets them, before any held-out result is seen, and records an approval reference. Until then the state is PROPOSED and src/stroke_doubles/acceptance.check_report returns INCOMPLETE. Nothing here was tuned or chosen by an engineer.",
+ "criteria_version": "doubles_stroke_acceptance_criteria/1 draft 2026-10-12",
+ "owner_approval_reference": null,
+ "bound_note": "Where the evaluation reports a confidence interval (match-cluster bootstrap, contact plan v1), the owner may require the lower (for >=) or upper (for <=) bound instead of the point estimate; record that choice with the values.",
+ "thresholds": {
+  "SINGLES": [
+   {"metric": "hit_detection.precision", "op": ">=", "value": null},
+   {"metric": "hit_detection.recall", "op": ">=", "value": null},
+   {"metric": "hit_detection.missed_rate", "op": "<=", "value": null},
+   {"metric": "hit_detection.duplicate_rate", "op": "<=", "value": null},
+   {"metric": "timing.abs_median_frames", "op": "<=", "value": null},
+   {"metric": "hitter_attribution.accuracy_unknown_counted_wrong", "op": ">=", "value": null},
+   {"metric": "hitter_attribution.known_hitter_coverage", "op": ">=", "value": null},
+   {"metric": "stroke_given_hitter.accuracy", "op": ">=", "value": null},
+   {"metric": "end_to_end.rate", "op": ">=", "value": null},
+   {"metric": "abstention.no_stroke_class_rate", "op": "<=", "value": null},
+   {"metric": "classification.macro_f1", "op": ">=", "value": null},
+   {"metric": "classification.min_per_class_recall", "op": ">=", "value": null}
+  ],
+  "DOUBLES": [
+   {"metric": "hit_detection.precision", "op": ">=", "value": null},
+   {"metric": "hit_detection.recall", "op": ">=", "value": null},
+   {"metric": "hit_detection.missed_rate", "op": "<=", "value": null},
+   {"metric": "hit_detection.duplicate_rate", "op": "<=", "value": null},
+   {"metric": "timing.abs_median_frames", "op": "<=", "value": null},
+   {"metric": "hitter_attribution.accuracy_unknown_counted_wrong", "op": ">=", "value": null},
+   {"metric": "hitter_attribution.known_hitter_coverage", "op": ">=", "value": null},
+   {"metric": "stroke_given_hitter.accuracy", "op": ">=", "value": null},
+   {"metric": "end_to_end.rate", "op": ">=", "value": null},
+   {"metric": "abstention.no_stroke_class_rate", "op": "<=", "value": null},
+   {"metric": "classification.macro_f1", "op": ">=", "value": null},
+   {"metric": "classification.min_per_class_recall", "op": ">=", "value": null}
+  ]
+ }
+}

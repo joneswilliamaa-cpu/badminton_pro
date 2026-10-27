@@ -1,0 +1,18 @@
+{
+ "schema": "reid_model_registry/1",
+ "purpose": "The ONLY person re-identification models the identity layer may load (src/identity/person_reid.py). An entry is a deployment decision: the licence must permit this project's use, the training data and provenance must be known, and the file is pinned by sha256. Nothing is downloaded automatically.",
+ "entry_fields": {
+  "name": "the value of player_identity.v5.cross_cut_reid.provider",
+  "path": "TorchScript file, relative to the repository root",
+  "sha256": "hash of that file",
+  "architecture": "e.g. osnet_x1_0 (never an ImageNet classifier)",
+  "training_data": "dataset(s) and their licence",
+  "license": "licence of the weights",
+  "input_size": "[height, width]",
+  "embedding_dim": "int",
+  "approved_by": "reviewer_id from config/reviewer_registry.json",
+  "approved_at": "ISO-8601"
+ },
+ "models": [],
+ "audit_2026_10_06": "No person-ReID checkpoint exists on this machine (searched: torch hub cache - ImageNet classifiers and keypoint R-CNN only; Hugging Face cache - Qwen2.5 / Qwen3-VL / ViTPose; rtmlib - RTMPose; runs/ - the project's person / racket / shuttle detectors; no osnet / torchreid / fastreid / Market-1501 / MSMT17 file). See reports/PLAYER_IDENTITY_V5_REID.md."
+}

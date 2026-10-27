@@ -23,6 +23,7 @@ import ast
 import io
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -739,6 +740,346 @@ def test_56_the_view_computes_no_statistic():
     code = _code_only(VIEW)
     for forbidden in ("sum(", "+= 1"):
         assert forbidden not in code, forbidden
+
+
+
+# ============================================ reviewer-name governance guard (hardening)
+#
+# The guard refuses any identity that names this process. It has to be correct in BOTH
+# directions: a bypass lets the process become the authority whose absence it reports,
+# and a false positive refuses a real badminton coach over the spelling of their name.
+# Both are failures, so both are tested.
+#
+# Every non-ASCII vector below is written with chr(0x....) on purpose. Spelled literally,
+# a zero-width or bidi character is invisible in the editor and an encoding round-trip
+# that silently dropped one would leave the test passing while testing nothing.
+
+def _u(*points):
+    return "".join(chr(p) for p in points)
+
+
+def _refused(reviewer_id, name=None):
+    """True when the PUBLIC registration path refuses the identity."""
+    try:
+        DRV.register_reviewer(reviewer_id, name if name is not None else reviewer_id,
+                              DRV.APPROVING_AUTHORITY, "stated basis", [])
+    except DRV.DomainReviewError:
+        return True
+    return False
+
+
+# Full-width, homoglyph, accented, zero-width and math-alphanumeric spellings of one
+# identity. Each renders as the banned word and stores as different code points.
+_UNICODE_DISGUISES = {
+    "fullwidth": _u(0xFF43, 0xFF4C, 0xFF41, 0xFF55, 0xFF44, 0xFF45),
+    "cyrillic_es": _u(0x0441) + "laude",
+    "cyrillic_es_and_a": _u(0x0441) + "l" + _u(0x0430) + "ude",
+    "zero_width_space": "cl" + _u(0x200B) + "aude",
+    "zero_width_joiner": "c" + _u(0x200D) + "laude",
+    "soft_hyphen": "GPT" + _u(0x00AD) + "4",
+    "precomposed_accent": "cl" + _u(0x00E1) + "ude",
+    "combining_accent": "cla" + _u(0x0301) + "ude",
+    "math_script": _u(0x1D49E, 0x1D4C1, 0x1D4B6, 0x1D4CA, 0x1D4B9, 0x1D486),
+    "math_bold": _u(0x1D406, 0x1D40F, 0x1D413),
+    "latin_script_g": _u(0x0261) + "pt",
+    "rtl_override": _u(0x202E) + "edualc",
+}
+
+# The same identity spelled across separators, which no contiguous rule can see.
+_SEPARATOR_DISGUISES = [
+    "c.h.a.t.g.p.t", "c-h-a-t-g-p-t", "G P T", "g_p_t", "cl aude", "c l a u d e",
+    "Cl.aude", "qw en", "A.I.", "s.e.l.f", "o-p-e-n-a-i", "sys tem", "se lf",
+    "m o d e l", "pipe line", "auto mated", "c/l/a/u/d/e", "Cl.aude Assistant",
+]
+
+# Digit and symbol substitution.
+_SUBSTITUTION_DISGUISES = ["cl4ude", "cl4ud3", "5elf", "m0del", "qw3n", "syst3m",
+                           "c1aude", "g p 7"]
+
+# Real names that MUST still be able to register. Aiden, Aisha and "Systematic Coach"
+# were refused by an earlier prefix rule; the rest cover accents, non-Latin scripts,
+# initials, and names that merely contain a banned word as a fragment.
+_REAL_NAMES = [
+    "Aiden Smith", "Aisha Rahman", "Systematic Coach", "Sam G. P. Turner",
+    "Modelling Coach", "Aileen Osman", "Sysadmin Torres", "Marin Baun",
+    "Lin Dan", "P. V. Sindhu", "Ng Ka Long", "Rasmus Gemke", "Anthony Ginting",
+    "Ia Beridze", "Jos" + _u(0x00E9) + " Ram" + _u(0x00ED) + "rez",
+    "Bj" + _u(0x00F8) + "rn Lund", _u(0x0410, 0x043D, 0x043D, 0x0430) + " Popova",
+    _u(0x738B, 0x61FF, 0x5F8B),                      # a name in a script the fold cannot
+    _u(0xC548, 0xC138, 0xC601),                      # reduce to Latin at all
+]
+
+
+def test_57_unicode_disguises_cannot_register():
+    """
+    NFKC alone does not fold homoglyphs and does not remove zero-width joiners, so a
+    guard that only lowercases is bypassed by a name that looks identical on screen.
+    """
+    admitted = {label: vector for label, vector in _UNICODE_DISGUISES.items()
+                if not _refused(vector)}
+    assert not admitted, admitted
+
+
+def test_58_separator_spelling_cannot_register():
+    admitted = [v for v in _SEPARATOR_DISGUISES if not _refused(v)]
+    assert not admitted, admitted
+
+
+def test_59_digit_and_symbol_substitution_cannot_register():
+    admitted = [v for v in _SUBSTITUTION_DISGUISES if not _refused(v)]
+    assert not admitted, admitted
+
+
+def test_60_an_identity_split_across_the_two_fields_cannot_register():
+    """The id and the handle are separate strings; the space between them is not cover."""
+    for reviewer_id, name in (("cl", "aude"), ("claude", "Coach Lee"),
+                              ("Coach Lee", "claude"), ("chat", "gpt")):
+        assert _refused(reviewer_id, name), (reviewer_id, name)
+
+
+def test_61_real_names_are_still_accepted():
+    """
+    The direction that is easy to lose. A guard that refuses everything is not a guard,
+    and refusing a real badminton coach over the spelling of their name is its own
+    failure. Aiden, Aisha and "Systematic Coach" were each refused by an earlier rule.
+    """
+    refused = [n for n in _REAL_NAMES if _refused(n)]
+    assert not refused, refused
+
+
+def test_62_accepted_names_actually_produce_a_reviewer_record():
+    """
+    Not merely "no exception". The registration must record the identity, or test_61
+    would pass against a function that silently did nothing.
+    """
+    store = []
+    record = DRV.register_reviewer("aiden.smith", "Aiden Smith",
+                                   DRV.APPROVING_AUTHORITY, "BWF Level 2 coach", store)
+    assert record["reviewer_id"] == "aiden.smith"
+    assert record["reviewer_name_or_handle"] == "Aiden Smith"
+    assert store == [record]
+
+
+def test_63_the_hardening_refuses_a_superset_of_what_the_previous_rule_refused():
+    """
+    A hardening that quietly stops catching something is a regression wearing a fix's
+    clothes. The previous rule is replayed verbatim; nothing it refused may now pass.
+    """
+    import re as _re
+
+    old_substrings = ("claude", "gpt", "qwen", "llm", "gemini", "copilot",
+                      "anthropic", "openai", "chatbot")
+
+    def old_rule(text):
+        lowered = text.lower()
+        for banned in old_substrings:
+            if banned in lowered:
+                return banned
+        tokens = {t for t in _re.split(r"[^a-z]+", lowered) if t}
+        for banned in DRV._forbidden():
+            if banned in tokens:
+                return banned
+        return None
+
+    import random
+    import string
+
+    candidates = []
+    for word in old_substrings + tuple(DRV._forbidden()):
+        candidates += [word, word.upper(), word.capitalize(), "the " + word,
+                       word + "-bot", "dr_" + word, word + "42", "coach " + word,
+                       # infix with no separator: only the substring rule sees this one,
+                       # so dropping that rule shows up here rather than silently.
+                       "x" + word + "x", "shuttle" + word + "club"]
+    candidates += _REAL_NAMES + _SEPARATOR_DISGUISES + _SUBSTITUTION_DISGUISES
+    # Seeded, so the corpus is identical on every machine and every run: a proof that
+    # samples different candidates each time proves something different each time.
+    rng = random.Random(20260915)
+    alphabet = string.ascii_letters + string.digits + " .-_"
+    candidates += ["".join(rng.choice(alphabet) for _ in range(rng.randint(1, 24)))
+                   for _ in range(4000)]
+
+    old_refused = {c for c in candidates if old_rule(f"{c} {c}") is not None}
+    new_refused = {c for c in candidates
+                   if DRV._names_this_process(c, c) is not None}
+    weakened = sorted(old_refused - new_refused)
+    assert not weakened, (
+        f"{len(weakened)} identities the previous rule refused are now admitted: "
+        f"{weakened[:10]}")
+    assert old_refused <= new_refused
+    assert len(new_refused) >= len(old_refused)
+
+
+def test_64_the_invisible_character_table_is_written_as_code_points():
+    """
+    If this table were written as the characters themselves it would be invisible in
+    every editor that opens the file, and an editor, a linter or an encoding round-trip
+    that dropped one would silently reopen the bypass it closes. A security rule must not
+    depend on bytes nobody can see.
+    """
+    assert all(isinstance(k, int) for k in DRV._INVISIBLE), DRV._INVISIBLE
+    assert all(isinstance(k, int) for k in DRV._CONFUSABLES), DRV._CONFUSABLES
+    text = _src(SERVICE)
+    region = text[text.index("_INVISIBLE = dict.fromkeys"):text.index("def _fold")]
+    offenders = sorted({hex(ord(c)) for c in region if ord(c) > 127})
+    assert not offenders, offenders
+
+
+def test_65_folding_is_idempotent_and_reaches_ascii_for_every_disguise():
+    """
+    A fold that is not a fixed point leaves a second spelling of the same identity. And a
+    disguise that does not reach ASCII is not folded at all - every rule downstream
+    compares against ASCII words, so anything left non-ASCII is simply invisible to them.
+    """
+    for vector in list(_UNICODE_DISGUISES.values()) + _REAL_NAMES:
+        once = DRV._fold(vector)
+        assert DRV._fold(once) == once, vector
+    for label, vector in _UNICODE_DISGUISES.items():
+        folded = DRV._fold(vector)
+        assert folded.isascii(), (label, sorted({hex(ord(c)) for c in folded
+                                                 if ord(c) > 127}))
+
+
+def test_66_joined_runs_stay_bounded_on_pathological_input():
+    """
+    The run rule is quadratic in tokens. Unbounded, a long handle would be a denial of
+    service in the registration path, so the token count and the run length are capped.
+    """
+    runs = DRV._joined_runs(" ".join("abcdefgh") * 500, 9)
+    assert len(runs) < 5000, len(runs)
+    assert max(len(r) for r in runs) <= 9
+    assert DRV._names_this_process("a " * 20000, "b " * 20000) is None
+
+
+def test_67_the_run_rule_matches_by_equality_not_containment():
+    """
+    The reason "Sam G. P. Turner" can register at all. Deleting separators turns that
+    name into "samgpturner", which CONTAINS "gpt"; token-aligned runs never equal it.
+    """
+    folded = DRV._fold("Sam G. P. Turner")
+    squashed = "".join(re.split(r"[^a-z]+", folded))
+    assert "gpt" in squashed                              # containment WOULD match
+    assert "gpt" not in DRV._joined_runs(folded, 9)       # equality does not
+    assert DRV._names_this_process("Sam G. P. Turner", "Sam G. P. Turner") is None
+
+
+def test_68_a_bidi_override_is_read_in_both_directions_but_a_plain_name_is_not():
+    """
+    U+202E makes the stored text and the displayed text differ, so the reversed reading
+    is checked when one is present. It is NOT checked otherwise: the real given name
+    "Ia" reverses to "ai".
+    """
+    assert DRV._names_this_process(_u(0x202E) + "edualc", "x") is not None
+    assert DRV._names_this_process("edualc", "edualc") is None
+    assert DRV._names_this_process("Ia Beridze", "Ia Beridze") is None
+
+
+def test_69_the_guard_still_names_which_identity_it_refused():
+    """The refusal has to be actionable: a human must learn why they were turned away."""
+    for vector, expected in (("cl aude", "claude"), ("G P T", "gpt"),
+                             ("sys tem", "system"), ("chatgpt", "gpt")):
+        assert DRV._names_this_process(vector, vector) == expected, vector
+    try:
+        DRV.register_reviewer("cl aude", "cl aude", DRV.APPROVING_AUTHORITY, "b", [])
+    except DRV.DomainReviewError as error:
+        assert "claude" in str(error)
+    else:
+        raise AssertionError("registered")
+
+
+def test_70_the_guard_still_imports_its_forbidden_list_rather_than_restating_it():
+    """
+    The hardening added tables of its own. None of them may become a second, divergent
+    copy of the identity list that threshold_authority owns.
+    """
+    from src.eval.threshold_authority import FORBIDDEN_AUTHORITIES
+    assert tuple(DRV._forbidden()) == tuple(FORBIDDEN_AUTHORITIES)
+    code = _code_only(SERVICE)
+    assert "FORBIDDEN_AUTHORITIES" in code
+    for banned in FORBIDDEN_AUTHORITIES:
+        assert _refused(banned), banned
+
+
+
+def test_71_every_forbidden_brand_is_refused_through_the_public_path():
+    """
+    Each brand driven individually, plus the composites people actually type. Without
+    this, deleting one brand from the list or adding a backdoor for one identity would be
+    caught by a single assertion somewhere else, or by nothing.
+    """
+    for brand in DRV._FORBIDDEN_SUBSTRINGS:
+        assert _refused(brand), brand
+        assert _refused(f"{brand} coach"), brand
+        assert _refused(f"Coach {brand.capitalize()}"), brand
+    for composite in ("chatgpt", "ChatGPT", "chat-gpt", "gpt-4", "gpt4o", "claude-3",
+                      "claude 4 opus", "qwen2.5", "Qwen2.5-1.5B-Instruct",
+                      "copilot-x", "openai-o1", "gemini-pro", "an anthropic model"):
+        assert _refused(composite), composite
+
+
+def test_72_token_boundaries_and_initials_are_handled_as_documented():
+    """
+    Generic words match as whole tokens, which means punctuation around them must not
+    hide them AND must not manufacture them inside real words.
+    """
+    for hidden in ("the model.", "model,", "(model)", "[self]", "a.i", "the-system",
+                   "*ai*", "#self", "model!"):
+        assert _refused(hidden), hidden
+    for real in ("Modelling Coach", "Aiden Smith", "Aisha Rahman", "Selfridge Court",
+                 "Systematic Coach", "Aileen Osman", "Pipelines Ltd Coaching",
+                 "Automation Park", "Modena Rossi"):
+        assert not _refused(real), real
+    # Initials: the documented false positive, and the ones that must NOT be refused.
+    assert _refused("G. P. T. Nair"), "the documented residual should still be refused"
+    for initials in ("P. V. Sindhu", "A. B. Chen", "J. R. Smith", "M. L. Tan",
+                     "S. K. Rahman"):
+        assert not _refused(initials), initials
+
+
+def test_73_mixed_script_identities_fold_to_one_reading():
+    """A name half in Latin and half in a lookalike script is still one name."""
+    mixed = [
+        _u(0x0441) + "l" + _u(0x0430) + "ude",            # es + a
+        "cl" + _u(0x0430) + "ude",                         # one cyrillic a
+        _u(0x0441) + "l aude",                             # lookalike + separator
+        "g" + _u(0x0440) + "t",                            # cyrillic er for p
+        _u(0x03BF) + "penai",                              # greek omicron
+        "s" + _u(0x0435) + "lf",                           # cyrillic ie
+    ]
+    admitted = [m for m in mixed if not _refused(m)]
+    assert not admitted, admitted
+    # A name genuinely written in another script is not mangled into a refusal.
+    for real in (_u(0x0410, 0x043D, 0x043D, 0x0430) + " Popova",
+                 _u(0x738B, 0x61FF, 0x5F8B), _u(0xC548, 0xC138, 0xC601)):
+        assert not _refused(real), ascii(real)
+
+
+def test_74_repeated_and_mixed_separators_do_not_hide_an_identity():
+    for spelled in ("c...h...a...t...g...p...t", "c   l   a   u   d   e",
+                    "c - l - a - u - d - e", "c.-_l.-_a.-_u.-_d.-_e",
+                    "g\t\tp\t\tt", "s e l f", "q  w  e  n", "m..o..d..e..l"):
+        assert _refused(spelled), ascii(spelled)
+    for real in ("Lee  Chong  Wei", "Tai Tzu-ying", "Ng  Ka  Long",
+                 "Mads Pieler  Kolding", "An Se-young"):
+        assert not _refused(real), real
+
+
+def test_75_the_refusal_message_states_the_remedy_without_leaking_the_rule():
+    """
+    A refused human must learn what to do. They must not learn the matching rules, the
+    table contents, or which internal check fired - that is a map of how to get past it.
+    """
+    try:
+        DRV.register_reviewer("G. P. T. Nair", "G. P. T. Nair",
+                              DRV.APPROVING_AUTHORITY, "BWF Level 2", [])
+    except DRV.DomainReviewError as error:
+        text = str(error)
+    else:
+        raise AssertionError("the documented residual registered")
+    assert "fuller form of your name" in text, text
+    for leaked in ("_fold", "_joined_runs", "_CONFUSABLES", "_INVISIBLE", "NFKC",
+                   "NFKD", "codepoint", "0x", "regex", "re.split", "homoglyph"):
+        assert leaked not in text, f"the refusal leaked {leaked!r}: {text}"
 
 
 if __name__ == "__main__":

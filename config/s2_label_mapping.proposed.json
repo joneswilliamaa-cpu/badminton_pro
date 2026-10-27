@@ -1,0 +1,28 @@
+{
+ "schema": "s2_label_mapping/1",
+ "status": "PROPOSED_NOT_APPROVED",
+ "status_note": "A proposal only. Every entry needs the owner's taxonomy approval before any record can leave LABEL_MAPPING_UNRESOLVED. The source labels stay verbatim in every S2 event; this file never changes them.",
+ "source": "S2 Doubles Dataset @ c9168210 (ball_type column)",
+ "target_taxonomy": {"path": "config/doubles_stroke_taxonomy.draft.json", "status": "DRAFT_NOT_APPROVED",
+                     "labels": ["smash", "clear", "drop", "drive", "net_shot", "lift", "serve"]},
+ "serve_rule": "S2 'server' is a shot ROLE (1 serve, 2 any rally shot, 3 last shot of the rally), not a stroke. A serve is identified by ball_type (short or long serve), which carries server 1, or 3 when the serve ended the rally. The return of serve has its own stroke label in S2, so serve here never includes the return (unlike BFMD).",
+ "granularity_note": "Match 1 uses 15 labels; matches 2 and 3 use 9. The six labels found only in match 1 (126 shots) are finer variants. Their proposed targets follow the coarse label the other matches would use, which is itself an assumption needing approval.",
+ "confidence_vocabulary": {"DIRECT": "same stroke by name and the README gloss", "VARIANT": "a finer variant of a target class; plausible but a definitional choice", "UNRESOLVED": "no defensible single target"},
+ "entries": [
+  {"source_label": "殺球", "gloss": "smash", "proposed_target": "smash", "confidence": "DIRECT", "evidence": "README/adapter gloss 'smash'", "approval_required": true},
+  {"source_label": "長球", "gloss": "clear", "proposed_target": "clear", "confidence": "DIRECT", "evidence": "gloss 'clear'", "approval_required": true},
+  {"source_label": "切球", "gloss": "drop (cut/slice)", "proposed_target": "drop", "confidence": "DIRECT", "evidence": "gloss 'drop'; a sliced rear-court shot dropping short", "approval_required": true},
+  {"source_label": "平球", "gloss": "drive", "proposed_target": "drive", "confidence": "DIRECT", "evidence": "gloss 'drive'", "approval_required": true},
+  {"source_label": "網前小球", "gloss": "net shot", "proposed_target": "net_shot", "confidence": "DIRECT", "evidence": "gloss 'net_shot (S2 term)'", "approval_required": true},
+  {"source_label": "挑球", "gloss": "lift", "proposed_target": "lift", "confidence": "DIRECT", "evidence": "gloss 'lift'", "approval_required": true},
+  {"source_label": "發短球", "gloss": "short serve", "proposed_target": "serve", "confidence": "DIRECT", "evidence": "a serve stroke; S2 labels the return of serve separately. The short/long distinction is lost under the draft's single 'serve'.", "approval_required": true},
+  {"source_label": "發長球", "gloss": "long serve", "proposed_target": "serve", "confidence": "DIRECT", "evidence": "as short serve", "approval_required": true},
+  {"source_label": "防守回抽", "gloss": "defensive drive", "proposed_target": "drive", "confidence": "VARIANT", "evidence": "a defensive flat counter-shot; match 1 only", "approval_required": true},
+  {"source_label": "小平球", "gloss": "small drive", "proposed_target": "drive", "confidence": "VARIANT", "evidence": "a short flat exchange; match 1 only", "approval_required": true},
+  {"source_label": "後場抽平球", "gloss": "rear-court drive", "proposed_target": "drive", "confidence": "VARIANT", "evidence": "a flat drive from the rear court; match 1 only", "approval_required": true},
+  {"source_label": "防守回挑", "gloss": "defensive lift", "proposed_target": "lift", "confidence": "VARIANT", "evidence": "a defensive lift; match 1 only", "approval_required": true},
+  {"source_label": "放小球", "gloss": "net drop", "proposed_target": "net_shot", "confidence": "VARIANT", "evidence": "a soft shot played near the net; match 1 only. Could also be read as a drop.", "approval_required": true},
+  {"source_label": "推撲球", "gloss": "push / rush (merged in S2)", "proposed_target": null, "confidence": "UNRESOLVED", "evidence": "push and rush are distinct actions merged into one S2 label, and push/rush is an open taxonomy question in this project", "approval_required": true},
+  {"source_label": "擋小球", "gloss": "block", "proposed_target": null, "confidence": "UNRESOLVED", "evidence": "a defensive block (usually of a smash) to the net; neither net_shot nor drop by definition; match 1 only", "approval_required": true}
+ ]
+}

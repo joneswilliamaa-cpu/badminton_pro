@@ -1,0 +1,11 @@
+# XGBoost - six predefined candidates (bounded depth / tree count). Early stopping on VALIDATION
+# log-loss (50 rounds); class-balanced sample weights from TRAIN counts; CPU hist.
+model_type: xgboost
+representations: [RAW_ENGINEERED/1, TEMPORAL_STATISTICS/1, MULTIMODAL_SUMMARY/1]
+candidates:
+  - {max_depth: 4, learning_rate: 0.1,  n_estimators: 300,  subsample: 0.8, colsample_bytree: 0.7}
+  - {max_depth: 6, learning_rate: 0.05, n_estimators: 600,  subsample: 0.8, colsample_bytree: 0.7}
+  - {max_depth: 6, learning_rate: 0.1,  n_estimators: 300,  subsample: 1.0, colsample_bytree: 1.0}
+  - {max_depth: 8, learning_rate: 0.05, n_estimators: 600,  subsample: 0.8, colsample_bytree: 0.7}
+  - {max_depth: 4, learning_rate: 0.03, n_estimators: 1000, subsample: 0.8, colsample_bytree: 0.7}
+  - {max_depth: 8, learning_rate: 0.03, n_estimators: 1000, subsample: 1.0, colsample_bytree: 0.7}

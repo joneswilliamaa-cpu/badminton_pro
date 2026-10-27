@@ -1,0 +1,18 @@
+{
+ "config_version": "stroke_classifier_training/1",
+ "purpose": "Lightweight CPU baseline for stroke classification in a low-compute environment.",
+ "random_seed": 20260915,
+ "models": {
+  "logistic_regression": {"max_iter": 2000, "class_weight": "balanced"},
+  "random_forest": {"n_estimators": 300, "max_depth": null, "min_samples_leaf": 1,
+                    "class_weight": "balanced_subsample", "n_jobs": 1}
+ },
+ "selection": "highest VALIDATION accuracy; TEST is never read during selection",
+ "imbalance_method": "class weighting (balanced / balanced_subsample), documented rather than resampling - oversampling would duplicate feature vectors and duplicate vectors are a leakage check this project already enforces",
+ "feature_schema_version": "stroke_feature_schema/1",
+ "feature_count": 19,
+ "missing_values": "never imputed; a sample without all 19 measured features is excluded, never zero-filled",
+ "split_policy": "match-level, deterministic; TEST isolated",
+ "approved": false,
+ "approval_note": "This configuration is written and versioned. It is NOT approved: gate G15 (training configuration approved) is BLOCKED and no owner is registered."
+}

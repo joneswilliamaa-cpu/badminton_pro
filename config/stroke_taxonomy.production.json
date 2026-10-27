@@ -1,0 +1,27 @@
+{
+  "taxonomy_version": "stroke-9-class-v1",
+  "taxonomy_name": "Badminton Production Stroke Taxonomy",
+  "class_count": 9,
+  "classes": [
+    {"id": 0, "name": "smash",       "display": "Smash"},
+    {"id": 1, "name": "drop",        "display": "Drop"},
+    {"id": 2, "name": "clear",       "display": "Clear"},
+    {"id": 3, "name": "drive",       "display": "Drive"},
+    {"id": 4, "name": "lift",        "display": "Lift"},
+    {"id": 5, "name": "net_shot",    "display": "Net Shot"},
+    {"id": 6, "name": "high_serve",  "display": "High Serve"},
+    {"id": 7, "name": "flick_serve", "display": "Flick Serve"},
+    {"id": 8, "name": "low_serve",   "display": "Low Serve"}
+  ],
+  "id_assignment": {
+    "source": "DECLARED_BY_THIS_CONFIG",
+    "note": "These ids are the production contract. They were NOT read from any dataset: no available corpus carries all nine of these labels, so no dataset-derived id assignment exists yet. A future training run must emit its own dataset-to-id mapping and it must agree with the names here, not with these numbers by coincidence."
+  },
+  "off_taxonomy_labels_that_must_never_be_mapped_in": [
+    "block", "net_kill", "press", "push", "serve"
+  ],
+  "mapping_prohibition": "No label outside the nine names above may be renamed, merged or mapped into a production class. `serve` in particular may not become high_serve or low_serve: the distinction is not recorded in the corpus that carries it.",
+  "derivation_prohibition": "high_serve and low_serve may not be derived from shuttle height, velocity, trajectory, court position, frame timing, confidence or any heuristic. Only an independently validated classifier trained on independent ground-truth labels may produce them.",
+  "generated_by": "PRODUCTION TRACK 1 - 9-class stroke model release gate",
+  "status": "DECLARED_NOT_YET_SATISFIED_BY_ANY_CHECKPOINT"
+}

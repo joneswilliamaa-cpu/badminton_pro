@@ -1,0 +1,23 @@
+{
+  "schema": "stroke_class_mapping/1",
+  "frozen": true,
+  "frozen_at": "2026-10-03",
+  "source": "config/stroke_attribute_schema.json stroke_classes (same order)",
+  "classes": [
+    {"id": 0, "key": "smash", "name": "Smash"},
+    {"id": 1, "key": "drop", "name": "Drop"},
+    {"id": 2, "key": "clear", "name": "Clear"},
+    {"id": 3, "key": "drive", "name": "Drive"},
+    {"id": 4, "key": "lift", "name": "Lift"},
+    {"id": 5, "key": "net_shot", "name": "Net Shot"},
+    {"id": 6, "key": "high_serve", "name": "High Serve"},
+    {"id": 7, "key": "flick_serve", "name": "Flick Serve"},
+    {"id": 8, "key": "low_serve", "name": "Low Serve"}
+  ],
+  "families": {
+    "SERVE": ["high_serve", "flick_serve", "low_serve"],
+    "NON_SERVE": ["smash", "drop", "clear", "drive", "lift", "net_shot"]
+  },
+  "never_a_class": ["block", "push", "net_kill", "press", "lob", "serve", "forehand",
+                    "backhand", "hit", "bounce", "react", "inaction"]
+}

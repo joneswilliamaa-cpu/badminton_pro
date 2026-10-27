@@ -1,0 +1,157 @@
+{
+  "config_version": "stroke_decision_rules_v1",
+  "taxonomy_version": "production_9_class_v1",
+  "rule_engine_version": "stroke_rules_v1",
+  "decision_schema_version": "stroke_decision_v1",
+
+  "what_these_numbers_are": "Operating points for a deterministic evidence engine. NOT ONE of them has been validated against labelled badminton data, because this project holds zero approved stroke labels. They are starting values chosen from the geometry of the sport, and every one is expected to move once ground truth exists. A score computed from them is an evidence_score, never a probability.",
+  "calibration_status": "NOT_CALIBRATED",
+  "calibration_status_meaning": "No reliability curve has been fitted and no threshold has been tuned on held-out data. Treating any output as a probability would misrepresent it.",
+
+  "side_agnostic_only": {
+    "rule": "No rule may use a left/right, forehand/backhand, handedness or stroke_side feature.",
+    "why": "src/components/shot_features.py marks left_arm_velocity, right_arm_velocity, left_wrist_trajectory, right_wrist_trajectory, racket_hand, handedness and stroke_side as RESTRICTED with the tag NOT_RELIABLE_LEFT_RIGHT. The project measured ~13% mirrored sides in its pose corpus. A rule built on them would encode a known-broken signal.",
+    "consequence": "Forehand/backhand cannot contribute evidence. This is a real limitation, not an omission."
+  },
+
+  "units": {
+    "height_m": "metres above the court plane",
+    "speed_mps": "metres per second",
+    "accel_mps2": "metres per second squared",
+    "angle_deg": "degrees; 0 = horizontal, negative = downward travel, positive = upward",
+    "distance_m": "metres",
+    "normalised": "0-1 fraction of a reference length, dimensionless",
+    "ratio": "dimensionless",
+    "frames": "video frames at the source frame rate",
+    "seconds": "seconds"
+  },
+
+  "thresholds": {
+    "contact_height": {
+      "overhead_min_m": {"value": 2.0, "unit": "height_m",
+        "note": "above this the contact is treated as overhead. A raised racket on a ~1.8 m player reaches roughly here."},
+      "high_min_m": {"value": 2.4, "unit": "height_m",
+        "note": "clearly above the head, the band a smash or clear is struck from"},
+      "low_max_m": {"value": 1.2, "unit": "height_m",
+        "note": "below this the contact is low; net shots, lifts and low serves live here"},
+      "net_height_m": {"value": 1.524, "unit": "height_m",
+        "note": "BWF net height at the centre. A fixed rule of the sport, not a tuned value."}
+    },
+    "racket_speed": {
+      "fast_min_mps": {"value": 15.0, "unit": "speed_mps", "note": "a committed swing"},
+      "controlled_max_mps": {"value": 8.0, "unit": "speed_mps",
+        "note": "below this the swing reads as placed rather than driven"}
+    },
+    "shuttle_speed": {
+      "smash_min_mps": {"value": 25.0, "unit": "speed_mps",
+        "note": "post-contact shuttle speed typical of an attacking smash at amateur to club level; professional smashes far exceed it"},
+      "drive_min_mps": {"value": 14.0, "unit": "speed_mps"},
+      "slow_max_mps": {"value": 8.0, "unit": "speed_mps",
+        "note": "net shots and low serves"}
+    },
+    "trajectory_angle": {
+      "steep_down_max_deg": {"value": -25.0, "unit": "angle_deg",
+        "note": "at or below this the shuttle is descending steeply; smash territory"},
+      "shallow_down_max_deg": {"value": -8.0, "unit": "angle_deg",
+        "note": "a controlled downward path, as in a drop"},
+      "flat_band_deg": {"value": 8.0, "unit": "angle_deg",
+        "note": "+/- this band around horizontal counts as flat; drives live here"},
+      "up_min_deg": {"value": 15.0, "unit": "angle_deg",
+        "note": "at or above this the shuttle is climbing; lifts, clears and high serves"},
+      "steep_up_min_deg": {"value": 35.0, "unit": "angle_deg",
+        "note": "a steep lift or a high serve"}
+    },
+    "vertical_velocity": {
+      "descending_max_mps": {"value": -3.0, "unit": "speed_mps",
+        "note": "negative is downward. A clear sign separating attacking from lifting strokes."},
+      "ascending_min_mps": {"value": 3.0, "unit": "speed_mps"}
+    },
+    "net_distance": {
+      "at_net_max_m": {"value": 1.5, "unit": "distance_m",
+        "note": "contact this close to the net is a front-court exchange"},
+      "mid_court_max_m": {"value": 4.0, "unit": "distance_m"},
+      "rear_court_min_m": {"value": 4.0, "unit": "distance_m"}
+    },
+    "landing_zone": {
+      "front_max_normalised": {"value": 0.33, "unit": "normalised",
+        "note": "fraction of the opponent half measured from the net"},
+      "rear_min_normalised": {"value": 0.66, "unit": "normalised"}
+    },
+    "court_zone": {
+      "front_max_normalised": {"value": 0.33, "unit": "normalised"},
+      "rear_min_normalised": {"value": 0.66, "unit": "normalised"}
+    },
+    "serve_context": {
+      "max_contact_height_m": {"value": 1.15, "unit": "height_m",
+        "note": "BWF law requires the whole racket head to be below the server's waist at contact. 1.15 m approximates a waist height; it is a proxy, not a measurement of the rule."},
+      "rally_opening_required": {"value": true,
+        "note": "a serve is the first contact of a rally. Without rally evidence, serve context is NOT_ESTABLISHED and no serve class may be scored."}
+    }
+  },
+
+  "evidence_weights": {
+    "note": "Per class, the features that contribute and how much. Weights sum to 1.0 within a class so a score is comparable across classes. They are not learned.",
+    "smash": {"contact_overhead": 0.2, "shuttle_speed_high": 0.3,
+              "trajectory_steep_down": 0.3, "racket_speed_fast": 0.2},
+    "drop": {"contact_overhead": 0.25, "shuttle_speed_slow": 0.25,
+             "trajectory_shallow_down": 0.3, "racket_speed_controlled": 0.2},
+    "clear": {"contact_overhead": 0.25, "trajectory_up": 0.3,
+              "landing_rear": 0.3, "racket_speed_fast": 0.15},
+    "drive": {"trajectory_flat": 0.4, "shuttle_speed_mid": 0.3,
+              "contact_not_overhead": 0.15, "net_distance_mid": 0.15},
+    "lift": {"contact_low": 0.25, "trajectory_steep_up": 0.35,
+             "vertical_velocity_ascending": 0.25, "landing_rear": 0.15},
+    "net_shot": {"contact_low": 0.2, "net_distance_at_net": 0.3,
+                 "shuttle_speed_slow": 0.25, "landing_front": 0.25},
+    "high_serve": {"serve_context": 0.3, "trajectory_steep_up": 0.3,
+                   "landing_rear": 0.25, "shuttle_speed_mid": 0.15},
+    "flick_serve": {"serve_context": 0.3, "racket_speed_fast": 0.25,
+                    "trajectory_up": 0.2, "landing_rear": 0.25},
+    "low_serve": {"serve_context": 0.35, "trajectory_flat": 0.2,
+                  "shuttle_speed_slow": 0.2, "landing_front": 0.25}
+  },
+
+  "decision": {
+    "min_evidence_score": {"value": 0.55, "unit": "ratio",
+      "note": "a class must reach this before the rule engine will name it"},
+    "min_margin_over_runner_up": {"value": 0.12, "unit": "ratio",
+      "note": "below this the two classes are not separated and the result is AMBIGUOUS"},
+    "min_feature_quality": {"value": 0.5, "unit": "ratio",
+      "note": "fraction of the features a class's weights reference that were MEASURED. Below this the class is not scored at all."},
+    "min_contact_confidence": {"value": 0.5, "unit": "ratio",
+      "note": "the contact layer is NOT_VALIDATED in this project, so this gates on its own reported confidence without treating that confidence as calibrated."},
+    "require_complete_temporal_window": {"value": true,
+      "note": "31 frames. An incomplete window yields INSUFFICIENT_EVIDENCE and is never padded."},
+    "laya_disagreement_is_ambiguous": {"value": true,
+      "note": "when the rule engine and Laya name different classes the result is AMBIGUOUS. No tie-break exists because no tie-break has been validated."}
+  },
+
+  "laya": {
+    "status": "NOT_CONFIGURED",
+    "status_detail": "No Laya module, package, endpoint, credential or configuration exists anywhere in this repository. A repository-wide search found the string only inside the words 'displayable' and 'playable'. The adapter is implemented and every failure path is tested, but it cannot be exercised against a real Laya until one is supplied.",
+    "endpoint": null,
+    "model": null,
+    "model_version": null,
+    "timeout_seconds": {"value": 8.0, "unit": "seconds"},
+    "max_retries": {"value": 1, "unit": "count"},
+    "mode": "synchronous",
+    "modes_supported": ["synchronous", "async_queue"],
+    "what_must_be_supplied": [
+      "an endpoint or a local model path",
+      "a model name and version string to record on every decision",
+      "whether it is reachable synchronously within the timeout above"
+    ],
+    "on_unavailable": "fall back to rule-only evidence; if that is insufficient, INSUFFICIENT_EVIDENCE. The video pipeline never fails because Laya is absent."
+  },
+
+  "review_states": {
+    "states": ["UNCERTAIN", "NOT_A_STROKE", "INSUFFICIENT_EVIDENCE", "AMBIGUOUS"],
+    "not_production_classes": true,
+    "when": {
+      "INSUFFICIENT_EVIDENCE": "incomplete 31-frame window, contact confidence below threshold, or no class reached min_feature_quality",
+      "AMBIGUOUS": "two classes within min_margin_over_runner_up, or rule and Laya disagree",
+      "UNCERTAIN": "top class reached min_feature_quality but not min_evidence_score",
+      "NOT_A_STROKE": "reserved for a reviewer; the engine does not assert it, because rejecting the premise of a contact event is a judgement the unvalidated contact layer cannot make for itself"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+# Annotation records are not committed by default: they hold footage-derived data about
+# real people. Back them up deliberately.
+*
+!.gitignore

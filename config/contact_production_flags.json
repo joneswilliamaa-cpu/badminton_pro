@@ -1,0 +1,11 @@
+{
+ "schema": "contact_production_flags/1",
+ "comment": "Every value below is today's production behaviour. Changing any of them needs the owner's explicit authorisation and a dashboard restart. Rollback = restore these values (or delete this file) and restart. See reports/DOUBLES_CONTACT_ROLLBACK.md.",
+ "flags": {
+  "court_policy": "production_first_valid",
+  "shuttle_trajectory": false,
+  "temporal_contact": false,
+  "doubles_attribution": false,
+  "contact_diagnostics": false
+ }
+}

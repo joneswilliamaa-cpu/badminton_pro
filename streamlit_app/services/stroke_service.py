@@ -63,6 +63,12 @@ TAXONOMY_PATH = os.path.join(ROOT, "SHOT_LABEL_TAXONOMY.json")
 NOT_DECLARED = "NOT_DECLARED"
 
 
+
+def _player_shot_counts(records, names=None):
+    """Per-player shot counts, keyed by persistent player when the analysis is resolved."""
+    from streamlit_app.services import player_identity_service as PIDS
+    return PIDS.player_shot_counts(records, names)
+
 def _taxonomy_document() -> Dict[str, Any]:
     """The taxonomy file, or an empty document when it cannot be read."""
     import json
@@ -585,13 +591,15 @@ def events(records: Optional[Sequence[dict]] = None,
     # carries the label and the event id, and the track lives in the attribution block
     # beside it. Nothing joined the two, so no event could ever name a player.
     by_event = {e["event_id"]: e for e in SE.shot_events(frames, names)}
+    from streamlit_app.services import player_identity_service as PIDS
+    owners = PIDS.persistent_index(frames)
 
     out = []
     for prediction in AS.shot_predictions(frames):
         event = by_event.get(prediction.get("event_id")) or {}
         # ONLY an ATTRIBUTED event carries a track. An ambiguous one keeps its place in
         # the list and names nobody.
-        track = SE._track_key(event["track_id"]) if event.get("attributed") else None
+        track = PIDS.owner_key(event, owners) if event.get("attributed") else None
         out.append({
             "frame_index": prediction.get("frame_index"),
             "timestamp_seconds": prediction.get("timestamp_seconds"),
@@ -862,7 +870,7 @@ def candidates_by_player(records: Optional[Sequence[dict]] = None,
             # measurement to a limitation of a different layer.
             "total": total,
             "rows": [],
-            "excluded": SE.player_shot_counts(records, names)["excluded"],
+            "excluded": _player_shot_counts(records, names)["excluded"],
             "excluded_rows": SE.player_shot_counts(records,
                                                    names)["excluded_rows"],
             "message": attribution["message"],

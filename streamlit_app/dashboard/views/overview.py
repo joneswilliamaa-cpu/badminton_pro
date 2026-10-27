@@ -28,6 +28,8 @@ from streamlit_app.services import display_service as DS                  # noqa
 from streamlit_app.services import pipeline_service as PS                 # noqa: E402
 from streamlit_app.dashboard import state as ST                           # noqa: E402
 from streamlit_app.dashboard.components import empty_state as ES          # noqa: E402
+from streamlit_app.services import match_format_service as MF          # noqa: E402
+from streamlit_app.dashboard.components import format_notice as FN     # noqa: E402
 from streamlit_app.dashboard.components import metric_card as MC          # noqa: E402
 from streamlit_app.dashboard.components import navigation as NAV          # noqa: E402
 from streamlit_app.dashboard.pillars import coach_dashboard as CD          # noqa: E402
@@ -193,6 +195,85 @@ def upload_panel() -> None:
         st.rerun()
 
 
+SUMMARY_KEY = "ov_event_summary"
+
+
+def _video_facts(ctx) -> None:
+    """Video and analysis facts. Cheap: all of it is already in the loaded analysis."""
+    analysis = ctx.get("analysis") or {}
+    meta = st.session_state.get("video_metadata") or {}
+    name = ST.short_name(analysis.get("video")) or "the loaded analysis"
+    facts = [
+        ("Video", name, "🎬"),
+        ("Duration", _num(meta.get("duration_seconds"), "seconds"), "⏱"),
+        ("Resolution", meta.get("resolution"), "🖥"),
+        ("Frame rate", _num(meta.get("fps"), "fps"), "🎞"),
+        ("Players detected", analysis.get("players") and len(analysis["players"]), "👤"),
+        ("Frames analysed", analysis.get("frames"), "🔢"),
+    ]
+    columns = st.columns(len(facts))
+    for column, (title, value, icon) in zip(columns, facts):
+        column.markdown(
+            MC.html(title, str(value) if value is not None else "Not available", icon,
+                    available=value is not None),
+            unsafe_allow_html=True)
+
+
+def _event_summary(ctx) -> None:
+    """
+    Contacts, strokes and rallies for this video.
+
+    Behind a button on purpose: the counts come from the contact detector and the stroke
+    classifier, and loading those on a landing page would make every visit wait for two
+    checkpoints. Once produced they are cached, so opening Contact & Stroke afterwards is
+    immediate and shows the identical numbers.
+    """
+    st.markdown("<div class='bd-section'>Event summary</div>", unsafe_allow_html=True)
+    if not st.session_state.get(SUMMARY_KEY):
+        if st.button("Load event summary", key="ov_load_events", type="primary"):
+            st.session_state[SUMMARY_KEY] = True
+            st.rerun()
+        st.caption("Contacts, strokes and rallies are produced by the contact detector "
+                   "and the stroke classifier. They load on request so this page stays "
+                   "immediate.")
+        return
+    try:
+        from streamlit_app.dashboard.views import contact_stroke as CS
+        result = CS.result_for(ctx)
+    except Exception:                                                # noqa: BLE001
+        import logging
+        logging.getLogger("dashboard").exception("overview event summary failed")
+        st.warning("The event summary could not be produced. The rest of this page is "
+                   "unaffected, and the Contact & Stroke page will report why.")
+        return
+    events = list(result.get("events") or [])
+    rallies = result.get("rallies") or []
+    if isinstance(rallies, dict):
+        rallies = list(rallies.get("rallies") or [])
+    named = [e for e in events
+             if e.get("stroke") and e.get("stroke") != "Unknown"]
+    cards = st.columns(4)
+    for column, (title, value, icon) in zip(cards, (
+            ("Contacts", len(events), "◉"),
+            ("Strokes named", len(named), "🏸"),
+            ("Strokes unknown", len(events) - len(named), "❔"),
+            ("Rallies", len(rallies), "🔄"))):
+        column.markdown(MC.html(title, str(value), icon, available=True),
+                        unsafe_allow_html=True)
+    st.caption("These are this video's own counts. Open **Contact & Stroke** for the "
+               "event table, or **Reports** to download them.")
+
+
+def _format_notice(ctx) -> None:
+    """The doubles limitation, once, before any count on this page."""
+    from streamlit_app.dashboard.views import contact_stroke as CS
+    try:
+        result = CS.result_for(ctx)
+    except Exception:                                            # noqa: BLE001
+        return
+    FN.banner(MF.format_of(result))
+
+
 def render(ctx) -> None:
     """
     The unified AI Coach dashboard.
@@ -210,6 +291,12 @@ def render(ctx) -> None:
         st.divider()
         upload_panel()
         return
+
+    _video_facts(ctx)
+    st.divider()
+    _format_notice(ctx)
+    _event_summary(ctx)
+    st.divider()
 
     def open_player(track):
         ST.select(track, ctx)

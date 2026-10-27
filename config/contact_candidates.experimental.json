@@ -1,0 +1,11 @@
+{
+ "config_version": "contact_candidates_experimental/1",
+ "enabled": false,
+ "mode": "experimental",
+ "rally_adapter": {
+  "enabled": false,
+  "policy": "CONFIRMED_ONLY",
+  "dedup_window_seconds": 0.2
+ },
+ "note": "Experimental contact-candidate layer and its rally adapter. Disabled. Nothing in production reads this file: the dashboard's Contact & Stroke page (streamlit_app/services/contact_stroke_service.py) and config/unified_pipeline.yaml are unchanged. Enabling it here would not enable anything in production; promotion requires the contact acceptance criteria in CONTACT_GROUND_TRUTH_FINAL.json on independently reviewed labels."
+}

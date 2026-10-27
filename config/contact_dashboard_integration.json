@@ -1,0 +1,5 @@
+{
+ "schema": "contact_dashboard_integration/1",
+ "comment": "Which analysis the coach dashboard's Contact & Stroke page runs. 'legacy' (the default) is today's path, exactly. 'flagged_analysis' routes through src/contact_events/flagged_analysis.py, which with every flag in contact_production_flags.json at its default returns the legacy analysis itself. Changing this needs the owner's authorisation and a dashboard restart. See reports/DASHBOARD_FLAGGED_ANALYSIS_INTEGRATION.md.",
+ "route": "legacy"
+}

@@ -59,6 +59,21 @@ SCOPED_KEYS = (
     # player with nothing on screen to say so, so both are cleared with everything else.
     "cd_context",
     "cd_history",
+    # The Contact & Stroke screen's filters and selections. Every one of them names a
+    # player, a rally, a stroke or an event INSIDE one video, so all of them must die with
+    # the video. The confidence slider is included deliberately: it defaults to the
+    # detector's own operating point, and a value carried over from other footage would
+    # silently hide events on the new one with nothing on screen to say why.
+    "cs_minconf",
+    "cs_player",
+    "cs_rally",
+    "cs_stroke",
+    "cs_timeline",
+    "cs_tl_pick",
+    "cs_rally_pick",
+    # The rendered overlay's path. Scoped because showing another video's render beside
+    # this video's event table is the worst available failure on this screen.
+    "cs_overlay_path",
 )
 
 # Preferences that belong to the person, not the footage, and survive a video change.

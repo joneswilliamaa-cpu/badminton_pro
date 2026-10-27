@@ -123,6 +123,17 @@ def run_one(ep, cfg):
     return None, (recs[0] if recs else None)
 
 
+def denominators(detail):
+    """(positives, negatives) of a scored set. A positive is an episode whose truth is a
+    track: correct, missed, OR answered with the WRONG track (a false association whose truth
+    is a player). Corrected 2026-10-22: the wrong-player case was left out of the positives,
+    which overstated recall whenever it occurred (the broader revalidation's 11/19 = 0.579 is
+    11/20 = 0.55). A negative is an episode whose truth is NO_VALID_PLAYER."""
+    pos = sum(1 for d in detail if d["truth"] is not None)
+    neg = sum(1 for d in detail if d["truth"] is None)
+    return pos, neg
+
+
 def score_set(rows, frozen, cfg):
     """Confusion over one set of labelled episodes."""
     out = {"n": 0, "correct": 0, "false_association": 0, "miss": 0,
@@ -154,10 +165,10 @@ def score_set(rows, frozen, cfg):
                               "n_candidates": L["n_candidates"],
                               "status": (rec or {}).get("status"),
                               "reason": (rec or {}).get("reason")})
-    n_pos = out["correct"] + out["miss"]
-    n_neg = out["correct_rejection"] + sum(
-        1 for d in out["detail"] if d["kind"] == "false_association"
-        and d["truth"] is None)
+    n_pos, n_neg = denominators(out["detail"])
+    out["wrong_player_association"] = sum(1 for d in out["detail"]
+                                          if d["kind"] == "false_association"
+                                          and d["truth"] is not None)
     out["association_precision"] = (None if not out["policy_associated"] else
                                     round(out["correct"] / out["policy_associated"], 4))
     out["association_recall"] = (None if not n_pos else

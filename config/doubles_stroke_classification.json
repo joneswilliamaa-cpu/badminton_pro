@@ -1,0 +1,11 @@
+{
+ "schema": "doubles_stroke_classification_config/1",
+ "status": "INTEGRATED_DISABLED",
+ "enabled": false,
+ "status_note": "Off by default and fails closed. Hitter attribution reuses src/contact_events/doubles_attribution unchanged. No stroke classifier supports four players: DOUBLES and UNKNOWN_FORMAT events are always `unsupported`. The only backend, `bst`, is SINGLES-only and governed by config/bst_stroke_classifier.json (itself disabled, no checkpoint). See reports/DOUBLES_STROKE_CLASSIFICATION.md.",
+ "classifier_backend": null,
+ "classifier_backends_supported": {"bst": "SINGLES only, via src/stroke_bst (its own config decides whether it may run)"},
+ "device": "cpu",
+ "abstain_below_score": null,
+ "abstain_below_score_note": "an OWNER-set threshold on the uncalibrated classifier score; unset means no score threshold is applied (none has been validated)"
+}

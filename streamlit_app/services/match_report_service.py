@@ -1,0 +1,394 @@
+"""
+The user-facing match report: PDF, JSON and CSV over one completed analysis.
+
+WHAT THIS IS AND IS NOT
+    It is a presentation layer. Every figure is read from `contact_stroke_service`'s
+    analysis result and from the loaded perception records. Nothing is recomputed here,
+    no model is loaded, and no number is invented.
+
+WHAT STAYS OUT OF THE USER REPORT
+    Research governance - approval registries, label-mapping status, taxonomy activation
+    states, DO_NOT_SHIP flags. Those describe how the project decides what it may say,
+    not what happened in this match, and a coach reading a match report has no use for
+    them.
+
+WHAT STAYS IN
+    Real limits that change how a number should be read: which classes the model can
+    emit, that side rather than identity is what the pipeline resolves, and that model
+    validation figures are not this video's accuracy. Removing those would not be tidying
+    - it would make the report claim more than it measured.
+"""
+from __future__ import annotations
+
+import collections
+import csv
+import datetime
+import io
+import json
+import os
+from typing import Any, Dict, List, Optional, Sequence
+
+SERVICE_VERSION = "match_report_service/1"
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import sys                                                               # noqa: E402
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
+from streamlit_app.services import match_format_service as MF            # noqa: E402
+
+
+def _format(result: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """
+    The match format for this result, from the ONE service that decides it.
+
+    Read here rather than re-derived, so an exported file cannot describe a different
+    format from the page the reader exported it from.
+    """
+    return MF.format_of(result)
+
+
+def _now() -> str:
+    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+
+
+def _num(value) -> Optional[float]:
+    try:
+        result = float(value)
+    except (TypeError, ValueError):
+        return None
+    return None if result != result else result
+
+
+def _clock(seconds) -> str:
+    value = _num(seconds)
+    if value is None:
+        return "—"
+    minutes, rest = divmod(int(round(value)), 60)
+    return "%02d:%02d" % (minutes, rest)
+
+
+def _rally_rows(result):
+    """
+    The rally list, from wherever the caller's result holds it.
+
+    The canonical analysis nests them under `result["rally"]["rallies"]`. Reading a
+    top-level "rallies" key reported 0 rallies in the report while the dashboard showed
+    four, which is precisely the cross-page disagreement a report must never introduce.
+    """
+    result = result or {}
+    block = result.get("rally")
+    if isinstance(block, dict):
+        return list(block.get("rallies") or [])
+    rallies = result.get("rallies") or []
+    if isinstance(rallies, dict):
+        rallies = list(rallies.get("rallies") or [])
+    return list(rallies)
+
+
+# ------------------------------------------------------------------ assembly
+def build(result: Optional[Dict[str, Any]], analysis: Optional[Dict[str, Any]] = None,
+          video_name: Optional[str] = None) -> Dict[str, Any]:
+    """
+    One report structure, shared by all three formats.
+
+    Returns a payload with `available: False` and a reason rather than raising, so the
+    Reports page can explain an empty state instead of crashing on one.
+    """
+    if not result or not (result.get("events") or _rally_rows(result)):
+        return {
+            "available": False,
+            "reason": ("No completed analysis is loaded. Run a video on the Video "
+                       "Analysis page, then return here."),
+            "service_version": SERVICE_VERSION,
+            "generated_at": _now(),
+        }
+
+    # Keys read from `contact_stroke_service`'s own rows, not assumed:
+    #   event  -> clock, frame_id, player_id, contact, stroke, stroke_confidence,
+    #             contact_confidence, rally_id, timestamp_seconds
+    #   rally  -> rally_ref, start_clock, end_clock, duration_seconds, stroke_count,
+    #             sequence[{order, clock, player_id, stroke_display, confidence}]
+    events = list(result.get("events") or [])
+    rallies = _rally_rows(result)
+    model = result.get("model") or result.get("models") or {}
+    video = result.get("video") or {}
+    unknown_display = "Unknown"
+
+    def _stroke_of(event):
+        name = event.get("stroke")
+        if not name or name == unknown_display:
+            return None
+        return name
+
+    named = [e for e in events if _stroke_of(e)]
+    unknown = [e for e in events if not _stroke_of(e)]
+    per_stroke = collections.Counter(_stroke_of(e) for e in named)
+    per_player = collections.defaultdict(lambda: collections.Counter())
+    contacts_per_player = collections.Counter()
+    for event in events:
+        who = event.get("player_id") or "Unattributed"
+        contacts_per_player[who] += 1
+        name = _stroke_of(event)
+        if name:
+            per_player[who][name] += 1
+
+    durations = [_num(r.get("duration_seconds")) for r in rallies]
+    durations = [d for d in durations if d is not None]
+    confidences = [_num(e.get("stroke_confidence")) for e in named]
+    confidences = [c for c in confidences if c is not None]
+    seconds = [_num(e.get("timestamp_seconds")) for e in events]
+    seconds = [v for v in seconds if v is not None]
+
+    rally_players = collections.defaultdict(set)
+    for rally in rallies:
+        for step in (rally.get("sequence") or []):
+            who = step.get("player_id") or "Unattributed"
+            rally_players[who].add(rally.get("rally_ref"))
+
+    players = []
+    for who in sorted(contacts_per_player):
+        players.append({
+            "player": who,
+            "contacts": contacts_per_player[who],
+            "strokes_named": sum(per_player[who].values()),
+            "unknown": contacts_per_player[who] - sum(per_player[who].values()),
+            "rallies": len(rally_players.get(who, ())),
+            "by_stroke": dict(per_player[who].most_common()),
+        })
+
+    labels = list(model.get("stroke_labels") or model.get("labels")
+                  or model.get("source_labels") or [])
+
+    return {
+        "available": True,
+        "service_version": SERVICE_VERSION,
+        "generated_at": _now(),
+        "overview": {
+            "video": video_name or video.get("name")
+            or (analysis or {}).get("video") or "the loaded analysis",
+            "duration_seconds": video.get("duration_seconds")
+            or (analysis or {}).get("wall_seconds"),
+            "resolution": video.get("resolution"),
+            "fps": video.get("fps"),
+            "frames_analysed": video.get("frames") or (analysis or {}).get("frames"),
+            "players_detected": len([p for p in players
+                                     if p["player"] != "Unattributed"]),
+            "contacts": len(events),
+            "strokes_named": len(named),
+            "strokes_unknown": len(unknown),
+            "rallies": len(rallies),
+        },
+        "players": players,
+        # THE FORMAT HEADER. A file read on its own must say what a row is a total over,
+        # because "player_01: 6 contacts" in a doubles export is two people's work and
+        # nothing else in the file would reveal it.
+        "match_format": _format(result)["format"].lower(),
+        "aggregation_level": _format(result)["aggregation_level"].lower(),
+        "person_level_validated": _format(result)["person_level_valid"],
+        "per_half": MF.export_block(result, players, ref_key="player"),
+        "contacts": {
+            "total": len(events),
+            "per_player": dict(contacts_per_player.most_common()),
+            "first": _clock(min(seconds)) if seconds else "\u2014",
+            "last": _clock(max(seconds)) if seconds else "\u2014",
+        },
+        "strokes": {
+            "named": len(named),
+            "unknown": len(unknown),
+            "distribution": dict(per_stroke.most_common()),
+            "mean_confidence": (round(sum(confidences) / len(confidences), 3)
+                                if confidences else None),
+            "classes_the_model_can_emit": labels,
+        },
+        "rallies": {
+            "total": len(rallies),
+            "mean_duration_seconds": (round(sum(durations) / len(durations), 2)
+                                      if durations else None),
+            "longest_seconds": (round(max(durations), 2) if durations else None),
+            "list": [{
+                "rally": r.get("rally_ref"),
+                "start": r.get("start_clock"),
+                "end": r.get("end_clock"),
+                "duration_seconds": r.get("duration_seconds"),
+                "strokes": r.get("stroke_count"),
+                "sequence": ["%s \u2014 %s" % (
+                    step.get("player_id") or "Unattributed",
+                    step.get("stroke_display") or unknown_display)
+                    for step in (r.get("sequence") or [])],
+            } for r in rallies],
+        },
+        "analysis_metadata": {
+            "stroke_model": model.get("stroke_model_version")
+            or model.get("model_version"),
+            "contact_detector": model.get("contact_model_version")
+            or model.get("detector_version"),
+            "classes_trained": len(labels) or None,
+            # Kept, because it changes how the numbers above should be read.
+            "player_identity_note": (
+                "The pipeline resolves which SIDE of the court played each stroke. It "
+                "does not identify people, so players appear by side."),
+            "accuracy_note": (
+                "Model validation figures are measured on held-out footage and are not "
+                "an accuracy for this video, which has no ground truth."),
+        },
+    }
+
+
+def json_bytes(report: Dict[str, Any]) -> bytes:
+    return json.dumps(report, indent=1, ensure_ascii=False,
+                      default=str).encode("utf-8")
+
+
+CSV_COLUMNS = ("rally", "time", "frame", "player", "match_format",
+               "aggregation_level", "contact", "stroke", "confidence")
+
+
+def csv_text(result: Optional[Dict[str, Any]]) -> str:
+    """One row per event, in the columns a spreadsheet user expects."""
+    buffer = io.StringIO()
+    writer = csv.DictWriter(buffer, fieldnames=list(CSV_COLUMNS),
+                            extrasaction="ignore")
+    writer.writeheader()
+    fmt = _format(result)
+    for event in list((result or {}).get("events") or []):
+        writer.writerow({
+            "rally": event.get("rally_id"),
+            "time": event.get("clock"),
+            "frame": event.get("frame_id"),
+            # On doubles this column names a HALF, so it is labelled as one rather than
+            # left as a reference a spreadsheet reader would take for a person.
+            "player": MF.label_for(event.get("player_id"), fmt),
+            "match_format": fmt["format"].lower(),
+            "aggregation_level": fmt["aggregation_level"].lower(),
+            "contact": "yes" if event.get("contact") else "no",
+            "stroke": event.get("stroke") or "Unknown",
+            "confidence": event.get("stroke_confidence"),
+        })
+    return buffer.getvalue()
+
+
+def pdf_available() -> bool:
+    try:
+        import reportlab                                             # noqa: F401
+        return True
+    except ImportError:
+        return False
+
+
+def pdf_bytes(report: Dict[str, Any]) -> Optional[bytes]:
+    """
+    The match report as a real PDF.
+
+    Returns None when reportlab is absent rather than writing HTML under a .pdf name:
+    a file that lies about its own format is worse than an honest refusal.
+    """
+    if not pdf_available() or not report.get("available"):
+        return None
+    from reportlab.lib import colors
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+    from reportlab.lib.units import mm
+    from reportlab.platypus import (SimpleDocTemplate, Paragraph, Spacer, Table,
+                                    TableStyle)
+
+    buffer = io.BytesIO()
+    doc = SimpleDocTemplate(buffer, pagesize=A4, title="Badminton match report",
+                            leftMargin=18 * mm, rightMargin=18 * mm,
+                            topMargin=16 * mm, bottomMargin=16 * mm)
+    styles = getSampleStyleSheet()
+    h1 = ParagraphStyle("h1", parent=styles["Heading1"], fontSize=18, spaceAfter=4)
+    h2 = ParagraphStyle("h2", parent=styles["Heading2"], fontSize=12, spaceBefore=10,
+                        spaceAfter=4)
+    body = ParagraphStyle("body", parent=styles["BodyText"], fontSize=9, leading=13)
+    dim = ParagraphStyle("dim", parent=body, textColor=colors.HexColor("#5b6472"))
+
+    def table(rows, widths=None):
+        item = Table(rows, colWidths=widths, hAlign="LEFT")
+        item.setStyle(TableStyle([
+            ("FONTSIZE", (0, 0), (-1, -1), 8.5),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+            ("TOPPADDING", (0, 0), (-1, -1), 4),
+            ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#eef2f7")),
+            ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+            ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#c9d2de")),
+            ("VALIGN", (0, 0), (-1, -1), "TOP"),
+        ]))
+        return item
+
+    story: List[Any] = []
+    overview = report["overview"]
+    story.append(Paragraph("Badminton match report", h1))
+    story.append(Paragraph("Generated %s" % report["generated_at"], dim))
+
+    story.append(Paragraph("1. Match overview", h2))
+    story.append(table([
+        ["Video", str(overview["video"])[:70]],
+        ["Duration", "%s s" % overview["duration_seconds"]
+         if overview["duration_seconds"] else "—"],
+        ["Resolution", overview["resolution"] or "—"],
+        ["Frame rate", overview["fps"] or "—"],
+        ["Players detected", overview["players_detected"]],
+        ["Contacts", overview["contacts"]],
+        ["Strokes named", overview["strokes_named"]],
+        ["Strokes unknown", overview["strokes_unknown"]],
+        ["Rallies", overview["rallies"]],
+    ], [45 * mm, 120 * mm]))
+
+    story.append(Paragraph("2. Player statistics", h2))
+    rows = [["Player", "Contacts", "Strokes named", "Unknown", "Rallies"]]
+    for player in report["players"]:
+        rows.append([player["player"], player["contacts"], player["strokes_named"],
+                     player["unknown"], player["rallies"]])
+    story.append(table(rows, [45 * mm, 28 * mm, 34 * mm, 26 * mm, 26 * mm]))
+
+    story.append(Paragraph("3. Contact analysis", h2))
+    contacts = report["contacts"]
+    story.append(table([["Total contacts", contacts["total"]],
+                        ["First contact", contacts["first"]],
+                        ["Last contact", contacts["last"]]],
+                       [45 * mm, 60 * mm]))
+
+    story.append(Paragraph("4. Stroke analysis", h2))
+    strokes = report["strokes"]
+    rows = [["Stroke", "Count"]]
+    for name, count in strokes["distribution"].items():
+        rows.append([str(name), count])
+    if strokes["unknown"]:
+        rows.append(["Unknown", strokes["unknown"]])
+    story.append(table(rows, [60 * mm, 30 * mm]))
+    if strokes["mean_confidence"] is not None:
+        story.append(Paragraph("Mean confidence of named strokes: %s"
+                               % strokes["mean_confidence"], body))
+
+    story.append(Paragraph("5. Rally analysis", h2))
+    rallies = report["rallies"]
+    rows = [["Rally", "Start", "End", "Duration (s)", "Strokes"]]
+    for rally in rallies["list"]:
+        rows.append([rally["rally"], rally["start"], rally["end"],
+                     rally["duration_seconds"], rally["strokes"]])
+    story.append(table(rows, [30 * mm, 30 * mm, 30 * mm, 34 * mm, 26 * mm]))
+
+    story.append(Paragraph("6. Performance summary", h2))
+    story.append(table([
+        ["Mean rally duration", "%s s" % rallies["mean_duration_seconds"]
+         if rallies["mean_duration_seconds"] is not None else "—"],
+        ["Longest rally", "%s s" % rallies["longest_seconds"]
+         if rallies["longest_seconds"] is not None else "—"],
+        ["Strokes named", strokes["named"]],
+        ["Strokes unknown", strokes["unknown"]],
+    ], [45 * mm, 60 * mm]))
+
+    story.append(Paragraph("7. Analysis metadata", h2))
+    meta = report["analysis_metadata"]
+    story.append(table([
+        ["Stroke model", str(meta.get("stroke_model") or "—")[:60]],
+        ["Contact detector", str(meta.get("contact_detector") or "—")[:60]],
+        ["Classes the model can emit", meta.get("classes_trained") or "—"],
+    ], [55 * mm, 110 * mm]))
+    story.append(Spacer(1, 4))
+    story.append(Paragraph(meta["player_identity_note"], dim))
+    story.append(Paragraph(meta["accuracy_note"], dim))
+
+    doc.build(story)
+    return buffer.getvalue()

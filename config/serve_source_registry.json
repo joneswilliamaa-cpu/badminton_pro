@@ -1,0 +1,807 @@
+{
+ "registry_version": "serve_source_registry/1",
+ "purpose": "PHASE 5A: every source investigated for High Serve / Low Serve / Flick Serve, with first-party evidence. This file holds DOCUMENTED FACTS and mapping decisions only. Every COUNT is computed by scripts/audit_serve_datasets.py from the source files; none is typed here.",
+ "is_a_findings_record_not_a_permission_grant": true,
+ "licence_statements_are_verbatim": "Each licence_statement is copied from the named first-party location. Where two first-party statements disagree both are kept; neither is resolved in either's favour.",
+ "frozen_taxonomy": [
+  "smash",
+  "drop",
+  "clear",
+  "drive",
+  "lift",
+  "net_shot",
+  "high_serve",
+  "flick_serve",
+  "low_serve"
+ ],
+ "taxonomy_serve_definitions": {
+  "source": "docs/STROKE_ANNOTATION_GUIDE.md",
+  "high_serve": "high and deep, landing near the back of the service court",
+  "flick_serve": "begins like a low serve, then flicks up fast and flat over the receiver",
+  "low_serve": "just clears the net into the front of the service court"
+ },
+ "mapping_bases": {
+  "EXPLICIT_NAME": "the source label names the production class itself (High Serve / Low Serve / Flick Serve). Direct.",
+  "DOCUMENTED_DEFINITION": "the source's own published definition of its label matches the production definition. Both quotes are recorded. Direct.",
+  "EVIDENCE_RULE": "the label maps only when a named per-event field satisfies an existing project rule (config/stroke_attribute_schema.json serve_evidence_rules); otherwise REVIEW_REQUIRED.",
+  "GENERIC": "a serve with no subtype. SERVE EVENT -> MANUAL_REVIEW. Never High Serve, never Low Serve.",
+  "UNDOCUMENTED": "a subtype name with no published definition. Not assumed equal to a production class. REVIEW_REQUIRED.",
+  "COVERS_TWO_CLASSES": "the source definition spans two production classes (e.g. a long serve is high OR flick). REVIEW_REQUIRED.",
+  "CONTRADICTORY": "one event carries two mutually exclusive production subtypes. REVIEW_REQUIRED.",
+  "NOT_IN_TAXONOMY": "a serve type the frozen taxonomy has no class for. REVIEW_REQUIRED, never forced into a class."
+ },
+ "search_log": {
+  "performed": "2026-09-27",
+  "github_queries": [
+   "badminton-hit-detection",
+   "badminton serve",
+   "badminton service",
+   "badminton service height",
+   "badminton serve classification",
+   "service fault badminton",
+   "TemPose"
+  ],
+  "zenodo_queries": [
+   "badminton serve",
+   "badminton service",
+   "badminton stroke video"
+  ],
+  "web_queries": [
+   "badminton serve dataset high serve low serve flick serve video annotations Mendeley Data / IEEE DataPort / Papers with Code",
+   "Badminton Activity Recognition BAR dataset 12 strokes",
+   "VideoBadminton dataset licence"
+  ],
+  "result": "No dedicated serve-TYPE dataset was found in any searched venue. The serve-specific repositories found are service-LEGALITY (fault / service-height) projects - section 17 of the brief - and none publishes a labelled serve-type dataset."
+ },
+ "sources": [
+  {
+   "id": "BFMD",
+   "name": "BFMD",
+   "brief_letter": "A",
+   "official_github": "https://github.com/Ning-D/BFMD",
+   "official_dataset_page": "https://github.com/Ning-D/BFMD",
+   "paper": "BFMD: A Full-Match Badminton Dense Dataset for Dense Shot Captioning (CVPR 2026 Workshops, CVSports) - https://openaccess.thecvf.com/content/CVPR2026W/CVsports/papers/Ding_BFMD_A_Full-Match_Badminton_Dense_Dataset_for_Dense_Shot_Captioning_CVPRW_2026_paper.pdf (cited in dataset/BFMD_data/README.md)",
+   "download_url": "dataset/BFMD_data/download_youtube.py (YouTube references in Badminton_video_list.csv)",
+   "verification": "ANNOTATIONS_COUNTED_AND_FEATURES_BUILT",
+   "video_availability": "SOURCE_VIDEO_EXTERNAL",
+   "video_reference": "YouTube URLs listed in dataset/BFMD_data/Badminton_video_list.csv; 12 singles videos held locally in dataset/BFMD_data/videos",
+   "media": {
+    "actual_video_downloadable": "YES",
+    "original_video_available": "YES",
+    "frame_images_only": "NO",
+    "video_clips": "NO",
+    "full_matches": "YES"
+   },
+   "annotation": {
+    "format": "JSON",
+    "temporal": "stroke-event",
+    "contact_frame": "explicit",
+    "start_frame": "unavailable",
+    "end_frame": "unavailable",
+    "player_id": "available",
+    "match_id": "available",
+    "shuttle_trajectory": "available (TrackNet output, machine-generated)",
+    "pose": "available",
+    "court": "available",
+    "racket": "unavailable"
+   },
+   "licence_statement": "No LICENSE file in the repository and no GitHub licence label (verified 2026-09-27 via the GitHub API: license null). Project determination 2026-09-23: LICENSE_BLOCKED, non-commercial research only (reports/bfmd_rights_assessment.md).",
+   "source_owner": "annotations: BFMD authors; video: BWF (YouTube uploads)",
+   "rights_status": "LICENSE_BLOCKED",
+   "label_mappings": [
+    {
+     "source_label": "serve",
+     "result": "MANUAL_REVIEW",
+     "basis": "GENERIC",
+     "justification": "BFMD's 'serve' carries serve_type 'unspecified_serve' on every row."
+    },
+    {
+     "source_label": "flick_serve",
+     "result": "flick_serve",
+     "basis": "EXPLICIT_NAME",
+     "justification": "BFMD labels this subtype by name; serve_type 'flick_serve'."
+    }
+   ]
+  },
+  {
+   "id": "BadmintonDB",
+   "name": "BadmintonDB",
+   "brief_letter": "B",
+   "official_github": "https://github.com/kwban/badminton-db",
+   "official_dataset_page": "https://github.com/kwban/badminton-db",
+   "paper": "BadmintonDB: A Badminton Dataset for Player-specific Match Analysis and Prediction - https://dl.acm.org/doi/abs/10.1145/3552437.3555696 (README 'Published paper')",
+   "download_url": "https://github.com/kwban/badminton-db (annotations); YouTube URL table in the README (video)",
+   "verification": "ANNOTATIONS_COUNTED",
+   "video_availability": "SOURCE_VIDEO_EXTERNAL",
+   "video_reference": "the per-match YouTube URL table in the repository README; 9 matches downloaded to data/raw/broadcast/BadmintonDB",
+   "media": {
+    "actual_video_downloadable": "YES",
+    "original_video_available": "UNKNOWN",
+    "frame_images_only": "NO",
+    "video_clips": "NO",
+    "full_matches": "YES"
+   },
+   "annotation": {
+    "format": "ELAN (.eaf) and JSON",
+    "temporal": "interval",
+    "contact_frame": "unavailable",
+    "start_frame": "available (StrokeBegin, seconds)",
+    "end_frame": "available (StrokeEnd, seconds)",
+    "player_id": "available",
+    "match_id": "available",
+    "shuttle_trajectory": "unavailable",
+    "pose": "unavailable",
+    "court": "unavailable",
+    "racket": "unavailable"
+   },
+   "original_video_note": "Phase 4 alignment of the downloaded uploads is REVIEW on 9/9 (camera-switch-vs-cut test below the pre-registered bar; Singapore Open 2019 shows no signal). Whether the downloaded uploads are the ones the annotators used is UNKNOWN.",
+   "licence_statement": "No LICENSE file and no GitHub licence label (GitHub API: license null, 2026-09-27).",
+   "source_owner": "annotations: BadmintonDB authors; video: BWF (YouTube uploads)",
+   "rights_status": "LICENSE_BLOCKED",
+   "label_mappings": [
+    {
+     "source_label": "Serve",
+     "result": "MANUAL_REVIEW",
+     "basis": "GENERIC",
+     "justification": "no subtype is annotated."
+    },
+    {
+     "source_label": "Flick-Serve",
+     "result": "flick_serve",
+     "basis": "EXPLICIT_NAME",
+     "justification": "named subtype."
+    }
+   ]
+  },
+  {
+   "id": "Fine-Badminton",
+   "name": "Fine-Badminton (Zenodo, temporal action localization)",
+   "brief_letter": "C",
+   "official_github": "none located",
+   "official_dataset_page": "https://zenodo.org/records/20292976",
+   "paper": "Fine-Badminton: A Fine-Grained Badminton Dataset for Temporal Action Localization (IEEE Transactions on Multimedia, 'Under review' per the archive README)",
+   "download_url": "https://zenodo.org/records/20292976/files/Fine-Badminton.zip?download=1",
+   "doi": "10.5281/zenodo.20292976",
+   "verification": "ARCHIVE_DOWNLOADED_MD5_VERIFIED_AND_COUNTED",
+   "video_availability": "VIDEO_AVAILABLE",
+   "video_reference": "10 full-match videos inside the Zenodo archive (videos/); titles only, no source URL",
+   "record_description_verbatim": "It contains a representative subset of 10 professionally recorded badminton singles matches, 980,703 frames (approximately 10.72 hours), and 9,817 frame-level temporal annotations spanning 29 badminton stroke categories.",
+   "licence_statement": "THREE first-party statements, recorded as found. (1) Zenodo record metadata licence: 'cc-by-4.0'. (2) Archive LICENSE file: 'Creative Commons Attribution-NonCommercial 4.0 International ... Copyright (c) 2026 Tianyu Wang, Junjie Wu, Jingquan Gao, and Shishuo Li'. (3) Archive README: 'This dataset is released under the Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0)'; 'Users may not: Redistribute the dataset or any substantial portion without prior written permission; Use the dataset for commercial purposes'; 'Copyright of the original videos remains with the respective content owners.' and 'Fine-Badminton is distributed solely for non-commercial academic research purposes'. The Zenodo metadata disagrees with the two statements inside the archive; neither is resolved in the other's favour.",
+   "source_owner": "annotations: Tianyu Wang, Junjie Wu, Jingquan Gao, Shishuo Li; video: 'the respective content owners' (BWF and others, per the titles)",
+   "rights_status": "LICENSE_BLOCKED",
+   "media": {
+    "actual_video_downloadable": "YES",
+    "original_video_available": "UNKNOWN",
+    "frame_images_only": "NO",
+    "video_clips": "NO",
+    "full_matches": "YES"
+   },
+   "media_note": "the README calls the files 'processed video clips'; measured, they are 10 whole matches of 1,306-5,689 s whose frames sum to exactly the 980,703 the record states",
+   "annotation": {
+    "format": "CSV (start,end,label,location)",
+    "temporal": "interval (frame-level start/end)",
+    "contact_frame": "implicit (inside the interval, unmarked)",
+    "start_frame": "available",
+    "end_frame": "available",
+    "player_id": "unavailable (court half 'Upper Half'/'Lower Half' only)",
+    "match_id": "available (video title)",
+    "shuttle_trajectory": "unavailable",
+    "pose": "unavailable",
+    "court": "unavailable",
+    "racket": "unavailable"
+   },
+   "interval_definition_verbatim": {
+    "start": "the first frame in which the player initiates the stroke motion.",
+    "end": "the frame in which the racket–shuttle interaction and immediate follow-through are completed."
+   },
+   "category_naming_verbatim": "The category names were defined through consultations with professional badminton athletes to ensure consistency with standard badminton terminology.",
+   "data_source_verbatim": "The video data were collected from publicly available badminton broadcasts on YouTube, including international tournaments and amateur competitions. Copyright of the original videos remains with the respective content owners.",
+   "label_mappings": [
+    {
+     "source_label": "High Serve",
+     "result": "high_serve",
+     "basis": "EXPLICIT_NAME",
+     "justification": "one of the README's 29 named categories."
+    },
+    {
+     "source_label": "Short Serve",
+     "result": "REVIEW_REQUIRED",
+     "basis": "UNDOCUMENTED",
+     "justification": "named, not defined: the README says only that names came from consultation with athletes. Not assumed to be Low Serve."
+    },
+    {
+     "source_label": "Flat Serve",
+     "result": "REVIEW_REQUIRED",
+     "basis": "NOT_IN_TAXONOMY",
+     "justification": "the frozen taxonomy has no flat serve; it is not forced into flick or high."
+    },
+    {
+     "source_label": "发小球",
+     "result": "REVIEW_REQUIRED",
+     "basis": "UNDOCUMENTED",
+     "justification": "a Chinese label found in the files but outside the README's 29 categories (literally 'serve small ball'). The source gives no translation; none is assumed."
+    },
+    {
+     "source_label": "发平高球",
+     "result": "REVIEW_REQUIRED",
+     "basis": "UNDOCUMENTED",
+     "justification": "Chinese label outside the documented 29 (literally 'serve flat-high ball')."
+    },
+    {
+     "source_label": "发高远球",
+     "result": "REVIEW_REQUIRED",
+     "basis": "UNDOCUMENTED",
+     "justification": "Chinese label outside the documented 29 (literally 'serve high-far ball'). Not assumed to be High Serve without the source's own definition."
+    }
+   ]
+  },
+  {
+   "id": "FineBadminton-20K",
+   "name": "FineBadminton / Finebadminton-20K (ACM MM 2025)",
+   "brief_letter": "C (related; found while investigating Fine-Badminton)",
+   "official_github": "https://github.com/iLearn-Lab/MM25-FineBadminton",
+   "official_dataset_page": "https://huggingface.co/datasets/Moujuruo/Finebadminton-20K",
+   "paper": "https://arxiv.org/abs/2508.07554 (ACM MM 2025, doi 10.1145/3746027.3758218)",
+   "download_url": "https://huggingface.co/datasets/Moujuruo/Finebadminton-20K/resolve/main/",
+   "verification": "ANNOTATIONS_COUNTED_SAMPLE_VIDEO_DOWNLOADED",
+   "video_availability": "VIDEO_AVAILABLE",
+   "video_reference": "70 full-match videos hosted in the dataset repository videos/ (listing saved to badminton_dataset/raw/finebadminton/hf_video_tree.json)",
+   "media": {
+    "actual_video_downloadable": "YES",
+    "original_video_available": "YES",
+    "frame_images_only": "NO",
+    "video_clips": "NO",
+    "full_matches": "YES"
+   },
+   "annotation": {
+    "format": "JSON",
+    "temporal": "interval (hit start_frame / end_frame)",
+    "contact_frame": "implicit",
+    "start_frame": "available",
+    "end_frame": "available",
+    "player_id": "available (names)",
+    "match_id": "unavailable (video number only; no tournament)",
+    "shuttle_trajectory": "unavailable",
+    "pose": "unavailable",
+    "court": "unavailable",
+    "racket": "unavailable"
+   },
+   "contact_note": "start_frame is the start of the hit segment, not the contact. Against ShuttleSet on the same broadcasts, start_frame precedes ShuttleSet's frame by a median 8 frames.",
+   "annotation_method_verbatim": "The annotation proceeds in two principal phases:(1) An initial phase relying entirely on manual annotation by trained human annotators.(2) A second phase where human annotators review and refine outputs generated by our automated annotation pipeline",
+   "stated_fps_verbatim": "All video content features a resolution of 720p or higher, with a consistent frame rate of 25 FPS.",
+   "licence_statement": "Dataset card: 'license: apache-2.0'. GitHub repository licence label: Apache-2.0. Paper: 'FineBadminton is curated from publicly accessible professional badminton match videos, officially released by the Badminton World Federation (BWF) on YouTube'. The Apache-2.0 grant is the depositors'; the footage is BWF's.",
+   "source_owner": "video: BWF; annotations: FineBadminton authors",
+   "rights_status": "LICENSE_BLOCKED",
+   "label_mappings": [
+    {
+     "source_label": "high serve",
+     "result": "high_serve",
+     "basis": "EXPLICIT_NAME",
+     "justification": "subtype named High Serve, when it is the ONLY subtype on the hit."
+    },
+    {
+     "source_label": "flick serve",
+     "result": "flick_serve",
+     "basis": "EXPLICIT_NAME",
+     "justification": "subtype named Flick Serve, when it is the ONLY subtype on the hit."
+    },
+    {
+     "source_label": "short serve",
+     "result": "REVIEW_REQUIRED",
+     "basis": "UNDOCUMENTED",
+     "justification": "the paper publishes no definition of 'short serve'. Measured: on the 9 broadcasts shared with ShuttleSet every matched FineBadminton short serve is a ShuttleSet short serve, but a ShuttleSet short serve is itself low_serve only under LOW_SERVE_BY_LANDING_HEIGHT."
+    },
+    {
+     "source_label": "flick serve+high serve",
+     "result": "REVIEW_REQUIRED",
+     "basis": "CONTRADICTORY",
+     "justification": "high_serve and flick_serve are separate production classes; one hit carries both."
+    },
+    {
+     "source_label": "high serve+short serve",
+     "result": "REVIEW_REQUIRED",
+     "basis": "CONTRADICTORY",
+     "justification": "one hit carries two mutually exclusive subtypes."
+    },
+    {
+     "source_label": "(none)",
+     "result": "MANUAL_REVIEW",
+     "basis": "GENERIC",
+     "justification": "hit type 'serve' with an empty subtype list."
+    }
+   ]
+  },
+  {
+   "id": "VideoBadminton",
+   "name": "VideoBadminton",
+   "brief_letter": "additional (found by search)",
+   "official_github": "https://github.com/qilimk/VideoBadminton",
+   "official_dataset_page": "https://github.com/qilimk/VideoBadminton",
+   "paper": "https://arxiv.org/abs/2403.12385 (IEEE Xplore 10825009)",
+   "download_url": "https://drive.google.com/file/d/1KW5Q8Hd8-J75FdnehMjHw1WvdXDv1UxB/view?usp=sharing",
+   "verification": "ARCHIVE_DOWNLOADED_AND_COUNTED",
+   "video_availability": "VIDEO_AVAILABLE",
+   "video_reference": "trimmed per-stroke clips inside VideoBadminton_Dataset.zip; the full-length recordings are not published",
+   "media": {
+    "actual_video_downloadable": "YES",
+    "original_video_available": "NO",
+    "frame_images_only": "NO",
+    "video_clips": "YES",
+    "full_matches": "NO"
+   },
+   "annotation": {
+    "format": "folder-per-class clips; frame range, session and side encoded in the filename",
+    "temporal": "interval (clip boundaries)",
+    "contact_frame": "unavailable",
+    "start_frame": "available (filename)",
+    "end_frame": "available (filename, exclusive)",
+    "player_id": "unavailable (A/B side letter only)",
+    "match_id": "available (session timestamp prefix)",
+    "shuttle_trajectory": "unavailable in the release",
+    "pose": "unavailable in the release",
+    "court": "unavailable",
+    "racket": "unavailable"
+   },
+   "capture_verbatim": "Operating at a frame rate of 60fps, the DFK 37AUX273 captured the fast-paced movements ... Video resolution was 1280*960 pixels.",
+   "participants_verbatim": "practice game videos featuring 19 adept players from National Central University's badminton school team",
+   "serve_definitions_verbatim": {
+    "Short Serve": "A serve that just clears the net and lands near the front of the service court.",
+    "Long Serve": "A serve that targets the back of the service court."
+   },
+   "licence_statement": "No licence stated for the dataset: the GitHub repository has no LICENSE file and no licence label, and the README gives only the Drive link. The arXiv PAPER is CC BY-NC-SA 4.0; that licence covers the paper, not the data. The paper says the data is available 'for research purposes'.",
+   "source_owner": "National Central University / Auburn University authors (per the README author list)",
+   "participant_consent": "NOT_DOCUMENTED",
+   "rights_status": "LICENSE_UNKNOWN",
+   "label_mappings": [
+    {
+     "source_label": "Short Serve",
+     "result": "low_serve",
+     "basis": "DOCUMENTED_DEFINITION",
+     "justification": "source: 'A serve that just clears the net and lands near the front of the service court.' production: 'just clears the net into the front of the service court'. Same trajectory, same target."
+    },
+    {
+     "source_label": "Long Serve",
+     "result": "REVIEW_REQUIRED",
+     "basis": "COVERS_TWO_CLASSES",
+     "justification": "source: 'A serve that targets the back of the service court.' Both high_serve and flick_serve target the back; the definition does not separate them."
+    }
+   ]
+  },
+  {
+   "id": "ShuttleSet",
+   "name": "ShuttleSet (KDD 2023)",
+   "brief_letter": "F",
+   "official_github": "https://github.com/wywyWang/CoachAI-Projects/tree/main/ShuttleSet",
+   "official_dataset_page": "https://github.com/wywyWang/CoachAI-Projects/tree/main/ShuttleSet",
+   "paper": "ShuttleSet: A Human-Annotated Stroke-Level Singles Dataset for Badminton Tactical Analysis (KDD 2023)",
+   "download_url": "https://github.com/wywyWang/CoachAI-Projects/tree/main/ShuttleSet (annotations); match_metadata YouTube URLs (video)",
+   "verification": "ANNOTATIONS_COUNTED",
+   "video_availability": "SOURCE_VIDEO_EXTERNAL",
+   "video_reference": "per-match YouTube URLs in the ShuttleSet metadata; 44 matches downloaded to data/raw/broadcast/ShuttleSet",
+   "media": {
+    "actual_video_downloadable": "YES",
+    "original_video_available": "YES",
+    "frame_images_only": "NO",
+    "video_clips": "NO",
+    "full_matches": "YES"
+   },
+   "annotation": {
+    "format": "CSV",
+    "temporal": "stroke-event",
+    "contact_frame": "implicit (frame_num; placement verified to ~1 s, not the contact instant)",
+    "start_frame": "unavailable",
+    "end_frame": "unavailable",
+    "player_id": "available",
+    "match_id": "available",
+    "shuttle_trajectory": "unavailable (landing position only)",
+    "pose": "unavailable",
+    "court": "unavailable",
+    "racket": "unavailable"
+   },
+   "licence_statement": "CoachAI-Projects repository licence label: MIT (GitHub API, 2026-09-27). The footage is BWF's YouTube uploads.",
+   "source_owner": "annotations: CoachAI authors; video: BWF",
+   "rights_status": "LICENSE_BLOCKED",
+   "label_mappings": [
+    {
+     "source_label": "發短球",
+     "result": "low_serve",
+     "basis": "EVIDENCE_RULE",
+     "rule": "LOW_SERVE_BY_LANDING_HEIGHT",
+     "justification": "short serve AND landing_height == 2 (met below the net). Otherwise REVIEW_REQUIRED."
+    },
+    {
+     "source_label": "發長球",
+     "result": "REVIEW_REQUIRED",
+     "basis": "COVERS_TWO_CLASSES",
+     "justification": "a long serve is high OR flick (serve_evidence_rules.HIGH_VS_FLICK: UNRESOLVABLE_FROM_ANY_ANNOTATION)."
+    }
+   ]
+  },
+  {
+   "id": "ShuttleSet22",
+   "name": "ShuttleSet22 (IJCAI 2023 CoachAI Challenge)",
+   "brief_letter": "G",
+   "official_github": "https://github.com/wywyWang/CoachAI-Projects/tree/main/CoachAI-Challenge-IJCAI2023/ShuttleSet22",
+   "official_dataset_page": "https://github.com/wywyWang/CoachAI-Projects/tree/main/CoachAI-Challenge-IJCAI2023/ShuttleSet22",
+   "paper": "CoachAI Badminton Challenge @ IJCAI 2023",
+   "download_url": "https://github.com/wywyWang/CoachAI-Projects/tree/main/CoachAI-Challenge-IJCAI2023/ShuttleSet22",
+   "verification": "ANNOTATIONS_COUNTED",
+   "video_availability": "ANNOTATION_ONLY",
+   "video_reference": "no per-match video URL is published; never guessed (reports/dataset_audit/shuttleset22_audit.md)",
+   "media": {
+    "actual_video_downloadable": "NO",
+    "original_video_available": "UNKNOWN",
+    "frame_images_only": "NO",
+    "video_clips": "NO",
+    "full_matches": "NO"
+   },
+   "annotation": {
+    "format": "CSV",
+    "temporal": "stroke-event",
+    "contact_frame": "implicit",
+    "start_frame": "unavailable",
+    "end_frame": "unavailable",
+    "player_id": "available",
+    "match_id": "available",
+    "shuttle_trajectory": "unavailable",
+    "pose": "unavailable",
+    "court": "unavailable",
+    "racket": "unavailable"
+   },
+   "licence_statement": "MIT (repository licence; reports/dataset_audit/shuttleset22_license_review.md). Covers the annotations; no media is published.",
+   "source_owner": "annotations: CoachAI authors",
+   "rights_status": "ANNOTATION_ONLY_NO_MEDIA",
+   "label_mappings": [
+    {
+     "source_label": "發短球",
+     "result": "low_serve",
+     "basis": "EVIDENCE_RULE",
+     "rule": "LOW_SERVE_BY_LANDING_HEIGHT",
+     "justification": "as ShuttleSet."
+    },
+    {
+     "source_label": "發長球",
+     "result": "REVIEW_REQUIRED",
+     "basis": "COVERS_TWO_CLASSES",
+     "justification": "as ShuttleSet."
+    }
+   ]
+  },
+  {
+   "id": "S2",
+   "name": "S² Doubles Dataset",
+   "brief_letter": "I",
+   "official_github": "https://github.com/HuangYuHsien/S2DoublesDataset",
+   "official_dataset_page": "https://github.com/HuangYuHsien/S2DoublesDataset",
+   "paper": "not linked as a first-party download",
+   "download_url": "https://github.com/HuangYuHsien/S2DoublesDataset",
+   "verification": "ANNOTATIONS_COUNTED",
+   "video_availability": "ANNOTATION_ONLY",
+   "video_reference": "no per-match video URL is published; never guessed",
+   "media": {
+    "actual_video_downloadable": "NO",
+    "original_video_available": "UNKNOWN",
+    "frame_images_only": "NO",
+    "video_clips": "NO",
+    "full_matches": "NO"
+   },
+   "annotation": {
+    "format": "CSV",
+    "temporal": "stroke-event",
+    "contact_frame": "implicit",
+    "start_frame": "unavailable",
+    "end_frame": "unavailable",
+    "player_id": "available",
+    "match_id": "available",
+    "shuttle_trajectory": "unavailable",
+    "pose": "unavailable",
+    "court": "unavailable",
+    "racket": "unavailable"
+   },
+   "licence_statement": "No LICENSE file and no licence statement (GitHub API: license null). LICENSE_UNKNOWN.",
+   "source_owner": "annotations: S2 authors",
+   "rights_status": "LICENSE_UNKNOWN",
+   "label_mappings": [
+    {
+     "source_label": "發短球",
+     "result": "low_serve",
+     "basis": "EVIDENCE_RULE",
+     "rule": "LOW_SERVE_BY_LANDING_HEIGHT",
+     "justification": "via S2 return_height == 2 (S2 README: '1: over net, 2: below net')."
+    },
+    {
+     "source_label": "發長球",
+     "result": "REVIEW_REQUIRED",
+     "basis": "COVERS_TWO_CLASSES",
+     "justification": "as ShuttleSet."
+    }
+   ]
+  },
+  {
+   "id": "TemPose",
+   "name": "TemPose (CVPRW 2023)",
+   "brief_letter": "H",
+   "official_github": "https://github.com/MagnusPetersenIbh/TemPose-BadmintonActionRecognition",
+   "official_dataset_page": "none",
+   "paper": "https://openaccess.thecvf.com/content/CVPR2023W/CVSports/html/Ibh_TemPose_A_New_Skeleton-Based_Transformer_Model_Designed_for_Fine-Grained_Motion_CVPRW_2023_paper.html",
+   "download_url": "none",
+   "verification": "REPOSITORY_TREE_INSPECTED",
+   "repository_contents": "10 files: 6 .py, README.md, .gitignore, a .yml and one extensionless file. No annotation file, no video, no data link.",
+   "video_availability": "SOURCE_VIDEO_UNAVAILABLE",
+   "media": {
+    "actual_video_downloadable": "NO",
+    "original_video_available": "UNKNOWN",
+    "frame_images_only": "NO",
+    "video_clips": "NO",
+    "full_matches": "NO"
+   },
+   "annotation": {
+    "format": "none released",
+    "temporal": "none released",
+    "contact_frame": "unavailable",
+    "start_frame": "unavailable",
+    "end_frame": "unavailable",
+    "player_id": "unavailable",
+    "match_id": "unavailable",
+    "shuttle_trajectory": "unavailable",
+    "pose": "unavailable",
+    "court": "unavailable",
+    "racket": "unavailable"
+   },
+   "licence_statement": "Code repository licence label: MIT. No data is released under it.",
+   "source_owner": "TemPose authors",
+   "rights_status": "NO_DATA_RELEASED",
+   "label_mappings": []
+  },
+  {
+   "id": "Badminton-hit-detection",
+   "name": "Badminton-hit-detection",
+   "brief_letter": "J",
+   "official_github": "https://github.com/kwyoke/Badminton-hit-detection",
+   "official_dataset_page": "none",
+   "paper": "none linked",
+   "download_url": "none",
+   "verification": "REPOSITORY_TREE_INSPECTED",
+   "repository_contents": "33 files: 14 notebooks, 10 PNGs, 2 labelling tools (datasets/label_toolV2.py, label_tool_bboxid.py), a TensorFlow checkpoint. No annotation file and no video. The task is hit DETECTION (hit / no hit), not stroke type.",
+   "video_availability": "SOURCE_VIDEO_UNAVAILABLE",
+   "media": {
+    "actual_video_downloadable": "NO",
+    "original_video_available": "UNKNOWN",
+    "frame_images_only": "NO",
+    "video_clips": "NO",
+    "full_matches": "NO"
+   },
+   "annotation": {
+    "format": "none released",
+    "temporal": "none released",
+    "contact_frame": "unavailable",
+    "start_frame": "unavailable",
+    "end_frame": "unavailable",
+    "player_id": "unavailable",
+    "match_id": "unavailable",
+    "shuttle_trajectory": "unavailable",
+    "pose": "unavailable",
+    "court": "unavailable",
+    "racket": "unavailable"
+   },
+   "licence_statement": "No licence label (GitHub API: license null).",
+   "source_owner": "repository author",
+   "rights_status": "NO_DATA_RELEASED",
+   "label_mappings": []
+  },
+  {
+   "id": "BAR",
+   "name": "Badminton Activity Recognition (BAR)",
+   "brief_letter": "additional (found by search)",
+   "official_github": "none",
+   "official_dataset_page": "https://ieee-dataport.org/open-access/badminton-activity-recognition-bar",
+   "paper": "DeCoach: Deep Learning-based Coaching for Badminton Player Assessment (Pervasive and Mobile Computing 83, 2022)",
+   "download_url": "IEEE DataPort, files require a logged-in IEEE account",
+   "verification": "PAGE_ONLY_LOGIN_GATED",
+   "page_statement_verbatim": "The Badminton Activity Recognition (BAR) Dataset was collected for the sport of Badminton for 12 commonly played strokes. Besides the strokes, the objective of the dataset is to capture the associated leg movements.",
+   "modality": "IMU sensors on the upper and lower limbs (DeCoach abstract, as returned by search; the dataset files were not opened)",
+   "class_list": "UNVERIFIED - the page does not list the 12 strokes and the files require a login this audit does not have",
+   "video_availability": "SOURCE_VIDEO_UNAVAILABLE",
+   "media": {
+    "actual_video_downloadable": "NO",
+    "original_video_available": "NO",
+    "frame_images_only": "NO",
+    "video_clips": "NO",
+    "full_matches": "NO"
+   },
+   "annotation": {
+    "format": "UNVERIFIED",
+    "temporal": "UNVERIFIED",
+    "contact_frame": "unavailable",
+    "start_frame": "unavailable",
+    "end_frame": "unavailable",
+    "player_id": "unavailable",
+    "match_id": "unavailable",
+    "shuttle_trajectory": "unavailable",
+    "pose": "unavailable",
+    "court": "unavailable",
+    "racket": "unavailable"
+   },
+   "licence_statement": "Not stated on the dataset page (IEEE DataPort open-access listing).",
+   "source_owner": "UMBC Mobile Pervasive & Sensor Computing lab (DeCoach authors)",
+   "rights_status": "LICENSE_UNKNOWN",
+   "label_mappings": []
+  },
+  {
+   "id": "MultiSenseBadminton",
+   "name": "MultiSenseBadminton (Scientific Data 2024)",
+   "brief_letter": "additional (found by search)",
+   "official_github": "https://github.com/dailyminiii/MultiSenseBadminton",
+   "official_dataset_page": "figshare (linked from the paper)",
+   "paper": "https://www.nature.com/articles/s41597-024-03144-z",
+   "download_url": "figshare",
+   "verification": "PAPER_READ",
+   "strokes_verbatim": "forehand clear and backhand drive strokes",
+   "video_availability": "VIDEO_AVAILABLE",
+   "media": {
+    "actual_video_downloadable": "YES",
+    "original_video_available": "NO",
+    "frame_images_only": "NO",
+    "video_clips": "YES",
+    "full_matches": "NO"
+   },
+   "annotation": {
+    "format": "sensor streams + labels",
+    "temporal": "stroke-event",
+    "contact_frame": "unavailable",
+    "start_frame": "available",
+    "end_frame": "available",
+    "player_id": "available",
+    "match_id": "unavailable",
+    "shuttle_trajectory": "unavailable",
+    "pose": "unavailable",
+    "court": "unavailable",
+    "racket": "unavailable"
+   },
+   "licence_statement": "Creative Commons Attribution 4.0 International (paper: 'available on figshare' under CC BY 4.0). Videos anonymised by the authors.",
+   "source_owner": "MultiSenseBadminton authors",
+   "rights_status": "NOT_ASSESSED_NO_SERVE_LABELS",
+   "label_mappings": []
+  },
+  {
+   "id": "Five-IMU-Zenodo",
+   "name": "Five-IMU Wearable Sensor Dataset for Subject-Independent Badminton Stroke Recognition",
+   "brief_letter": "additional (found by search)",
+   "official_github": "none located",
+   "official_dataset_page": "https://zenodo.org/records/20740822",
+   "paper": "none linked",
+   "download_url": "https://zenodo.org/records/20740822",
+   "verification": "RECORD_METADATA_ONLY",
+   "record_note": "the Zenodo API returned the title and licence but no description and no file list",
+   "modality": "wearable IMU (title)",
+   "class_list": "UNVERIFIED",
+   "video_availability": "SOURCE_VIDEO_UNAVAILABLE",
+   "media": {
+    "actual_video_downloadable": "NO",
+    "original_video_available": "NO",
+    "frame_images_only": "NO",
+    "video_clips": "NO",
+    "full_matches": "NO"
+   },
+   "annotation": {
+    "format": "UNVERIFIED",
+    "temporal": "UNVERIFIED",
+    "contact_frame": "unavailable",
+    "start_frame": "unavailable",
+    "end_frame": "unavailable",
+    "player_id": "unavailable",
+    "match_id": "unavailable",
+    "shuttle_trajectory": "unavailable",
+    "pose": "unavailable",
+    "court": "unavailable",
+    "racket": "unavailable"
+   },
+   "licence_statement": "Zenodo metadata licence: 'cc-by-4.0'.",
+   "source_owner": "depositors",
+   "rights_status": "NOT_ASSESSED_NO_VIDEO",
+   "label_mappings": []
+  },
+  {
+   "id": "Mendeley-3sp4xntp34",
+   "name": "A Video-Based Frame-Level Dataset of Badminton Player Movements for Motion Analysis",
+   "brief_letter": "additional (found by search; already audited 2026-09-24)",
+   "official_github": "none",
+   "official_dataset_page": "https://data.mendeley.com/datasets/3sp4xntp34/1",
+   "paper": "none",
+   "download_url": "https://data.mendeley.com/datasets/3sp4xntp34/1",
+   "verification": "PREVIOUSLY_AUDITED (reports/drill_corpus_provenance_assessment.md)",
+   "video_availability": "VIDEO_AVAILABLE",
+   "media": {
+    "actual_video_downloadable": "YES",
+    "original_video_available": "NO",
+    "frame_images_only": "NO",
+    "video_clips": "YES",
+    "full_matches": "NO"
+   },
+   "annotation": {
+    "format": "none shipped (no README, CSV or JSON in the package)",
+    "temporal": "clip",
+    "contact_frame": "unavailable",
+    "start_frame": "unavailable",
+    "end_frame": "unavailable",
+    "player_id": "unavailable",
+    "match_id": "unavailable",
+    "shuttle_trajectory": "unavailable",
+    "pose": "unavailable",
+    "court": "unavailable",
+    "racket": "unavailable"
+   },
+   "serve_note": "the package ships no labels at all; 87% of its clips are YouTube-derived (screen capture or re-encoded)",
+   "licence_statement": "Mendeley Data: CC BY 4.0.",
+   "source_owner": "Daffodil International University authors; 87% of clips derived from third-party video",
+   "rights_status": "LICENSE_BLOCKED_FOR_THIRD_PARTY_CLIPS",
+   "label_mappings": []
+  },
+  {
+   "id": "service-legality-repositories",
+   "name": "Service-fault / service-height repositories",
+   "brief_letter": "D, E",
+   "repositories": [
+    {
+     "repo": "https://github.com/xtst/badminton-service-detection",
+     "description_verbatim": "To detect whether a badminton service is legal",
+     "contents": "C++ project, 3 demo JPGs, one demo video; no labelled dataset",
+     "licence": "none"
+    },
+    {
+     "repo": "https://github.com/wafakun/Badminton-Service-Fault-Detection-Mediapipe",
+     "description_verbatim": "Sistem Deteksi Service Fault Badminton Berbasis Image Processing",
+     "contents": "MediaPipe GUI code; one annotated JPG; no labelled dataset",
+     "licence": "MIT"
+    },
+    {
+     "repo": "https://github.com/Nazirul-Muizz/Badminton-Service-Faults-Detection",
+     "description_verbatim": "(none)",
+     "contents": "YOLOv8 run artefacts and weights; no released dataset",
+     "licence": "none"
+    },
+    {
+     "repo": "https://github.com/minjunge55/badminton-serve-fault",
+     "description_verbatim": "(none)",
+     "contents": "serve_fault_detector.py and one match CSV of shuttle data; no serve-type labels",
+     "licence": "none"
+    },
+    {
+     "repo": "https://github.com/thanapon254710-cmd/badminton-serve-evaluation",
+     "description_verbatim": "(none)",
+     "contents": "shuttle-detection YOLO labels zip; no serve-type labels",
+     "licence": "none"
+    }
+   ],
+   "official_dataset_page": "none",
+   "verification": "REPOSITORY_TREES_INSPECTED",
+   "video_availability": "SOURCE_VIDEO_UNAVAILABLE",
+   "media": {
+    "actual_video_downloadable": "NO",
+    "original_video_available": "NO",
+    "frame_images_only": "NO",
+    "video_clips": "NO",
+    "full_matches": "NO"
+   },
+   "annotation": {
+    "format": "none released",
+    "temporal": "none released",
+    "contact_frame": "unavailable",
+    "start_frame": "unavailable",
+    "end_frame": "unavailable",
+    "player_id": "unavailable",
+    "match_id": "unavailable",
+    "shuttle_trajectory": "unavailable",
+    "pose": "unavailable",
+    "court": "unavailable",
+    "racket": "unavailable"
+   },
+   "section_17_finding": "these label service LEGALITY (fault / contact above the permitted height), not stroke type. A legal-height label does not say whether a serve was high, flick or low.",
+   "licence_statement": "per repository, listed above",
+   "rights_status": "NOT_ASSESSED_NO_DATASET",
+   "label_mappings": [],
+   "official_github": "5 repositories, listed under 'repositories'",
+   "download_url": "none (no labelled dataset released by any of them)"
+  }
+ ]
+}

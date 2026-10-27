@@ -30,8 +30,13 @@ def main() -> int:
     total_pass = total_fail = 0
     bad = []
     for f in files:
+        # encoding/errors are explicit: `text=True` alone decodes with the platform
+        # default, which is cp1252 on Windows. A test whose failure message contains a
+        # non-ASCII label - a Chinese stroke name, say - then crashes the RUNNER, and
+        # the module reports "no summary" instead of the failure it was trying to show.
         p = subprocess.run([sys.executable, os.path.join(TESTS, f)],
-                           capture_output=True, text=True, cwd=HERE)
+                           capture_output=True, text=True, cwd=HERE,
+                           encoding="utf-8", errors="replace")
         out = (p.stdout or "") + (p.stderr or "")
         m = None
         for m in SUMMARY.finditer(out):

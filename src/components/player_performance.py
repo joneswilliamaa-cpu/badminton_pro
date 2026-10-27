@@ -94,7 +94,10 @@ VALIDATED_SOURCES: Tuple[str, ...] = ()
 
 # ==================================================================== identity contract
 IDENTITY_SCOPE_LOCAL = "LOCAL_TRACK"
-IDENTITY_SCOPES = (IDENTITY_SCOPE_LOCAL,)
+# A persistent player inside ONE video, resolved by src/identity/player_identity.py from
+# tracklet segments. Still clip-scoped and still NOT global: `global_player_id` stays null.
+IDENTITY_SCOPE_PERSISTENT = "PERSISTENT_PLAYER"
+IDENTITY_SCOPES = (IDENTITY_SCOPE_LOCAL, IDENTITY_SCOPE_PERSISTENT)
 IDENTITY_STATUS_NOT_GLOBAL = "NOT_GLOBAL"
 IDENTITY_STATUSES = (IDENTITY_STATUS_NOT_GLOBAL,)
 GLOBAL_PLAYER_ANALYTICS = "NOT_AVAILABLE"
@@ -200,6 +203,8 @@ R_TRACK_SPANS_CUT = "THIS_TRACK_WAS_OBSERVED_IN_MORE_THAN_ONE_CAMERA_SHOT"
 R_SPARSE_OBSERVATION = "TOO_FEW_OBSERVATIONS_TO_COMPUTE_A_DISPLACEMENT"
 R_PLAYER_EVICTED = "THE_TRACKED_PLAYER_MAP_REACHED_ITS_CAP_AND_THE_OLDEST_ENTRY_WAS_EVICTED"
 R_QUANTISED = "QUANTILES_ARE_READ_FROM_A_FIXED_WIDTH_HISTOGRAM_AND_ARE_QUANTISED"
+R_IDENTITY_PERSISTENT = ("IDENTITY_IS_A_PERSISTENT_PLAYER_WITHIN_THIS_VIDEO_AGGREGATED_OVER_"
+                         "TRACKLET_SEGMENTS_AND_IS_NOT_GLOBAL")
 
 REASON_CODES = (
     R_DISABLED, R_COMPONENT_FAILED, R_NOT_VALIDATED, R_NOT_A_PERFORMANCE_CLAIM,
@@ -208,7 +213,7 @@ REASON_CODES = (
     R_DUPLICATE_FRAME, R_NON_FINITE, R_DEGENERATE_BOX, R_DUPLICATE_TRACK,
     R_PREDICTED_ONLY, R_POSE_UNAVAILABLE, R_INTENSITY_NOT_CALIBRATED,
     R_EXPERIMENTAL_DISABLED, R_ATTRIBUTION_NOT_VALIDATED, R_TRACK_SPANS_CUT,
-    R_SPARSE_OBSERVATION, R_PLAYER_EVICTED, R_QUANTISED)
+    R_SPARSE_OBSERVATION, R_PLAYER_EVICTED, R_QUANTISED, R_IDENTITY_PERSISTENT)
 
 # ==================================================================== forbidden output
 # Sports intelligence this layer must never manufacture. A test scans this module's source
@@ -380,6 +385,12 @@ class AnalyticsPolicy:
     max_displacement_gap_frames: int = 15
     max_camera_shots_tracked: int = 32
     include_non_players: bool = False
+    # KINEMATIC VALIDITY (src/components/kinematic_validity.py). Off by default so the
+    # per-track debug records stay the raw, count-never-filter measurements their tests pin;
+    # the PUBLISHED persistent-player records (src/components/player_identity.py) switch it
+    # on: there an INVALID / UNCERTAIN court step never enters distance, speed, the speed
+    # histogram, the movement duration or the coverage grid.
+    kinematic_validation: bool = False
 
     REQUIRED_FOR_INTENSITY = ("stationary_speed_px_per_s", "burst_speed_px_per_s",
                               "minimum_burst_duration_seconds")
@@ -401,6 +412,7 @@ class AnalyticsPolicy:
         "max_displacement_gap_frames": "DECLARED_STRUCTURAL",
         "max_camera_shots_tracked": "DECLARED_STRUCTURAL",
         "include_non_players": "DECLARED_STRUCTURAL",
+        "kinematic_validation": "DECLARED_STRUCTURAL",
     }
 
     @classmethod
@@ -478,11 +490,18 @@ class _PlayerAccumulator:
     measures that this holds at 54,000 frames rather than trusting it.
     """
 
-    def __init__(self, analytics_player_id: str, video_id: str, local_track_id: int,
-                 policy: AnalyticsPolicy):
+    def __init__(self, analytics_player_id: str, video_id: str,
+                 local_track_id: Optional[int], policy: AnalyticsPolicy,
+                 player_id: Optional[str] = None):
         self.analytics_player_id = analytics_player_id
         self.video_id = video_id
-        self.local_track_id = int(local_track_id)
+        self.local_track_id = None if local_track_id is None else int(local_track_id)
+        # Persistent mode: one accumulator per PLAYER, fed by every tracklet segment the
+        # identity layer mapped to it. Displacement across a stitch gap longer than
+        # `max_displacement_gap_frames`, or across a cut, is skipped exactly as within a
+        # track, so stitching never invents a straight-line run between two tracklets.
+        self.player_id = player_id
+        self.track_ids: set = set()
         self.p = policy
 
         self.frames_observed = 0
@@ -533,6 +552,19 @@ class _PlayerAccumulator:
         self.court_movement_seconds = 0.0
         # Counted, never filtered. See HUMAN_SPRINT_RECORD_M_PER_S.
         self.court_speed_above_human_record = 0
+        # set by the analytics layer when policy.kinematic_validation is on (it knows fps)
+        self.kv = None
+        # validated records only: the TWO-STEP SUSTAINED speed series, min(v_prev, v) over
+        # consecutive player-dominated VALID steps. Every published speed statistic of a
+        # validated record (mean, median, p95, peak) is computed on this ONE series, so a
+        # quantile can never exceed the peak (see _assert_record_invariants) and a one-frame
+        # spike or a fit-dominated step sets none of them.
+        self.sustained_hist = _Histogram(policy.court_speed_histogram_bin_m_per_s,
+                                         policy.court_speed_histogram_bins)
+        self.sustained_sum = 0.0
+        self.sustained_n = 0
+        self.sustained_peak: Optional[float] = None
+        self._prev_player_v: Optional[float] = None
         self.court_segments_skipped_gap = 0
         self.court_segments_skipped_cut = 0
 
@@ -582,7 +614,7 @@ class _PlayerAccumulator:
 
     # ---------------------------------------------------------------- ingest
     def observe(self, frame_index: int, timestamp: float, shot_id: Optional[int],
-                player: dict, court_valid: bool) -> None:
+                player: dict, court_valid: bool, homography=None) -> None:
         self.frames_observed += 1
         if self.first_frame is None:
             self.first_frame = frame_index
@@ -632,8 +664,13 @@ class _PlayerAccumulator:
         cp = player.get("court_position")
         if real and court_valid and isinstance(cp, dict) \
                 and _finite(cp.get("x")) and _finite(cp.get("y")):
-            self._observe_court(frame_index, timestamp, shot_id,
-                                (float(cp["x"]), float(cp["y"])))
+            if self.kv is not None:
+                self._observe_court_validated(frame_index, timestamp, shot_id,
+                                              (float(cp["x"]), float(cp["y"])), player,
+                                              homography)
+            else:
+                self._observe_court(frame_index, timestamp, shot_id,
+                                    (float(cp["x"]), float(cp["y"])))
 
     def _observe_pose(self, player: dict) -> None:
         if "pose" not in player:
@@ -764,6 +801,88 @@ class _PlayerAccumulator:
                 self.court_speed_above_human_record += 1
             self.court_movement_seconds += dt
 
+    def _observe_court_validated(self, frame_index: int, timestamp: float, shot_id, cp,
+                                 player: dict, homography) -> None:
+        """
+        `_observe_court` behind the kinematic validity layer. Same refusals (a camera cut or
+        a gap longer than max_displacement_gap_frames starts a new reference and is counted),
+        then every step is VALID / INVALID / UNCERTAIN, and only VALID steps and valid
+        positions reach distance, speed, duration and the coverage grid. Raw values are kept
+        in the validator's summary, never in a published speed cell.
+        """
+        bb = player.get("bbox")
+        pt = player.get("foot_image_xy")
+        obs = {"frame": frame_index, "t": timestamp, "court": cp, "shot": shot_id,
+               "H": homography,
+               "foot_img": (tuple(float(v) for v in pt)
+                            if isinstance(pt, (list, tuple)) and len(pt) == 2 else None),
+               "box_h": (float(bb[3]) - float(bb[1])
+                         if isinstance(bb, (list, tuple)) and len(bb) == 4 else None),
+               "track_id": player.get("local_track_id")}
+        pf, pshot = self._prev_court_frame, self._prev_court_shot
+        self._prev_court, self._prev_court_frame = cp, frame_index
+        self._prev_court_time, self._prev_court_shot = timestamp, shot_id
+        if pf is not None:
+            if shot_id is not None and pshot is not None and shot_id != pshot:
+                self.court_segments_skipped_cut += 1
+                self.kv.reset()
+                self._prev_player_v = None
+            else:
+                gap = frame_index - pf
+                if gap <= 0 or gap > max(1, int(self.p.max_displacement_gap_frames)):
+                    self.court_segments_skipped_gap += 1
+                    self.kv.reset()
+                    self._prev_player_v = None
+        r = self.kv.step(obs)
+        if r is None:
+            position_ok = self.kv.position_valid(obs)
+        else:
+            position_ok = r["validity_state"] == "VALID" or (
+                r["invalid_reason"] == "IDENTITY_TRANSITION"
+                and self.kv.position_valid(obs))
+        if position_ok:
+            self.court_frames += 1
+            x, y = cp
+            self.cx_sum += x
+            self.cy_sum += y
+            self.cx2_sum += x * x
+            self.cy2_sum += y * y
+            cols = max(1, int(self.p.court_grid_cols))
+            rows = max(1, int(self.p.court_grid_rows))
+            cx = min(cols - 1, max(0, int(x / COURT_WIDTH_M * cols)))
+            cy = min(rows - 1, max(0, int(y / COURT_LENGTH_M * rows)))
+            self.grid[cy * cols + cx] += 1
+            self.region_frames[_region_key(x, y)] += 1
+        if r is None:
+            return
+        raw_v = r["raw_speed_mps"]
+        if raw_v is not None and raw_v > HUMAN_SPRINT_RECORD_M_PER_S:
+            self.court_speed_above_human_record += 1
+        if r["validity_state"] != "VALID":
+            self._prev_player_v = None
+            return
+        v = r["speed_mps"]
+        self.court_distance += r["distance_m"]
+        self.court_speed_sum += v
+        self.court_speed_n += 1
+        self.court_speed_peak = v if self.court_speed_peak is None \
+            else max(self.court_speed_peak, v)
+        self.court_hist.add(v)
+        self.court_movement_seconds += r["dt_s"]
+        # the sustained series - the same rule as KinematicValidator.sustained_peak, which
+        # _court_movement checks it against
+        if r.get("fit_dominated"):
+            self._prev_player_v = None
+        else:
+            if self._prev_player_v is not None:
+                s2 = min(self._prev_player_v, v)
+                self.sustained_hist.add(s2)
+                self.sustained_sum += s2
+                self.sustained_n += 1
+                self.sustained_peak = s2 if self.sustained_peak is None \
+                    else max(self.sustained_peak, s2)
+            self._prev_player_v = v
+
     # ---------------------------------------------------------------- readout
     @property
     def spans_camera_cut(self) -> bool:
@@ -808,9 +927,15 @@ class PlayerPerformanceAnalytics:
     """
 
     def __init__(self, cfg: Optional[dict] = None, video_id: str = "",
-                 fps: Optional[float] = None):
+                 fps: Optional[float] = None, identity_resolver=None):
         self.policy = AnalyticsPolicy.from_dict(cfg)
         self.video_id = str(video_id)
+        # `identity_resolver(frame_index, local_track_id) -> player_id | None`. When given,
+        # records aggregate by PERSISTENT PLAYER, never by raw track; observations the
+        # identity layer left unassigned (background, uncertain, occluded edges) are counted
+        # and excluded rather than credited to anybody.
+        self.identity_resolver = identity_resolver
+        self.unassigned_observations = 0
         self.fps = float(fps) if _finite(fps) and fps and fps > 0 else None
         self.players: "collections.OrderedDict[str, _PlayerAccumulator]" = \
             collections.OrderedDict()
@@ -917,6 +1042,7 @@ class PlayerPerformanceAnalytics:
 
         observed: List[str] = []
         seen_tracks: set = set()
+        seen_players: set = set()
         for player in (rec.get("players") or []):
             if not isinstance(player, dict):
                 continue
@@ -940,8 +1066,26 @@ class PlayerPerformanceAnalytics:
                 continue
             if player.get("is_player") is False and not self.policy.include_non_players:
                 continue
-            acc = self._accumulator(tid)
-            acc.observe(fi, ts, shot_id, player, court_valid)
+            if self.identity_resolver is not None:
+                pid = self.identity_resolver(fi, tid)
+                if pid is None:
+                    self.unassigned_observations += 1
+                    continue
+                if pid in seen_players:
+                    # two tracks resolved to one player on one frame cannot both be them;
+                    # the identity layer forbids it, and this refuses it if it ever happens
+                    self.duplicate_tracks += 1
+                    if R_DUPLICATE_TRACK not in reasons:
+                        reasons.append(R_DUPLICATE_TRACK)
+                    continue
+                seen_players.add(pid)
+                acc = self._persistent_accumulator(str(pid))
+                acc.track_ids.add(int(tid))
+            else:
+                acc = self._accumulator(tid)
+            acc.observe(fi, ts, shot_id, player, court_valid,
+                        homography=((rec.get("court") or {}).get("homography_image_to_court")
+                                    if court_valid else None))
             self.player_observations += 1
             observed.append(acc.analytics_player_id)
 
@@ -976,8 +1120,28 @@ class PlayerPerformanceAnalytics:
             self.players.popitem(last=False)
             self.evicted_players += 1
         acc = _PlayerAccumulator(pid, self.video_id, local_track_id, self.policy)
+        self._attach_kinematics(acc)
         self.players[pid] = acc
         return acc
+
+    def _persistent_accumulator(self, player_id: str) -> _PlayerAccumulator:
+        pid = persistent_analytics_player_id(self.video_id, player_id)
+        acc = self.players.get(pid)
+        if acc is not None:
+            return acc
+        cap = max(1, int(self.policy.max_tracked_players))
+        while len(self.players) >= cap:
+            self.players.popitem(last=False)
+            self.evicted_players += 1
+        acc = _PlayerAccumulator(pid, self.video_id, None, self.policy, player_id=player_id)
+        self._attach_kinematics(acc)
+        self.players[pid] = acc
+        return acc
+
+    def _attach_kinematics(self, acc: _PlayerAccumulator) -> None:
+        if self.policy.kinematic_validation:
+            from src.components.kinematic_validity import KinematicValidator
+            acc.kv = KinematicValidator(self.fps)
 
     # ---------------------------------------------------------------- per frame node
     def _frame_node(self, reasons: Sequence[str], observed: Sequence[str],
@@ -1026,7 +1190,8 @@ class PlayerPerformanceAnalytics:
 
     def _record(self, a: _PlayerAccumulator) -> dict:
         reasons: List[str] = [R_NOT_VALIDATED, R_NOT_A_PERFORMANCE_CLAIM,
-                              R_IDENTITY_LOCAL_ONLY, R_QUANTISED]
+                              (R_IDENTITY_PERSISTENT if a.player_id is not None
+                               else R_IDENTITY_LOCAL_ONLY), R_QUANTISED]
         if a.spans_camera_cut:
             reasons.append(R_TRACK_SPANS_CUT)
         if a.predicted_only:
@@ -1081,6 +1246,15 @@ class PlayerPerformanceAnalytics:
             "metric_summary": _summarise(groups),
             "provenance": self._provenance(a),
             "reason_codes": codes,
+            **({"kinematic_validity": dict(
+                a.kv.summary(), enabled=True,
+                applies_to=["cumulative_court_distance_m", "mean_court_speed_mps",
+                            "median_court_speed_mps", "p95_court_speed_mps",
+                            "peak_court_speed_mps", "court_movement_duration_seconds",
+                            "court_displacement_samples", "court_coverage"],
+                note="INVALID / UNCERTAIN steps are excluded from every metric listed; "
+                     "their raw values are kept here and nowhere else")}
+               if a.kv is not None else {}),
             "validation_status": NOT_VALIDATED,
             # DELIBERATELY NULL. A wall-clock stamp would make two identical runs produce
             # different bytes, and determinism here is a requirement, not a convenience.
@@ -1091,6 +1265,25 @@ class PlayerPerformanceAnalytics:
 
     # ---------------------------------------------------------------- identity block
     def _identity(self, a: _PlayerAccumulator) -> dict:
+        if a.player_id is not None:
+            return {
+                "global_player_id": None,
+                "identity_scope": IDENTITY_SCOPE_PERSISTENT,
+                "identity_status": IDENTITY_STATUS_NOT_GLOBAL,
+                "source_clip": a.video_id,
+                "player_id": a.player_id,
+                "local_track_id": None,
+                "track_ids": sorted(a.track_ids),
+                "global_player_analytics": GLOBAL_PLAYER_ANALYTICS,
+                "cross_shot_identity": UNAVAILABLE,
+                "camera_shot_ids": list(a.camera_shots),
+                "camera_shot_ids_truncated": a.camera_shots_truncated,
+                "spans_camera_cut": a.spans_camera_cut,
+                "identity_note":
+                    "a persistent player within THIS video, resolved from tracklet segments "
+                    "by the player identity layer (see the analysis `player_identity` block). "
+                    "It never identifies the same person in another video.",
+            }
         return {
             "global_player_id": None,
             "identity_scope": IDENTITY_SCOPE_LOCAL,
@@ -1211,6 +1404,8 @@ class PlayerPerformanceAnalytics:
             }
         have = a.court_speed_n > 0
         w = a.court_hist.width
+        if a.kv is not None:
+            return self._court_movement_validated(a)
         return {
             "cumulative_court_distance_m": (
                 metric(_r(a.court_distance), U_METERS, MEASURED)
@@ -1245,6 +1440,82 @@ class PlayerPerformanceAnalytics:
                 if have else metric(None, U_SECONDS, MISSING, reason=R_SPARSE_OBSERVATION)),
             "court_displacement_samples": metric(a.court_speed_n, U_COUNT, MEASURED),
         }
+
+    def _court_movement_validated(self, a: _PlayerAccumulator) -> dict:
+        """
+        Court movement behind the kinematic validity layer. Distance and duration: VALID
+        steps. Speed statistics (mean, median, p95, peak): the TWO-STEP SUSTAINED series of
+        player-dominated VALID steps, all four from that one series.
+
+        WHY NOT THE SINGLE-STEP SPEEDS. On the published clips 37-46% of VALID steps are
+        fit-dominated (the court fit moved more than the player's foot) and many high single
+        steps are isolated one-frame spikes: one track had a single-step p95 of 8.75 m/s with
+        a sustained maximum of 3.76 m/s. A peak on the sustained series next to quantiles on
+        the single-step series put a quantile above the maximum, which the record invariant
+        rightly refuses. The single-step figures stay in `kinematic_validity`.
+        """
+        if (a.sustained_peak is None) != (a.kv.sustained_peak is None) or (
+                a.sustained_peak is not None
+                and abs(a.sustained_peak - a.kv.sustained_peak) > 1e-9):
+            raise PlayerPerformanceError(
+                f"sustained peak {a.sustained_peak} disagrees with the kinematic validator's "
+                f"{a.kv.sustained_peak}: the two implementations of the rule diverged")
+        have = a.sustained_n > 0
+        w = a.sustained_hist.width
+        basis = ("two-step sustained speed, min(v[i-1], v[i]) over consecutive "
+                 "player-dominated VALID steps (src/components/kinematic_validity.py)")
+        sparse = metric(None, U_M_PER_S, MISSING, reason=R_SPARSE_OBSERVATION)
+        return {
+            "cumulative_court_distance_m": (
+                metric(_r(a.court_distance), U_METERS, MEASURED, note="VALID steps only")
+                if a.court_frames > 1 else metric(None, U_METERS, MISSING,
+                                                  reason=R_SPARSE_OBSERVATION)),
+            "mean_court_speed_mps": (
+                metric(_r(a.sustained_sum / a.sustained_n), U_M_PER_S, MEASURED, note=basis)
+                if have else dict(sparse)),
+            "median_court_speed_mps": (
+                metric(_r(a.sustained_hist.quantile(0.5)), U_M_PER_S, MEASURED,
+                       quantisation=w, note=basis) if have else dict(sparse)),
+            "p95_court_speed_mps": (
+                metric(_r(a.sustained_hist.quantile(0.95)), U_M_PER_S, MEASURED,
+                       quantisation=w, note=basis) if have else dict(sparse)),
+            "peak_court_speed_mps": (
+                metric(_r(a.sustained_peak), U_M_PER_S, MEASURED,
+                       note=basis + ": a single-frame spike or a step where the court fit "
+                                    "moved more than the player cannot set it. The "
+                                    "single-step valid peak is in kinematic_validity.")
+                if have else dict(sparse)),
+            "court_speed_samples_above_human_sprint_record": metric(
+                a.court_speed_above_human_record, U_COUNT, MEASURED,
+                note=f"RAW steps faster than {HUMAN_SPRINT_RECORD_M_PER_S} m/s (counted before "
+                     f"validation; every one of them is excluded from the speed cells)"),
+            "court_movement_duration_seconds": (
+                metric(_r(a.court_movement_seconds), U_SECONDS, MEASURED)
+                if a.court_speed_n > 0 else metric(None, U_SECONDS, MISSING,
+                                                   reason=R_SPARSE_OBSERVATION)),
+            "court_displacement_samples": metric(a.court_speed_n, U_COUNT, MEASURED,
+                                                 note="VALID steps"),
+            **self._kinematic_cells(a),
+        }
+
+    def _kinematic_cells(self, a: _PlayerAccumulator) -> dict:
+        """Step counts of the kinematic validity layer (only when it ran). The speed and
+        distance cells above are then VALID steps only; raw values live in the record's
+        `kinematic_validity` block, never in a speed cell."""
+        if a.kv is None:
+            return {}
+        c = a.kv.counts
+        note = "court steps classified by src/components/kinematic_validity.py"
+        return {"court_steps_valid": metric(c["VALID"], U_COUNT, MEASURED, note=note),
+                "court_steps_invalid": metric(c["INVALID"], U_COUNT, MEASURED, note=note),
+                "court_steps_uncertain": metric(c["UNCERTAIN"], U_COUNT, MEASURED, note=note),
+                "court_steps_fit_dominated": metric(
+                    a.kv.fit_dominated_steps, U_COUNT, MEASURED,
+                    note="VALID steps on which the court fit moved more than the player's "
+                         "foot; they end a sustained run"),
+                "court_speed_samples_sustained": metric(
+                    a.sustained_n, U_COUNT, MEASURED,
+                    note="samples of the two-step sustained series the speed cells use")}
 
     def _court_block_reason(self, a: _PlayerAccumulator) -> Tuple[Optional[str], bool]:
         """
@@ -1487,6 +1758,8 @@ class PlayerPerformanceAnalytics:
             "source_clip": a.video_id,
             "analytics_player_id": a.analytics_player_id,
             "local_track_id": a.local_track_id,
+            "player_id": a.player_id,
+            "track_ids": sorted(a.track_ids) if a.player_id is not None else None,
             "frame_range": [a.first_frame, a.last_frame],
             "frames_observed": a.frames_observed,
             "court_valid_frames": a.court_frames,
@@ -1585,6 +1858,11 @@ def analytics_player_id(video_id: str, local_track_id: int) -> str:
     return f"{video_id}:track_{int(local_track_id)}"
 
 
+def persistent_analytics_player_id(video_id: str, player_id: str) -> str:
+    """The persistent-player id: still clip-scoped, so two videos can never share one."""
+    return f"{video_id}:player_{player_id}"
+
+
 def parse_analytics_player_id(pid: str) -> Tuple[str, int]:
     """Inverse of the above. Raises rather than guessing at a malformed id."""
     if not isinstance(pid, str) or ":track_" not in pid:
@@ -1631,7 +1909,8 @@ def _assert_record_invariants(rec: dict) -> None:
         raise PlayerPerformanceError(
             "global_player_id must be null: cross-shot identity is unmeasured")
     if rec["identity"]["identity_scope"] not in IDENTITY_SCOPES:
-        raise PlayerPerformanceError("identity_scope must be LOCAL_TRACK")
+        raise PlayerPerformanceError("identity_scope must be LOCAL_TRACK or "
+                                     "PERSISTENT_PLAYER")
     if rec["validation_status"] != NOT_VALIDATED:
         raise PlayerPerformanceError("validation_status must remain NOT_VALIDATED")
     if rec["metric_summary"]["validated_count"] != 0:

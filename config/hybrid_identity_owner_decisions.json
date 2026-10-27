@@ -1,0 +1,30 @@
+{
+ "schema_version": "hybrid_identity_owner_decisions/1",
+ "purpose": "The project owner's decisions about the hybrid identity trial and release that have no other home: approval of the exact trial consent text and approval or amendment of the proposed performance policy. Footage use for the trial is confirmed in config/hybrid_identity.trial.yaml (trial.footage_use_confirmed_by), rights in config/footage_rights_declaration.json, participant consent in config/first_party_recording_consent.json, reviewers in config/reviewer_registry.json, provider approvals in their registries, and the trial sign-off in outputs/hybrid_identity/real_user_trials.json.",
+ "who_may_write_an_entry": "The project owner only. A coding agent never writes a decision into this file; it was created empty and scripts/hybrid_owner_checklist.py only reads it.",
+ "decision_state": "EMPTY",
+ "decision_state_note": "Derived from `decisions`: EMPTY means no decision recorded, which is the current state.",
+ "decisions": [],
+ "decision_types": {
+  "CONSENT_TEXT_APPROVED": {
+   "required_fields": {
+    "type": "CONSENT_TEXT_APPROVED",
+    "decided_by": "the project owner's name",
+    "decided_at": "ISO-8601 time of the decision",
+    "consent_version": "equal to trial.consent_version in config/hybrid_identity.trial.yaml",
+    "consent_text_sha256": "sha256 of the exact approved file named by trial.consent_text"
+   },
+   "rule": "binds to the exact text: any later edit changes the sha256 and voids the approval; the DRAFT paragraph must be removed before approving"
+  },
+  "PERFORMANCE_POLICY": {
+   "required_fields": {
+    "type": "PERFORMANCE_POLICY",
+    "decided_by": "the project owner's name",
+    "decided_at": "ISO-8601 time of the decision",
+    "decision": "APPROVED | AMENDED",
+    "policy": "the exact performance section approved: long_video_seconds, long_video_max_fps_drop, short_video_max_added_seconds"
+   },
+   "rule": "APPROVED must equal the performance section of config/hybrid_identity.yaml; AMENDED values are applied to that section by the owner, after which the performance measurement is re-run"
+  }
+ }
+}

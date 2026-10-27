@@ -2355,7 +2355,7 @@ PPA_EVIDENCE_STATES = ("MEASURED", "VALIDATED", "CANDIDATE", "AMBIGUOUS", "MISSI
                        "UNAVAILABLE", "NOT_VALIDATED")
 PPA_VALUE_BEARING_STATES = ("MEASURED", "VALIDATED", "CANDIDATE")
 PPA_FRAME_STATUSES = ("OBSERVED", "UNAVAILABLE")
-PPA_IDENTITY_SCOPES = ("LOCAL_TRACK",)
+PPA_IDENTITY_SCOPES = ("LOCAL_TRACK", "PERSISTENT_PLAYER")
 PPA_IDENTITY_STATUSES = ("NOT_GLOBAL",)
 PPA_DOMAIN_STATUSES = ("BADMINTON_DECLARED", "NON_BADMINTON_OR_UNSUPPORTED",
                        "BADMINTON_SEMANTICS_UNAVAILABLE")
@@ -2501,7 +2501,10 @@ def validate_player_performance_record(rec: dict) -> dict:
             bad(f"missing key {k!r}")
 
     pid = rec.get("analytics_player_id")
-    if not isinstance(pid, str) or ":track_" not in pid:
+    scope = (rec.get("identity") or {}).get("identity_scope") \
+        if isinstance(rec.get("identity"), dict) else None
+    id_kind = ":player_" if scope == "PERSISTENT_PLAYER" else ":track_"
+    if not isinstance(pid, str) or id_kind not in pid:
         bad(f"analytics_player_id {pid!r} is not clip-scoped")
 
     # ---- 1
@@ -2522,7 +2525,7 @@ def validate_player_performance_record(rec: dict) -> dict:
         bad("identity.source_clip is required - an unscoped record cannot be compared "
             "safely")
     if isinstance(pid, str) and ident.get("source_clip") is not None:
-        if not pid.startswith(f"{ident['source_clip']}:track_"):
+        if not pid.startswith(f"{ident['source_clip']}{id_kind}"):
             bad(f"analytics_player_id {pid!r} does not match source_clip "
                 f"{ident.get('source_clip')!r} - the id IS the scope, and a mismatch means "
                 f"one of the two is wrong")

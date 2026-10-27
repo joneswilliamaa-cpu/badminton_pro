@@ -55,3 +55,9 @@ weights/
 *.tmp
 .DS_Store
 Thumbs.db
+
+# ---------------------------------------------------------------- external validation (temporary)
+# Temporary external-validation material (copied footage, perception caches, hidden source labels).
+# Reports, metrics and hashes are kept elsewhere; this directory is removable by
+# scripts/cleanup_external_validation.py and is never committed.
+validation_external/

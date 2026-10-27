@@ -1,0 +1,9 @@
+# k-NN - diagnostic baseline. Brute-force search; cost O(N_train x D) per query is recorded.
+model_type: knn
+representations: [RAW_ENGINEERED/1, TEMPORAL_STATISTICS/1, MULTIMODAL_SUMMARY/1]
+candidates:
+  - {n_neighbors: 1}
+  - {n_neighbors: 3}
+  - {n_neighbors: 5}
+  - {n_neighbors: 7}
+  - {n_neighbors: 11}

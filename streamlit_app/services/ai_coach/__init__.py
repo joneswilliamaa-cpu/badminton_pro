@@ -18,6 +18,7 @@ from streamlit_app.services.ai_coach import coach_prompt as prompt
 from streamlit_app.services.ai_coach import coach_response as response
 from streamlit_app.services.ai_coach import coach_service as service
 from streamlit_app.services.ai_coach import coaching_modes as modes
+from streamlit_app.services.ai_coach import event_facts as events
 from streamlit_app.services.ai_coach import coaching_validator as validator
 from streamlit_app.services.ai_coach import limitations as limits
 from streamlit_app.services.ai_coach import recommendation_guard as guard
@@ -28,6 +29,7 @@ PLAYER_COMPARISON_COACH = modes.PLAYER_COMPARISON_COACH
 DATA_EXPLANATION_COACH = modes.DATA_EXPLANATION_COACH
 COURT_MOVEMENT_COACH = modes.COURT_MOVEMENT_COACH
 LIMITATIONS_COACH = modes.LIMITATIONS_COACH
+MATCH_EVENTS_COACH = modes.MATCH_EVENTS_COACH
 REFUSED = modes.REFUSED
 MODES = modes.MODES
 MODE_PURPOSE = modes.MODE_PURPOSE

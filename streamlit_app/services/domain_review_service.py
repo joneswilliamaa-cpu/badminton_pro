@@ -48,7 +48,9 @@ import hashlib
 import io
 import json
 import os
+import re
 import sys
+import unicodedata
 from typing import Any, Dict, List, Optional, Sequence
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -146,6 +148,205 @@ def _forbidden() -> tuple:
     except Exception:                                   # pragma: no cover
         return ("claude", "assistant", "ai", "model", "gpt", "llm", "system",
                 "automated", "self", "pipeline", "qwen")
+
+
+# Names that identify this kind of process wherever they appear INSIDE a word, because
+# no person is called them: "chatgpt" and "gpt-4" both name a model. Matching these as
+# whole tokens only let `chatgpt` register as a badminton domain reviewer, which is
+# precisely the identity the registry exists to refuse.
+_FORBIDDEN_SUBSTRINGS = ("claude", "gpt", "qwen", "llm", "gemini", "copilot",
+                         "anthropic", "openai", "chatbot")
+
+# Characters that carry no identity but break a match. A zero-width space between "c" and
+# "laude" reads as "claude" to a human and as nothing at all to a substring test.
+#
+# WHY CODEPOINTS AND NOT THE CHARACTERS THEMSELVES
+#     Written literally, this table is invisible in every editor that opens the file, and
+#     an editor, a linter, a copy-paste or an encoding round-trip that quietly drops one
+#     of them would silently reopen the bypass it closes. A security rule must not depend
+#     on bytes nobody can see. Spelled as hex, the table is readable and diffable, and
+#     this module stays pure ASCII.
+_INVISIBLE = dict.fromkeys((
+    0x00AD,     # SOFT HYPHEN
+    0x200B,     # ZERO WIDTH SPACE
+    0x200C,     # ZERO WIDTH NON-JOINER
+    0x200D,     # ZERO WIDTH JOINER
+    0x200E,     # LEFT-TO-RIGHT MARK
+    0x200F,     # RIGHT-TO-LEFT MARK
+    0x2060,     # WORD JOINER
+    0xFEFF,     # ZERO WIDTH NO-BREAK SPACE (BOM)
+    0x180E,     # MONGOLIAN VOWEL SEPARATOR
+))
+
+# Bidirectional overrides do not hide a character, they REORDER what is drawn: prefixed
+# with U+202E, the stored text "edualc" is displayed as "claude". Stripping them is not
+# enough, because the stored letters are still in the wrong order, so their presence also
+# makes the guard check the reversed reading. They are tested for on the RAW input, before
+# any folding, and no legitimate reviewer name contains one.
+_BIDI_OVERRIDES = frozenset((
+    0x202A,     # LEFT-TO-RIGHT EMBEDDING
+    0x202B,     # RIGHT-TO-LEFT EMBEDDING
+    0x202C,     # POP DIRECTIONAL FORMATTING
+    0x202D,     # LEFT-TO-RIGHT OVERRIDE
+    0x202E,     # RIGHT-TO-LEFT OVERRIDE
+    0x2066,     # LEFT-TO-RIGHT ISOLATE
+    0x2067,     # RIGHT-TO-LEFT ISOLATE
+    0x2068,     # FIRST STRONG ISOLATE
+    0x2069,     # POP DIRECTIONAL ISOLATE
+))
+_INVISIBLE.update(dict.fromkeys(_BIDI_OVERRIDES))
+
+# Non-Latin codepoints that render as Latin letters. Cyrillic U+0441 and Latin "c" are
+# different characters and the same glyph, so one substituted into "claude" defeats every
+# ASCII rule while being indistinguishable on screen. NFKC does NOT fold these - it is a
+# compatibility mapping, not a confusables mapping - so the table is explicit.
+_CONFUSABLE_GROUPS = {
+    "a": (0x0430, 0x03B1),                  # CYRILLIC A, GREEK ALPHA
+    "b": (0x0432, 0x03B2),                  # CYRILLIC VE, GREEK BETA
+    "c": (0x0441,),                         # CYRILLIC ES
+    "d": (0x0501, 0x0111),                  # CYRILLIC KOMI DE, LATIN D WITH STROKE
+    "e": (0x0435, 0x03B5),                  # CYRILLIC IE, GREEK EPSILON
+    "g": (0x0261,),                         # LATIN SCRIPT G
+    "h": (0x043D, 0x04BB),                  # CYRILLIC EN, CYRILLIC SHHA
+    "i": (0x0456, 0x03B9, 0x0131, 0x0269),  # BYELORUSSIAN I, IOTA, DOTLESS I, IOTA HOOK
+    "j": (0x0458,),                         # CYRILLIC JE
+    "k": (0x043A, 0x03BA),                  # CYRILLIC KA, GREEK KAPPA
+    "l": (0x0142,),                         # LATIN L WITH STROKE
+    "m": (0x043C,),                         # CYRILLIC EM
+    "n": (0x03B7,),                         # GREEK ETA
+    "o": (0x043E, 0x03BF, 0x03C3, 0x00F8),  # CYRILLIC O, OMICRON, SIGMA, O WITH STROKE
+    "p": (0x0440, 0x03C1, 0x00FE, 0x01BF),  # CYRILLIC ER, RHO, THORN, WYNN
+    "q": (0x051B,),                         # CYRILLIC QA
+    "r": (0x0491, 0x0433),                  # CYRILLIC GHE UPTURN, CYRILLIC GHE
+    "s": (0x0455,),                         # CYRILLIC DZE
+    "t": (0x0442, 0x03C4),                  # CYRILLIC TE, GREEK TAU
+    "u": (0x03C5, 0x03BC),                  # GREEK UPSILON, GREEK MU
+    "v": (0x03BD,),                         # GREEK NU
+    "w": (0x0461,),                         # CYRILLIC OMEGA
+    "x": (0x0445, 0x03C7),                  # CYRILLIC HA, GREEK CHI
+    "y": (0x0443, 0x03B3, 0x0263),          # CYRILLIC U, GREEK GAMMA, LATIN GAMMA
+}
+_CONFUSABLES = {point: letter
+                for letter, points in _CONFUSABLE_GROUPS.items()
+                for point in points}
+
+# Digit and symbol substitutions. Applied ONLY for the exact-run rule below, never for
+# substring matching: folding "4" -> "a" everywhere would start reading identities into
+# ordinary strings that merely contain digits.
+_LEET = {ord(k): v for k, v in
+         {"0": "o", "1": "l", "3": "e", "4": "a", "5": "s", "7": "t",
+          "@": "a", "$": "s", "!": "l", "|": "l"}.items()}
+
+_MAX_TOKENS = 64          # an identity longer than this is pathological, not a name
+
+
+def _fold(text: str, leet: bool = False) -> str:
+    """
+    Reduce a candidate identity to the letters a human actually reads.
+
+    Casing, width, accents, invisible joiners and Latin-lookalike codepoints are all
+    removed, because none of them changes who the string names. Full-width "claude",
+    Cyrillic-es "claude" and accented "claude" are three spellings of one identity.
+    """
+    text = unicodedata.normalize("NFKC", str(text)).lower()
+    text = text.translate(_INVISIBLE)
+    if leet:
+        text = text.translate(_LEET)
+    text = text.translate(_CONFUSABLES)
+    # Decompose and drop combining marks so an accented letter folds to its base.
+    text = unicodedata.normalize("NFKD", text)
+    return "".join(c for c in text if not unicodedata.combining(c))
+
+
+def _joined_runs(text: str, limit: int) -> set:
+    """
+    Every concatenation of CONSECUTIVE letter-tokens, up to `limit` characters.
+
+    This catches an identity spelled across separators - "cl aude", "c.h.a.t.g.p.t",
+    "sys_tem" - without the false positives of simply deleting every separator and
+    matching substrings. Deleting separators turns the real name "Sam G. P. Turner" into
+    "samgpturner", which CONTAINS "gpt"; token-aligned runs turn it into {"sam", "samg",
+    "samgp", "g", "gp", ...} and none of those IS a banned identity. The rule is equality,
+    never containment, for exactly that reason.
+
+    `limit` is the longest banned word: a longer run cannot equal one, so it is not built.
+    """
+    tokens = [t for t in re.split(r"[^a-z]+", text) if t][:_MAX_TOKENS]
+    runs = set()
+    for start in range(len(tokens)):
+        joined = ""
+        for token in tokens[start:]:
+            joined += token
+            if len(joined) > limit:
+                break
+            runs.add(joined)
+    return runs
+
+
+def _names_this_process(reviewer_id: str, name_or_handle: str) -> Optional[str]:
+    """
+    The banned identity a candidate names, or None.
+
+    Three matching rules, deliberately different, because no single rule is safe in both
+    directions at once:
+
+    1. SUBSTRING, brand names only. "chatgpt" and "gpt-4" name a model wherever they
+       appear inside a word, and no person is called them.
+    2. WHOLE TOKEN, generic words. "ai", "model", "self", "system" match only as complete
+       tokens, because a substring or prefix rule on "ai" rejects Aiden and Aisha and one
+       on "system" rejects "Systematic Coach". Refusing a real badminton coach over the
+       spelling of their name is its own kind of failure.
+    3. EXACT JOINED RUN, every banned word. Catches an identity spelled across
+       punctuation, spaces or underscores - "cl aude", "c.h.a.t.g.p.t", "G P T" - which
+       rules 1 and 2 both miss because the banned word is never contiguous.
+
+    A candidate carrying a bidirectional override is additionally read backwards, because
+    such a character makes the displayed name differ from the stored one. The reversed
+    reading is NOT checked otherwise: it would refuse the real given name "Ia", whose
+    reverse is "ai".
+
+    All three run over a Unicode-folded view, so full-width, homoglyph, accented and
+    zero-width-joined spellings collapse onto the same letters before any rule sees them.
+    Both fields are checked separately as well as together, so an identity split across
+    `reviewer_id` and `name_or_handle` is not hidden by the space between them.
+
+    KNOWN RESIDUAL FALSE POSITIVES, accepted knowingly:
+      - Rule 3 cannot distinguish a process spelling itself out from a person whose
+        initials spell a banned word: "G. P. T. Nair" is refused.
+      - Rule 2 refuses the given name "Ai", which is a real name. This predates the
+        Unicode hardening; it is inherent in banning "ai" as a token at all.
+    Both costs are recoverable - a refused human reads the reason and registers under a
+    fuller name. The converse is not: a process that registers itself silently becomes
+    the authority whose absence this registry exists to report, and nothing downstream
+    can detect that it happened.
+    """
+    generic = tuple(_forbidden())
+    every = _FORBIDDEN_SUBSTRINGS + generic
+    longest = max(len(b) for b in every)
+
+    combined = f"{reviewer_id} {name_or_handle}"
+    folded = _fold(combined)
+
+    for banned in _FORBIDDEN_SUBSTRINGS:
+        if banned in folded:
+            return banned
+
+    tokens = {t for t in re.split(r"[^a-z]+", folded) if t}
+    for banned in generic:
+        if banned in tokens:
+            return banned
+
+    runs = set()
+    for text in (combined, str(reviewer_id), str(name_or_handle)):
+        for leet in (False, True):
+            folded_text = _fold(text, leet=leet)
+            runs |= _joined_runs(folded_text, longest)
+            if any(ord(c) in _BIDI_OVERRIDES for c in str(text)):
+                runs |= _joined_runs(folded_text[::-1], longest)
+    for banned in every:
+        if banned in runs:
+            return banned
+    return None
 
 
 # ==================================================================== the questions
@@ -272,12 +473,14 @@ def register_reviewer(reviewer_id: str,
     if role not in REVIEWER_ROLES:
         raise DomainReviewError(f"role must be one of {REVIEWER_ROLES}")
 
-    lowered = f"{reviewer_id} {name_or_handle}".lower()
-    for banned in _forbidden():
-        if banned in lowered.split() or lowered.startswith(banned):
-            raise DomainReviewError(
-                f"{banned!r} may not be registered as a reviewer. This process cannot "
-                f"be the authority whose absence it reports.")
+    banned = _names_this_process(reviewer_id, name_or_handle)
+    if banned:
+        raise DomainReviewError(
+            f"{banned!r} may not be registered as a reviewer. This process cannot "
+            f"be the authority whose absence it reports. If you are a person whose "
+            f"name or initials happen to spell this, register with a fuller form of "
+            f"your name; the check reads the letters, not the punctuation between "
+            f"them.")
     if any(r["reviewer_id"] == reviewer_id for r in existing):
         raise DomainReviewError(f"reviewer {reviewer_id!r} is already registered")
 

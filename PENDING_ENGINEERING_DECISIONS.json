@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-09-13T20:48:12.515548+00:00",
+ "generated_at": "2026-09-14T10:18:37.697892+00:00",
  "record_version": "pending_engineering_decisions/1",
  "purpose": "Engineering decisions that block downstream work and are not domain questions. Domain questions live in BFMD_GOVERNANCE_NEXT_ACTIONS.md.",
- "open_count": 1,
+ "open_count": 3,
  "actions": [
   {
    "action_id": "ENG-001-DUPLICATE-CONTACT-OWNERSHIP",
@@ -63,6 +63,105 @@
    "resolved_at": null,
    "resolved_by": null,
    "chosen_option": null
+  },
+  {
+   "action_id": "ENG-002-TEMPORAL-RESOLUTION-DETECTOR",
+   "action_title": "Decide whether to build a per-stroke contact detector",
+   "category": "ENGINEERING_DECISION",
+   "problem_statement": "The contact detector emits ONE event where two or three consecutive strokes occurred. Measured across 711 contested events: 662 carry contradictory labels, all are consecutive strokes in one rally, and the median event duration is 3 frames against a median stroke separation of 14 frames. Every downstream strategy (sequencing, ownership, adjudication) operates after two strokes have already been merged into one event, so none of them can recover the lost contact.",
+   "owner": "UNASSIGNED",
+   "owner_note": "No owner for the contact-detection layer is recorded anywhere in this repository. None was invented.",
+   "required_decision": "Build a detector that emits one event per stroke, or accept permanent loss of the 711 contested events (1,433 annotations, 112 with a complete 19-feature vector).",
+   "raised_by_phase": 26,
+   "evidence": {
+    "contested_events": 711,
+    "contradictory": 662,
+    "annotations_discarded": 1433,
+    "contested_with_complete_vector": 112,
+    "groups_with_no_free_neighbouring_event": 545,
+    "event_duration_frames_median": 3,
+    "annotation_separation_frames_median": 14,
+    "strategies_that_resolved_any_contested_event": 0
+   },
+   "blocking_status": "BLOCKING",
+   "blocks": [
+    "recovery of the 711 contested events",
+    "any resolution of the temporal-resolution mismatch"
+   ],
+   "dependencies": [
+    "none to decide; high effort to implement"
+   ],
+   "acceptance_criteria": [
+    "A separation criterion for consecutive contacts is declared and measured (shuttle direction reversal is the obvious candidate and is not currently measured for this purpose).",
+    "Event identity and ordering semantics are declared.",
+    "Association with source annotations is proven one-to-one.",
+    "Ties resolve deterministically.",
+    "A missed detection is a first-class state, never filled by shifting an alignment.",
+    "The +5 to +10 frame emission lag is modelled explicitly rather than absorbed into a tolerance.",
+    "Validation is independent and does NOT use the stroke labels the detector is meant to enable.",
+    "The effect on the 4,158 matched correspondences is measured and published before adoption."
+   ],
+   "risk": "HIGHEST of the available options: it replaces a production component every downstream layer depends on, and re-running the corpus invalidates the current dataset fingerprint.",
+   "created_at": "2026-09-14T05:56:14.796697+00:00",
+   "resolution_status": "UNRESOLVED",
+   "resolved_at": null,
+   "resolved_by": null,
+   "chosen_option": null,
+   "source_evidence": {
+    "design": "PHASE_26_TEMPORAL_RESOLUTION_DESIGN.md",
+    "decision": "TEMPORAL_RESOLUTION_ENGINEERING_DECISION.md",
+    "comparison": "TEMPORAL_RESOLUTION_STRATEGY_COMPARISON.json"
+   }
+  },
+  {
+   "action_id": "ENG-003-MATCHING-WINDOW-WIDTH",
+   "action_title": "Decide the BFMD-to-project matching window width",
+   "category": "ENGINEERING_DECISION",
+   "owner": "UNASSIGNED",
+   "owner_note": "No owner for the contact-detection/matching layer is recorded. None was invented.",
+   "problem_statement": "The +-15 frame matching window is ~5x the mean project event duration (3.18 frames). Its outer band is almost entirely orphan annotations reaching across to another stroke event: 82% of matches at |delta| 10-15 are collision-involved (92% at 15) against 11% at |delta| 0-3, and only 84 of 470 matches in the outer band are collision-free.",
+   "required_decision": "Whether to narrow the matching window, and to what value. Offline prototypes measured +-9 (371 contested events resolved, +27 eligible rows, 84 clean matches lost, 4.6:1 collision-to-clean removal ratio) and +-7 (386 resolved, +22 rows, 124 clean lost).",
+   "raised_by_phase": 27,
+   "blocking_status": "BLOCKING",
+   "blocks": [
+    "recovery of the 371-386 contested events that a tighter window would resolve"
+   ],
+   "evidence": {
+    "production_window_frames": 15,
+    "mean_event_duration_frames": 3.18,
+    "collision_share_delta_0_3": "11%",
+    "collision_share_delta_10_15": "82%",
+    "clean_matches_in_outer_band": "84 of 470",
+    "prototype_window_9": {
+     "resolved": 371,
+     "rows_gained": 27,
+     "clean_lost": 84
+    },
+    "prototype_window_7": {
+     "resolved": 386,
+     "rows_gained": 22,
+     "clean_lost": 124
+    }
+   },
+   "acceptance_criteria": [
+    "The window is recorded as a declared, justified parameter with the bimodal delta evidence beside it, not as a tuned constant.",
+    "The effect on all 4,158 matched correspondences is measured and published before adoption.",
+    "UNMATCHED remains first-class: an annotation outside the window is never reassigned.",
+    "Surviving collisions are NAMED (UNRESOLVED_MULTI_CONTACT), never silently dropped.",
+    "No rule reads a stroke label.",
+    "The corpus is re-audited and the dataset fingerprint change is recorded."
+   ],
+   "risk": "MEDIUM: a production matching change affecting all correspondences, but it touches no detector, no label and no taxonomy.",
+   "created_at": "2026-09-14T10:18:37.697892+00:00",
+   "resolution_status": "UNRESOLVED",
+   "resolved_at": null,
+   "resolved_by": null,
+   "chosen_option": null,
+   "source_evidence": {
+    "audit": "CONTACT_DETECTOR_TEMPORAL_AUDIT.md",
+    "decision": "CONTACT_DETECTOR_ENGINEERING_DECISION.md",
+    "comparison": "TEMPORAL_EVENT_RESOLUTION_OFFLINE_COMPARISON.json"
+   }
   }
  ]
 }

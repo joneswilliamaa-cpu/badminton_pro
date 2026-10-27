@@ -1,0 +1,43 @@
+{
+  "taxonomy_version": "production_9_class_v1",
+  "frozen": true,
+  "frozen_note": "These nine are the entire production stroke vocabulary. Adding, removing or renaming one is a taxonomy change and invalidates every manifest carrying this taxonomy_version.",
+  "classes": [
+    "smash", "drop", "clear", "drive", "lift", "net_shot",
+    "high_serve", "flick_serve", "low_serve"
+  ],
+  "serve_classes": ["high_serve", "flick_serve", "low_serve"],
+  "non_serve_classes": ["smash", "drop", "clear", "drive", "lift", "net_shot"],
+
+  "relationship_to_display_taxonomy": {
+    "why_this_file_exists": "config/stroke_taxonomy.production.json holds the same nine classes in display form (\"Smash\", \"Net Shot\", \"High Serve\"). This file holds the dataset-layer identifiers. They are the SAME nine classes in two spellings, not two taxonomies.",
+    "is_this_a_rename": "No. A rename would change which strokes exist. This changes only how one class is written in a manifest field, and the correspondence below is exhaustive and one-to-one, so either spelling can be recovered from the other without judgement.",
+    "map": {
+      "smash": "Smash", "drop": "Drop", "clear": "Clear", "drive": "Drive",
+      "lift": "Lift", "net_shot": "Net Shot", "high_serve": "High Serve",
+      "flick_serve": "Flick Serve", "low_serve": "Low Serve"
+    }
+  },
+
+  "forbidden_production_classes": {
+    "note": "These appear in source corpora. None may become a production stroke class, and none may be folded into one.",
+    "labels": ["block", "net_kill", "press", "push", "serve", "forehand", "backhand",
+               "ready_position", "service", "defence"]
+  },
+
+  "review_states": {
+    "note": "Internal states for review bookkeeping. NOT stroke classes, and never counted as one.",
+    "states": ["uncertain", "not_a_stroke", "insufficient_evidence"]
+  },
+
+  "annotation_states": ["PENDING", "REVIEWED", "APPROVED", "REJECTED", "UNCERTAIN"],
+  "training_eligible_requires": [
+    "mapping_status in (DIRECT, APPROVED)",
+    "license_status == APPROVED",
+    "provenance_status == VERIFIED",
+    "annotation_status == APPROVED",
+    "temporal_window_constructible == true",
+    "stroke_label in classes"
+  ],
+  "training_eligible_rule": "A conjunction. Every clause must hold independently; no clause may be inferred from another."
+}

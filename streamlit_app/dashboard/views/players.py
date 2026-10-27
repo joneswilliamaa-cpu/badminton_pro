@@ -31,6 +31,30 @@ from streamlit_app.dashboard.components import empty_state as ES          # noqa
 from streamlit_app.dashboard.components import player_card as PC          # noqa: E402
 from streamlit_app.dashboard.pillars import movement_analysis as MO       # noqa: E402
 from streamlit_app.dashboard.pillars import player_analytics as PA        # noqa: E402
+from streamlit_app.services import match_format_service as MF          # noqa: E402
+from streamlit_app.dashboard.components import format_notice as FN     # noqa: E402
+
+
+def _format_notice(ctx) -> None:
+    """
+    The doubles limitation, once, above everything else on the page.
+
+    This page lists TRACKS, not court halves, so the limitation it carries is the second
+    one the brief names: individual tracks do exist here, and none of them is a validated
+    person. On doubles that matters more, because two people share a half and the tracker
+    has no layer that says which of them a track followed.
+    """
+    from streamlit_app.dashboard.views import contact_stroke as CS
+    try:
+        result = CS.result_for(ctx)
+    except Exception:                                            # noqa: BLE001
+        # The format notice must never be the thing that breaks this page. Its absence
+        # is reported rather than silently swallowed.
+        st.caption("Match format could not be determined for this analysis.")
+        return
+    fmt = MF.format_of(result)
+    if FN.banner(fmt):
+        st.info(MF.NOT_VALIDATED_NOTE)
 
 
 def _roster(ctx) -> None:
@@ -153,6 +177,45 @@ def _detail(ctx, track) -> None:
     MO.render(ctx, [track])
 
 
+def _identity_notice(ctx) -> None:
+    """
+    The persistent-identity status, above the cards.
+
+    PLAYER_IDENTITY_ANOMALY / PLAYER_COUNT_UNCERTAIN are shown, never hidden: the cards below
+    are exactly the participants the identity layer could confirm, and when that number does
+    not fit the match format the reader is told so instead of the extra identities being
+    deleted or merged away.
+    """
+    from streamlit_app.services import player_identity_service as PIDS
+    note = PIDS.banner(ctx["analysis"])
+    if note is None:
+        return
+    if note["status"] == "PERSISTENT_IDENTITY_NOT_RESOLVED":
+        st.warning("⚠️ Each card below is a raw tracker id, not a person: "
+                   + note["reason"])
+    elif note["status"] == "PLAYER_IDENTITY_ANOMALY":
+        st.warning(f"⚠️ PLAYER_IDENTITY_ANOMALY — {note['reason']}")
+    else:
+        st.info(f"PLAYER_COUNT_UNCERTAIN — {note['reason']}")
+
+
+def _identity_debug(ctx) -> None:
+    """Developer view: which tracker ids each persistent player is made of, and why."""
+    from streamlit_app.services import player_identity_service as PIDS
+    if not st.session_state.get("developer_mode"):
+        return
+    rows = PIDS.debug_rows(ctx["analysis"])
+    if not rows:
+        return
+    with st.expander("🧩 Player identity map (tracks → persistent players)", expanded=False):
+        for pid, tracks in PIDS.player_tracks(ctx["analysis"]).items():
+            st.markdown(f"**{PIDS.label(ctx['analysis'], pid)}** (`{pid}`) ← "
+                        + ", ".join(f"`{t}`" for t in tracks))
+        st.caption("Every tracklet segment, including background, uncertain and occluded "
+                   "ones that belong to no player:")
+        st.dataframe(rows, hide_index=True, width="stretch")
+
+
 def render(ctx) -> None:
     if ctx["analysis"] is None:
         ES.no_analysis()
@@ -160,6 +223,9 @@ def render(ctx) -> None:
     if not ctx["bundles"]:
         ES.no_players()
         return
+    _format_notice(ctx)
+    _identity_notice(ctx)
+    _identity_debug(ctx)
     track = ST.selected_track(ctx)
     if track:
         _detail(ctx, track)

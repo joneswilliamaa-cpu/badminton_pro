@@ -143,7 +143,11 @@ def track_order(track_id: Optional[str]):
     """
     bare = bare_track(track_id)
     match = re.fullmatch(r"\d+", bare)
-    return (0, int(bare), "") if match else (1, 0, bare)
+    if match:
+        return (0, int(bare), "")
+    # Persistent player ids ("P1", "P12") order numerically too: P12 is not before P5.
+    player = re.fullmatch(r"P(\d+)", bare)
+    return (0, int(player.group(1)), "") if player else (1, 0, bare)
 
 
 # ==================================================== the assignment store

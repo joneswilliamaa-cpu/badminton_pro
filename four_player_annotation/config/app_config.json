@@ -1,0 +1,16 @@
+{
+ "schema": "four_player_annotation_config/1",
+ "port": 8535,
+ "store_path": "four_player_annotation/data/annotations.sqlite",
+ "export_root": "four_player_annotation/exports",
+ "analysis_dir": "outputs/analysis",
+ "uploads_dir": "outputs/uploads",
+ "taxonomy": {
+  "draft_path": "config/doubles_stroke_taxonomy.draft.json",
+  "owner_taxonomy_path": "config/doubles_stroke_taxonomy.json"
+ },
+ "owner_candidates_path": "four_player_annotation/config/owner_candidates.json",
+ "owner_candidates_note": "Optional, written only by the project owner, never by this app: the facts the project's records cannot know for a video (consent session id, assigned annotators and adjudicator, match group, near-duplicate check, contract version), in the format scripts/stroke_data_readiness.py --manifest reads. Absent today, so those fields stay empty and the rights gate blocks, exactly as it does elsewhere in the project.",
+ "frame_cache_size": 48,
+ "duplicate_tolerance_frames_at_30fps": 5
+}

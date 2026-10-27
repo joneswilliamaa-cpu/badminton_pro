@@ -1,0 +1,7 @@
+{
+ "schema": "stroke_classification_config/1",
+ "enabled": false,
+ "checkpoint": null,
+ "abstain_below_confidence": null,
+ "contact_source": "auto"
+}

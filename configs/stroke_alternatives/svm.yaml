@@ -1,0 +1,17 @@
+# SVMs on ROBUST_ASINH_MASKED (TRAIN-fitted). Probabilities come from the VALIDATION temperature
+# protocol applied to decision values - no internal Platt fit.
+linear:
+  model_type: linear_svm
+  representations: [RAW_ENGINEERED/1, TEMPORAL_STATISTICS/1, MULTIMODAL_SUMMARY/1]
+  candidates:
+    - {C: 0.01}
+    - {C: 0.1}
+    - {C: 1.0}
+rbf:
+  model_type: rbf_svm
+  representations: [RAW_ENGINEERED/1, TEMPORAL_STATISTICS/1, MULTIMODAL_SUMMARY/1]
+  candidates:
+    - {C: 1.0}
+    - {C: 3.0}
+    - {C: 10.0}
+    - {C: 3.0, pca_components: 128}

@@ -1,0 +1,24 @@
+# Baseline D: temporal Transformer over the engineered window only.
+name: transformer
+arch: transformer
+d_model: 64
+heads: 4
+layers: 2
+dropout: 0.1
+training:
+  seed: 1234
+  optimizer: adamw
+  lr: 0.001
+  weight_decay: 0.0001
+  batch_size: 64
+  epochs: 60
+  patience: 12
+  grad_clip: 1.0
+  amp: true
+  grad_accumulation: 1
+  class_weighting: sqrt_inverse
+  focal_gamma: 0.0
+  label_smoothing: 0.0
+review:
+  confident: 0.70
+  uncertain: 0.40

@@ -1,0 +1,48 @@
+{
+ "schema": "stroke_training_requirements/1",
+ "policy_version": "nine_class_training_requirements/1",
+ "status": "PROPOSED_NOT_APPROVED",
+ "status_note": "Binding only when config/stroke_training_requirements.approvals.jsonl holds an approval of THIS policy version and THESE bytes by a reviewer holding STROKE_REQUIREMENTS_APPROVE (governance ledger). Proposed in reports/STROKE_CLASSIFICATION_EVALUATION_PLAN.md section 3.1; not fitted to any data, and no final-test performance was inspected to choose them.",
+ "class_minimums": {
+  "TRAIN": {"smash": 500, "drop": 500, "clear": 500, "drive": 500, "lift": 500, "net_shot": 500,
+            "high_serve": 500, "flick_serve": 500, "low_serve": 500},
+  "DEV": {"smash": 60, "drop": 60, "clear": 60, "drive": 60, "lift": 60, "net_shot": 60,
+          "high_serve": 60, "flick_serve": 60, "low_serve": 60},
+  "HELDOUT": {"smash": 150, "drop": 150, "clear": 150, "drive": 150, "lift": 150, "net_shot": 150,
+              "high_serve": 150, "flick_serve": 150, "low_serve": 150}
+ },
+ "minimum_independent_sessions": {"HELDOUT": 10},
+ "agreement": {
+  "minimum_pass_agreement": 0.80,
+  "partition": "DEV",
+  "method": "pass_token_equality/1",
+  "statistic": "observed (raw) percent agreement between the two independent passes; no chance correction",
+  "unit_of_comparison": "one contact event = (video content sha256, contact frame). Per event, the latest non-superseded pass-1 record is compared with the latest non-superseded pass-2 record. Adjudication records are never part of the comparison.",
+  "match_rule": "two records agree when they name the same class, or the same canonical review state; for UNCERTAIN the `between` class sets must also be equal as sets (order ignored). Input terms (UNKNOWN, AMBIGUOUS, UNLABELABLE, REVIEW_REQUIRED) are compared after mapping onto the canonical states.",
+  "uncertain_labels": "review-state outcomes stay in the numerator and the denominator: UNCERTAIN against a class, or UNCERTAIN with a different `between` set, is a disagreement; both passes INSUFFICIENT_EVIDENCE, or both NOT_A_STROKE, is an agreement. The rate over events where both passes named a class is reported alongside, for information only.",
+  "denominator": "DEV events (contacts listed by DEV candidates in the manifest) with both passes recorded. An event missing a pass is outside the rate and separately blocks training (`labels` check).",
+  "formula": "agreement = (DEV events whose pass-1 and pass-2 records agree) / (DEV events with both passes)",
+  "measured_on": "DEV events, before any HELDOUT labelling (enforced through heldout_freeze below)",
+  "double_annotation": "every event in every partition is labelled by two independent, blind passes"
+ },
+ "heldout_freeze": {
+  "required": true,
+  "record": "config/stroke_heldout_freeze.approvals.jsonl",
+  "binds": ["the sha256 of this file", "the sha256 of config/stroke_acceptance_criteria.proposed.json"],
+  "rule": "the acceptance criteria and these minimums are frozen by an approval recorded BEFORE any HELDOUT label; a HELDOUT label record timestamped before the freeze approval, or an edit of either document after it, makes the held-out set unusable",
+  "what_verifies_it": "the approval record (a person's statement), checked against the annotation store's timestamps; it cannot be verified from label counts"
+ },
+ "adjudication": {
+  "required_for": "every disagreement",
+  "adjudicator_must_differ_from_both_annotators": true,
+  "pending_adjudications_allowed": 0
+ },
+ "partitioning": {
+  "unit": "MATCH_OR_SESSION",
+  "partitions": ["TRAIN", "DEV", "HELDOUT"],
+  "groups_disjoint_across_partitions": true,
+  "heldout_prior_use_allowed": false,
+  "consumed_final_test_footage_allowed": false
+ },
+ "serve_rule": "The three serve classes carry the same minimums and are never relaxed: relaxing them is how a seven-class model passes as nine."
+}

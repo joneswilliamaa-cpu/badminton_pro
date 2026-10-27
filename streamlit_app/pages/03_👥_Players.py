@@ -145,7 +145,12 @@ for i, bundle in enumerate(shown):
                   if p in VD.POSITION_LABEL]
         st.caption("📍 " + (" · ".join(labels) if labels
                             else "Court position not available"))
-        st.caption(f"Track ID: `{track}`")
+        if (bundle.get("name") or {}).get("source") == "PERSISTENT_PLAYER":
+            st.caption(f"Player ID: `{track}` · tracks: "
+                       + ", ".join(f"T{t}" for t in (bundle.get("name") or {})
+                                   .get("track_ids") or []))
+        else:
+            st.caption(f"Track ID: `{track}`")
         for card_key, icon in (("movement_distance", "🏃"),
                                ("average_speed", "⚡"),
                                ("court_coverage", "📍")):
@@ -173,7 +178,12 @@ card, analytics = st.columns([1, 2])
 
 with card:
     st.markdown(f"### {detail_label}")
-    st.caption(f"Track id: `{detail_track}`")
+    if (detail.get("name") or {}).get("source") == "PERSISTENT_PLAYER":
+        st.caption(f"Player id: `{detail_track}` · tracks: "
+                   + ", ".join(f"T{t}" for t in (detail.get("name") or {})
+                               .get("track_ids") or []))
+    else:
+        st.caption(f"Track id: `{detail_track}`")
     if detail_mapping:
         st.caption(f"Scoped key: `{detail_mapping['player_key']}`")
         for name, label in (("shirt_color", "Shirt"), ("shorts_color", "Shorts"),

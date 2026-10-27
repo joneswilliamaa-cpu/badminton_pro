@@ -192,6 +192,10 @@ def main() -> int:
     for _layer in ("court", "players", "rackets", "shuttle"):
         ap.add_argument(f"--draw-{_layer}", default="1",
                         dest=f"draw_{_layer}")
+    # identity: legacy (the shipped default), candidate (V4) or v5. Omitted = the configuration.
+    ap.add_argument("--identity-mode", choices=("legacy", "candidate", "v5", "v5_1", "v6",
+                                                "v6_production", "persistent"),
+                    default=None)
     a = ap.parse_args()
 
     import yaml
@@ -354,6 +358,26 @@ def main() -> int:
             "the pipeline traversed the video ONCE and ran every stage on each frame. The "
             "stage list is an account of what each produced, not fourteen passes.",
     }
+    # ---- PERSISTENT PLAYER IDENTITY. Runs over the frame records just written, BEFORE the
+    # result is published, so no consumer ever sees raw tracker ids as players. The per-track
+    # records are kept as `track_players` for debugging. A failure here never loses the
+    # analysis: the per-track result is published with the failure recorded instead.
+    emit("PROGRESS", {"phase": "player_identity", "session_id": session_id,
+                      "frames": counters.frames, "total": total})
+    try:
+        from src.components import player_identity as CPI
+        result = CPI.resolve_analysis(result, CPI.with_identity_mode(cfg, a.identity_mode))
+    except Exception as exc:                                              # noqa: BLE001
+        result["player_identity_error"] = f"{type(exc).__name__}: {exc}"[:300]
+    # ---- HYBRID IDENTITY (config/hybrid_identity.yaml). OFF by default: returns at once and
+    # reads nothing. In shadow / hybrid it writes outputs/hybrid_identity/shadow/<video>.json
+    # only - `result` is never modified, and a failure never fails the analysis.
+    try:
+        from src.identity.hybrid import shadow as HYB
+        HYB.after_identity(result)
+    except Exception:                                                     # noqa: BLE001
+        pass
+
     with open(os.path.join(OUT_DIR, f"{session_id}.json"), "w", encoding="utf-8") as f:
         json.dump(result, f, indent=2, default=str)
     emit("RESULT", result)

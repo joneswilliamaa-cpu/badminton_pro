@@ -1,0 +1,37 @@
+{
+ "schema": "doubles_stroke_evaluation_manifest/1",
+ "template": true,
+ "template_note": "A TEMPLATE, never a dataset: src/stroke_doubles/evaluation_manifest.validate refuses it (TEMPLATE_IS_NOT_A_DATASET). Every value below is a placeholder showing a field's form. A real manifest is written only from adjudicated labels on authorised footage, saved as config/doubles_stroke_evaluation_manifest.json, and frozen before any held-out result is seen.",
+ "manifest_version": "<e.g. 1>",
+ "annotation_version": "<protocol version, e.g. contact protocol v3 + stroke labels v1>",
+ "classifier_taxonomy": {
+  "id": "<the evaluated checkpoint's taxonomy id>",
+  "labels": ["<label 0 exactly as the checkpoint names it>", "<label 1>"],
+  "source": "<sha256 of the checkpoint config that defines this label order>"
+ },
+ "acceptance_criteria": {"path": "<config/doubles_stroke_acceptance_criteria.json>", "sha256": "<64 hex, recorded before results>"},
+ "contact_manifest": {"path": "<config/contact_evaluation_manifest.json>", "sha256": "<64 hex>"},
+ "sessions": [
+  {
+   "session_id": "<pseudonymous id>",
+   "dataset": "<dataset id>",
+   "video_sha256": "<64 hex of the video content>",
+   "match_format": "DOUBLES",
+   "partition": "HELDOUT",
+   "group": "<pseudonymous match id: one group, one partition>",
+   "permissions": {"rights_decision_ref": "<entry_sha256 (or its prefix) of the RIGHTS_CLEARED decision in config/footage_rights_review_ledger.jsonl>", "declaration_sha256": "<64 hex of the rights declaration that decision cites>", "consent_ref": "<id of the participants' consent record>"},
+   "camera": "<optional camera-angle id, for per-camera results>",
+   "provenance": {"source": "<where the footage comes from>", "obtained_by": "<registered person id>"},
+   "player_slots": ["P1", "P2", "P3", "P4"],
+   "annotators": {"pass_1": "<reviewer id>", "pass_2": "<different reviewer id>", "adjudicator": "<third reviewer id>"},
+   "label_files": {"pass_1_sha256": "<64 hex>", "pass_2_sha256": "<64 hex>", "adjudicated_sha256": "<64 hex>"},
+   "events": [
+    {"frame": 0, "timestamp_s": 0.0,
+     "hitter": {"kind": "PERSON_BOX", "box": [0, 0, 1, 1], "player_slot": "P3", "side": "NEAR"},
+     "stroke": "<a label from classifier_taxonomy.labels, or null>", "stroke_status": "LABELLED",
+     "conditions": ["occlusion"], "uncertainty": "<annotator note, optional>"}
+   ],
+   "exclusions": [{"frames": [0, 0], "reason": "<why these frames are not scored>"}]
+  }
+ ]
+}

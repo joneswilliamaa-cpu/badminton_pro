@@ -24,6 +24,7 @@ if ROOT not in sys.path:
 
 from streamlit_app.services.ai_coach import insight_templates as T           # noqa: E402
 from streamlit_app.services.ai_coach import metric_interpreter as MI         # noqa: E402
+from streamlit_app.services import measurement_plausibility as PLAUS         # noqa: E402
 
 # Metrics a coach describes for a single player, in reading order.
 SINGLE_PLAYER_METRICS = ("movement_distance", "average_speed", "maximum_speed",
@@ -69,6 +70,17 @@ def player_facts(label: str, bundle: Dict[str, Any],
                 [measurement["display_value"]], "METRIC", key,
                 status=measurement["status"]))
             named_first = False
+            # A physically impossible value is stated, then immediately qualified. It is
+            # never clamped and never dropped: 414.53 m/s IS what the movement layer
+            # measured, and the reader needs both the number and the reason not to
+            # believe it. Saying only the number was the defect.
+            verdict = PLAUS.assess(key, {"value": measurement["raw_value"],
+                                         "unit": measurement.get("unit"),
+                                         "status": measurement["status"]})
+            caption = PLAUS.caption_for(verdict)
+            if caption:
+                facts.append(_fact(caption, [], "QUALITY", key,
+                                   status=verdict["quality"]))
         else:
             template = T.UNAVAILABLE.get(str(measurement["status"]).upper())
             if template is None:

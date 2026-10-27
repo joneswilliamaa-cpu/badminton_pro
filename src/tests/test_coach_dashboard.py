@@ -154,29 +154,47 @@ def test_06_the_launcher_does_not_replace_the_technical_dashboard():
 
 
 # ==================================================== 2. navigation
-def test_07_the_six_sections_the_brief_names_exist_in_order():
+def test_07_the_production_navigation_is_exactly_what_the_cleanup_brief_names():
     """
-    The original six, still present and still in their original relative order.
+    The user-facing navigation, exactly and in order.
 
-    The stroke/rally brief adds five event sections between Compare and Analytics, so an
-    equality check on the whole list would now fail on a requirement it predates. The
-    guarantee it existed to hold — that none of the six is removed, renamed, re-iconed or
-    reordered relative to the others — is asserted as a SUBSEQUENCE, which is strictly
-    what was meant, and the five additions are asserted separately.
+    THIS SUPERSEDES THE OLD "ORIGINAL SIX" CHECK. That version asserted the six
+    pre-redesign labels in their pre-redesign order with their pre-redesign icons
+    (Performance 📈, Compare ⚔️). The cleanup brief deliberately reorders them, re-icons
+    two, and cuts the navigation down to nine, so holding the old order would pin the
+    dashboard to a layout the product no longer has.
+
+    The guarantee is not weakened, it moves: the visible list is asserted by EQUALITY
+    rather than as a subsequence, which is stricter, and every retained-but-hidden
+    section must still route so that hiding never becomes an accidental deletion.
     """
-    labels = [s["label"] for s in NAV.SECTIONS]
-    icons = {s["label"]: s["icon"] for s in NAV.SECTIONS}
-    original = ["Overview", "Performance", "Players", "Compare", "Analytics",
-                "AI Coach"]
-    assert [label for label in labels if label in original] == original
-    assert [icons[label] for label in original] == ["🏠", "📈", "👤", "⚔️", "📊", "🤖"]
+    visible = [(s["icon"], s["label"]) for s in NAV.PRODUCTION_SECTIONS]
+    assert visible == [
+        ("🏠", "Overview"),
+        ("🎥", "Video Analysis"),
+        ("🎯", "Contact & Stroke"),
+        ("🏸", "Rallies"),
+        ("👤", "Players"),
+        ("📊", "Performance"),
+        ("📄", "Reports"),
+        ("🤖", "AI Coach"),
+        ("⚖️", "Compare"),
+    ], visible
 
-    # "Shots" was added by the shot/serve classification brief, between Strokes and
-    # Rallies. The list is still exhaustive — the length check below means a section
-    # appearing without being named here still fails.
-    added = ["Strokes", "Shots", "Rallies", "Match Story", "Journey", "Training"]
-    assert [label for label in labels if label in added] == added
-    assert len(labels) == len(original) + len(added)
+    # None of the research screens may appear in the navigation.
+    hidden_labels = {s["label"] for s in NAV.SECTIONS if not s.get("production")}
+    for gone in ("Taxonomy", "Training", "Classifier", "Analyst", "Journey",
+                 "Match Story", "Analytics"):
+        assert gone in hidden_labels, gone
+        assert gone not in [label for _icon, label in visible], gone
+
+    # Hidden is not deleted: every retained row must still resolve to a real view, or a
+    # deep link and the research workflow would break silently.
+    from streamlit_app.dashboard import app as APP
+    for key in NAV.HIDDEN_KEYS:
+        assert key in APP.VIEWS, key
+        assert callable(APP.VIEWS[key]), key
+        assert NAV.section_by_key(key)["key"] == key
 
 
 def test_08_both_navigations_are_always_rendered():
@@ -188,14 +206,20 @@ def test_08_both_navigations_are_always_rendered():
     at = _apptest()
     assert not at.exception
     blob = _blob(at)
-    assert len([b for b in at.button if b.key.startswith("nav_")]) == len(NAV.SECTIONS)
-    assert len(_bottom_buttons(at)) == len(NAV.SECTIONS)
+    assert len([b for b in at.button if b.key.startswith("nav_")]) \
+        == len(NAV.PRODUCTION_SECTIONS)
+    assert len(_bottom_buttons(at)) == len(NAV.PRODUCTION_SECTIONS)
+    # a hidden section must not appear in either bar
+    keys = {b.key for b in at.button}
+    for hidden in NAV.HIDDEN_KEYS:
+        assert f"nav_{hidden}" not in keys, hidden
+        assert f"bnav_{hidden}" not in keys, hidden
 
 
 def test_09_the_active_section_is_marked_in_the_bottom_bar():
     at = _apptest("players")
     buttons = _bottom_buttons(at)
-    assert len(buttons) == len(NAV.SECTIONS)
+    assert len(buttons) == len(NAV.PRODUCTION_SECTIONS)
     active = [b for b in buttons if b.proto.type == "primary"]
     assert len(active) == 1, "exactly one section is active"
     assert active[0].key == "bnav_players"
@@ -219,7 +243,7 @@ def test_10_the_mobile_bar_reruns_rather_than_reloading_the_page():
 
     at = _apptest("overview")
     keys = [b.key for b in _bottom_buttons(at)]
-    assert keys == [f"bnav_{s['key']}" for s in NAV.SECTIONS]
+    assert keys == [f"bnav_{s['key']}" for s in NAV.PRODUCTION_SECTIONS]
 
 
 def test_10b_the_bar_actually_changes_section_without_losing_state():
@@ -227,10 +251,12 @@ def test_10b_the_bar_actually_changes_section_without_losing_state():
     if not analysis:
         return
     at = _apptest("overview", {"analysis": analysis})
-    target = [b for b in _bottom_buttons(at) if b.key == "bnav_analytics"][0]
+    # `analytics` used to be tapped here and is now a retained, hidden screen with no
+    # button. The behaviour under test is the tap, not that particular section.
+    target = [b for b in _bottom_buttons(at) if b.key == "bnav_players"][0]
     target.click().run()
     assert not at.exception
-    assert at.session_state[NAV.STATE_KEY] == "analytics"
+    assert at.session_state[NAV.STATE_KEY] == "players"
     assert at.session_state["analysis"] is not None, "the analysis must survive the tap"
 
 

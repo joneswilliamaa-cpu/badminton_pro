@@ -208,6 +208,20 @@ DATA_MODE = "DATA_MODE"
 COACH_MODE = "AI_COACH_MODE"
 
 
+UNRECOGNISED_NOTICE = (
+    "This coach did not recognise that question, so the measurements below are a "
+    "description of movement rather than an answer to what you asked.")
+UNRECOGNISED_ALTERNATIVES = (
+    "It can answer questions about measured movement distance, average and peak court "
+    "speed, court coverage, and how reliable those measurements are. Counts of "
+    "contacts, strokes and rallies for this video are on the Contact & Stroke page; "
+    "this coach does not report them.")
+NO_COMPARISON_NOTICE = (
+    "That question asks for a comparison, but only one player is selected, so nothing "
+    "was compared. What follows describes that one player. Choose a second player in "
+    "'Compare with' and ask again to get a comparison.")
+
+
 def coach(question: str,
           players: Sequence[Dict[str, Any]],
           bundles: Sequence[Dict[str, Any]],
@@ -217,7 +231,52 @@ def coach(question: str,
           positions: Optional[Dict[str, Any]] = None,
           all_bundles: Optional[Sequence[Dict[str, Any]]] = None,
           analysis: Optional[Dict[str, Any]] = None,
-          ui_mode: str = COACH_MODE) -> Dict[str, Any]:
+          ui_mode: str = COACH_MODE,
+          events_result: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """
+    The insight-first coach, with one guarantee added on top of the answer itself:
+    a question this service did not understand is never presented as understood.
+
+    `classify` falls through to MOVEMENT_COACH for anything no rule matches and records
+    `defaulted: True` to say so. Nothing read that flag, so "How many smashes were hit?"
+    came back as "Player 1 recorded 37.84 m of measured movement distance" - a true
+    sentence, answering a question nobody asked, with no sign that the question had been
+    understood as something else. The reader has no way to tell that apart from an
+    answer. The mode is left alone (suggested questions must keep routing to a real
+    mode); what changes is that the reply says so first.
+    """
+    result = _answer(question, players, bundles, comparison, comparability, quality,
+                     positions, all_bundles, analysis, ui_mode, events_result)
+    unrecognised = result.pop("question_not_recognised", False)
+    uncompared = result.pop("comparison_not_made", False)
+
+    notice: list = []
+    if unrecognised:
+        notice = [UNRECOGNISED_NOTICE, UNRECOGNISED_ALTERNATIVES]
+    elif uncompared:
+        notice = [NO_COMPARISON_NOTICE]
+    if notice:
+        response = result.get("response") or {}
+        response["sentences"] = notice + list(response.get("sentences") or [])
+        response["text"] = " ".join(notice + [str(response.get("text") or "")]).strip()
+        result["response"] = response
+
+    result["question_understood"] = not unrecognised
+    result["comparison_made"] = not uncompared
+    return result
+
+
+def _answer(question: str,
+            players: Sequence[Dict[str, Any]],
+            bundles: Sequence[Dict[str, Any]],
+            comparison: Optional[Dict[str, Any]] = None,
+            comparability: Optional[Dict[str, Any]] = None,
+            quality: Optional[Dict[str, Any]] = None,
+            positions: Optional[Dict[str, Any]] = None,
+            all_bundles: Optional[Sequence[Dict[str, Any]]] = None,
+            analysis: Optional[Dict[str, Any]] = None,
+            ui_mode: str = COACH_MODE,
+            events_result: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """
     The insight-first coach: facts computed, then optionally rephrased.
 
@@ -240,6 +299,16 @@ def coach(question: str,
         "mode": classification["mode"],
         "ui_mode": ui_mode,
         "model": state,
+        # Set once, here, so it is true on every one of the six return paths below
+        # rather than on whichever ones a later edit remembers.
+        "question_not_recognised": bool(classification.get("defaulted")),
+        # A comparison question with nothing to compare against. `insight_engine.build`
+        # tests `mode == PLAYER_COMPARISON_COACH and comparison`, so an absent second
+        # player drops silently into the single-player branch: "Who moved further?"
+        # answers with one player's distance and never says that nothing was compared.
+        "comparison_not_made": bool(
+            classification["mode"] == MODES.PLAYER_COMPARISON_COACH
+            and not comparison),
     }
 
     if not classification.get("reaches_model"):
@@ -257,6 +326,21 @@ def coach(question: str,
                          "reason_text": classification.get("reason"),
                          "metrics_used": [], "unavailable": []},
             "chart_action": None,
+            "validation": None,
+        })
+        return result
+
+    if classification["mode"] == MODES.MATCH_EVENTS_COACH:
+        # Deterministic, like a comparison and for the same reason: these are counts.
+        # A rewrite that changes "9 contacts" to "around ten" is not a rephrasing, and
+        # the numbers must be the ones Contact & Stroke, Performance and Reports show.
+        from streamlit_app.services.ai_coach import event_facts as EVENTS
+        insights = EVENTS.build(question, events_result)
+        result["insights"] = insights
+        result["chart_action"] = None
+        result.update({
+            "status": "OK" if EVENTS.available(events_result) else "NO_EVENTS",
+            "response": FALLBACK.build(insights, "MODE_IS_DETERMINISTIC"),
             "validation": None,
         })
         return result

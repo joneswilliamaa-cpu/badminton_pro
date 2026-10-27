@@ -1,0 +1,43 @@
+{
+ "schema": "bst_stroke_classifier_config/1",
+ "status": "INTEGRATED_DISABLED",
+ "enabled": false,
+ "status_note": "Off by default and fails closed: a missing or malformed file, an unsupported variant, an unverified checkpoint, a non-SINGLES video or failed input checks all mean no class. No checkpoint is registered: the official weights have no published checksums and no stated terms, and were trained on broadcast footage this project has not cleared. Registering one is an owner decision - reports/BST_STROKE_CLASSIFIER_INTEGRATION.md, owner checklist.",
+ "variant": {
+  "architecture": "BST_CG_AP",
+  "taxonomy": null,
+  "seq_len": null,
+  "pose_style": null,
+  "segmentation": null,
+  "candidates_named_upstream": [
+   {
+    "file": "bst_CG_AP_JnB_bone_between_2_hits_with_max_limits_seq_100_merged_2.pt",
+    "taxonomy": "bst_shuttleset_merged_25",
+    "seq_len": 100,
+    "pose_style": "JnB_bone",
+    "segmentation": "between_2_hits_with_max_limits",
+    "source": "upstream stroke_classification/main_on_shuttleset/bst_infer.py example"
+   }
+  ]
+ },
+ "checkpoint": null,
+ "checkpoint_record_required_fields": [
+  "path",
+  "sha256",
+  "size_bytes",
+  "source_url",
+  "upstream_commit",
+  "licence_evidence",
+  "owner_approval_reference"
+ ],
+ "device": "cpu",
+ "batch_size": 16,
+ "quality": {
+  "min_valid_frame_fraction": 0.8,
+  "max_failed_run_seconds": 0.25,
+  "min_shuttle_frame_fraction": 0.5,
+  "min_pose_status": "MEDIUM",
+  "ambiguous_if_top2_margin_below": null,
+  "note": "engineering defaults, NOT validated: they decide when an event is INSUFFICIENT_INPUT (or AMBIGUOUS, if the owner sets a margin), never which class it is"
+ }
+}

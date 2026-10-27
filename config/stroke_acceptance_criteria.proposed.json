@@ -1,0 +1,59 @@
+{
+ "schema": "stroke_acceptance_criteria/2",
+ "criteria_version": "nine_class_acceptance_criteria/2",
+ "status": "PROPOSED_NOT_APPROVED",
+ "status_note": "Proposed in reports/STROKE_CLASSIFICATION_EVALUATION_PLAN.md section 3. This field is informational: approval exists only as a held-out freeze approval in config/stroke_heldout_freeze.approvals.jsonl binding these exact bytes, recorded before any held-out label. The two values in owner_must_set are deliberately null; src/stroke_temporal/acceptance_criteria.py rejects the document until the owner sets them, and the freeze refuses it. No held-out or final-test performance was inspected to propose anything here.",
+ "owner_must_set": ["per_class_recall.floor", "abstention_rate.ceiling"],
+ "values_recorded": null,
+ "criteria": {
+  "evaluation_set": {
+   "partition": "HELDOUT",
+   "independence": "frozen before any held-out label is recorded (heldout_freeze); never used for training, tuning, threshold choice or model selection; consumed once, under an evaluation authorisation of the exact evaluation-manifest bytes; groups (match or session) disjoint from TRAIN and DEV; no footage previously consumed by a final test",
+   "heldout_examples_per_class_minimum": 150,
+   "heldout_independent_sessions_minimum": 10,
+   "class_coverage": "every one of the nine classes must reach the per-class minimum; otherwise the evaluation is NOT_MEASURABLE and FAILS - it is never reported over fewer classes",
+   "development_data": "DEV results are never reported as generalisation performance"
+  },
+  "uncertain_and_unlabelable": {
+   "rule": "held-out events whose FINAL label (two blind passes, or adjudication) is a review state - UNCERTAIN, INSUFFICIENT_EVIDENCE or NOT_A_STROKE, including the mapped UNKNOWN, AMBIGUOUS, UNLABELABLE and REVIEW_REQUIRED - are excluded from per-class recall and from the abstention-rate denominator, and are reported separately with their counts. They are never relabelled to make a class count."
+  },
+  "per_class_recall": {
+   "definition": "for each class c: (held-out events whose final label is c and which the model predicts as c) / (held-out events whose final label is c). An abstention on such an event counts as NOT correct.",
+   "statistic": "the lower bound of a 95% interval from a bootstrap that resamples whole matches or sessions",
+   "floor": null,
+   "applies_to": "each of the nine classes separately; one class below the floor fails the evaluation",
+   "hard_gate": true
+  },
+  "abstention_rate": {
+   "definition": "(held-out events with a class label on which the model abstains, for any reason) / (held-out events with a class label)",
+   "ceiling": null,
+   "reporting": "the rate, the count per abstention reason, and the selective accuracy (accuracy on the events not abstained) are reported together, so a model cannot pass by refusing",
+   "hard_gate": true
+  },
+  "primary": {
+   "metric": "macro_f1_over_all_nine_classes",
+   "rule": "the lower bound of a 95% match-clustered bootstrap interval of (candidate macro-F1 minus baseline macro-F1) on the SAME held-out items exceeds 0",
+   "paired": true,
+   "baseline": "the served 12-class model scored by class name only; it cannot emit high_serve or low_serve and is never presented as a nine-class model",
+   "hard_gate": true
+  },
+  "strata": {
+   "report": ["contacts verified by a person vs provisional contacts, reported separately", "singles and doubles each documented", "per session and recording condition"],
+   "hard_gate": false
+  },
+  "calibration": {
+   "rule": "no probability is shown as calibrated without a calibration evaluation",
+   "hard_gate": false
+  },
+  "failure_conditions": [
+   "any class's recall lower bound below per_class_recall.floor",
+   "the abstention rate above abstention_rate.ceiling",
+   "the primary rule not met",
+   "any class below the held-out per-class minimum, or fewer independent held-out sessions than required",
+   "any held-out label recorded before the held-out freeze",
+   "the evaluation manifest, the freeze or the evaluation authorisation missing, stale or invalid",
+   "any criterion changed after held-out results were seen (a new evaluation set and protocol are then required)"
+  ],
+  "hard_gates": ["evaluation_set", "per_class_recall", "abstention_rate", "primary"]
+ }
+}

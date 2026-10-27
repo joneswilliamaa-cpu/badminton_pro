@@ -1,0 +1,25 @@
+# NON-PRODUCTION trial instance of the hybrid identity layer (reports/HYBRID_IDENTITY_REAL_USER_TRIAL.md).
+#
+# Selected per process, never by default:
+#     HYBRID_IDENTITY_CONFIG=config/hybrid_identity.trial.yaml python run_coach_dashboard.py
+#
+# It has its own store namespace (outputs/hybrid_identity_trial/). Nothing here can reach production:
+# production identity is config/player_identity.yaml (mode: legacy) and the shipped hybrid
+# configuration (config/hybrid_identity.yaml, enabled: false); config.validate refuses a trial instance
+# whose store is the production store, and a trial instance can never roll out to production.
+persistent_identity:
+  instance: trial
+  enabled: true
+  rollout: "hybrid"
+  store_dir: outputs/hybrid_identity_trial
+  trial:
+    enabled: true
+    # frozen item set, built by scripts/hybrid_trial_build.py (sha256 recorded in each session)
+    manifest: outputs/hybrid_identity_trial/trial_manifest.json
+    consent_version: hybrid-trial-consent-v1
+    consent_text: config/hybrid_identity_trial_consent_v1.md
+    # the project owner's confirmation that the trial footage may be shown to participants
+    # (footage rights and the depicted players' consent). Sessions refuse to start while null.
+    footage_use_confirmed_by: null
+    session_timeout_minutes: 60
+    ask_confidence: true

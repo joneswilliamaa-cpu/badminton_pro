@@ -354,6 +354,10 @@ class ShotFeatureExtractor:
     def observe(self, rec: dict) -> None:
         """Record one frame. Never raises on a malformed record; it simply keeps nothing."""
         self.frames_seen += 1
+        # the frame the next extract() is emitted ON (the pipeline observes, then extracts)
+        if isinstance(rec, dict):
+            self._emit_frame = rec.get("frame_index")
+            self._emit_court_valid = bool((rec.get("court") or {}).get("valid"))
         ob = Observation.from_record(rec)
         if ob is None:
             self.reason_counts[R_NON_FINITE_INPUT] += 1
@@ -479,6 +483,15 @@ class ShotFeatureExtractor:
         # ---------------- eligibility, per input
         court_status = (COURT_VALID if at is not None and at.court_valid and at.homography
                         else COURT_INVALID)
+        # THE EMITTING FRAME. This record is attached to the frame being processed, and the
+        # schema's court invariant is judged on THAT frame: no metric court feature on a frame
+        # whose own court is invalid. An event whose peak frame had a valid court but is
+        # emitted on a frame without one (heldout_compilation_560, f21413) withholds its court
+        # features - it used to raise SchemaError and stop the whole perception run.
+        withheld_at_emission = (court_status == COURT_VALID and
+                                getattr(self, "_emit_court_valid", None) is False)
+        if withheld_at_emission:
+            court_status = COURT_INVALID
         if court_status == COURT_INVALID:
             reasons.append(R_COURT_INVALID)
         shuttle_obs = [o for o in window if o.shuttle_bbox is not None]
@@ -550,7 +563,10 @@ class ShotFeatureExtractor:
         provenance = {
             "contact_event": f"{status} event_id={eid} frames=[{start},{end}] peak={peak}",
             "attribution": attr["provenance"],
-            "court": f"{court_status} at frame {peak}",
+            "court": (f"{court_status}: valid at peak frame {peak} but not at the emitting "
+                      f"frame {getattr(self, '_emit_frame', None)}, so court features are "
+                      f"withheld" if withheld_at_emission
+                      else f"{court_status} at frame {peak}"),
             "pose": pose_state["provenance"],
             "racket": (f"{len(racket_obs)} frame(s) with a racket detection in "
                        f"[{lo},{hi}]" if racket_obs else RACKET_UNAVAILABLE),

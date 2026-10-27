@@ -1,0 +1,8 @@
+{
+ "schema": "four_player_annotation_taxonomy/1",
+ "id": "four_player_doubles_draft",
+ "version": "draft-1",
+ "status": "DRAFT_NOT_APPROVED",
+ "labels": ["smash", "clear", "drop", "drive", "net_shot", "lift", "serve"],
+ "note": "A DRAFT for building and testing the interface only. It is not an owner-approved taxonomy and creates no project taxonomy. While the app runs on it, every exported record is training-ineligible and a training-ready export is refused. 'unknown' is a stroke STATUS in the app, never a class. The app switches to an owner-approved doubles taxonomy only when one exists at the configured owner location and passes the project's own check (src/stroke_doubles/training_readiness.taxonomy_problems)."
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": "first_party_recording_consent/1",
+
+  "purpose": "The declaration a first-party recording session must carry before any of its footage may enter the production annotation queue. One entry per session, written by a human after written participant consent actually exists.",
+
+  "why_this_file_exists_separately_from_the_licence_audit": "config/video_source_licenses.json records what a LICENCE permits. This file records what PEOPLE have agreed to. The acquisition audit established that the two are different things and that only the second can satisfy participant consent: CC BY 4.0 section 2(b)(1) excludes 'publicity, privacy, and/or other similar personality rights' from the copyright grant, and CC0 and public-domain dedications are no different. So no amount of licensing work can fill this file in.",
+
+  "declarations": [],
+
+  "declaration_count": 0,
+  "declaration_status": "EMPTY",
+  "declaration_status_note": "Derived from `declarations`, not stored as an independent claim. EMPTY means no first-party session is cleared, which is the current state.",
+
+  "no_declaration_was_invented": "The agent that created this file added none, and populated no example values. Every field below is a specification of what a human must supply, not a template to be filled in automatically.",
+
+  "who_may_write_an_entry": "The person who ran the recording session and holds the signed consent documents. Not a coding agent, and not a reviewer whose scope is annotation rather than rights.",
+
+  "required_fields": {
+    "session_id": "stable identifier for the recording session, e.g. fp_2026_10_03_court_a",
+    "recording_owner": "the real person or organisation that made the recording and holds its copyright",
+    "recording_location": "venue, city, country - the country matters, because consent and privacy law is territorial",
+    "recording_date": "ISO-8601 date of the session",
+    "participants": "list of every identifiable person appearing in the footage, each with the reference to their own signed consent document. A count is not sufficient: consent is per person",
+    "video_rights_owner": "who holds copyright in the recording, if different from recording_owner",
+    "commercial_ml_training": "true | false | UNKNOWN",
+    "commercial_model_deployment": "true | false | UNKNOWN",
+    "temporal_annotation": "true | false | UNKNOWN - covers frame extraction and 31-frame stroke windows",
+    "third_party_processing": "true | false | UNKNOWN - governs whether footage or derived clips may be sent to any external service",
+    "participant_consent": "true | false | UNKNOWN - true only when every person in `participants` has a signed consent document on file",
+    "consent_document_reference": "where the signed documents are held, and how to retrieve them for audit",
+    "restrictions": "any limits the participants or venue imposed: no redistribution, no publication of faces, withdrawal terms, expiry date, and so on",
+    "declaration_status": "EMPTY | DRAFT | COMPLETE - COMPLETE only when every field above is supplied and participant_consent is true"
+  },
+
+  "gate_rule": "A session is eligible only when commercial_ml_training AND commercial_model_deployment AND temporal_annotation AND participant_consent are all true, every entry in `participants` carries a consent document reference, and declaration_status is COMPLETE. Anything else yields NEEDS_HUMAN_RIGHTS_REVIEW and the footage is not ingested.",
+
+  "participant_consent_cannot_be_derived_from": [
+    "the project owning the camera",
+    "the project owning the footage",
+    "the venue granting permission to film",
+    "a club or league granting permission",
+    "players being aware they were filmed",
+    "players being adults",
+    "a verbal 'yes' with no document",
+    "a Creative Commons licence of any kind",
+    "public availability of the footage",
+    "the model needing more data"
+  ],
+  "why_those_are_refused": "Each is either a copyright fact, a property fact, or a convenience. Personality rights are held by the individual and are not transferred by owning the recording or the venue. A verbal yes is excluded not because it is worthless but because it is not auditable: a rights claim that cannot be produced on request cannot be relied on in production.",
+
+  "withdrawal": {
+    "must_be_supported": true,
+    "why": "consent that cannot be withdrawn is not meaningfully consent, and several jurisdictions require a withdrawal route. A withdrawn participant's samples must be removable from the dataset after the fact, which is why `participants` records per-person references rather than a count.",
+    "mechanism": "on withdrawal, set that participant's consent reference to WITHDRAWN with a date, re-run the gate, and remove the affected samples from the production manifest. The existing rights re-check at export means an already-approved annotation stops exporting once its source stops being cleared."
+  },
+
+  "minors": {
+    "additional_requirement": "a parent or guardian must sign, and the participant record must name them",
+    "note": "two candidates in the acquisition audit were rejected partly on this: a CC0 school clip and a youth-championship newsreel. A permissive licence over footage of children is not a lesser problem than a restrictive one, it is a greater one."
+  },
+
+  "relationship_to_the_rights_registry": "A COMPLETE entry here is the evidence a human reviewer needs in order to record a RIGHTS_CLEARED verdict in config/stroke_video_rights_registry.json. This file does not itself clear anything, and nothing in the pipeline reads it as a clearance."
+}

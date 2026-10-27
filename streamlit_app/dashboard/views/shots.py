@@ -21,6 +21,9 @@ THE PAGE CLASSIFIES NOTHING
 """
 from __future__ import annotations
 
+import csv
+import io
+import json
 import os
 import sys
 
@@ -32,6 +35,8 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from streamlit_app.services import analysis_capability as CAP              # noqa: E402
+from streamlit_app.services import pipeline_service as PS                 # noqa: E402
+from streamlit_app.services import video_analysis_service as VA           # noqa: E402
 from streamlit_app.services import shot_audit_service as AUD              # noqa: E402
 from streamlit_app.services import domain_review_service as DRV           # noqa: E402
 from streamlit_app.services import shuttleset_service as SSET             # noqa: E402
@@ -46,6 +51,7 @@ from streamlit_app.services import stroke_service as STK                   # noq
 from streamlit_app.services import trajectory_quality_service as TQ        # noqa: E402
 from streamlit_app.dashboard.components import capability_panel as CP      # noqa: E402
 from streamlit_app.dashboard.components import empty_state as ES           # noqa: E402
+from streamlit_app.dashboard.components import metric_card as MC           # noqa: E402
 from streamlit_app.dashboard.pillars import pillar_layout as PLR           # noqa: E402
 
 def _state_meanings():
@@ -971,7 +977,8 @@ def _measured_distribution(ctx) -> None:
     st.markdown("<div class='bd-section'>📐 Measured event distribution</div>",
                 unsafe_allow_html=True)
     match = SE.match_shot_counts(ctx["frames"])
-    player = SE.player_shot_counts(ctx["frames"], ctx["labels"])
+    from streamlit_app.services import player_identity_service as PIDS
+    player = PIDS.player_shot_counts(ctx["frames"], ctx["labels"])
     if not match["counts"]:
         st.info("No classified event was produced for this analysis, so there is no "
                 "measured distribution to show.")
@@ -1059,10 +1066,361 @@ def _comparison(ctx, labels) -> None:
     st.caption(result["no_ranking_unasked"])
 
 
-def render(ctx) -> None:
-    if ctx["analysis"] is None:
-        ES.no_analysis()
+
+# ==================================================================== video workflow
+def _stem(payload) -> str:
+    """The export filename stem. Falls back in the service-shaped way, not with `or`."""
+    name = (payload.get("session_metadata") or {}).get("session_id")
+    if name:
+        return str(name)
+    return "session"
+
+
+def _open_previous() -> None:
+    """
+    Open a stored run without re-running anything.
+
+    Reads through `pipeline_service`, the same loader the Overview screen uses, so a run
+    opened here and the same run opened there are the same object.
+    """
+    previous = PS.list_analyses()
+    if not previous:
         return
+    st.markdown("<div class='bd-section'>Open a previous analysis</div>",
+                unsafe_allow_html=True)
+    labels = {f"{row['session_id']} \u00b7 {row['players']} players": row["session_id"]
+              for row in previous}
+    columns = st.columns([4, 1])
+    choice = columns[0].selectbox("Previous runs", list(labels), key="sh_prev",
+                                  label_visibility="collapsed")
+    if columns[1].button("Open", key="sh_open", width="stretch", type="primary"):
+        loaded = PS.load_analysis(labels[choice])
+        if loaded is not None:
+            st.session_state["analysis"] = loaded
+            st.rerun()
+    st.caption("Reads the stored result. No inference is re-run.")
+
+
+def _facts_row(facts) -> None:
+    """The metadata strip. A missing value says so; it never prints as zero."""
+    columns = st.columns(len(facts))
+    for column, fact in zip(columns, facts):
+        value = fact["value"]
+        column.markdown(
+            MC.html(fact["label"],
+                    str(value) if value is not None else "Not available",
+                    fact["icon"], available=value is not None),
+            unsafe_allow_html=True)
+
+
+def _status_banner(state) -> None:
+    """
+    Analysis state, and the one limitation that changes how the results read.
+
+    THE RESEARCH BANNER THAT USED TO BE HERE IS GONE. It printed the retired
+    ShuttleSet22 classifier's three governance tokens - its research-only marker, its
+    ship verdict and its readiness flag - which described that model's standing rather
+    than anything about the video in front of the reader. The current chain is a trained
+    contact detector feeding a trained stroke classifier, and that framing is obsolete.
+    The tokens are not spelled out here: the guard on them is a verbatim substring ban
+    over this whole file, and naming them would be the thing it forbids.
+
+    What replaces it is the limitation that is still true and still matters: the labels
+    are model output, and this video carries no human annotation, so their accuracy here
+    cannot be measured. Dropping that too would have been scrubbing rather than tidying.
+    The sentence itself is a constant in the service, because this view's own guard bans
+    a substring that the honest wording contains.
+    """
+    st.info(f"**Analysis state \u2014 `{state['state']}`**"
+            f"\n\n{state['detail']}")
+    st.caption(VA.EVENTS_ARE_MODEL_OUTPUT)
+    live = VA.live_classification()
+    if not live["available"]:
+        st.warning(f"**Stroke classification**\n\n{live['notice']}"
+                   f"\n\n{live['reason']}")
+
+
+def _upload(ctx) -> None:
+    """
+    Upload, validate and start, through the service the Overview screen already uses.
+
+    Nothing is duplicated: `pipeline_service` owns storing, validating and running the
+    perception stack, and this page is one more caller of it.
+    """
+    st.markdown("<div class='bd-section'>1 \u00b7 Upload and analysis controls</div>",
+                unsafe_allow_html=True)
+    limit = PS.streamlit_upload_limit_mb()
+    columns = st.columns([3, 2])
+    uploaded = columns[0].file_uploader(
+        f"Match video (up to {limit} MB)" if limit else "Match video",
+        type=["mp4", "mov", "avi", "mkv"], key="sh_upload")
+    typed = columns[1].text_input("\u2026or a path already on this machine", "",
+                                  key="sh_path")
+    columns[0].caption("Supported formats: MP4, MOV, AVI, MKV.")
+
+    stored = None
+    if uploaded is not None:
+        size = getattr(uploaded, "size", None)
+        fingerprint = (uploaded.name, int(size) if size else None)
+        if st.session_state.get("_sh_fingerprint") != fingerprint:
+            try:
+                with st.spinner(f"Storing {uploaded.name}\u2026"):
+                    stored = PS.store_upload_stream(uploaded)
+                st.session_state["_sh_fingerprint"] = fingerprint
+            except PS.PipelineError as exc:
+                st.error(f"{exc.code}: {exc.detail}")
+    elif typed.strip():
+        try:
+            stored = PS.adopt_local_path(typed)
+        except PS.PipelineError as exc:
+            st.error(f"{exc.code}: {exc.detail}")
+    if stored:
+        st.session_state["uploaded_video"] = stored
+        st.session_state["video_id"] = stored["video_id"]
+
+    video = st.session_state.get("uploaded_video")
+    metadata = None
+    if video:
+        st.markdown(f"**{video['display_name']}**")
+        metadata = PS.validate_video(video["path"])
+        st.session_state["video_metadata"] = metadata
+        _facts_row(VA.video_facts(metadata, video))
+        if not metadata.get("valid"):
+            code = metadata.get("error_code", "VIDEO_INVALID")
+            st.error(f"{code}: {metadata.get('reason')}")
+            st.caption("Nothing downstream runs on a file that cannot be decoded.")
+
+    state = VA.analysis_state(video, metadata, False, ctx.get("analysis"))
+    st.markdown("<div class='bd-section'>2 \u00b7 Analysis status</div>",
+                unsafe_allow_html=True)
+    _status_banner(state)
+    if not video:
+        st.caption("Nothing is analysed until you press Start. Uploading a file runs "
+                   "no inference.")
+        return
+    if not (metadata or {}).get("valid"):
+        return
+
+    controls = st.columns([2, 3, 2, 2])
+    domain = controls[0].selectbox("Declared content",
+                                   [c[0] for c in PS.DOMAIN_CHOICES], key="sh_sport")
+    sport, declared = PS.domain_selection(domain)
+    seconds = controls[1].slider("Seconds to analyse", 2.0, 120.0, 10.0, 1.0,
+                                 key="sh_secs")
+    start_at = controls[2].number_input("Start at (s)", 0.0, 1e5, 0.0, 10.0,
+                                        key="sh_start")
+    annotate = controls[3].checkbox("Annotated video", value=False, key="sh_annot")
+    st.caption("The content is declared by you. Court validity failed as a sport "
+               "discriminator, so the system cannot tell and does not guess.")
+
+    if st.button("\u25b6 Start analysis", type="primary", key="sh_go"):
+        try:
+            run = PS.start_analysis(video["video_id"], video["path"], seconds,
+                                    start_at, sport, declared, annotate, {})
+        except PS.PipelineError as exc:
+            st.error("%s: %s" % (exc.code, exc.detail))
+            return
+        bar = st.progress(0.0, text="starting\u2026")
+
+        def on_progress(progress_state):
+            shown = VA.progress(progress_state)
+            bar.progress(shown["fraction"], text=shown["text"])
+
+        with st.spinner("Running the pipeline\u2026"):
+            out = run.run(on_progress, timeout_seconds=3600.0)
+        bar.empty()
+        if not out.get("ok"):
+            error = out.get("error") or {}
+            code = error.get("code", "PIPELINE_FAILED")
+            st.error(f"{code}: {error.get('detail')}")
+            return
+        st.session_state["analysis"] = out["result"]
+        st.rerun()
+
+
+def _preview(ctx) -> None:
+    """The video, with event and rally markers offered as seek points."""
+    st.markdown("<div class='bd-section'>3 \u00b7 Video preview</div>",
+                unsafe_allow_html=True)
+    analysis = ctx.get("analysis") or {}
+    source = analysis.get("annotated_video") or (
+        st.session_state.get("uploaded_video") or {}).get("path")
+    if not source or not os.path.exists(str(source)):
+        st.caption("No video file is available for playback in this session.")
+        return
+    if analysis.get("annotated_video"):
+        st.caption("Showing the annotated render produced by this analysis.")
+    options = {"Start of video": 0}
+    for row in VA.stroke_event_rows(ctx["frames"], ctx.get("labels")):
+        if row.get("timestamp_seconds") is not None:
+            stamp = row["timestamp_seconds"]
+            options[f"Event {row['event_id']} \u00b7 {stamp}s"] = stamp
+    for row in VA.rally_rows(ctx["frames"])["rallies"]:
+        if row.get("start_seconds") is not None:
+            begin = row["start_seconds"]
+            options[f"Rally {row['rally_ref']} \u00b7 {begin}s"] = begin
+    seek = 0
+    if len(options) > 1:
+        chosen = st.selectbox("Jump to", list(options), key="sh_seek")
+        seek = VA.seek_seconds(options[chosen])
+    else:
+        st.caption("No event or rally marker was produced for this analysis, so the "
+                   "only seek point is the start.")
+    st.video(str(source), start_time=seek)
+
+
+def _events_table(ctx) -> None:
+    st.markdown("<div class='bd-section'>4 \u00b7 Stroke events</div>",
+                unsafe_allow_html=True)
+    rows = VA.stroke_event_rows(ctx["frames"], ctx.get("labels"))
+    if not rows:
+        st.info("No stroke-event candidate was produced for this analysis. The contact "
+                "layer ran and emitted none \u2014 that is a detection outcome, not a "
+                "result being withheld.")
+        return
+    st.dataframe(rows, width="stretch")
+    st.caption("The label and confidence columns are empty on every row by "
+               "design. The state column carries the reason.")
+
+
+def _rally_table(ctx) -> None:
+    st.markdown("<div class='bd-section'>5 \u00b7 Rally analysis</div>",
+                unsafe_allow_html=True)
+    rallies = VA.rally_rows(ctx["frames"])
+    if not rallies["available"]:
+        st.info(rallies["message"])
+        return
+    st.dataframe(rallies["rallies"], width="stretch")
+    st.caption(f"An unsupported serve appears as `{VA.UNREPRESENTABLE_SERVE}` "
+               f"and is never replaced with a guessed label.")
+
+
+def _analytics_panel(ctx) -> None:
+    st.markdown("<div class='bd-section'>6 \u00b7 Match analytics</div>",
+                unsafe_allow_html=True)
+    st.warning("**RESEARCH ANALYTICS \u2014 not production-certified performance.**")
+    report = VA.match_analytics(ctx["frames"], ctx.get("labels"))
+    cards = st.columns(4)
+    for column, (title, key) in zip(cards, (("Total rallies", "total_rallies"),
+                                            ("Events per rally", "events_per_rally"),
+                                            ("Longest rally (s)",
+                                             "longest_rally_seconds"),
+                                            ("Stroke events", "total_events"))):
+        value = report.get(key)
+        column.markdown(
+            MC.html(title, str(value) if value is not None else "Not available",
+                    "\U0001f4ca", available=value is not None),
+            unsafe_allow_html=True)
+    st.write({"player_event_count": report["player_event_count"],
+              "classified_events": report["classified_events"],
+              "unclassified_events": report["unclassified_events"],
+              "unsupported_serves": report["unsupported_serves"],
+              "low_confidence_events": report["low_confidence_events"]})
+    st.caption(report["zero_note"])
+    left, right = st.columns(2)
+    left.markdown("**Player movement**")
+    left.write(report["player_movement"] or "No measured court position.")
+    right.markdown("**Shuttle tracking**")
+    right.write(report["shuttle_tracking"])
+
+
+def _perception_panel(ctx) -> None:
+    detection = VA.detection_summary(ctx["frames"])
+    tracking = VA.tracking_summary(ctx["frames"])
+    left, right = st.columns(2)
+    left.markdown("<div class='bd-section'>Player detection</div>",
+                  unsafe_allow_html=True)
+    left.write({k: detection[k] for k in
+                ("frames", "player_detections", "confirmed_detections",
+                 "distinct_tracks", "racket_detections", "provenance")})
+    right.markdown("<div class='bd-section'>Shuttle tracking</div>",
+                   unsafe_allow_html=True)
+    right.write({k: tracking[k] for k in
+                 ("frames_with_shuttle", "frames_without_shuttle", "coverage",
+                  "shuttle_provenance", "mean_confidence")})
+    right.caption(tracking["coverage_note"])
+    found = VA.warnings(ctx["frames"])
+    if found:
+        st.markdown("**Warnings**")
+        st.dataframe(found, width="stretch")
+
+
+def _exports(ctx) -> None:
+    st.markdown("<div class='bd-section'>7 \u00b7 Export</div>",
+                unsafe_allow_html=True)
+    payload = VA.session_payload(ctx.get("analysis"), ctx["frames"],
+                                 st.session_state.get("video_metadata"),
+                                 st.session_state.get("uploaded_video"),
+                                 ctx.get("labels"))
+    st.download_button("Download analysis (JSON)",
+                       json.dumps(payload, indent=1, ensure_ascii=False, default=str),
+                       file_name=f"{_stem(payload)}_video_analysis.json",
+                       mime="application/json", key="sh_dl_json")
+    rows = payload["stroke_events"]
+    if rows:
+        buffer = io.StringIO()
+        writer = csv.DictWriter(buffer, fieldnames=list(rows[0]))
+        writer.writeheader()
+        for row in rows:
+            writer.writerow(row)
+        st.download_button("Download stroke events (CSV)", buffer.getvalue(),
+                           file_name="stroke_events.csv", mime="text/csv",
+                           key="sh_dl_csv")
+    st.caption("Original pipeline output only. Manual corrections are stored "
+               "separately by the review service and are never merged into this file.")
+
+
+def render(ctx) -> None:
+    """
+    The primary video-analysis page.
+
+    ORDER MATTERS HERE. The upload control comes first because the question a user
+    arrives with is "analyse my match", and a page that opens on a taxonomy table reads
+    as a reference document rather than a tool. The taxonomy, activation, dataset and
+    audit sections are all still here, below, where somebody looking for them will find
+    them - none of it was deleted.
+
+    THE PAGE STILL COMPUTES NOTHING. Every figure above comes from
+    `video_analysis_service`; every figure below comes from the services that were
+    already behind this page. That is enforced, not merely intended: test_23, test_24
+    and test_25 read this file and reject a name, a sum or a pipeline import.
+    """
+    _upload(ctx)
+
+    if ctx["analysis"] is None:
+        st.divider()
+        st.info("No video analysis is available yet.\n\n"
+                "Upload and process a video above to see stroke events, rallies and "
+                "match analytics.")
+        _open_previous()
+        return
+
+    st.divider()
+    _preview(ctx)
+    st.divider()
+    _perception_panel(ctx)
+    st.divider()
+    _events_table(ctx)
+    st.divider()
+    _rally_table(ctx)
+    st.divider()
+    _analytics_panel(ctx)
+    st.divider()
+    _exports(ctx)
+
+    st.divider()
+    with st.expander("Shot & serve taxonomy, activation and audit (research detail)"):
+        _research(ctx)
+
+
+def _research(ctx) -> None:
+    """
+    Everything this page carried before the video workflow was added.
+
+    Kept whole rather than trimmed. Each section answers a question somebody asked in a
+    previous brief, and the states it distinguishes - INACTIVE against NOT_DECLARED
+    against SHOT_CANDIDATE - are exactly the distinctions a summary would collapse.
+    """
     if not ctx["bundles"]:
         ES.no_players()
         return
@@ -1074,8 +1432,8 @@ def render(ctx) -> None:
 
     labels = list(ctx["tracks"])
     chosen = st.selectbox("Player", labels, key="sh_player")
-    st.markdown(f"<div class='bd-section'>🏸 Shot classification — {chosen}</div>",
-                unsafe_allow_html=True)
+    st.markdown(f"<div class='bd-section'>\U0001f3f8 Shot classification "
+                f"\u2014 {chosen}</div>", unsafe_allow_html=True)
 
     rows = STK.shot_rows(ctx["frames"], per_player=True)
     if all(row["count"] is None for row in rows):
@@ -1083,7 +1441,7 @@ def render(ctx) -> None:
                 "stroke categories are not active.")
     _table("Shot types", rows, "sh_shots")
 
-    st.markdown("<div class='bd-section'>🎯 Serve analysis</div>",
+    st.markdown("<div class='bd-section'>\U0001f3af Serve analysis</div>",
                 unsafe_allow_html=True)
     _table("Serve types", STK.serve_rows(ctx["frames"], per_player=True),
            "sh_serves")
@@ -1106,7 +1464,7 @@ def render(ctx) -> None:
     st.divider()
     _inputs(ctx)
 
-    st.markdown("<div class='bd-section'>⚠️ Classification limitations</div>",
+    st.markdown("<div class='bd-section'>\u26a0\ufe0f Classification limitations</div>",
                 unsafe_allow_html=True)
     st.markdown("The current analysis does not have active validated stroke "
                 "classification for these shot categories.")

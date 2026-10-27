@@ -1,0 +1,53 @@
+# ShuttleSet22 Phase 1 baseline.
+#
+# Every value here is a decision. Nothing in the pipeline supplies a default for a field
+# this file omits: a default in code is a decision made in the least visible place.
+
+experiment:
+  name: shuttleset22_phase1_baseline
+  seed: 20260916
+  # Cross-check only. The pipeline reads the feature set from the APPROVED governance
+  # record and refuses to run if this disagrees with it.
+  feature_set: OPTION_B_10_FEATURE
+  feature_schema_version: shuttleset22_option_b_10/1
+
+data:
+  data_dir: data/shuttleset22
+  label_policy: reports/label_review/shuttleset22_label_decisions.json
+  # Not the paper's benchmark partition. ShuttleSet22's published split files were not
+  # available at the fetched paths, so this split is created by this project.
+  official_split_available: false
+
+split:
+  unit: match
+  grouping: connected_components_over_shared_players
+  validation_share: 0.20
+  # The corpus has exactly two components, so TRAIN/TEST can be player-disjoint and
+  # VALIDATION cannot. Validation is match- and rally-disjoint from TRAIN but shares
+  # players with it, and its scores are within-player.
+  train_test_player_disjoint: true
+  train_validation_player_disjoint: false
+
+labels:
+  # Applied from the approved policy file; repeated here for the experiment record.
+  keep_as_own_class: ["過度切球"]
+  exclude_from_training: ["未知球種"]
+
+model:
+  candidates:
+    - logistic_regression
+    - random_forest
+    - hist_gradient_boosting
+  class_weight: balanced                    # 356:1 imbalance
+  selection_metric: macro_f1
+  selection_partition: VALIDATION           # the test split is never read for selection
+
+audits:
+  block_training_on: [FAIL]
+  # WARN changes how a result must be read; it does not make the result false.
+
+output:
+  root: artifacts
+  dataset_dir: artifacts/dataset
+  audit_dir: artifacts/audits
+  baseline_dir: artifacts/baseline

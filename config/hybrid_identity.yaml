@@ -1,0 +1,109 @@
+# Hybrid persistent player identity: automatic when evidence is strong, one minimal user
+# question when it is not. Read by src/identity/hybrid/config.py.
+#
+# ROLLBACK = one line:  enabled: false
+# Disabling never re-runs perception and never deletes track data, identity anchors, user
+# answers, videos or stroke data; raw track_id / track_segment_id stay in every resolution.
+# Production identity is separate and stays `player_identity.mode: legacy`
+# (config/player_identity.yaml), which this file cannot change.
+persistent_identity:
+  enabled: false
+  mode: hybrid_confirmation        # the one implemented strategy
+  # off         nothing runs (byte-identical to no hybrid layer at all)
+  # shadow      runs after the identity post-pass, writes outputs/hybrid_identity/shadow/ only;
+  #             production analytics and everything a user sees are unchanged
+  # hybrid      shadow + the "Help us identify you" questions in the dashboard; analytics still
+  #             read the production (legacy) identity
+  # production  the hybrid identity feeds analytics - REFUSED (falls back to shadow) unless
+  #             reports/HYBRID_IDENTITY_READINESS.md says READY_FOR_PRODUCTION
+  rollout: "off"                   # quoted: YAML reads a bare off as false
+  base_identity_mode: persistent   # the existing stack the hybrid layer wraps (V4..V6-P + anchors)
+
+  policy:
+    # AUTO_CONFIRMED needs ALL of: a confirmed base assignment of this confidence category or
+    # better, no adverse track purity, a margin to the next candidate of at least the EXISTING
+    # v5.recovery.ambiguity_margin (never a new number), and this many MEASURED evidence
+    # components - or tracker continuity inside one shot from an assignment that founded or
+    # continued the player there.
+    auto_min_category: HIGH
+    min_measured_evidence: 2
+    # suspected person change inside a tracker segment (V6-P purity SUSPECT / IMPURE): the
+    # identity layer splits the IDENTITY (never the tracker) at the strongest change point,
+    # with a TRANSITION of this many frames on each side; neither part is automatic
+    split_identity_on_purity: true
+    transition_half_window_frames: 6
+    min_question_observations: 15
+    # policy v2 (revised 2026-10-09 after the first development + validation run, DISCLOSED):
+    # a SUSPECT purity verdict - never IMPURE - is outweighed by a decisive cross-cut match of
+    # the segment itself. On the validation clip the two longest segments (4,600 observations)
+    # were SUSPECT false alarms that V6-P assigns correctly; no development decision changes.
+    suspect_override:
+      enabled: true
+      min_margin: 0.5
+      min_measured_evidence: 5
+    # policy v3 (2026-10-09, the same-team merge fix; reports/HYBRID_IDENTITY_SEGMENT_FIX.md):
+    # identity boundaries where V4 itself left a crossing UNVERIFIED, and no automatic identity
+    # carried across a kinematic jump by tracker continuity alone. `enabled: false` restores v2.
+    segment_boundaries:
+      enabled: true
+      unverified_crossings: true
+      unverified_reasons: [NO_MEASURABLE_EVIDENCE, CONTRADICTION_NOT_STRONG]
+      # an invisible swap needs both people on the same half; a pair MEASURED on opposite
+      # halves is not a boundary (an unknown side still is)
+      same_half_only: true
+      # false: uncertain rows get the same boundaries (no automatic identity is lost there, and
+      # one "Yes, this is me" can no longer confirm two people)
+      confirmed_rows_only: false
+      kinematic_jump_carry: true
+      # the tracker's own split reasons that mean "the box jumped implausibly"
+      jump_split_reasons: [KINEMATIC_JUMP, TELEPORT]
+    # policy v4 (2026-10-09; reports/HYBRID_RESOLUTION_DESIGN.md): decide a crossing from
+    # calibrated two-sided evidence. Only a calibrated, release-eligible, sha256-pinned artifact
+    # of scripts/hybrid_crossing_calibration.py may be named; none exists (13 label-free anchors
+    # in all footage, reports/HYBRID_RESOLUTION_AUDIT.md), so this stays off. `channels` must be
+    # production: the benchmark-only embedding needs an owner-approved provider.
+    crossing_resolution:
+      enabled: false
+      model_file: null
+      model_sha256: null
+      channels: production
+
+  questions:
+    max_per_video: 3                 # the system stops OFFERING questions after this many
+    group_max_segments: 5            # "Are these all you?" holds at most this many segments
+    cut_priority_factor: 1.5
+    # v3 (2026-10-09): with no automatic player there is nobody to pick in "Which player are
+    # you?"; ask "Is this you?" about the most useful uncertain segment instead of nothing
+    ask_when_no_player_is_automatic: true
+    # v4: "Is this the same player in all of these pictures?" / "Did these two players swap
+    # places here?" - about any player, ranked by the observations an answer restores
+    verdict_questions: true
+    min_verdict_value_observations: 30
+    # v4: a person who asks to keep helping gets the next most useful question past
+    # max_per_video (no hard cap that would prevent resolution)
+    continue_after_budget: true
+
+  gallery:
+    auto_entries: true               # validated automatic segments may enter at LOW trust
+    auto_entry_min_seconds: 2.0
+    auto_entry_min_measured_evidence: 2
+    auto_entry_purity: TRACK_PURE    # verified pure, not merely "not suspect"
+    max_entries_per_profile: 64
+
+  cross_video:
+    # A new video is linked to the user's profile automatically only with this many
+    # INDEPENDENT measured evidence kinds (colour appearance is one kind; an approved ReID or
+    # jersey reader would be others). With colour alone the system ASKS ("Is this you?").
+    min_independent_evidence: 2
+    propose_min_similarity: 0.90
+    propose_min_margin: 0.05
+
+  performance:
+    # Declared before measurement. Long videos (>= long_video_seconds): end-to-end FPS drop
+    # from the hybrid layer <= long_video_max_fps_drop. Short videos: the added wall time is
+    # what a user waits, so the budget is absolute. PROPOSED POLICY - the owner approves it.
+    long_video_seconds: 60
+    long_video_max_fps_drop: 0.01
+    short_video_max_added_seconds: 10.0
+
+  store_dir: outputs/hybrid_identity

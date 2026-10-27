@@ -239,6 +239,11 @@ def participation(records: Optional[Sequence[dict]] = None,
     found = segments(records)
     frames = list(records or [])
     seen: List[int] = []
+    from streamlit_app.services import player_identity_service as PIDS
+    persistent = None
+    if track_id is not None:
+        persistent = (str(track_id) if PIDS.is_player_key(str(track_id))
+                      else PIDS.player_key_of(str(track_id)))
     for rally in found:
         start = rally.get("start_frame")
         end = rally.get("end_frame")
@@ -253,10 +258,17 @@ def participation(records: Optional[Sequence[dict]] = None,
             return last is None or index <= last
 
         window = [f for f in frames if inside(f)]
-        if any(str((p or {}).get("local_track_id") or
-                   (p or {}).get("track_id")) == str(track_id).replace("track_", "")
-               or str((p or {}).get("track_id")) == str(track_id)
-               for f in window for p in (f.get("players") or [])):
+        if persistent is not None:
+            # a persistent player ("P5") is matched ONLY on the resolved player_id the frame
+            # loader attached - never on a raw tracker id, which is a different number space
+            hit = any((p or {}).get("player_id") == persistent
+                      for f in window for p in (f.get("players") or []))
+        else:
+            hit = any(str((p or {}).get("local_track_id") or
+                          (p or {}).get("track_id")) == str(track_id).replace("track_", "")
+                      or str((p or {}).get("track_id")) == str(track_id)
+                      for f in window for p in (f.get("players") or []))
+        if hit:
             seen.append(rally["number"])
     return {
         "service_version": SERVICE_VERSION,

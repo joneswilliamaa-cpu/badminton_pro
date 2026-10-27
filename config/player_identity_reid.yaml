@@ -1,0 +1,32 @@
+# Person-ReID / identity-embedding models for player identity V6 (brief sections 6-7, 40).
+#
+# A model is LOADED for identity only when `approval.status: APPROVED` (set by the project
+# owner, with who and when) AND its checkpoint sha256 matches. `LICENCE_VERIFIED_NOT_APPROVED`
+# models may be loaded only by the benchmark scripts (purpose: benchmark) - never by an
+# analysis, the dashboard or production. Nothing is downloaded: a missing checkpoint makes the
+# provider UNAVAILABLE.
+#
+# No ReID-TRAINED checkpoint exists locally (reports/PLAYER_IDENTITY_V6_AUDIT.md section 4.1).
+# Public person-ReID weights are almost all trained on Market-1501 / MSMT17 / DukeMTMC, which
+# are released for non-commercial research (DukeMTMC withdrawn): such a checkpoint needs the
+# owner's licence decision before it may be added here.
+schema: player_identity_reid_registry/1
+models:
+  - name: person_detector_dinov2_backbone
+    kind: GENERAL_APPEARANCE_EMBEDDING          # NOT trained for re-identification
+    architecture: DINOv2-small (windowed, registers, patch 16) encoder of RF-DETR Medium; mean-pooled last feature map, 384-d, L2-normalised
+    source: the project's own person detector run runs/person_medium_768 (RF-DETR 1.9.1 fine-tune)
+    training_data: the project's person-detection dataset (detection boxes only - no identity labels); backbone initialised from DINOv2 (Meta)
+    checkpoint: runs/person_medium_768/checkpoint_best_total.pth
+    sha256: 3da646f94f979b8d10a4881f8c55fec6b0030c0ebce530cf6c9ddf43433740b4
+    license: Apache-2.0 (RF-DETR code and weights; DINOv2 weights Apache-2.0 upstream)
+    license_compatibility: compatible with commercial use (Apache-2.0); training data is the project's own
+    package: rfdetr 1.9.1 (Apache-2.0), torch 2.13 (already a runtime dependency) - no new dependency
+    input_size: [256, 128]                       # height, width
+    embedding_dim: 384
+    device: cuda if available, else cpu
+    approval:
+      status: LICENCE_VERIFIED_NOT_APPROVED
+      approved_by: null
+      approved_at: null
+      note: benchmark-only until the owner approves; see reports/PLAYER_IDENTITY_V6_REID.md

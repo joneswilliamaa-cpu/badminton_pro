@@ -20,7 +20,9 @@ THE PRODUCTION DEFAULT IS 0.55, AND IT IS DECLARED HERE
 """
 from __future__ import annotations
 
+import json
 import math
+import os
 from typing import Any, Dict, Optional, Tuple
 
 # Documented production defaults. These are the values used when a config omits the key.
@@ -2355,6 +2357,145 @@ def _ppa_refused_keys() -> Tuple[str, ...]:
     """
     from src.components.player_performance import REFUSED_CONFIG_KEYS
     return REFUSED_CONFIG_KEYS
+
+
+def resolve_player_identity_config(cfg: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    Resolve and validate the `player_identity` block (persistent player identity layer).
+
+    Structure and unknown keys are checked by `player_identity.merge_config` (a typo is an
+    error, never a no-op); types are checked here: booleans stay booleans, numbers must be
+    finite and non-negative, and the two string choices must be from their vocabularies.
+    """
+    from src.identity import player_identity as PI
+    section = cfg.get("player_identity")
+    if section is None:
+        # The shipped values live in their own file (see its header for why it is not a
+        # section of config/unified_pipeline.yaml). A section in `cfg` overrides it.
+        import os
+        path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                            "config", "player_identity.yaml")
+        if os.path.exists(path):
+            import yaml
+            with open(path, encoding="utf-8") as handle:
+                loaded = yaml.safe_load(handle) or {}
+            if not isinstance(loaded, dict) or set(loaded) - {"player_identity"}:
+                raise ConfigError("config/player_identity.yaml must hold exactly one "
+                                  "`player_identity:` mapping")
+            section = loaded.get("player_identity")
+    if section is not None and not isinstance(section, dict):
+        raise ConfigError(f"player_identity must be a mapping, got {type(section).__name__}")
+    try:
+        out = PI.merge_config(section)
+    except PI.PlayerIdentityError as exc:
+        raise ConfigError(str(exc)) from None
+
+    # continue-minus-swap evidence is a signed difference, so its two cut points are signed;
+    # the contamination check is switched off (null) by `mode: legacy`
+    signed = {"swap.continue_threshold", "swap.swap_threshold"}
+    nullable = {"gallery.contamination_margin"}
+
+    def check(path, value, default):
+        if path in nullable and value is None:
+            return
+        if isinstance(default, bool):
+            if not isinstance(value, bool):
+                raise ConfigError(f"player_identity.{path} must be a boolean, got {value!r}")
+        elif isinstance(default, (int, float)):
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or \
+                    not math.isfinite(float(value)) or \
+                    (float(value) < 0 and path not in signed):
+                raise ConfigError(f"player_identity.{path} must be a finite number"
+                                  f"{'' if path in signed else ' >= 0'}, got {value!r}")
+        elif isinstance(default, str) and not isinstance(value, str):
+            raise ConfigError(f"player_identity.{path} must be a string, got {value!r}")
+
+    for k, d in PI.DEFAULTS.items():
+        if isinstance(d, dict):
+            for kk, dd in d.items():
+                if isinstance(dd, dict):                  # the two-level v5 section
+                    for k3, d3 in dd.items():
+                        check(f"{k}.{kk}.{k3}", out[k][kk][k3], d3)
+                else:
+                    check(f"{k}.{kk}", out[k][kk], dd)
+        else:
+            check(k, out[k], d)
+    if out["stitching"]["motion_space"] not in ("auto", "image"):
+        raise ConfigError("player_identity.stitching.motion_space must be auto or image")
+    if out["appearance_encoder"]["crop"] not in ("core", "torso_band"):
+        raise ConfigError("player_identity.appearance_encoder.crop must be core or torso_band")
+    if out["appearance_encoder"]["backend"] != "hsv_histogram":
+        raise ConfigError("player_identity.appearance_encoder.backend: only hsv_histogram is "
+                          "approved for identity (no second network is added implicitly)")
+    if out["ocr"]:
+        raise ConfigError("player_identity.ocr cannot be enabled: no jersey OCR is wired into "
+                          "identity, and badminton kit is mostly unnumbered")
+    if out["swap"]["swap_threshold"] > out["swap"]["continue_threshold"]:
+        raise ConfigError("player_identity.swap.swap_threshold must not exceed "
+                          "swap.continue_threshold (a swap needs stronger evidence than a "
+                          "continue)")
+    from src.identity import person_reid as PR
+    approved = ("none",) + tuple(PR.approved_names())
+    if out["reid"] and out["reid_provider"] not in approved:
+        raise ConfigError(f"player_identity.reid_provider {out['reid_provider']!r} is not an "
+                          f"approved provider (config/reid_models.json: {approved})")
+    if out["v5"]["cross_cut_reid"]["provider"] not in approved:
+        raise ConfigError(f"player_identity.v5.cross_cut_reid.provider "
+                          f"{out['v5']['cross_cut_reid']['provider']!r} is not approved "
+                          f"(config/reid_models.json: {approved}); no model is ever loaded "
+                          f"outside that registry")
+    # V6: benchmark-only evaluation of unapproved models never reaches an analysis, and an
+    # enabled jersey / ReID provider must be APPROVED by the owner in its registry
+    if out["v6"]["evaluation_only"]:
+        raise ConfigError("player_identity.v6.evaluation_only is for the V6 benchmark scripts "
+                          "only; it admits models the owner has not approved")
+    from src.identity import player_identity_v6_evidence as EV6
+    for kind, reg_path, key in (("jersey", EV6.JERSEY_REGISTRY, "providers"),
+                                ("reid", EV6.REID_REGISTRY, "models")):
+        sec = out["v6"][kind]
+        if sec["enabled"]:
+            entry = EV6._entry(EV6.load_registry(reg_path), key, sec["provider"])
+            ok, why = EV6.usable(entry, "identity") if entry else (False, "not in the registry")
+            if not ok:
+                raise ConfigError(f"player_identity.v6.{kind}.provider {sec['provider']!r} is "
+                                  f"not approved for identity ({why}); the owner approves a "
+                                  f"model in config/"
+                                  f"{reg_path.replace(chr(92), '/').rsplit('/', 1)[-1]}")
+    if out["mode"] == PI.MODE_PRODUCTION:
+        ok, why = player_identity_production_allowed()
+        if not ok:
+            raise ConfigError(f"player_identity.mode: production is refused - {why}. Use "
+                              f"`candidate` (the hardened layer, published as not "
+                              f"production-validated) or `legacy`.")
+    return out
+
+
+PLAYER_IDENTITY_READINESS = os.path.join("outputs", "player_identity_benchmark",
+                                         "PRODUCTION_READINESS.json")
+
+
+def player_identity_production_allowed(root: Optional[str] = None) -> Tuple[bool, str]:
+    """
+    `mode: production` is admitted only when the readiness record (written by
+    scripts/player_identity_readiness.py from the measured gates) says PRODUCTION_READY and
+    every acceptance gate is PASS. Nothing else - not a flag, not an environment variable -
+    can turn production on.
+    """
+    root = root or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    path = os.path.join(root, PLAYER_IDENTITY_READINESS)
+    if not os.path.exists(path):
+        return False, f"no readiness record at {PLAYER_IDENTITY_READINESS}"
+    try:
+        with open(path, encoding="utf-8") as fh:
+            rec = json.load(fh)
+    except (OSError, ValueError) as exc:
+        return False, f"unreadable readiness record ({type(exc).__name__})"
+    gates = rec.get("gates") or {}
+    failing = sorted(k for k, g in gates.items() if (g or {}).get("status") != "PASS")
+    if rec.get("final_status") != "PRODUCTION_READY" or not gates or failing:
+        return False, (f"readiness record says {rec.get('final_status')!r}; gates not passing: "
+                       f"{failing or 'none recorded'}")
+    return True, "PRODUCTION_READY"
 
 
 def resolve_player_performance_analytics_config(cfg: Dict[str, Any]) -> Dict[str, Any]:

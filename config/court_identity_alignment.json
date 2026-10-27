@@ -1,0 +1,5 @@
+{
+ "schema": "court_identity_alignment/1",
+ "comment": "Court alignment (src/contact_events/court_alignment.py) and the aligned contact->player bridge (identity_alignment.py). Disabled. It takes effect only on the flagged dashboard route with court_policy shot_consensus; enabling it needs the owner's authorisation, an identity evaluation, and a restart. See reports/COURT_IDENTITY_ALIGNMENT_DESIGN.md.",
+ "enabled": false
+}

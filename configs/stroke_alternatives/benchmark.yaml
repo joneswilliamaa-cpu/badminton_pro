@@ -1,0 +1,23 @@
+# The bake-off: every family on the SAME corpus, split, class mapping and metrics.
+name: stroke_alternatives_benchmark
+seeds: [1234, 2345, 3456]           # every stochastic model is re-run with all three
+selection_metric: validation macro-F1 (present classes) - hyperparameters only
+lightgbm_dependency_approved: false
+families:
+  - configs/stroke_alternatives/rf.yaml
+  - configs/stroke_alternatives/xgboost.yaml
+  - configs/stroke_alternatives/svm.yaml#linear
+  - configs/stroke_alternatives/svm.yaml#rbf
+  - configs/stroke_alternatives/knn.yaml
+  - configs/stroke_alternatives/prototype.yaml
+  - configs/stroke_alternatives/lightgbm.yaml
+# the existing neural models are REGISTERED from their runs (same corpus + split, verified by hash)
+neural:
+  runs: outputs/stroke_multimodal/evaluation/runs.jsonl
+  models:
+    mlp: {group: baseline, key: A}
+    gru: {group: baseline, key: B}
+    tcn: {group: baseline, key: C}
+    transformer: {group: baseline, key: D}
+    multimodal: {group: ablation, key: G}
+review: {confident: 0.70, uncertain: 0.40}

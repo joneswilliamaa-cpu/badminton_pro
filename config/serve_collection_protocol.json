@@ -1,0 +1,79 @@
+{
+  "protocol_version": "serve_collection_protocol/1",
+  "purpose": "What must actually be filmed to obtain high_serve and low_serve samples, and the diversity that makes those samples worth having.",
+  "taxonomy_version": "production_9_class_v1",
+
+  "classes_being_collected": ["high_serve", "low_serve"],
+  "classes_explicitly_not_collected": {
+    "flick_serve": "already has 85 samples and stays a separate class; it is NOT a variant of either target class",
+    "seven_non_serve_classes": "not recollected - but see the note below, because their current source is licence-blocked"
+  },
+  "note_on_the_seven": "smash, drop, clear, drive, lift, net_shot and flick_serve currently have ZERO production-eligible samples. Their only source is BFMD, which is LICENSE_BLOCKED. A brief that says 'do not recollect the seven' and 'do not use BFMD footage' cannot both be satisfied. Recorded here so the collection plan is not built on a false premise.",
+
+  "target": {
+    "high_serve": {"min": 500, "max": 1000, "status": "TARGET_NOT_MANDATE"},
+    "low_serve": {"min": 500, "max": 1000, "status": "TARGET_NOT_MANDATE"},
+    "recompute_after_collection": true,
+    "recompute_note": "The target is provisional. After collection the real requirement is recomputed from measured diversity, not from these numbers."
+  },
+
+  "yield_arithmetic": {
+    "why_this_matters": "A serve happens once per rally. That makes serves the RAREST event in any badminton footage, and it is why 500-1000 per class is a large ask.",
+    "serves_per_rally": 1,
+    "typical_rallies_per_hour_of_play": "roughly 120-250 depending on level and format",
+    "implication": "1,000 high_serve + 1,000 low_serve needs on the order of 2,000 rallies, i.e. roughly 8-16 hours of actual play, and only if both serve types occur in usable proportion.",
+    "skew_warning": "Low serve dominates in doubles and in much of singles play. High serve is comparatively rare in modern singles. Filming 'more badminton' will not fix a high_serve shortfall; drilled serves must be filmed deliberately.",
+    "recommendation": "Film dedicated serve sessions in addition to match play. A drilled serve session yields a serve every few seconds instead of once per rally."
+  },
+
+  "diversity_requirements": {
+    "rationale": "1,000 serves from one player in one session is one sample repeated 1,000 times. These are the axes the audit measures, so they are the axes to vary while filming.",
+    "players": {"minimum": 8, "target": 15, "note": "no single player may exceed 25% of either class"},
+    "sessions": {"minimum": 4, "target": 8, "note": "a session is one venue on one day; lighting and court differ between them"},
+    "matches_or_drill_blocks": {"minimum": 8, "target": 20},
+    "camera_positions": {"minimum": 2, "target": 3,
+      "note": "at minimum one behind-baseline and one side-on; the production pipeline's court calibration expects a stable main camera per clip"},
+    "court_positions": {"requirement": "serves from both service courts (left and right) and from both ends"},
+    "lighting": {"minimum": 2, "note": "at least two distinct lighting conditions; indoor hall and evening/artificial differ substantially"},
+    "format": {"requirement": "both singles and doubles serves, recorded as such, because doubles service rules and stance differ"},
+    "handedness": {"requirement": "include left-handed servers if available; record which"}
+  },
+
+  "recording_specification": {
+    "resolution_minimum": "1280x720",
+    "resolution_preferred": "1920x1080",
+    "fps_required": 30,
+    "fps_note": "30 fps is REQUIRED, not preferred. The production window is 31 frames at 30 fps = 1.033 s. Footage at 60 fps yields 31 frames = 0.517 s, which is a different amount of stroke. If only 60 fps is available, record it and downsample to 30 deterministically at ingest - never mix rates inside the dataset.",
+    "framing": "the full court half containing the server, with the shuttle's flight visible for at least 15 frames after contact",
+    "why_the_flight_matters": "high_serve and low_serve are distinguished by trajectory height after contact, not by the stance at contact. A clip that crops the flight cannot be labelled and will be rejected as insufficient_evidence.",
+    "camera_stability": "fixed tripod. A panning camera breaks court calibration and the contact detector depends on it.",
+    "avoid": ["zoom during a serve", "replay overlays", "graphics", "cuts inside a serve action"]
+  },
+
+  "consent_requirement": {
+    "rule": "Every identifiable player must consent, in writing, to the footage being used for commercial AI training and deployment.",
+    "why_separate_from_copyright": "Owning a recording does not grant the right to use a person's likeness commercially. A copyright licence - including CC BY - conveys no personality rights. This is the question the drill corpus left unanswered.",
+    "record_in": "config/footage_rights_declaration.json, fields player_consent_obtained and player_consent_evidence"
+  },
+
+  "per_sample_requirements": {
+    "window": "15 frames before contact + contact frame + 15 frames after = 31",
+    "contact_frame": "supplied by the existing contact detector; NEVER guessed",
+    "on_detector_failure": "CONTACT_REVIEW_REQUIRED - a human supplies the contact frame or the candidate is dropped",
+    "one_sample_per_physical_serve": "deduplicated on video_sha256 + match_id + player_id + contact_frame"
+  },
+
+  "labelling_rule": {
+    "who_decides": "a human reviewer with badminton domain scope, from the temporal sequence",
+    "prohibited_inferences": [
+      "generic serve -> high_serve",
+      "generic serve -> low_serve",
+      "serve type from the filename",
+      "serve type from player identity",
+      "serve type from a single frame"
+    ],
+    "reviewer_must_see": "all 31 frames, in order, with the shuttle flight visible",
+    "allowed_answers": ["high_serve", "low_serve", "uncertain", "not_a_serve", "insufficient_evidence"],
+    "flick_serve_note": "flick_serve is NOT an allowed answer in this collection. It is an existing separate class and re-labelling into it is out of scope here."
+  }
+}

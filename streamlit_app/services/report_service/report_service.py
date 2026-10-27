@@ -65,6 +65,12 @@ def is_deterministic(intent: Optional[str]) -> bool:
 
 SPEED_MAX_WORDS = ("maximum", "max", "peak", "fastest", "highest", "top", "greatest")
 SPEED_MEAN_WORDS = ("average", "avg", "mean")
+# Comparatives that mean speed without ever using the word. "Who moved faster?" has no
+# "speed" token, so it fell past the speed branch, hit the `moved` hint and came back as
+# a DISTANCE comparison - the exact failure this function's docstring describes, in the
+# one phrasing most likely to be typed.
+SPEED_COMPARATIVE_WORDS = ("faster", "fastest", "quicker", "quickest",
+                           "slower", "slowest")
 
 
 def metric_from_question(question: str,
@@ -78,7 +84,7 @@ def metric_from_question(question: str,
     wrong that reads perfectly well.
     """
     q = str(question or "").lower()
-    if "speed" in q:
+    if "speed" in q or any(w in q for w in SPEED_COMPARATIVE_WORDS):
         # An explicit metric name beats a superlative qualifier. "Who has the HIGHEST
         # AVERAGE speed" names average speed and uses "highest" only to ask for the top
         # of it; reading that as maximum speed answers a different question with a real

@@ -1,0 +1,58 @@
+{
+ "registry_version": "reviewer_registry/2",
+ "generated_at": "2026-09-22T07:10:42.425740+00:00",
+ "reviewer_registry_state": "EMPTY",
+ "reviewers": [
+  {
+   "reviewer_id": "joneswilliam1011@gmail.com",
+   "display_name": "Jones William",
+   "role": "BADMINTON_DOMAIN_REVIEWER",
+   "status": "ACTIVE",
+   "registered_at": "2026-09-22T16:30:04.120872+00:00",
+   "scope": [
+    "serve_subtype_annotation",
+    "external_validation_annotation"
+   ],
+   "identity_source": "supplied explicitly by the user in the production action brief; not inferred from the account email",
+   "scope_changes": [
+    {
+     "scope": "external_validation_annotation",
+     "change": "ADDED",
+     "at": "2026-10-03T13:33:09.582740+00:00",
+     "authorised_by": "the project owner's explicit instruction in the external-validation unblock brief (STEP 3: add external_validation_annotation to the explicitly authorised reviewer)",
+     "previous_scope": [
+      "serve_subtype_annotation"
+     ]
+    }
+   ]
+  }
+ ],
+ "no_reviewer_was_invented": true,
+ "required_roles": [
+  "BADMINTON_DOMAIN_REVIEWER",
+  "APPROVING_AUTHORITY"
+ ],
+ "reviewer_schema": {
+  "reviewer_id": "str - stable, attributable identifier",
+  "display_name": "str",
+  "role": "one of BADMINTON_DOMAIN_REVIEWER | APPROVING_AUTHORITY",
+  "status": "ACTIVE | INACTIVE",
+  "registered_at": "ISO-8601",
+  "scope": [
+   "serve_subtype_annotation"
+  ]
+ },
+ "example_entry_DO_NOT_COPY": {
+  "reviewer_id": "<real id>",
+  "display_name": "<real name>",
+  "role": "BADMINTON_DOMAIN_REVIEWER",
+  "status": "ACTIVE",
+  "registered_at": "<ISO-8601>",
+  "scope": [
+   "serve_subtype_annotation"
+  ],
+  "_warning": "This is a shape, not a reviewer. Copying it verbatim registers nobody and unblocks nothing that should be unblocked."
+ },
+ "state_is_derived": "reviewer_registry_state is recomputed from the reviewers list on every read by serve_annotation_service.registry(). A file claiming ACTIVE with an empty list cannot unblock the gate by assertion.",
+ "consequence": "With 0 ACTIVE reviewers no decision can be recorded: record_decision() raises."
+}

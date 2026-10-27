@@ -95,8 +95,13 @@ def _answer(ctx, question, track_a, track_b):
     if position:
         positions[label_a] = position
 
+    # The SAME cached contact/stroke/rally result the other production pages render,
+    # via the shared accessor rather than a second `CSS.analyse` call. A question about
+    # how many smashes were played must get the number Contact & Stroke is showing.
+    from streamlit_app.dashboard.views import contact_stroke as CS
     return AC.coach(question, players, chosen, comparison, comparability,
-                    MQ.policy_state(), positions, bundles, ctx["analysis"])
+                    MQ.policy_state(), positions, bundles, ctx["analysis"],
+                    events_result=CS.result_for(ctx))
 
 
 def _render_turn(ctx, turn) -> None:

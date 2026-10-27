@@ -1,0 +1,7 @@
+# LightGBM - evaluated ONLY if installed, licence-acceptable AND explicitly approved by the project.
+# Approval has not been given, so the benchmark records LIGHTGBM = NOT_AVAILABLE.
+model_type: lightgbm
+lightgbm_dependency_approved: false
+representations: [TEMPORAL_STATISTICS/1]
+candidates:
+  - {num_leaves: 31, learning_rate: 0.05, n_estimators: 600, subsample: 0.8, colsample_bytree: 0.7}

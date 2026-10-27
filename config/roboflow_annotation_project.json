@@ -1,0 +1,206 @@
+{
+  "config_version": "roboflow_annotation_project/1",
+  "purpose": "The Roboflow manual-annotation contract: which classes a reviewer may assign, which reference classes must never be imported, and what must hold before a single frame leaves this machine.",
+  "taxonomy_version": "production_9_class_v1",
+  "annotation_happens_in": "LOCAL_STREAMLIT_TEMPORAL_ANNOTATION_APP",
+  "no_second_ui_was_built": "Still true, and now in the other direction. The earlier workflow routed annotation to Roboflow and left streamlit_app/manual_stroke_annotation_app.py untouched. The operator has since made that existing app the authoritative temporal surface. It was reused, not rebuilt: no second annotation system exists, and no Roboflow stroke project was created either, so there is exactly one place a production stroke label can come from.",
+  "project": {
+    "project_type": "single-label classification",
+    "project_name_placeholder": "NOT_CONFIGURED",
+    "workspace_placeholder": "NOT_CONFIGURED",
+    "project_id_placeholder": "NOT_CONFIGURED",
+    "why_placeholders": "No Roboflow workspace, project id or API key exists anywhere in this repository or environment. A plausible-looking project slug written here would be fabricated configuration, and a later reader could not tell it from a real one.",
+    "what_must_be_supplied": [
+      "ROBOFLOW_API_KEY (environment variable; never committed)",
+      "workspace slug",
+      "project id for a single-label CLASSIFICATION project (not object detection)"
+    ],
+    "project_type_note": "'single-label classification' is what Roboflow offers that is closest to a stroke label, and it is recorded here as a fact about the platform. It is NOT the production stroke annotation mechanism: that is the local temporal app. No Roboflow stroke project was created.",
+    "stroke_project_created": false
+  },
+  "classes_a_reviewer_may_assign": {
+    "count": 9,
+    "frozen": true,
+    "display": [
+      "Smash",
+      "Drop",
+      "Clear",
+      "Drive",
+      "Lift",
+      "Net Shot",
+      "High Serve",
+      "Flick Serve",
+      "Low Serve"
+    ],
+    "storage": [
+      "smash",
+      "drop",
+      "clear",
+      "drive",
+      "lift",
+      "net_shot",
+      "high_serve",
+      "flick_serve",
+      "low_serve"
+    ]
+  },
+  "internal_review_states": {
+    "count": 3,
+    "states": [
+      "UNCERTAIN",
+      "NOT_A_STROKE",
+      "INSUFFICIENT_EVIDENCE"
+    ],
+    "these_are_not_classes": "They carry label=null, are excluded from the production training manifest by the export gate, and must not be created as Roboflow classes that look like stroke names. If they are added as Roboflow classes at all they must be named with the UPPER_SNAKE spelling above so no reader mistakes one for a stroke."
+  },
+  "reference_dataset": {
+    "what_the_task_called_it": "Roboflow Badminton Shot Classification dataset",
+    "best_local_match": "dataset/Badminton-Pose-Estimation-Keypoints.v1-badminton-pose.coco",
+    "match_confidence": "PARTIAL - identified by class shape, not by name",
+    "its_classes": [
+      "playing-Forhand",
+      "BackHand",
+      "ForeHand",
+      "Lift",
+      "NetShot",
+      "ReadyPosition",
+      "Service",
+      "Smash"
+    ],
+    "annotation_count": 4785,
+    "discrepancy_recorded": "The task described the reference as containing Block, Net Kill, Push, Press, Serve and Unlabeled. A repository-wide search found Block / Net Kill / Push / Press ONLY in BFMD annotations (dataset/BFMD_data/annotations/**) - they are not in any Roboflow export held here. 'Unlabeled' is a Roboflow bucket convention rather than a class. So the described class list appears to combine BFMD's off-taxonomy labels with a Roboflow project that is not present locally. This is recorded rather than resolved by assumption, because guessing which project was meant would put a fabricated source in the provenance chain.",
+    "role": "REFERENCE_ONLY",
+    "role_meaning": "Its classes inform what a reviewer might see in an existing project. NOT ONE of its annotations is imported, mapped or copied into the production taxonomy."
+  },
+  "classes_that_must_never_be_imported": {
+    "from_the_reference_dataset": [
+      "playing-Forhand",
+      "BackHand",
+      "ForeHand",
+      "ReadyPosition",
+      "Service"
+    ],
+    "from_any_source": [
+      "Block",
+      "Net Kill",
+      "Push",
+      "Press",
+      "Serve",
+      "Generic Serve",
+      "Unlabeled",
+      "block",
+      "net_kill",
+      "push",
+      "press",
+      "serve",
+      "generic_serve",
+      "long_serve",
+      "short_serve",
+      "forehand",
+      "backhand",
+      "ready_position",
+      "defence"
+    ],
+    "rule": "No automatic mapping, of any kind, from any of these to any production class. Not by string similarity, not by 'obvious' equivalence, not as a default.",
+    "why_forehand_and_backhand_are_refused": "They name a GRIP, not a stroke. The production taxonomy carries no grip distinction, so folding Forehand/Backhand into a stroke class would be inventing an equivalence the source authority never made.",
+    "why_readyposition_is_refused": "It is a stance between strokes, not a stroke."
+  },
+  "serve_handling": {
+    "rule": "A reviewer must choose exactly one of High Serve, Flick Serve or Low Serve. There is no generic serve class and none may be created.",
+    "prohibited_conversions": [
+      "Service -> High Serve",
+      "Service -> Low Serve",
+      "Service -> Flick Serve",
+      "serve -> any serve subtype",
+      "long serve -> High Serve",
+      "short serve -> Low Serve"
+    ],
+    "what_the_reviewer_needs_to_see": "Shuttle trajectory height over roughly the first 10 frames after contact. The 31-frame window contains it. A reviewer who cannot see the flight must answer INSUFFICIENT_EVIDENCE, never guess a subtype.",
+    "why_this_matters_here": "The reference dataset's 'Service' class is precisely the undifferentiated label this workflow exists to resolve. Importing it would import the ambiguity."
+  },
+  "metadata_preserved_per_sample": [
+    "sample_id",
+    "video_id",
+    "video_sha256",
+    "match_id",
+    "player_id",
+    "contact_frame",
+    "timestamp",
+    "fps",
+    "window_start",
+    "window_end",
+    "window_frames",
+    "source_video_path",
+    "rights_status",
+    "annotation_status",
+    "reviewer_id",
+    "taxonomy_version"
+  ],
+  "how_metadata_survives_the_round_trip": "The uploaded filename IS the sample_id, and a JSON sidecar carries the rest. Roboflow preserves filenames, so an exported annotation maps back to exactly one candidate row. source_label is deliberately NOT shown to the reviewer before they decide - a visible prior label turns independent annotation into confirmation of it.",
+  "upload_preconditions": {
+    "all_must_hold": [
+      "the candidate's video is declared in config/footage_rights_declaration.json",
+      "that declaration's rights_basis is an accepted basis",
+      "commercial_training_permitted is true",
+      "deployment_permitted is true",
+      "third_party_upload_permitted is true",
+      "player_consent_obtained is true",
+      "license_status resolves to APPROVED",
+      "the 31-frame window is fully decodable, with no padded frame",
+      "ROBOFLOW_API_KEY is present in the environment"
+    ],
+    "third_party_upload_is_its_own_clause": "Uploading frames to Roboflow is redistribution to a third party. A licence permitting local ML training does not automatically permit it, which is why it is a separate declaration field rather than folded into commercial_training_permitted.",
+    "on_failure": "The batch is not prepared and nothing is uploaded. No partial upload, and no upload count is ever reported that was not returned by the Roboflow API."
+  },
+  "four_project_videos": {
+    "role": "the source material for our own production samples",
+    "status_at_config_time": {
+      "video_1_kff_singapore": "LICENSE_BLOCKED",
+      "video_2_yonex_us_open": "LICENSE_BLOCKED",
+      "video_3_ashith_amrutha": "NEEDS_HUMAN_RIGHTS_REVIEW",
+      "video_4_akshan_shetty": "NEEDS_HUMAN_RIGHTS_REVIEW"
+    },
+    "consequence": "0 of 4 clear the upload preconditions. Videos 1 and 2 are BWF broadcast footage; uploading them to a third-party service is exactly the redistribution their terms forbid. Videos 3 and 4 have no rights record at all. See reports/four_video_production_assessment.md."
+  },
+  "surface_decision": {
+    "decided_at": "2026-09-26",
+    "decided_by": "operator",
+    "authoritative_temporal_surface": "streamlit_app/manual_stroke_annotation_app.py",
+    "roboflow_role": "SUPPLEMENTARY_FRAME_LEVEL_ONLY",
+    "supersedes": "the earlier instruction that manual stroke annotation must happen in Roboflow. That instruction was given before the platform capability audit; it is superseded, not violated.",
+    "why": "Roboflow has no temporal annotation primitive. Its project_type enum is frame-level only, annotations_save requires an image_id, and image_upload accepts images only. A 31-frame stroke window therefore cannot be the unit an annotation attaches to. See reports/roboflow_platform_capability_audit.json.",
+    "roboflow_is_not_misrepresented": "This project type stays recorded as what Roboflow actually offers. Nothing here claims Roboflow supports action recognition, and no temporal or action-recognition project was created.",
+    "roboflow_remains_connected": true,
+    "roboflow_may_still_be_used_for": [
+      "player detection",
+      "racket detection",
+      "shuttle detection",
+      "court detection",
+      "frame-level supplementary annotation"
+    ],
+    "roboflow_may_never_be": "the authoritative source of the 31-frame production stroke labels",
+    "roboflow_subject_to_the_same_rights_gate": "yes - any supplementary frame-level use requires final_rights_status == RIGHTS_CLEARED for the source video, exactly as temporal annotation does"
+  },
+  "canonical_annotation_representation": {
+    "is": "a reference to the source video and a frame range",
+    "is_not": "a filmstrip image, a montage, or a single contact frame",
+    "filmstrip_status": "MAY_BE_GENERATED_AS_A_VISUALISATION_AID_ONLY. The app already shows all 31 frames in a grid, which serves that purpose without becoming a data format.",
+    "fields": [
+      "video_id",
+      "sha256",
+      "session_id",
+      "match_id",
+      "player_id",
+      "start_frame",
+      "contact_frame",
+      "end_frame",
+      "fps",
+      "label",
+      "annotator",
+      "annotation_timestamp",
+      "annotation_status",
+      "rights_reference"
+    ],
+    "contact_frame_rule": "must lie inside the actually decoded source sequence. The window is never padded; an incomplete decode is reported and refused."
+  }
+}

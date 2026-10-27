@@ -492,6 +492,14 @@ def frame_records(session_id: str, limit: int = 100000) -> List[dict]:
                 out.append(json.loads(line))
             except ValueError:
                 continue
+    # Persistent player identity: each frame player gains `player_id` (a confirmed match
+    # participant, or None) from the analysis's stored resolution. `local_track_id` is left
+    # exactly as recorded - the two ids are never conflated.
+    try:
+        from streamlit_app.services import player_identity_service as PIDS
+        PIDS.annotate_frames(out, PIDS.resolution_for_session(session_id))
+    except Exception:                                                     # noqa: BLE001
+        pass
     return out
 
 

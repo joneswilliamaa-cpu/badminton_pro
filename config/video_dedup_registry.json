@@ -1,0 +1,906 @@
+{
+ "registry_version": "video_dedup_registry/1",
+ "identity": "sha256 of the file's bytes. A filename is never an identity.",
+ "unique_videos": 74,
+ "duplicate_videos": 0,
+ "canonical": [
+  {
+   "video_sha256": "06379866ccbde0fb41ddec77f4caf8162e33076a6a586aa2636b909187e9cae8",
+   "canonical_video_id": "VICTOR-China-Open-2024-Fikri-Marthin-INA-vs.-Kj-r-S-gaard-DEN-8-QF",
+   "members": [
+    {
+     "video_id": "VICTOR-China-Open-2024-Fikri-Marthin-INA-vs.-Kj-r-S-gaard-DEN-8-QF",
+     "path": "dataset/BFMD_data/videos_doubles/VICTOR-China-Open-2024-Fikri-Marthin-INA-vs.-Kj-r-S-gaard-DEN-8-QF.mp4",
+     "source_dataset": "BFMD"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "08f910dcf1bde070ef7cf59187905d91b110209202984cf7209c68f2e1a0f4f3",
+   "canonical_video_id": "yt_8E98Gpk-fOM",
+   "members": [
+    {
+     "video_id": "yt_8E98Gpk-fOM",
+     "path": "data/raw/broadcast/ShuttleSet/yt_8E98Gpk-fOM/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "0a1ccbf2a3af436eb12b6e84b556e745906e8858139afcdc2d1c65792708722e",
+   "canonical_video_id": "yt_YP8YlZkrQq8",
+   "members": [
+    {
+     "video_id": "yt_YP8YlZkrQq8",
+     "path": "data/raw/broadcast/ShuttleSet/yt_YP8YlZkrQq8/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "0d735c13743a97072b7faec43a4d784e9761bfb640847b629e5d29cd7f7e5887",
+   "canonical_video_id": "PETRONAS-Malaysia-Open-2023-Rankireddy-Shetty-IND-7-vs.-Liu-Ou-CHN-QF",
+   "members": [
+    {
+     "video_id": "PETRONAS-Malaysia-Open-2023-Rankireddy-Shetty-IND-7-vs.-Liu-Ou-CHN-QF",
+     "path": "dataset/BFMD_data/videos_doubles/PETRONAS-Malaysia-Open-2023-Rankireddy-Shetty-IND-7-vs.-Liu-Ou-CHN-QF.mp4",
+     "source_dataset": "BFMD"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "0fc33a1d91c67919a5b013576cb76af56e831c66160e790c8641475e3c8298e5",
+   "canonical_video_id": "yt_yu9oyMXRGHY",
+   "members": [
+    {
+     "video_id": "yt_yu9oyMXRGHY",
+     "path": "data/raw/broadcast/ShuttleSet/yt_yu9oyMXRGHY/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "131a35fbee8595619398d55aa5a300c2747efc87d74e453e4657ab95b38be05d",
+   "canonical_video_id": "VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF",
+   "members": [
+    {
+     "video_id": "VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF",
+     "path": "dataset/BFMD_data/videos/VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF.mp4",
+     "source_dataset": "BFMD"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "192671838513603cdf01c4c8d5eb130e42f770225f864350d185da34d4c6bd36",
+   "canonical_video_id": "yt_Y0tCJ6DWXKM",
+   "members": [
+    {
+     "video_id": "yt_Y0tCJ6DWXKM",
+     "path": "data/raw/broadcast/ShuttleSet/yt_Y0tCJ6DWXKM/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "201a44e91850e5d50ba96d305524214b7baca8db87cd2ff843bfa4223e89622c",
+   "canonical_video_id": "VICTOR-China-Open-2024-Ong-Teo-MAS-vs.-He-Ren-CHN-5-SF",
+   "members": [
+    {
+     "video_id": "VICTOR-China-Open-2024-Ong-Teo-MAS-vs.-He-Ren-CHN-5-SF",
+     "path": "dataset/BFMD_data/videos_doubles/VICTOR-China-Open-2024-Ong-Teo-MAS-vs.-He-Ren-CHN-5-SF.mp4",
+     "source_dataset": "BFMD"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "251a7b61db3eff992aff7fb4f9a04149fae9eb135512db21894efb46a7eb34ba",
+   "canonical_video_id": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "members": [
+    {
+     "video_id": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+     "path": "dataset/BFMD_data/videos/PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F.mp4",
+     "source_dataset": "BFMD"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "25f516fd11bf591b20b6f1861a42a7d77d75521efa1415a855282d0178f4c5fe",
+   "canonical_video_id": "yt_XYY6YXv6Nss",
+   "members": [
+    {
+     "video_id": "yt_XYY6YXv6Nss",
+     "path": "data/raw/broadcast/ShuttleSet/yt_XYY6YXv6Nss/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "26857e92bb837fca6e98dc3c54e6dbd9450648b991c890002a68849176ab3755",
+   "canonical_video_id": "yt_D27aAZvuRTw",
+   "members": [
+    {
+     "video_id": "yt_D27aAZvuRTw",
+     "path": "data/raw/broadcast/ShuttleSet/yt_D27aAZvuRTw/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "27b9a33503d611c1fa9d36fecaf3bad74d74ce86e7e8c8970a2e4dd0c60719dc",
+   "canonical_video_id": "VICTOR-China-Open-2024-Ong-Teo-MAS-vs.-Alfian-Ardianto-INA-4-QF",
+   "members": [
+    {
+     "video_id": "VICTOR-China-Open-2024-Ong-Teo-MAS-vs.-Alfian-Ardianto-INA-4-QF",
+     "path": "dataset/BFMD_data/videos_doubles/VICTOR-China-Open-2024-Ong-Teo-MAS-vs.-Alfian-Ardianto-INA-4-QF.mp4",
+     "source_dataset": "BFMD"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "27e848072e9bbf2acea81a99bbdc529a5c764fe08c7e71f1ece6f2650bac853a",
+   "canonical_video_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "members": [
+    {
+     "video_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+     "path": "dataset/BFMD_data/videos/KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF.mp4",
+     "source_dataset": "BFMD"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "29b2e50ed85409a2aff5a9577548efebf63bb16675e8015175598cfe5229331e",
+   "canonical_video_id": "VICTOR-China-Open-2024-Goh-Izzuddin-MAS-7-vs.-He-Ren-CHN-5-F",
+   "members": [
+    {
+     "video_id": "VICTOR-China-Open-2024-Goh-Izzuddin-MAS-7-vs.-He-Ren-CHN-5-F",
+     "path": "dataset/BFMD_data/videos_doubles/VICTOR-China-Open-2024-Goh-Izzuddin-MAS-7-vs.-He-Ren-CHN-5-F.mp4",
+     "source_dataset": "BFMD"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "2c64ac73bb4931b109990a330a44485056bbea4a6b986012041290b203424765",
+   "canonical_video_id": "yt_MkBe-khRTNs",
+   "members": [
+    {
+     "video_id": "yt_MkBe-khRTNs",
+     "path": "data/raw/broadcast/BadmintonDB/yt_MkBe-khRTNs/source.mp4",
+     "source_dataset": "BadmintonDB"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "2ef7e7e071f192df2ba25ff532f01e0258019ed9f74efb524c153ff1f7a064b7",
+   "canonical_video_id": "yt_5kS_a7vS5xI",
+   "members": [
+    {
+     "video_id": "yt_5kS_a7vS5xI",
+     "path": "data/raw/broadcast/ShuttleSet/yt_5kS_a7vS5xI/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "2f81119f059a8dff6deb2ce30ebe9fba559b3c48911406919b3f5db34abda846",
+   "canonical_video_id": "yt_32j2Tg64Zbg",
+   "members": [
+    {
+     "video_id": "yt_32j2Tg64Zbg",
+     "path": "data/raw/broadcast/ShuttleSet/yt_32j2Tg64Zbg/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "3a2667b9c3412999193a58ebcb0a9ab4556a85d25094b1bcf87c71b1ce103178",
+   "canonical_video_id": "yt_yr2JQTdzNjY",
+   "members": [
+    {
+     "video_id": "yt_yr2JQTdzNjY",
+     "path": "data/raw/broadcast/ShuttleSet/yt_yr2JQTdzNjY/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "3cb10ad9b37b0b057cf4429dd50038b1112401e001669ade85559548df195e41",
+   "canonical_video_id": "yt_eugfCRwSBJo",
+   "members": [
+    {
+     "video_id": "yt_eugfCRwSBJo",
+     "path": "data/raw/broadcast/ShuttleSet/yt_eugfCRwSBJo/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "3fb5811c70da0e1ad50893a7d140911e70c2658cf24539950367b05421b2caab",
+   "canonical_video_id": "yt_8lHAsyRhYYQ",
+   "members": [
+    {
+     "video_id": "yt_8lHAsyRhYYQ",
+     "path": "data/raw/broadcast/ShuttleSet/yt_8lHAsyRhYYQ/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "407be20d3a3f4b04df2574b540aa68fd3fe7befca0d658fd18edf77e3d559dcb",
+   "canonical_video_id": "yt_gloiZ_gTJaE",
+   "members": [
+    {
+     "video_id": "yt_gloiZ_gTJaE",
+     "path": "data/raw/broadcast/ShuttleSet/yt_gloiZ_gTJaE/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "40be42f792f007a25e4df07bc4c5c385feb896a65876993d02d8cab05e162ca0",
+   "canonical_video_id": "yt_SYyvDrUgClc",
+   "members": [
+    {
+     "video_id": "yt_SYyvDrUgClc",
+     "path": "data/raw/broadcast/ShuttleSet/yt_SYyvDrUgClc/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "40fe3ba967842e0b43bdafb3c4e2f5653a5d9b5fb4b921a45ed90b3717281e22",
+   "canonical_video_id": "VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F",
+   "members": [
+    {
+     "video_id": "VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F",
+     "path": "dataset/BFMD_data/videos/VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F.mp4",
+     "source_dataset": "BFMD"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "4103979529a2ad187b0494b8e599d14c5cc2335a7153082ac994edabb5f02cea",
+   "canonical_video_id": "yt_rSK9Qx8LapE",
+   "members": [
+    {
+     "video_id": "yt_rSK9Qx8LapE",
+     "path": "data/raw/broadcast/ShuttleSet/yt_rSK9Qx8LapE/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "458fbd6410c899ae032ae2e622e56a15d6837f782b7d0380cd6dae72b6843918",
+   "canonical_video_id": "yt_KkwNopIQkP4",
+   "members": [
+    {
+     "video_id": "yt_KkwNopIQkP4",
+     "path": "data/raw/broadcast/BadmintonDB/yt_KkwNopIQkP4/source.mp4",
+     "source_dataset": "BadmintonDB"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "45c8aec3050bd86b23e95d1c2f5ee7eb64b883c363de8801d755360509314a50",
+   "canonical_video_id": "yt_KDRdcHx3dmI",
+   "members": [
+    {
+     "video_id": "yt_KDRdcHx3dmI",
+     "path": "data/raw/broadcast/BadmintonDB/yt_KDRdcHx3dmI/source.mp4",
+     "source_dataset": "BadmintonDB"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "4b656d5e4e1d16a6294b23efc3b985a5cdfde381d5e3b59f063884a2f8fac809",
+   "canonical_video_id": "yt_YfyTSydRknQ",
+   "members": [
+    {
+     "video_id": "yt_YfyTSydRknQ",
+     "path": "data/raw/broadcast/BadmintonDB/yt_YfyTSydRknQ/source.mp4",
+     "source_dataset": "BadmintonDB"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "4bbc6213663fb1d7173ecb7002c037d76630824333de8017d91f9ca08e09df9f",
+   "canonical_video_id": "yt_xhUi2KpmVkI",
+   "members": [
+    {
+     "video_id": "yt_xhUi2KpmVkI",
+     "path": "data/raw/broadcast/ShuttleSet/yt_xhUi2KpmVkI/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "4dc9559bc6aa44eae6e9825807d204cc7ed365a4052e1cb291ca5a43def60bf0",
+   "canonical_video_id": "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F",
+   "members": [
+    {
+     "video_id": "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F",
+     "path": "dataset/BFMD_data/videos/YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F.mp4",
+     "source_dataset": "BFMD"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "5232bc4eab7a7d093261f24cb90501147e402a8c77bbed6f68ea7514255b32e7",
+   "canonical_video_id": "video_5_videoplayback",
+   "members": [
+    {
+     "video_id": "video_5_videoplayback",
+     "path": "C:\\Users\\Welcome\\Downloads\\videoplayback (1).mp4",
+     "source_dataset": "OPERATOR_LOCAL"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "52fc13227bcba52d357eb6b0b68fa99c54af45d785b5c2928a358d7a2be48f40",
+   "canonical_video_id": "yt_Mawo3l3Hb9E",
+   "members": [
+    {
+     "video_id": "yt_Mawo3l3Hb9E",
+     "path": "data/raw/broadcast/ShuttleSet/yt_Mawo3l3Hb9E/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "57d215398175c9b6086661e7fa40d504701c1e9809d6b494bb12f6229cde95cb",
+   "canonical_video_id": "yt_OzRtd3D0hEo",
+   "members": [
+    {
+     "video_id": "yt_OzRtd3D0hEo",
+     "path": "data/raw/broadcast/ShuttleSet/yt_OzRtd3D0hEo/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "585c3558de66715b4c6528dc383947cd1926b022d8b8a3b9c2ba4957e75b1e2e",
+   "canonical_video_id": "yt_TXT-qlniM90",
+   "members": [
+    {
+     "video_id": "yt_TXT-qlniM90",
+     "path": "data/raw/broadcast/ShuttleSet/yt_TXT-qlniM90/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "59411446be1030d3d8cb429e8970cd2bfe2d8ea89a82f0883b2b1150bb253033",
+   "canonical_video_id": "yt_4rQUHv9oGpI",
+   "members": [
+    {
+     "video_id": "yt_4rQUHv9oGpI",
+     "path": "data/raw/broadcast/ShuttleSet/yt_4rQUHv9oGpI/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "6586c56e74a7a297bc1a119b052ed384e8ce8805e214d0d8580b2dfdd94e6512",
+   "canonical_video_id": "yt_y6QbtrTV-K0",
+   "members": [
+    {
+     "video_id": "yt_y6QbtrTV-K0",
+     "path": "data/raw/broadcast/ShuttleSet/yt_y6QbtrTV-K0/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "674c2bd424758404a8afa9d83ac25efaedbbfafd5e3d5a05bfcc1649a0aa6cca",
+   "canonical_video_id": "yt_IuXmsimDOW8",
+   "members": [
+    {
+     "video_id": "yt_IuXmsimDOW8",
+     "path": "data/raw/broadcast/ShuttleSet/yt_IuXmsimDOW8/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "694c729153ef51eb0f3e35265c6393c07257c117ed79eb97354ec4ea41dc7d00",
+   "canonical_video_id": "yt_G9r400zkkz8",
+   "members": [
+    {
+     "video_id": "yt_G9r400zkkz8",
+     "path": "data/raw/broadcast/ShuttleSet/yt_G9r400zkkz8/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "6b190594a84c73257f33bad9aca2092f703e2f3f3485d011d87624766d672fe7",
+   "canonical_video_id": "yt_1kZwH8SU4BQ",
+   "members": [
+    {
+     "video_id": "yt_1kZwH8SU4BQ",
+     "path": "data/raw/broadcast/BadmintonDB/yt_1kZwH8SU4BQ/source.mp4",
+     "source_dataset": "BadmintonDB"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "6c6659cc624e0914178b0465f74d72b4050a57527c57023e911c8f10bded22e2",
+   "canonical_video_id": "yt_j7_cjmJDYNU",
+   "members": [
+    {
+     "video_id": "yt_j7_cjmJDYNU",
+     "path": "data/raw/broadcast/ShuttleSet/yt_j7_cjmJDYNU/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "7390568c85d4447db89491f1865f0a5fb9fee815f4fc9bbd3ccfb0583657c7c8",
+   "canonical_video_id": "yt_YKjJVB3d860",
+   "members": [
+    {
+     "video_id": "yt_YKjJVB3d860",
+     "path": "data/raw/broadcast/BadmintonDB/yt_YKjJVB3d860/source.mp4",
+     "source_dataset": "BadmintonDB"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "78de04625ec10ec6d7adaf27bea878ba8bc047b70145915178481a6ad056fc58",
+   "canonical_video_id": "yt_3mMzr0Rc94c",
+   "members": [
+    {
+     "video_id": "yt_3mMzr0Rc94c",
+     "path": "data/raw/broadcast/BadmintonDB/yt_3mMzr0Rc94c/source.mp4",
+     "source_dataset": "BadmintonDB"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "80c20028bb085875e1f134bf25fe58e8f2835d6770003a94233e097937dadcd7",
+   "canonical_video_id": "yt_yD6WKVqsAKc",
+   "members": [
+    {
+     "video_id": "yt_yD6WKVqsAKc",
+     "path": "data/raw/broadcast/ShuttleSet/yt_yD6WKVqsAKc/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "85301b979d0e97c080ba150124ff8c897b3923c8081103b7b2bce1076470919c",
+   "canonical_video_id": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+   "members": [
+    {
+     "video_id": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+     "path": "dataset/BFMD_data/videos/VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF.mp4",
+     "source_dataset": "BFMD"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "8719b0df25a5578d77a760176248bbe14bf664f9932187bf2b85bd0f326c0947",
+   "canonical_video_id": "yt_5W6txLGZ1Rs",
+   "members": [
+    {
+     "video_id": "yt_5W6txLGZ1Rs",
+     "path": "data/raw/broadcast/ShuttleSet/yt_5W6txLGZ1Rs/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "872d483e4fa2f2f6ce86526dd30a926df2dea723fecea6e9594e4677dd4b0c5e",
+   "canonical_video_id": "yt_OH6dnTXhZy4",
+   "members": [
+    {
+     "video_id": "yt_OH6dnTXhZy4",
+     "path": "data/raw/broadcast/ShuttleSet/yt_OH6dnTXhZy4/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "8c1e9bba83e5df805f7d54c280549c5a4f8e7d7ec2984a4a0069a326d9cac804",
+   "canonical_video_id": "yt_8u_UHCnYSkk",
+   "members": [
+    {
+     "video_id": "yt_8u_UHCnYSkk",
+     "path": "data/raw/broadcast/ShuttleSet/yt_8u_UHCnYSkk/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "8ce64390a71c1561599d098157b17ed57c26fcefd1a2a0831684b2818f25b1d1",
+   "canonical_video_id": "yt_-aOI9_JxoWc",
+   "members": [
+    {
+     "video_id": "yt_-aOI9_JxoWc",
+     "path": "data/raw/broadcast/ShuttleSet/yt_-aOI9_JxoWc/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "8d5bbc888e370491fa1349fc7f07cbe948fe5938af0399e0a5bd810d6fb5f6b1",
+   "canonical_video_id": "yt_O669aZhH0LI",
+   "members": [
+    {
+     "video_id": "yt_O669aZhH0LI",
+     "path": "data/raw/broadcast/ShuttleSet/yt_O669aZhH0LI/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "92090605dab221e3f14af16c1976fa43b9725a9bb9157dfb4d8dc1d388f5bd17",
+   "canonical_video_id": "yt_zPAuJIkpR3k",
+   "members": [
+    {
+     "video_id": "yt_zPAuJIkpR3k",
+     "path": "data/raw/broadcast/BadmintonDB/yt_zPAuJIkpR3k/source.mp4",
+     "source_dataset": "BadmintonDB"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "92ab3cad9457b28ff6697cb1240042d7fd1e7d15ebb4501ab035971e0fbc800c",
+   "canonical_video_id": "yt_-vBEdAfSX4w",
+   "members": [
+    {
+     "video_id": "yt_-vBEdAfSX4w",
+     "path": "data/raw/broadcast/BadmintonDB/yt_-vBEdAfSX4w/source.mp4",
+     "source_dataset": "BadmintonDB"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "95a54e5d917216ddf77b282e89feb2735d7518a203ef0eebe4e7a1b4b9b21ee6",
+   "canonical_video_id": "yt_vfzkc3lFTdM",
+   "members": [
+    {
+     "video_id": "yt_vfzkc3lFTdM",
+     "path": "data/raw/broadcast/ShuttleSet/yt_vfzkc3lFTdM/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "97ad8b781d6b7d3679b9868722cd9fc60433459ac697c79fb2e34dfb2fe69ea6",
+   "canonical_video_id": "yt_li1sbr6S34g",
+   "members": [
+    {
+     "video_id": "yt_li1sbr6S34g",
+     "path": "data/raw/broadcast/ShuttleSet/yt_li1sbr6S34g/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "987409c5ee3dcd2b9c9cef435a8acc9b5b616dde37f3607da8f921b886103406",
+   "canonical_video_id": "yt_IDSr0z5f52k",
+   "members": [
+    {
+     "video_id": "yt_IDSr0z5f52k",
+     "path": "data/raw/broadcast/ShuttleSet/yt_IDSr0z5f52k/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "9cec8cc5432e2f3095fa8d37262677c7117b4abde8d37cf8d6a418dec03fd7b3",
+   "canonical_video_id": "PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF",
+   "members": [
+    {
+     "video_id": "PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF",
+     "path": "dataset/BFMD_data/videos/PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF.mp4",
+     "source_dataset": "BFMD"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "a6215524493bc9bb2730d0cd31b5fec44dcfa5f4a442339d2dcb207e1a9fb6c9",
+   "canonical_video_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "members": [
+    {
+     "video_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+     "path": "dataset/BFMD_data/videos/KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF.mp4",
+     "source_dataset": "BFMD"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "a77307da9649498688365352a65d0a745d297d9f30c028e4b9543646cb03a443",
+   "canonical_video_id": "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-6-SF",
+   "members": [
+    {
+     "video_id": "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-6-SF",
+     "path": "dataset/BFMD_data/videos/YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-6-SF.mp4",
+     "source_dataset": "BFMD"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "a9cc7fbb2571d52b1a33b95cbe8261efcee1834badf30dabeb4182d684537763",
+   "canonical_video_id": "yt_NlDrJyQUTSI",
+   "members": [
+    {
+     "video_id": "yt_NlDrJyQUTSI",
+     "path": "data/raw/broadcast/ShuttleSet/yt_NlDrJyQUTSI/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "ace52375cd244908bf58dbaf0d7ab82a3b2b361c9afc6e03588f8234107472ef",
+   "canonical_video_id": "video_3_ashith_amrutha",
+   "members": [
+    {
+     "video_id": "video_3_ashith_amrutha",
+     "path": "C:\\Users\\Welcome\\Downloads\\s Ashith & Amrutha - ALL INDIA SENIOR RANKING TOURNAMENT.mp4",
+     "source_dataset": "OPERATOR_LOCAL"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "bacad333eac979ca3fec0afa8515b2e99dc95dde2393dc3e3cc04856f52b5132",
+   "canonical_video_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "members": [
+    {
+     "video_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+     "path": "dataset/BFMD_data/videos/KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F.mp4",
+     "source_dataset": "BFMD"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "bf8df23b301f2ac8c5a7ff4d2ee69c346cf4fa7d59e5a75d96c3be6746cc89a0",
+   "canonical_video_id": "yt_4e3JJ4rvT3Q",
+   "members": [
+    {
+     "video_id": "yt_4e3JJ4rvT3Q",
+     "path": "data/raw/broadcast/ShuttleSet/yt_4e3JJ4rvT3Q/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "c26e0cb2e9d8fb275328710dfe7ab23236af5a38eb4649fcb0ada7dd6e74dffc",
+   "canonical_video_id": "yt_gJ_KHu0EC6I",
+   "members": [
+    {
+     "video_id": "yt_gJ_KHu0EC6I",
+     "path": "data/raw/broadcast/ShuttleSet/yt_gJ_KHu0EC6I/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "c328441670a207c190fd13b55765c38fda2bb71ff1a789c4f211727d022b5098",
+   "canonical_video_id": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF",
+   "members": [
+    {
+     "video_id": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF",
+     "path": "dataset/BFMD_data/videos/PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF.mp4",
+     "source_dataset": "BFMD"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "c3b748e38dc38936826b72f159feb1db303f90b6ea4343181014076657923c43",
+   "canonical_video_id": "video_1_kff_singapore",
+   "members": [
+    {
+     "video_id": "video_1_kff_singapore",
+     "path": "C:\\Users\\Welcome\\Downloads\\KFF Singapore Badminton Open 2026  Rankireddy_Shetty (IND) [4] vs Lee_Yang (TPE)  R16 - BWF TV (1080p, h264) - Trim.mp4",
+     "source_dataset": "OPERATOR_LOCAL"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "ca977719a32e772c614db60437a626deb902a1b9a5cda198572b5a1f01128675",
+   "canonical_video_id": "video_2_yonex_us_open",
+   "members": [
+    {
+     "video_id": "video_2_yonex_us_open",
+     "path": "C:\\Users\\Welcome\\Downloads\\YONEX US Open 2026  Su Li Yang (TPE) [8] vs Kidambi Srikanth (IND) [5]  F - BWF TV (1080p, h264) - Trim.mp4",
+     "source_dataset": "OPERATOR_LOCAL"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "cac5d0c3ac8339f5b6c2b9f4705f43dbea3de07dbcdf37d0121f681ecfcf97a0",
+   "canonical_video_id": "yt_XmJ-OdVFQtk",
+   "members": [
+    {
+     "video_id": "yt_XmJ-OdVFQtk",
+     "path": "data/raw/broadcast/ShuttleSet/yt_XmJ-OdVFQtk/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "d003144c5bf1dfaaffb1c261c055e9fb9e2f643f2f156f018ca0e6ea449c5dfa",
+   "canonical_video_id": "yt_RRI_k2KZgOM",
+   "members": [
+    {
+     "video_id": "yt_RRI_k2KZgOM",
+     "path": "data/raw/broadcast/ShuttleSet/yt_RRI_k2KZgOM/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "d0b018b225c02cd18949f9f6cb70d5752e783e11770a032d882b7ab03c2bbb49",
+   "canonical_video_id": "yt_o51ingUOU20",
+   "members": [
+    {
+     "video_id": "yt_o51ingUOU20",
+     "path": "data/raw/broadcast/ShuttleSet/yt_o51ingUOU20/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "e01ef97c7dcad8b1b068e93efa687077ca4108b4e40038b0ee00cf586f7ccb9e",
+   "canonical_video_id": "yt_YmW83aQFADg",
+   "members": [
+    {
+     "video_id": "yt_YmW83aQFADg",
+     "path": "data/raw/broadcast/ShuttleSet/yt_YmW83aQFADg/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "e4e0e7e43f6842019b6339fb342dfa8ac9b1a6caff3cb12d5eb7c828466f6f9c",
+   "canonical_video_id": "VICTOR-China-Open-2024-Fikri-Marthin-INA-vs.-Goh-Izzuddin-MAS-7-SF",
+   "members": [
+    {
+     "video_id": "VICTOR-China-Open-2024-Fikri-Marthin-INA-vs.-Goh-Izzuddin-MAS-7-SF",
+     "path": "dataset/BFMD_data/videos_doubles/VICTOR-China-Open-2024-Fikri-Marthin-INA-vs.-Goh-Izzuddin-MAS-7-SF.mp4",
+     "source_dataset": "BFMD"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "e9d6ba28d2c347fd903a7b3a8fc1026d98911f43f3b6721592f56e197c99e402",
+   "canonical_video_id": "YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF",
+   "members": [
+    {
+     "video_id": "YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF",
+     "path": "dataset/BFMD_data/videos/YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF.mp4",
+     "source_dataset": "BFMD"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "f20dee8c3438d0a2ff5ac70a6dc52ab5d0f12374a72913d09289226ad60142aa",
+   "canonical_video_id": "yt_FZPrpoGdyHI",
+   "members": [
+    {
+     "video_id": "yt_FZPrpoGdyHI",
+     "path": "data/raw/broadcast/ShuttleSet/yt_FZPrpoGdyHI/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "f274affa4d4f35b1f88e3d781189aefc0c5dbba6f0500656a21f608de6cd4f2d",
+   "canonical_video_id": "video_4_akshan_shetty",
+   "members": [
+    {
+     "video_id": "video_4_akshan_shetty",
+     "path": "C:\\Users\\Welcome\\Desktop\\AKSHAN SHETTY_ YONEX SUNRISE ALL INDIA RANKING RAJAMUNDRY 2025.mp4",
+     "source_dataset": "OPERATOR_LOCAL"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "f783eb5ebf6fff6f4e2fd13e1065eb5158bd7e6609880f9dee3187465863e804",
+   "canonical_video_id": "PETRONAS-Malaysia-Open-2024-Liang-Wang -CHN-1-vs.-Rankireddy-Shetty-IND-2-F",
+   "members": [
+    {
+     "video_id": "PETRONAS-Malaysia-Open-2024-Liang-Wang -CHN-1-vs.-Rankireddy-Shetty-IND-2-F",
+     "path": "dataset/BFMD_data/videos_doubles/PETRONAS-Malaysia-Open-2024-Liang-Wang -CHN-1-vs.-Rankireddy-Shetty-IND-2-F.mp4",
+     "source_dataset": "BFMD"
+    }
+   ],
+   "member_count": 1
+  },
+  {
+   "video_sha256": "fb29d856fe7daa03587dc7cf5d14103f74727da9c8857222e733b0efec5615d5",
+   "canonical_video_id": "yt_boQC4J4E1ZQ",
+   "members": [
+    {
+     "video_id": "yt_boQC4J4E1ZQ",
+     "path": "data/raw/broadcast/ShuttleSet/yt_boQC4J4E1ZQ/source.mp4",
+     "source_dataset": "ShuttleSet"
+    }
+   ],
+   "member_count": 1
+  }
+ ],
+ "duplicates": [],
+ "near_duplicate_candidates": [
+  {
+   "a": "yt_yr2JQTdzNjY",
+   "b": "PETRONAS-Malaysia-Open-2024-Liang-Wang -CHN-1-vs.-Rankireddy-Shetty-IND-2-F",
+   "evidence": "identical frame_count and fps, different bytes",
+   "status": "REVIEW"
+  }
+ ],
+ "near_duplicate_method": "same frame_count and fps with different bytes - the signature of one match held as two encodes. Perceptual hashing was not run; this screen is the metadata step only."
+}

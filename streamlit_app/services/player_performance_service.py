@@ -75,6 +75,19 @@ def display_name(analysis: Dict[str, Any], player_id: str,
     NEVER invented. A track with no readable number is "Track 2", not "Player 2": the
     second is a claim about a person and the first is a fact about a tracker.
     """
+    from streamlit_app.services import player_identity_service as PIDS
+    key = PIDS.player_key_of(player_id)
+    if key is not None:
+        # A PERSISTENT player: a set of tracklet segments resolved by the identity layer.
+        # "Player N" here is that participant's position in first-appearance order - an
+        # ordering, not a name - and the tracks behind it are carried for the debug view.
+        res = PIDS.resolution(analysis)
+        rec = (res.players.get(key) if res is not None else None) or {}
+        return {"display": (res.label(key) if res is not None else key),
+                "source": "PERSISTENT_PLAYER", "track_id": key, "player_id": key,
+                "track_ids": rec.get("track_ids") or [], "jersey_number": None,
+                "evidence_id": None, "identity_status": rec.get("identity_state"),
+                "identity_confidence": rec.get("identity_confidence")}
     track = str(player_id).rsplit(":", 1)[-1]
     for rec in identity_records or []:
         if str(rec.get("scoped_track_id", "")).rsplit(":", 1)[-1] != track:
@@ -135,6 +148,9 @@ def player_bundle(analysis: Dict[str, Any], player_id: str,
         "cells": cells,
         "identity": player.get("identity") or {},
         "impossible_speed_samples": over,
+        # present only for records built behind the kinematic validity layer; its speeds
+        # and distance are then VALID steps only (raw values stay in this block)
+        "kinematic_validity": player.get("kinematic_validity"),
         "bundle_digest": EV.digest([c["evidence_id"] for c in cells.values()]),
         "source": "player_performance_analytics",
         "single_source_rule":
@@ -201,6 +217,11 @@ def all_chart_series(bundles: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
 
 
 # ============================================================ movement timeline
+# a displacement across a longer gap is not a measured path (the analytics layer's
+# max_displacement_gap_frames default)
+_MAX_GAP_FRAMES = 15
+
+
 def movement_timeline(records: Sequence[dict], player_id: str,
                       start_s: Optional[float] = None,
                       end_s: Optional[float] = None) -> Dict[str, Any]:
@@ -211,9 +232,11 @@ def movement_timeline(records: Sequence[dict], player_id: str,
     not tracked or the court was invalid, and filling it would invent a position; smoothing
     it would erase the lunge that made it interesting.
     """
+    from streamlit_app.services import player_identity_service as PIDS
+    pkey = PIDS.player_key_of(player_id)
     track = str(player_id).rsplit(":", 1)[-1]
     try:
-        want = int(track.replace("track_", ""))
+        want = None if pkey is not None else int(track.replace("track_", ""))
     except ValueError:
         want = None
 
@@ -228,6 +251,11 @@ def movement_timeline(records: Sequence[dict], player_id: str,
             continue
         hit = None
         for p in rec.get("players") or []:
+            # persistent players match on the resolved `player_id` the frame loader attached;
+            # raw-track analyses keep matching on the tracker id
+            if pkey is not None and p.get("player_id") == pkey:
+                hit = p
+                break
             if want is not None and p.get("local_track_id") == want:
                 hit = p
                 break
@@ -235,23 +263,49 @@ def movement_timeline(records: Sequence[dict], player_id: str,
             gaps += 1
             continue
         cp = hit.get("court_position")
-        if not cp:
+        if not cp or cp.get("x") is None or cp.get("y") is None:
             gaps += 1
             continue
+        court = rec.get("court") or {}
+        bb = hit.get("bbox")
         samples.append({"timestamp": round(float(ts), 3),
                         "frame_index": rec.get("frame_index"),
                         "x": cp.get("x"), "y": cp.get("y"),
-                        "status": "MEASURED"})
+                        "status": "MEASURED",
+                        "_kv": {"frame": rec.get("frame_index"), "t": float(ts),
+                                "court": (float(cp["x"]), float(cp["y"])),
+                                "foot_img": hit.get("foot_image_xy"),
+                                "box_h": (float(bb[3]) - float(bb[1])
+                                          if isinstance(bb, (list, tuple)) and len(bb) == 4
+                                          else None),
+                                "H": (court.get("homography_image_to_court")
+                                      if court.get("valid") else None),
+                                "shot": (rec.get("shot") or {}).get("shot_id"),
+                                "track_id": hit.get("local_track_id")}})
 
+    # KINEMATIC VALIDITY (src/components/kinematic_validity.py): every step is VALID,
+    # INVALID or UNCERTAIN. Raw values stay visible (`raw_speed_mps`, the sample's x/y) but an
+    # invalid step has `speed_mps = None` and an invalid position `status = "INVALID"`, so no
+    # chart, heatmap, report or coach answer that reads MEASURED values can pick them up.
+    from src.components import kinematic_validity as KV
+    verdicts = KV.validate_series([s_["_kv"] for s_ in samples],
+                                  max_gap_frames=_MAX_GAP_FRAMES)
     speeds = []
-    for a, b in zip(samples, samples[1:]):
-        dt = b["timestamp"] - a["timestamp"]
-        if dt <= 0:
+    for s_, r in zip(samples, verdicts):
+        s_.pop("_kv", None)
+        position_ok = r["validity_state"] in (None, KV.VALID) or             r["invalid_reason"] == KV.K_IDENTITY_TRANSITION
+        if not position_ok:
+            s_["status"] = "INVALID"
+            s_["invalid_reason"] = r["invalid_reason"]
+        if r["raw_distance_m"] is None:
             continue
-        dx, dy = (b["x"] - a["x"]), (b["y"] - a["y"])
-        speeds.append({"timestamp": b["timestamp"],
-                       "speed_mps": round(((dx * dx + dy * dy) ** 0.5) / dt, 4),
-                       "status": "MEASURED"})
+        speeds.append({"timestamp": s_["timestamp"],
+                       "speed_mps": r["speed_mps"],
+                       "raw_speed_mps": r["raw_speed_mps"],
+                       "speed_state": r["validity_state"],
+                       "invalid_reason": r["invalid_reason"],
+                       "status": "MEASURED" if r["validity_state"] == KV.VALID
+                       else r["validity_state"]})
     return {
         "player_id": player_id, "samples": samples, "speeds": speeds,
         "sample_count": len(samples), "gap_frames": gaps,
@@ -261,9 +315,16 @@ def movement_timeline(records: Sequence[dict], player_id: str,
                              "inventing one would put a player where nothing saw them."),
         "no_smoothing": ("the series is raw. Smoothing would erase the lunge that made "
                          "the spike interesting."),
-        "impossible_speed_note": (f"samples above {HUMAN_SPRINT_RECORD_MPS} m/s are "
-                                  f"tracking or homography artefacts and are shown rather "
-                                  f"than filtered."),
+        "impossible_speed_note": (f"steps faster than {HUMAN_SPRINT_RECORD_MPS} m/s (the "
+                                  f"human sprint record), steps where the court fit jumped "
+                                  f"under a still player, tracker jumps and off-court "
+                                  f"positions are INVALID: their speed is withheld "
+                                  f"(speed_mps = null) and the raw value is kept as "
+                                  f"raw_speed_mps. Nothing is clamped."),
+        "kinematic_validity": {
+            "steps": {k: sum(1 for x in speeds if x["speed_state"] == k)
+                      for k in ("VALID", "INVALID", "UNCERTAIN")},
+            "invalid_positions": sum(1 for x in samples if x["status"] == "INVALID")},
     }
 
 

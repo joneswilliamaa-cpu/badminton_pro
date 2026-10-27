@@ -41,6 +41,8 @@ from streamlit_app.dashboard.components import navigation as NAV          # noqa
 from streamlit_app.dashboard.views import ai_coach as V_COACH             # noqa: E402
 from streamlit_app.dashboard.views import analytics as V_ANALYTICS        # noqa: E402
 from streamlit_app.dashboard.views import comparison as V_COMPARE         # noqa: E402
+from streamlit_app.dashboard.views import contact_stroke as V_EVENTS      # noqa: E402
+from streamlit_app.dashboard.views import reports as V_REPORTS          # noqa: E402
 from streamlit_app.dashboard.views import overview as V_OVERVIEW          # noqa: E402
 from streamlit_app.dashboard.views import performance as V_PERFORMANCE    # noqa: E402
 from streamlit_app.dashboard.views import players as V_PLAYERS            # noqa: E402
@@ -48,8 +50,13 @@ from streamlit_app.dashboard.views import journey as V_JOURNEY            # noqa
 from streamlit_app.dashboard.views import rallies as V_RALLIES            # noqa: E402
 from streamlit_app.dashboard.views import story as V_STORY                # noqa: E402
 from streamlit_app.dashboard.views import shots as V_SHOTS                # noqa: E402
+from streamlit_app.dashboard.views import stroke_classification as V_CLASSIFY  # noqa: E402
+from streamlit_app.dashboard.views import stroke_analyst as V_ANALYST  # noqa: E402
 from streamlit_app.dashboard.views import strokes as V_STROKES            # noqa: E402
 from streamlit_app.dashboard.views import training as V_TRAINING          # noqa: E402
+from streamlit_app.dashboard.views import identity_review as V_IDENTITY   # noqa: E402
+from streamlit_app.dashboard.views import hybrid_identity as V_HYBRID     # noqa: E402
+from streamlit_app.dashboard.views import identity_diagnostics as V_IDIAG  # noqa: E402
 
 VIEWS = {
     "overview": V_OVERVIEW.render,
@@ -60,12 +67,19 @@ VIEWS = {
     "coach": V_COACH.render,
     # The event layers. Keyed by the same strings the navigation registry declares, so
     # a section cannot exist in one and not the other.
+    "events": V_EVENTS.render,
+    "reports": V_REPORTS.render,
     "strokes": V_STROKES.render,
     "shots": V_SHOTS.render,
     "rallies": V_RALLIES.render,
     "story": V_STORY.render,
     "journey": V_JOURNEY.render,
     "training": V_TRAINING.render,
+    "stroke_classification": V_CLASSIFY.render,
+    "stroke_analyst": V_ANALYST.render,
+    "identity": V_IDENTITY.render,
+    "whoami": V_HYBRID.render,
+    "identity_diagnostics": V_IDIAG.render,
 }
 
 st.set_page_config(page_title="Badminton AI Coach", page_icon="🏸", layout="wide",

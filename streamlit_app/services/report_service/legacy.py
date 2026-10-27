@@ -268,6 +268,8 @@ def court_points(records: Sequence[dict],
         for s in tl.get("samples") or []:
             if s.get("x") is None or s.get("y") is None:
                 continue
+            if s.get("status") == "INVALID":
+                continue                 # a flipped court fit / off-court projection
             points.append({"player": name, "x": float(s["x"]), "y": float(s["y"]),
                            "timestamp": s.get("timestamp")})
     return {"points": points, "count": len(points),
