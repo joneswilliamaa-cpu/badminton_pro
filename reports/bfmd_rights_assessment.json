@@ -1,0 +1,189 @@
+{
+  "assessment_version": "bfmd_rights_assessment/1",
+  "generated_at": "2026-09-23",
+  "assessed_by": "coding agent, documentary assessment only",
+  "not_legal_advice": "This is a documentation exercise recording what the available evidence says. It is not a legal opinion and does not substitute for one. The final go/no-go on any copyright question belongs to a qualified human reviewer.",
+
+  "final_status": "LICENSE_BLOCKED",
+  "final_status_scope": "for the project's stated intended use: commercial/production AI-ML training and deployment",
+  "dataset_own_terms_status": "RESTRICTED_TO_RESEARCH",
+  "secondary_status": "NEEDS_HUMAN_RIGHTS_REVIEW",
+  "secondary_status_scope": "the 14.9 GB of BWF TV broadcast video held locally, which BFMD never distributed and whose acquisition terms BFMD cannot speak to",
+  "resolves_data_blocked": false,
+  "resolves_data_blocked_note": "This assessment resolves the UNCERTAINTY, not the block. The DATA_BLOCKED state is now determined-and-negative rather than unknown. Only a rights grant from the copyright holders could lift it, and no such grant exists in this repository.",
+
+  "evidence_sources": [
+    {
+      "id": "E1",
+      "what": "BFMD package README",
+      "where": "dataset/BFMD_data/README.md",
+      "sha256": "fa7b351ef953ff14c71979c2ed932efd7c07230540f7ee63b3a69b6c4e2ec35a",
+      "verification": "read from disk; digest matches the package download record",
+      "quote": "Video copyright belongs to [BWF TV](https://www.youtube.com/c/bwftv); do not redistribute."
+    },
+    {
+      "id": "E2",
+      "what": "Official BFMD dataset page",
+      "where": "https://ning-d.github.io/BFMD-Dataset/",
+      "verification": "fetched live 2026-09-23",
+      "quotes": [
+        "The dataset is provided solely for non-commercial academic research and must not be redistributed.",
+        "The authors do not own the rights to the videos used in this dataset. All video content belongs to BWF TV.",
+        "This dataset is intended for academic research purposes only."
+      ]
+    },
+    {
+      "id": "E3",
+      "what": "BFMD GitHub repository",
+      "where": "https://github.com/Ning-D/BFMD",
+      "verification": "fetched live 2026-09-23",
+      "finding": "No LICENSE file. No licence declaration in the README. GitHub shows no licence label for the repository."
+    },
+    {
+      "id": "E4",
+      "what": "Absence of any licence file in the local package",
+      "where": "dataset/BFMD_data/**",
+      "verification": "filesystem search for *licen*, *copyright*, *terms* returned zero matches",
+      "finding": "The package ships no licence text of any kind."
+    },
+    {
+      "id": "E5",
+      "what": "Video acquisition mechanism",
+      "where": "dataset/BFMD_data/download_youtube.py, dataset/BFMD_data/Badminton_video_list.csv",
+      "verification": "read from disk; 19 of 19 rows carry a youtube.com URL, channel column is 'BWF TV' on all 19",
+      "finding": "BFMD distributes no video. It distributes a YouTube URL list plus a yt-dlp downloader script. The README states the package's video entries are symlinks."
+    },
+    {
+      "id": "E6",
+      "what": "Local video holdings",
+      "where": "dataset/BFMD_data/videos/, dataset/BFMD_data/videos_doubles/",
+      "verification": "19 files, os.path.islink() false on all, 14.94 GB total, 30 fps 1280x720, SHA256 recorded in data/production/metadata/video_registry.json",
+      "finding": "The videos are real local copies, not symlinks. yt-dlp is installed in the project venv at .venv313/Scripts/yt-dlp.exe."
+    },
+    {
+      "id": "E7",
+      "what": "Stale provenance record",
+      "where": "BFMD_DATASET_MANIFEST.json",
+      "verification": "manifest generated_at 2026-09-11T12:58:36Z states videos_acquired=false; video file mtimes are 2026-09-11T20:26 local, roughly 7.5 hours later",
+      "finding": "The record was accurate when written and is now stale. It is not a false claim, but it must no longer be relied on: 14.9 GB of video is present."
+    },
+    {
+      "id": "E8",
+      "what": "Citation request",
+      "where": "dataset/BFMD_data/README.md",
+      "quote": "If you use BFMD in your research, please cite our CVPR 2026 Workshop (CVsports) paper",
+      "finding": "Ding, Fujii & Tamaki, CVPR 2026 Workshops, pp. 9909-9918. A request, phrased around research use."
+    }
+  ],
+
+  "findings": {
+    "1_authoritative_license_terms": {
+      "answer": "Non-commercial academic research only; redistribution prohibited.",
+      "status": "ESTABLISHED",
+      "evidence": ["E2", "E1"],
+      "detail": "The authoritative terms are on the official dataset page (E2), not in the repository. They were verified verbatim rather than carried over from an earlier internal summary. The wording 'provided solely for non-commercial academic research' is an exclusion of commercial use, not silence about it."
+    },
+    "2_readme_and_license_files": {
+      "answer": "No licence file exists anywhere - not in the package, not in the repository.",
+      "status": "ESTABLISHED",
+      "evidence": ["E3", "E4", "E1"],
+      "detail": "The only rights statement in the package README concerns the video. The annotation layer is not licensed at all. Absence of a licence is not a permissive default: with no grant, the default position under copyright is that no rights are granted."
+    },
+    "3_underlying_bwf_video_rights": {
+      "answer": "Owned by BWF TV. Neither BFMD nor this project holds any grant.",
+      "status": "ESTABLISHED",
+      "evidence": ["E2", "E1"],
+      "detail": "The BFMD authors explicitly disclaim ownership: 'The authors do not own the rights to the videos used in this dataset.' They therefore cannot grant video rights to a downstream user, whatever their own terms say."
+    },
+    "4_separate_rights_layers": {
+      "answer": "Yes - two distinct layers with different holders, and BOTH block production use.",
+      "status": "ESTABLISHED",
+      "evidence": ["E2", "E3", "E1"],
+      "layers": {
+        "annotation_layer": {
+          "author": "Ding, Fujii & Tamaki (and/or their institutions)",
+          "licence": "NONE DECLARED",
+          "effect": "no rights granted; use is unlicensed rather than permitted"
+        },
+        "video_layer": {
+          "owner": "BWF TV",
+          "licence": "NONE to this project",
+          "effect": "third-party copyright, no grant, redistribution expressly forbidden"
+        }
+      },
+      "detail": "A dataset is usable only where every layer permits. Here neither does, so the layers do not offset each other."
+    },
+    "5_commercial_ml_training_permitted": {
+      "answer": "NO.",
+      "status": "ESTABLISHED",
+      "evidence": ["E2"],
+      "detail": "'solely for non-commercial academic research' excludes commercial training by its own words. This is a clear prohibition, not an ambiguity, so it is not escalated as unclear."
+    },
+    "6_derived_31_frame_clips_permitted": {
+      "answer": "NO for production; and the clips are derivative works of BWF footage.",
+      "status": "ESTABLISHED",
+      "evidence": ["E2", "E1"],
+      "detail": "A 31-frame window cut from the broadcast is a reproduction of BWF content. The right to make it does not follow from holding the annotations, because the annotation authors hold no video rights to pass on (finding 3)."
+    },
+    "7_model_training_and_deployment_permitted": {
+      "answer": "NO for commercial/production deployment.",
+      "status": "ESTABLISHED for the commercial case; NEEDS_HUMAN_RIGHTS_REVIEW for whether non-commercial research training is itself permitted given the unlicensed annotation layer",
+      "evidence": ["E2", "E3"],
+      "detail": "Production deployment is commercial use and is excluded. Whether even research training is permitted is a separate question, because the annotation layer carries no licence at all - the dataset page grants research use, but the package it points to contains no licence instrument. That gap is for a human reviewer."
+    },
+    "8_redistribution_of_derived_samples_permitted": {
+      "answer": "NO. Expressly prohibited.",
+      "status": "ESTABLISHED",
+      "evidence": ["E2", "E1"],
+      "detail": "'must not be redistributed' (E2) and 'do not redistribute' (E1). This directly forecloses the Roboflow workflow in reports/roboflow_import_plan.md, which would upload BFMD-derived frames to a third-party service. That is redistribution."
+    },
+    "9_attribution_requirements": {
+      "answer": "Citation requested (CVPR 2026 Workshop paper); BWF TV named as video copyright holder.",
+      "status": "ESTABLISHED",
+      "evidence": ["E8", "E1"],
+      "detail": "The citation is a request rather than a licence condition, because there is no licence to impose conditions. Attribution alone does not cure the absence of a grant."
+    },
+    "10_restrictions_preventing_production_use": {
+      "answer": "Four, each independently sufficient.",
+      "status": "ESTABLISHED",
+      "restrictions": [
+        "'non-commercial' - excludes commercial training and deployment (E2)",
+        "'academic research' - scopes permitted use away from production (E2)",
+        "'must not be redistributed' - blocks derived-sample sharing and third-party annotation upload (E2, E1)",
+        "third-party BWF copyright with no grant - unaffected by anything BFMD does or says (E2, E1)"
+      ]
+    }
+  },
+
+  "additional_material_finding": {
+    "title": "The locally held video is a separate and larger rights exposure than the dataset licence",
+    "status": "NEEDS_HUMAN_RIGHTS_REVIEW",
+    "evidence": ["E5", "E6", "E7"],
+    "detail": "BFMD never distributed video. The 19 files here (14.94 GB) were obtained by downloading from the BWF TV YouTube channel with yt-dlp. That engages BWF's copyright in the broadcast and YouTube's Terms of Service, which restrict downloading. BFMD's research permission cannot authorise it, because BFMD is not a party to it. This exposure exists independently of whether the project ever trains a model, and a human reviewer should assess it on its own terms.",
+    "what_is_not_claimed": "No conclusion is drawn here about whether any exception, fair-use or text-and-data-mining provision applies in any jurisdiction. That is precisely what requires qualified review."
+  },
+
+  "prohibited_inferences_explicitly_avoided": [
+    "GitHub repository licensing alone - not relied on; the repository has NO licence (E3), and even a permissive one would not reach the video",
+    "annotation licensing alone - not relied on; the annotation layer is unlicensed (E3, E4)",
+    "dataset availability - a public Google Drive link and a working downloader are not a grant (E5)",
+    "Roboflow licensing - not relied on; no BFMD content derives from Roboflow",
+    "a paper saying the dataset is public - the CVPR paper is treated as a citation target only (E8), never as a permission"
+  ],
+
+  "what_would_change_this_determination": [
+    "a written licence or permission from BWF (or its rights agent) covering commercial ML training on the broadcast footage",
+    "a written licence from the BFMD authors covering the annotation layer for commercial use",
+    "both are required; either alone is insufficient, because the two layers have different holders"
+  ],
+
+  "actions_taken": {
+    "source_data_modified": false,
+    "annotations_modified": false,
+    "checkpoint_modified": false,
+    "taxonomy_modified": false,
+    "reviewer_registry_modified": false,
+    "video_deleted": false,
+    "video_deletion_note": "No video was deleted. Deleting evidence of an open rights question is not this assessment's call to make, and the files are referenced by 16,751 manifest rows."
+  }
+}

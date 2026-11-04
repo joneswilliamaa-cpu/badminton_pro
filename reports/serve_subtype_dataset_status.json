@@ -1,0 +1,50 @@
+{
+ "manifest_version": "serve_subtype_dataset_status/1",
+ "generated_at": "2026-09-22T06:54:42.744308+00:00",
+ "classes": {
+  "high_serve": {
+   "class": "high_serve",
+   "raw_candidates": 0,
+   "reviewed": 0,
+   "approved": 0,
+   "rejected": 0,
+   "uncertain": 0,
+   "media_available": 0,
+   "trainable": false,
+   "candidate_pool_note": "The 833 undifferentiated BFMD serves are a REVIEW pool, not high_serve candidates. None has been reviewed, so high_serve has 0 candidates of its own."
+  },
+  "low_serve": {
+   "class": "low_serve",
+   "raw_candidates": 0,
+   "reviewed": 0,
+   "approved": 0,
+   "rejected": 0,
+   "uncertain": 0,
+   "media_available": 0,
+   "trainable": false,
+   "candidate_pool_note": "Same review pool. 0 reviewed, so 0 candidates."
+  },
+  "flick_serve": {
+   "class": "flick_serve",
+   "raw_candidates": 85,
+   "reviewed": 0,
+   "approved": 0,
+   "rejected": 0,
+   "uncertain": 0,
+   "media_available": 85,
+   "trainable": false,
+   "existing_human_label": true,
+   "note": "85 events carry an existing human flick_serve label AND have media. They are still unapproved for production because no registered reviewer has confirmed them under this workflow."
+  }
+ },
+ "shared_review_pool": {
+  "undifferentiated_serve_events": 833,
+  "media_eligible": 833,
+  "reviewed": 0,
+  "note": "These are the only realistic source of high_serve and low_serve examples in this repository."
+ },
+ "CLASS_COVERAGE": "EVALUATION_LIMITED",
+ "coverage_reason": "high_serve and low_serve have 0 approved examples; flick_serve has 85 labelled but 0 approved",
+ "trainable_classes": 0,
+ "DATA_STATUS": "DATA_BLOCKED"
+}

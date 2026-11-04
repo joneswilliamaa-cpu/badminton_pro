@@ -36,6 +36,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from streamlit_app.services import match_format_service as MF            # noqa: E402
+from streamlit_app.services import stroke_report_diagnostics as SRD      # noqa: E402
 
 
 def _format(result: Optional[Dict[str, Any]]) -> Dict[str, Any]:
@@ -88,12 +89,17 @@ def _rally_rows(result):
 
 # ------------------------------------------------------------------ assembly
 def build(result: Optional[Dict[str, Any]], analysis: Optional[Dict[str, Any]] = None,
-          video_name: Optional[str] = None) -> Dict[str, Any]:
+          video_name: Optional[str] = None,
+          diagnostics: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """
     One report structure, shared by all three formats.
 
     Returns a payload with `available: False` and a reason rather than raising, so the
     Reports page can explain an empty state instead of crashing on one.
+
+    `diagnostics` is `stroke_report_diagnostics.diagnose(...)` when the caller has the frames:
+    it adds the court check and the per-contact hitter verdicts. Without it the stroke status
+    and the per-contact trace are still filled, from the result alone.
     """
     if not result or not (result.get("events") or _rally_rows(result)):
         return {
@@ -159,6 +165,7 @@ def build(result: Optional[Dict[str, Any]], analysis: Optional[Dict[str, Any]] =
 
     labels = list(model.get("stroke_labels") or model.get("labels")
                   or model.get("source_labels") or [])
+    stroke_status = SRD.model_status(result, diagnostics)
 
     return {
         "available": True,
@@ -178,7 +185,16 @@ def build(result: Optional[Dict[str, Any]], analysis: Optional[Dict[str, Any]] =
             "strokes_named": len(named),
             "strokes_unknown": len(unknown),
             "rallies": len(rallies),
+            "stroke_model_status": stroke_status["status"],
         },
+        # Never blank: PREDICTED, ABSTAINED, ATTRIBUTION_UNRESOLVED, INVALID_FEATURES,
+        # MODEL_UNAVAILABLE or NOT_INVOKED, with the counts and the reason in words.
+        "stroke_model_status": stroke_status,
+        # One record per contact: detection, hitter, features, classifier, outcome, score
+        # and model - so an "Unknown" stroke says which stage stopped it.
+        "events_trace": SRD.event_trace(result, diagnostics),
+        "pipeline_stages": (diagnostics or {}).get("stages"),
+        "court_check": (diagnostics or {}).get("court"),
         "players": players,
         # THE FORMAT HEADER. A file read on its own must say what a row is a total over,
         # because "player_01: 6 contacts" in a doubles export is two people's work and
@@ -219,11 +235,14 @@ def build(result: Optional[Dict[str, Any]], analysis: Optional[Dict[str, Any]] =
             } for r in rallies],
         },
         "analysis_metadata": {
-            "stroke_model": model.get("stroke_model_version")
-            or model.get("model_version"),
-            "contact_detector": model.get("contact_model_version")
-            or model.get("detector_version"),
+            # Read through SRD: the analysis nests the versions under `models.stroke_model`
+            # and `models.contact_model`, which the old top-level lookup never found, so
+            # both fields printed blank on every live report.
+            "stroke_model": SRD.stroke_model_version(model),
+            "contact_detector": SRD.contact_model_version(model),
             "classes_trained": len(labels) or None,
+            "stroke_model_status": stroke_status["status"],
+            "stroke_score_meaning": SRD.SCORE_MEANING,
             # Kept, because it changes how the numbers above should be read.
             "player_identity_note": (
                 "The pipeline resolves which SIDE of the court played each stroke. It "
@@ -240,18 +259,24 @@ def json_bytes(report: Dict[str, Any]) -> bytes:
                       default=str).encode("utf-8")
 
 
+# The two stroke-outcome columns are APPENDED, so every existing column keeps its position.
 CSV_COLUMNS = ("rally", "time", "frame", "player", "match_format",
-               "aggregation_level", "contact", "stroke", "confidence")
+               "aggregation_level", "contact", "stroke", "confidence",
+               "stroke_outcome", "stroke_outcome_reason")
 
 
-def csv_text(result: Optional[Dict[str, Any]]) -> str:
+def csv_text(result: Optional[Dict[str, Any]],
+             diagnostics: Optional[Dict[str, Any]] = None) -> str:
     """One row per event, in the columns a spreadsheet user expects."""
     buffer = io.StringIO()
     writer = csv.DictWriter(buffer, fieldnames=list(CSV_COLUMNS),
                             extrasaction="ignore")
     writer.writeheader()
     fmt = _format(result)
+    trace = {row["frame"]: row for row in SRD.event_trace(result, diagnostics)}
     for event in list((result or {}).get("events") or []):
+        row = trace.get(event.get("frame_id")) or {}
+        association = (row.get("hitter") or {}).get("stroke_layer_association")
         writer.writerow({
             "rally": event.get("rally_id"),
             "time": event.get("clock"),
@@ -264,6 +289,10 @@ def csv_text(result: Optional[Dict[str, Any]]) -> str:
             "contact": "yes" if event.get("contact") else "no",
             "stroke": event.get("stroke") or "Unknown",
             "confidence": event.get("stroke_confidence"),
+            "stroke_outcome": row.get("outcome"),
+            "stroke_outcome_reason": (
+                "%s:%s" % (row.get("reason"), association)
+                if association and association != "ASSOCIATED" else row.get("reason")),
         })
     return buffer.getvalue()
 
@@ -358,8 +387,32 @@ def pdf_bytes(report: Dict[str, Any]) -> Optional[bytes]:
         rows.append(["Unknown", strokes["unknown"]])
     story.append(table(rows, [60 * mm, 30 * mm]))
     if strokes["mean_confidence"] is not None:
-        story.append(Paragraph("Mean confidence of named strokes: %s"
-                               % strokes["mean_confidence"], body))
+        story.append(Paragraph("Mean score of named strokes: %s (an uncalibrated ranking "
+                               "score, not a probability)" % strokes["mean_confidence"], body))
+
+    status = report.get("stroke_model_status") or {}
+    if status:
+        story.append(Spacer(1, 4))
+        story.append(Paragraph("Stroke model status: <b>%s</b>" % status.get("status"), body))
+        rows = [["Outcome", "Contacts"]]
+        for name, count in (status.get("by_outcome") or {}).items():
+            if count:
+                rows.append([name, count])
+        story.append(table(rows, [60 * mm, 30 * mm]))
+        if status.get("explanation"):
+            story.append(Paragraph(status["explanation"], body))
+    stages = report.get("pipeline_stages") or []
+    if stages:
+        story.append(Paragraph("Where each contact stopped", h2))
+        rows = [["Stage", "In", "Out", "Note"]]
+        for stage in stages:
+            note = stage.get("note")
+            if isinstance(note, dict):
+                note = ", ".join("%s %s" % (k, v) for k, v in note.items())
+            rows.append([stage["stage"], str(stage.get("in") if stage.get("in") is not None
+                                             else "—"),
+                         str(stage.get("out")), Paragraph(str(note or ""), body)])
+        story.append(table(rows, [52 * mm, 18 * mm, 30 * mm, 70 * mm]))
 
     story.append(Paragraph("5. Rally analysis", h2))
     rallies = report["rallies"]
@@ -382,8 +435,10 @@ def pdf_bytes(report: Dict[str, Any]) -> Optional[bytes]:
     story.append(Paragraph("7. Analysis metadata", h2))
     meta = report["analysis_metadata"]
     story.append(table([
-        ["Stroke model", str(meta.get("stroke_model") or "—")[:60]],
-        ["Contact detector", str(meta.get("contact_detector") or "—")[:60]],
+        ["Stroke model", str(meta.get("stroke_model") or "not loaded")[:60]],
+        ["Stroke model status", str(meta.get("stroke_model_status") or "—")],
+        ["Stroke score", Paragraph(str(meta.get("stroke_score_meaning") or "—"), body)],
+        ["Contact detector", str(meta.get("contact_detector") or "not loaded")[:60]],
         ["Classes the model can emit", meta.get("classes_trained") or "—"],
     ], [55 * mm, 110 * mm]))
     story.append(Spacer(1, 4))

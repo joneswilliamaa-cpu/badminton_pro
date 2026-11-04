@@ -26,6 +26,7 @@ import numpy as np                                                       # noqa:
 import streamlit as st                                                   # noqa: E402
 
 from streamlit_app.services import high_serve_contact_annotation_service as SVC  # noqa: E402
+from streamlit_app.services import video_eligibility_service as VE          # noqa: E402
 
 PERC_DIRS = [os.path.join(ROOT, "outputs", "phase5c", "perception"),
              os.path.join(ROOT, "outputs", "phase5b", "perception")]
@@ -38,6 +39,7 @@ RULE = ("**Contact** = the frame in which the SERVER'S RACKET STRIKES THE SHUTTL
 
 @st.cache_data(show_spinner=False)
 def video_meta(path):
+    VE.require(path, "annotation")
     cap = cv2.VideoCapture(path)
     meta = {"fps": cap.get(cv2.CAP_PROP_FPS) or 30.0,
             "frames": int(cap.get(cv2.CAP_PROP_FRAME_COUNT))}
@@ -47,6 +49,7 @@ def video_meta(path):
 
 @st.cache_data(show_spinner=False, max_entries=512)
 def frame(path, f, width=None):
+    VE.require(path, "annotation")
     cap = cv2.VideoCapture(path)
     cap.set(cv2.CAP_PROP_POS_FRAMES, int(f))
     ok, img = cap.read()
@@ -131,6 +134,11 @@ def main():
     path = os.path.join(ROOT, c["video_path"])
     if not os.path.exists(path):
         st.error("Source video missing: %s" % c["video_path"])
+        return
+    answer = VE.check_path(path, "annotation")
+    if answer["state"] != VE.CLEARED:
+        st.error("This video is not cleared for annotation, so no frame is shown: %s"
+                 % ", ".join(answer.get("reasons") or [answer["state"]]))
         return
     meta = video_meta(path)
     lo, hi = c["interval"]

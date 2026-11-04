@@ -1,0 +1,413 @@
+{
+ "generated_at": "2026-09-14T05:42:44.385045+00:00",
+ "phase": 26,
+ "experiment_id": "TEMPORAL_RESOLUTION/1",
+ "EXPERIMENTAL_ONLY": true,
+ "PRODUCTION_MATCHING_CHANGED": false,
+ "TIE_BREAKS_APPLIED": 0,
+ "baseline": {
+  "bfmd_annotations": 11301,
+  "matched_correspondences": 4158,
+  "duplicate_contact_groups": 711,
+  "contradictory_groups": 662,
+  "same_label_groups": 49,
+  "involved_annotations": 1433,
+  "collision_rows_eligible": 0,
+  "complete_vectors_before_exclusion": 1139,
+  "review_eligible_rows": 759,
+  "production_window_frames": 15,
+  "sweep_loss_at_window_1": 1975
+ },
+ "baseline_verified": true,
+ "headline_finding": "All four strategies resolve ZERO of the 711 contested events. Each reaches a valid one-event/one-label dataset purely by EXCLUDING them, and none yields a single eligible row more than Strategy A. The temporal-resolution mismatch is NOT resolved by any of them.",
+ "selected_strategy": "A_STRICT_ONE_TO_ONE_REJECTION",
+ "selected_strategy_caveat": "Strategy A satisfies every technical gate, deterministically - but it does so by exclusion, not resolution. It discards 711 contested events carrying 1,433 annotations, and it is behaviourally identical to what Phase 23 already does. It formalises the status quo; it does not fix the detector.",
+ "gate_names": [
+  "every_retained_event_has_at_most_one_annotation",
+  "every_retained_row_has_one_label",
+  "no_contradictory_duplicate_remains",
+  "no_same_label_duplicate_remains",
+  "no_feature_vector_in_multiple_splits",
+  "all_provenance_complete",
+  "all_source_labels_remain_separate",
+  "no_label_dependent_selection_rule",
+  "results_are_deterministic",
+  "all_exclusions_are_auditable",
+  "does_not_alter_production_behaviour"
+ ],
+ "determinism": {
+  "A": true,
+  "C": true
+ },
+ "split_plan": {
+  "TRAIN": 4,
+  "VALIDATION": 4,
+  "TEST": 4
+ },
+ "rejected_strategies": {
+  "B_TEMPORAL_SEQUENCING": {
+   "verdict": "REJECTED - the boundary cannot be established from existing data",
+   "evidence": {
+    "contradictory_groups": 662,
+    "groups_with_a_FREE_neighbouring_project_event": 117,
+    "groups_with_NO_free_neighbouring_event": 545,
+    "project_event_duration_frames_min_median_max": [
+     1,
+     3,
+     14
+    ],
+    "bfmd_annotation_separation_frames_min_median_max": [
+     1,
+     14,
+     29
+    ]
+   },
+   "reason": "For 545 of 662 contradictory groups there is no free neighbouring project event for the second stroke to move to - the detector emitted no second event at all. Splitting the single event is not available either: its median duration is 3 frames while the two annotations are a median of 14 frames apart, so the event does not span both contacts. Inventing a boundary is forbidden, so the candidate is rejected."
+  },
+  "C_EXPLICIT_EVENT_OWNERSHIP": {
+   "verdict": "REJECTED - the rule is well formed but its input does not exist",
+   "evidence": {
+    "rule_declared_before_evaluation": "an event is owned by the annotation whose hitter matches the event's attributed player - label-independent, deterministic, no proximity preference",
+    "contradictory_groups_whose_annotations_differ_by_side": 661,
+    "contradictory_groups_whose_annotations_differ_by_player": 661,
+    "events_carrying_a_track_id": 120,
+    "events_carrying_a_player_identity": 0,
+    "player_alignment_mapping_state": "UNAVAILABLE"
+   },
+   "reason": "The colliding annotations are by opposing players in 661 of 662 groups, so the rule would discriminate if it could be applied. It cannot: project events carry a local track_id only (120 of 662) and no player identity at all, and bfmd_audit_service.player_alignment() reports mapping_state = UNAVAILABLE - no project-track to BFMD-player mapping has ever been built. The ceiling is 18% of contested events even if the mapping existed."
+  },
+  "D_HUMAN_ADJUDICATION": {
+   "verdict": "REJECTED FOR NOW - defined, and executable by nobody",
+   "evidence": {
+    "adjudication_records": 0,
+    "registered_badminton_domain_reviewers": 0,
+    "contested_events_needing_review": 711,
+    "of_those_holding_a_complete_19_vector": 112
+   },
+   "reason": "The workflow is defined below and breaks no invariant, but zero reviewers are registered and zero adjudication records exist. No row was marked approved and no reviewer was invented, so it resolves nothing today."
+  }
+ },
+ "human_adjudication_workflow": {
+  "evidence_packet": [
+   "video segment spanning the contested project event",
+   "project event frame, start/end frames and duration",
+   "the 2-3 BFMD annotation frames",
+   "rally context and stroke ordinals",
+   "signed and absolute frame deltas"
+  ],
+  "withheld_from_the_reviewer": [
+   "any model prediction",
+   "any proposed training label",
+   "which annotation the matcher would have chosen",
+   "any proximity ranking or default",
+   "the other reviewer's decision, until both are recorded"
+  ],
+  "why_withheld": "Showing a default converts adjudication into confirmation. A reviewer who is offered an answer tends to ratify it, and the record would then look like independent evidence while carrying none.",
+  "recorded_per_decision": [
+   "reviewer_role",
+   "evidence_packet_id",
+   "decision",
+   "confidence",
+   "disagreement",
+   "adjudication_result",
+   "unresolved_status",
+   "reviewer_id",
+   "qualification_basis",
+   "rationale",
+   "timestamp",
+   "protocol_version",
+   "taxonomy_version"
+  ],
+  "permitted_outcomes": [
+   "stroke is X",
+   "stroke is Y",
+   "neither",
+   "UNUSABLE (occluded, ambiguous, or genuinely two contacts)"
+  ],
+  "why_unusable_must_exist": "A protocol with no refusal option produces a forced answer. UNUSABLE is a first-class outcome, not a failure to decide.",
+  "disagreement_handling": "Governed by the inter-rater policy, which is NOT approved and declares no agreement statistic or threshold. That policy must be approved BEFORE adjudication begins, never after the disagreement rate is known.",
+  "current_state": {
+   "registered_reviewers": 0,
+   "adjudication_records": 0,
+   "status": "CANNOT_START"
+  }
+ },
+ "strategies": [
+  {
+   "strategy": "A_STRICT_ONE_TO_ONE_REJECTION",
+   "notes": "Reject every project event matched by more than one BFMD annotation.",
+   "retained_correspondences": 6035,
+   "retained_matched": 3353,
+   "retained_complete_19": 915,
+   "eligible_rows": 759,
+   "excluded_rows": 1433,
+   "unresolved_events": 0,
+   "collision_groups_remaining": 0,
+   "contradictory_groups_remaining": 0,
+   "same_label_groups_remaining": 0,
+   "duplicate_feature_vectors": 0,
+   "cross_split_duplicate_vectors": 0,
+   "provenance_incomplete": 0,
+   "class_distribution": {
+    "net_shot": 349,
+    "lift": 161,
+    "drop": 73,
+    "smash": 68,
+    "clear": 63,
+    "drive": 45
+   },
+   "source_label_distribution": {
+    "net_shot": 1366,
+    "lift": 651,
+    "block": 269,
+    "drop": 212,
+    "drive": 182,
+    "smash": 181,
+    "clear": 167,
+    "push": 153,
+    "serve": 115,
+    "press": 27,
+    "net_kill": 27,
+    "flick_serve": 3
+   },
+   "exact_within_distribution": {
+    "WITHIN_ALLOWED_WINDOW": 2980,
+    "EXACT_MATCH": 373
+   },
+   "coverage_loss_matched": 805,
+   "coverage_loss_eligible": 0,
+   "leakage_check_passed": true,
+   "gates": {
+    "every_retained_event_has_at_most_one_annotation": true,
+    "every_retained_row_has_one_label": true,
+    "no_contradictory_duplicate_remains": true,
+    "no_same_label_duplicate_remains": true,
+    "no_feature_vector_in_multiple_splits": true,
+    "all_provenance_complete": true,
+    "all_source_labels_remain_separate": true,
+    "no_label_dependent_selection_rule": true,
+    "results_are_deterministic": true,
+    "all_exclusions_are_auditable": true,
+    "does_not_alter_production_behaviour": true
+   },
+   "all_gates_pass": true,
+   "failing_gates": [],
+   "contested_events_total": 711,
+   "contested_events_resolved": 0,
+   "contested_events_excluded": 711,
+   "additional_eligible_rows_vs_strategy_A": 0,
+   "resolves_the_mismatch": false,
+   "satisfies_invariant_by": "EXCLUSION",
+   "adds_nothing_over_strategy_A": false,
+   "technically_viable": true,
+   "independently_useful": true
+  },
+  {
+   "strategy": "B_TEMPORAL_SEQUENCING",
+   "notes": "Re-associate a consecutive stroke with a neighbouring project event. Only possible where a FREE neighbouring event exists; the assignment itself is refused because no boundary rule can be derived from existing evidence.",
+   "retained_correspondences": 6035,
+   "retained_matched": 3353,
+   "retained_complete_19": 915,
+   "eligible_rows": 759,
+   "excluded_rows": 1433,
+   "unresolved_events": 123,
+   "collision_groups_remaining": 0,
+   "contradictory_groups_remaining": 0,
+   "same_label_groups_remaining": 0,
+   "duplicate_feature_vectors": 0,
+   "cross_split_duplicate_vectors": 0,
+   "provenance_incomplete": 0,
+   "class_distribution": {
+    "net_shot": 349,
+    "lift": 161,
+    "drop": 73,
+    "smash": 68,
+    "clear": 63,
+    "drive": 45
+   },
+   "source_label_distribution": {
+    "net_shot": 1366,
+    "lift": 651,
+    "block": 269,
+    "drop": 212,
+    "drive": 182,
+    "smash": 181,
+    "clear": 167,
+    "push": 153,
+    "serve": 115,
+    "press": 27,
+    "net_kill": 27,
+    "flick_serve": 3
+   },
+   "exact_within_distribution": {
+    "WITHIN_ALLOWED_WINDOW": 2980,
+    "EXACT_MATCH": 373
+   },
+   "coverage_loss_matched": 805,
+   "coverage_loss_eligible": 0,
+   "leakage_check_passed": true,
+   "gates": {
+    "every_retained_event_has_at_most_one_annotation": true,
+    "every_retained_row_has_one_label": true,
+    "no_contradictory_duplicate_remains": true,
+    "no_same_label_duplicate_remains": true,
+    "no_feature_vector_in_multiple_splits": true,
+    "all_provenance_complete": true,
+    "all_source_labels_remain_separate": true,
+    "no_label_dependent_selection_rule": true,
+    "results_are_deterministic": true,
+    "all_exclusions_are_auditable": true,
+    "does_not_alter_production_behaviour": true
+   },
+   "all_gates_pass": true,
+   "failing_gates": [],
+   "contested_events_total": 711,
+   "contested_events_resolved": 0,
+   "contested_events_excluded": 711,
+   "additional_eligible_rows_vs_strategy_A": 0,
+   "resolves_the_mismatch": false,
+   "satisfies_invariant_by": "EXCLUSION",
+   "adds_nothing_over_strategy_A": true,
+   "technically_viable": true,
+   "independently_useful": false
+  },
+  {
+   "strategy": "C_EXPLICIT_EVENT_OWNERSHIP",
+   "notes": "Own the event by its attributed player. Deterministic and label-independent, but requires a project-track to BFMD-player mapping that does not exist (player_alignment mapping_state = UNAVAILABLE).",
+   "retained_correspondences": 6035,
+   "retained_matched": 3353,
+   "retained_complete_19": 915,
+   "eligible_rows": 759,
+   "excluded_rows": 1433,
+   "unresolved_events": 126,
+   "collision_groups_remaining": 0,
+   "contradictory_groups_remaining": 0,
+   "same_label_groups_remaining": 0,
+   "duplicate_feature_vectors": 0,
+   "cross_split_duplicate_vectors": 0,
+   "provenance_incomplete": 0,
+   "class_distribution": {
+    "net_shot": 349,
+    "lift": 161,
+    "drop": 73,
+    "smash": 68,
+    "clear": 63,
+    "drive": 45
+   },
+   "source_label_distribution": {
+    "net_shot": 1366,
+    "lift": 651,
+    "block": 269,
+    "drop": 212,
+    "drive": 182,
+    "smash": 181,
+    "clear": 167,
+    "push": 153,
+    "serve": 115,
+    "press": 27,
+    "net_kill": 27,
+    "flick_serve": 3
+   },
+   "exact_within_distribution": {
+    "WITHIN_ALLOWED_WINDOW": 2980,
+    "EXACT_MATCH": 373
+   },
+   "coverage_loss_matched": 805,
+   "coverage_loss_eligible": 0,
+   "leakage_check_passed": true,
+   "gates": {
+    "every_retained_event_has_at_most_one_annotation": true,
+    "every_retained_row_has_one_label": true,
+    "no_contradictory_duplicate_remains": true,
+    "no_same_label_duplicate_remains": true,
+    "no_feature_vector_in_multiple_splits": true,
+    "all_provenance_complete": true,
+    "all_source_labels_remain_separate": true,
+    "no_label_dependent_selection_rule": true,
+    "results_are_deterministic": true,
+    "all_exclusions_are_auditable": true,
+    "does_not_alter_production_behaviour": true
+   },
+   "all_gates_pass": true,
+   "failing_gates": [],
+   "contested_events_total": 711,
+   "contested_events_resolved": 0,
+   "contested_events_excluded": 711,
+   "additional_eligible_rows_vs_strategy_A": 0,
+   "resolves_the_mismatch": false,
+   "satisfies_invariant_by": "EXCLUSION",
+   "adds_nothing_over_strategy_A": true,
+   "technically_viable": true,
+   "independently_useful": false
+  },
+  {
+   "strategy": "D_HUMAN_ADJUDICATION",
+   "notes": "Blind human adjudication of each contested event. Workflow defined; zero adjudication records exist because no badminton domain reviewer is registered.",
+   "retained_correspondences": 6035,
+   "retained_matched": 3353,
+   "retained_complete_19": 915,
+   "eligible_rows": 759,
+   "excluded_rows": 1433,
+   "unresolved_events": 0,
+   "collision_groups_remaining": 0,
+   "contradictory_groups_remaining": 0,
+   "same_label_groups_remaining": 0,
+   "duplicate_feature_vectors": 0,
+   "cross_split_duplicate_vectors": 0,
+   "provenance_incomplete": 0,
+   "class_distribution": {
+    "net_shot": 349,
+    "lift": 161,
+    "drop": 73,
+    "smash": 68,
+    "clear": 63,
+    "drive": 45
+   },
+   "source_label_distribution": {
+    "net_shot": 1366,
+    "lift": 651,
+    "block": 269,
+    "drop": 212,
+    "drive": 182,
+    "smash": 181,
+    "clear": 167,
+    "push": 153,
+    "serve": 115,
+    "press": 27,
+    "net_kill": 27,
+    "flick_serve": 3
+   },
+   "exact_within_distribution": {
+    "WITHIN_ALLOWED_WINDOW": 2980,
+    "EXACT_MATCH": 373
+   },
+   "coverage_loss_matched": 805,
+   "coverage_loss_eligible": 0,
+   "leakage_check_passed": true,
+   "gates": {
+    "every_retained_event_has_at_most_one_annotation": true,
+    "every_retained_row_has_one_label": true,
+    "no_contradictory_duplicate_remains": true,
+    "no_same_label_duplicate_remains": true,
+    "no_feature_vector_in_multiple_splits": true,
+    "all_provenance_complete": true,
+    "all_source_labels_remain_separate": true,
+    "no_label_dependent_selection_rule": true,
+    "results_are_deterministic": true,
+    "all_exclusions_are_auditable": true,
+    "does_not_alter_production_behaviour": true
+   },
+   "all_gates_pass": true,
+   "failing_gates": [],
+   "contested_events_total": 711,
+   "contested_events_resolved": 0,
+   "contested_events_excluded": 711,
+   "additional_eligible_rows_vs_strategy_A": 0,
+   "resolves_the_mismatch": false,
+   "satisfies_invariant_by": "EXCLUSION",
+   "adds_nothing_over_strategy_A": true,
+   "technically_viable": true,
+   "independently_useful": false
+  }
+ ]
+}

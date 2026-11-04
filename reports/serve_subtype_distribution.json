@@ -1,0 +1,154 @@
+{
+ "generated_at": "2026-09-22T16:48:29.081594+00:00",
+ "overall": {
+  "total_records": 918,
+  "labels": {
+   "high_serve": {
+    "count": 0,
+    "percentage": 0.0,
+    "matches_represented": 0,
+    "videos_represented": 0
+   },
+   "flick_serve": {
+    "count": 0,
+    "percentage": 0.0,
+    "matches_represented": 0,
+    "videos_represented": 0
+   },
+   "low_serve": {
+    "count": 0,
+    "percentage": 0.0,
+    "matches_represented": 0,
+    "videos_represented": 0
+   },
+   "uncertain": {
+    "count": 0,
+    "percentage": 0.0,
+    "matches_represented": 0,
+    "videos_represented": 0
+   },
+   "not_a_serve": {
+    "count": 0,
+    "percentage": 0.0,
+    "matches_represented": 0,
+    "videos_represented": 0
+   },
+   "pending": {
+    "count": 918,
+    "percentage": 100.0,
+    "matches_represented": 12,
+    "videos_represented": 12
+   }
+  },
+  "service_version": "serve_annotation_service/1"
+ },
+ "by_match": {
+  "matches": {
+   "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F": {
+    "high_serve": 0,
+    "flick_serve": 0,
+    "low_serve": 0,
+    "uncertain": 0,
+    "not_a_serve": 0,
+    "pending": 76
+   },
+   "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF": {
+    "high_serve": 0,
+    "flick_serve": 0,
+    "low_serve": 0,
+    "uncertain": 0,
+    "not_a_serve": 0,
+    "pending": 81
+   },
+   "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF": {
+    "high_serve": 0,
+    "flick_serve": 0,
+    "low_serve": 0,
+    "uncertain": 0,
+    "not_a_serve": 0,
+    "pending": 109
+   },
+   "PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF": {
+    "high_serve": 0,
+    "flick_serve": 0,
+    "low_serve": 0,
+    "uncertain": 0,
+    "not_a_serve": 0,
+    "pending": 64
+   },
+   "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F": {
+    "high_serve": 0,
+    "flick_serve": 0,
+    "low_serve": 0,
+    "uncertain": 0,
+    "not_a_serve": 0,
+    "pending": 52
+   },
+   "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF": {
+    "high_serve": 0,
+    "flick_serve": 0,
+    "low_serve": 0,
+    "uncertain": 0,
+    "not_a_serve": 0,
+    "pending": 82
+   },
+   "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF": {
+    "high_serve": 0,
+    "flick_serve": 0,
+    "low_serve": 0,
+    "uncertain": 0,
+    "not_a_serve": 0,
+    "pending": 65
+   },
+   "VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F": {
+    "high_serve": 0,
+    "flick_serve": 0,
+    "low_serve": 0,
+    "uncertain": 0,
+    "not_a_serve": 0,
+    "pending": 54
+   },
+   "VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF": {
+    "high_serve": 0,
+    "flick_serve": 0,
+    "low_serve": 0,
+    "uncertain": 0,
+    "not_a_serve": 0,
+    "pending": 66
+   },
+   "YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF": {
+    "high_serve": 0,
+    "flick_serve": 0,
+    "low_serve": 0,
+    "uncertain": 0,
+    "not_a_serve": 0,
+    "pending": 98
+   },
+   "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F": {
+    "high_serve": 0,
+    "flick_serve": 0,
+    "low_serve": 0,
+    "uncertain": 0,
+    "not_a_serve": 0,
+    "pending": 71
+   },
+   "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-6-SF": {
+    "high_serve": 0,
+    "flick_serve": 0,
+    "low_serve": 0,
+    "uncertain": 0,
+    "not_a_serve": 0,
+    "pending": 100
+   }
+  },
+  "match_count": 12
+ },
+ "agreement": {
+  "status": "NOT_ESTABLISHED",
+  "independent_review_percentage": null,
+  "reason": "fewer than two reviewers have recorded a decision, so agreement is undefined rather than unknown",
+  "doubly_reviewed": 0,
+  "distinct_reviewers": 0
+ },
+ "note": "train/validation/test distribution is deliberately absent: the production split is not rebuilt until approved labels exist"
+}

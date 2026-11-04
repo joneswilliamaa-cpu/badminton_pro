@@ -78,6 +78,8 @@ class PerceptionPipeline:
         self.watch = Stopwatch()
 
     def run(self, video, start=0.0, seconds=0.0, stride=1, on_frame=None):
+        from streamlit_app.services import video_eligibility_service as VE
+        VE.require(video)
         cap = cv2.VideoCapture(video)
         if not cap.isOpened():
             raise SystemExit(f"cannot open {video}")

@@ -1,0 +1,198 @@
+{
+ "generated_at": "2026-09-15T07:08:42.628064+00:00",
+ "pipeline_version": "stroke_governance/1",
+ "python": "3.13.14",
+ "input_hashes": {
+  "EXTERNAL_DATA_MANIFEST.jsonl": "19302405b38adb3111e0f77220a44008b52389928b635b962a5d8768ba94b5cb",
+  "TRAINING_CANDIDATES.jsonl": "37792955e8338e2da7ed796211f128d63eb3aca8d0cfcc690e3f174f291c0eff",
+  "TRAINING_DATASET_SPLIT.json": "1ac11772fe1d75177b56fe9ced0109df11ad46b22c54977598b7554b52c00439",
+  "PROPOSED_LABEL_MAPPING.json": "a933618bc726d6eefcaf532f402a94a325cc54505072097ccad296c7b4956126"
+ },
+ "deterministic": "This artifact is a pure function of its inputs; rerunning with the same inputs reproduces it apart from the timestamp.",
+ "external_rows": 23610,
+ "bucket_counts": {
+  "SERVE": 6081,
+  "RELATED": 15851,
+  "DEFENCE": 1678
+ },
+ "reconciliation": {
+  "observed": {
+   "SERVE": 6081,
+   "DEFENCE": 1678,
+   "NEEDS_REVIEW": 15851,
+   "TOTAL": 23610
+  },
+  "expected": {
+   "SERVE": 6081,
+   "DEFENCE": 1678,
+   "NEEDS_REVIEW": 15851,
+   "TOTAL": 23610
+  },
+  "reconciles": true,
+  "buckets_sum_to_total": true,
+  "defensive_labels": {
+   "observed": {
+    "防守回抽": 807,
+    "防守回挑": 871
+   },
+   "expected": {
+    "防守回挑": 871,
+    "防守回抽": 807
+   },
+   "reconciles": true
+  },
+  "duplicates": {
+   "observed": 0,
+   "expected": 2122
+  },
+  "player_overlap": {
+   "observed": 5,
+   "expected": 5
+  },
+  "external_rows_with_overlapping_players": {
+   "observed": 7814,
+   "expected": 7814
+  },
+  "note": "Expected values validate the CURRENT dataset. The source records are the source of truth; a mismatch is reported, never corrected."
+ },
+ "duplicates": {
+  "group_count": 23610,
+  "duplicate_stroke_count": 0,
+  "groups_spanning_datasets": 0,
+  "shared_match_folders": [],
+  "nothing_deleted": "Every occurrence is retained inside its group. A representative is chosen for training, not substituted for the evidence."
+ },
+ "duplicate_partition_validation": {
+  "checked_groups": 0,
+  "groups_spanning_partitions": [],
+  "violation_count": 0,
+  "passed": true,
+  "rule": "A duplicate group must occupy exactly one partition. Two copies of one stroke on opposite sides of a train/test boundary is leakage that no downstream metric can detect."
+ },
+ "player_overlap": {
+  "existing_players": 9,
+  "external_players": 43,
+  "combined_players": 47,
+  "overlapping_players": [
+   "andersantonsen",
+   "choutienchen",
+   "kunlavutvitidsarn",
+   "lishifeng",
+   "shiyuqi"
+  ],
+  "overlap_count": 5,
+  "why_separate_from_match_overlap": "Technique is stable across matches, so a player in both corpora is a leakage channel that match-level isolation does not close."
+ },
+ "players_spanning_current_split": {
+  "andersantonsen": [
+   "TEST",
+   "TRAIN"
+  ],
+  "choutienchen": [
+   "TEST",
+   "TRAIN",
+   "VALIDATION"
+  ],
+  "leechiahao": [
+   "TEST",
+   "TRAIN"
+  ],
+  "lishifeng": [
+   "TRAIN",
+   "VALIDATION"
+  ],
+  "shiyuqi": [
+   "TEST",
+   "TRAIN",
+   "VALIDATION"
+  ],
+  "wangzhengxing": [
+   "TEST",
+   "VALIDATION"
+  ]
+ },
+ "player_disjoint_existing": {
+  "components": 1,
+  "partitions_required": 3,
+  "possible": false,
+  "component_sizes": [
+   12
+  ],
+  "reason": "only 1 connected component(s): every match is joined to every other through a shared player, so any player-disjoint partition would contain all of them and leave the others empty"
+ },
+ "player_disjoint_combined": {
+  "components": 3,
+  "partitions_required": 3,
+  "possible": true,
+  "component_sizes": [
+   72,
+   33,
+   1
+  ],
+  "reason": "3 connected component(s) for 3 partitions"
+ },
+ "UNSEEN_PLAYER_GENERALIZATION": "NOT_MEASURABLE",
+ "feature_verification": {
+  "records": 23610,
+  "with_annotation": 23610,
+  "with_video_reference": 10761,
+  "with_video_present": 0,
+  "with_complete_feature_vector": 0,
+  "training_eligible": 0,
+  "missing_video_reference": 12849,
+  "incomplete_feature_vector": 23610,
+  "schema_size": 19,
+  "passed": false,
+  "fabricated_features": 0,
+  "placeholder_vectors": 0,
+  "note": "training_eligible counts rows with a COMPLETE vector and an APPROVED label. An annotation alone is never enough."
+ },
+ "gates": {
+  "gates": {
+   "registered_domain_reviewer_exists": false,
+   "serve_taxonomy_approved": false,
+   "defence_definition_approved": false,
+   "defensive_label_mappings_approved": false,
+   "related_labels_reviewed": false,
+   "missing_video_policy_verified": false,
+   "duplicate_handling_verified": true,
+   "player_overlap_reported": true,
+   "valid_split_approved": false,
+   "feature_vectors_verified": false
+  },
+  "passed": 2,
+  "failed_or_blocked": 8,
+  "total": 10,
+  "all_passed": false,
+  "blocked": [
+   "registered_domain_reviewer_exists",
+   "serve_taxonomy_approved",
+   "defence_definition_approved",
+   "defensive_label_mappings_approved",
+   "related_labels_reviewed",
+   "missing_video_policy_verified",
+   "valid_split_approved",
+   "feature_vectors_verified"
+  ],
+  "first_blocking_condition": "registered_domain_reviewer_exists",
+  "training_dataset_may_be_generated": false,
+  "rule": "A training dataset may be generated only if every gate is true. The pipeline exits non-zero while any is false."
+ },
+ "flags": {
+  "STROKE_CLASSIFIER_TRAINING_APPROVED": false,
+  "SERVE_DEFENCE_DATA_APPROVED": false,
+  "LEAKAGE_CHECKS_PASSED": false,
+  "TRAINING_ELIGIBLE_PERMITTED": false
+ },
+ "training_dataset_rows": 0,
+ "unresolved_blockers": [
+  "registered_domain_reviewer_exists",
+  "serve_taxonomy_approved",
+  "defence_definition_approved",
+  "defensive_label_mappings_approved",
+  "related_labels_reviewed",
+  "missing_video_policy_verified",
+  "valid_split_approved",
+  "feature_vectors_verified"
+ ]
+}

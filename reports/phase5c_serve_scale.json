@@ -1,0 +1,2030 @@
+{
+ "generated_by": "scripts/phase5c_serve_scale.py qc",
+ "generated_at": "2026-09-29T08:11:06.041015+00:00",
+ "training_performed": false,
+ "splits_written": false,
+ "padding_used": false,
+ "status": {
+  "LOW_SERVE_CANDIDATES": 1120,
+  "LOW_SERVE_VALID": 313,
+  "LOW_SERVE_REJECTED": 807,
+  "HIGH_SERVE_CANDIDATES": 249,
+  "HIGH_SERVE_ANNOTATED": 0,
+  "HIGH_SERVE_CONTACT_CONFIRMED": 0,
+  "HIGH_SERVE_VALID": 0,
+  "HIGH_SERVE_CONTACT_UNCERTAIN": 0,
+  "HIGH_SERVE_REJECTED_BY_REVIEWER": 0,
+  "HIGH_SERVE_PENDING_HUMAN_ANNOTATION": 249,
+  "FLICK_SERVE_EXISTING": 58,
+  "CAMERA_CUT_REJECTED": 46,
+  "INSUFFICIENT_PRECONTACT": 0,
+  "INSUFFICIENT_POSTCONTACT": 0,
+  "MISSING_SHUTTLE": 6,
+  "MISSING_PLAYER": 5,
+  "MISSING_COURT": 0,
+  "UPSIDE_DOWN_COURT": 0,
+  "COURT_GEOMETRY_INVALID": 0,
+  "PLAYER_SELECTION_UNCERTAIN": 8,
+  "CONTACT_UNCERTAIN": 742,
+  "INVALID_WINDOW": 0,
+  "FEATURE_FAILURE": 0,
+  "DUPLICATE_EVENTS": 0,
+  "FINAL_HIGH_SERVE_FEATURE_READY": 3,
+  "FINAL_LOW_SERVE_FEATURE_READY": 313,
+  "FINAL_FLICK_SERVE_FEATURE_READY": 58,
+  "FEATURE_SHAPE": "[31,104]",
+  "TRAINING": "NOT_PERFORMED",
+  "SUCCESS_CRITERIA": {
+   "all_1120_low_processed": true,
+   "low_fully_reported": true,
+   "high_workflow_exists": true,
+   "all_249_high_reviewable": true,
+   "human_contact_frames_stored": false,
+   "no_detector_prediction_as_ground_truth": true,
+   "accepted_high_31x104": true,
+   "accepted_low_31x104": true,
+   "camera_cuts_rejected": true,
+   "contact_local_court": true,
+   "upside_down_courts_rejected": true,
+   "ambiguous_players_rejected": true,
+   "no_padding": true,
+   "duplicate_events_prevented": true,
+   "provenance_preserved": true,
+   "no_training": true,
+   "no_final_manifests": true
+  },
+  "FINAL_STATUS": "SERVE_SCALE_BLOCKED"
+ },
+ "blocked_on": [
+  "human_contact_frames_stored"
+ ],
+ "final_counts_explained": {
+  "high": "3 from Phase 5B (cross-annotated, ShuttleSet video) + 0 accepted in 5C from human contacts",
+  "low": "313 accepted from the 1,120 ShuttleSet candidates; this INCLUDES the 9 Phase 5B seed Low Serves, which are the same events and are counted once",
+  "flick": "the 58 feature-ready BFMD flick windows; the 5B perception-built flick controls are those same BFMD events and are not added"
+ },
+ "low": {
+  "candidates": 1120,
+  "accepted": 313,
+  "rejected": 807,
+  "pending": 0,
+  "acceptance_rate": 0.2795,
+  "rejection_reasons": {
+   "CONTACT_UNCERTAIN": 742,
+   "CAMERA_CUT": 46,
+   "PLAYER_SELECTION_UNCERTAIN": 8,
+   "MISSING_PLAYER": 5,
+   "MISSING_SHUTTLE": 6
+  },
+  "contact_status": {
+   "VALIDATED_BY_EVIDENCE": 373,
+   "UNCORROBORATED": 742,
+   "null": 5
+  },
+  "accepted_videos": 30,
+  "accepted_matches": 30,
+  "accepted_players": 26,
+  "candidate_videos": 33,
+  "candidate_matches": 33,
+  "association_at_annotated_frame_among_contact_uncertain": {
+   "AMBIGUOUS_SAME_SIDE": 151,
+   "ASSOCIATED": 573,
+   "NO_CANDIDATE_ON_SIDE": 9,
+   "NO_POSE": 9
+  },
+  "accepted_per_match": {
+   "An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals": 11,
+   "An_Se_Young_Ratchanok_Intanon_YONEX_Thailand_Open_2021_QuarterFinals": 5,
+   "Anders_ANTONSEN_Jonatan_CHRISTIE Indonesia_Masters_2020_QuarterFinals": 36,
+   "Anders_Antonsen_Sameer_Verma_TOYOTA_THAILAND_OPEN_2021_QuarterFinals": 9,
+   "Anders_Antonsen_Viktor_Axelsen_HSBC_BWF_WORLD_TOUR_FINALS_2020_Finals": 5,
+   "Anthony_Sinisuka_GINTING_Anders_ANTONSEN_Indonesia_Masters_2020_Final": 12,
+   "Anthony_Sinisuka_GINTING_Viktor_AXELSEN _Indonesia_Masters_2020_SemiFinals": 2,
+   "Anthony_Sinisuka_Ginting_Lee_Zii_Jia_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals": 22,
+   "Anthony_Sinisuka_Ginting_Rasmus_Gemke_YONEX_Thailand_Open_2021_QuarterFinals": 11,
+   "CHEN_Long_CHOU_Tien_Chen_World_Tour_Finals_Group_Stage": 1,
+   "CHOU_Tien_Chen_Jonatan_CHRISTIE_Indonesia_Open_2019_Quarter-finals": 2,
+   "Carolina_Marin_An_Se_Young_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals": 3,
+   "Carolina_Marin_An_Se_Young_TOYOTA_THAILAND_OPEN_2021_SemiFinals": 6,
+   "Carolina_Marin_Neslihan_Yigit_TOYOTA_THAILAND_OPEN_2021_QuarterFinals": 23,
+   "Carolina_Marin_Pornpawee_Chochuwong_HSBC_BWF_WORLD_TOUR_FINALS_2020_SemiFinals": 10,
+   "Carolina_Marin_Supanida_Katethong_YONEX_Thailand_Open_2021_QuarterFinals": 17,
+   "Evgeniya_Kosetskaya_Michelle_Li_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals": 7,
+   "Hans-Kristian_Solberg_Vittinghus_Anders_Antonsen_TOYOTA_THAILAND_OPEN_2021_SemiFinals": 6,
+   "Kento_MOMOTA_CHOU_Tien_Chen_Denmark_Open_2018_Finals": 7,
+   "Kento_MOMOTA_CHOU_Tien_Chen_Fuzhou_Open_2019_Finals": 4,
+   "Mia_Blichfeldt_Busanan_Ongbamrungphan_YONEX_Thailand_Open_2021_QuarterFinals": 7,
+   "NG_Ka_Long_Angus_Jonatan_CHRISTIE_Malaysia_Masters_2020_QuarterFinals": 1,
+   "Ng_Ka_Long_Angus_Kidambi_Srikanth_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals": 29,
+   "Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals": 10,
+   "Pusarla_V._Sindhu_Pornpawee_Chochuwong_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals": 2,
+   "Viktor_AXELSEN_NG_Ka_Long_Angus_Malaysia_Masters_2020_SemiFinals": 13,
+   "Viktor_Axelsen_Hans-Kristian_Solberg_VIittinghus_TOYOTA_THAILAND_OPEN_2021_Finals": 13,
+   "Viktor_Axelsen_Jonatan_Christie_YONEX_Thailand_Open_2021_QuarterFinals": 12,
+   "Viktor_Axelsen_Liew_Daren_TOYOTA_THAILAND_OPEN_2021_QuarterFinals": 16,
+   "Viktor_Axelsen_Ng_Ka_Long_Angus_YONEX_Thailand_Open_2021_Finals": 11
+  },
+  "feature_shapes": [
+   "[31, 104]"
+  ]
+ },
+ "high": {
+  "candidates": 249,
+  "accepted": 0,
+  "rejected": 0,
+  "pending": 249,
+  "acceptance_rate": 0.0,
+  "rejection_reasons": {},
+  "contact_status": {
+   "PENDING_HUMAN_ANNOTATION": 249
+  },
+  "accepted_videos": 0,
+  "accepted_matches": 0,
+  "accepted_players": 0,
+  "candidate_videos": 38,
+  "candidate_matches": 38,
+  "association_at_annotated_frame_among_contact_uncertain": {},
+  "accepted_per_match": {},
+  "feature_shapes": []
+ },
+ "high_reviewability": [
+  {
+   "event_id": "fb20k_0001_98711",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0003_10881",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0003_45713",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0003_58415",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0003_91059",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0003_125109",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0005_11757",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0005_14675",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0005_18404",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0005_21113",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0005_22734",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0005_24012",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0005_28334",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0005_31273",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0005_33329",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0005_37737",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0005_49440",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0005_50398",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0005_53038",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0005_65388",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0005_71414",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0005_75656",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0005_84037",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0012_10542",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0012_15081",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0012_15901",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0012_20805",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0012_26415",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0012_32817",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0012_33849",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0012_37109",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0012_57945",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0012_67641",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0012_83852",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0017_4051",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0017_14665",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0017_16322",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0017_22075",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0022_2818",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0022_19090",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0022_25036",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0025_760",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0025_1211",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0025_2565",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0025_3185",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0025_4838",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0025_6483",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0025_7688",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0025_10501",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0025_11551",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0025_12235",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0025_14500",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0025_16466",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0025_17111",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0025_17617",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0025_18427",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0025_19469",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0025_19878",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0025_20347",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0025_20785",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0025_24359",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0025_25637",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0025_27159",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0025_27746",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0025_28520",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0025_28967",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0025_33605",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0025_35603",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0025_37188",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0025_37919",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0025_40648",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0025_42201",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0028_28501",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0033_10410",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0033_11653",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0033_14101",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0033_15290",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0033_16263",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0033_16939",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0033_19334",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0033_27141",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0033_28560",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0033_33959",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0033_37642",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0033_40900",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0033_42368",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0034_36031",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0034_38097",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0034_53793",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0034_65293",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0034_96901",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0036_16951",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0036_20689",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0038_14097",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0038_15924",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0038_19590",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0038_56836",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0039_27393",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0042_65102",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0042_83185",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0042_83900",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0042_84564",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0042_87465",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0042_89043",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0042_89737",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0042_100080",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0042_112719",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0043_88711",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0049_14497",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0049_17006",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0049_22659",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0049_25481",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0049_28527",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0049_29601",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0049_35329",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0049_46917",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0049_49809",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0049_70037",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0050_13265",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0050_17643",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0050_23873",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0050_32235",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0050_34926",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0050_51258",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0050_59568",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0050_60382",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0050_61274",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0050_64765",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0050_78776",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0050_79566",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0050_80425",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0050_85500",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0050_88210",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0052_69943",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0053_98486",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0054_29402",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0055_16722",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0055_34021",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0057_8701",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0057_10712",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0057_11467",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0057_12736",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0057_13487",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0057_16283",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0057_17248",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0057_17738",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0057_19149",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0057_21598",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0057_22643",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0057_35445",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0057_35932",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0057_40221",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0057_43341",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0057_46074",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0057_48326",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0059_10484",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0059_11212",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0059_11819",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0059_14261",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0062_14361",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0062_16257",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0062_18557",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0062_24636",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0062_49605",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0062_51804",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0062_54650",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0062_64726",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0062_69678",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0062_72064",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0062_73039",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0063_28793",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0063_44806",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0063_50629",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0063_73272",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0064_70996",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0065_30618",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0068_11263",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0068_13520",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0068_14829",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0068_15545",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0068_16061",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0068_19409",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0068_23406",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0068_32124",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0068_34713",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0068_44360",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0068_52106",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0068_54054",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0068_58597",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0068_59931",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0068_60894",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0068_63690",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0068_65466",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0069_9593",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0069_10425",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0069_10901",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0069_11572",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0069_12071",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0069_14179",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0069_15216",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0069_15985",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0069_16626",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0069_18116",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0069_21809",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0069_24759",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0069_29130",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0069_29808",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0069_36940",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0069_37487",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0069_38697",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0069_40393",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0069_40957",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0069_53106",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0069_54236",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0069_54916",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0069_57098",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0069_57931",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0069_59385",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0069_60796",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0069_61463",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0069_63001",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0069_63937",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0069_65532",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0069_66814",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0069_71337",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0069_72754",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0069_73566",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fb20k_0069_78862",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fbzen_4337ff94_19940",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fbzen_e5792d24_10053",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fbzen_e5792d24_41975",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fbzen_e5792d24_48726",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fbzen_67500bdc_43583",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fbzen_67500bdc_75407",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fbzen_67500bdc_98730",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fbzen_12d23666_49174",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fbzen_12d23666_65537",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fbzen_12d23666_67654",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fbzen_b309e318_11581",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fbzen_b309e318_87068",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fbzen_114106c4_24821",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fbzen_47b47c83_1048",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fbzen_47b47c83_3647",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fbzen_50f30b68_14924",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fbzen_50f30b68_48294",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fbzen_50f30b68_59744",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fbzen_50f30b68_69674",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fbzen_003dd87b_42309",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  },
+  {
+   "event_id": "fbzen_003dd87b_67705",
+   "video_present": true,
+   "sha_verified": true,
+   "interval_decodes": true,
+   "reviewable": true
+  }
+ ],
+ "high_annotation_store": "data/annotations/high_serve_contact/annotations.jsonl",
+ "regression_examples": 13,
+ "video_identity": {
+  "videos": 73,
+  "same_broadcast_pairs": [
+   {
+    "finebadminton": "badminton_dataset/raw/finebadminton/videos/0011.mp4",
+    "shuttleset": "data/raw/broadcast/ShuttleSet/yt_boQC4J4E1ZQ/source.mp4",
+    "match": "Kento_MOMOTA_Viktor_AXELSEN_Malaysia_Masters_2020_Finals"
+   },
+   {
+    "finebadminton": "badminton_dataset/raw/finebadminton/videos/0033.mp4",
+    "shuttleset": "data/raw/broadcast/ShuttleSet/yt_TXT-qlniM90/source.mp4",
+    "match": "An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals"
+   },
+   {
+    "finebadminton": "badminton_dataset/raw/finebadminton/videos/0034.mp4",
+    "shuttleset": "data/raw/broadcast/ShuttleSet/yt_YP8YlZkrQq8/source.mp4",
+    "match": "Anders_Antonsen_Sameer_Verma_TOYOTA_THAILAND_OPEN_2021_QuarterFinals"
+   },
+   {
+    "finebadminton": "badminton_dataset/raw/finebadminton/videos/0035.mp4",
+    "shuttleset": "data/raw/broadcast/ShuttleSet/yt_SYyvDrUgClc/source.mp4",
+    "match": "Kento_MOMOTA_CHOU_Tien_Chen_Denmark_Open_2018_Finals"
+   },
+   {
+    "finebadminton": "badminton_dataset/raw/finebadminton/videos/0036.mp4",
+    "shuttleset": "data/raw/broadcast/ShuttleSet/yt_y6QbtrTV-K0/source.mp4",
+    "match": "CHEN_Long_CHOU_Tien_Chen_Denmark_Open_2019_QuarterFinal"
+   },
+   {
+    "finebadminton": "badminton_dataset/raw/finebadminton/videos/0037.mp4",
+    "shuttleset": "data/raw/broadcast/ShuttleSet/yt_yr2JQTdzNjY/source.mp4",
+    "match": "Ng_Ka_Long_Angus_Kidambi_Srikanth_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals"
+   },
+   {
+    "finebadminton": "badminton_dataset/raw/finebadminton/videos/0038.mp4",
+    "shuttleset": "data/raw/broadcast/ShuttleSet/yt_8u_UHCnYSkk/source.mp4",
+    "match": "Mia_Blichfeldt_Busanan_Ongbamrungphan_YONEX_Thailand_Open_2021_QuarterFinals"
+   },
+   {
+    "finebadminton": "badminton_dataset/raw/finebadminton/videos/0039.mp4",
+    "shuttleset": "data/raw/broadcast/ShuttleSet/yt_FZPrpoGdyHI/source.mp4",
+    "match": "Carolina_Marin_Supanida_Katethong_YONEX_Thailand_Open_2021_QuarterFinals"
+   },
+   {
+    "finebadminton": "badminton_dataset/raw/finebadminton/videos/0040.mp4",
+    "shuttleset": "data/raw/broadcast/ShuttleSet/yt_O669aZhH0LI/source.mp4",
+    "match": "Kento_MOMOTA_CHOU_Tien_Chen_Fuzhou_Open_2019_Finals"
+   }
+  ],
+  "identical_sha_groups": [],
+  "identical_geometry_groups": [
+   [
+    "badminton_dataset/raw/finebadminton/videos/0001.mp4",
+    "badminton_dataset/raw/finebadminton/videos/0055.mp4"
+   ],
+   [
+    "badminton_dataset/raw/finebadminton/videos/0005.mp4",
+    "badminton_dataset/raw/finebadminton/videos/0062.mp4"
+   ],
+   [
+    "badminton_dataset/raw/finebadminton/videos/0033.mp4",
+    "data/raw/broadcast/ShuttleSet/yt_TXT-qlniM90/source.mp4"
+   ],
+   [
+    "badminton_dataset/raw/finebadminton/videos/0034.mp4",
+    "data/raw/broadcast/ShuttleSet/yt_YP8YlZkrQq8/source.mp4"
+   ],
+   [
+    "badminton_dataset/raw/finebadminton/videos/0036.mp4",
+    "data/raw/broadcast/ShuttleSet/yt_y6QbtrTV-K0/source.mp4"
+   ],
+   [
+    "badminton_dataset/raw/finebadminton/videos/0038.mp4",
+    "data/raw/broadcast/ShuttleSet/yt_8u_UHCnYSkk/source.mp4"
+   ],
+   [
+    "badminton_dataset/raw/finebadminton/videos/0039.mp4",
+    "data/raw/broadcast/ShuttleSet/yt_FZPrpoGdyHI/source.mp4"
+   ],
+   [
+    "badminton_dataset/raw/finebadminton/videos/0052.mp4",
+    "data/raw/broadcast/ShuttleSet/yt_D27aAZvuRTw/source.mp4"
+   ]
+  ],
+  "geometry_checks": {
+   "badminton_dataset/raw/finebadminton/videos/0001.mp4|badminton_dataset/raw/finebadminton/videos/0055.mp4": {
+    "verdict": "DIFFERENT_VIDEO_SAME_GEOMETRY",
+    "frame_hash_distances": [
+     17,
+     10,
+     12,
+     19,
+     4
+    ]
+   },
+   "badminton_dataset/raw/finebadminton/videos/0005.mp4|badminton_dataset/raw/finebadminton/videos/0062.mp4": {
+    "verdict": "DIFFERENT_VIDEO_SAME_GEOMETRY",
+    "frame_hash_distances": [
+     10,
+     25,
+     13,
+     10,
+     11
+    ]
+   },
+   "badminton_dataset/raw/finebadminton/videos/0033.mp4|data/raw/broadcast/ShuttleSet/yt_TXT-qlniM90/source.mp4": {
+    "verdict": "KNOWN_SAME_BROADCAST"
+   },
+   "badminton_dataset/raw/finebadminton/videos/0034.mp4|data/raw/broadcast/ShuttleSet/yt_YP8YlZkrQq8/source.mp4": {
+    "verdict": "KNOWN_SAME_BROADCAST"
+   },
+   "badminton_dataset/raw/finebadminton/videos/0036.mp4|data/raw/broadcast/ShuttleSet/yt_y6QbtrTV-K0/source.mp4": {
+    "verdict": "KNOWN_SAME_BROADCAST"
+   },
+   "badminton_dataset/raw/finebadminton/videos/0038.mp4|data/raw/broadcast/ShuttleSet/yt_8u_UHCnYSkk/source.mp4": {
+    "verdict": "KNOWN_SAME_BROADCAST"
+   },
+   "badminton_dataset/raw/finebadminton/videos/0039.mp4|data/raw/broadcast/ShuttleSet/yt_FZPrpoGdyHI/source.mp4": {
+    "verdict": "KNOWN_SAME_BROADCAST"
+   },
+   "badminton_dataset/raw/finebadminton/videos/0052.mp4|data/raw/broadcast/ShuttleSet/yt_D27aAZvuRTw/source.mp4": {
+    "verdict": "DIFFERENT_VIDEO_SAME_GEOMETRY",
+    "frame_hash_distances": [
+     14,
+     30,
+     29,
+     19,
+     36
+    ]
+   }
+  },
+  "new_duplicates": []
+ }
+}

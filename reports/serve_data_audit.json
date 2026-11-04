@@ -1,0 +1,258 @@
+{
+ "audit_version": "serve_data_audit/1",
+ "generated_at": "2026-09-16T17:19:02.377219+00:00",
+ "evidence_paths": {
+  "raw_corpus": "data/shuttleset22/set/<match>/set<N>.csv",
+  "match_metadata": "data/shuttleset22/match.csv",
+  "label_policy": "reports/label_review/shuttleset22_label_decisions.json",
+  "adapter": "src/features/shuttleset22_adapter.py",
+  "loader": "src/data/shuttleset22_loader.py"
+ },
+ "serve_labels": {
+  "short": {
+   "label": "發短球",
+   "codepoints": [
+    "0x767c",
+    "0x77ed",
+    "0x7403"
+   ],
+   "raw_rows": 3054
+  },
+  "long": {
+   "label": "發長球",
+   "codepoints": [
+    "0x767c",
+    "0x9577",
+    "0x7403"
+   ],
+   "raw_rows": 1029
+  },
+  "labels_containing_the_serve_character": [
+   "發短球",
+   "發長球"
+  ],
+  "encoding_consistent": true,
+  "mapped_correctly": "both labels pass through the policy unchanged; neither is under review and neither is merged or renamed"
+ },
+ "counts": {
+  "total_serve_rows": 4083,
+  "short_serve_rows": 3054,
+  "long_serve_rows": 1029,
+  "kept_after_label_policy": 4083,
+  "valid_serve_rows_with_a_contact_point": 0,
+  "missing_coordinate_serve_rows": 4083,
+  "invalid_coordinate_serve_rows": 0,
+  "invalid_note": "no serve carries a hit coordinate at all, so none can be present-but-invalid",
+  "recoverable_rows": 0,
+  "unrecoverable_rows": 4083
+ },
+ "column_presence": {
+  "hit_x": {
+   "serves_filled": 0,
+   "serves_total": 4083,
+   "others_filled": 46542,
+   "others_total": 47195,
+   "absent_for_every_serve": true
+  },
+  "hit_y": {
+   "serves_filled": 0,
+   "serves_total": 4083,
+   "others_filled": 46542,
+   "others_total": 47195,
+   "absent_for_every_serve": true
+  },
+  "hit_area": {
+   "serves_filled": 0,
+   "serves_total": 4083,
+   "others_filled": 46546,
+   "others_total": 47195,
+   "absent_for_every_serve": true
+  },
+  "hit_height": {
+   "serves_filled": 4083,
+   "serves_total": 4083,
+   "others_filled": 47195,
+   "others_total": 47195,
+   "absent_for_every_serve": false
+  },
+  "landing_x": {
+   "serves_filled": 4081,
+   "serves_total": 4083,
+   "others_filled": 47193,
+   "others_total": 47195,
+   "absent_for_every_serve": false
+  },
+  "landing_y": {
+   "serves_filled": 4081,
+   "serves_total": 4083,
+   "others_filled": 47193,
+   "others_total": 47195,
+   "absent_for_every_serve": false
+  },
+  "landing_area": {
+   "serves_filled": 4081,
+   "serves_total": 4083,
+   "others_filled": 47194,
+   "others_total": 47195,
+   "absent_for_every_serve": false
+  },
+  "landing_height": {
+   "serves_filled": 4035,
+   "serves_total": 4083,
+   "others_filled": 47184,
+   "others_total": 47195,
+   "absent_for_every_serve": false
+  },
+  "player_location_x": {
+   "serves_filled": 4080,
+   "serves_total": 4083,
+   "others_filled": 47195,
+   "others_total": 47195,
+   "absent_for_every_serve": false
+  },
+  "player_location_y": {
+   "serves_filled": 4080,
+   "serves_total": 4083,
+   "others_filled": 47195,
+   "others_total": 47195,
+   "absent_for_every_serve": false
+  },
+  "player_location_area": {
+   "serves_filled": 4080,
+   "serves_total": 4083,
+   "others_filled": 47195,
+   "others_total": 47195,
+   "absent_for_every_serve": false
+  },
+  "opponent_location_x": {
+   "serves_filled": 4080,
+   "serves_total": 4083,
+   "others_filled": 47194,
+   "others_total": 47195,
+   "absent_for_every_serve": false
+  },
+  "opponent_location_y": {
+   "serves_filled": 4080,
+   "serves_total": 4083,
+   "others_filled": 47194,
+   "others_total": 47195,
+   "absent_for_every_serve": false
+  },
+  "server": {
+   "serves_filled": 4083,
+   "serves_total": 4083,
+   "others_filled": 47195,
+   "others_total": 47195,
+   "absent_for_every_serve": false
+  },
+  "frame_num": {
+   "serves_filled": 4083,
+   "serves_total": 4083,
+   "others_filled": 47195,
+   "others_total": 47195,
+   "absent_for_every_serve": false
+  },
+  "time": {
+   "serves_filled": 4083,
+   "serves_total": 4083,
+   "others_filled": 47195,
+   "others_total": 47195,
+   "absent_for_every_serve": false
+  },
+  "ball_round": {
+   "serves_filled": 4083,
+   "serves_total": 4083,
+   "others_filled": 47195,
+   "others_total": 47195,
+   "absent_for_every_serve": false
+  },
+  "aroundhead": {
+   "serves_filled": 0,
+   "serves_total": 4083,
+   "others_filled": 4568,
+   "others_total": 47195,
+   "absent_for_every_serve": true
+  },
+  "backhand": {
+   "serves_filled": 2954,
+   "serves_total": 4083,
+   "others_filled": 16050,
+   "others_total": 47195,
+   "absent_for_every_serve": false
+  }
+ },
+ "contact_point_fields_absent_for_every_serve": [
+  "hit_x",
+  "hit_y",
+  "hit_area"
+ ],
+ "context_fields_present_for_serves": {
+  "landing_x": 4081,
+  "landing_y": 4081,
+  "landing_area": 4081,
+  "landing_height": 4035,
+  "player_location_x": 4080,
+  "player_location_y": 4080,
+  "player_location_area": 4080,
+  "opponent_location_x": 4080,
+  "opponent_location_y": 4080,
+  "server": 4083,
+  "frame_num": 4083,
+  "time": 4083,
+  "ball_round": 4083,
+  "backhand": 2954
+ },
+ "adapter_diagnosis": {
+  "synthetic_rally_opening_stroke_with_a_coordinate_builds": true,
+  "real_serve_rejection_reasons": [
+   "MISSING_HIT_COORDINATE"
+  ],
+  "adapter_discards_serves_for_being_serves": false,
+  "conclusion": "The adapter builds a rally-opening stroke without a predecessor when a hit coordinate exists. Real serves are rejected for the one reason the data gives: no hit coordinate."
+ },
+ "landing_is_not_the_servers_contact_point": {
+  "serve_landing_equals_next_strokes_hit": 4031,
+  "pairs_checked": 4031,
+  "share": 1.0,
+  "meaning": "A serve's landing coordinate is where the RECEIVER strikes it. Using it as the server's contact point would label the wrong end of the flight."
+ },
+ "rally_coverage": {
+  "rallies_opening_with_a_serve": 4083,
+  "total_rallies": 4848,
+  "note": "rallies whose first annotated stroke is not a serve are counted here and not repaired"
+ },
+ "case": "C",
+ "verdict": "DATASET_LIMITATION",
+ "what_would_be_needed": {
+  "field": "a serve contact coordinate - the equivalent of hit_x / hit_y, or a hit_area grid cell, recorded for serve strokes",
+  "currently_published": "none of hit_x, hit_y or hit_area is populated for any of the 4083 serve rows",
+  "acceptable_sources": [
+   "an upstream ShuttleSet release that annotates serve contact points",
+   "a project annotation pass over the 12 verified videos, recording the contact frame and point for each serve",
+   "a detector-derived contact point, which would itself need the governance treatment any derived label requires"
+  ],
+  "not_acceptable": [
+   "estimating the contact point from the server's court position",
+   "substituting the serve's landing coordinate",
+   "imputing a constant, a class mean or a court-rule default"
+  ]
+ },
+ "partial_representation_note": {
+  "b5_features_available_for_serves": [
+   "court_geometry.player_court_x",
+   "court_geometry.player_court_y"
+  ],
+  "b5_features_unavailable_for_serves": [
+   "court_geometry.shuttle_court_x",
+   "court_geometry.shuttle_court_y",
+   "court_geometry.distance_to_net"
+  ],
+  "observation": "4080 of 4083 serves carry player_location_x/y, so a player-position-only feature set could represent them. That would be a NEW strategy needing its own approval, and a two-feature model is a weak basis for a stroke classifier. It is recorded as an option, not taken."
+ },
+ "fabrication": {
+  "coordinates_invented": 0,
+  "labels_invented": 0,
+  "rows_estimated": 0,
+  "statement": "No serve coordinate, label or annotation was created, estimated or imputed by this audit."
+ }
+}

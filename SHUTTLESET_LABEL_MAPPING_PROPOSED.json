@@ -1,0 +1,71 @@
+{
+ "generated_at": "2026-09-15T06:31:35.995076+00:00",
+ "mapping_version": "shuttleset_serve_defence_mapping/1",
+ "APPROVED": false,
+ "approved_by": null,
+ "approved_at": null,
+ "registered_domain_reviewers": 0,
+ "blocker": "no registered BADMINTON_DOMAIN_REVIEWER or APPROVING_AUTHORITY",
+ "rule": "BLOCK, LIFT, PUSH, PASSIVE DROP and RETURN NET are NOT merged into DEFENCE. They remain separate source labels unless a domain reviewer explicitly approves each mapping.",
+ "defence_state": "NOT_ESTABLISHED",
+ "mappings": [
+  {
+   "original_shuttleset_label": "發短球",
+   "english_gloss": "short service",
+   "proposed_project_label": "SERVE",
+   "mapping_status": "REQUIRES_APPROVAL",
+   "strokes": 4781,
+   "note": "SERVE is INACTIVE in the project taxonomy and absent from the seven pending definitions; admitting it requires formal taxonomy expansion."
+  },
+  {
+   "original_shuttleset_label": "發長球",
+   "english_gloss": "long service",
+   "proposed_project_label": "SERVE",
+   "mapping_status": "REQUIRES_APPROVAL",
+   "strokes": 1300,
+   "note": "as above."
+  },
+  {
+   "original_shuttleset_label": "防守回抽",
+   "english_gloss": "defensive return drive",
+   "proposed_project_label": "DEFENCE",
+   "mapping_status": "REQUIRES_APPROVAL",
+   "strokes": 807,
+   "note": "TWO plausible targets: DRIVE by stroke shape, DEFENCE by situation. DEFENCE is NOT_ESTABLISHED, so the axis it names is undecided."
+  },
+  {
+   "original_shuttleset_label": "防守回挑",
+   "english_gloss": "defensive return lob",
+   "proposed_project_label": "DEFENCE",
+   "mapping_status": "REQUIRES_APPROVAL",
+   "strokes": 871,
+   "note": "LIFT by shape, DEFENCE by situation. Same undecided axis."
+  },
+  {
+   "original_shuttleset_label": "推球",
+   "english_gloss": "push",
+   "proposed_project_label": "NEEDS_REVIEW",
+   "mapping_status": "REQUIRES_APPROVAL",
+   "strokes": 5085,
+   "note": "NOT merged into DEFENCE or DRIVE. The source keeps push distinct."
+  },
+  {
+   "original_shuttleset_label": "擋小球",
+   "english_gloss": "return net",
+   "proposed_project_label": "NEEDS_REVIEW",
+   "mapping_status": "REQUIRES_APPROVAL",
+   "strokes": 8607,
+   "note": "NOT merged into DEFENCE or NET_SHOT. ShuttleSet distinguishes it from 放小球 and it is one of the most frequent labels in the corpus."
+  },
+  {
+   "original_shuttleset_label": "過度切球",
+   "english_gloss": "passive drop",
+   "proposed_project_label": "NEEDS_REVIEW",
+   "mapping_status": "REQUIRES_APPROVAL",
+   "strokes": 2159,
+   "note": "NOT merged into DEFENCE or DROP."
+  }
+ ],
+ "approved_count": 0,
+ "requires_approval_count": 7
+}

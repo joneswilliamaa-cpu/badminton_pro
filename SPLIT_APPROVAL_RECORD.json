@@ -1,0 +1,18 @@
+{
+ "generated_at": "2026-09-15T06:41:19.849193+00:00",
+ "SPLIT_APPROVED": false,
+ "approved_by": null,
+ "approved_at": null,
+ "qualification_basis": null,
+ "selected_option": null,
+ "registered_domain_reviewers": 0,
+ "blocker": "no registered reviewer and no designated engineering authority",
+ "options_presented": [
+  "1_CURRENT_MATCH_LEVEL_SPLIT",
+  "2_PLAYER_DISJOINT_SPLIT",
+  "3_ALTERNATIVE_MINIMISING_PLAYER_OVERLAP",
+  "4_EXPANDED_WITH_EXTERNAL_SHUTTLESET"
+ ],
+ "no_split_silently_adopted": true,
+ "existing_split_untouched": "TRAINING_DATASET_SPLIT.json is unchanged"
+}

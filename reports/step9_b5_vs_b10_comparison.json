@@ -1,0 +1,1095 @@
+{
+ "step9_version": "step9_comparison/1",
+ "generated_at": "2026-09-16T17:00:55.116182+00:00",
+ "final_status": "PROVISIONAL_COMPARISON",
+ "status_reasons": {
+  "status": "PROVISIONAL_COMPARISON",
+  "blocking_reasons": [],
+  "provisional_reasons": [
+   "the two runs scored different test populations ({'B10': 17838, 'B5': 19988}); the as-run headline figures are not like-for-like and a paired evaluation on the 17838 shared samples is reported alongside them"
+  ],
+  "vocabulary": [
+   "VALID_COMPARISON",
+   "PROVISIONAL_COMPARISON",
+   "INVALID_COMPARISON",
+   "INSUFFICIENT_EVIDENCE"
+  ]
+ },
+ "runs": {
+  "B10": {
+   "role": "official baseline",
+   "run_dir": "artifacts\\shuttleset22\\20260916T045933Z",
+   "run_id": "20260916T045933Z",
+   "strategy": "OPTION_B_10_FEATURE",
+   "scope": "official",
+   "selected_model": "random_forest",
+   "missing_artifacts": []
+  },
+  "B5": {
+   "role": "provisional comparison",
+   "run_dir": "artifacts\\shuttleset22\\comparison\\OPTION_B_5_FEATURE\\20260916T080827Z",
+   "run_id": "20260916T080827Z",
+   "strategy": "OPTION_B_5_FEATURE",
+   "scope": "comparison",
+   "selected_model": "hist_gradient_boosting",
+   "missing_artifacts": []
+  }
+ },
+ "protocol_audit": {
+  "fields_checked": [
+   "seed",
+   "label_policy",
+   "split_unit",
+   "grouping",
+   "validation_share",
+   "model_candidates",
+   "class_weight",
+   "selection_metric",
+   "selection_partition",
+   "audit_rules"
+  ],
+  "mismatches": {},
+  "protocol_equivalent": true,
+  "matches_assigned": {
+   "B10": 58,
+   "B5": 58
+  },
+  "matches_assigned_differently": {},
+  "match_assignment_identical": true,
+  "seed": 20260916,
+  "player_disjoint": {
+   "B10": true,
+   "B5": true
+  },
+  "connected_components": {
+   "B10": 2,
+   "B5": 2
+  }
+ },
+ "label_policy_audit": {
+  "label_policy_path": "reports/label_review/shuttleset22_label_decisions.json",
+  "label_policy_sha256": "be83b5f24251d1df3c0b3fde145bb20a9c4c75380e0b63333cdbbf1536977ba0",
+  "same_policy_file": true,
+  "policy_decisions": {
+   "過度切球": "KEEP_AS_ITS_OWN_CLASS",
+   "未知球種": "EXCLUDE_FROM_TRAINING"
+  },
+  "class_count": {
+   "B10": 18,
+   "B5": 18
+  },
+  "class_names_identical": true,
+  "class_order_identical": true,
+  "classes_only_in_a": [],
+  "classes_only_in_b": [],
+  "excluded_by_policy": {
+   "B10": 1078,
+   "B5": 1078
+  },
+  "same_exclusion_count": true,
+  "serve_classes_absent": {
+   "B10": [
+    "發短球",
+    "發長球"
+   ],
+   "B5": [
+    "發短球",
+    "發長球"
+   ]
+  },
+  "serve_handling_identical": true,
+  "silently_dropped_labels": []
+ },
+ "evaluation_config_audit": {
+  "selection_metric": {
+   "B10": "macro_f1",
+   "B5": "macro_f1"
+  },
+  "selection_partition": {
+   "B10": "VALIDATION",
+   "B5": "VALIDATION"
+  },
+  "selection_identical": true,
+  "evaluation_version": {
+   "B10": "shuttleset22_evaluation/1",
+   "B5": "shuttleset22_evaluation/1"
+  },
+  "evaluation_version_identical": true,
+  "class_order_in_metrics_identical": true,
+  "zero_support_reported": {
+   "B10": [
+    "發短球",
+    "發長球"
+   ],
+   "B5": [
+    "發短球",
+    "發長球"
+   ]
+  },
+  "zero_support_handling_identical": true,
+  "averaging_convention": "macro and weighted via sklearn f1_score, zero_division=0, labels taken from the class map"
+ },
+ "population_audit": {
+  "test_samples": {
+   "B10": 17838,
+   "B5": 19988
+  },
+  "shared": 17838,
+  "only_in_a": 0,
+  "only_in_b": 2150,
+  "identical": false,
+  "a_is_subset_of_b": true,
+  "b_is_subset_of_a": false,
+  "why_they_differ": "Both runs assign the same matches to the same partitions. They differ only in which ROWS survive feature construction: the motion features need a preceding stroke and a landing coordinate, so B-10 rejects rows B-5 keeps."
+ },
+ "feature_definition_audit": {
+  "B10": {
+   "strategy": "OPTION_B_10_FEATURE",
+   "declared_features": [
+    "court_geometry.shuttle_court_x",
+    "court_geometry.shuttle_court_y",
+    "court_geometry.player_court_x",
+    "court_geometry.player_court_y",
+    "court_geometry.distance_to_net",
+    "motion.pre_contact_speed",
+    "motion.pre_contact_direction",
+    "motion.post_contact_speed",
+    "motion.post_contact_direction",
+    "motion.direction_change"
+   ],
+   "recorded_features": [
+    "court_geometry.shuttle_court_x",
+    "court_geometry.shuttle_court_y",
+    "court_geometry.player_court_x",
+    "court_geometry.player_court_y",
+    "court_geometry.distance_to_net",
+    "motion.pre_contact_speed",
+    "motion.pre_contact_direction",
+    "motion.post_contact_speed",
+    "motion.post_contact_direction",
+    "motion.direction_change"
+   ],
+   "matches_declaration": true,
+   "order_deterministic": true,
+   "schema_version": "shuttleset22_option_b_10/1",
+   "schema_version_is_strategy_specific": true,
+   "requires_predecessor": true,
+   "vector_keys_in_data": [
+    "court_geometry.distance_to_net",
+    "court_geometry.player_court_x",
+    "court_geometry.player_court_y",
+    "court_geometry.shuttle_court_x",
+    "court_geometry.shuttle_court_y",
+    "motion.direction_change",
+    "motion.post_contact_direction",
+    "motion.post_contact_speed",
+    "motion.pre_contact_direction",
+    "motion.pre_contact_speed"
+   ],
+   "data_matches_declaration": true,
+   "forbidden_features_present": []
+  },
+  "B5": {
+   "strategy": "OPTION_B_5_FEATURE",
+   "declared_features": [
+    "court_geometry.shuttle_court_x",
+    "court_geometry.shuttle_court_y",
+    "court_geometry.player_court_x",
+    "court_geometry.player_court_y",
+    "court_geometry.distance_to_net"
+   ],
+   "recorded_features": [
+    "court_geometry.shuttle_court_x",
+    "court_geometry.shuttle_court_y",
+    "court_geometry.player_court_x",
+    "court_geometry.player_court_y",
+    "court_geometry.distance_to_net"
+   ],
+   "matches_declaration": true,
+   "order_deterministic": true,
+   "schema_version": "shuttleset22_option_b_5/1",
+   "schema_version_is_strategy_specific": true,
+   "requires_predecessor": false,
+   "vector_keys_in_data": [
+    "court_geometry.distance_to_net",
+    "court_geometry.player_court_x",
+    "court_geometry.player_court_y",
+    "court_geometry.shuttle_court_x",
+    "court_geometry.shuttle_court_y"
+   ],
+   "data_matches_declaration": true,
+   "forbidden_features_present": []
+  },
+  "cross_contamination": {
+   "b_uses_only_features_a_also_has": true,
+   "b_feature_count": 5,
+   "a_feature_count": 10,
+   "b_did_not_inherit_a_feature_list": true
+  }
+ },
+ "partition_leakage_audit": {
+  "B10": {
+   "partition_sizes": {
+    "TRAIN": 18691,
+    "VAL": 5233,
+    "TEST": 17838
+   },
+   "sample_id_overlap": {
+    "test_train": 0,
+    "test_val": 0,
+    "train_val": 0
+   },
+   "match_overlap": {
+    "test_train": 0,
+    "test_val": 0,
+    "train_val": 0
+   },
+   "rally_overlap": {
+    "test_train": 0,
+    "test_val": 0,
+    "train_val": 0
+   },
+   "player_overlap": {
+    "test_train": 0,
+    "test_val": 0,
+    "train_val": 7
+   },
+   "clean": true,
+   "note": "Player overlap between TRAIN and VALIDATION is expected and recorded: the corpus has two connected components, so only TRAIN/TEST can be player-disjoint."
+  },
+  "B5": {
+   "partition_sizes": {
+    "TRAIN": 20762,
+    "VAL": 5792,
+    "TEST": 19988
+   },
+   "sample_id_overlap": {
+    "test_train": 0,
+    "test_val": 0,
+    "train_val": 0
+   },
+   "match_overlap": {
+    "test_train": 0,
+    "test_val": 0,
+    "train_val": 0
+   },
+   "rally_overlap": {
+    "test_train": 0,
+    "test_val": 0,
+    "train_val": 0
+   },
+   "player_overlap": {
+    "test_train": 0,
+    "test_val": 0,
+    "train_val": 7
+   },
+   "clean": true,
+   "note": "Player overlap between TRAIN and VALIDATION is expected and recorded: the corpus has two connected components, so only TRAIN/TEST can be player-disjoint."
+  }
+ },
+ "label_integrity_audit": {
+  "B10": {
+   "rows_checked": 41762,
+   "repeated_sample_ids": 0,
+   "conflicting_labels": [],
+   "conflicting_label_count": 0,
+   "labels_not_in_class_map": [],
+   "empty_labels": 0,
+   "clean": true
+  },
+  "B5": {
+   "rows_checked": 46542,
+   "repeated_sample_ids": 0,
+   "conflicting_labels": [],
+   "conflicting_label_count": 0,
+   "labels_not_in_class_map": [],
+   "empty_labels": 0,
+   "clean": true
+  }
+ },
+ "feature_reconstruction_audit": {
+  "B10": {
+   "strategy": "OPTION_B_10_FEATURE",
+   "vectors_rebuilt": 41762,
+   "test_rows_compared": 17838,
+   "not_reproducible": 0,
+   "value_mismatches": 0,
+   "examples": [],
+   "identical": true,
+   "meaning": "The adapter run today reproduces the exact vectors the model was fitted on, so training and inference share one feature construction."
+  },
+  "B5": {
+   "strategy": "OPTION_B_5_FEATURE",
+   "vectors_rebuilt": 46542,
+   "test_rows_compared": 19988,
+   "not_reproducible": 0,
+   "value_mismatches": 0,
+   "examples": [],
+   "identical": true,
+   "meaning": "The adapter run today reproduces the exact vectors the model was fitted on, so training and inference share one feature construction."
+  }
+ },
+ "missing_evidence": {
+  "predictions_saved_by_the_original_runs": [
+   "B10: neither run wrote a predictions file",
+   "B5: neither run wrote a predictions file"
+  ],
+  "resolution": "Step 9 regenerated per-sample predictions by inference from the saved checkpoints and recorded them under its own directory. They are NEW evidence, not recovered artifacts."
+ },
+ "dataset_audit": {
+  "B10": {
+   "strokes_loaded": 52356,
+   "kept_after_label_policy": 51278,
+   "excluded_by_label_policy": 1078,
+   "vectors_built": 41762,
+   "rejected_by_adapter": 9516,
+   "rejection_reasons": {
+    "MISSING_HIT_COORDINATE": 4736,
+    "FIRST_STROKE_OF_RALLY_NO_PREDECESSOR": 4848,
+    "PREDECESSOR_INCOMPLETE": 4636,
+    "NON_FINITE_FEATURE": 11,
+    "MISSING_PLAYER_COORDINATE": 3,
+    "MISSING_LANDING_COORDINATE": 4
+   },
+   "classes": 18
+  },
+  "B5": {
+   "strokes_loaded": 52356,
+   "kept_after_label_policy": 51278,
+   "excluded_by_label_policy": 1078,
+   "vectors_built": 46542,
+   "rejected_by_adapter": 4736,
+   "rejection_reasons": {
+    "MISSING_HIT_COORDINATE": 4736,
+    "MISSING_PLAYER_COORDINATE": 3
+   },
+   "classes": 18
+  }
+ },
+ "split_statistics": {
+  "B10": {
+   "TRAIN": 18691,
+   "VALIDATION": 5233,
+   "TEST": 17838
+  },
+  "B5": {
+   "TRAIN": 20762,
+   "VALIDATION": 5792,
+   "TEST": 19988
+  }
+ },
+ "headline_metrics": {
+  "B10": {
+   "samples": 17838,
+   "accuracy": 0.6019,
+   "balanced_accuracy": 0.4595,
+   "macro_f1": 0.4229,
+   "weighted_f1": 0.6194
+  },
+  "B5_as_run": {
+   "samples": 19988,
+   "accuracy": 0.2942,
+   "balanced_accuracy": 0.2445,
+   "macro_f1": 0.2039,
+   "weighted_f1": 0.3144
+  },
+  "B5_paired": {
+   "samples": 17838,
+   "accuracy": 0.2974,
+   "balanced_accuracy": 0.2441,
+   "macro_f1": 0.2037,
+   "weighted_f1": 0.3159
+  }
+ },
+ "paired_evaluation_error": null,
+ "per_class_metrics": {
+  "B10": [
+   {
+    "label": "切球",
+    "support": 1886,
+    "true_positives": 956,
+    "false_positives": 674,
+    "false_negatives": 930,
+    "precision": 0.5865,
+    "recall": 0.5069,
+    "f1": 0.5438,
+    "status": "SCORED"
+   },
+   {
+    "label": "勾球",
+    "support": 224,
+    "true_positives": 176,
+    "false_positives": 365,
+    "false_negatives": 48,
+    "precision": 0.3253,
+    "recall": 0.7857,
+    "f1": 0.4601,
+    "status": "SCORED"
+   },
+   {
+    "label": "小平球",
+    "support": 6,
+    "true_positives": 0,
+    "false_positives": 8,
+    "false_negatives": 6,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "status": "SCORED"
+   },
+   {
+    "label": "平球",
+    "support": 204,
+    "true_positives": 78,
+    "false_positives": 365,
+    "false_negatives": 126,
+    "precision": 0.1761,
+    "recall": 0.3824,
+    "f1": 0.2411,
+    "status": "SCORED"
+   },
+   {
+    "label": "後場抽平球",
+    "support": 294,
+    "true_positives": 86,
+    "false_positives": 350,
+    "false_negatives": 208,
+    "precision": 0.1972,
+    "recall": 0.2925,
+    "f1": 0.2356,
+    "status": "SCORED"
+   },
+   {
+    "label": "挑球",
+    "support": 3204,
+    "true_positives": 2180,
+    "false_positives": 510,
+    "false_negatives": 1024,
+    "precision": 0.8104,
+    "recall": 0.6804,
+    "f1": 0.7397,
+    "status": "SCORED"
+   },
+   {
+    "label": "推球",
+    "support": 948,
+    "true_positives": 359,
+    "false_positives": 711,
+    "false_negatives": 589,
+    "precision": 0.3355,
+    "recall": 0.3787,
+    "f1": 0.3558,
+    "status": "SCORED"
+   },
+   {
+    "label": "撲球",
+    "support": 239,
+    "true_positives": 85,
+    "false_positives": 308,
+    "false_negatives": 154,
+    "precision": 0.2163,
+    "recall": 0.3556,
+    "f1": 0.269,
+    "status": "SCORED"
+   },
+   {
+    "label": "擋小球",
+    "support": 2098,
+    "true_positives": 1734,
+    "false_positives": 380,
+    "false_negatives": 364,
+    "precision": 0.8202,
+    "recall": 0.8265,
+    "f1": 0.8234,
+    "status": "SCORED"
+   },
+   {
+    "label": "放小球",
+    "support": 2776,
+    "true_positives": 2268,
+    "false_positives": 352,
+    "false_negatives": 508,
+    "precision": 0.8656,
+    "recall": 0.817,
+    "f1": 0.8406,
+    "status": "SCORED"
+   },
+   {
+    "label": "殺球",
+    "support": 1362,
+    "true_positives": 608,
+    "false_positives": 1073,
+    "false_negatives": 754,
+    "precision": 0.3617,
+    "recall": 0.4464,
+    "f1": 0.3996,
+    "status": "SCORED"
+   },
+   {
+    "label": "發短球",
+    "support": 0,
+    "true_positives": 0,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "status": "ZERO_SUPPORT_UNDEFINED"
+   },
+   {
+    "label": "發長球",
+    "support": 0,
+    "true_positives": 0,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "status": "ZERO_SUPPORT_UNDEFINED"
+   },
+   {
+    "label": "過度切球",
+    "support": 438,
+    "true_positives": 187,
+    "false_positives": 648,
+    "false_negatives": 251,
+    "precision": 0.224,
+    "recall": 0.4269,
+    "f1": 0.2938,
+    "status": "SCORED"
+   },
+   {
+    "label": "長球",
+    "support": 2818,
+    "true_positives": 1647,
+    "false_positives": 343,
+    "false_negatives": 1171,
+    "precision": 0.8276,
+    "recall": 0.5845,
+    "f1": 0.6851,
+    "status": "SCORED"
+   },
+   {
+    "label": "防守回抽",
+    "support": 195,
+    "true_positives": 31,
+    "false_positives": 100,
+    "false_negatives": 164,
+    "precision": 0.2366,
+    "recall": 0.159,
+    "f1": 0.1902,
+    "status": "SCORED"
+   },
+   {
+    "label": "防守回挑",
+    "support": 265,
+    "true_positives": 122,
+    "false_positives": 153,
+    "false_negatives": 143,
+    "precision": 0.4436,
+    "recall": 0.4604,
+    "f1": 0.4519,
+    "status": "SCORED"
+   },
+   {
+    "label": "點扣",
+    "support": 881,
+    "true_positives": 220,
+    "false_positives": 761,
+    "false_negatives": 661,
+    "precision": 0.2243,
+    "recall": 0.2497,
+    "f1": 0.2363,
+    "status": "SCORED"
+   }
+  ],
+  "B5_as_run": [
+   {
+    "label": "切球",
+    "support": 2128,
+    "true_positives": 372,
+    "false_positives": 832,
+    "false_negatives": 1756,
+    "precision": 0.309,
+    "recall": 0.1748,
+    "f1": 0.2233,
+    "status": "SCORED"
+   },
+   {
+    "label": "勾球",
+    "support": 277,
+    "true_positives": 59,
+    "false_positives": 781,
+    "false_negatives": 218,
+    "precision": 0.0702,
+    "recall": 0.213,
+    "f1": 0.1056,
+    "status": "SCORED"
+   },
+   {
+    "label": "小平球",
+    "support": 6,
+    "true_positives": 0,
+    "false_positives": 23,
+    "false_negatives": 6,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "status": "SCORED"
+   },
+   {
+    "label": "平球",
+    "support": 212,
+    "true_positives": 54,
+    "false_positives": 768,
+    "false_negatives": 158,
+    "precision": 0.0657,
+    "recall": 0.2547,
+    "f1": 0.1044,
+    "status": "SCORED"
+   },
+   {
+    "label": "後場抽平球",
+    "support": 299,
+    "true_positives": 103,
+    "false_positives": 1271,
+    "false_negatives": 196,
+    "precision": 0.075,
+    "recall": 0.3445,
+    "f1": 0.1231,
+    "status": "SCORED"
+   },
+   {
+    "label": "挑球",
+    "support": 3611,
+    "true_positives": 1706,
+    "false_positives": 1604,
+    "false_negatives": 1905,
+    "precision": 0.5154,
+    "recall": 0.4724,
+    "f1": 0.493,
+    "status": "SCORED"
+   },
+   {
+    "label": "推球",
+    "support": 1203,
+    "true_positives": 326,
+    "false_positives": 1138,
+    "false_negatives": 877,
+    "precision": 0.2227,
+    "recall": 0.271,
+    "f1": 0.2445,
+    "status": "SCORED"
+   },
+   {
+    "label": "撲球",
+    "support": 243,
+    "true_positives": 47,
+    "false_positives": 833,
+    "false_negatives": 196,
+    "precision": 0.0534,
+    "recall": 0.1934,
+    "f1": 0.0837,
+    "status": "SCORED"
+   },
+   {
+    "label": "擋小球",
+    "support": 2135,
+    "true_positives": 1020,
+    "false_positives": 631,
+    "false_negatives": 1115,
+    "precision": 0.6178,
+    "recall": 0.4778,
+    "f1": 0.5388,
+    "status": "SCORED"
+   },
+   {
+    "label": "放小球",
+    "support": 3227,
+    "true_positives": 725,
+    "false_positives": 984,
+    "false_negatives": 2502,
+    "precision": 0.4242,
+    "recall": 0.2247,
+    "f1": 0.2938,
+    "status": "SCORED"
+   },
+   {
+    "label": "殺球",
+    "support": 1620,
+    "true_positives": 577,
+    "false_positives": 1560,
+    "false_negatives": 1043,
+    "precision": 0.27,
+    "recall": 0.3562,
+    "f1": 0.3072,
+    "status": "SCORED"
+   },
+   {
+    "label": "發短球",
+    "support": 0,
+    "true_positives": 0,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "status": "ZERO_SUPPORT_UNDEFINED"
+   },
+   {
+    "label": "發長球",
+    "support": 0,
+    "true_positives": 0,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "status": "ZERO_SUPPORT_UNDEFINED"
+   },
+   {
+    "label": "過度切球",
+    "support": 463,
+    "true_positives": 129,
+    "false_positives": 1105,
+    "false_negatives": 334,
+    "precision": 0.1045,
+    "recall": 0.2786,
+    "f1": 0.152,
+    "status": "SCORED"
+   },
+   {
+    "label": "長球",
+    "support": 3092,
+    "true_positives": 518,
+    "false_positives": 635,
+    "false_negatives": 2574,
+    "precision": 0.4493,
+    "recall": 0.1675,
+    "f1": 0.2441,
+    "status": "SCORED"
+   },
+   {
+    "label": "防守回抽",
+    "support": 199,
+    "true_positives": 36,
+    "false_positives": 496,
+    "false_negatives": 163,
+    "precision": 0.0677,
+    "recall": 0.1809,
+    "f1": 0.0985,
+    "status": "SCORED"
+   },
+   {
+    "label": "防守回挑",
+    "support": 269,
+    "true_positives": 35,
+    "false_positives": 488,
+    "false_negatives": 234,
+    "precision": 0.0669,
+    "recall": 0.1301,
+    "f1": 0.0884,
+    "status": "SCORED"
+   },
+   {
+    "label": "點扣",
+    "support": 1004,
+    "true_positives": 173,
+    "false_positives": 959,
+    "false_negatives": 831,
+    "precision": 0.1528,
+    "recall": 0.1723,
+    "f1": 0.162,
+    "status": "SCORED"
+   }
+  ],
+  "B5_paired": [
+   {
+    "label": "切球",
+    "support": 1886,
+    "true_positives": 302,
+    "false_positives": 665,
+    "false_negatives": 1584,
+    "precision": 0.3123,
+    "recall": 0.1601,
+    "f1": 0.2117,
+    "status": "SCORED"
+   },
+   {
+    "label": "勾球",
+    "support": 224,
+    "true_positives": 47,
+    "false_positives": 688,
+    "false_negatives": 177,
+    "precision": 0.0639,
+    "recall": 0.2098,
+    "f1": 0.098,
+    "status": "SCORED"
+   },
+   {
+    "label": "小平球",
+    "support": 6,
+    "true_positives": 0,
+    "false_positives": 21,
+    "false_negatives": 6,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "status": "SCORED"
+   },
+   {
+    "label": "平球",
+    "support": 204,
+    "true_positives": 52,
+    "false_positives": 676,
+    "false_negatives": 152,
+    "precision": 0.0714,
+    "recall": 0.2549,
+    "f1": 0.1116,
+    "status": "SCORED"
+   },
+   {
+    "label": "後場抽平球",
+    "support": 294,
+    "true_positives": 102,
+    "false_positives": 1184,
+    "false_negatives": 192,
+    "precision": 0.0793,
+    "recall": 0.3469,
+    "f1": 0.1291,
+    "status": "SCORED"
+   },
+   {
+    "label": "挑球",
+    "support": 3204,
+    "true_positives": 1628,
+    "false_positives": 1508,
+    "false_negatives": 1576,
+    "precision": 0.5191,
+    "recall": 0.5081,
+    "f1": 0.5136,
+    "status": "SCORED"
+   },
+   {
+    "label": "推球",
+    "support": 948,
+    "true_positives": 232,
+    "false_positives": 934,
+    "false_negatives": 716,
+    "precision": 0.199,
+    "recall": 0.2447,
+    "f1": 0.2195,
+    "status": "SCORED"
+   },
+   {
+    "label": "撲球",
+    "support": 239,
+    "true_positives": 47,
+    "false_positives": 718,
+    "false_negatives": 192,
+    "precision": 0.0614,
+    "recall": 0.1967,
+    "f1": 0.0936,
+    "status": "SCORED"
+   },
+   {
+    "label": "擋小球",
+    "support": 2098,
+    "true_positives": 1006,
+    "false_positives": 610,
+    "false_negatives": 1092,
+    "precision": 0.6225,
+    "recall": 0.4795,
+    "f1": 0.5417,
+    "status": "SCORED"
+   },
+   {
+    "label": "放小球",
+    "support": 2776,
+    "true_positives": 567,
+    "false_positives": 760,
+    "false_negatives": 2209,
+    "precision": 0.4273,
+    "recall": 0.2043,
+    "f1": 0.2764,
+    "status": "SCORED"
+   },
+   {
+    "label": "殺球",
+    "support": 1362,
+    "true_positives": 493,
+    "false_positives": 1396,
+    "false_negatives": 869,
+    "precision": 0.261,
+    "recall": 0.362,
+    "f1": 0.3033,
+    "status": "SCORED"
+   },
+   {
+    "label": "發短球",
+    "support": 0,
+    "true_positives": 0,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "status": "ZERO_SUPPORT_UNDEFINED"
+   },
+   {
+    "label": "發長球",
+    "support": 0,
+    "true_positives": 0,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "status": "ZERO_SUPPORT_UNDEFINED"
+   },
+   {
+    "label": "過度切球",
+    "support": 438,
+    "true_positives": 119,
+    "false_positives": 1008,
+    "false_negatives": 319,
+    "precision": 0.1056,
+    "recall": 0.2717,
+    "f1": 0.1521,
+    "status": "SCORED"
+   },
+   {
+    "label": "長球",
+    "support": 2818,
+    "true_positives": 480,
+    "false_positives": 558,
+    "false_negatives": 2338,
+    "precision": 0.4624,
+    "recall": 0.1703,
+    "f1": 0.249,
+    "status": "SCORED"
+   },
+   {
+    "label": "防守回抽",
+    "support": 195,
+    "true_positives": 36,
+    "false_positives": 477,
+    "false_negatives": 159,
+    "precision": 0.0702,
+    "recall": 0.1846,
+    "f1": 0.1017,
+    "status": "SCORED"
+   },
+   {
+    "label": "防守回挑",
+    "support": 265,
+    "true_positives": 35,
+    "false_positives": 470,
+    "false_negatives": 230,
+    "precision": 0.0693,
+    "recall": 0.1321,
+    "f1": 0.0909,
+    "status": "SCORED"
+   },
+   {
+    "label": "點扣",
+    "support": 881,
+    "true_positives": 159,
+    "false_positives": 860,
+    "false_negatives": 722,
+    "precision": 0.156,
+    "recall": 0.1805,
+    "f1": 0.1674,
+    "status": "SCORED"
+   }
+  ]
+ },
+ "checksums": {
+  "B10": {
+   "baseline/final_summary.json": "171b3fa48569bdb4302ef912a58a2260017472ed1b112afa9667788bdaa0c9f1",
+   "baseline/test_metrics.json": "9c9c4cece682c38ecbc7610c839b8e7e05a2de71e8605def50f0749728b6a225",
+   "baseline/validation_metrics.json": "cbf9e0656d3cae44260eaa1350a54d9cc8d331e856095ece54aec5369ddbf8da",
+   "baseline/class_map.json": "a78950dbfe07c66e38c6fef13be52d60d9611bb2aa7c2821b050ec4c0dc0ab13",
+   "baseline/feature_schema.json": "96d918f7096146f6c76e3e3f1c2e93056b34f8810e2b486bf95d1f172b6340df",
+   "baseline/metrics.csv": "b33d72e2fd5fc31466552932421b93252088c619f8bd7f2a179b194d2cea8ea9",
+   "dataset/dataset_manifest.jsonl": "165b665bd4b92cd6ace96efdd8d4aca158d2e7be8ceb798905d9a10e43331b02",
+   "dataset/train.jsonl": "ff81eae4cfc309de27e118ebdeffd32acf886ac0d7f950bf3c68693bc236bd7b",
+   "dataset/val.jsonl": "98935dc565dd1fcb2b88281185d71228c9d515624b475b242a247264d41e6bce",
+   "dataset/test.jsonl": "bdad2eaad85ea68b9cf722d2d4b54a7bddf8d29318205ae36674d36b46b94047",
+   "dataset/split_manifest.json": "645432bc07407dbb42cb1f9e2089ba156ed6d02f5bb5ca17eaf95edb9c2e4a59",
+   "dataset/class_map.json": "a78950dbfe07c66e38c6fef13be52d60d9611bb2aa7c2821b050ec4c0dc0ab13",
+   "audits/dataset_audit.json": "69b1467c799cad34146a321f1ebcaa3978b50b4d894744f058b606e31be47a37",
+   "audits/feature_audit.json": "9aca8c04e04c0001a161b37997bab7a2cdfca8d24f5441fc35702c526b164ce0",
+   "audits/leakage_audit.json": "174c8359c52992ef7fec56cf71faf0c880061f5096d2c5b2dbbed0d8c707f279",
+   "audits/label_audit.json": "070435b09d678a19bde67e077e3daf076c9b5767dcd3403cac43e670d7d9a5ba"
+  },
+  "B5": {
+   "baseline/final_summary.json": "c81dd92ef1b8dfefe5bef5d5d5448916800a4ccfbb861ef6376498fb5af52437",
+   "baseline/test_metrics.json": "7c0ddf930d47d856aaec32b507063cff5264fb0872f1ff5423dafdf9cc68b718",
+   "baseline/validation_metrics.json": "036dc95884fd49f9d98af5e93463925ab2663eb8ab260ffae042601b1b58d81f",
+   "baseline/class_map.json": "a78950dbfe07c66e38c6fef13be52d60d9611bb2aa7c2821b050ec4c0dc0ab13",
+   "baseline/feature_schema.json": "e7fa9d7b862d498faec045db19eb6c9e8ec25be26860f95aa46b1e68220e4832",
+   "baseline/metrics.csv": "3be86be993c747f82620bb8a9abe7e57ec24b8df305eb077d103eb2534e31916",
+   "dataset/dataset_manifest.jsonl": "216cc5b4608d06c2cf7f81b8bc6750f2804f0e67e85d7f9dc3f39915039af351",
+   "dataset/train.jsonl": "3c69402feff990d2a181b0883003ce09fdc4285f7119b4d10fc2b5c6098788a8",
+   "dataset/val.jsonl": "23b45eb5f6341ba9956157b635baa7e279593ef9f4de74614e8cf01262600d87",
+   "dataset/test.jsonl": "abb2f8085c80ea3732c673d75a428a0e0efc1f0af3bb311d03387c23339b5d32",
+   "dataset/split_manifest.json": "f675a80c76b483f9b4647694d9d3f8fbbd986ac15efc72df4fbc9a4f7146601b",
+   "dataset/class_map.json": "a78950dbfe07c66e38c6fef13be52d60d9611bb2aa7c2821b050ec4c0dc0ab13",
+   "audits/dataset_audit.json": "69b1467c799cad34146a321f1ebcaa3978b50b4d894744f058b606e31be47a37",
+   "audits/feature_audit.json": "1582d2171e116c3f1f3b83613f9d48954086f49cfa6c8d2e05377c7016c3fc2b",
+   "audits/leakage_audit.json": "db85732f8ce013762f4adac1b9fe642fbbe4de8f496ff58715b7b133aa00cc93",
+   "audits/label_audit.json": "070435b09d678a19bde67e077e3daf076c9b5767dcd3403cac43e670d7d9a5ba"
+  },
+  "label_policy": "be83b5f24251d1df3c0b3fde145bb20a9c4c75380e0b63333cdbbf1536977ba0"
+ },
+ "environment": {
+  "B10": {
+   "python": "3.13.14",
+   "platform": "Windows-11-10.0.26200-SP0",
+   "executable": "E:\\badmitnton\\.venv313\\Scripts\\python.exe",
+   "numpy": "2.4.4",
+   "pandas": "2.3.3",
+   "sklearn": "1.9.0",
+   "torch": "2.13.0+cu126",
+   "yaml": "6.0.3",
+   "cuda_available": true,
+   "cuda_version": "12.6",
+   "gpu": "NVIDIA GeForce RTX 3060",
+   "git_commit": "bb4363a1748332b85c190694ee6cf3f865ceaac8",
+   "git_dirty": true
+  },
+  "B5": {
+   "python": "3.13.14",
+   "platform": "Windows-11-10.0.26200-SP0",
+   "executable": "E:\\badmitnton\\.venv313\\Scripts\\python.exe",
+   "numpy": "2.4.4",
+   "pandas": "2.3.3",
+   "sklearn": "1.9.0",
+   "torch": "2.13.0+cu126",
+   "yaml": "6.0.3",
+   "cuda_available": true,
+   "cuda_version": "12.6",
+   "gpu": "NVIDIA GeForce RTX 3060",
+   "git_commit": "bb4363a1748332b85c190694ee6cf3f865ceaac8",
+   "git_dirty": true
+  }
+ },
+ "artifacts_written": [
+  "artifacts\\shuttleset22\\comparison\\step9\\confusion_matrix_b10.csv",
+  "artifacts\\shuttleset22\\comparison\\step9\\confusion_matrix_b5_as_run.csv",
+  "artifacts\\shuttleset22\\comparison\\step9\\confusion_matrix_b10_normalised.csv",
+  "artifacts\\shuttleset22\\comparison\\step9\\confusion_matrix_b5_as_run_normalised.csv",
+  "artifacts\\shuttleset22\\comparison\\step9\\confusion_matrix_b5_paired.csv",
+  "artifacts\\shuttleset22\\comparison\\step9\\confusion_matrix_b5_paired_normalised.csv",
+  "artifacts\\shuttleset22\\comparison\\step9\\b5_paired_test_metrics.json",
+  "artifacts\\shuttleset22\\comparison\\step9\\predictions_b5_paired.csv",
+  "artifacts\\shuttleset22\\comparison\\step9\\predictions_b10.csv",
+  "artifacts\\shuttleset22\\comparison\\step9\\per_class_metrics.csv"
+ ],
+ "promotion": {
+  "b5_promoted": false,
+  "official_strategy_unchanged": true,
+  "note": "This report compares. It does not choose, and nothing in it changes the approved official strategy."
+ }
+}

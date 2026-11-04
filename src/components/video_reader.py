@@ -11,6 +11,9 @@ frame_index is the SOURCE video frame number - `start_sec * fps + offset` - not 
 of frames this run happened to process. With `stride > 1` a strided run and a full run
 therefore place identical detections on identical indices, which is what makes a strided
 run comparable to a full one rather than merely faster.
+
+It is also the last door before the models: a video the project's rights records do not clear is
+refused here, before it is opened (streamlit_app/services/video_eligibility_service.py).
 """
 from __future__ import annotations
 
@@ -31,6 +34,8 @@ class Frame:
 class VideoReader:
     def __init__(self, path: str, start_sec: float = 0.0, seconds: float = 0.0,
                  stride: int = 1):
+        from streamlit_app.services import video_eligibility_service as VE
+        VE.require(path)
         self.path = path
         self.cap = cv2.VideoCapture(path)
         if not self.cap.isOpened():

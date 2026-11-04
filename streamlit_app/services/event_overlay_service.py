@@ -206,6 +206,12 @@ def render(video_path: str, frames: Sequence[dict], events: Sequence[dict],
     badges = plan(events, hold)
     result["event_frames"] = sum(1 for b in badges.values() if b["is_event_frame"])
 
+    from streamlit_app.services import video_eligibility_service as VE
+    answer = VE.check_path(str(video_path))
+    if answer["state"] != VE.CLEARED:
+        result["message"] = ("The rights records do not clear this video, so it was not opened: %s"
+                             % ", ".join(answer.get("reasons") or []))
+        return result
     capture = cv2.VideoCapture(str(video_path))
     if not capture.isOpened():
         result["message"] = "The decoder could not open the video."

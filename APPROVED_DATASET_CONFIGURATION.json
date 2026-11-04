@@ -1,0 +1,52 @@
+{
+ "generated_at": "2026-09-15T05:30:33.637489+00:00",
+ "configuration_version": "stroke_dataset_configuration/1",
+ "APPROVED": false,
+ "approved_by": null,
+ "approved_at": null,
+ "qualification_basis": null,
+ "blocker": "no registered domain reviewer; nothing in this configuration is approved",
+ "components": {
+  "final_stroke_taxonomy": {
+   "value": "proposed_taxonomy/1 (6 classes)",
+   "approved": false
+  },
+  "label_definitions": {
+   "value": "STROKE_TAXONOMY_PROPOSAL.md",
+   "approved": false
+  },
+  "approved_label_mappings": {
+   "value": 0,
+   "approved": false
+  },
+  "player_match_split": {
+   "value": "current 457/150/152 rows (6/3/3 matches); proposal 460/165/134 (6/2/4) reduces spanning players 6 -> 2",
+   "approved": false,
+   "note": "player-disjoint is impossible: all 12 matches form one connected component"
+  },
+  "feature_schema": {
+   "value": "stroke_feature_schema/1, 19 features",
+   "approved": true,
+   "note": "the only component with an evidenced pass"
+  },
+  "class_imbalance_strategy": {
+   "value": "class weighting (balanced / balanced_subsample); no resampling",
+   "approved": false,
+   "why_not_resampling": "oversampling duplicates feature vectors, and duplicate vectors are a leakage check this project enforces"
+  },
+  "unknown_unclassifiable_handling": {
+   "value": "UNKNOWN is an output state (NO_SHOT_DECISION); UNCLASSIFIABLE is a review outcome and such samples are excluded, never labelled",
+   "approved": false
+  },
+  "training_configuration": {
+   "value": "stroke_classification/config.json",
+   "approved": false
+  },
+  "evaluation_protocol": {
+   "value": "TEST read once, after training; 20 thresholds unset",
+   "approved": false
+  }
+ },
+ "approved_component_count": 1,
+ "total_component_count": 9
+}

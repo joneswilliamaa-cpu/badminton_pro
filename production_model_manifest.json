@@ -1,0 +1,95 @@
+{
+ "manifest_version": "production_stroke_model_manifest/1",
+ "generated_at": "2026-09-22T04:53:25.383304+00:00",
+ "model_name": "badminton_stroke_classifier",
+ "model_version": null,
+ "taxonomy_version": "stroke-9-class-v1",
+ "class_count": 9,
+ "classes": [
+  "smash",
+  "drop",
+  "clear",
+  "drive",
+  "lift",
+  "net_shot",
+  "high_serve",
+  "flick_serve",
+  "low_serve"
+ ],
+ "checkpoint_path": null,
+ "checkpoint_sha256": null,
+ "taxonomy_hash": "ed07e497c8a9df8b87b2145a6ba663bd83fa22643f920b7ea8ddd5d14a727eda",
+ "training_config_hash": "4e8d99c5416ec0f4534c010247b52cd4ac7a3bcd9726aad39caec9139db7c6c0",
+ "dataset_hash": "f7664baa475759eb449af4247e7c46090a720fe0cf5b8503a458a89d51db7f30",
+ "test_metrics": {
+  "status": "NOT_ESTABLISHED",
+  "source": "reports/stroke_test_metrics.json"
+ },
+ "unseen_match_metrics": {
+  "status": "NOT_ESTABLISHED",
+  "source": "reports/stroke_unseen_match_metrics.json"
+ },
+ "license_status": "UNRESOLVED",
+ "license_detail": "The only trainable corpus (BFMD) carries no licence file and is derived from BWF TV broadcast footage. Whether weights fitted on it may be shipped commercially is unresolved. See reports/production_data_provenance.md",
+ "redistribution_status": "NOT_PERMITTED_PENDING_DETERMINATION",
+ "production_status": "BLOCKED",
+ "production_status_reason": "serve_subtypes_not_present_in_ground_truth",
+ "production_gate": {
+  "status": "FAIL",
+  "report": "reports/stroke_production_release_gate.md",
+  "hard_stop": "section 4 - serve subtypes",
+  "detail": {
+   "high_serve": {
+    "instances": 0,
+    "trainable": false,
+    "sources": []
+   },
+   "flick_serve": {
+    "instances": 170,
+    "trainable": true,
+    "sources": [
+     "BFMD"
+    ]
+   },
+   "low_serve": {
+    "instances": 0,
+    "trainable": false,
+    "sources": []
+   }
+  }
+ },
+ "runtime_loads_from_manifest": false,
+ "runtime_note": "The runtime still loads a hard-coded path (contact_stroke_service.STROKE_CHECKPOINT). Section 19 requires manifest-driven loading only AFTER a candidate passes; changing the loader now would point production at a manifest with no checkpoint in it.",
+ "currently_served_checkpoint": {
+  "path": "outputs\\stroke_models\\BFMD_offline_tcn.pt",
+  "sha256": "cb4b12b225660c1cff0b21132426340717aaa1fbb189284d1db025317d5317d9",
+  "class_count": 12,
+  "classes": [
+   "block",
+   "clear",
+   "drive",
+   "drop",
+   "flick_serve",
+   "lift",
+   "net_kill",
+   "net_shot",
+   "press",
+   "push",
+   "serve",
+   "smash"
+  ],
+  "production_status": "REJECTED",
+  "rejection_reason": "checkpoint taxonomy incompatible with production 9-class taxonomy",
+  "note": "This 12-class checkpoint is REJECTED for the 9-class contract and is still what the dashboard serves, because no validated replacement exists. The dashboard reports CHECKPOINT_TAXONOMY_MISMATCH to the reader rather than presenting it as compliant."
+ },
+ "split_integrity": {
+  "status": "ESTABLISHED",
+  "unit": "MATCH",
+  "matches_usable": 12,
+  "class_coverage_status": "EVALUATION_LIMITED",
+  "classes_with_zero_test_instances": [
+   "high_serve",
+   "low_serve"
+  ]
+ }
+}

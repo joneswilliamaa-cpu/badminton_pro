@@ -1,0 +1,943 @@
+{
+ "videos": {
+  "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/2011 OSIM BWF World Superseries Finals-MS-MS - Group A-Chong Wei Lee vs. Peter Hoeg Gade.mp4": {
+   "sha256": "2b8095bfdc3d9e7b89242667badc21e38abe4ca0a98cd014b0540364a1d5c6ff",
+   "fps": 25.0,
+   "frames": 62401,
+   "duration_s": 2496.04,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/2011 OSIM BWF World Superseries Finals-MS-MS - Group B-Dan Lin vs. Kenichi Tago.mp4": {
+   "sha256": "8ac4dfb7b7cb045bb975c05827033588766e491b26402a5388a9b4507d5f0d81",
+   "fps": 25.0,
+   "frames": 73262,
+   "duration_s": 2930.48,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/2014 THE STAR AUSTRALIAN BADMINTON OPEN-F-MS-Lin Dan (CHN) VS Simon Santoso (INA).mp4": {
+   "sha256": "8b9cac6f911b60cf3240f8426c96d55d4af931017af0c665e59002a4e54a15ed",
+   "fps": 25.0,
+   "frames": 142222,
+   "duration_s": 5688.88,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/SF - 2014 China Open -  Lin Dan vs Chou Tien Chen.mp4": {
+   "sha256": "33a3ba4819650ec444ea3b562580323dbe621727a059281c31929752f4a8f211",
+   "fps": 25.0,
+   "frames": 79469,
+   "duration_s": 3178.76,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/TOTAL BWF World Championships 2017 _ Badminton F M3-MS _ Lin Dan vs Viktor Axelsen.mp4": {
+   "sha256": "80d9c5be022baef9ce57773cbadfb28647d8e11c651fc4528eec5d8e7b32c4b7",
+   "fps": 25.033,
+   "frames": 120015,
+   "duration_s": 4794.28,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/[1080P] Lee Chong Wei vs Kento Momota - 2018 Badminton Asian Championship Semi Final.mp4": {
+   "sha256": "d3b2f63cc237ebb3f22944e12f95f8776e5a2a1031a1568f4a784e583c3e6d69",
+   "fps": 29.97,
+   "frames": 94861,
+   "duration_s": 3165.2,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/[4K50FPS] BEST MS MATCH！Lin Dan vs Lee Chong Wei _ 2011 World Championships.mp4": {
+   "sha256": "b210dc39a219d5ec5bb87ef980f5bce0d3ed1ebf1234d21d5342b24273a1f913",
+   "fps": 25.0,
+   "frames": 32651,
+   "duration_s": 1306.04,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/[HD] SF - 2014 Asian Games - MS - LIN Dan vs LEE Chong Wei (1).mp4": {
+   "sha256": "a70c12f0c1ecbc21ff27ad212bbe6a87c6cff76b0a4874c7cf735158acac4aa1",
+   "fps": 25.0,
+   "frames": 118201,
+   "duration_s": 4728.04,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/videoplayback (1) copy.mp4": {
+   "sha256": "e3209edc70f0ede17378609a5d7d254e5f17636d0aea7e13ff23300d27c4c17f",
+   "fps": 25.0,
+   "frames": 127201,
+   "duration_s": 5088.04,
+   "resolution": [
+    636,
+    360
+   ]
+  },
+  "badminton_dataset/raw/finebadminton/videos/0001.mp4": {
+   "sha256": "3ff3e2e41a37ffb2533b55df15cdf62157c96e8c9aa2e44f5b95b5394e4a5be7",
+   "fps": 30.0,
+   "frames": 126450,
+   "duration_s": 4215.0,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "badminton_dataset/raw/finebadminton/videos/0003.mp4": {
+   "sha256": "caf1434a2fe82b563b2c82cff2128620b8c075fdba5323c488d3a16c8821d337",
+   "fps": 30.0,
+   "frames": 137860,
+   "duration_s": 4595.33,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "badminton_dataset/raw/finebadminton/videos/0005.mp4": {
+   "sha256": "84a18b373a516f4ded28d5f902d318a627b7066445393606c9e5bf47fe314f92",
+   "fps": 30.0,
+   "frames": 103050,
+   "duration_s": 3435.0,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "badminton_dataset/raw/finebadminton/videos/0012.mp4": {
+   "sha256": "13f1f96c80e3ee222b6e2225768a9fddebbe21dedf0ebf1b94825b9fb9dc2549",
+   "fps": 24.736,
+   "frames": 89042,
+   "duration_s": 3599.72,
+   "resolution": [
+    1920,
+    1080
+   ]
+  },
+  "badminton_dataset/raw/finebadminton/videos/0017.mp4": {
+   "sha256": "a0528e64a80e82f3d724235cdbd6b8e83bba29614ec7c6050da622efb040e096",
+   "fps": 24.721,
+   "frames": 138727,
+   "duration_s": 5611.66,
+   "resolution": [
+    1920,
+    1080
+   ]
+  },
+  "badminton_dataset/raw/finebadminton/videos/0022.mp4": {
+   "sha256": "05a6eaa965acaecf42f4dea53597e9bb3b287b18e13a39fc2f0c940b42306e2c",
+   "fps": 24.736,
+   "frames": 77171,
+   "duration_s": 3119.82,
+   "resolution": [
+    1920,
+    1080
+   ]
+  },
+  "badminton_dataset/raw/finebadminton/videos/0025.mp4": {
+   "sha256": "b1ee3f15353a75f2ea60cd9b92e54c6c7c9a90b881c8bdb3bc64c3d80c4c0cf7",
+   "fps": 24.722,
+   "frames": 56800,
+   "duration_s": 2297.57,
+   "resolution": [
+    1920,
+    1080
+   ]
+  },
+  "badminton_dataset/raw/finebadminton/videos/0028.mp4": {
+   "sha256": "90b7d451249e52c70f08216b9c2189bf01060ef71f5dccf07a94bbf47d9baf45",
+   "fps": 24.72,
+   "frames": 73120,
+   "duration_s": 2957.94,
+   "resolution": [
+    1920,
+    1080
+   ]
+  },
+  "badminton_dataset/raw/finebadminton/videos/0033.mp4": {
+   "sha256": "65c73bbfe53f610240d06f397aaa15d65cba93421d0bc202fcef701ee12216f3",
+   "fps": 30.0,
+   "frames": 97500,
+   "duration_s": 3250.0,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "badminton_dataset/raw/finebadminton/videos/0034.mp4": {
+   "sha256": "4bed7c364181057e9ee8b91faa4282b966197b62053883bf1cc99038e81f470b",
+   "fps": 30.0,
+   "frames": 164250,
+   "duration_s": 5475.0,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "badminton_dataset/raw/finebadminton/videos/0036.mp4": {
+   "sha256": "5562eb695d217d2b2beb316cd7de690b2f47c2a881faa11b96061d894b69f63c",
+   "fps": 25.0,
+   "frames": 103476,
+   "duration_s": 4139.04,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "badminton_dataset/raw/finebadminton/videos/0038.mp4": {
+   "sha256": "ab5603cfd1a150d7c3c3d9d937ddb051ccabc6c3476879abbc79f7c0216a2fce",
+   "fps": 30.0,
+   "frames": 100896,
+   "duration_s": 3363.2,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "badminton_dataset/raw/finebadminton/videos/0039.mp4": {
+   "sha256": "e6ed08d54ee822232a130cdc5853995e59879e32e757cf72928e198760d532c0",
+   "fps": 30.0,
+   "frames": 94493,
+   "duration_s": 3149.77,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "badminton_dataset/raw/finebadminton/videos/0042.mp4": {
+   "sha256": "295bf958f2d044db727cd3a03cf2a01896d51cd9f9db1693025029d66eb47872",
+   "fps": 30.0,
+   "frames": 182251,
+   "duration_s": 6075.03,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "badminton_dataset/raw/finebadminton/videos/0043.mp4": {
+   "sha256": "1737f2229a760efcf55a99d1ea73633b5425a0619abef4406bd0ddeddb7ca1ee",
+   "fps": 30.0,
+   "frames": 103801,
+   "duration_s": 3460.03,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "badminton_dataset/raw/finebadminton/videos/0049.mp4": {
+   "sha256": "faca22d830718e969799ea8152bd6382ceae61d6a3cefb2ecc9b2a7cbee7edf5",
+   "fps": 30.0,
+   "frames": 96450,
+   "duration_s": 3215.0,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "badminton_dataset/raw/finebadminton/videos/0050.mp4": {
+   "sha256": "ccb93fdcc8833b35031fc677eab6e18fa53defd19b50cafc408e41db4efd7720",
+   "fps": 30.0,
+   "frames": 108450,
+   "duration_s": 3615.0,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "badminton_dataset/raw/finebadminton/videos/0052.mp4": {
+   "sha256": "63bdc971e6fc15a776808b3db23d00b29ead6f8b609c11094a43f7597be083c5",
+   "fps": 30.0,
+   "frames": 100050,
+   "duration_s": 3335.0,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "badminton_dataset/raw/finebadminton/videos/0053.mp4": {
+   "sha256": "ab115752e0f56d1232b36395ef011b024eb16c81f196f110bfcc07ba30fffdc5",
+   "fps": 30.0,
+   "frames": 115050,
+   "duration_s": 3835.0,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "badminton_dataset/raw/finebadminton/videos/0054.mp4": {
+   "sha256": "30328e2cf0639c744c9ede5da80e550fbb32b7a79ee09e1e75020942f915e762",
+   "fps": 30.0,
+   "frames": 137100,
+   "duration_s": 4570.0,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "badminton_dataset/raw/finebadminton/videos/0055.mp4": {
+   "sha256": "f10bf49908a9706365cadca85b2ee2ab0aa877c618a1fb58331ef961e439ffc0",
+   "fps": 30.0,
+   "frames": 126450,
+   "duration_s": 4215.0,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "badminton_dataset/raw/finebadminton/videos/0057.mp4": {
+   "sha256": "fd0223011801d6f0f23513d1b900c41458988cea8ee7d476a91407cb6a375794",
+   "fps": 30.0,
+   "frames": 149700,
+   "duration_s": 4990.0,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "badminton_dataset/raw/finebadminton/videos/0059.mp4": {
+   "sha256": "37da6616bdedab1a0874b78096cad569fd64eb18e3f66d6ad8d08a812c260235",
+   "fps": 30.0,
+   "frames": 95100,
+   "duration_s": 3170.0,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "badminton_dataset/raw/finebadminton/videos/0062.mp4": {
+   "sha256": "4adea9c472d77ec23a38a712e1e4703ba7abc2efc3f40c81a2420a341c81d658",
+   "fps": 30.0,
+   "frames": 103050,
+   "duration_s": 3435.0,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "badminton_dataset/raw/finebadminton/videos/0063.mp4": {
+   "sha256": "27c86695894940bf7a8a692a402524a078f506476e7b13d9938637ce13e27aee",
+   "fps": 30.0,
+   "frames": 111900,
+   "duration_s": 3730.0,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "badminton_dataset/raw/finebadminton/videos/0064.mp4": {
+   "sha256": "3352f96f16b84f4a7963bf85c2e48bf49155d3d34be42013f0f4816a4987c4e4",
+   "fps": 30.0,
+   "frames": 105300,
+   "duration_s": 3510.0,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "badminton_dataset/raw/finebadminton/videos/0065.mp4": {
+   "sha256": "2df7a5bf8fd52f9add4dabc13fcf0b614efe1428bc44b45501fa071ea660d90b",
+   "fps": 30.0,
+   "frames": 156600,
+   "duration_s": 5220.0,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "badminton_dataset/raw/finebadminton/videos/0068.mp4": {
+   "sha256": "ef422ac8930d248beb8f7d5d75ae7e3540138e182039e1e05219af2d0cc3ceb6",
+   "fps": 30.0,
+   "frames": 123900,
+   "duration_s": 4130.0,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "badminton_dataset/raw/finebadminton/videos/0069.mp4": {
+   "sha256": "ff31d10c185a5d58f320be656e89e8eb9da5ff53e5e4e5b3cfc68bf73bee702c",
+   "fps": 30.0,
+   "frames": 89250,
+   "duration_s": 2975.0,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "data/raw/broadcast/ShuttleSet/yt_-aOI9_JxoWc/source.mp4": {
+   "sha256": "8ce64390a71c1561599d098157b17ed57c26fcefd1a2a0831684b2818f25b1d1",
+   "fps": 25.0,
+   "frames": 95417,
+   "duration_s": 3816.68,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "data/raw/broadcast/ShuttleSet/yt_32j2Tg64Zbg/source.mp4": {
+   "sha256": "2f81119f059a8dff6deb2ce30ebe9fba559b3c48911406919b3f5db34abda846",
+   "fps": 25.0,
+   "frames": 85921,
+   "duration_s": 3436.84,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "data/raw/broadcast/ShuttleSet/yt_4e3JJ4rvT3Q/source.mp4": {
+   "sha256": "bf8df23b301f2ac8c5a7ff4d2ee69c346cf4fa7d59e5a75d96c3be6746cc89a0",
+   "fps": 25.0,
+   "frames": 81650,
+   "duration_s": 3266.0,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "data/raw/broadcast/ShuttleSet/yt_4rQUHv9oGpI/source.mp4": {
+   "sha256": "59411446be1030d3d8cb429e8970cd2bfe2d8ea89a82f0883b2b1150bb253033",
+   "fps": 30.0,
+   "frames": 104399,
+   "duration_s": 3479.97,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "data/raw/broadcast/ShuttleSet/yt_5W6txLGZ1Rs/source.mp4": {
+   "sha256": "8719b0df25a5578d77a760176248bbe14bf664f9932187bf2b85bd0f326c0947",
+   "fps": 25.0,
+   "frames": 120939,
+   "duration_s": 4837.56,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "data/raw/broadcast/ShuttleSet/yt_5kS_a7vS5xI/source.mp4": {
+   "sha256": "2ef7e7e071f192df2ba25ff532f01e0258019ed9f74efb524c153ff1f7a064b7",
+   "fps": 25.0,
+   "frames": 92040,
+   "duration_s": 3681.6,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "data/raw/broadcast/ShuttleSet/yt_8u_UHCnYSkk/source.mp4": {
+   "sha256": "8c1e9bba83e5df805f7d54c280549c5a4f8e7d7ec2984a4a0069a326d9cac804",
+   "fps": 30.0,
+   "frames": 100896,
+   "duration_s": 3363.2,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "data/raw/broadcast/ShuttleSet/yt_D27aAZvuRTw/source.mp4": {
+   "sha256": "26857e92bb837fca6e98dc3c54e6dbd9450648b991c890002a68849176ab3755",
+   "fps": 30.0,
+   "frames": 100050,
+   "duration_s": 3335.0,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "data/raw/broadcast/ShuttleSet/yt_FZPrpoGdyHI/source.mp4": {
+   "sha256": "f20dee8c3438d0a2ff5ac70a6dc52ab5d0f12374a72913d09289226ad60142aa",
+   "fps": 30.0,
+   "frames": 94493,
+   "duration_s": 3149.77,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "data/raw/broadcast/ShuttleSet/yt_G9r400zkkz8/source.mp4": {
+   "sha256": "694c729153ef51eb0f3e35265c6393c07257c117ed79eb97354ec4ea41dc7d00",
+   "fps": 25.0,
+   "frames": 110727,
+   "duration_s": 4429.08,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "data/raw/broadcast/ShuttleSet/yt_IDSr0z5f52k/source.mp4": {
+   "sha256": "987409c5ee3dcd2b9c9cef435a8acc9b5b616dde37f3607da8f921b886103406",
+   "fps": 30.0,
+   "frames": 78900,
+   "duration_s": 2630.0,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "data/raw/broadcast/ShuttleSet/yt_IuXmsimDOW8/source.mp4": {
+   "sha256": "674c2bd424758404a8afa9d83ac25efaedbbfafd5e3d5a05bfcc1649a0aa6cca",
+   "fps": 30.0,
+   "frames": 114600,
+   "duration_s": 3820.0,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "data/raw/broadcast/ShuttleSet/yt_Mawo3l3Hb9E/source.mp4": {
+   "sha256": "52fc13227bcba52d357eb6b0b68fa99c54af45d785b5c2928a358d7a2be48f40",
+   "fps": 30.0,
+   "frames": 99150,
+   "duration_s": 3305.0,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "data/raw/broadcast/ShuttleSet/yt_NlDrJyQUTSI/source.mp4": {
+   "sha256": "a9cc7fbb2571d52b1a33b95cbe8261efcee1834badf30dabeb4182d684537763",
+   "fps": 30.0,
+   "frames": 134850,
+   "duration_s": 4495.0,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "data/raw/broadcast/ShuttleSet/yt_O669aZhH0LI/source.mp4": {
+   "sha256": "8d5bbc888e370491fa1349fc7f07cbe948fe5938af0399e0a5bd810d6fb5f6b1",
+   "fps": 25.0,
+   "frames": 154393,
+   "duration_s": 6175.72,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "data/raw/broadcast/ShuttleSet/yt_OH6dnTXhZy4/source.mp4": {
+   "sha256": "872d483e4fa2f2f6ce86526dd30a926df2dea723fecea6e9594e4677dd4b0c5e",
+   "fps": 30.0,
+   "frames": 118950,
+   "duration_s": 3965.0,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "data/raw/broadcast/ShuttleSet/yt_OzRtd3D0hEo/source.mp4": {
+   "sha256": "57d215398175c9b6086661e7fa40d504701c1e9809d6b494bb12f6229cde95cb",
+   "fps": 30.0,
+   "frames": 99450,
+   "duration_s": 3315.0,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "data/raw/broadcast/ShuttleSet/yt_RRI_k2KZgOM/source.mp4": {
+   "sha256": "d003144c5bf1dfaaffb1c261c055e9fb9e2f643f2f156f018ca0e6ea449c5dfa",
+   "fps": 30.0,
+   "frames": 91050,
+   "duration_s": 3035.0,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "data/raw/broadcast/ShuttleSet/yt_SYyvDrUgClc/source.mp4": {
+   "sha256": "40be42f792f007a25e4df07bc4c5c385feb896a65876993d02d8cab05e162ca0",
+   "fps": 25.0,
+   "frames": 151301,
+   "duration_s": 6052.04,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "data/raw/broadcast/ShuttleSet/yt_TXT-qlniM90/source.mp4": {
+   "sha256": "585c3558de66715b4c6528dc383947cd1926b022d8b8a3b9c2ba4957e75b1e2e",
+   "fps": 30.0,
+   "frames": 97500,
+   "duration_s": 3250.0,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "data/raw/broadcast/ShuttleSet/yt_XYY6YXv6Nss/source.mp4": {
+   "sha256": "25f516fd11bf591b20b6f1861a42a7d77d75521efa1415a855282d0178f4c5fe",
+   "fps": 30.0,
+   "frames": 108900,
+   "duration_s": 3630.0,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "data/raw/broadcast/ShuttleSet/yt_XmJ-OdVFQtk/source.mp4": {
+   "sha256": "cac5d0c3ac8339f5b6c2b9f4705f43dbea3de07dbcdf37d0121f681ecfcf97a0",
+   "fps": 30.0,
+   "frames": 112650,
+   "duration_s": 3755.0,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "data/raw/broadcast/ShuttleSet/yt_YP8YlZkrQq8/source.mp4": {
+   "sha256": "0a1ccbf2a3af436eb12b6e84b556e745906e8858139afcdc2d1c65792708722e",
+   "fps": 30.0,
+   "frames": 164250,
+   "duration_s": 5475.0,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "data/raw/broadcast/ShuttleSet/yt_eugfCRwSBJo/source.mp4": {
+   "sha256": "3cb10ad9b37b0b057cf4429dd50038b1112401e001669ade85559548df195e41",
+   "fps": 25.0,
+   "frames": 107901,
+   "duration_s": 4316.04,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "data/raw/broadcast/ShuttleSet/yt_gJ_KHu0EC6I/source.mp4": {
+   "sha256": "c26e0cb2e9d8fb275328710dfe7ab23236af5a38eb4649fcb0ada7dd6e74dffc",
+   "fps": 30.0,
+   "frames": 79200,
+   "duration_s": 2640.0,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "data/raw/broadcast/ShuttleSet/yt_gloiZ_gTJaE/source.mp4": {
+   "sha256": "407be20d3a3f4b04df2574b540aa68fd3fe7befca0d658fd18edf77e3d559dcb",
+   "fps": 30.0,
+   "frames": 100349,
+   "duration_s": 3344.97,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "data/raw/broadcast/ShuttleSet/yt_j7_cjmJDYNU/source.mp4": {
+   "sha256": "6c6659cc624e0914178b0465f74d72b4050a57527c57023e911c8f10bded22e2",
+   "fps": 30.0,
+   "frames": 144450,
+   "duration_s": 4815.0,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "data/raw/broadcast/ShuttleSet/yt_o51ingUOU20/source.mp4": {
+   "sha256": "d0b018b225c02cd18949f9f6cb70d5752e783e11770a032d882b7ab03c2bbb49",
+   "fps": 30.0,
+   "frames": 87150,
+   "duration_s": 2905.0,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "data/raw/broadcast/ShuttleSet/yt_rSK9Qx8LapE/source.mp4": {
+   "sha256": "4103979529a2ad187b0494b8e599d14c5cc2335a7153082ac994edabb5f02cea",
+   "fps": 30.0,
+   "frames": 97050,
+   "duration_s": 3235.0,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "data/raw/broadcast/ShuttleSet/yt_vfzkc3lFTdM/source.mp4": {
+   "sha256": "95a54e5d917216ddf77b282e89feb2735d7518a203ef0eebe4e7a1b4b9b21ee6",
+   "fps": 30.0,
+   "frames": 97950,
+   "duration_s": 3265.0,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "data/raw/broadcast/ShuttleSet/yt_yD6WKVqsAKc/source.mp4": {
+   "sha256": "80c20028bb085875e1f134bf25fe58e8f2835d6770003a94233e097937dadcd7",
+   "fps": 25.0,
+   "frames": 130581,
+   "duration_s": 5223.24,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "data/raw/broadcast/ShuttleSet/yt_yr2JQTdzNjY/source.mp4": {
+   "sha256": "3a2667b9c3412999193a58ebcb0a9ab4556a85d25094b1bcf87c71b1ce103178",
+   "fps": 30.0,
+   "frames": 133950,
+   "duration_s": 4465.0,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "data/raw/broadcast/ShuttleSet/yt_yu9oyMXRGHY/source.mp4": {
+   "sha256": "0fc33a1d91c67919a5b013576cb76af56e831c66160e790c8641475e3c8298e5",
+   "fps": 25.0,
+   "frames": 149487,
+   "duration_s": 5979.48,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "data/raw/broadcast/ShuttleSet/yt_boQC4J4E1ZQ/source.mp4": {
+   "sha256": "fb29d856fe7daa03587dc7cf5d14103f74727da9c8857222e733b0efec5615d5",
+   "fps": 25.0,
+   "frames": 113751,
+   "duration_s": 4550.04,
+   "resolution": [
+    1280,
+    720
+   ]
+  },
+  "data/raw/broadcast/ShuttleSet/yt_y6QbtrTV-K0/source.mp4": {
+   "sha256": "6586c56e74a7a297bc1a119b052ed384e8ce8805e214d0d8580b2dfdd94e6512",
+   "fps": 25.0,
+   "frames": 103476,
+   "duration_s": 4139.04,
+   "resolution": [
+    1280,
+    720
+   ]
+  }
+ },
+ "canonical_sha": {
+  "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/2011 OSIM BWF World Superseries Finals-MS-MS - Group A-Chong Wei Lee vs. Peter Hoeg Gade.mp4": "2b8095bfdc3d9e7b89242667badc21e38abe4ca0a98cd014b0540364a1d5c6ff",
+  "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/2011 OSIM BWF World Superseries Finals-MS-MS - Group B-Dan Lin vs. Kenichi Tago.mp4": "8ac4dfb7b7cb045bb975c05827033588766e491b26402a5388a9b4507d5f0d81",
+  "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/2014 THE STAR AUSTRALIAN BADMINTON OPEN-F-MS-Lin Dan (CHN) VS Simon Santoso (INA).mp4": "8b9cac6f911b60cf3240f8426c96d55d4af931017af0c665e59002a4e54a15ed",
+  "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/SF - 2014 China Open -  Lin Dan vs Chou Tien Chen.mp4": "33a3ba4819650ec444ea3b562580323dbe621727a059281c31929752f4a8f211",
+  "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/TOTAL BWF World Championships 2017 _ Badminton F M3-MS _ Lin Dan vs Viktor Axelsen.mp4": "80d9c5be022baef9ce57773cbadfb28647d8e11c651fc4528eec5d8e7b32c4b7",
+  "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/[1080P] Lee Chong Wei vs Kento Momota - 2018 Badminton Asian Championship Semi Final.mp4": "d3b2f63cc237ebb3f22944e12f95f8776e5a2a1031a1568f4a784e583c3e6d69",
+  "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/[4K50FPS] BEST MS MATCH！Lin Dan vs Lee Chong Wei _ 2011 World Championships.mp4": "b210dc39a219d5ec5bb87ef980f5bce0d3ed1ebf1234d21d5342b24273a1f913",
+  "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/[HD] SF - 2014 Asian Games - MS - LIN Dan vs LEE Chong Wei (1).mp4": "a70c12f0c1ecbc21ff27ad212bbe6a87c6cff76b0a4874c7cf735158acac4aa1",
+  "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/videoplayback (1) copy.mp4": "e3209edc70f0ede17378609a5d7d254e5f17636d0aea7e13ff23300d27c4c17f",
+  "badminton_dataset/raw/finebadminton/videos/0001.mp4": "3ff3e2e41a37ffb2533b55df15cdf62157c96e8c9aa2e44f5b95b5394e4a5be7",
+  "badminton_dataset/raw/finebadminton/videos/0003.mp4": "caf1434a2fe82b563b2c82cff2128620b8c075fdba5323c488d3a16c8821d337",
+  "badminton_dataset/raw/finebadminton/videos/0005.mp4": "84a18b373a516f4ded28d5f902d318a627b7066445393606c9e5bf47fe314f92",
+  "badminton_dataset/raw/finebadminton/videos/0012.mp4": "13f1f96c80e3ee222b6e2225768a9fddebbe21dedf0ebf1b94825b9fb9dc2549",
+  "badminton_dataset/raw/finebadminton/videos/0017.mp4": "a0528e64a80e82f3d724235cdbd6b8e83bba29614ec7c6050da622efb040e096",
+  "badminton_dataset/raw/finebadminton/videos/0022.mp4": "05a6eaa965acaecf42f4dea53597e9bb3b287b18e13a39fc2f0c940b42306e2c",
+  "badminton_dataset/raw/finebadminton/videos/0025.mp4": "b1ee3f15353a75f2ea60cd9b92e54c6c7c9a90b881c8bdb3bc64c3d80c4c0cf7",
+  "badminton_dataset/raw/finebadminton/videos/0028.mp4": "90b7d451249e52c70f08216b9c2189bf01060ef71f5dccf07a94bbf47d9baf45",
+  "badminton_dataset/raw/finebadminton/videos/0033.mp4": "585c3558de66715b4c6528dc383947cd1926b022d8b8a3b9c2ba4957e75b1e2e",
+  "badminton_dataset/raw/finebadminton/videos/0034.mp4": "0a1ccbf2a3af436eb12b6e84b556e745906e8858139afcdc2d1c65792708722e",
+  "badminton_dataset/raw/finebadminton/videos/0036.mp4": "6586c56e74a7a297bc1a119b052ed384e8ce8805e214d0d8580b2dfdd94e6512",
+  "badminton_dataset/raw/finebadminton/videos/0038.mp4": "8c1e9bba83e5df805f7d54c280549c5a4f8e7d7ec2984a4a0069a326d9cac804",
+  "badminton_dataset/raw/finebadminton/videos/0039.mp4": "f20dee8c3438d0a2ff5ac70a6dc52ab5d0f12374a72913d09289226ad60142aa",
+  "badminton_dataset/raw/finebadminton/videos/0042.mp4": "295bf958f2d044db727cd3a03cf2a01896d51cd9f9db1693025029d66eb47872",
+  "badminton_dataset/raw/finebadminton/videos/0043.mp4": "1737f2229a760efcf55a99d1ea73633b5425a0619abef4406bd0ddeddb7ca1ee",
+  "badminton_dataset/raw/finebadminton/videos/0049.mp4": "faca22d830718e969799ea8152bd6382ceae61d6a3cefb2ecc9b2a7cbee7edf5",
+  "badminton_dataset/raw/finebadminton/videos/0050.mp4": "ccb93fdcc8833b35031fc677eab6e18fa53defd19b50cafc408e41db4efd7720",
+  "badminton_dataset/raw/finebadminton/videos/0052.mp4": "63bdc971e6fc15a776808b3db23d00b29ead6f8b609c11094a43f7597be083c5",
+  "badminton_dataset/raw/finebadminton/videos/0053.mp4": "ab115752e0f56d1232b36395ef011b024eb16c81f196f110bfcc07ba30fffdc5",
+  "badminton_dataset/raw/finebadminton/videos/0054.mp4": "30328e2cf0639c744c9ede5da80e550fbb32b7a79ee09e1e75020942f915e762",
+  "badminton_dataset/raw/finebadminton/videos/0055.mp4": "f10bf49908a9706365cadca85b2ee2ab0aa877c618a1fb58331ef961e439ffc0",
+  "badminton_dataset/raw/finebadminton/videos/0057.mp4": "fd0223011801d6f0f23513d1b900c41458988cea8ee7d476a91407cb6a375794",
+  "badminton_dataset/raw/finebadminton/videos/0059.mp4": "37da6616bdedab1a0874b78096cad569fd64eb18e3f66d6ad8d08a812c260235",
+  "badminton_dataset/raw/finebadminton/videos/0062.mp4": "4adea9c472d77ec23a38a712e1e4703ba7abc2efc3f40c81a2420a341c81d658",
+  "badminton_dataset/raw/finebadminton/videos/0063.mp4": "27c86695894940bf7a8a692a402524a078f506476e7b13d9938637ce13e27aee",
+  "badminton_dataset/raw/finebadminton/videos/0064.mp4": "3352f96f16b84f4a7963bf85c2e48bf49155d3d34be42013f0f4816a4987c4e4",
+  "badminton_dataset/raw/finebadminton/videos/0065.mp4": "2df7a5bf8fd52f9add4dabc13fcf0b614efe1428bc44b45501fa071ea660d90b",
+  "badminton_dataset/raw/finebadminton/videos/0068.mp4": "ef422ac8930d248beb8f7d5d75ae7e3540138e182039e1e05219af2d0cc3ceb6",
+  "badminton_dataset/raw/finebadminton/videos/0069.mp4": "ff31d10c185a5d58f320be656e89e8eb9da5ff53e5e4e5b3cfc68bf73bee702c",
+  "data/raw/broadcast/ShuttleSet/yt_-aOI9_JxoWc/source.mp4": "8ce64390a71c1561599d098157b17ed57c26fcefd1a2a0831684b2818f25b1d1",
+  "data/raw/broadcast/ShuttleSet/yt_32j2Tg64Zbg/source.mp4": "2f81119f059a8dff6deb2ce30ebe9fba559b3c48911406919b3f5db34abda846",
+  "data/raw/broadcast/ShuttleSet/yt_4e3JJ4rvT3Q/source.mp4": "bf8df23b301f2ac8c5a7ff4d2ee69c346cf4fa7d59e5a75d96c3be6746cc89a0",
+  "data/raw/broadcast/ShuttleSet/yt_4rQUHv9oGpI/source.mp4": "59411446be1030d3d8cb429e8970cd2bfe2d8ea89a82f0883b2b1150bb253033",
+  "data/raw/broadcast/ShuttleSet/yt_5W6txLGZ1Rs/source.mp4": "8719b0df25a5578d77a760176248bbe14bf664f9932187bf2b85bd0f326c0947",
+  "data/raw/broadcast/ShuttleSet/yt_5kS_a7vS5xI/source.mp4": "2ef7e7e071f192df2ba25ff532f01e0258019ed9f74efb524c153ff1f7a064b7",
+  "data/raw/broadcast/ShuttleSet/yt_8u_UHCnYSkk/source.mp4": "8c1e9bba83e5df805f7d54c280549c5a4f8e7d7ec2984a4a0069a326d9cac804",
+  "data/raw/broadcast/ShuttleSet/yt_D27aAZvuRTw/source.mp4": "26857e92bb837fca6e98dc3c54e6dbd9450648b991c890002a68849176ab3755",
+  "data/raw/broadcast/ShuttleSet/yt_FZPrpoGdyHI/source.mp4": "f20dee8c3438d0a2ff5ac70a6dc52ab5d0f12374a72913d09289226ad60142aa",
+  "data/raw/broadcast/ShuttleSet/yt_G9r400zkkz8/source.mp4": "694c729153ef51eb0f3e35265c6393c07257c117ed79eb97354ec4ea41dc7d00",
+  "data/raw/broadcast/ShuttleSet/yt_IDSr0z5f52k/source.mp4": "987409c5ee3dcd2b9c9cef435a8acc9b5b616dde37f3607da8f921b886103406",
+  "data/raw/broadcast/ShuttleSet/yt_IuXmsimDOW8/source.mp4": "674c2bd424758404a8afa9d83ac25efaedbbfafd5e3d5a05bfcc1649a0aa6cca",
+  "data/raw/broadcast/ShuttleSet/yt_Mawo3l3Hb9E/source.mp4": "52fc13227bcba52d357eb6b0b68fa99c54af45d785b5c2928a358d7a2be48f40",
+  "data/raw/broadcast/ShuttleSet/yt_NlDrJyQUTSI/source.mp4": "a9cc7fbb2571d52b1a33b95cbe8261efcee1834badf30dabeb4182d684537763",
+  "data/raw/broadcast/ShuttleSet/yt_O669aZhH0LI/source.mp4": "8d5bbc888e370491fa1349fc7f07cbe948fe5938af0399e0a5bd810d6fb5f6b1",
+  "data/raw/broadcast/ShuttleSet/yt_OH6dnTXhZy4/source.mp4": "872d483e4fa2f2f6ce86526dd30a926df2dea723fecea6e9594e4677dd4b0c5e",
+  "data/raw/broadcast/ShuttleSet/yt_OzRtd3D0hEo/source.mp4": "57d215398175c9b6086661e7fa40d504701c1e9809d6b494bb12f6229cde95cb",
+  "data/raw/broadcast/ShuttleSet/yt_RRI_k2KZgOM/source.mp4": "d003144c5bf1dfaaffb1c261c055e9fb9e2f643f2f156f018ca0e6ea449c5dfa",
+  "data/raw/broadcast/ShuttleSet/yt_SYyvDrUgClc/source.mp4": "40be42f792f007a25e4df07bc4c5c385feb896a65876993d02d8cab05e162ca0",
+  "data/raw/broadcast/ShuttleSet/yt_TXT-qlniM90/source.mp4": "585c3558de66715b4c6528dc383947cd1926b022d8b8a3b9c2ba4957e75b1e2e",
+  "data/raw/broadcast/ShuttleSet/yt_XYY6YXv6Nss/source.mp4": "25f516fd11bf591b20b6f1861a42a7d77d75521efa1415a855282d0178f4c5fe",
+  "data/raw/broadcast/ShuttleSet/yt_XmJ-OdVFQtk/source.mp4": "cac5d0c3ac8339f5b6c2b9f4705f43dbea3de07dbcdf37d0121f681ecfcf97a0",
+  "data/raw/broadcast/ShuttleSet/yt_YP8YlZkrQq8/source.mp4": "0a1ccbf2a3af436eb12b6e84b556e745906e8858139afcdc2d1c65792708722e",
+  "data/raw/broadcast/ShuttleSet/yt_eugfCRwSBJo/source.mp4": "3cb10ad9b37b0b057cf4429dd50038b1112401e001669ade85559548df195e41",
+  "data/raw/broadcast/ShuttleSet/yt_gJ_KHu0EC6I/source.mp4": "c26e0cb2e9d8fb275328710dfe7ab23236af5a38eb4649fcb0ada7dd6e74dffc",
+  "data/raw/broadcast/ShuttleSet/yt_gloiZ_gTJaE/source.mp4": "407be20d3a3f4b04df2574b540aa68fd3fe7befca0d658fd18edf77e3d559dcb",
+  "data/raw/broadcast/ShuttleSet/yt_j7_cjmJDYNU/source.mp4": "6c6659cc624e0914178b0465f74d72b4050a57527c57023e911c8f10bded22e2",
+  "data/raw/broadcast/ShuttleSet/yt_o51ingUOU20/source.mp4": "d0b018b225c02cd18949f9f6cb70d5752e783e11770a032d882b7ab03c2bbb49",
+  "data/raw/broadcast/ShuttleSet/yt_rSK9Qx8LapE/source.mp4": "4103979529a2ad187b0494b8e599d14c5cc2335a7153082ac994edabb5f02cea",
+  "data/raw/broadcast/ShuttleSet/yt_vfzkc3lFTdM/source.mp4": "95a54e5d917216ddf77b282e89feb2735d7518a203ef0eebe4e7a1b4b9b21ee6",
+  "data/raw/broadcast/ShuttleSet/yt_yD6WKVqsAKc/source.mp4": "80c20028bb085875e1f134bf25fe58e8f2835d6770003a94233e097937dadcd7",
+  "data/raw/broadcast/ShuttleSet/yt_yr2JQTdzNjY/source.mp4": "3a2667b9c3412999193a58ebcb0a9ab4556a85d25094b1bcf87c71b1ce103178",
+  "data/raw/broadcast/ShuttleSet/yt_yu9oyMXRGHY/source.mp4": "0fc33a1d91c67919a5b013576cb76af56e831c66160e790c8641475e3c8298e5",
+  "data/raw/broadcast/ShuttleSet/yt_boQC4J4E1ZQ/source.mp4": "fb29d856fe7daa03587dc7cf5d14103f74727da9c8857222e733b0efec5615d5",
+  "data/raw/broadcast/ShuttleSet/yt_y6QbtrTV-K0/source.mp4": "6586c56e74a7a297bc1a119b052ed384e8ce8805e214d0d8580b2dfdd94e6512",
+  "badminton_dataset/raw/finebadminton/videos/0011.mp4": "fb29d856fe7daa03587dc7cf5d14103f74727da9c8857222e733b0efec5615d5",
+  "badminton_dataset/raw/finebadminton/videos/0035.mp4": "40be42f792f007a25e4df07bc4c5c385feb896a65876993d02d8cab05e162ca0",
+  "badminton_dataset/raw/finebadminton/videos/0037.mp4": "3a2667b9c3412999193a58ebcb0a9ab4556a85d25094b1bcf87c71b1ce103178",
+  "badminton_dataset/raw/finebadminton/videos/0040.mp4": "8d5bbc888e370491fa1349fc7f07cbe948fe5938af0399e0a5bd810d6fb5f6b1"
+ },
+ "same_broadcast_pairs": [
+  {
+   "finebadminton": "badminton_dataset/raw/finebadminton/videos/0011.mp4",
+   "shuttleset": "data/raw/broadcast/ShuttleSet/yt_boQC4J4E1ZQ/source.mp4",
+   "match": "Kento_MOMOTA_Viktor_AXELSEN_Malaysia_Masters_2020_Finals"
+  },
+  {
+   "finebadminton": "badminton_dataset/raw/finebadminton/videos/0033.mp4",
+   "shuttleset": "data/raw/broadcast/ShuttleSet/yt_TXT-qlniM90/source.mp4",
+   "match": "An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals"
+  },
+  {
+   "finebadminton": "badminton_dataset/raw/finebadminton/videos/0034.mp4",
+   "shuttleset": "data/raw/broadcast/ShuttleSet/yt_YP8YlZkrQq8/source.mp4",
+   "match": "Anders_Antonsen_Sameer_Verma_TOYOTA_THAILAND_OPEN_2021_QuarterFinals"
+  },
+  {
+   "finebadminton": "badminton_dataset/raw/finebadminton/videos/0035.mp4",
+   "shuttleset": "data/raw/broadcast/ShuttleSet/yt_SYyvDrUgClc/source.mp4",
+   "match": "Kento_MOMOTA_CHOU_Tien_Chen_Denmark_Open_2018_Finals"
+  },
+  {
+   "finebadminton": "badminton_dataset/raw/finebadminton/videos/0036.mp4",
+   "shuttleset": "data/raw/broadcast/ShuttleSet/yt_y6QbtrTV-K0/source.mp4",
+   "match": "CHEN_Long_CHOU_Tien_Chen_Denmark_Open_2019_QuarterFinal"
+  },
+  {
+   "finebadminton": "badminton_dataset/raw/finebadminton/videos/0037.mp4",
+   "shuttleset": "data/raw/broadcast/ShuttleSet/yt_yr2JQTdzNjY/source.mp4",
+   "match": "Ng_Ka_Long_Angus_Kidambi_Srikanth_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals"
+  },
+  {
+   "finebadminton": "badminton_dataset/raw/finebadminton/videos/0038.mp4",
+   "shuttleset": "data/raw/broadcast/ShuttleSet/yt_8u_UHCnYSkk/source.mp4",
+   "match": "Mia_Blichfeldt_Busanan_Ongbamrungphan_YONEX_Thailand_Open_2021_QuarterFinals"
+  },
+  {
+   "finebadminton": "badminton_dataset/raw/finebadminton/videos/0039.mp4",
+   "shuttleset": "data/raw/broadcast/ShuttleSet/yt_FZPrpoGdyHI/source.mp4",
+   "match": "Carolina_Marin_Supanida_Katethong_YONEX_Thailand_Open_2021_QuarterFinals"
+  },
+  {
+   "finebadminton": "badminton_dataset/raw/finebadminton/videos/0040.mp4",
+   "shuttleset": "data/raw/broadcast/ShuttleSet/yt_O669aZhH0LI/source.mp4",
+   "match": "Kento_MOMOTA_CHOU_Tien_Chen_Fuzhou_Open_2019_Finals"
+  }
+ ],
+ "geometry_checks": {
+  "badminton_dataset/raw/finebadminton/videos/0001.mp4|badminton_dataset/raw/finebadminton/videos/0055.mp4": {
+   "verdict": "DIFFERENT_VIDEO_SAME_GEOMETRY",
+   "frame_hash_distances": [
+    17,
+    10,
+    12,
+    19,
+    4
+   ]
+  },
+  "badminton_dataset/raw/finebadminton/videos/0005.mp4|badminton_dataset/raw/finebadminton/videos/0062.mp4": {
+   "verdict": "DIFFERENT_VIDEO_SAME_GEOMETRY",
+   "frame_hash_distances": [
+    10,
+    25,
+    13,
+    10,
+    11
+   ]
+  },
+  "badminton_dataset/raw/finebadminton/videos/0033.mp4|data/raw/broadcast/ShuttleSet/yt_TXT-qlniM90/source.mp4": {
+   "verdict": "KNOWN_SAME_BROADCAST"
+  },
+  "badminton_dataset/raw/finebadminton/videos/0034.mp4|data/raw/broadcast/ShuttleSet/yt_YP8YlZkrQq8/source.mp4": {
+   "verdict": "KNOWN_SAME_BROADCAST"
+  },
+  "badminton_dataset/raw/finebadminton/videos/0036.mp4|data/raw/broadcast/ShuttleSet/yt_y6QbtrTV-K0/source.mp4": {
+   "verdict": "KNOWN_SAME_BROADCAST"
+  },
+  "badminton_dataset/raw/finebadminton/videos/0038.mp4|data/raw/broadcast/ShuttleSet/yt_8u_UHCnYSkk/source.mp4": {
+   "verdict": "KNOWN_SAME_BROADCAST"
+  },
+  "badminton_dataset/raw/finebadminton/videos/0039.mp4|data/raw/broadcast/ShuttleSet/yt_FZPrpoGdyHI/source.mp4": {
+   "verdict": "KNOWN_SAME_BROADCAST"
+  },
+  "badminton_dataset/raw/finebadminton/videos/0052.mp4|data/raw/broadcast/ShuttleSet/yt_D27aAZvuRTw/source.mp4": {
+   "verdict": "DIFFERENT_VIDEO_SAME_GEOMETRY",
+   "frame_hash_distances": [
+    14,
+    30,
+    29,
+    19,
+    36
+   ]
+  }
+ },
+ "new_duplicates": [],
+ "identical_sha_groups": [],
+ "identical_geometry_groups": [
+  [
+   "badminton_dataset/raw/finebadminton/videos/0001.mp4",
+   "badminton_dataset/raw/finebadminton/videos/0055.mp4"
+  ],
+  [
+   "badminton_dataset/raw/finebadminton/videos/0005.mp4",
+   "badminton_dataset/raw/finebadminton/videos/0062.mp4"
+  ],
+  [
+   "badminton_dataset/raw/finebadminton/videos/0033.mp4",
+   "data/raw/broadcast/ShuttleSet/yt_TXT-qlniM90/source.mp4"
+  ],
+  [
+   "badminton_dataset/raw/finebadminton/videos/0034.mp4",
+   "data/raw/broadcast/ShuttleSet/yt_YP8YlZkrQq8/source.mp4"
+  ],
+  [
+   "badminton_dataset/raw/finebadminton/videos/0036.mp4",
+   "data/raw/broadcast/ShuttleSet/yt_y6QbtrTV-K0/source.mp4"
+  ],
+  [
+   "badminton_dataset/raw/finebadminton/videos/0038.mp4",
+   "data/raw/broadcast/ShuttleSet/yt_8u_UHCnYSkk/source.mp4"
+  ],
+  [
+   "badminton_dataset/raw/finebadminton/videos/0039.mp4",
+   "data/raw/broadcast/ShuttleSet/yt_FZPrpoGdyHI/source.mp4"
+  ],
+  [
+   "badminton_dataset/raw/finebadminton/videos/0052.mp4",
+   "data/raw/broadcast/ShuttleSet/yt_D27aAZvuRTw/source.mp4"
+  ]
+ ]
+}

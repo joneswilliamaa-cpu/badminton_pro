@@ -1,0 +1,78 @@
+{
+ "status": "NOT_ESTABLISHED",
+ "reason": "no_candidate_model_trained",
+ "detail": "No 9-class model was trained. The release gate stopped at its hard requirement (serve subtypes): high_serve and low_serve have 0 instances in every corpus in this repository. Inventing these numbers, or reporting the 7 trainable classes as if they were the 9, would be the specific dishonesty this gate exists to prevent.",
+ "generated_at": "2026-09-22T04:52:42.458216+00:00",
+ "taxonomy_version": "stroke-9-class-v1",
+ "confusion_matrix": null,
+ "macro_f1": null,
+ "weighted_f1": null,
+ "total_samples": null,
+ "per_class": {
+  "smash": {
+   "precision": null,
+   "recall": null,
+   "f1": null,
+   "support": null,
+   "status": "NOT_ESTABLISHED"
+  },
+  "drop": {
+   "precision": null,
+   "recall": null,
+   "f1": null,
+   "support": null,
+   "status": "NOT_ESTABLISHED"
+  },
+  "clear": {
+   "precision": null,
+   "recall": null,
+   "f1": null,
+   "support": null,
+   "status": "NOT_ESTABLISHED"
+  },
+  "drive": {
+   "precision": null,
+   "recall": null,
+   "f1": null,
+   "support": null,
+   "status": "NOT_ESTABLISHED"
+  },
+  "lift": {
+   "precision": null,
+   "recall": null,
+   "f1": null,
+   "support": null,
+   "status": "NOT_ESTABLISHED"
+  },
+  "net_shot": {
+   "precision": null,
+   "recall": null,
+   "f1": null,
+   "support": null,
+   "status": "NOT_ESTABLISHED"
+  },
+  "high_serve": {
+   "precision": null,
+   "recall": null,
+   "f1": null,
+   "support": null,
+   "status": "NOT_ESTABLISHED"
+  },
+  "flick_serve": {
+   "precision": null,
+   "recall": null,
+   "f1": null,
+   "support": null,
+   "status": "NOT_ESTABLISHED"
+  },
+  "low_serve": {
+   "precision": null,
+   "recall": null,
+   "f1": null,
+   "support": null,
+   "status": "NOT_ESTABLISHED"
+  }
+ },
+ "test_set_touched": false,
+ "note": "The test split EXISTS and is disjoint by match (see stroke_split_integrity.json) but has never been evaluated against, because there is no model to evaluate."
+}

@@ -1,0 +1,1713 @@
+{
+ "method": "Verify that downloaded source videos actually correspond to their annotations, frame by frame.",
+ "thresholds": {
+  "time_consistency_min": 0.98,
+  "hit_rate_at_zero_min": 0.75,
+  "must_peak_at_zero": true,
+  "must_beat_borrowed_location_by": 0.3,
+  "hit_px_at_1280x720": 60,
+  "sample_per_video": 24,
+  "offsets_frames": [
+   -60,
+   -30,
+   0,
+   30,
+   60
+  ]
+ },
+ "verdict_counts": {
+  "FRAME_ALIGNMENT_PASS": 36,
+  "FRAME_ALIGNMENT_FAIL": 2,
+  "FRAME_ALIGNMENT_REVIEW": 3
+ },
+ "videos": [
+  {
+   "video_id": "yt_-aOI9_JxoWc",
+   "match_id": "CHEN_Long_CHOU_Tien_Chen_World_Tour_Finals_Group_Stage",
+   "video_sha256": "8ce64390a71c1561599d098157b17ed57c26fcefd1a2a0831684b2818f25b1d1",
+   "measured_fps": 25.0,
+   "frame_count": 95417,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/CHEN_Long_CHOU_Tien_Chen_World_Tour_Finals_Group_Stage/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/CHEN_Long_CHOU_Tien_Chen_World_Tour_Finals_Group_Stage/set2.csv"
+   ],
+   "strokes": 860,
+   "time_consistency": 1.0,
+   "time_consistent_strokes": 860,
+   "time_checked_strokes": 860,
+   "frames_in_range": true,
+   "max_frame_num": 88793,
+   "coordinate_max": [
+    904.0,
+    662.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.333,
+    "-30": 0.333,
+    "0": 0.917,
+    "30": 0.292,
+    "60": 0.25
+   },
+   "hit_rate_borrowed_location_control": 0.25,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "yt_32j2Tg64Zbg",
+   "match_id": "CHOU_Tien_Chen_Anders_ANTONSEN_Fuzhou_Open_2019_Semi-finals",
+   "video_sha256": "2f81119f059a8dff6deb2ce30ebe9fba559b3c48911406919b3f5db34abda846",
+   "measured_fps": 25.0,
+   "frame_count": 85921,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/CHOU_Tien_Chen_Anders_ANTONSEN_Fuzhou_Open_2019_Semi-finals/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/CHOU_Tien_Chen_Anders_ANTONSEN_Fuzhou_Open_2019_Semi-finals/set2.csv"
+   ],
+   "strokes": 704,
+   "time_consistency": 1.0,
+   "time_consistent_strokes": 704,
+   "time_checked_strokes": 704,
+   "frames_in_range": true,
+   "max_frame_num": 77230,
+   "coordinate_max": [
+    863.0,
+    651.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.125,
+    "-30": 0.333,
+    "0": 0.958,
+    "30": 0.25,
+    "60": 0.167
+   },
+   "hit_rate_borrowed_location_control": 0.375,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "yt_4e3JJ4rvT3Q",
+   "match_id": "Viktor_AXELSEN_NG_Ka_Long_Angus_Malaysia_Masters_2020_SemiFinals",
+   "video_sha256": "bf8df23b301f2ac8c5a7ff4d2ee69c346cf4fa7d59e5a75d96c3be6746cc89a0",
+   "measured_fps": 25.0,
+   "frame_count": 81650,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/Viktor_AXELSEN_NG_Ka_Long_Angus_Malaysia_Masters_2020_SemiFinals/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Viktor_AXELSEN_NG_Ka_Long_Angus_Malaysia_Masters_2020_SemiFinals/set2.csv"
+   ],
+   "strokes": 569,
+   "time_consistency": 1.0,
+   "time_consistent_strokes": 569,
+   "time_checked_strokes": 569,
+   "frames_in_range": true,
+   "max_frame_num": 77084,
+   "coordinate_max": [
+    932.0,
+    692.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.125,
+    "-30": 0.208,
+    "0": 0.917,
+    "30": 0.458,
+    "60": 0.125
+   },
+   "hit_rate_borrowed_location_control": 0.125,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "yt_4rQUHv9oGpI",
+   "match_id": "Viktor_Axelsen_Hans-Kristian_Solberg_VIittinghus_TOYOTA_THAILAND_OPEN_2021_Finals",
+   "video_sha256": "59411446be1030d3d8cb429e8970cd2bfe2d8ea89a82f0883b2b1150bb253033",
+   "measured_fps": 30.0,
+   "frame_count": 104399,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/Viktor_Axelsen_Hans-Kristian_Solberg_VIittinghus_TOYOTA_THAILAND_OPEN_2021_Finals/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Viktor_Axelsen_Hans-Kristian_Solberg_VIittinghus_TOYOTA_THAILAND_OPEN_2021_Finals/set2.csv"
+   ],
+   "strokes": 727,
+   "time_consistency": 1.0,
+   "time_consistent_strokes": 727,
+   "time_checked_strokes": 727,
+   "frames_in_range": true,
+   "max_frame_num": 85546,
+   "coordinate_max": [
+    864.0,
+    634.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.167,
+    "-30": 0.208,
+    "0": 0.917,
+    "30": 0.542,
+    "60": 0.25
+   },
+   "hit_rate_borrowed_location_control": 0.417,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "yt_5W6txLGZ1Rs",
+   "match_id": "Anders_ANTONSEN_Jonatan_CHRISTIE Indonesia_Masters_2020_QuarterFinals",
+   "video_sha256": "8719b0df25a5578d77a760176248bbe14bf664f9932187bf2b85bd0f326c0947",
+   "measured_fps": 25.0,
+   "frame_count": 120939,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/Anders_ANTONSEN_Jonatan_CHRISTIE Indonesia_Masters_2020_QuarterFinals/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Anders_ANTONSEN_Jonatan_CHRISTIE Indonesia_Masters_2020_QuarterFinals/set2.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Anders_ANTONSEN_Jonatan_CHRISTIE Indonesia_Masters_2020_QuarterFinals/set3.csv"
+   ],
+   "strokes": 1018,
+   "time_consistency": 1.0,
+   "time_consistent_strokes": 1018,
+   "time_checked_strokes": 1018,
+   "frames_in_range": true,
+   "max_frame_num": 115285,
+   "coordinate_max": [
+    863.0,
+    654.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.25,
+    "-30": 0.167,
+    "0": 0.958,
+    "30": 0.5,
+    "60": 0.333
+   },
+   "hit_rate_borrowed_location_control": 0.458,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "yt_5kS_a7vS5xI",
+   "match_id": "Anthony_Sinisuka_GINTING_Viktor_AXELSEN _Indonesia_Masters_2020_SemiFinals",
+   "video_sha256": "2ef7e7e071f192df2ba25ff532f01e0258019ed9f74efb524c153ff1f7a064b7",
+   "measured_fps": 25.0,
+   "frame_count": 92040,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/Anthony_Sinisuka_GINTING_Viktor_AXELSEN _Indonesia_Masters_2020_SemiFinals/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Anthony_Sinisuka_GINTING_Viktor_AXELSEN _Indonesia_Masters_2020_SemiFinals/set2.csv"
+   ],
+   "strokes": 506,
+   "time_consistency": 1.0,
+   "time_consistent_strokes": 506,
+   "time_checked_strokes": 506,
+   "frames_in_range": true,
+   "max_frame_num": 78160,
+   "coordinate_max": [
+    851.0,
+    648.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.167,
+    "-30": 0.208,
+    "0": 0.875,
+    "30": 0.375,
+    "60": 0.25
+   },
+   "hit_rate_borrowed_location_control": 0.25,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "yt_8E98Gpk-fOM",
+   "match_id": "CHOU_Tien_Chen_Jonatan_CHRISTIE_Sudirman_Cup_2019_Quarter-finals",
+   "video_sha256": "08f910dcf1bde070ef7cf59187905d91b110209202984cf7209c68f2e1a0f4f3",
+   "measured_fps": 25.0,
+   "frame_count": 73738,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/CHOU_Tien_Chen_Jonatan_CHRISTIE_Sudirman_Cup_2019_Quarter-finals/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/CHOU_Tien_Chen_Jonatan_CHRISTIE_Sudirman_Cup_2019_Quarter-finals/set2.csv"
+   ],
+   "strokes": 529,
+   "time_consistency": 1.0,
+   "time_consistent_strokes": 529,
+   "time_checked_strokes": 529,
+   "frames_in_range": true,
+   "max_frame_num": 55322,
+   "coordinate_max": [
+    979.0,
+    653.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.0,
+    "-30": 0.042,
+    "0": 0.042,
+    "30": 0.0,
+    "60": 0.0
+   },
+   "hit_rate_borrowed_location_control": 0.0,
+   "peaks_at_zero": false,
+   "beats_spatial_control": false,
+   "verdict": "FRAME_ALIGNMENT_FAIL",
+   "reasons": [
+    "hit rate at the annotated frame 0.04 < 0.75",
+    "hit rate does not peak at offset 0",
+    "true location does not beat the borrowed-location control by 0.30"
+   ]
+  },
+  {
+   "video_id": "yt_8lHAsyRhYYQ",
+   "match_id": "Viktor_AXELSEN _SHI_Yu_Qi_All_England_Open_2020_QuarterFinals",
+   "video_sha256": "3fb5811c70da0e1ad50893a7d140911e70c2658cf24539950367b05421b2caab",
+   "measured_fps": 25.0,
+   "frame_count": 75305,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/Viktor_AXELSEN _SHI_Yu_Qi_All_England_Open_2020_QuarterFinals/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Viktor_AXELSEN _SHI_Yu_Qi_All_England_Open_2020_QuarterFinals/set2.csv"
+   ],
+   "strokes": 312,
+   "time_consistency": 1.0,
+   "time_consistent_strokes": 312,
+   "time_checked_strokes": 312,
+   "frames_in_range": true,
+   "max_frame_num": 68358,
+   "coordinate_max": [
+    901.0,
+    663.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.208,
+    "-30": 0.125,
+    "0": 0.708,
+    "30": 0.208,
+    "60": 0.208
+   },
+   "hit_rate_borrowed_location_control": 0.208,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_REVIEW",
+   "reasons": [
+    "hit rate at the annotated frame 0.71 < 0.75"
+   ]
+  },
+  {
+   "video_id": "yt_8u_UHCnYSkk",
+   "match_id": "Mia_Blichfeldt_Busanan_Ongbamrungphan_YONEX_Thailand_Open_2021_QuarterFinals",
+   "video_sha256": "8c1e9bba83e5df805f7d54c280549c5a4f8e7d7ec2984a4a0069a326d9cac804",
+   "measured_fps": 30.0,
+   "frame_count": 100896,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/Mia_Blichfeldt_Busanan_Ongbamrungphan_YONEX_Thailand_Open_2021_QuarterFinals/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Mia_Blichfeldt_Busanan_Ongbamrungphan_YONEX_Thailand_Open_2021_QuarterFinals/set2.csv"
+   ],
+   "strokes": 581,
+   "time_consistency": 1.0,
+   "time_consistent_strokes": 581,
+   "time_checked_strokes": 581,
+   "frames_in_range": true,
+   "max_frame_num": 88980,
+   "coordinate_max": [
+    845.0,
+    650.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.208,
+    "-30": 0.167,
+    "0": 0.875,
+    "30": 0.458,
+    "60": 0.167
+   },
+   "hit_rate_borrowed_location_control": 0.125,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "yt_D27aAZvuRTw",
+   "match_id": "Hans-Kristian_Solberg_Vittinghus_Anders_Antonsen_TOYOTA_THAILAND_OPEN_2021_SemiFinals",
+   "video_sha256": "26857e92bb837fca6e98dc3c54e6dbd9450648b991c890002a68849176ab3755",
+   "measured_fps": 30.0,
+   "frame_count": 100050,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/Hans-Kristian_Solberg_Vittinghus_Anders_Antonsen_TOYOTA_THAILAND_OPEN_2021_SemiFinals/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Hans-Kristian_Solberg_Vittinghus_Anders_Antonsen_TOYOTA_THAILAND_OPEN_2021_SemiFinals/set2.csv"
+   ],
+   "strokes": 735,
+   "time_consistency": 0.9986,
+   "time_consistent_strokes": 734,
+   "time_checked_strokes": 735,
+   "frames_in_range": true,
+   "max_frame_num": 92457,
+   "coordinate_max": [
+    874.0,
+    653.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.208,
+    "-30": 0.208,
+    "0": 0.875,
+    "30": 0.333,
+    "60": 0.083
+   },
+   "hit_rate_borrowed_location_control": 0.333,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "yt_FZPrpoGdyHI",
+   "match_id": "Carolina_Marin_Supanida_Katethong_YONEX_Thailand_Open_2021_QuarterFinals",
+   "video_sha256": "f20dee8c3438d0a2ff5ac70a6dc52ab5d0f12374a72913d09289226ad60142aa",
+   "measured_fps": 30.0,
+   "frame_count": 94493,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/Carolina_Marin_Supanida_Katethong_YONEX_Thailand_Open_2021_QuarterFinals/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Carolina_Marin_Supanida_Katethong_YONEX_Thailand_Open_2021_QuarterFinals/set2.csv"
+   ],
+   "strokes": 629,
+   "time_consistency": 1.0,
+   "time_consistent_strokes": 629,
+   "time_checked_strokes": 629,
+   "frames_in_range": true,
+   "max_frame_num": 92384,
+   "coordinate_max": [
+    855.0,
+    643.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.208,
+    "-30": 0.25,
+    "0": 0.917,
+    "30": 0.458,
+    "60": 0.292
+   },
+   "hit_rate_borrowed_location_control": 0.25,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "yt_G9r400zkkz8",
+   "match_id": "NG_Ka_Long_Angus_Jonatan_CHRISTIE_Malaysia_Masters_2020_QuarterFinals",
+   "video_sha256": "694c729153ef51eb0f3e35265c6393c07257c117ed79eb97354ec4ea41dc7d00",
+   "measured_fps": 25.0,
+   "frame_count": 110727,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/NG_Ka_Long_Angus_Jonatan_CHRISTIE_Malaysia_Masters_2020_QuarterFinals/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/NG_Ka_Long_Angus_Jonatan_CHRISTIE_Malaysia_Masters_2020_QuarterFinals/set2.csv",
+    "badminton_dataset/raw/shuttleset_main/set/NG_Ka_Long_Angus_Jonatan_CHRISTIE_Malaysia_Masters_2020_QuarterFinals/set3.csv"
+   ],
+   "strokes": 951,
+   "time_consistency": 1.0,
+   "time_consistent_strokes": 951,
+   "time_checked_strokes": 951,
+   "frames_in_range": true,
+   "max_frame_num": 104684,
+   "coordinate_max": [
+    932.0,
+    679.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.167,
+    "-30": 0.292,
+    "0": 0.833,
+    "30": 0.375,
+    "60": 0.125
+   },
+   "hit_rate_borrowed_location_control": 0.167,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "yt_IDSr0z5f52k",
+   "match_id": "Evgeniya_Kosetskaya_Michelle_Li_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals",
+   "video_sha256": "987409c5ee3dcd2b9c9cef435a8acc9b5b616dde37f3607da8f921b886103406",
+   "measured_fps": 30.0,
+   "frame_count": 78900,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/Evgeniya_Kosetskaya_Michelle_Li_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Evgeniya_Kosetskaya_Michelle_Li_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals/set2.csv"
+   ],
+   "strokes": 568,
+   "time_consistency": 1.0,
+   "time_consistent_strokes": 568,
+   "time_checked_strokes": 568,
+   "frames_in_range": true,
+   "max_frame_num": 72334,
+   "coordinate_max": [
+    911.0,
+    664.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.375,
+    "-30": 0.417,
+    "0": 0.958,
+    "30": 0.458,
+    "60": 0.292
+   },
+   "hit_rate_borrowed_location_control": 0.167,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "yt_IuXmsimDOW8",
+   "match_id": "Viktor_Axelsen_Ng_Ka_Long_Angus_YONEX_Thailand_Open_2021_Finals",
+   "video_sha256": "674c2bd424758404a8afa9d83ac25efaedbbfafd5e3d5a05bfcc1649a0aa6cca",
+   "measured_fps": 30.0,
+   "frame_count": 114600,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/Viktor_Axelsen_Ng_Ka_Long_Angus_YONEX_Thailand_Open_2021_Finals/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Viktor_Axelsen_Ng_Ka_Long_Angus_YONEX_Thailand_Open_2021_Finals/set2.csv"
+   ],
+   "strokes": 862,
+   "time_consistency": 1.0,
+   "time_consistent_strokes": 862,
+   "time_checked_strokes": 862,
+   "frames_in_range": true,
+   "max_frame_num": 91626,
+   "coordinate_max": [
+    863.0,
+    647.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.042,
+    "-30": 0.208,
+    "0": 0.792,
+    "30": 0.417,
+    "60": 0.167
+   },
+   "hit_rate_borrowed_location_control": 0.208,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "yt_Mawo3l3Hb9E",
+   "match_id": "Pusarla_V._Sindhu_Pornpawee_Chochuwong_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals",
+   "video_sha256": "52fc13227bcba52d357eb6b0b68fa99c54af45d785b5c2928a358d7a2be48f40",
+   "measured_fps": 30.0,
+   "frame_count": 99150,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/Pusarla_V._Sindhu_Pornpawee_Chochuwong_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Pusarla_V._Sindhu_Pornpawee_Chochuwong_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals/set2.csv",
+    "badminton_dataset/raw/shuttleset/shuttleset22/set/Pusarla_V._Sindhu_Pornpawee_Chochuwong_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals/set1.csv",
+    "badminton_dataset/raw/shuttleset/shuttleset22/set/Pusarla_V._Sindhu_Pornpawee_Chochuwong_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals/set2.csv"
+   ],
+   "strokes": 644,
+   "time_consistency": 0.9984,
+   "time_consistent_strokes": 643,
+   "time_checked_strokes": 644,
+   "frames_in_range": true,
+   "max_frame_num": 91032,
+   "coordinate_max": [
+    861.0,
+    674.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.208,
+    "-30": 0.333,
+    "0": 0.917,
+    "30": 0.417,
+    "60": 0.125
+   },
+   "hit_rate_borrowed_location_control": 0.25,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "yt_NlDrJyQUTSI",
+   "match_id": "Anthony_Sinisuka_Ginting_Rasmus_Gemke_YONEX_Thailand_Open_2021_QuarterFinals",
+   "video_sha256": "a9cc7fbb2571d52b1a33b95cbe8261efcee1834badf30dabeb4182d684537763",
+   "measured_fps": 30.0,
+   "frame_count": 134850,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/Anthony_Sinisuka_Ginting_Rasmus_Gemke_YONEX_Thailand_Open_2021_QuarterFinals/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Anthony_Sinisuka_Ginting_Rasmus_Gemke_YONEX_Thailand_Open_2021_QuarterFinals/set2.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Anthony_Sinisuka_Ginting_Rasmus_Gemke_YONEX_Thailand_Open_2021_QuarterFinals/set3.csv",
+    "badminton_dataset/raw/shuttleset/shuttleset22/set/Anthony_Sinisuka_Ginting_Rasmus_Gemke_YONEX_Thailand_Open_2021_QuarterFinals/set1.csv",
+    "badminton_dataset/raw/shuttleset/shuttleset22/set/Anthony_Sinisuka_Ginting_Rasmus_Gemke_YONEX_Thailand_Open_2021_QuarterFinals/set2.csv",
+    "badminton_dataset/raw/shuttleset/shuttleset22/set/Anthony_Sinisuka_Ginting_Rasmus_Gemke_YONEX_Thailand_Open_2021_QuarterFinals/set3.csv"
+   ],
+   "strokes": 1127,
+   "time_consistency": 1.0,
+   "time_consistent_strokes": 1127,
+   "time_checked_strokes": 1127,
+   "frames_in_range": true,
+   "max_frame_num": 129140,
+   "coordinate_max": [
+    852.0,
+    653.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.167,
+    "-30": 0.208,
+    "0": 0.958,
+    "30": 0.292,
+    "60": 0.125
+   },
+   "hit_rate_borrowed_location_control": 0.208,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "yt_O669aZhH0LI",
+   "match_id": "Kento_MOMOTA_CHOU_Tien_Chen_Fuzhou_Open_2019_Finals",
+   "video_sha256": "8d5bbc888e370491fa1349fc7f07cbe948fe5938af0399e0a5bd810d6fb5f6b1",
+   "measured_fps": 25.0,
+   "frame_count": 154393,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/Kento_MOMOTA_CHOU_Tien_Chen_Fuzhou_Open_2019_Finals/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Kento_MOMOTA_CHOU_Tien_Chen_Fuzhou_Open_2019_Finals/set2.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Kento_MOMOTA_CHOU_Tien_Chen_Fuzhou_Open_2019_Finals/set3.csv"
+   ],
+   "strokes": 1644,
+   "time_consistency": 1.0,
+   "time_consistent_strokes": 1644,
+   "time_checked_strokes": 1644,
+   "frames_in_range": true,
+   "max_frame_num": 135576,
+   "coordinate_max": [
+    851.0,
+    666.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.25,
+    "-30": 0.167,
+    "0": 1.0,
+    "30": 0.458,
+    "60": 0.208
+   },
+   "hit_rate_borrowed_location_control": 0.417,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "yt_OH6dnTXhZy4",
+   "match_id": "Carolina_Marin_An_Se_Young_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals",
+   "video_sha256": "872d483e4fa2f2f6ce86526dd30a926df2dea723fecea6e9594e4677dd4b0c5e",
+   "measured_fps": 30.0,
+   "frame_count": 118950,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/Carolina_Marin_An_Se_Young_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Carolina_Marin_An_Se_Young_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals/set2.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Carolina_Marin_An_Se_Young_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals/set3.csv",
+    "badminton_dataset/raw/shuttleset/shuttleset22/set/Carolina_Marin_An_Se_Young_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals/set1.csv",
+    "badminton_dataset/raw/shuttleset/shuttleset22/set/Carolina_Marin_An_Se_Young_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals/set2.csv",
+    "badminton_dataset/raw/shuttleset/shuttleset22/set/Carolina_Marin_An_Se_Young_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals/set3.csv"
+   ],
+   "strokes": 814,
+   "time_consistency": 1.0,
+   "time_consistent_strokes": 814,
+   "time_checked_strokes": 814,
+   "frames_in_range": true,
+   "max_frame_num": 111041,
+   "coordinate_max": [
+    882.0,
+    658.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.333,
+    "-30": 0.167,
+    "0": 0.958,
+    "30": 0.625,
+    "60": 0.208
+   },
+   "hit_rate_borrowed_location_control": 0.375,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "yt_OzRtd3D0hEo",
+   "match_id": "Viktor_Axelsen_Liew_Daren_TOYOTA_THAILAND_OPEN_2021_QuarterFinals",
+   "video_sha256": "57d215398175c9b6086661e7fa40d504701c1e9809d6b494bb12f6229cde95cb",
+   "measured_fps": 30.0,
+   "frame_count": 99450,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/Viktor_Axelsen_Liew_Daren_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Viktor_Axelsen_Liew_Daren_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set2.csv"
+   ],
+   "strokes": 591,
+   "time_consistency": 1.0,
+   "time_consistent_strokes": 591,
+   "time_checked_strokes": 591,
+   "frames_in_range": true,
+   "max_frame_num": 86228,
+   "coordinate_max": [
+    848.0,
+    646.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.167,
+    "-30": 0.083,
+    "0": 0.792,
+    "30": 0.417,
+    "60": 0.208
+   },
+   "hit_rate_borrowed_location_control": 0.167,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "yt_RRI_k2KZgOM",
+   "match_id": "Viktor_Axelsen_Jonatan_Christie_YONEX_Thailand_Open_2021_QuarterFinals",
+   "video_sha256": "d003144c5bf1dfaaffb1c261c055e9fb9e2f643f2f156f018ca0e6ea449c5dfa",
+   "measured_fps": 30.0,
+   "frame_count": 91050,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/Viktor_Axelsen_Jonatan_Christie_YONEX_Thailand_Open_2021_QuarterFinals/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Viktor_Axelsen_Jonatan_Christie_YONEX_Thailand_Open_2021_QuarterFinals/set2.csv"
+   ],
+   "strokes": 673,
+   "time_consistency": 0.9985,
+   "time_consistent_strokes": 672,
+   "time_checked_strokes": 673,
+   "frames_in_range": true,
+   "max_frame_num": 84331,
+   "coordinate_max": [
+    875.0,
+    644.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.125,
+    "-30": 0.125,
+    "0": 0.875,
+    "30": 0.458,
+    "60": 0.25
+   },
+   "hit_rate_borrowed_location_control": 0.125,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "yt_SYyvDrUgClc",
+   "match_id": "Kento_MOMOTA_CHOU_Tien_Chen_Denmark_Open_2018_Finals",
+   "video_sha256": "40be42f792f007a25e4df07bc4c5c385feb896a65876993d02d8cab05e162ca0",
+   "measured_fps": 25.0,
+   "frame_count": 151301,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/Kento_MOMOTA_CHOU_Tien_Chen_Denmark_Open_2018_Finals/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Kento_MOMOTA_CHOU_Tien_Chen_Denmark_Open_2018_Finals/set2.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Kento_MOMOTA_CHOU_Tien_Chen_Denmark_Open_2018_Finals/set3.csv"
+   ],
+   "strokes": 1311,
+   "time_consistency": 1.0,
+   "time_consistent_strokes": 1311,
+   "time_checked_strokes": 1311,
+   "frames_in_range": true,
+   "max_frame_num": 131573,
+   "coordinate_max": [
+    890.0,
+    674.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.208,
+    "-30": 0.25,
+    "0": 0.875,
+    "30": 0.417,
+    "60": 0.292
+   },
+   "hit_rate_borrowed_location_control": 0.292,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "yt_TXT-qlniM90",
+   "match_id": "An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals",
+   "video_sha256": "585c3558de66715b4c6528dc383947cd1926b022d8b8a3b9c2ba4957e75b1e2e",
+   "measured_fps": 30.0,
+   "frame_count": 97500,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set2.csv"
+   ],
+   "strokes": 747,
+   "time_consistency": 1.0,
+   "time_consistent_strokes": 747,
+   "time_checked_strokes": 747,
+   "frames_in_range": true,
+   "max_frame_num": 90034,
+   "coordinate_max": [
+    885.0,
+    654.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.25,
+    "-30": 0.208,
+    "0": 0.958,
+    "30": 0.625,
+    "60": 0.167
+   },
+   "hit_rate_borrowed_location_control": 0.125,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "yt_XYY6YXv6Nss",
+   "match_id": "Anthony_Sinisuka_Ginting_Lee_Zii_Jia_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals",
+   "video_sha256": "25f516fd11bf591b20b6f1861a42a7d77d75521efa1415a855282d0178f4c5fe",
+   "measured_fps": 30.0,
+   "frame_count": 108900,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/Anthony_Sinisuka_Ginting_Lee_Zii_Jia_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Anthony_Sinisuka_Ginting_Lee_Zii_Jia_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals/set2.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Anthony_Sinisuka_Ginting_Lee_Zii_Jia_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals/set3.csv",
+    "badminton_dataset/raw/shuttleset/shuttleset22/set/Anthony_Sinisuka_Ginting_Lee_Zii_Jia_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals/set1.csv",
+    "badminton_dataset/raw/shuttleset/shuttleset22/set/Anthony_Sinisuka_Ginting_Lee_Zii_Jia_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals/set2.csv",
+    "badminton_dataset/raw/shuttleset/shuttleset22/set/Anthony_Sinisuka_Ginting_Lee_Zii_Jia_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals/set3.csv"
+   ],
+   "strokes": 815,
+   "time_consistency": 1.0,
+   "time_consistent_strokes": 815,
+   "time_checked_strokes": 815,
+   "frames_in_range": true,
+   "max_frame_num": 102102,
+   "coordinate_max": [
+    885.0,
+    647.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.375,
+    "-30": 0.5,
+    "0": 1.0,
+    "30": 0.625,
+    "60": 0.208
+   },
+   "hit_rate_borrowed_location_control": 0.167,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "yt_XmJ-OdVFQtk",
+   "match_id": "Carolina_Marin_An_Se_Young_TOYOTA_THAILAND_OPEN_2021_SemiFinals",
+   "video_sha256": "cac5d0c3ac8339f5b6c2b9f4705f43dbea3de07dbcdf37d0121f681ecfcf97a0",
+   "measured_fps": 30.0,
+   "frame_count": 112650,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/Carolina_Marin_An_Se_Young_TOYOTA_THAILAND_OPEN_2021_SemiFinals/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Carolina_Marin_An_Se_Young_TOYOTA_THAILAND_OPEN_2021_SemiFinals/set2.csv"
+   ],
+   "strokes": 765,
+   "time_consistency": 1.0,
+   "time_consistent_strokes": 765,
+   "time_checked_strokes": 765,
+   "frames_in_range": true,
+   "max_frame_num": 104854,
+   "coordinate_max": [
+    861.0,
+    650.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.208,
+    "-30": 0.292,
+    "0": 0.875,
+    "30": 0.542,
+    "60": 0.333
+   },
+   "hit_rate_borrowed_location_control": 0.25,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "yt_Y0tCJ6DWXKM",
+   "match_id": "Kento_MOMOTA_CHOU_Tien_Chen_Malaysia_Open_2018_QuarterFinals",
+   "video_sha256": "192671838513603cdf01c4c8d5eb130e42f770225f864350d185da34d4c6bd36",
+   "measured_fps": 25.0,
+   "frame_count": 102329,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/Kento_MOMOTA_CHOU_Tien_Chen_Malaysia_Open_2018_QuarterFinals/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Kento_MOMOTA_CHOU_Tien_Chen_Malaysia_Open_2018_QuarterFinals/set2.csv"
+   ],
+   "strokes": 972,
+   "time_consistency": 1.0,
+   "time_consistent_strokes": 972,
+   "time_checked_strokes": 972,
+   "frames_in_range": true,
+   "max_frame_num": 94778,
+   "coordinate_max": [
+    948.0,
+    670.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.25,
+    "-30": 0.25,
+    "0": 1.0,
+    "30": 0.375,
+    "60": 0.167
+   },
+   "hit_rate_borrowed_location_control": 0.25,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "yt_YP8YlZkrQq8",
+   "match_id": "Anders_Antonsen_Sameer_Verma_TOYOTA_THAILAND_OPEN_2021_QuarterFinals",
+   "video_sha256": "0a1ccbf2a3af436eb12b6e84b556e745906e8858139afcdc2d1c65792708722e",
+   "measured_fps": 30.0,
+   "frame_count": 164250,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/Anders_Antonsen_Sameer_Verma_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Anders_Antonsen_Sameer_Verma_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set2.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Anders_Antonsen_Sameer_Verma_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set3.csv"
+   ],
+   "strokes": 1204,
+   "time_consistency": 1.0,
+   "time_consistent_strokes": 1204,
+   "time_checked_strokes": 1204,
+   "frames_in_range": true,
+   "max_frame_num": 157518,
+   "coordinate_max": [
+    874.0,
+    658.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.25,
+    "-30": 0.25,
+    "0": 0.875,
+    "30": 0.375,
+    "60": 0.333
+   },
+   "hit_rate_borrowed_location_control": 0.458,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "yt_YmW83aQFADg",
+   "match_id": "Viktor_AXELSEN_CHEN_Long_Malaysia_Masters_2020_QuarterFinals",
+   "video_sha256": "e01ef97c7dcad8b1b068e93efa687077ca4108b4e40038b0ee00cf586f7ccb9e",
+   "measured_fps": 25.0,
+   "frame_count": 120864,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/Viktor_AXELSEN_CHEN_Long_Malaysia_Masters_2020_QuarterFinals/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Viktor_AXELSEN_CHEN_Long_Malaysia_Masters_2020_QuarterFinals/set2.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Viktor_AXELSEN_CHEN_Long_Malaysia_Masters_2020_QuarterFinals/set3.csv"
+   ],
+   "strokes": 910,
+   "time_consistency": 1.0,
+   "time_consistent_strokes": 910,
+   "time_checked_strokes": 910,
+   "frames_in_range": true,
+   "max_frame_num": 110724,
+   "coordinate_max": [
+    930.0,
+    674.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.125,
+    "-30": 0.125,
+    "0": 0.625,
+    "30": 0.25,
+    "60": 0.083
+   },
+   "hit_rate_borrowed_location_control": 0.125,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_REVIEW",
+   "reasons": [
+    "hit rate at the annotated frame 0.62 < 0.75"
+   ]
+  },
+  {
+   "video_id": "yt_boQC4J4E1ZQ",
+   "match_id": "Kento_MOMOTA_Viktor_AXELSEN_Malaysia_Masters_2020_Finals",
+   "video_sha256": "fb29d856fe7daa03587dc7cf5d14103f74727da9c8857222e733b0efec5615d5",
+   "measured_fps": 25.0,
+   "frame_count": 113751,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/Kento_MOMOTA_Viktor_AXELSEN_Malaysia_Masters_2020_Finals/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Kento_MOMOTA_Viktor_AXELSEN_Malaysia_Masters_2020_Finals/set2.csv"
+   ],
+   "strokes": 756,
+   "time_consistency": 1.0,
+   "time_consistent_strokes": 756,
+   "time_checked_strokes": 756,
+   "frames_in_range": true,
+   "max_frame_num": 96424,
+   "coordinate_max": [
+    922.0,
+    677.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.083,
+    "-30": 0.125,
+    "0": 0.708,
+    "30": 0.292,
+    "60": 0.083
+   },
+   "hit_rate_borrowed_location_control": 0.208,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_REVIEW",
+   "reasons": [
+    "hit rate at the annotated frame 0.71 < 0.75"
+   ]
+  },
+  {
+   "video_id": "yt_eugfCRwSBJo",
+   "match_id": "Kento_MOMOTA_CHOU_Tien_Chen_KOREA_OPEN_2019_Final",
+   "video_sha256": "3cb10ad9b37b0b057cf4429dd50038b1112401e001669ade85559548df195e41",
+   "measured_fps": 25.0,
+   "frame_count": 107901,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/Kento_MOMOTA_CHOU_Tien_Chen_KOREA_OPEN_2019_Final/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Kento_MOMOTA_CHOU_Tien_Chen_KOREA_OPEN_2019_Final/set2.csv"
+   ],
+   "strokes": 928,
+   "time_consistency": 1.0,
+   "time_consistent_strokes": 928,
+   "time_checked_strokes": 928,
+   "frames_in_range": true,
+   "max_frame_num": 90614,
+   "coordinate_max": [
+    938.0,
+    662.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.375,
+    "-30": 0.458,
+    "0": 0.792,
+    "30": 0.667,
+    "60": 0.167
+   },
+   "hit_rate_borrowed_location_control": 0.292,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "yt_gJ_KHu0EC6I",
+   "match_id": "Carolina_Marin_Neslihan_Yigit_TOYOTA_THAILAND_OPEN_2021_QuarterFinals",
+   "video_sha256": "c26e0cb2e9d8fb275328710dfe7ab23236af5a38eb4649fcb0ada7dd6e74dffc",
+   "measured_fps": 30.0,
+   "frame_count": 79200,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/Carolina_Marin_Neslihan_Yigit_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Carolina_Marin_Neslihan_Yigit_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set2.csv"
+   ],
+   "strokes": 518,
+   "time_consistency": 1.0,
+   "time_consistent_strokes": 518,
+   "time_checked_strokes": 518,
+   "frames_in_range": true,
+   "max_frame_num": 72832,
+   "coordinate_max": [
+    840.0,
+    657.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.25,
+    "-30": 0.375,
+    "0": 1.0,
+    "30": 0.5,
+    "60": 0.125
+   },
+   "hit_rate_borrowed_location_control": 0.333,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "yt_gloiZ_gTJaE",
+   "match_id": "An_Se_Young_Ratchanok_Intanon_YONEX_Thailand_Open_2021_QuarterFinals",
+   "video_sha256": "407be20d3a3f4b04df2574b540aa68fd3fe7befca0d658fd18edf77e3d559dcb",
+   "measured_fps": 30.0,
+   "frame_count": 100349,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/An_Se_Young_Ratchanok_Intanon_YONEX_Thailand_Open_2021_QuarterFinals/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/An_Se_Young_Ratchanok_Intanon_YONEX_Thailand_Open_2021_QuarterFinals/set2.csv"
+   ],
+   "strokes": 663,
+   "time_consistency": 1.0,
+   "time_consistent_strokes": 663,
+   "time_checked_strokes": 663,
+   "frames_in_range": true,
+   "max_frame_num": 93172,
+   "coordinate_max": [
+    893.0,
+    647.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.167,
+    "-30": 0.25,
+    "0": 0.875,
+    "30": 0.333,
+    "60": 0.333
+   },
+   "hit_rate_borrowed_location_control": 0.208,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "yt_j7_cjmJDYNU",
+   "match_id": "Anders_Antonsen_Viktor_Axelsen_HSBC_BWF_WORLD_TOUR_FINALS_2020_Finals",
+   "video_sha256": "6c6659cc624e0914178b0465f74d72b4050a57527c57023e911c8f10bded22e2",
+   "measured_fps": 30.0,
+   "frame_count": 144450,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/Anders_Antonsen_Viktor_Axelsen_HSBC_BWF_WORLD_TOUR_FINALS_2020_Finals/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Anders_Antonsen_Viktor_Axelsen_HSBC_BWF_WORLD_TOUR_FINALS_2020_Finals/set2.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Anders_Antonsen_Viktor_Axelsen_HSBC_BWF_WORLD_TOUR_FINALS_2020_Finals/set3.csv",
+    "badminton_dataset/raw/shuttleset/shuttleset22/set/Anders_Antonsen_Viktor_Axelsen_HSBC_BWF_WORLD_TOUR_FINALS_2020_Finals/set1.csv",
+    "badminton_dataset/raw/shuttleset/shuttleset22/set/Anders_Antonsen_Viktor_Axelsen_HSBC_BWF_WORLD_TOUR_FINALS_2020_Finals/set2.csv",
+    "badminton_dataset/raw/shuttleset/shuttleset22/set/Anders_Antonsen_Viktor_Axelsen_HSBC_BWF_WORLD_TOUR_FINALS_2020_Finals/set3.csv"
+   ],
+   "strokes": 895,
+   "time_consistency": 0.9989,
+   "time_consistent_strokes": 894,
+   "time_checked_strokes": 895,
+   "frames_in_range": true,
+   "max_frame_num": 124102,
+   "coordinate_max": [
+    860.0,
+    644.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.333,
+    "-30": 0.333,
+    "0": 0.917,
+    "30": 0.542,
+    "60": 0.0
+   },
+   "hit_rate_borrowed_location_control": 0.25,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "yt_li1sbr6S34g",
+   "match_id": "CHOU_Tien_Chen_NG_Ka_Long_Angus_Sudirman_Cup_2019_Group_Stage",
+   "video_sha256": "97ad8b781d6b7d3679b9868722cd9fc60433459ac697c79fb2e34dfb2fe69ea6",
+   "measured_fps": 25.0,
+   "frame_count": 85991,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/CHOU_Tien_Chen_NG_Ka_Long_Angus_Sudirman_Cup_2019_Group_Stage/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/CHOU_Tien_Chen_NG_Ka_Long_Angus_Sudirman_Cup_2019_Group_Stage/set2.csv"
+   ],
+   "strokes": 692,
+   "time_consistency": 1.0,
+   "time_consistent_strokes": 692,
+   "time_checked_strokes": 692,
+   "frames_in_range": true,
+   "max_frame_num": 65418,
+   "coordinate_max": [
+    931.0,
+    656.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.083,
+    "-30": 0.042,
+    "0": 0.167,
+    "30": 0.0,
+    "60": 0.042
+   },
+   "hit_rate_borrowed_location_control": 0.167,
+   "peaks_at_zero": true,
+   "beats_spatial_control": false,
+   "verdict": "FRAME_ALIGNMENT_FAIL",
+   "reasons": [
+    "hit rate at the annotated frame 0.17 < 0.75",
+    "true location does not beat the borrowed-location control by 0.30"
+   ]
+  },
+  {
+   "video_id": "yt_o51ingUOU20",
+   "match_id": "Ratchanok_Intanon_Pusarla_V._Sindhu_TOYOTA_THAILAND_OPEN_2021_QuarterFinals",
+   "video_sha256": "d0b018b225c02cd18949f9f6cb70d5752e783e11770a032d882b7ab03c2bbb49",
+   "measured_fps": 30.0,
+   "frame_count": 87150,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/Ratchanok_Intanon_Pusarla_V._Sindhu_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Ratchanok_Intanon_Pusarla_V._Sindhu_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set2.csv"
+   ],
+   "strokes": 583,
+   "time_consistency": 1.0,
+   "time_consistent_strokes": 583,
+   "time_checked_strokes": 583,
+   "frames_in_range": true,
+   "max_frame_num": 80219,
+   "coordinate_max": [
+    839.0,
+    652.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.292,
+    "-30": 0.333,
+    "0": 0.833,
+    "30": 0.458,
+    "60": 0.208
+   },
+   "hit_rate_borrowed_location_control": 0.333,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "yt_rSK9Qx8LapE",
+   "match_id": "Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals",
+   "video_sha256": "4103979529a2ad187b0494b8e599d14c5cc2335a7153082ac994edabb5f02cea",
+   "measured_fps": 30.0,
+   "frame_count": 97050,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals/set2.csv",
+    "badminton_dataset/raw/shuttleset/shuttleset22/set/Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals/set1.csv",
+    "badminton_dataset/raw/shuttleset/shuttleset22/set/Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals/set2.csv"
+   ],
+   "strokes": 829,
+   "time_consistency": 1.0,
+   "time_consistent_strokes": 829,
+   "time_checked_strokes": 829,
+   "frames_in_range": true,
+   "max_frame_num": 91271,
+   "coordinate_max": [
+    892.0,
+    659.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.208,
+    "-30": 0.208,
+    "0": 0.917,
+    "30": 0.417,
+    "60": 0.292
+   },
+   "hit_rate_borrowed_location_control": 0.208,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "yt_vfzkc3lFTdM",
+   "match_id": "Carolina_Marin_Pornpawee_Chochuwong_HSBC_BWF_WORLD_TOUR_FINALS_2020_SemiFinals",
+   "video_sha256": "95a54e5d917216ddf77b282e89feb2735d7518a203ef0eebe4e7a1b4b9b21ee6",
+   "measured_fps": 30.0,
+   "frame_count": 97950,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/Carolina_Marin_Pornpawee_Chochuwong_HSBC_BWF_WORLD_TOUR_FINALS_2020_SemiFinals/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Carolina_Marin_Pornpawee_Chochuwong_HSBC_BWF_WORLD_TOUR_FINALS_2020_SemiFinals/set2.csv",
+    "badminton_dataset/raw/shuttleset/shuttleset22/set/Carolina_Marin_Pornpawee_Chochuwong_HSBC_BWF_WORLD_TOUR_FINALS_2020_SemiFinals/set1.csv",
+    "badminton_dataset/raw/shuttleset/shuttleset22/set/Carolina_Marin_Pornpawee_Chochuwong_HSBC_BWF_WORLD_TOUR_FINALS_2020_SemiFinals/set2.csv"
+   ],
+   "strokes": 577,
+   "time_consistency": 1.0,
+   "time_consistent_strokes": 577,
+   "time_checked_strokes": 577,
+   "frames_in_range": true,
+   "max_frame_num": 89601,
+   "coordinate_max": [
+    876.0,
+    651.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.125,
+    "-30": 0.25,
+    "0": 0.917,
+    "30": 0.625,
+    "60": 0.167
+   },
+   "hit_rate_borrowed_location_control": 0.375,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "yt_xhUi2KpmVkI",
+   "match_id": "Kento_MOMOTA_CHOU_Tien_Chen_Fuzhou_Open_2018_Finals",
+   "video_sha256": "4bbc6213663fb1d7173ecb7002c037d76630824333de8017d91f9ca08e09df9f",
+   "measured_fps": 25.0,
+   "frame_count": 128780,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/Kento_MOMOTA_CHOU_Tien_Chen_Fuzhou_Open_2018_Finals/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Kento_MOMOTA_CHOU_Tien_Chen_Fuzhou_Open_2018_Finals/set2.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Kento_MOMOTA_CHOU_Tien_Chen_Fuzhou_Open_2018_Finals/set3.csv"
+   ],
+   "strokes": 1166,
+   "time_consistency": 1.0,
+   "time_consistent_strokes": 1166,
+   "time_checked_strokes": 1166,
+   "frames_in_range": true,
+   "max_frame_num": 116412,
+   "coordinate_max": [
+    853.0,
+    665.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.333,
+    "-30": 0.333,
+    "0": 1.0,
+    "30": 0.333,
+    "60": 0.25
+   },
+   "hit_rate_borrowed_location_control": 0.083,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "yt_y6QbtrTV-K0",
+   "match_id": "CHEN_Long_CHOU_Tien_Chen_Denmark_Open_2019_QuarterFinal",
+   "video_sha256": "6586c56e74a7a297bc1a119b052ed384e8ce8805e214d0d8580b2dfdd94e6512",
+   "measured_fps": 25.0,
+   "frame_count": 103476,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/CHEN_Long_CHOU_Tien_Chen_Denmark_Open_2019_QuarterFinal/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/CHEN_Long_CHOU_Tien_Chen_Denmark_Open_2019_QuarterFinal/set2.csv"
+   ],
+   "strokes": 818,
+   "time_consistency": 1.0,
+   "time_consistent_strokes": 818,
+   "time_checked_strokes": 818,
+   "frames_in_range": true,
+   "max_frame_num": 92090,
+   "coordinate_max": [
+    868.0,
+    628.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.292,
+    "-30": 0.333,
+    "0": 0.792,
+    "30": 0.542,
+    "60": 0.333
+   },
+   "hit_rate_borrowed_location_control": 0.167,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "yt_yD6WKVqsAKc",
+   "match_id": "CHOU_Tien_Chen_Jonatan_CHRISTIE_Indonesia_Open_2019_Quarter-finals",
+   "video_sha256": "80c20028bb085875e1f134bf25fe58e8f2835d6770003a94233e097937dadcd7",
+   "measured_fps": 25.0,
+   "frame_count": 130581,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/CHOU_Tien_Chen_Jonatan_CHRISTIE_Indonesia_Open_2019_Quarter-finals/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/CHOU_Tien_Chen_Jonatan_CHRISTIE_Indonesia_Open_2019_Quarter-finals/set2.csv",
+    "badminton_dataset/raw/shuttleset_main/set/CHOU_Tien_Chen_Jonatan_CHRISTIE_Indonesia_Open_2019_Quarter-finals/set3.csv"
+   ],
+   "strokes": 1219,
+   "time_consistency": 1.0,
+   "time_consistent_strokes": 1219,
+   "time_checked_strokes": 1219,
+   "frames_in_range": true,
+   "max_frame_num": 123774,
+   "coordinate_max": [
+    848.0,
+    661.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.125,
+    "-30": 0.167,
+    "0": 0.833,
+    "30": 0.5,
+    "60": 0.25
+   },
+   "hit_rate_borrowed_location_control": 0.125,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "yt_yr2JQTdzNjY",
+   "match_id": "Ng_Ka_Long_Angus_Kidambi_Srikanth_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals",
+   "video_sha256": "3a2667b9c3412999193a58ebcb0a9ab4556a85d25094b1bcf87c71b1ce103178",
+   "measured_fps": 30.0,
+   "frame_count": 133950,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/Ng_Ka_Long_Angus_Kidambi_Srikanth_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Ng_Ka_Long_Angus_Kidambi_Srikanth_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals/set2.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Ng_Ka_Long_Angus_Kidambi_Srikanth_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals/set3.csv",
+    "badminton_dataset/raw/shuttleset/shuttleset22/set/Ng_Ka_Long_Angus_Kidambi_Srikanth_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals/set1.csv",
+    "badminton_dataset/raw/shuttleset/shuttleset22/set/Ng_Ka_Long_Angus_Kidambi_Srikanth_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals/set2.csv",
+    "badminton_dataset/raw/shuttleset/shuttleset22/set/Ng_Ka_Long_Angus_Kidambi_Srikanth_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals/set3.csv"
+   ],
+   "strokes": 1200,
+   "time_consistency": 1.0,
+   "time_consistent_strokes": 1200,
+   "time_checked_strokes": 1200,
+   "frames_in_range": true,
+   "max_frame_num": 126850,
+   "coordinate_max": [
+    863.0,
+    652.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.417,
+    "-30": 0.333,
+    "0": 0.833,
+    "30": 0.292,
+    "60": 0.167
+   },
+   "hit_rate_borrowed_location_control": 0.208,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "yt_yu9oyMXRGHY",
+   "match_id": "Anthony_Sinisuka_GINTING_Anders_ANTONSEN_Indonesia_Masters_2020_Final",
+   "video_sha256": "0fc33a1d91c67919a5b013576cb76af56e831c66160e790c8641475e3c8298e5",
+   "measured_fps": 25.0,
+   "frame_count": 149487,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_files": [
+    "badminton_dataset/raw/shuttleset_main/set/Anthony_Sinisuka_GINTING_Anders_ANTONSEN_Indonesia_Masters_2020_Final/set1.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Anthony_Sinisuka_GINTING_Anders_ANTONSEN_Indonesia_Masters_2020_Final/set2.csv",
+    "badminton_dataset/raw/shuttleset_main/set/Anthony_Sinisuka_GINTING_Anders_ANTONSEN_Indonesia_Masters_2020_Final/set3.csv"
+   ],
+   "strokes": 824,
+   "time_consistency": 1.0,
+   "time_consistent_strokes": 824,
+   "time_checked_strokes": 824,
+   "frames_in_range": true,
+   "max_frame_num": 130802,
+   "coordinate_max": [
+    839.0,
+    663.0
+   ],
+   "coordinate_scale_applied": 1.0,
+   "sampled_strokes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.125,
+    "-30": 0.167,
+    "0": 0.792,
+    "30": 0.25,
+    "60": 0.208
+   },
+   "hit_rate_borrowed_location_control": 0.375,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  }
+ ]
+}

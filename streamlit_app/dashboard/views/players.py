@@ -172,6 +172,13 @@ def _detail(ctx, track) -> None:
 
     name_editor(ctx, track, label)
 
+    from streamlit_app.services import doubles_slot_service as DSS
+    slot = DSS.slot_row_for(ctx["analysis"], track)
+    if slot:
+        st.caption(f"Doubles slot · {slot['side']} half · usual role {slot['usual role']} · "
+                   f"tracking confidence {slot['tracking confidence']} · data coverage "
+                   f"{slot['data coverage']} · identity {slot['identity']}")
+
     PA.render(ctx, [bundle])
     st.divider()
     MO.render(ctx, [track])
@@ -197,6 +204,45 @@ def _identity_notice(ctx) -> None:
         st.warning(f"⚠️ PLAYER_IDENTITY_ANOMALY — {note['reason']}")
     else:
         st.info(f"PLAYER_COUNT_UNCERTAIN — {note['reason']}")
+
+
+def _doubles_slots(ctx) -> None:
+    """
+    Doubles: the four player slots, above the cards.
+
+    Each slot's role, tracking confidence, data coverage and identity status is shown, and so
+    is everything the slots did NOT take: every rejected detection by reason, and the identity
+    layer's own players (the split identities the slots replaced) - nothing is hidden to make
+    the count come out at four.
+    """
+    from streamlit_app.services import doubles_slot_service as DSS
+    note = DSS.notice(ctx["analysis"])
+    if note is None:
+        return
+    if note["status"] == "DOUBLES_SLOTS_UNAVAILABLE":
+        st.warning(f"⚠️ {note['text']}")
+        return
+    if note["uncertain"]:
+        st.warning(f"⚠️ {note['text']}")
+    else:
+        st.info(note["text"])
+    st.dataframe(note["rows"], hide_index=True, width="stretch")
+    st.caption("Role: front = the slot nearer the net, from court positions frame by frame "
+               "(debounced). Tracking confidence is a display level from coverage, cold "
+               "fills and cross-id jumps, not a validated probability. A slot is a court "
+               "position held by one tracked player; it does not identify the person.")
+    with st.expander("🧾 Detections not assigned to a slot, and the identity layer's players",
+                     expanded=False):
+        rejected = DSS.rejected_rows(ctx["analysis"])
+        if rejected:
+            st.dataframe(rejected, hide_index=True, width="stretch")
+        st.caption("court_invalid: no valid court on that frame · out_of_court: outside the "
+                   "court plus 0.7 m · third_in_half: a third person in one half (the two "
+                   "slot holders are kept) · no_free_slot: both slots of the half taken.")
+        persistent = DSS.persistent_rows(ctx["analysis"])
+        if persistent:
+            st.markdown("**The persistent identity layer's own players** (not shown as cards)")
+            st.dataframe(persistent, hide_index=True, width="stretch")
 
 
 def _identity_debug(ctx) -> None:
@@ -225,6 +271,7 @@ def render(ctx) -> None:
         return
     _format_notice(ctx)
     _identity_notice(ctx)
+    _doubles_slots(ctx)
     _identity_debug(ctx)
     track = ST.selected_track(ctx)
     if track:

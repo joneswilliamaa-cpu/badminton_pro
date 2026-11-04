@@ -1,0 +1,52 @@
+{
+ "record_version": "comparison_scope/1",
+ "official_strategy": "OPTION_B_10_FEATURE",
+ "official_strategy_untouched_by_this_record": true,
+ "approvals": [
+  {
+   "strategy": "OPTION_B_5_FEATURE",
+   "scope": "comparison",
+   "approver": "JONES WILLIAM",
+   "approved_at": "2026-09-16T05:42:29.200030+00:00",
+   "feature_schema": [
+    "court_geometry.shuttle_court_x",
+    "court_geometry.shuttle_court_y",
+    "court_geometry.player_court_x",
+    "court_geometry.player_court_y",
+    "court_geometry.distance_to_net"
+   ],
+   "feature_count": 5,
+   "computability": {
+    "valid": true,
+    "problems": []
+   },
+   "source_decision_record": "reports/feature_strategy_decision.json -> options.B_reduced_feature.variant_5",
+   "comparison_target": "OPTION_B_10_FEATURE",
+   "reason": "controlled feature-coverage comparison on the same 16 represented classes; B-5 recovers no serve samples",
+   "protocol": {
+    "seed": 20260916,
+    "split_unit": "match",
+    "grouping": "connected_components_over_shared_players",
+    "label_policy": "reports/label_review/shuttleset22_label_decisions.json",
+    "audit_rules": [
+     "FAIL"
+    ],
+    "model_candidates": [
+     "logistic_regression",
+     "random_forest",
+     "hist_gradient_boosting"
+    ],
+    "selection_metric": "macro_f1",
+    "selection_partition": "VALIDATION"
+   },
+   "allowed_to_train": true,
+   "allowed_to_train_note": "Training is permitted into the comparison's own output directory only. It writes nothing into the official baseline's run.",
+   "can_become_official_without_new_approval": false,
+   "promotion_note": "Promotion to official requires a separate explicit official approval. Nothing in this record does it, and no code reads this record as making the strategy official.",
+   "does_not_supersede": "OPTION_B_10_FEATURE"
+  }
+ ],
+ "approved_comparison_strategies": [
+  "OPTION_B_5_FEATURE"
+ ]
+}

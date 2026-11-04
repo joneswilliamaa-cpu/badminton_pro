@@ -1,0 +1,71 @@
+{
+ "gates": {
+  "taxonomy_is_exactly_nine": {
+   "verdict": "PASS",
+   "note": "9 classes: smash, drop, clear, drive, lift, net_shot, high_serve, flick_serve, low_serve"
+  },
+  "taxonomy_enforcement_refuses_forbidden_labels": {
+   "verdict": "PASS",
+   "note": "6 of 6 refused"
+  },
+  "rule_engine_deterministic": {
+   "verdict": "PASS",
+   "note": "identical input yields identical scores and detail"
+  },
+  "thirty_one_frame_window_enforced": {
+   "verdict": "PASS",
+   "note": "31 frames accepted, 21 refused"
+  },
+  "serve_subtype_enforcement": {
+   "verdict": "PASS",
+   "note": "serve classes gated mid-rally; rally classes gated on a serve"
+  },
+  "laya_failure_fallback": {
+   "verdict": "PASS",
+   "note": "a dead Laya left the rule verdict standing"
+  },
+  "ambiguous_events_abstain": {
+   "verdict": "PASS",
+   "note": "rule/Laya disagreement yields AMBIGUOUS with no label"
+  },
+  "decision_schema_validated": {
+   "verdict": "PASS",
+   "note": "no problems"
+  },
+  "laya_integration_validated": {
+   "verdict": "NOT_MEASURED",
+   "note": "laya.status=NOT_CONFIGURED. No Laya module, package, endpoint or credential exists in this repository, so the adapter's success path has been exercised only against a test double. Every failure path IS tested."
+  },
+  "configuration_versioned": {
+   "verdict": "PASS",
+   "note": "config_version=stroke_decision_rules_v1 rule_engine_version=stroke_rules_v1"
+  },
+  "no_secrets_logged": {
+   "verdict": "PASS",
+   "note": "none found"
+  },
+  "latency_measured": {
+   "verdict": "PASS",
+   "note": "stages: feature_extraction_ms, fusion_ms, laya_ms, rule_engine_ms, total_decision_ms"
+  },
+  "confidence_not_claimed_as_probability": {
+   "verdict": "PASS",
+   "note": "calibration_status=NOT_CALIBRATED"
+  },
+  "offline_benchmark_completed": {
+   "verdict": "NOT_MEASURED",
+   "note": "no manually annotated sample exists. data/production/annotations/ holds no APPROVED annotation, so accuracy, macro F1, per-class precision/recall and a confusion matrix are NOT MEASURABLE. See reports/stroke_decision_benchmark.md."
+  },
+  "existing_seven_class_contract_unchanged": {
+   "verdict": "PASS",
+   "note": "the 7-class annotation contract is untouched"
+  }
+ },
+ "counts": {
+  "PASS": 13,
+  "FAIL": 0,
+  "NOT_MEASURED": 2
+ },
+ "status": "NOT_PRODUCTION_READY_GATES_OPEN",
+ "not_measured_is_not_a_pass": true
+}

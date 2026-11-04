@@ -1,0 +1,85 @@
+{
+ "generated_at": "2026-09-15T06:31:35.995076+00:00",
+ "retrieved_at": "2026-09-15T06:31:35.995076+00:00",
+ "official_source": "https://github.com/wywyWang/CoachAI-Projects",
+ "mirror_used": false,
+ "datasets": {
+  "ShuttleSet": {
+   "version": "ShuttleSet (KDD 2023)",
+   "url": "https://github.com/wywyWang/CoachAI-Projects/tree/main/ShuttleSet",
+   "paper": "https://arxiv.org/abs/2306.04948",
+   "venue": "KDD 2023",
+   "matches": 44,
+   "set_files": 104,
+   "missing_files": 0,
+   "annotation_files": "match.csv, homography.csv, set/<match>/set<N>.csv",
+   "video_references": "YouTube URLs in match.csv (url column)"
+  },
+  "ShuttleSet22": {
+   "version": "ShuttleSet22 (IJCAI-23 CoachAI Challenge)",
+   "url": "https://github.com/wywyWang/CoachAI-Projects/tree/main/CoachAI-Challenge-IJCAI2023/ShuttleSet22",
+   "paper": "https://arxiv.org/abs/2306.15664",
+   "venue": "IT4PSS @ IJCAI 2023",
+   "matches": 58,
+   "set_files": 140,
+   "missing_files": 0,
+   "annotation_files": "match.csv, set/<match>/set<N>.csv",
+   "video_references": "NONE - match.csv has no url column at all"
+  }
+ },
+ "licence": {
+  "state": "NOT_DECLARED_IN_THE_FETCHED_FILES",
+  "note": "No SPDX licence file accompanies the annotation CSVs at the fetched paths. The repository's licence terms were NOT inspected as part of this retrieval and are NOT asserted here. Redistribution or integration requires checking the upstream licence first.",
+  "videos": "No video was downloaded. ShuttleSet ships YouTube URLs, not media; acquiring third-party match footage is a licensing decision for the repository owner."
+ },
+ "metadata_available": {
+  "match": [
+   "id",
+   "video",
+   "tournament",
+   "round",
+   "year",
+   "month",
+   "day",
+   "set",
+   "duration",
+   "winner",
+   "loser",
+   "downcourt",
+   "url (ShuttleSet only)"
+  ],
+  "stroke": [
+   "rally",
+   "ball_round",
+   "time",
+   "frame_num",
+   "roundscore_A",
+   "roundscore_B",
+   "player",
+   "server",
+   "type",
+   "aroundhead",
+   "backhand",
+   "hit_height",
+   "hit_area",
+   "hit_x",
+   "hit_y",
+   "landing_height",
+   "landing_area",
+   "landing_x",
+   "landing_y",
+   "lose_reason",
+   "win_reason",
+   "getpoint_player",
+   "flaw",
+   "player_location_area",
+   "player_location_x",
+   "player_location_y",
+   "opponent_location_area",
+   "opponent_location_x",
+   "opponent_location_y"
+  ],
+  "player_identity": "the stroke-level `player` column is positional (A/B). match.csv names the winner and loser, so the SET of two players per match is known, but A/B -> name is NOT stated in the data and is not inferred here."
+ },
+ "nothing_downloaded_beyond_annotations": true
+}

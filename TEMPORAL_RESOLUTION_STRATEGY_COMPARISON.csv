@@ -1,0 +1,5 @@
+strategy,eligible_rows,retained_matched,retained_complete_19,retained_correspondences,excluded_rows,unresolved_events,collision_groups_remaining,contradictory_groups_remaining,same_label_groups_remaining,duplicate_feature_vectors,cross_split_duplicate_vectors,provenance_incomplete,coverage_loss_matched,coverage_loss_eligible,contested_events_total,contested_events_resolved,contested_events_excluded,additional_eligible_rows_vs_strategy_A,satisfies_invariant_by,resolves_the_mismatch,leakage_check_passed,all_gates_pass,technically_viable,independently_useful
+A_STRICT_ONE_TO_ONE_REJECTION,759,3353,915,6035,1433,0,0,0,0,0,0,0,805,0,711,0,711,0,EXCLUSION,False,True,True,True,True
+B_TEMPORAL_SEQUENCING,759,3353,915,6035,1433,123,0,0,0,0,0,0,805,0,711,0,711,0,EXCLUSION,False,True,True,True,False
+C_EXPLICIT_EVENT_OWNERSHIP,759,3353,915,6035,1433,126,0,0,0,0,0,0,805,0,711,0,711,0,EXCLUSION,False,True,True,True,False
+D_HUMAN_ADJUDICATION,759,3353,915,6035,1433,0,0,0,0,0,0,0,805,0,711,0,711,0,EXCLUSION,False,True,True,True,False

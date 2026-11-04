@@ -1,0 +1,277 @@
+{
+ "audit_version": "coachai_production_compatibility/1",
+ "generated_at": "2026-09-22T16:43:32.340491+00:00",
+ "dataset_identity": {
+  "name": "ShuttleSet22",
+  "challenge": "CoachAI Badminton Challenge, IJCAI-2023",
+  "repository": "https://github.com/wywyWang/CoachAI-Projects",
+  "dataset_path_in_repo": "CoachAI-Challenge-IJCAI2023/ShuttleSet22",
+  "revision_at_fetch": "45517f7d4cb936b03f3eabf939cc7959d39226fe",
+  "paper": "arXiv:2306.15664 (IT4PSS @ IJCAI-23)",
+  "publisher": "Advanced Database System Laboratory, NYCU",
+  "present_locally": true,
+  "local_path": "data/shuttleset22"
+ },
+ "track_1_status": {
+  "present_locally": false,
+  "what_was_fetched": "the ShuttleSet22 stroke-record corpus only: match.csv, homography.csv and 58 match folders of set CSVs",
+  "track_1_material_found": null,
+  "note": "Track 1 of the challenge is the video-annotation task and would be the component carrying match video and hit-frame labels. No Track 1 file, video or hit-frame artefact exists anywhere in this repository, and it cannot be fetched or verified offline."
+ },
+ "files": {
+  "match_csv_rows": 58,
+  "set_match_folders": 58,
+  "csv_files": 142,
+  "bytes_mb": 5.7
+ },
+ "annotations": {
+  "stroke_rows": 52356,
+  "distinct_labels": 19,
+  "rallies": 4944,
+  "rows_with_frame_num": 52356,
+  "rows_with_time": 52356,
+  "label_counts": {
+   "放小球": 9262,
+   "挑球": 8831,
+   "擋小球": 5628,
+   "長球": 5000,
+   "殺球": 4032,
+   "切球": 3942,
+   "發短球": 3054,
+   "推球": 2797,
+   "點扣": 2371,
+   "過度切球": 1087,
+   "未知球種": 1078,
+   "發長球": 1029,
+   "勾球": 877,
+   "平球": 794,
+   "後場抽平球": 783,
+   "撲球": 660,
+   "防守回挑": 612,
+   "防守回抽": 493,
+   "小平球": 26
+  }
+ },
+ "serve_counts": {
+  "short_service_發短球": 3054,
+  "long_service_發長球": 1029,
+  "total_serves": 4083,
+  "matches_containing_serves": 58,
+  "flick_serve_equivalent": 0
+ },
+ "hitframe": {
+  "frame_num_available": true,
+  "coverage": "52356/52356",
+  "is_contact_frame": "frame_num marks the stroke's frame in the source video; it is the closest equivalent to our contact frame"
+ },
+ "fps_resolution": {
+  "fps_recorded": false,
+  "resolution_recorded": false,
+  "fps_derivable": "APPROXIMATE_ONLY",
+  "derived_fps_range": [
+   30.0,
+   31.0
+  ],
+  "why": "`time` is truncated to whole seconds, so frame_num/time gives a range rather than a value. match.csv carries no fps and no resolution field."
+ },
+ "identifiers": {
+  "match_ids": "AVAILABLE - 58 match folders, match.csv id + video name",
+  "rally_ids": "AVAILABLE - rally column, 4944 distinct rally keys",
+  "video_ids": "AVAILABLE AS NAMES ONLY - the video column names a match video that is not included"
+ },
+ "media": {
+  "video_files_local": 0,
+  "extracted_frames_local": 0,
+  "verdict": "NOT_AVAILABLE"
+ },
+ "temporal_window": {
+  "required": "31 frames: 15 before contact, contact, 15 after",
+  "constructible_now": false,
+  "blocking_reason": "no video and no frames. frame_num identifies WHICH frame, but there is no pixel data to read at that index.",
+  "constructible_if_video_acquired": "PROBABLE_BUT_UNVERIFIED",
+  "residual_risk": "frame_num indexes the authors' own copy of each video. A differently encoded or differently trimmed download will not share that indexing, and the corpus records no fps, no duration-to-frame anchor and no checksum to verify alignment against. Alignment would have to be re-established per match."
+ },
+ "feature_compatibility": {
+  "player": "PARTIAL - player name per stroke; no bounding box",
+  "shuttle": "PARTIAL - hit_x/hit_y and landing_x/landing_y in the authors' court space; not our pipeline's shuttle track",
+  "court": "AVAILABLE - homography.csv gives a homography matrix and four court corners per video",
+  "pose": "NOT_AVAILABLE",
+  "verdict": "the 104-feature window cannot be built from these annotations; it needs pose and per-frame tracking, which require the video"
+ },
+ "match_level_split": {
+  "supported": true,
+  "evidence": "58 stable match identifiers with per-match serve counts",
+  "matches_with_serves": 58
+ },
+ "overlap_with_bfmd": {
+  "verdict": "NO_OVERLAP_FOUND",
+  "candidate_pairs": [
+   {
+    "bfmd": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+    "shuttleset22": "Kenta_NISHIMOTO_Anders_ANTONSEN_Japan_Open_2022_SemiFinals",
+    "shared_tokens": [
+     "anders",
+     "antonsen",
+     "open"
+    ]
+   },
+   {
+    "bfmd": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+    "shuttleset22": "Kunlavut_VITIDSARN_LEE_Zii_Jia_YONEX_GAINWARD_German_Open_2022_SemiFinals",
+    "shared_tokens": [
+     "kunlavut",
+     "open",
+     "vitidsarn"
+    ]
+   },
+   {
+    "bfmd": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+    "shuttleset22": "Kento_MOMOTA_Kunlavut_VITIDSARN_Malaysia_Open_2022_ Semi_finals",
+    "shared_tokens": [
+     "kunlavut",
+     "open",
+     "vitidsarn"
+    ]
+   },
+   {
+    "bfmd": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+    "shuttleset22": "Kenta_NISHIMOTO_Anders_ANTONSEN_Japan_Open_2022_SemiFinals",
+    "shared_tokens": [
+     "anders",
+     "antonsen",
+     "open"
+    ]
+   },
+   {
+    "bfmd": "PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF",
+    "shuttleset22": "Viktor_AXELSEN_Kento_MOMOTA_PETRONAS_Malaysia_Open_2022_Finals",
+    "shared_tokens": [
+     "malaysia",
+     "open",
+     "petronas"
+    ]
+   },
+   {
+    "bfmd": "PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF",
+    "shuttleset22": "Ratchanok_INTANON_CHEN_Yu_Fei_PETRONAS_Malaysia_Open_2022_Finals",
+    "shared_tokens": [
+     "malaysia",
+     "open",
+     "petronas"
+    ]
+   },
+   {
+    "bfmd": "PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF",
+    "shuttleset22": "Kenta_NISHIMOTO_Anders_ANTONSEN_Japan_Open_2022_SemiFinals",
+    "shared_tokens": [
+     "anders",
+     "antonsen",
+     "open"
+    ]
+   },
+   {
+    "bfmd": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+    "shuttleset22": "Viktor_AXELSEN_Kento_MOMOTA_PETRONAS_Malaysia_Open_2022_Finals",
+    "shared_tokens": [
+     "malaysia",
+     "open",
+     "petronas"
+    ]
+   },
+   {
+    "bfmd": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+    "shuttleset22": "Ratchanok_INTANON_CHEN_Yu_Fei_PETRONAS_Malaysia_Open_2022_Finals",
+    "shared_tokens": [
+     "malaysia",
+     "open",
+     "petronas"
+    ]
+   },
+   {
+    "bfmd": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+    "shuttleset22": "Kenta_NISHIMOTO_Anders_ANTONSEN_Japan_Open_2022_SemiFinals",
+    "shared_tokens": [
+     "anders",
+     "antonsen",
+     "open"
+    ]
+   }
+  ],
+  "bfmd_years": [
+   "2025"
+  ],
+  "shuttleset22_years": [
+   "2021",
+   "2022.0"
+  ],
+  "basis": "token comparison of match names plus the disjoint year ranges; BFMD is 2023-2025 BWF events, ShuttleSet22 is 2020-2022",
+  "verdict_basis": "all 10 token-similarity candidates were inspected individually and every one is a false positive: the shared tokens are player surnames (Antonsen, Vitidsarn) and tournament-series names (Malaysia, Petronas, Open) across DIFFERENT years with DIFFERENT opponents. No pair is the same match.",
+  "year_ranges_are_disjoint": {
+   "BFMD": "2023-2025",
+   "ShuttleSet22": "2021-2022"
+  },
+  "separate_risk_worth_recording": "the same PLAYERS appear in both corpora. Match-level splitting protects against match leakage, not player leakage. If the two corpora were ever combined, a player-level split question would arise that does not exist today.",
+  "candidate_pairs_all_rejected": true
+ },
+ "license": {
+  "license": "MIT",
+  "copyright": "Copyright (c) 2022 Wei-Yao Wang",
+  "evidence": "/LICENSE at the repository root, HTTP 200, unmodified MIT template; recorded in reports/dataset_audit/shuttleset22_license_review.md on 2026-09-16",
+  "commercial_use": "PERMITTED",
+  "redistribution": "PERMITTED with the notice retained",
+  "attribution": "REQUIRED - MIT notice; README additionally requests citation of ShuttleSet22 (Wang, Du, Peng) and ShuttleSet (Wang, Huang, Ik, Peng)",
+  "recorded_uncertainty": [
+   "The MIT licence sits at the repository root and names 'the Software'. Whether the authors intend it to cover the DATA as distinct from the code is not separately stated. No dataset-specific licence file exists.",
+   "GitHub's detected-licence field could not be read as a second source (API returned HTTP 403 at the time of review)."
+  ],
+  "track_1_license": "UNKNOWN - not fetched, not verifiable offline"
+ },
+ "candidate_mappings": [
+  {
+   "source_label": "發短球",
+   "romanised": "fa duan qiu",
+   "gloss": "short service",
+   "count": 3054,
+   "candidate_target": "Low Serve",
+   "status": "UNAPPROVED",
+   "requires": "explicit badminton-domain approval",
+   "note": "short and low are not stated to be the same distinction"
+  },
+  {
+   "source_label": "發長球",
+   "romanised": "fa chang qiu",
+   "gloss": "long service",
+   "count": 1029,
+   "candidate_target": "High Serve",
+   "status": "UNAPPROVED",
+   "requires": "explicit badminton-domain approval",
+   "note": "long and high are not stated to be the same distinction"
+  }
+ ],
+ "usability_test": {
+  "criteria": [
+   "media exists",
+   "annotation exists",
+   "temporal window constructible",
+   "taxonomy mapping approved",
+   "provenance available",
+   "license permits intended use"
+  ],
+  "media_exists": false,
+  "annotation_exists": true,
+  "temporal_window_constructible": false,
+  "taxonomy_mapping_approved": false,
+  "provenance_available": true,
+  "license_permits": true,
+  "usable_samples": 0
+ },
+ "workload_effect": {
+  "bfmd_serve_events": 918,
+  "bfmd_generic_serve": 833,
+  "bfmd_flick_serve": 85,
+  "coachai_usable_samples": 0,
+  "reduction_events": 0,
+  "remaining_manual_workload": 918,
+  "why": "three of the six usability criteria fail: no media, no constructible window, no approved mapping. Two fail irrecoverably without acquiring video."
+ }
+}

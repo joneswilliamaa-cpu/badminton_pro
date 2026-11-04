@@ -1146,6 +1146,8 @@ def _local_videos() -> List[Dict[str, Any]]:
             continue
         seconds = None
         try:
+            from streamlit_app.services import video_eligibility_service as VE
+            VE.require(path)
             import cv2
             cap = cv2.VideoCapture(path)
             frames = cap.get(cv2.CAP_PROP_FRAME_COUNT)

@@ -1,0 +1,166 @@
+{
+ "generated_by": "scripts/check_roboflow_eligibility.py",
+ "criteria": [
+  "rights_basis",
+  "training_permission",
+  "deployment_permission",
+  "participant_consent",
+  "third_party_annotation_permission"
+ ],
+ "what_grants_a_criterion": "only an entry in `declarations` in config/footage_rights_declaration.json. An entry in `operator_use_authorizations` grants none of the five.",
+ "separation_statement": "Operator authorization to use a file is recorded separately from documentary evidence of third-party copyright, participant consent, and commercial rights.",
+ "videos": [
+  {
+   "video_id": "video_1_kff_singapore",
+   "filename": "KFF Singapore Badminton Open 2026  Rankireddy_Shetty (IND) [4] vs Lee_Yang (TPE)  R16 - BWF TV (1080p, h264) - Trim.mp4",
+   "sha256": "c3b748e38dc38936826b72f159feb1db303f90b6ea4343181014076657923c43",
+   "supplied_path": "C:\\Users\\Welcome\\Downloads\\KFF Singapore Badminton Open 2026  Rankireddy_Shetty (IND) [4] vs Lee_Yang (TPE)  R16 - BWF TV (1080p, h264) - Trim.mp4",
+   "operator_use_authorized": true,
+   "previous_rights_status": "LICENSE_BLOCKED",
+   "documentary_rights_status": "LICENSE_BLOCKED",
+   "final_rights_status": "LICENSE_BLOCKED",
+   "has_declaration_entry": false,
+   "has_use_authorization": true,
+   "criteria": {
+    "rights_basis": false,
+    "training_permission": false,
+    "deployment_permission": false,
+    "participant_consent": false,
+    "third_party_annotation_permission": false
+   },
+   "criteria_satisfied": 0,
+   "criteria_total": 5,
+   "satisfies_complete_gate": false,
+   "roboflow_eligible": false,
+   "blocking_criteria": [
+    "rights_basis",
+    "training_permission",
+    "deployment_permission",
+    "participant_consent",
+    "third_party_annotation_permission"
+   ]
+  },
+  {
+   "video_id": "video_2_yonex_us_open",
+   "filename": "YONEX US Open 2026  Su Li Yang (TPE) [8] vs Kidambi Srikanth (IND) [5]  F - BWF TV (1080p, h264) - Trim.mp4",
+   "sha256": "ca977719a32e772c614db60437a626deb902a1b9a5cda198572b5a1f01128675",
+   "supplied_path": null,
+   "operator_use_authorized": false,
+   "previous_rights_status": "LICENSE_BLOCKED",
+   "documentary_rights_status": "LICENSE_BLOCKED",
+   "final_rights_status": "LICENSE_BLOCKED",
+   "has_declaration_entry": false,
+   "has_use_authorization": false,
+   "criteria": {
+    "rights_basis": false,
+    "training_permission": false,
+    "deployment_permission": false,
+    "participant_consent": false,
+    "third_party_annotation_permission": false
+   },
+   "criteria_satisfied": 0,
+   "criteria_total": 5,
+   "satisfies_complete_gate": false,
+   "roboflow_eligible": false,
+   "blocking_criteria": [
+    "rights_basis",
+    "training_permission",
+    "deployment_permission",
+    "participant_consent",
+    "third_party_annotation_permission"
+   ]
+  },
+  {
+   "video_id": "video_3_ashith_amrutha",
+   "filename": "s Ashith & Amrutha - ALL INDIA SENIOR RANKING TOURNAMENT.mp4",
+   "sha256": "ace52375cd244908bf58dbaf0d7ab82a3b2b361c9afc6e03588f8234107472ef",
+   "supplied_path": "C:\\Users\\Welcome\\Downloads\\s Ashith & Amrutha - ALL INDIA SENIOR RANKING TOURNAMENT.mp4",
+   "operator_use_authorized": true,
+   "previous_rights_status": "NEEDS_HUMAN_RIGHTS_REVIEW",
+   "documentary_rights_status": "NEEDS_HUMAN_RIGHTS_REVIEW",
+   "final_rights_status": "NEEDS_HUMAN_RIGHTS_REVIEW",
+   "has_declaration_entry": false,
+   "has_use_authorization": true,
+   "criteria": {
+    "rights_basis": false,
+    "training_permission": false,
+    "deployment_permission": false,
+    "participant_consent": false,
+    "third_party_annotation_permission": false
+   },
+   "criteria_satisfied": 0,
+   "criteria_total": 5,
+   "satisfies_complete_gate": false,
+   "roboflow_eligible": false,
+   "blocking_criteria": [
+    "rights_basis",
+    "training_permission",
+    "deployment_permission",
+    "participant_consent",
+    "third_party_annotation_permission"
+   ]
+  },
+  {
+   "video_id": "video_4_akshan_shetty",
+   "filename": "AKSHAN SHETTY_ YONEX SUNRISE ALL INDIA RANKING RAJAMUNDRY 2025.mp4",
+   "sha256": "f274affa4d4f35b1f88e3d781189aefc0c5dbba6f0500656a21f608de6cd4f2d",
+   "supplied_path": null,
+   "operator_use_authorized": false,
+   "previous_rights_status": "NEEDS_HUMAN_RIGHTS_REVIEW",
+   "documentary_rights_status": "NEEDS_HUMAN_RIGHTS_REVIEW",
+   "final_rights_status": "NEEDS_HUMAN_RIGHTS_REVIEW",
+   "has_declaration_entry": false,
+   "has_use_authorization": false,
+   "criteria": {
+    "rights_basis": false,
+    "training_permission": false,
+    "deployment_permission": false,
+    "participant_consent": false,
+    "third_party_annotation_permission": false
+   },
+   "criteria_satisfied": 0,
+   "criteria_total": 5,
+   "satisfies_complete_gate": false,
+   "roboflow_eligible": false,
+   "blocking_criteria": [
+    "rights_basis",
+    "training_permission",
+    "deployment_permission",
+    "participant_consent",
+    "third_party_annotation_permission"
+   ]
+  },
+  {
+   "video_id": "video_5_videoplayback",
+   "filename": "videoplayback (1).mp4",
+   "sha256": "5232bc4eab7a7d093261f24cb90501147e402a8c77bbed6f68ea7514255b32e7",
+   "supplied_path": "C:\\Users\\Welcome\\Downloads\\videoplayback (1).mp4",
+   "operator_use_authorized": true,
+   "previous_rights_status": "NEEDS_HUMAN_RIGHTS_REVIEW",
+   "documentary_rights_status": "NEEDS_HUMAN_RIGHTS_REVIEW",
+   "final_rights_status": "NEEDS_HUMAN_RIGHTS_REVIEW",
+   "has_declaration_entry": false,
+   "has_use_authorization": true,
+   "criteria": {
+    "rights_basis": false,
+    "training_permission": false,
+    "deployment_permission": false,
+    "participant_consent": false,
+    "third_party_annotation_permission": false
+   },
+   "criteria_satisfied": 0,
+   "criteria_total": 5,
+   "satisfies_complete_gate": false,
+   "roboflow_eligible": false,
+   "blocking_criteria": [
+    "rights_basis",
+    "training_permission",
+    "deployment_permission",
+    "participant_consent",
+    "third_party_annotation_permission"
+   ]
+  }
+ ],
+ "eligible_count": 0,
+ "eligible_video_ids": []
+}

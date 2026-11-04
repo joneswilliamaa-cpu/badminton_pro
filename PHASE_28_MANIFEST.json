@@ -1,0 +1,194 @@
+{
+ "phase": 28,
+ "phase_name": "Resolve Contact Recall and Matching-Window Errors",
+ "status": "COMPLETE",
+ "generated_at": "2026-09-14T14:15:08.919492+00:00",
+ "files_and_hashes": {
+  "CONTACT_RECALL_ROOT_CAUSE_AUDIT.md": "31bd3bb79fa98eee49ba75d37bafd7222ced0f70ec2e089a83600879060825c5",
+  "CONTACT_RECALL_DIAGNOSTIC_SET.json": "79e15ba3da2a2ddcbd59ed61f580fbd9d85d87ab065e9ef153951da5555e4fb8",
+  "CONTACT_RECALL_DIAGNOSTIC_SET.csv": "827a782efb943bd00d6a074fba88b8b33e12cae8ab8a467ceb63765cee0fcd5c",
+  "CONTACT_RECALL_HYPOTHESIS_RESULTS.json": "dc284151c2a04ba1c9ab8050a6337163632f65775a451b585fddd3fbc74bd860",
+  "CONTACT_RECALL_HYPOTHESIS_RESULTS.md": "5d706dc2daf3cbbc4119a83777209a2ad729417c8f3e0d5fd3aa56e0b48c3122",
+  "MATCHING_WINDOW_OFFLINE_COMPARISON.json": "132e24474958cd6c4b8fc5708a055a97691896abf297323b9b2ce1652c22ff44",
+  "MATCHING_WINDOW_OFFLINE_COMPARISON.csv": "abecdee076e114707235ac7028db76d90de2308e422c04f1da4f328de6aa7db7",
+  "CONTACT_RECALL_EXPERIMENTAL_STRATEGIES.md": "90251bf670180023fdaade8000834d04d984533c08c6431ae42ae3b360f2702c",
+  "CONTACT_RECALL_EXPERIMENTAL_RESULTS.json": "3fa53c43136753a974e960c1ab78112c320f428f87650ec41ab3dc9ebcee2ae1",
+  "TRAINING_CANDIDATES.jsonl": "37792955e8338e2da7ed796211f128d63eb3aca8d0cfcc690e3f174f291c0eff",
+  "TRAINING_EXCLUSIONS.jsonl": "6e4ee9e9daf9417729409f18ed6e6e73f5c789768b94c9f6dea767579d948a65",
+  "TRAINING_DATASET_AUDIT.md": "cea03fac621bf5196c921356357e095ac9e76914d1d3623655d2ae63781b68dd",
+  "TRAINING_READINESS_GATES.json": "14ba03a7cf39fe6b0cea87e5b10826347c30be70acc59a343ebe4c960673daec",
+  "TRAINING_READINESS_DECISION.md": "b95ac99e3b1d58a65f01233946ddaefc381eaf99686fcea92890de8ecb5d8dc6"
+ },
+ "input_hashes": {
+  "BFMD_STROKE_CLASSIFICATION_CANDIDATES.jsonl": "114520a7fb2061d7d839ee1d8ae8435167b69e10ff65cb0e0a4523570022a175",
+  "DUPLICATE_CONTACT_COLLISION_GROUPS.json": "552833c2eee39e66876504109ae554405004818b524e4cdcdaa129f622163d8c",
+  "PHASE_27_MANIFEST.json": "5e3be17d78d7134f940cdbba5c3372da893795886b70ef842b34ed82b101ee30",
+  "TRAINING_APPROVAL_GATES.json": "de2a8a4458d82a2686c0269370ebda5c2d96b73a98f10226ed162494d1942339",
+  "src/components/contact_detection.py": "386d0a76d21abe1180a8b9935014b6e421cf9ee5eb283d67f7396850d9fcbc5c",
+  "src/components/contact_event_segmentation.py": "77c2e465c2b1bf1b698df1927206fa0ed1844747f8034f16487b6ce2b322beed",
+  "config/unified_pipeline.yaml": "26c3bd09a88c1bf1b43b13a2ac6148b93859cf4cbc72f22de6006bce58ce4c9c"
+ },
+ "test_command": ".venv313/Scripts/python.exe -u scripts/run_tests.py test_contact_recall test_contact_detector_temporal test_temporal_resolution test_duplicate_contact_collisions test_bfmd_bridge test_rally_segmentation test_stroke_model_training",
+ "test_results": {
+  "modules": 7,
+  "passed": 317,
+  "failed": 0,
+  "duration_seconds": 491,
+  "new_module": "src/tests/test_contact_recall.py (20 tests)",
+  "skipped": "NOT_REPRESENTABLE",
+  "skipped_note": "The runner reports passed and failed only; it has no skip state, so a skipped count cannot be measured.",
+  "defects_found_in_my_own_artefacts_and_fixed": [
+   {
+    "what": "H3-H12 had prediction and verdict swapped by a positional-argument error",
+    "caught_by": "test_02",
+    "fix": "verdicts set explicitly by hypothesis id"
+   },
+   {
+    "what": "test_11 asserted the word none rather than the substance",
+    "caught_by": "the test failing on a correct artefact",
+    "fix": "assert boolean fields creates_artificial_events and reads_source_labels"
+   }
+  ]
+ },
+ "production_files_changed": 0,
+ "experimental_files_changed": 0,
+ "files_added": [
+  "src/tests/test_contact_recall.py"
+ ],
+ "training_calls": 0,
+ "fit_calls_before": 0,
+ "fit_calls_after": 0,
+ "training_permitted": false,
+ "training_occurred": false,
+ "governance_status": {
+  "gates": {
+   "HUMAN_ANNOTATED": "BLOCKED",
+   "DEFINITIONS_APPROVED": "BLOCKED",
+   "DOMAIN_QUESTIONS_RESOLVED": "BLOCKED",
+   "INTER_RATER_POLICY_APPROVED": "BLOCKED",
+   "GROUND_TRUTH_APPROVED": "BLOCKED",
+   "FEATURE_SCHEMA_COMPATIBLE": "PASS",
+   "FEATURE_VECTOR_IMMUTABLE": "NOT_CHECKED",
+   "PROVENANCE_COMPLETE": "NOT_CHECKED",
+   "SPLIT_ISOLATION_VERIFIED": "PASS",
+   "EVALUATION_POLICY_APPROVED": "BLOCKED"
+  },
+  "LABEL_MAPPING_APPROVED": "BLOCKED",
+  "GOVERNANCE_PERMITS_TRAINING": "BLOCKED",
+  "readiness_gates": {
+   "total": 15,
+   "passed": 1,
+   "blocked": 14
+  }
+ },
+ "leakage_status": {
+  "corpus_level": false,
+  "candidate_set_level": true,
+  "note": "Within the 759 candidates every check passes. The corpus-level check no_feature_record_reused_across_conflicting_labels still fails: 662 events carry contradictory labels under the production policy."
+ },
+ "dataset_fingerprint": "40e22e01950a9e4f6dbeec15abbf07df0e11a93f03ada0b645bbdfd2f36f497c",
+ "recall_population": {
+  "NO_EVENT": 3614,
+  "NOT_CANDIDATE": 955,
+  "AMBIGUOUS": 2355,
+  "MATCHED": 4158,
+  "NO_COVERAGE": 219
+ },
+ "eng_002_status": "UNRESOLVED",
+ "matching_strategies": {
+  "S1_WINDOW_15_PRODUCTION": {
+   "eligible_rows": 760,
+   "remaining_collisions": 713,
+   "matched": 7468
+  },
+  "S2_WINDOW_9": {
+   "eligible_rows": 787,
+   "remaining_collisions": 63,
+   "matched": 6543
+  },
+  "S3_WINDOW_7": {
+   "eligible_rows": 782,
+   "remaining_collisions": 16,
+   "matched": 6322
+  },
+  "S4_STRICT_NEAREST_NO_TIEBREAK": {
+   "eligible_rows": 757,
+   "remaining_collisions": 706,
+   "matched": 7407
+  },
+  "S5_QUALITY_GATED": {
+   "eligible_rows": 753,
+   "remaining_collisions": 646,
+   "matched": 4559
+  },
+  "S6_REJECT_IF_MULTIPLE_IN_WINDOW": {
+   "eligible_rows": 603,
+   "remaining_collisions": 576,
+   "matched": 5656
+  }
+ },
+ "window_reconciliation": {
+  "offline_S1_collisions": 713,
+  "production_collisions": 711,
+  "offline_S1_contradictory": 663,
+  "production_contradictory": 662,
+  "offline_S1_same_label": 50,
+  "production_same_label": 49,
+  "annotations_with_an_exact_distance_tie": 61,
+  "explanation": "The offline reproduction of the production policy differs by 2 collision groups (713 vs 711). The production matcher scans outward from offset 0 and takes the FIRST event it encounters, so an exact distance tie resolves by dict iteration order; this reproduction sorts ties by (abs delta, event_id). The difference is confined to tied annotations, which is exactly what S4 refuses. The discrepancy is REPORTED, not corrected, and no production count is restated because of it."
+ },
+ "candidate_counts": {
+  "candidates": 759,
+  "exclusions": 6709,
+  "total": 7468,
+  "rows_with_approved_label": 0
+ },
+ "unresolved_engineering_decisions": [
+  "ENG-001-DUPLICATE-CONTACT-OWNERSHIP",
+  "ENG-002-TEMPORAL-RESOLUTION-DETECTOR",
+  "ENG-003-MATCHING-WINDOW-WIDTH"
+ ],
+ "preservation_checks": {
+  "training_eligible_zero": true,
+  "fit_calls_zero": true,
+  "test_reads_zero": true,
+  "training_not_approved": true,
+  "leakage_checks_failing": true,
+  "production_window_still_15": true,
+  "tie_breaks_zero": true,
+  "defence_not_established": true,
+  "fingerprint_unchanged": true,
+  "purge_491": true,
+  "label_mapping_blocked": true,
+  "governance_permits_training_blocked": true,
+  "no_approved_label_on_any_candidate": true,
+  "all_tests_pass": true
+ },
+ "all_preservation_checks_pass": true,
+ "failing": [],
+ "ENG_002_DETECTOR_RECALL": "UNRESOLVED",
+ "ENG_003_MATCHING_WINDOW": "EXPERIMENTAL_ONLY",
+ "TRAINING_ELIGIBLE": 0,
+ "FIT_CALLS": 0,
+ "STROKE_CLASSIFIER_TRAINING_APPROVED": false,
+ "LEAKAGE_CHECKS_PASSED": false,
+ "PRODUCTION_MATCHING_CHANGED": false,
+ "TIE_BREAKS_APPLIED": 0,
+ "deliverables": [
+  "CONTACT_RECALL_ROOT_CAUSE_AUDIT.md",
+  "CONTACT_RECALL_DIAGNOSTIC_SET.json",
+  "CONTACT_RECALL_DIAGNOSTIC_SET.csv",
+  "CONTACT_RECALL_HYPOTHESIS_RESULTS.json",
+  "CONTACT_RECALL_HYPOTHESIS_RESULTS.md",
+  "MATCHING_WINDOW_OFFLINE_COMPARISON.json",
+  "MATCHING_WINDOW_OFFLINE_COMPARISON.csv",
+  "CONTACT_RECALL_EXPERIMENTAL_STRATEGIES.md",
+  "CONTACT_RECALL_EXPERIMENTAL_RESULTS.json",
+  "TRAINING_CANDIDATES.jsonl",
+  "TRAINING_EXCLUSIONS.jsonl",
+  "TRAINING_DATASET_AUDIT.md",
+  "TRAINING_READINESS_GATES.json",
+  "TRAINING_READINESS_DECISION.md",
+  "PHASE_28_MANIFEST.json"
+ ]
+}

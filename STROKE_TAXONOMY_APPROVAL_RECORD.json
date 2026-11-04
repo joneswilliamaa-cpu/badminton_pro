@@ -1,0 +1,81 @@
+{
+ "generated_at": "2026-09-15T05:30:33.637489+00:00",
+ "taxonomy_version": "proposed_taxonomy/1",
+ "TAXONOMY_APPROVED": false,
+ "approved_by": null,
+ "approved_at": null,
+ "qualification_basis": null,
+ "registered_domain_reviewers": 0,
+ "blocker": "no reviewer with role BADMINTON_DOMAIN_REVIEWER or APPROVING_AUTHORITY is registered, so no taxonomy can be approved",
+ "classes_proposed": [
+  {
+   "class": "NET_SHOT",
+   "status": "AWAITING_REVIEW",
+   "dataset_support": 349,
+   "source_label": "net_shot",
+   "mapping_approved": false
+  },
+  {
+   "class": "LIFT",
+   "status": "AWAITING_REVIEW",
+   "dataset_support": 161,
+   "source_label": "lift",
+   "mapping_approved": false
+  },
+  {
+   "class": "DROP",
+   "status": "AWAITING_REVIEW",
+   "dataset_support": 73,
+   "source_label": "drop",
+   "mapping_approved": false
+  },
+  {
+   "class": "SMASH",
+   "status": "AWAITING_REVIEW",
+   "dataset_support": 68,
+   "source_label": "smash",
+   "mapping_approved": false
+  },
+  {
+   "class": "CLEAR",
+   "status": "AWAITING_REVIEW",
+   "dataset_support": 63,
+   "source_label": "clear",
+   "mapping_approved": false
+  },
+  {
+   "class": "DRIVE",
+   "status": "AWAITING_REVIEW",
+   "dataset_support": 45,
+   "source_label": "drive",
+   "mapping_approved": false
+  }
+ ],
+ "classes_recommended_against": [
+  {
+   "class": "SERVE",
+   "status": "NOT_SUPPORTED_PENDING_TAXONOMY_EXPANSION",
+   "dataset_support": 0,
+   "reason": "absent from the seven pending definitions; taxonomy not expanded"
+  },
+  {
+   "class": "DEFENCE",
+   "status": "NOT_ESTABLISHED",
+   "dataset_support": 0,
+   "reason": "no approved definition and no approved source; block/push/press/net_kill each explicitly refused"
+  },
+  {
+   "class": "UNKNOWN",
+   "status": "SUPPORTED_AS_OUTPUT_STATE_ONLY",
+   "dataset_support": null,
+   "reason": "an output state, never a training target; NO_SHOT_DECISION already exists for it"
+  },
+  {
+   "class": "UNCLASSIFIABLE",
+   "status": "SUPPORTED_AS_REVIEW_OUTCOME_ONLY",
+   "dataset_support": null,
+   "reason": "a review outcome; such samples are excluded, not labelled"
+  }
+ ],
+ "nothing_was_approved": "No class was admitted. A class needs sufficient evidence AND domain approval; the second is absent for all ten."
+}

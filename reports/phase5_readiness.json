@@ -1,0 +1,422 @@
+{
+ "audit_version": "phase5_readiness/1",
+ "tiers": {
+  "T0_canonical": 115672,
+  "T1_classified": 76810,
+  "T2_aligned_technically_ready": 29589,
+  "T3_feature_ready": 8214
+ },
+ "rejection_reasons_all_records": {
+  "MISSING_FEATURE_EVIDENCE": 68019,
+  "CONTACT_INSTANT_UNVERIFIED": 68019,
+  "ALIGNMENT_NOT_PASS": 47177,
+  "INVALID_31_FRAME_WINDOW": 37670,
+  "MISSING_VIDEO_SHA256": 37621,
+  "NO_PRODUCTION_CLASS": 33511,
+  "NOT_A_STROKE_EVENT": 5351,
+  "DUPLICATE_EVENT": 4
+ },
+ "duplicate_identity": {
+  "groups": 26,
+  "records": 54,
+  "all_source_frame_defect": true,
+  "any_technically_ready": false,
+  "datasets": {
+   "ShuttleSet": 54
+  }
+ },
+ "t2_classes": {
+  "smash": {
+   "events": 3448,
+   "videos": 48,
+   "sources": {
+    "ShuttleSet": 2094,
+    "BFMD": 1354
+   },
+   "matches": 48,
+   "players": 33
+  },
+  "drop": {
+   "events": 3758,
+   "videos": 48,
+   "sources": {
+    "ShuttleSet": 2853,
+    "BFMD": 905
+   },
+   "matches": 48,
+   "players": 33
+  },
+  "clear": {
+   "events": 3106,
+   "videos": 48,
+   "sources": {
+    "ShuttleSet": 2500,
+    "BFMD": 606
+   },
+   "matches": 48,
+   "players": 33
+  },
+  "drive": {
+   "events": 2274,
+   "videos": 48,
+   "sources": {
+    "ShuttleSet": 1406,
+    "BFMD": 868
+   },
+   "matches": 48,
+   "players": 33
+  },
+  "lift": {
+   "events": 6691,
+   "videos": 48,
+   "sources": {
+    "ShuttleSet": 4593,
+    "BFMD": 2098
+   },
+   "matches": 48,
+   "players": 33
+  },
+  "net_shot": {
+   "events": 9107,
+   "videos": 48,
+   "sources": {
+    "ShuttleSet": 6232,
+    "BFMD": 2875
+   },
+   "matches": 48,
+   "players": 33
+  },
+  "high_serve": {
+   "events": 0,
+   "videos": 0,
+   "sources": {},
+   "matches": 0,
+   "players": 0
+  },
+  "flick_serve": {
+   "events": 85,
+   "videos": 12,
+   "sources": {
+    "BFMD": 85
+   },
+   "matches": 12,
+   "players": 9
+  },
+  "low_serve": {
+   "events": 1120,
+   "videos": 33,
+   "sources": {
+    "ShuttleSet": 1120
+   },
+   "matches": 33,
+   "players": 26
+  }
+ },
+ "t3_classes": {
+  "smash": {
+   "events": 1267,
+   "videos": 12,
+   "matches": 12,
+   "players": 9,
+   "sources": {
+    "BFMD": 1267
+   },
+   "complete_windows": 1252,
+   "with_missing_evidence": 15,
+   "by_partition": {
+    "train": 866,
+    "val": 196,
+    "test": 68,
+    "unseen_video_test": 137
+   },
+   "shuttle_present_pre_contact": 0.999,
+   "shuttle_present_post_contact": 0.998
+  },
+  "drop": {
+   "events": 866,
+   "videos": 12,
+   "matches": 12,
+   "players": 9,
+   "sources": {
+    "BFMD": 866
+   },
+   "complete_windows": 862,
+   "with_missing_evidence": 4,
+   "by_partition": {
+    "train": 600,
+    "val": 124,
+    "test": 40,
+    "unseen_video_test": 102
+   },
+   "shuttle_present_pre_contact": 0.999,
+   "shuttle_present_post_contact": 1.0
+  },
+  "clear": {
+   "events": 584,
+   "videos": 12,
+   "matches": 12,
+   "players": 9,
+   "sources": {
+    "BFMD": 584
+   },
+   "complete_windows": 581,
+   "with_missing_evidence": 3,
+   "by_partition": {
+    "train": 444,
+    "val": 79,
+    "test": 12,
+    "unseen_video_test": 49
+   },
+   "shuttle_present_pre_contact": 0.997,
+   "shuttle_present_post_contact": 1.0
+  },
+  "drive": {
+   "events": 786,
+   "videos": 12,
+   "matches": 12,
+   "players": 9,
+   "sources": {
+    "BFMD": 786
+   },
+   "complete_windows": 765,
+   "with_missing_evidence": 21,
+   "by_partition": {
+    "train": 512,
+    "val": 148,
+    "test": 47,
+    "unseen_video_test": 79
+   },
+   "shuttle_present_pre_contact": 0.992,
+   "shuttle_present_post_contact": 0.997
+  },
+  "lift": {
+   "events": 1965,
+   "videos": 12,
+   "matches": 12,
+   "players": 9,
+   "sources": {
+    "BFMD": 1965
+   },
+   "complete_windows": 1915,
+   "with_missing_evidence": 50,
+   "by_partition": {
+    "train": 1325,
+    "val": 317,
+    "test": 97,
+    "unseen_video_test": 226
+   },
+   "shuttle_present_pre_contact": 0.991,
+   "shuttle_present_post_contact": 0.999
+  },
+  "net_shot": {
+   "events": 2688,
+   "videos": 12,
+   "matches": 12,
+   "players": 9,
+   "sources": {
+    "BFMD": 2688
+   },
+   "complete_windows": 2524,
+   "with_missing_evidence": 164,
+   "by_partition": {
+    "train": 1654,
+    "val": 573,
+    "test": 173,
+    "unseen_video_test": 288
+   },
+   "shuttle_present_pre_contact": 0.98,
+   "shuttle_present_post_contact": 0.998
+  },
+  "high_serve": {
+   "events": 0,
+   "videos": 0,
+   "matches": 0,
+   "players": 0,
+   "sources": {},
+   "complete_windows": 0,
+   "with_missing_evidence": 0,
+   "by_partition": {},
+   "shuttle_present_pre_contact": null,
+   "shuttle_present_post_contact": null
+  },
+  "flick_serve": {
+   "events": 58,
+   "videos": 11,
+   "matches": 11,
+   "players": 9,
+   "sources": {
+    "BFMD": 58
+   },
+   "complete_windows": 0,
+   "with_missing_evidence": 58,
+   "by_partition": {
+    "train": 53,
+    "val": 1,
+    "test": 1,
+    "unseen_video_test": 3
+   },
+   "shuttle_present_pre_contact": 0.052,
+   "shuttle_present_post_contact": 0.982
+  },
+  "low_serve": {
+   "events": 0,
+   "videos": 0,
+   "matches": 0,
+   "players": 0,
+   "sources": {},
+   "complete_windows": 0,
+   "with_missing_evidence": 0,
+   "by_partition": {},
+   "shuttle_present_pre_contact": null,
+   "shuttle_present_post_contact": null
+  }
+ },
+ "t3_non_nine": {
+  "push": 472,
+  "block": 704,
+  "press": 147,
+  "net_kill": 81,
+  "serve": 549
+ },
+ "cache": {
+  "file": "outputs/stroke_windows/BFMD_offline.npz",
+  "total_windows": 10167,
+  "rejected_total": 1134,
+  "rejected": {
+   "HITTER_NOT_ASSOCIATED_NO_CANDIDATE_ON_SIDE": 569,
+   "HITTER_NOT_ASSOCIATED_NO_POSE": 430,
+   "HITTER_NOT_ASSOCIATED_AMBIGUOUS_SAME_SIDE": 135
+  },
+  "split_source": "badminton_dataset/unified/splits"
+ },
+ "split": {
+  "train": {
+   "events": 5454,
+   "videos": [
+    "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+    "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+    "PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF",
+    "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+    "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF",
+    "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+    "YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF",
+    "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F"
+   ],
+   "matches": 8,
+   "players": [
+    "alex lanier",
+    "anders antonsen",
+    "chen chou tien",
+    "chia hao lee",
+    "feng li shi",
+    "kodai naraok",
+    "kunlavut vitidsarn",
+    "qi shi yu"
+   ]
+  },
+  "val": {
+   "events": 1438,
+   "videos": [
+    "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+    "VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F"
+   ],
+   "matches": 2,
+   "players": [
+    "anders antonsen",
+    "qi shi yu",
+    "wang xing zheng"
+   ]
+  },
+  "test": {
+   "events": 438,
+   "videos": [
+    "VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF"
+   ],
+   "matches": 1,
+   "players": [
+    "anders antonsen",
+    "wang xing zheng"
+   ]
+  },
+  "unseen_video_test": {
+   "events": 884,
+   "videos": [
+    "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-6-SF"
+   ],
+   "matches": 1,
+   "players": [
+    "feng li shi",
+    "qi shi yu"
+   ]
+  }
+ },
+ "video_leakage": [],
+ "shared_players": {
+  "train&val": [
+   "anders antonsen",
+   "qi shi yu"
+  ],
+  "train&test": [
+   "anders antonsen"
+  ],
+  "train&unseen_video_test": [
+   "feng li shi",
+   "qi shi yu"
+  ],
+  "val&test": [
+   "anders antonsen",
+   "wang xing zheng"
+  ],
+  "val&unseen_video_test": [
+   "qi shi yu"
+  ],
+  "test&unseen_video_test": []
+ },
+ "feature": {
+  "feature_count": 104,
+  "window": 31,
+  "shapes_seen": [
+   "(31, 104)"
+  ],
+  "nan_values_in_pool": 0,
+  "presence_columns": {
+   "player.present": 51,
+   "shuttle.present": 79
+  }
+ },
+ "model": {
+  "consumer": "src/stroke_temporal/classifier.py TemporalStrokeClassifier",
+  "network": "src/stroke/model.py build_model (unchanged)",
+  "input_shape": [
+   16,
+   31,
+   104
+  ],
+  "output_shape": [
+   16,
+   9
+  ],
+  "classes": [
+   "smash",
+   "drop",
+   "clear",
+   "drive",
+   "lift",
+   "net_shot",
+   "high_serve",
+   "flick_serve",
+   "low_serve"
+  ],
+  "n_classes": 9,
+  "parameters": 302730,
+  "weights": "RANDOM - a shape check, not a model. Nothing was trained.",
+  "compatible": true
+ },
+ "missing_classes": [
+  "high_serve",
+  "low_serve"
+ ],
+ "status": "BLOCKED_FOR_9_CLASS_TRAINING",
+ "training_ready": false,
+ "manifests_written": false
+}

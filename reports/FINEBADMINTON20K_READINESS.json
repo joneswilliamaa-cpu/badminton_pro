@@ -1,0 +1,1574 @@
+{
+ "generated_at": "2026-10-02T19:55:12.287429+00:00",
+ "training_performed": false,
+ "splits_written": false,
+ "phase5e_5f_corpus_modified": false,
+ "release": {
+  "hf_repo": "iLearn-Lab/Finebadminton-20K",
+  "hf_commit": "72cae601e08c83ee8ec7e19f8fd7850e9158af7d",
+  "hf_last_modified": "2026-04-02T02:03:43.000Z",
+  "hf_created": "2026-03-31T11:34:32.000Z",
+  "hf_card_license": "apache-2.0",
+  "hf_card_annotations_creators": [
+   "expert-generated",
+   "machine-generated"
+  ],
+  "hf_files": 143,
+  "hf_bytes": 43430872895,
+  "hf_videos": 70,
+  "hf_annotation_files": 70,
+  "hf_has_license_file": false,
+  "gh_repo": "iLearn-Lab/MM25-FineBadminton",
+  "gh_commit": "d3fd88b61ebadd8773774b4fa95ab27da4811cc1",
+  "gh_license": "Apache-2.0",
+  "gh_pushed_at": "2026-04-07T03:15:52Z",
+  "local_annotations_identical_to_release": 70,
+  "local_videos": 29,
+  "earlier_download_tree_videos_identical_lfs_sha256": 70,
+  "earlier_download_source": "huggingface.co/datasets/Moujuruo/Finebadminton-20K (no longer resolves; same LFS objects)",
+  "audited_at": "2026-10-02T19:55:12.214469+00:00"
+ },
+ "totals": {
+  "annotations": 20757,
+  "rallies": 2066,
+  "videos": 70,
+  "players": 69
+ },
+ "class_counts": {
+  "smash": {
+   "mapped": 2432,
+   "explicit": 0,
+   "explicit_proposed": 0,
+   "pending": 2432,
+   "on_twin_videos": 300,
+   "independent_videos": 61,
+   "local_nontwin": 892
+  },
+  "drop": {
+   "mapped": 1370,
+   "explicit": 0,
+   "explicit_proposed": 935,
+   "pending": 435,
+   "on_twin_videos": 210,
+   "independent_videos": 61,
+   "local_nontwin": 471
+  },
+  "clear": {
+   "mapped": 1368,
+   "explicit": 0,
+   "explicit_proposed": 1368,
+   "pending": 0,
+   "on_twin_videos": 196,
+   "independent_videos": 61,
+   "local_nontwin": 678
+  },
+  "drive": {
+   "mapped": 1814,
+   "explicit": 0,
+   "explicit_proposed": 1814,
+   "pending": 0,
+   "on_twin_videos": 172,
+   "independent_videos": 61,
+   "local_nontwin": 691
+  },
+  "lift": {
+   "mapped": 705,
+   "explicit": 0,
+   "explicit_proposed": 705,
+   "pending": 0,
+   "on_twin_videos": 86,
+   "independent_videos": 59,
+   "local_nontwin": 237
+  },
+  "net_shot": {
+   "mapped": 2950,
+   "explicit": 0,
+   "explicit_proposed": 2950,
+   "pending": 0,
+   "on_twin_videos": 294,
+   "independent_videos": 61,
+   "local_nontwin": 883
+  },
+  "high_serve": {
+   "mapped": 228,
+   "explicit": 228,
+   "explicit_proposed": 0,
+   "pending": 0,
+   "on_twin_videos": 25,
+   "independent_videos": 24,
+   "local_nontwin": 203
+  },
+  "flick_serve": {
+   "mapped": 0,
+   "explicit": 0,
+   "explicit_proposed": 0,
+   "pending": 0,
+   "on_twin_videos": 0,
+   "independent_videos": 0,
+   "local_nontwin": 0
+  },
+  "low_serve": {
+   "mapped": 0,
+   "explicit": 0,
+   "explicit_proposed": 0,
+   "pending": 0,
+   "on_twin_videos": 0,
+   "independent_videos": 0,
+   "local_nontwin": 0
+  }
+ },
+ "non_class": {
+  "SOURCE_DEFINED_MAPPING_PENDING": 1719,
+  "AMBIGUOUS_MAPPING": 3548,
+  "UNSUPPORTED": 4573,
+  "UNMAPPED": 38,
+  "GENERIC_SERVE": 12
+ },
+ "short_serve_pending": 1719,
+ "flick_serve_explicit": 0,
+ "contact_semantics": {
+  "generated_at": "2026-10-02T16:12:50.110564+00:00",
+  "twins": 9,
+  "paired_hits": 2395,
+  "ss_annotated_frame_minus_fb_start": {
+   "n": 2395,
+   "median": 9,
+   "p10": 5,
+   "p90": 14,
+   "min": -30,
+   "max": 48
+  },
+  "ss_annotated_frame_minus_fb_end": {
+   "n": 2395,
+   "median": -17,
+   "p10": -34,
+   "p90": -9,
+   "min": -103,
+   "max": 18
+  },
+  "ss_frame_inside_fb_span": 2326,
+  "relative_position_in_span": {
+   "n": 2395,
+   "median": 0.333,
+   "p10": 0.164,
+   "p90": 0.571,
+   "min": -2.0,
+   "max": 1.818
+  },
+  "corroborated_contacts_paired": 54,
+  "corroborated_contact_minus_fb_start": {
+   "n": 54,
+   "median": -2.0,
+   "p10": -16,
+   "p90": 9,
+   "min": -18,
+   "max": 13
+  },
+  "corroborated_contact_inside_fb_span": 27,
+  "label_agreement_fb_vs_ss": {
+   "None|None": 518,
+   "None|lift": 292,
+   "net_shot|net_shot": 248,
+   "None|net_shot": 220,
+   "clear|clear": 189,
+   "drop|drop": 151,
+   "smash|smash": 126,
+   "smash|None": 99,
+   "None|low_serve": 86,
+   "lift|lift": 82,
+   "drive|drive": 57,
+   "smash|drop": 50,
+   "drive|drop": 37,
+   "drop|None": 35,
+   "drive|None": 28,
+   "net_shot|None": 25,
+   "drive|lift": 24,
+   "high_serve|None": 24,
+   "drive|clear": 22,
+   "None|drive": 18,
+   "None|smash": 14,
+   "None|drop": 12,
+   "smash|drive": 12,
+   "drop|smash": 6,
+   "drop|net_shot": 5,
+   "drop|drive": 3,
+   "smash|clear": 2,
+   "smash|net_shot": 2,
+   "None|clear": 2,
+   "clear|None": 1,
+   "lift|smash": 1,
+   "clear|drop": 1,
+   "high_serve|smash": 1,
+   "clear|drive": 1,
+   "net_shot|lift": 1
+  },
+  "interpretation": "FineBadminton gives a stroke SPAN (hit start -> follow-through end). No field marks the contact. CONTACT_EXACT: none; on twins the ShuttleSet hit frame makes a CONTACT_APPROXIMATE anchor that the existing +-3 corroboration can validate; elsewhere STROKE_SPAN_ONLY."
+ },
+ "duplicates": {
+  "generated_at": "2026-10-02T16:17:28.559810+00:00",
+  "fb_videos": 70,
+  "rally_alignment_controls": {
+   "positive": [
+    {
+     "fb_video": "0011",
+     "match": "Kento_MOMOTA_Viktor_AXELSEN_Malaysia_Masters_2020_Finals",
+     "fb_rallies": 24,
+     "other_rallies": 78,
+     "aligned": 24,
+     "fraction": 1.0,
+     "offset_s": 0.08
+    },
+    {
+     "fb_video": "0033",
+     "match": "An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals",
+     "fb_rallies": 48,
+     "other_rallies": 75,
+     "aligned": 48,
+     "fraction": 1.0,
+     "offset_s": 0.27
+    },
+    {
+     "fb_video": "0034",
+     "match": "Anders_Antonsen_Sameer_Verma_TOYOTA_THAILAND_OPEN_2021_QuarterFinals",
+     "fb_rallies": 43,
+     "other_rallies": 116,
+     "aligned": 42,
+     "fraction": 0.977,
+     "offset_s": 0.43
+    },
+    {
+     "fb_video": "0035",
+     "match": "Kento_MOMOTA_CHOU_Tien_Chen_Denmark_Open_2018_Finals",
+     "fb_rallies": 38,
+     "other_rallies": 112,
+     "aligned": 35,
+     "fraction": 0.921,
+     "offset_s": 0.28
+    },
+    {
+     "fb_video": "0036",
+     "match": "CHEN_Long_CHOU_Tien_Chen_Denmark_Open_2019_QuarterFinal",
+     "fb_rallies": 34,
+     "other_rallies": 74,
+     "aligned": 31,
+     "fraction": 0.912,
+     "offset_s": 0.28
+    },
+    {
+     "fb_video": "0037",
+     "match": "Ng_Ka_Long_Angus_Kidambi_Srikanth_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals",
+     "fb_rallies": 36,
+     "other_rallies": 112,
+     "aligned": 36,
+     "fraction": 1.0,
+     "offset_s": -0.3
+    },
+    {
+     "fb_video": "0038",
+     "match": "Mia_Blichfeldt_Busanan_Ongbamrungphan_YONEX_Thailand_Open_2021_QuarterFinals",
+     "fb_rallies": 8,
+     "other_rallies": 70,
+     "aligned": 7,
+     "fraction": 0.875,
+     "offset_s": -0.03
+    },
+    {
+     "fb_video": "0039",
+     "match": "Carolina_Marin_Supanida_Katethong_YONEX_Thailand_Open_2021_QuarterFinals",
+     "fb_rallies": 12,
+     "other_rallies": 74,
+     "aligned": 12,
+     "fraction": 1.0,
+     "offset_s": 0.07
+    },
+    {
+     "fb_video": "0040",
+     "match": "Kento_MOMOTA_CHOU_Tien_Chen_Fuzhou_Open_2019_Finals",
+     "fb_rallies": 10,
+     "other_rallies": 113,
+     "aligned": 9,
+     "fraction": 0.9,
+     "offset_s": 0.2
+    }
+   ],
+   "negative": [
+    {
+     "fb_video": "0011",
+     "match": "An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals",
+     "fb_rallies": 24,
+     "other_rallies": 75,
+     "aligned": 6,
+     "fraction": 0.25,
+     "offset_s": -970.51
+    },
+    {
+     "fb_video": "0011",
+     "match": "An_Se_Young_Ratchanok_Intanon_YONEX_Thailand_Open_2021_QuarterFinals",
+     "fb_rallies": 24,
+     "other_rallies": 75,
+     "aligned": 6,
+     "fraction": 0.25,
+     "offset_s": 202.95
+    },
+    {
+     "fb_video": "0011",
+     "match": "Anders_ANTONSEN_Jonatan_CHRISTIE Indonesia_Masters_2020_QuarterFinals",
+     "fb_rallies": 24,
+     "other_rallies": 97,
+     "aligned": 6,
+     "fraction": 0.25,
+     "offset_s": 25.0
+    },
+    {
+     "fb_video": "0033",
+     "match": "Anders_ANTONSEN_Jonatan_CHRISTIE Indonesia_Masters_2020_QuarterFinals",
+     "fb_rallies": 48,
+     "other_rallies": 97,
+     "aligned": 8,
+     "fraction": 0.167,
+     "offset_s": 1138.24
+    },
+    {
+     "fb_video": "0033",
+     "match": "Anders_Antonsen_Sameer_Verma_TOYOTA_THAILAND_OPEN_2021_QuarterFinals",
+     "fb_rallies": 48,
+     "other_rallies": 116,
+     "aligned": 11,
+     "fraction": 0.229,
+     "offset_s": 985.67
+    },
+    {
+     "fb_video": "0033",
+     "match": "Anders_Antonsen_Viktor_Axelsen_HSBC_BWF_WORLD_TOUR_FINALS_2020_Finals",
+     "fb_rallies": 48,
+     "other_rallies": 101,
+     "aligned": 9,
+     "fraction": 0.188,
+     "offset_s": 1195.87
+    },
+    {
+     "fb_video": "0034",
+     "match": "An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals",
+     "fb_rallies": 43,
+     "other_rallies": 75,
+     "aligned": 7,
+     "fraction": 0.163,
+     "offset_s": -56.5
+    },
+    {
+     "fb_video": "0034",
+     "match": "An_Se_Young_Ratchanok_Intanon_YONEX_Thailand_Open_2021_QuarterFinals",
+     "fb_rallies": 43,
+     "other_rallies": 75,
+     "aligned": 8,
+     "fraction": 0.186,
+     "offset_s": 92.73
+    },
+    {
+     "fb_video": "0034",
+     "match": "Anthony_Sinisuka_GINTING_Viktor_AXELSEN _Indonesia_Masters_2020_SemiFinals",
+     "fb_rallies": 43,
+     "other_rallies": 60,
+     "aligned": 8,
+     "fraction": 0.186,
+     "offset_s": 409.97
+    },
+    {
+     "fb_video": "0035",
+     "match": "An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals",
+     "fb_rallies": 38,
+     "other_rallies": 75,
+     "aligned": 7,
+     "fraction": 0.184,
+     "offset_s": -1152.62
+    },
+    {
+     "fb_video": "0035",
+     "match": "An_Se_Young_Ratchanok_Intanon_YONEX_Thailand_Open_2021_QuarterFinals",
+     "fb_rallies": 38,
+     "other_rallies": 75,
+     "aligned": 7,
+     "fraction": 0.184,
+     "offset_s": -413.82
+    },
+    {
+     "fb_video": "0035",
+     "match": "Anders_ANTONSEN_Jonatan_CHRISTIE Indonesia_Masters_2020_QuarterFinals",
+     "fb_rallies": 38,
+     "other_rallies": 97,
+     "aligned": 8,
+     "fraction": 0.211,
+     "offset_s": 1235.08
+    },
+    {
+     "fb_video": "0036",
+     "match": "An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals",
+     "fb_rallies": 34,
+     "other_rallies": 75,
+     "aligned": 7,
+     "fraction": 0.206,
+     "offset_s": -230.37
+    },
+    {
+     "fb_video": "0036",
+     "match": "An_Se_Young_Ratchanok_Intanon_YONEX_Thailand_Open_2021_QuarterFinals",
+     "fb_rallies": 34,
+     "other_rallies": 75,
+     "aligned": 7,
+     "fraction": 0.206,
+     "offset_s": 103.69
+    },
+    {
+     "fb_video": "0036",
+     "match": "Anders_ANTONSEN_Jonatan_CHRISTIE Indonesia_Masters_2020_QuarterFinals",
+     "fb_rallies": 34,
+     "other_rallies": 97,
+     "aligned": 7,
+     "fraction": 0.206,
+     "offset_s": 360.24
+    },
+    {
+     "fb_video": "0037",
+     "match": "An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals",
+     "fb_rallies": 36,
+     "other_rallies": 75,
+     "aligned": 7,
+     "fraction": 0.194,
+     "offset_s": 807.63
+    },
+    {
+     "fb_video": "0037",
+     "match": "An_Se_Young_Ratchanok_Intanon_YONEX_Thailand_Open_2021_QuarterFinals",
+     "fb_rallies": 36,
+     "other_rallies": 75,
+     "aligned": 8,
+     "fraction": 0.222,
+     "offset_s": 159.97
+    },
+    {
+     "fb_video": "0037",
+     "match": "Anders_ANTONSEN_Jonatan_CHRISTIE Indonesia_Masters_2020_QuarterFinals",
+     "fb_rallies": 36,
+     "other_rallies": 97,
+     "aligned": 9,
+     "fraction": 0.25,
+     "offset_s": 694.27
+    },
+    {
+     "fb_video": "0038",
+     "match": "An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals",
+     "fb_rallies": 8,
+     "other_rallies": 75,
+     "aligned": 4,
+     "fraction": 0.5,
+     "offset_s": 1336.5
+    },
+    {
+     "fb_video": "0038",
+     "match": "An_Se_Young_Ratchanok_Intanon_YONEX_Thailand_Open_2021_QuarterFinals",
+     "fb_rallies": 8,
+     "other_rallies": 75,
+     "aligned": 4,
+     "fraction": 0.5,
+     "offset_s": 384.93
+    },
+    {
+     "fb_video": "0038",
+     "match": "Anders_ANTONSEN_Jonatan_CHRISTIE Indonesia_Masters_2020_QuarterFinals",
+     "fb_rallies": 8,
+     "other_rallies": 97,
+     "aligned": 3,
+     "fraction": 0.375,
+     "offset_s": 1479.86
+    },
+    {
+     "fb_video": "0039",
+     "match": "An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals",
+     "fb_rallies": 12,
+     "other_rallies": 75,
+     "aligned": 4,
+     "fraction": 0.333,
+     "offset_s": -73.93
+    },
+    {
+     "fb_video": "0039",
+     "match": "An_Se_Young_Ratchanok_Intanon_YONEX_Thailand_Open_2021_QuarterFinals",
+     "fb_rallies": 12,
+     "other_rallies": 75,
+     "aligned": 4,
+     "fraction": 0.333,
+     "offset_s": -260.6
+    },
+    {
+     "fb_video": "0039",
+     "match": "Anders_ANTONSEN_Jonatan_CHRISTIE Indonesia_Masters_2020_QuarterFinals",
+     "fb_rallies": 12,
+     "other_rallies": 97,
+     "aligned": 4,
+     "fraction": 0.333,
+     "offset_s": 835.66
+    },
+    {
+     "fb_video": "0040",
+     "match": "An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals",
+     "fb_rallies": 10,
+     "other_rallies": 75,
+     "aligned": 3,
+     "fraction": 0.3,
+     "offset_s": -1531.2
+    },
+    {
+     "fb_video": "0040",
+     "match": "An_Se_Young_Ratchanok_Intanon_YONEX_Thailand_Open_2021_QuarterFinals",
+     "fb_rallies": 10,
+     "other_rallies": 75,
+     "aligned": 3,
+     "fraction": 0.3,
+     "offset_s": 1144.04
+    },
+    {
+     "fb_video": "0040",
+     "match": "Anders_ANTONSEN_Jonatan_CHRISTIE Indonesia_Masters_2020_QuarterFinals",
+     "fb_rallies": 10,
+     "other_rallies": 97,
+     "aligned": 4,
+     "fraction": 0.4,
+     "offset_s": 138.24
+    }
+   ],
+   "summary": {
+    "positive_min_fraction": 0.875,
+    "negative_max_fraction": 0.5,
+    "threshold": 0.8,
+    "separates": true
+   }
+  },
+  "verdicts": {
+   "SAME_PLAYERS_DIFFERENT_MATCH": 18,
+   "UNRELATED": 54,
+   "SAME_MATCH_CANDIDATE_UNVERIFIED": 3,
+   "BROADCAST_TWIN": 9
+  },
+  "fb_videos_by_worst_verdict": {
+   "SAME_PLAYERS_DIFFERENT_MATCH": 4,
+   "UNRELATED": 54,
+   "SAME_MATCH_CANDIDATE_UNVERIFIED": 3,
+   "BROADCAST_TWIN": 9
+  },
+  "datasets_compared": {
+   "ShuttleSet": 44,
+   "ShuttleSet22": 50,
+   "S2": 3,
+   "BadmintonDB": 9,
+   "BFMD": 19,
+   "Fine-Badminton": 9
+  },
+  "phase5ef_corpus_videos": [
+   "data/raw/broadcast/ShuttleSet/yt_-aOI9_JxoWc/source.mp4",
+   "data/raw/broadcast/ShuttleSet/yt_4e3JJ4rvT3Q/source.mp4",
+   "data/raw/broadcast/ShuttleSet/yt_4rQUHv9oGpI/source.mp4",
+   "data/raw/broadcast/ShuttleSet/yt_5W6txLGZ1Rs/source.mp4",
+   "data/raw/broadcast/ShuttleSet/yt_5kS_a7vS5xI/source.mp4",
+   "data/raw/broadcast/ShuttleSet/yt_8u_UHCnYSkk/source.mp4",
+   "data/raw/broadcast/ShuttleSet/yt_D27aAZvuRTw/source.mp4",
+   "data/raw/broadcast/ShuttleSet/yt_FZPrpoGdyHI/source.mp4",
+   "data/raw/broadcast/ShuttleSet/yt_G9r400zkkz8/source.mp4",
+   "data/raw/broadcast/ShuttleSet/yt_IDSr0z5f52k/source.mp4",
+   "data/raw/broadcast/ShuttleSet/yt_IuXmsimDOW8/source.mp4",
+   "data/raw/broadcast/ShuttleSet/yt_Mawo3l3Hb9E/source.mp4",
+   "data/raw/broadcast/ShuttleSet/yt_NlDrJyQUTSI/source.mp4",
+   "data/raw/broadcast/ShuttleSet/yt_O669aZhH0LI/source.mp4",
+   "data/raw/broadcast/ShuttleSet/yt_OH6dnTXhZy4/source.mp4",
+   "data/raw/broadcast/ShuttleSet/yt_OzRtd3D0hEo/source.mp4",
+   "data/raw/broadcast/ShuttleSet/yt_RRI_k2KZgOM/source.mp4",
+   "data/raw/broadcast/ShuttleSet/yt_SYyvDrUgClc/source.mp4",
+   "data/raw/broadcast/ShuttleSet/yt_TXT-qlniM90/source.mp4",
+   "data/raw/broadcast/ShuttleSet/yt_XYY6YXv6Nss/source.mp4",
+   "data/raw/broadcast/ShuttleSet/yt_XmJ-OdVFQtk/source.mp4",
+   "data/raw/broadcast/ShuttleSet/yt_YP8YlZkrQq8/source.mp4",
+   "data/raw/broadcast/ShuttleSet/yt_gJ_KHu0EC6I/source.mp4",
+   "data/raw/broadcast/ShuttleSet/yt_gloiZ_gTJaE/source.mp4",
+   "data/raw/broadcast/ShuttleSet/yt_j7_cjmJDYNU/source.mp4",
+   "data/raw/broadcast/ShuttleSet/yt_rSK9Qx8LapE/source.mp4",
+   "data/raw/broadcast/ShuttleSet/yt_vfzkc3lFTdM/source.mp4",
+   "data/raw/broadcast/ShuttleSet/yt_yD6WKVqsAKc/source.mp4",
+   "data/raw/broadcast/ShuttleSet/yt_yr2JQTdzNjY/source.mp4",
+   "data/raw/broadcast/ShuttleSet/yt_yu9oyMXRGHY/source.mp4",
+   "dataset/BFMD_data/videos/KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F.mp4",
+   "dataset/BFMD_data/videos/KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF.mp4",
+   "dataset/BFMD_data/videos/KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF.mp4",
+   "dataset/BFMD_data/videos/PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF.mp4",
+   "dataset/BFMD_data/videos/PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F.mp4",
+   "dataset/BFMD_data/videos/PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF.mp4",
+   "dataset/BFMD_data/videos/VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF.mp4",
+   "dataset/BFMD_data/videos/VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F.mp4",
+   "dataset/BFMD_data/videos/VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF.mp4",
+   "dataset/BFMD_data/videos/YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF.mp4",
+   "dataset/BFMD_data/videos/YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F.mp4",
+   "dataset/BFMD_data/videos/YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-6-SF.mp4"
+  ]
+ },
+ "pilot": {
+  "clear": {
+   "n": 20,
+   "perceived": 20,
+   "contract_pass": 0,
+   "suggestion_found": 15,
+   "feasibility_pass": 15,
+   "shape_31x104": 15,
+   "rej:CONTACT_UNCERTAIN": 5
+  },
+  "drive": {
+   "n": 20,
+   "perceived": 20,
+   "contract_pass": 0,
+   "suggestion_found": 11,
+   "feasibility_pass": 11,
+   "shape_31x104": 11,
+   "rej:CONTACT_UNCERTAIN": 9
+  },
+  "drop": {
+   "n": 20,
+   "perceived": 20,
+   "contract_pass": 0,
+   "suggestion_found": 11,
+   "feasibility_pass": 11,
+   "shape_31x104": 11,
+   "rej:CONTACT_UNCERTAIN": 9
+  },
+  "high_serve": {
+   "n": 20,
+   "perceived": 20,
+   "contract_pass": 0,
+   "suggestion_found": 11,
+   "feasibility_pass": 10,
+   "shape_31x104": 10,
+   "rej:CONTACT_UNCERTAIN": 9,
+   "rej:CAMERA_CUT": 1
+  },
+  "lift": {
+   "n": 20,
+   "perceived": 20,
+   "contract_pass": 0,
+   "suggestion_found": 12,
+   "feasibility_pass": 12,
+   "shape_31x104": 12,
+   "rej:CONTACT_UNCERTAIN": 8
+  },
+  "net_shot": {
+   "n": 20,
+   "perceived": 20,
+   "contract_pass": 0,
+   "suggestion_found": 15,
+   "feasibility_pass": 15,
+   "shape_31x104": 15,
+   "rej:CONTACT_UNCERTAIN": 4,
+   "rej:MISSING_COURT": 1
+  },
+  "short_serve": {
+   "n": 20,
+   "perceived": 20,
+   "contract_pass": 0,
+   "suggestion_found": 11,
+   "feasibility_pass": 0,
+   "shape_31x104": 8,
+   "rej:CAMERA_CUT": 2,
+   "rej:CONTACT_UNCERTAIN": 9,
+   "rej:INSUFFICIENT_PRECONTACT": 1
+  },
+  "smash": {
+   "n": 20,
+   "perceived": 20,
+   "contract_pass": 0,
+   "suggestion_found": 13,
+   "feasibility_pass": 13,
+   "shape_31x104": 13,
+   "rej:CONTACT_UNCERTAIN": 7
+  }
+ },
+ "pilot_seconds_median": 78.2,
+ "pilot_gpu_seconds_total": 13238.4,
+ "leakage": {
+  "scenarios": {
+   "S0_current_phase5e_corpus": {
+    "cramers_v": 1.0,
+    "table": {
+     "clear": {
+      "BFMD": 249
+     },
+     "drive": {
+      "BFMD": 256
+     },
+     "drop": {
+      "BFMD": 213
+     },
+     "flick_serve": {
+      "BFMD": 28
+     },
+     "high_serve": {
+      "ShuttleSet": 3
+     },
+     "lift": {
+      "BFMD": 756
+     },
+     "low_serve": {
+      "ShuttleSet": 313
+     },
+     "net_shot": {
+      "BFMD": 942
+     },
+     "smash": {
+      "BFMD": 426
+     }
+    }
+   },
+   "S1_plus_fb_feature_ready_under_existing_contract": {
+    "cramers_v": 1.0,
+    "table": {
+     "clear": {
+      "BFMD": 249
+     },
+     "drive": {
+      "BFMD": 256
+     },
+     "drop": {
+      "BFMD": 213
+     },
+     "flick_serve": {
+      "BFMD": 28
+     },
+     "high_serve": {
+      "ShuttleSet": 3
+     },
+     "lift": {
+      "BFMD": 756
+     },
+     "low_serve": {
+      "ShuttleSet": 313
+     },
+     "net_shot": {
+      "BFMD": 942
+     },
+     "smash": {
+      "BFMD": 426
+     }
+    }
+   },
+   "S2_plus_fb_explicit_x_pilot_feasibility_rate (HYPOTHETICAL: needs validated contact and verified mapping)": {
+    "cramers_v": 0.7711,
+    "table": {
+     "clear": {
+      "BFMD": 249,
+      "FineBadminton-20K": 879
+     },
+     "drive": {
+      "BFMD": 256,
+      "FineBadminton-20K": 903
+     },
+     "drop": {
+      "BFMD": 213,
+      "FineBadminton-20K": 432
+     },
+     "flick_serve": {
+      "BFMD": 28
+     },
+     "high_serve": {
+      "ShuttleSet": 3,
+      "FineBadminton-20K": 101
+     },
+     "lift": {
+      "BFMD": 756,
+      "FineBadminton-20K": 371
+     },
+     "low_serve": {
+      "ShuttleSet": 313
+     },
+     "net_shot": {
+      "BFMD": 942,
+      "FineBadminton-20K": 1992
+     },
+     "smash": {
+      "BFMD": 426
+     }
+    }
+   },
+   "S3_plus_every_mapped_fb_candidate (UPPER BOUND, raw)": {
+    "cramers_v": 0.7368,
+    "table": {
+     "clear": {
+      "BFMD": 249,
+      "FineBadminton-20K": 1172
+     },
+     "drive": {
+      "BFMD": 256,
+      "FineBadminton-20K": 1642
+     },
+     "drop": {
+      "BFMD": 213,
+      "FineBadminton-20K": 1160
+     },
+     "flick_serve": {
+      "BFMD": 28
+     },
+     "high_serve": {
+      "ShuttleSet": 3,
+      "FineBadminton-20K": 203
+     },
+     "lift": {
+      "BFMD": 756,
+      "FineBadminton-20K": 619
+     },
+     "low_serve": {
+      "ShuttleSet": 313
+     },
+     "net_shot": {
+      "BFMD": 942,
+      "FineBadminton-20K": 2656
+     },
+     "smash": {
+      "BFMD": 426,
+      "FineBadminton-20K": 2132
+     }
+    }
+   }
+  },
+  "pilot_feasibility_rate": {
+   "clear": 0.75,
+   "drive": 0.55,
+   "drop": 0.55,
+   "high_serve": 0.5,
+   "lift": 0.6,
+   "net_shot": 0.75,
+   "short_serve": 0.0,
+   "smash": 0.65
+  },
+  "gate_reference": "Phase 5F pre-registered gate G2: Cramer's V < 0.5; G1: every class >= 2 domains with >= 30 windows from >= 3 matches",
+  "domain_diagnostics_on_feasibility_windows": {
+   "FB_smash_vs_BFMD_smash": {
+    "status": "OK",
+    "n": [
+     13,
+     426
+    ],
+    "groups": [
+     13,
+     12
+    ],
+    "auc": 0.7485,
+    "balanced_accuracy": 0.5872,
+    "confusion_matrix": {
+     "rows_true": [
+      "FB20K",
+      "BFMD"
+     ],
+     "cols_predicted": [
+      "FB20K",
+      "BFMD"
+     ],
+     "matrix": [
+      [
+       3,
+       10
+      ],
+      [
+       24,
+       402
+      ]
+     ]
+    },
+    "group_auc": {
+     "pose.x_rel": 0.7277,
+     "pose.y_rel": 0.8848,
+     "pose.visibility": 0.7309,
+     "player": 0.8174,
+     "joint": 0.6795,
+     "shuttle": 0.4982,
+     "interaction": 0.6428,
+     "opponent": 0.7956,
+     "context": 0.5
+    }
+   },
+   "FB_drop_vs_BFMD_drop": {
+    "status": "OK",
+    "n": [
+     11,
+     213
+    ],
+    "groups": [
+     11,
+     12
+    ],
+    "auc": 0.8391,
+    "balanced_accuracy": 0.6897,
+    "confusion_matrix": {
+     "rows_true": [
+      "FB20K",
+      "BFMD"
+     ],
+     "cols_predicted": [
+      "FB20K",
+      "BFMD"
+     ],
+     "matrix": [
+      [
+       5,
+       6
+      ],
+      [
+       16,
+       197
+      ]
+     ]
+    },
+    "group_auc": {
+     "pose.x_rel": 0.4592,
+     "pose.y_rel": 0.7192,
+     "pose.visibility": 0.6065,
+     "player": 0.8178,
+     "joint": 0.4131,
+     "shuttle": 0.3602,
+     "interaction": 0.5092,
+     "opponent": 0.4541,
+     "context": 0.3873
+    }
+   },
+   "FB_clear_vs_BFMD_clear": {
+    "status": "OK",
+    "n": [
+     15,
+     249
+    ],
+    "groups": [
+     15,
+     12
+    ],
+    "auc": 0.6846,
+    "balanced_accuracy": 0.6197,
+    "confusion_matrix": {
+     "rows_true": [
+      "FB20K",
+      "BFMD"
+     ],
+     "cols_predicted": [
+      "FB20K",
+      "BFMD"
+     ],
+     "matrix": [
+      [
+       6,
+       9
+      ],
+      [
+       40,
+       209
+      ]
+     ]
+    },
+    "group_auc": {
+     "pose.x_rel": 0.513,
+     "pose.y_rel": 0.5092,
+     "pose.visibility": 0.6364,
+     "player": 0.7189,
+     "joint": 0.7138,
+     "shuttle": 0.6303,
+     "interaction": 0.4948,
+     "opponent": 0.4003,
+     "context": 0.5
+    }
+   },
+   "FB_drive_vs_BFMD_drive": {
+    "status": "OK",
+    "n": [
+     11,
+     256
+    ],
+    "groups": [
+     11,
+     12
+    ],
+    "auc": 0.7493,
+    "balanced_accuracy": 0.6071,
+    "confusion_matrix": {
+     "rows_true": [
+      "FB20K",
+      "BFMD"
+     ],
+     "cols_predicted": [
+      "FB20K",
+      "BFMD"
+     ],
+     "matrix": [
+      [
+       3,
+       8
+      ],
+      [
+       15,
+       241
+      ]
+     ]
+    },
+    "group_auc": {
+     "pose.x_rel": 0.6523,
+     "pose.y_rel": 0.8185,
+     "pose.visibility": 0.6918,
+     "player": 0.723,
+     "joint": 0.6325,
+     "shuttle": 0.7447,
+     "interaction": 0.7166,
+     "opponent": 0.6154,
+     "context": 0.3832
+    }
+   },
+   "FB_lift_vs_BFMD_lift": {
+    "status": "OK",
+    "n": [
+     12,
+     756
+    ],
+    "groups": [
+     12,
+     12
+    ],
+    "auc": 0.6685,
+    "balanced_accuracy": 0.6521,
+    "confusion_matrix": {
+     "rows_true": [
+      "FB20K",
+      "BFMD"
+     ],
+     "cols_predicted": [
+      "FB20K",
+      "BFMD"
+     ],
+     "matrix": [
+      [
+       4,
+       8
+      ],
+      [
+       22,
+       734
+      ]
+     ]
+    },
+    "group_auc": {
+     "pose.x_rel": 0.6735,
+     "pose.y_rel": 0.6955,
+     "pose.visibility": 0.542,
+     "player": 0.6383,
+     "joint": 0.4771,
+     "shuttle": 0.6916,
+     "interaction": 0.436,
+     "opponent": 0.6986,
+     "context": 0.4334
+    }
+   },
+   "FB_net_shot_vs_BFMD_net_shot": {
+    "status": "OK",
+    "n": [
+     15,
+     942
+    ],
+    "groups": [
+     15,
+     12
+    ],
+    "auc": 0.789,
+    "balanced_accuracy": 0.6523,
+    "confusion_matrix": {
+     "rows_true": [
+      "FB20K",
+      "BFMD"
+     ],
+     "cols_predicted": [
+      "FB20K",
+      "BFMD"
+     ],
+     "matrix": [
+      [
+       5,
+       10
+      ],
+      [
+       27,
+       915
+      ]
+     ]
+    },
+    "group_auc": {
+     "pose.x_rel": 0.613,
+     "pose.y_rel": 0.6474,
+     "pose.visibility": 0.6493,
+     "player": 0.7216,
+     "joint": 0.6232,
+     "shuttle": 0.7254,
+     "interaction": 0.6765,
+     "opponent": 0.6301,
+     "context": 0.4365
+    }
+   },
+   "FB_short_serve_vs_ShuttleSet_low_serve": {
+    "status": "OK",
+    "n": [
+     8,
+     313
+    ],
+    "groups": [
+     8,
+     30
+    ],
+    "auc": 0.8395,
+    "balanced_accuracy": 0.6699,
+    "confusion_matrix": {
+     "rows_true": [
+      "FB20K_SHORT",
+      "SS_LOW"
+     ],
+     "cols_predicted": [
+      "FB20K_SHORT",
+      "SS_LOW"
+     ],
+     "matrix": [
+      [
+       3,
+       5
+      ],
+      [
+       11,
+       302
+      ]
+     ]
+    },
+    "group_auc": {
+     "pose.x_rel": 0.516,
+     "pose.y_rel": 0.6262,
+     "pose.visibility": 0.724,
+     "player": 0.4728,
+     "joint": 0.6745,
+     "shuttle": 0.6897,
+     "interaction": 0.637,
+     "opponent": 0.4964,
+     "context": 0.5
+    }
+   },
+   "FB_high_serve_vs_ShuttleSet_low_serve (different classes; scale only)": {
+    "status": "OK",
+    "n": [
+     10,
+     313
+    ],
+    "groups": [
+     10,
+     30
+    ],
+    "auc": 0.7463,
+    "balanced_accuracy": 0.6856,
+    "confusion_matrix": {
+     "rows_true": [
+      "FB20K_HIGH",
+      "SS_LOW"
+     ],
+     "cols_predicted": [
+      "FB20K_HIGH",
+      "SS_LOW"
+     ],
+     "matrix": [
+      [
+       4,
+       6
+      ],
+      [
+       9,
+       304
+      ]
+     ]
+    },
+    "group_auc": {
+     "pose.x_rel": 0.6473,
+     "pose.y_rel": 0.7466,
+     "pose.visibility": 0.8438,
+     "player": 0.7633,
+     "joint": 0.8534,
+     "shuttle": 0.753,
+     "interaction": 0.6946,
+     "opponent": 0.6936,
+     "context": 0.5
+    }
+   }
+  },
+  "note": "Diagnostics use FEASIBILITY windows (contact = AUTOMATIC_SUGGESTION, not validated) - they describe whether FineBadminton footage is a distinct DOMAIN, never readiness. Grouped by video; target = source, never stroke."
+ },
+ "class_balance": {
+  "smash": {
+   "current_count": 426,
+   "fb_raw_mapped": 2432,
+   "fb_feature_ready": 0,
+   "combined_potential": 2858,
+   "relative_gain_raw": 5.71
+  },
+  "drop": {
+   "current_count": 213,
+   "fb_raw_mapped": 1370,
+   "fb_feature_ready": 0,
+   "combined_potential": 1583,
+   "relative_gain_raw": 6.43
+  },
+  "clear": {
+   "current_count": 249,
+   "fb_raw_mapped": 1368,
+   "fb_feature_ready": 0,
+   "combined_potential": 1617,
+   "relative_gain_raw": 5.49
+  },
+  "drive": {
+   "current_count": 256,
+   "fb_raw_mapped": 1814,
+   "fb_feature_ready": 0,
+   "combined_potential": 2070,
+   "relative_gain_raw": 7.09
+  },
+  "lift": {
+   "current_count": 756,
+   "fb_raw_mapped": 705,
+   "fb_feature_ready": 0,
+   "combined_potential": 1461,
+   "relative_gain_raw": 0.93
+  },
+  "net_shot": {
+   "current_count": 942,
+   "fb_raw_mapped": 2950,
+   "fb_feature_ready": 0,
+   "combined_potential": 3892,
+   "relative_gain_raw": 3.13
+  },
+  "high_serve": {
+   "current_count": 3,
+   "fb_raw_mapped": 228,
+   "fb_feature_ready": 0,
+   "combined_potential": 231,
+   "relative_gain_raw": 76.0
+  },
+  "flick_serve": {
+   "current_count": 28,
+   "fb_raw_mapped": 0,
+   "fb_feature_ready": 0,
+   "combined_potential": 28,
+   "relative_gain_raw": 0.0
+  },
+  "low_serve": {
+   "current_count": 313,
+   "fb_raw_mapped": 0,
+   "fb_feature_ready": 0,
+   "combined_potential": 313,
+   "relative_gain_raw": 0.0
+  }
+ },
+ "criteria": {
+  "1_provenance_documented": true,
+  "2_license_provenance_reviewed": true,
+  "4_continuous_videos": true,
+  "5_temporal_context": true,
+  "6_contact_strategy_validated": false,
+  "8_existing_qc_passes": false,
+  "9_duplicate_audit_completed": true,
+  "10_11_video_match_leakage_controlled": true,
+  "12_source_confounding_analysed": true
+ },
+ "per_class_status": {
+  "smash": "AUDIT_ONLY",
+  "drop": "AUDIT_ONLY",
+  "clear": "AUDIT_ONLY",
+  "drive": "AUDIT_ONLY",
+  "lift": "AUDIT_ONLY",
+  "net_shot": "AUDIT_ONLY",
+  "high_serve": "VIDEO_PROCESSABLE",
+  "flick_serve": "NOT_USABLE",
+  "low_serve": "NOT_USABLE"
+ },
+ "final_status": "VIDEO_PROCESSABLE",
+ "pipeline_fingerprint": {
+  "git_head": "bb4363a1748332b85c190694ee6cf3f865ceaac8",
+  "python": "3.13.14",
+  "torch": "2.13.0+cu126",
+  "pose_model": {
+   "id": "usyd-community/vitpose-base-simple",
+   "revision": "a93ac0c67e0b7e2c55287d21d4c460c8f3c54d45"
+  },
+  "files_sha256": {
+   "config/unified_pipeline.yaml": "26c3bd09a88c1bf1b43b13a2ac6148b93859cf4cbc72f22de6006bce58ce4c9c",
+   "configs/tracking.yaml": "5248c1a9bb886aa7e670f2bb1edae7c1ad9bc132f202a10bb1c78a30d67b52e5",
+   "person_detector": "3da646f94f979b8d10a4881f8c55fec6b0030c0ebce530cf6c9ddf43433740b4",
+   "racket_detector": "94ce5838f36a5d5a5cef4e7332ff3f10eadec97671ca9616776b8a088bb52811",
+   "shuttle_detector": "f26ba4eb87d5a1f44728396a0f324e3c351c8f7f06b58b0287ed7ce5484f92f2",
+   "court_model": "13b1db3f245423f20001b1f2ab55e4ac26fc3a8e8979c91ddee19203e3718309",
+   "feature_builder": "40d74cc7dcc88ea7b9f7fe0bdae4e786d79ec32ca8fd42411e84b6597d4d0491",
+   "court_frame": "832bc83b542142a7d67fbe805a2897553bc2cc9b1638c21ce6e988628951d146",
+   "stroke_inference_adapters": "2ae233b7d6f59e3601cd8c97618af403a1dda2ce37cf276589b12028219c129c",
+   "unified_pipeline": "a1c03f4ebc21de884ea53efa6ce85f4d7337fb358a6c36c6318c093fc7ea34d1",
+   "contact_local_court": "6aa2a68c0745b745e0a37bb43c6aa18f8335fe5647f17c466185c9a11da90575",
+   "qc_5b": "8dde6660257155bd93e50ed9a2be6c0f55175f79ea4931ddc754c342cd73832f",
+   "qc_5c": "dbebc50498e9e81d7589498f81d548229a4780650c2d6192bdf84517eb2aa509",
+   "rebuild_5e": "7030fcf20566a93550b5f704ce4f7cde8adcfb7395cd98810b645fd4d528252f",
+   "qc_5e": "36456f8c8c64839c2530a39f4f6061edee838ed4d150cd969df8bdf784b70fb2",
+   "audit_5e": "ff0f6c3bd190b9927a6adb54102163fd6f7a016f9265dcc837efc27d9a9f7649",
+   "bfmd_contacts": "40e620d5e2b3873bc16fc6672e3599a582be4535b503f00d7daf1bee21751877",
+   "per_event_5f": "8fb057f85717021fe916072d9ba9e6dc4365fe7428bcc9f642b2e0e6b0936146",
+   "sources_5f": "867c057b95f45b5a89dd23fd8927868092b572b260e01459713a8972dbe33a32",
+   "qc_5f": "a0261c147efa64b7f77ced919070c00db8b7fdbb64269c5c5349cada251597f8",
+   "audit_5f": "84bafcc2365f34262b7b1b2e4e5f632eba69d7bf940ea0dc2c57ca3cd27cd292"
+  },
+  "resolved_thresholds": {
+   "shuttle": {
+    "threshold": 0.55,
+    "source": "config",
+    "documented_default": 0.55
+   },
+   "racket": {
+    "threshold": 0.45,
+    "source": "config",
+    "documented_default": 0.45
+   },
+   "person": {
+    "threshold": 0.1,
+    "source": "config:detector_overrides.person_min_confidence",
+    "documented_default": 0.1
+   },
+   "shuttle_temporal_filter": {
+    "enabled": false,
+    "history_size": 8,
+    "max_gap_frames": 2,
+    "reset_gap_frames": 30,
+    "max_px_per_frame": 498.63,
+    "reject_below_confidence": 0.6,
+    "direction_cos_min": -1.0,
+    "reset_on_shot_boundary": true
+   },
+   "shuttle_validity": {
+    "enabled": false,
+    "mode": "experimental",
+    "policy_version": "shuttle_validity/1",
+    "action": "observe",
+    "overlap_threshold": null,
+    "attached_threshold": null,
+    "ambiguity_margin": null,
+    "use_relative_motion": true,
+    "use_appearance": false,
+    "appearance_threshold": null,
+    "no_evidence_status": "AMBIGUOUS",
+    "history_frames": 4
+   },
+   "contact_detection": {
+    "enabled": false,
+    "mode": "experimental",
+    "policy_version": "contact_detection/1",
+    "action": "observe",
+    "debug_visualisation": false,
+    "pre_frames": null,
+    "post_frames": null,
+    "max_gap_frames": null,
+    "reset_gap_frames": 30,
+    "proximity_window_frames": 1,
+    "direction_change_threshold": null,
+    "speed_change_threshold": null,
+    "proximity_threshold": null,
+    "dedup_window_frames": null,
+    "max_group_frames": 64,
+    "use_confounder_guard": true,
+    "confounder_containment_min": null,
+    "confounder_max_relative_motion_norm": null,
+    "use_proximity": true,
+    "use_direction_change": true,
+    "use_speed_change": true,
+    "use_association_evidence": false
+   },
+   "contact_event_segmentation": {
+    "enabled": false,
+    "mode": "experimental",
+    "policy_version": "contact_event_segmentation/1",
+    "action": "observe",
+    "max_gap_frames": null,
+    "max_gap_seconds": null,
+    "max_event_duration_frames": null,
+    "separate_on_racket_change": true,
+    "min_support_count": null,
+    "reset_gap_frames": 30,
+    "max_retained_observations": 64,
+    "max_active_events": 1,
+    "parameter_evidence_class": {
+     "grouping.max_gap_frames": "MEASURED_STRUCTURAL",
+     "grouping.max_gap_seconds": "MEASURED_STRUCTURAL",
+     "grouping.max_event_duration_frames": "MEASURED_STRUCTURAL",
+     "grouping.separate_on_racket_change": "MEASURED_STRUCTURAL",
+     "support.min_support_count": "NOT_CALIBRATED",
+     "state.reset_gap_frames": "MEASURED_STRUCTURAL",
+     "state.max_retained_observations": "MEASURED_STRUCTURAL",
+     "state.max_active_events": "MEASURED_STRUCTURAL"
+    }
+   },
+   "player_racket_attribution": {
+    "enabled": false,
+    "mode": "experimental",
+    "action": "observe",
+    "policy_version": "player_racket_attribution/1",
+    "attribution_threshold": null,
+    "ambiguity_margin": null,
+    "max_gap_player_heights": null,
+    "min_consecutive_support": null,
+    "tau_player_heights": 0.6,
+    "containment_weight": 0.0,
+    "allow_recovered_players": false,
+    "require_confirmed_track": true,
+    "use_pose_evidence": false,
+    "pose_weight": 0.0,
+    "pose_tau_player_heights": 0.25,
+    "pose_min_keypoint_confidence": 0.3,
+    "use_temporal_evidence": false,
+    "temporal_weight": 0.0,
+    "temporal_expiry_frames": 5,
+    "max_retained_profiles": 16,
+    "max_retained_intervals": 64,
+    "use_existing_association_evidence": false,
+    "no_evidence_status": "UNAVAILABLE"
+   },
+   "contact_event_attribution": {
+    "enabled": false,
+    "mode": "experimental",
+    "action": "observe",
+    "policy_version": "contact_event_attribution/1",
+    "min_interval_overlap_frames": null,
+    "primary_join_frame": "EVENT_PEAK_FRAME",
+    "require_attribution_at_primary_join_frame": true,
+    "on_conflicting_span": "AMBIGUOUS",
+    "allow_peak_gap_fill": false,
+    "no_evidence_status": "UNAVAILABLE"
+   }
+  }
+ },
+ "rights": "LICENSE_BLOCKED for production: the Apache-2.0 grant comes from the dataset authors; the videos are BWF broadcasts whose rights they do not own, and the release states no video-rights grant",
+ "extra": {
+  "within_fb_duplicate_hits": 0,
+  "events_on_twin_videos": 2497,
+  "fb_players": 69,
+  "fb_players_in_current_corpus": [
+   "alex lanier",
+   "an se young",
+   "anders antonsen",
+   "angus ka long ng",
+   "axelsen viktor",
+   "blichfeldt mia",
+   "busanan ongbamrungphan",
+   "carolina marin",
+   "chen chou tien",
+   "chen long",
+   "cheuk lee yiu",
+   "chia hao lee",
+   "chochuwong pornpawee",
+   "christie jonatan",
+   "feng li shi",
+   "gemke rasmus",
+   "jia lee zii",
+   "katethong supanida",
+   "kento momota",
+   "kidambi srikanth",
+   "kunlavut vitidsarn",
+   "pusarla sindhu v.",
+   "qi shi yu",
+   "sameer verma",
+   "wang xing zheng"
+  ],
+  "independent_videos_per_class": {
+   "smash": 61,
+   "drop": 61,
+   "clear": 61,
+   "drive": 61,
+   "lift": 59,
+   "net_shot": 61,
+   "high_serve": 24,
+   "flick_serve": 0,
+   "low_serve": 0
+  },
+  "classes_with_3plus_independent_videos": [
+   "smash",
+   "drop",
+   "clear",
+   "drive",
+   "lift",
+   "net_shot",
+   "high_serve"
+  ],
+  "fb_twin_videos": [
+   "0011",
+   "0033",
+   "0034",
+   "0035",
+   "0036",
+   "0037",
+   "0038",
+   "0039",
+   "0040"
+  ]
+ },
+ "answers": [
+  [
+   "Q1",
+   "20757 hit annotations (2066 rallies, 70 videos)"
+  ],
+  [
+   "Q2",
+   "10867 map to a production class at all; only 8000 by an explicit class name, and only 228 (High Serve) under an existing project finding - every other mapping is a proposal that needs a reviewer"
+  ],
+  [
+   "Q3",
+   "Smash 2432 (0 explicit, 0 explicit-proposed, 2432 pending); Drop 1370 (0 explicit, 935 explicit-proposed, 435 pending); Clear 1368 (0 explicit, 1368 explicit-proposed, 0 pending); Drive 1814 (0 explicit, 1814 explicit-proposed, 0 pending); Lift 705 (0 explicit, 705 explicit-proposed, 0 pending); Net Shot 2950 (0 explicit, 2950 explicit-proposed, 0 pending); High Serve 228 (228 explicit, 0 explicit-proposed, 0 pending); Flick Serve 0 (0 explicit, 0 explicit-proposed, 0 pending); Low Serve 0 (0 explicit, 0 explicit-proposed, 0 pending); short serve 1719 pending (Low Serve unverified)"
+  ],
+  [
+   "Q4",
+   "all 20757 - every annotation sits in a full-match video in the release (29 videos local; the rest downloadable, LFS sha256 published)"
+  ],
+  [
+   "Q5",
+   "every annotation with a span (20756 of 20757) has >= 15 frames either side inside its full-match video; the pilot's per-event spans ran with 40 frames margin"
+  ],
+  [
+   "Q6",
+   "0 exact. FineBadminton gives a stroke SPAN only. On the 9 broadcast-twin videos a ShuttleSet hit frame can anchor the contact (2497 events there, all duplicates of ShuttleSet events); elsewhere no contact is approved"
+  ],
+  [
+   "Q7",
+   "95 of 160 pilot events built [31,104] at an AUTOMATIC_SUGGESTION contact (feasibility only - not a validated contact)"
+  ],
+  [
+   "Q8",
+   "0 of 160 pilot events pass the existing QC unchanged (no validated contact => CONTACT_UNCERTAIN); 87 would pass every other gate at the suggested contact"
+  ],
+  [
+   "Q9",
+   "70 videos, 70 matches (one video = one match), 69 players; independent of the existing corpus: 61 videos"
+  ],
+  [
+   "Q10",
+   "0 exact duplicates; 9 broadcast twins (ShuttleSet); 0 BFMD / BadmintonDB / Fine-Badminton duplicates; 4 same-players-different-match; 3 unverified ShuttleSet22 names (no video)"
+  ],
+  [
+   "Q11",
+   "Smash: POTENTIALLY - 2132 explicit on 61 independent videos, contact needs a person; Drop: POTENTIALLY - 1160 explicit on 61 independent videos, contact needs a person; Clear: POTENTIALLY - 1172 explicit on 61 independent videos, contact needs a person; Drive: POTENTIALLY - 1642 explicit on 61 independent videos, contact needs a person; Lift: POTENTIALLY - 619 explicit on 59 independent videos, contact needs a person; Net Shot: POTENTIALLY - 2656 explicit on 61 independent videos, contact needs a person; High Serve: POTENTIALLY - 203 explicit on 24 independent videos, contact needs a person; Flick Serve: NO - 0 explicit flick serves (all 104 flick labels co-occur with high serve); Low Serve: NOT YET - short serve -> Low Serve mapping unverified"
+  ],
+  [
+   "Q12",
+   "Not under the existing contract (0 feature-ready => Cramer's V unchanged at 1.0). As an upper bound, adding every mapped candidate would move V to 0.7368; even then Flick Serve gains nothing and Low Serve depends on an unverified mapping"
+  ],
+  [
+   "Q13",
+   "Not yet. Full processing (~208 GPU-hours for the mapped non-twin candidates at the pilot's ~78 s/event) buys nothing feature-ready until a contact strategy and the label mappings are approved"
+  ],
+  [
+   "Q14",
+   "Technically processable (continuous video, perception runs, [31,104] builds) but not yet corpus-ready: no validated contact, mappings unverified, and LICENSE_BLOCKED like every source"
+  ],
+  [
+   "Q15",
+   "Decide the contact strategy for FineBadminton spans (human contact marks in the existing High Serve tool, or a pre-registered contact rule validated on the twin-video events that pair with a ShuttleSet CORROBORATED contact - 54 so far) and have a reviewer verify the proposed mappings (smash-family 'kill', drive, drop variants, short serve). High Serve is the first candidate: 228 explicit labels already queued in high_serve_contact_app.py"
+  ]
+ ]
+}

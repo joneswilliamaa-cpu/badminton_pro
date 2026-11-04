@@ -25,7 +25,8 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from streamlit_app.services import display_service as DS                  # noqa: E402
-from streamlit_app.services import pipeline_service as PS                 # noqa: E402
+from streamlit_app.services import pipeline_service as PS
+from streamlit_app.services import video_eligibility_service as VE                 # noqa: E402
 from streamlit_app.dashboard import state as ST                           # noqa: E402
 from streamlit_app.dashboard.components import empty_state as ES          # noqa: E402
 from streamlit_app.services import match_format_service as MF          # noqa: E402
@@ -100,17 +101,99 @@ def load_previous_panel() -> None:
     st.caption("Reads the stored result. No inference is re-run.")
 
 
+def _clearance_guide() -> None:
+    """While the box is shut: what clears a video, how many of each record exist now, and who
+    writes each one. Read from the records by the rights service; nothing here writes a record,
+    and nothing here can open the box."""
+    guide = VE.clearance_steps()
+    with st.expander("How a video is cleared for analysis (for the project owner)"):
+        st.markdown(f"One video needs **all {len(guide['steps'])}** records below for "
+                    f"{guide['use']} use. A record being present is not enough on its own: it "
+                    "must be complete and agree with the others, and the rights gate decides. "
+                    f"`python -X utf8 scripts/video_clearance.py --sha256 HEX --use "
+                    f"{guide['use']}` shows, for one video, which checks still fail.")
+        if guide.get("error"):
+            st.caption(f"The records could not be read ({guide['error']}), so no count is "
+                       "shown.")
+        for number, step in enumerate(guide["steps"], 1):
+            have = ("not read" if step["present"] is None
+                    else f"{step['present']} on record")
+            st.markdown(f"**{number}. {step['step']}** ({have})  \n"
+                        f"{step['what'][0].upper()}{step['what'][1:]}.  \n"
+                        f"Who: {step['who']}. Where: `{step['record']}`.")
+            if step["how"].startswith(VE.GOVERNANCE_CLI):
+                st.code(step["how"], language="bash")
+        st.caption(guide["never_cleared"])
+        st.caption(guide["opens"] + " This page reads these records and never writes them.")
+
+
+def licence_notes(video) -> None:
+    """What the project's records say about this file, shown with the analysis rather than as a
+    refusal (the video analysis policy), and that analysing it clears nothing for deployment."""
+    for note in video.get("licence_notices") or []:
+        st.warning(note)
+    if video.get("product_cleared") is False:
+        st.caption("Analysis only: the rights records do not clear this video for product or "
+                   "coach deployment, and analysing it does not change that.")
+
+
+def attestation_controls(prefix: str):
+    """The owner's per-video statement, on the evaluation dashboard. Returns the name of the person
+    attesting once the statement is ticked and a name given, else None (the inputs stay shut)."""
+    use = VE.process_use()
+    kind = "Local analysis" if use == "local" else "Evaluation analysis"
+    st.info(f"**{kind}.** Each video you upload or select here is analysed for {use} use once "
+            "you state that you are authorised to analyse it. Your statement is recorded with "
+            "the file's fingerprint. Broadcast and research-dataset footage is refused whatever "
+            "is stated. This does not clear any video for product or coach use, and production "
+            "features stay off.")
+    columns = st.columns([3, 2])
+    agreed = columns[0].checkbox(VE.attestation_statement(use), key=f"{prefix}_attest")
+    name = columns[1].text_input("Your name (recorded with the statement)", "",
+                                 key=f"{prefix}_attest_name")
+    if agreed and name.strip():
+        return name.strip()
+    st.caption("Tick the statement and give your name to enable the upload and path boxes.")
+    return None
+
+
+def attest_quietly(path: str, authorised_by: str) -> None:
+    """Record the statement for this file. A refusal is not raised here: the eligibility check
+    that follows refuses the same file with its reasons, and removes a refused upload."""
+    from streamlit_app.services import evaluation_attestation_service as EA
+    done = st.session_state.setdefault("_attested_this_session", [])
+    key = [os.path.abspath(str(path).strip().strip('"')), authorised_by]
+    if key in done:                       # Streamlit reruns the page on every click
+        return
+    try:
+        EA.attest(path, authorised_by)
+        done.append(key)
+    except (VE.VideoNotEligible, ValueError, OSError):
+        pass
+
+
 def upload_panel() -> None:
     """The entry point: a file, or a path already on this machine."""
     st.markdown("<div class='bd-section'>Start an analysis</div>",
                 unsafe_allow_html=True)
     limit = PS.streamlit_upload_limit_mb()
+    # While no video is cleared the box is shut: not one byte arrives, so nothing can be hashed.
+    # On the evaluation dashboard the owner may instead attest each video (owner decision,
+    # 2026-11-03); product use still needs the rights records.
+    eligibility = VE.processing_status()
+    attesting = eligibility["state"] != VE.OPEN and VE.attestation_allowed()
+    blocked = eligibility["state"] != VE.OPEN and not attesting
+    if blocked:
+        st.warning(VE.blocked_text(eligibility))
+        _clearance_guide()
+    authorised_by = attestation_controls("bd") if attesting else None
+    inputs_off = blocked or (attesting and not authorised_by)
     columns = st.columns([3, 2])
     uploaded = columns[0].file_uploader(
         f"Match video (up to {limit} MB)" if limit else "Match video",
-        type=["mp4", "mov", "avi", "mkv"], key="bd_upload")
+        type=["mp4", "mov", "avi", "mkv"], key="bd_upload", disabled=inputs_off)
     typed = columns[1].text_input("…or a path already on this machine", "",
-                                  key="bd_path")
+                                  key="bd_path", disabled=inputs_off)
     if limit:
         columns[0].caption(f"Uploads above {limit} MB are rejected by the server "
                            f"before this page sees them. Paste a path instead.")
@@ -124,11 +207,16 @@ def upload_panel() -> None:
             try:
                 with st.spinner(f"Storing {uploaded.name}…"):
                     stored = PS.store_upload_stream(uploaded)
+                    if authorised_by:
+                        attest_quietly(stored["path"], authorised_by)
+                    stored = PS.require_eligible_upload(stored)
                 st.session_state["_upload_fingerprint"] = fingerprint
             except PS.PipelineError as exc:
                 st.error(f"{exc.code}: {exc.detail}")
     elif typed.strip():
         try:
+            if authorised_by:
+                attest_quietly(typed, authorised_by)
             stored = PS.adopt_local_path(typed)
         except PS.PipelineError as exc:
             st.error(f"{exc.code}: {exc.detail}")
@@ -144,6 +232,7 @@ def upload_panel() -> None:
         return
 
     st.markdown(f"**{video['display_name']}**")
+    licence_notes(video)
     meta = PS.validate_video(video["path"])
     st.session_state["video_metadata"] = meta
     if not meta.get("valid"):
@@ -190,9 +279,25 @@ def upload_panel() -> None:
         if not out.get("ok"):
             error = out.get("error") or {}
             st.error(f"{error.get('code', 'PIPELINE_FAILED')}: {error.get('detail')}")
+            if out.get("log_tail"):
+                with st.expander("Last lines the analysis printed"):
+                    st.code("\n".join(out["log_tail"])[-4000:])
             return
         st.session_state["analysis"] = out["result"]
         st.rerun()
+
+
+def _match_score(ctx) -> None:
+    """The score the scoreboard OCR read, when it has run for this analysis (Points has more)."""
+    from src.scoreboard import store as SB
+    from streamlit_app.services import match_visuals_service as MV
+    doc = SB.load((ctx.get("analysis") or {}).get("session_id") or "")
+    line = MV.score_line(doc)
+    if line:
+        winner = (doc.get("games") or {}).get("match_winner")
+        names = (doc.get("calibration") or {}).get("row_labels") or {}
+        st.markdown("**Score (read from the scoreboard):** %s%s" % (
+            line, (" · winner %s" % (names.get(winner) or winner)) if winner else ""))
 
 
 SUMMARY_KEY = "ov_event_summary"
@@ -293,6 +398,7 @@ def render(ctx) -> None:
         return
 
     _video_facts(ctx)
+    _match_score(ctx)
     st.divider()
     _format_notice(ctx)
     _event_summary(ctx)

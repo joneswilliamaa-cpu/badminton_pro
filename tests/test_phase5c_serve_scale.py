@@ -380,6 +380,7 @@ def _synthetic_queue(d):
 def t_app():
     print("annotation app loads (synthetic queue and clip; no dataset video is decoded)")
     from streamlit_app.services import high_serve_contact_annotation_service as SVC
+    from streamlit_app.services import video_eligibility_service as VE
     d = tempfile.mkdtemp(prefix="_p5c_app_")
     orig = (SVC.load_queue, SVC.suggestions)
     try:
@@ -390,6 +391,14 @@ def t_app():
         SVC.load_queue = lambda *a, **k: copy.deepcopy(queue)
         SVC.suggestions = lambda *a, **k: {}
         from streamlit.testing.v1 import AppTest
+        at = AppTest.from_file(os.path.join(ROOT, "streamlit_app", "high_serve_contact_app.py"),
+                               default_timeout=120)
+        at.run()
+        check("a clip the records do not clear is refused in words, with no frame and no marking",
+              not at.exception and any("not cleared for annotation" in e.value for e in at.error)
+              and not at.slider and not any(b.label.startswith("Mark contact") for b in at.button))
+        for c in queue:
+            VE.register_synthetic(c["video_path"])
         at = AppTest.from_file(os.path.join(ROOT, "streamlit_app", "high_serve_contact_app.py"),
                                default_timeout=120)
         at.run()
@@ -410,6 +419,8 @@ def t_app():
         check("the app renders without an exception (%s)" % e, False)
     finally:
         SVC.load_queue, SVC.suggestions = orig
+        for c in queue:
+            VE.unregister_synthetic(c["video_path"])
         import shutil
         shutil.rmtree(d, ignore_errors=True)
 

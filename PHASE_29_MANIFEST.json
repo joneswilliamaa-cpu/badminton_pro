@@ -1,0 +1,173 @@
+{
+ "phase": 29,
+ "phase_name": "Resolve ENG-002 and ENG-003, Establish Approved Training Data, and Train the Stroke Classifier Safely",
+ "status": "COMPLETE",
+ "generated_at": "2026-09-14T15:43:31.585845+00:00",
+ "file_hashes": {
+  "CONTACT_DETECTOR_INSTRUMENTATION.md": "95a36f8f860147962f882cca08b40de321d6442811c10363b15219d59d4a8bbf",
+  "CONTACT_DETECTOR_INSTRUMENTATION_SCHEMA.json": "2e6f048b7d5b114fbccfb64eec5a2500c4cd031081fa9e7888391ebc61ae8e0b",
+  "CONTACT_RECALL_ROOT_CAUSE_RESULTS.json": "f5cc569b75fbde7b9ba2161a0841a313448b908618bed98c0a9d66aef3276489",
+  "CONTACT_RECALL_ROOT_CAUSE_RESULTS.md": "92f5d6348678fd6530341d9d970c5b16cead14690fe23e583435668bc1256a3f",
+  "CONTACT_RECALL_STRATEGY_COMPARISON.json": "dc08c45d849a84e959a5f7d1170183cbb4dadb59a3390631296104c046d1f755",
+  "CONTACT_RECALL_STRATEGY_COMPARISON.csv": "7409cf2048f08a33547450795abe5f1161c4789d9d9f14957974e717d113bb4f",
+  "MATCHING_WINDOW_ENGINEERING_DECISION.md": "b50724f7c430a58180581629883878a9a09789a55b5529dbcadd482e0f9b9b85",
+  "MATCHING_WINDOW_ENGINEERING_DECISION.json": "e468a855a5bc025f3c05885f519b6a38f45a20478c148369398a41d2126d19a9",
+  "APPROVED_STROKE_LABEL_MAPPINGS.json": "5908270959354704a8aa0de5024edec3fb3f2055b2c946e293f2965276a2a1bb",
+  "APPROVED_STROKE_LABEL_MAPPINGS.md": "29b128c5d0187e91f7d4507e75c8f24c74fc14d8f80f475017e03af2ed8cac34",
+  "TRAINING_DATASET.jsonl": "d7205be100b639c492954937c1bc15deef6f0d532a68ac9785f30ae122187382",
+  "TRAINING_DATASET_EXCLUSIONS.jsonl": "2746468998de3696851ce49d0a76ad17490f7315cca3a70ae74d9ce93c6f3351",
+  "TRAINING_DATASET_SPLIT.json": "1ac11772fe1d75177b56fe9ced0109df11ad46b22c54977598b7554b52c00439",
+  "TRAINING_DATASET_AUDIT.md": "50926948a7b2fe32a4fde9dbbff0b9365e5975f2df11c6407d9d2ea9ced2bfc6",
+  "TRAINING_READINESS_GATES.json": "3d2a8ff12534c6b7ed9d24ba1a90fd6aef2d7730dbee6b289c1469ba168b1e21",
+  "TRAINING_READINESS_DECISION.md": "3a646d719418449f5458d5d4d19e260f90d15079062db5989bb4bb007b856a9d",
+  "STROKE_CLASSIFIER_TRAINING_REPORT.md": "f864dd330fcf039e0a3491484c598d3d093fb62f2d0d4c52d5266379c83db072",
+  "STROKE_CLASSIFIER_EVALUATION.json": "331199bbbbfc3408f8cc494961c82edcfe7281fa2809a8356965268d156c820c"
+ },
+ "production_file_hashes": {
+  "src/components/contact_detection.py": "386d0a76d21abe1180a8b9935014b6e421cf9ee5eb283d67f7396850d9fcbc5c",
+  "src/components/contact_event_segmentation.py": "77c2e465c2b1bf1b698df1927206fa0ed1844747f8034f16487b6ce2b322beed",
+  "config/unified_pipeline.yaml": "26c3bd09a88c1bf1b43b13a2ac6148b93859cf4cbc72f22de6006bce58ce4c9c"
+ },
+ "production_files_changed": 0,
+ "experimental_files_changed": 0,
+ "files_added": [
+  "src/tests/test_detector_instrumentation.py"
+ ],
+ "test_command": ".venv313/Scripts/python.exe -u scripts/run_tests.py test_detector_instrumentation test_contact_recall test_contact_detector_temporal test_temporal_resolution test_duplicate_contact_collisions test_bfmd_bridge test_rally_segmentation test_stroke_model_training",
+ "test_results": {
+  "modules": 8,
+  "passed": 336,
+  "failed": 0,
+  "duration_seconds": 556,
+  "new_module": "src/tests/test_detector_instrumentation.py (19 tests)",
+  "skipped": "NOT_REPRESENTABLE",
+  "skipped_note": "The runner reports passed and failed only; it has no skip state, so a skipped count cannot be measured."
+ },
+ "instrumentation_status": {
+  "mode": "READ_ONLY_VIEW_OVER_EXISTING_RECORDS",
+  "instrumentation_code_added": false,
+  "records_re_run": 0,
+  "correction": "Phases 27 and 28 claimed the needed evidence was not exposed. It was already in the records, so no instrumentation mode was built."
+ },
+ "eng_002_result": {
+  "root_cause": "IDENTIFIED",
+  "remediation": "UNRESOLVED",
+  "cause": "At a missed contact the shuttle is detected and a racket is detected, but the shuttle never comes within the production proximity criterion of any detected racket. Median minimum shuttle-to-racket gap is 0.4969 racket diagonals against 0.0 for matched contacts, and only 17.2% meet the 0.08 threshold against 90.4%. The contact is therefore never observable to the detector's proximity test.",
+  "H2": "REJECTED - 0 of 300 missed contacts have any observation within 15 frames",
+  "H8": "SUPPORTED_WITH_A_CORRECTION - the shuttle is detected; its position relative to a racket is what fails",
+  "median_gap_no_event": 0.4969,
+  "median_gap_matched": 0.0,
+  "meets_threshold_pct": {
+   "no_event": 17.2,
+   "matched": 90.4
+  }
+ },
+ "eng_003_result": {
+  "status": "EXPERIMENTAL_ONLY",
+  "recommended_for_review": "S2_WINDOW_9",
+  "adopted": false,
+  "conditions_met": {
+   "offline_evidence_complete": true,
+   "clean_match_loss_quantified": true,
+   "collision_reduction_quantified": true,
+   "deterministic_behaviour_proven": true,
+   "governance_or_engineering_approval_recorded": false
+  }
+ },
+ "label_mapping_status": {
+  "approved": 0,
+  "total": 12,
+  "reviewer_registry": "EMPTY - 0 reviewers with role BADMINTON_DOMAIN_REVIEWER or APPROVING_AUTHORITY"
+ },
+ "split_counts": {
+  "TEST": 152,
+  "VALIDATION": 150,
+  "TRAIN": 457
+ },
+ "split_approved": false,
+ "leakage_results": {
+  "corpus_level_passed": false,
+  "candidate_set_level_passed": true,
+  "failing_check": "no_feature_record_reused_across_conflicting_labels"
+ },
+ "dataset_fingerprint": "40e22e01950a9e4f6dbeec15abbf07df0e11a93f03ada0b645bbdfd2f36f497c",
+ "training_eligibility_before": 0,
+ "training_eligibility_after": 0,
+ "fit_calls_before": 0,
+ "fit_calls_after": 0,
+ "training_occurred": false,
+ "training_permitted": false,
+ "unresolved_engineering_decisions": [
+  "ENG-001-DUPLICATE-CONTACT-OWNERSHIP",
+  "ENG-002-TEMPORAL-RESOLUTION-DETECTOR (root cause identified)",
+  "ENG-003-MATCHING-WINDOW-WIDTH"
+ ],
+ "governance_approvals": [],
+ "governance_blockers": [
+  "G02 Matching-window decision recorded",
+  "G03 Approved label mappings",
+  "G04 Approved taxonomy",
+  "G05 Approved ground-truth policy",
+  "G06 Authorized reviewer registry",
+  "G07 Annotation / adjudication requirements",
+  "G09 Class coverage",
+  "G11 Split policy approved",
+  "G12 Leakage checks passed",
+  "G14 Evaluation protocol approved",
+  "G15 Training configuration approved",
+  "G16 Training permission explicitly granted"
+ ],
+ "gates": {
+  "total": 16,
+  "passed": 4,
+  "blocked": 12
+ },
+ "preservation_checks": {
+  "training_eligible_zero": true,
+  "fit_calls_zero": true,
+  "test_reads_zero": true,
+  "training_not_approved": true,
+  "leakage_checks_failing": true,
+  "production_window_still_15": true,
+  "tie_breaks_zero": true,
+  "defence_not_established": true,
+  "fingerprint_unchanged": true,
+  "purge_491": true,
+  "zero_approved_mappings": true,
+  "zero_training_rows": true,
+  "train_greater_than_test": true,
+  "no_model_trained": true,
+  "all_tests_pass": true
+ },
+ "all_preservation_checks_pass": true,
+ "failing_preservation_checks": [],
+ "ENG_002_DETECTOR_RECALL": "UNRESOLVED",
+ "ENG_003_MATCHING_WINDOW": "EXPERIMENTAL_ONLY",
+ "PRODUCTION_MATCHING_CHANGED": false,
+ "TIE_BREAKS_APPLIED": 0,
+ "TRAINING_ELIGIBLE": 0,
+ "FIT_CALLS": 0,
+ "STROKE_CLASSIFIER_TRAINING_APPROVED": false,
+ "LEAKAGE_CHECKS_PASSED": false,
+ "deliverables": [
+  "CONTACT_DETECTOR_INSTRUMENTATION.md",
+  "CONTACT_DETECTOR_INSTRUMENTATION_SCHEMA.json",
+  "CONTACT_RECALL_ROOT_CAUSE_RESULTS.json",
+  "CONTACT_RECALL_ROOT_CAUSE_RESULTS.md",
+  "CONTACT_RECALL_STRATEGY_COMPARISON.json",
+  "CONTACT_RECALL_STRATEGY_COMPARISON.csv",
+  "MATCHING_WINDOW_ENGINEERING_DECISION.md",
+  "MATCHING_WINDOW_ENGINEERING_DECISION.json",
+  "APPROVED_STROKE_LABEL_MAPPINGS.json",
+  "APPROVED_STROKE_LABEL_MAPPINGS.md",
+  "TRAINING_DATASET.jsonl",
+  "TRAINING_DATASET_EXCLUSIONS.jsonl",
+  "TRAINING_DATASET_SPLIT.json",
+  "TRAINING_DATASET_AUDIT.md",
+  "TRAINING_READINESS_GATES.json",
+  "TRAINING_READINESS_DECISION.md",
+  "STROKE_CLASSIFIER_TRAINING_REPORT.md",
+  "STROKE_CLASSIFIER_EVALUATION.json",
+  "PHASE_29_MANIFEST.json"
+ ]
+}

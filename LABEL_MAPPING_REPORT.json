@@ -1,0 +1,183 @@
+{
+ "generated_at": "2026-09-15T05:30:33.637489+00:00",
+ "report_version": "label_mapping_report/1",
+ "approved_mappings": 0,
+ "total_source_labels": 12,
+ "proposed_but_unapproved": 6,
+ "no_counterpart": 6,
+ "mappings": [
+  {
+   "bfmd_source_label": "net_shot",
+   "proposed_project_label": "NET_SHOT",
+   "semantic_justification": "The source spelling is lexically identical to a declared project class. Lexical identity is a fact about orthography and carries no information about what either annotator meant.",
+   "conflicts_and_unresolved_definitions": [
+    "the project definition of NET_SHOT is PENDING approval"
+   ],
+   "mapping_approved": false,
+   "review_status": "AWAITING_REVIEW",
+   "reviewer_identity": null,
+   "reviewer_in_authorized_registry": false,
+   "reviewed_at": null,
+   "eligible_for_training": false
+  },
+  {
+   "bfmd_source_label": "lift",
+   "proposed_project_label": "LIFT",
+   "semantic_justification": "The source spelling is lexically identical to a declared project class. Lexical identity is a fact about orthography and carries no information about what either annotator meant.",
+   "conflicts_and_unresolved_definitions": [
+    "the project definition of LIFT is PENDING approval"
+   ],
+   "mapping_approved": false,
+   "review_status": "AWAITING_REVIEW",
+   "reviewer_identity": null,
+   "reviewer_in_authorized_registry": false,
+   "reviewed_at": null,
+   "eligible_for_training": false
+  },
+  {
+   "bfmd_source_label": "smash",
+   "proposed_project_label": "SMASH",
+   "semantic_justification": "The source spelling is lexically identical to a declared project class. Lexical identity is a fact about orthography and carries no information about what either annotator meant.",
+   "conflicts_and_unresolved_definitions": [
+    "the project definition of SMASH is PENDING approval"
+   ],
+   "mapping_approved": false,
+   "review_status": "AWAITING_REVIEW",
+   "reviewer_identity": null,
+   "reviewer_in_authorized_registry": false,
+   "reviewed_at": null,
+   "eligible_for_training": false
+  },
+  {
+   "bfmd_source_label": "block",
+   "proposed_project_label": null,
+   "semantic_justification": "No project class corresponds to this source label.",
+   "conflicts_and_unresolved_definitions": [
+    "DEFENCE has no approved definition and this label is explicitly refused as a DEFENCE source"
+   ],
+   "mapping_approved": false,
+   "review_status": "AWAITING_REVIEW",
+   "reviewer_identity": null,
+   "reviewer_in_authorized_registry": false,
+   "reviewed_at": null,
+   "eligible_for_training": false
+  },
+  {
+   "bfmd_source_label": "drop",
+   "proposed_project_label": "DROP",
+   "semantic_justification": "The source spelling is lexically identical to a declared project class. Lexical identity is a fact about orthography and carries no information about what either annotator meant.",
+   "conflicts_and_unresolved_definitions": [
+    "the project definition of DROP is PENDING approval"
+   ],
+   "mapping_approved": false,
+   "review_status": "AWAITING_REVIEW",
+   "reviewer_identity": null,
+   "reviewer_in_authorized_registry": false,
+   "reviewed_at": null,
+   "eligible_for_training": false
+  },
+  {
+   "bfmd_source_label": "drive",
+   "proposed_project_label": "DRIVE",
+   "semantic_justification": "The source spelling is lexically identical to a declared project class. Lexical identity is a fact about orthography and carries no information about what either annotator meant.",
+   "conflicts_and_unresolved_definitions": [
+    "the project definition of DRIVE is PENDING approval"
+   ],
+   "mapping_approved": false,
+   "review_status": "AWAITING_REVIEW",
+   "reviewer_identity": null,
+   "reviewer_in_authorized_registry": false,
+   "reviewed_at": null,
+   "eligible_for_training": false
+  },
+  {
+   "bfmd_source_label": "serve",
+   "proposed_project_label": null,
+   "semantic_justification": "No project class corresponds to this source label.",
+   "conflicts_and_unresolved_definitions": [
+    "SERVE exists in the taxonomy but is absent from the seven pending definitions and the taxonomy is not formally expanded"
+   ],
+   "mapping_approved": false,
+   "review_status": "AWAITING_REVIEW",
+   "reviewer_identity": null,
+   "reviewer_in_authorized_registry": false,
+   "reviewed_at": null,
+   "eligible_for_training": false
+  },
+  {
+   "bfmd_source_label": "clear",
+   "proposed_project_label": "CLEAR",
+   "semantic_justification": "The source spelling is lexically identical to a declared project class. Lexical identity is a fact about orthography and carries no information about what either annotator meant.",
+   "conflicts_and_unresolved_definitions": [
+    "the project definition of CLEAR is PENDING approval"
+   ],
+   "mapping_approved": false,
+   "review_status": "AWAITING_REVIEW",
+   "reviewer_identity": null,
+   "reviewer_in_authorized_registry": false,
+   "reviewed_at": null,
+   "eligible_for_training": false
+  },
+  {
+   "bfmd_source_label": "push",
+   "proposed_project_label": null,
+   "semantic_justification": "No project class corresponds to this source label.",
+   "conflicts_and_unresolved_definitions": [
+    "DEFENCE has no approved definition and this label is explicitly refused as a DEFENCE source"
+   ],
+   "mapping_approved": false,
+   "review_status": "AWAITING_REVIEW",
+   "reviewer_identity": null,
+   "reviewer_in_authorized_registry": false,
+   "reviewed_at": null,
+   "eligible_for_training": false
+  },
+  {
+   "bfmd_source_label": "press",
+   "proposed_project_label": null,
+   "semantic_justification": "No project class corresponds to this source label.",
+   "conflicts_and_unresolved_definitions": [
+    "DEFENCE has no approved definition and this label is explicitly refused as a DEFENCE source"
+   ],
+   "mapping_approved": false,
+   "review_status": "AWAITING_REVIEW",
+   "reviewer_identity": null,
+   "reviewer_in_authorized_registry": false,
+   "reviewed_at": null,
+   "eligible_for_training": false
+  },
+  {
+   "bfmd_source_label": "net_kill",
+   "proposed_project_label": null,
+   "semantic_justification": "No project class corresponds to this source label.",
+   "conflicts_and_unresolved_definitions": [
+    "DEFENCE has no approved definition and this label is explicitly refused as a DEFENCE source"
+   ],
+   "mapping_approved": false,
+   "review_status": "AWAITING_REVIEW",
+   "reviewer_identity": null,
+   "reviewer_in_authorized_registry": false,
+   "reviewed_at": null,
+   "eligible_for_training": false
+  },
+  {
+   "bfmd_source_label": "flick_serve",
+   "proposed_project_label": null,
+   "semantic_justification": "No project class corresponds to this source label.",
+   "conflicts_and_unresolved_definitions": [
+    "SERVE exists in the taxonomy but is absent from the seven pending definitions and the taxonomy is not formally expanded"
+   ],
+   "mapping_approved": false,
+   "review_status": "AWAITING_REVIEW",
+   "reviewer_identity": null,
+   "reviewer_in_authorized_registry": false,
+   "reviewed_at": null,
+   "eligible_for_training": false
+  }
+ ],
+ "defence_rule": "BLOCK, PUSH, PRESS and NET_KILL are NOT mapped to DEFENCE. DEFENCE remains NOT_ESTABLISHED.",
+ "serve_rule": "SERVE and FLICK_SERVE are not used as project classes; the taxonomy has not been formally expanded.",
+ "lexical_identity_note": "Six source labels spell the same word as a project class. That is a fact about orthography and carries no information about what either annotator meant.",
+ "source_disagreement": "hit_inferred carries 11,301 annotations; the shot_type timeline carries 11,749. Ten of twelve labels disagree. A reviewer ruling on a mapping should know the two sources disagree about how many of that label exist.",
+ "consequence": "With 0 approved mappings every candidate row remains ineligible."
+}

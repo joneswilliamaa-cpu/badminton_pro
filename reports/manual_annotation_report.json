@@ -1,0 +1,112 @@
+{
+ "report_version": "manual_annotation_report/1",
+ "generated_at": "2026-09-23T20:44:16.032617+00:00",
+ "taxonomy_version": "production_9_class_v1",
+ "taxonomy_version_note": "The brief's example showed 'production_9class_v1'. The value in use across config/stroke_taxonomy.dataset.json and all 75,799 manifest rows is 'production_9_class_v1'. The existing string is authoritative; a second spelling would be a second taxonomy version for one taxonomy.",
+ "taxonomy": [
+  "smash",
+  "drop",
+  "clear",
+  "drive",
+  "lift",
+  "net_shot",
+  "high_serve",
+  "flick_serve",
+  "low_serve"
+ ],
+ "review_states": [
+  "UNCERTAIN",
+  "NOT_A_STROKE",
+  "INSUFFICIENT_EVIDENCE"
+ ],
+ "review_states_are_not_classes": "UNCERTAIN, NOT_A_STROKE and INSUFFICIENT_EVIDENCE carry label=None and are excluded from the production manifest by export_production().",
+ "total_candidates": 0,
+ "total_annotated": 0,
+ "remaining": 0,
+ "annotations_on_disk": 0,
+ "annotations_outside_current_queue": 0,
+ "approved": 0,
+ "uncertain": 0,
+ "not_a_stroke": 0,
+ "insufficient_evidence": 0,
+ "count_per_class": {
+  "smash": 0,
+  "drop": 0,
+  "clear": 0,
+  "drive": 0,
+  "lift": 0,
+  "net_shot": 0,
+  "high_serve": 0,
+  "flick_serve": 0,
+  "low_serve": 0
+ },
+ "percentage_per_class": {
+  "smash": null,
+  "drop": null,
+  "clear": null,
+  "drive": null,
+  "lift": null,
+  "net_shot": null,
+  "high_serve": null,
+  "flick_serve": null,
+  "low_serve": null
+ },
+ "count_per_class_display": {
+  "Smash": 0,
+  "Drop": 0,
+  "Clear": 0,
+  "Drive": 0,
+  "Lift": 0,
+  "Net Shot": 0,
+  "High Serve": 0,
+  "Flick Serve": 0,
+  "Low Serve": 0
+ },
+ "count_per_video": {},
+ "count_per_player": {},
+ "confidence_distribution": {},
+ "annotation_completion_rate": null,
+ "annotation_completion_rate_note": "undefined rather than 0.0 or 1.0: there is nothing in the queue to complete",
+ "integrity": {
+  "records_total": 0,
+  "records_current": 0,
+  "superseded_records": 0,
+  "invalid_records": [],
+  "invalid_record_count": 0,
+  "taxonomy_violations": [],
+  "taxonomy_violation_count": 0,
+  "duplicate_sample_id_revisions": [],
+  "duplicate_sample_id_revision_count": 0,
+  "duplicate_note": "A sample_id appearing more than once across revisions is expected - a correction appends. Only a repeated (sample_id, revision) pair is a defect."
+ },
+ "export_preview": {
+  "exported": 0,
+  "written": false,
+  "not_written_reason": "nothing qualified, so no manifest file was written. An empty annotated_production_manifest.jsonl would read as a shipped dataset.",
+  "out_path": "E:\\badmitnton\\data\\production\\manifest\\annotated_production_manifest.jsonl",
+  "refusals": {},
+  "per_class": {},
+  "review_states_excluded": [
+   "UNCERTAIN",
+   "NOT_A_STROKE",
+   "INSUFFICIENT_EVIDENCE"
+  ]
+ },
+ "candidate_intake": {
+  "source": "E:\\badmitnton\\data\\production\\manifest\\production_manifest.jsonl",
+  "total_rows": 75799,
+  "rows_with_window": 16751,
+  "admitted_count": 0,
+  "refused_count": 75799,
+  "refusal_reasons": {
+   "license_status=LICENSE_BLOCKED": 16751,
+   "temporal_window_not_constructible": 59048,
+   "license_status=REVIEW_REQUIRED": 57141,
+   "no video_sha256": 59048,
+   "license_status=LICENSE_UNKNOWN": 1907,
+   "no contact_frame": 4785
+  },
+  "rights_enforced": true,
+  "queue_empty_explanation": "75799 candidate row(s) were read and 16751 have a constructible 31-frame window, but none was admitted. The refusal counts above say why. An empty queue here means 'nothing is eligible to annotate', not 'no candidates exist'."
+ }
+}

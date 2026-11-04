@@ -56,6 +56,9 @@ def _frame(video_path: str, frame_id: int):
     path = video_path if os.path.isabs(video_path) else os.path.join(ROOT, video_path)
     if not os.path.exists(path):
         return None
+    from streamlit_app.services import video_eligibility_service as VE
+    if VE.check_path(path, "annotation")["state"] != VE.CLEARED:
+        return None
     cap = cv2.VideoCapture(path)
     if not cap.isOpened():
         return None

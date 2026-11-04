@@ -1,0 +1,123 @@
+{
+ "generated_at": "2026-09-15T06:31:35.995076+00:00",
+ "source_terminology_preserved": "The `type` column is Traditional Chinese. English names are the README's translation glosses, not the data. Both are carried; neither replaces the other.",
+ "distinct_labels": 19,
+ "total_strokes_in_both_datasets": 88840,
+ "labels": [
+  {
+   "source_label": "放小球",
+   "english_gloss": "net shot",
+   "stroke_count": 15552,
+   "category": "OTHER_NOT_EXTRACTED"
+  },
+  {
+   "source_label": "挑球",
+   "english_gloss": "lob",
+   "stroke_count": 14162,
+   "category": "OTHER_NOT_EXTRACTED"
+  },
+  {
+   "source_label": "擋小球",
+   "english_gloss": "return net",
+   "stroke_count": 9248,
+   "category": "RELATED_REQUIRES_REVIEW"
+  },
+  {
+   "source_label": "長球",
+   "english_gloss": "clear",
+   "stroke_count": 7922,
+   "category": "OTHER_NOT_EXTRACTED"
+  },
+  {
+   "source_label": "殺球",
+   "english_gloss": "smash",
+   "stroke_count": 6618,
+   "category": "OTHER_NOT_EXTRACTED"
+  },
+  {
+   "source_label": "切球",
+   "english_gloss": "drop",
+   "stroke_count": 6086,
+   "category": "OTHER_NOT_EXTRACTED"
+  },
+  {
+   "source_label": "推球",
+   "english_gloss": "push",
+   "stroke_count": 5722,
+   "category": "RELATED_REQUIRES_REVIEW"
+  },
+  {
+   "source_label": "發短球",
+   "english_gloss": "short service",
+   "stroke_count": 5105,
+   "category": "SERVE"
+  },
+  {
+   "source_label": "點扣",
+   "english_gloss": "wrist smash",
+   "stroke_count": 4019,
+   "category": "OTHER_NOT_EXTRACTED"
+  },
+  {
+   "source_label": "未知球種",
+   "english_gloss": "unknown shot type",
+   "stroke_count": 2485,
+   "category": "OTHER_NOT_EXTRACTED"
+  },
+  {
+   "source_label": "過度切球",
+   "english_gloss": "passive drop",
+   "stroke_count": 2443,
+   "category": "RELATED_REQUIRES_REVIEW"
+  },
+  {
+   "source_label": "勾球",
+   "english_gloss": "cross-court net shot",
+   "stroke_count": 2248,
+   "category": "OTHER_NOT_EXTRACTED"
+  },
+  {
+   "source_label": "平球",
+   "english_gloss": "drive",
+   "stroke_count": 1494,
+   "category": "OTHER_NOT_EXTRACTED"
+  },
+  {
+   "source_label": "發長球",
+   "english_gloss": "long service",
+   "stroke_count": 1402,
+   "category": "SERVE"
+  },
+  {
+   "source_label": "後場抽平球",
+   "english_gloss": "back-court drive",
+   "stroke_count": 1256,
+   "category": "OTHER_NOT_EXTRACTED"
+  },
+  {
+   "source_label": "撲球",
+   "english_gloss": "rush",
+   "stroke_count": 1172,
+   "category": "OTHER_NOT_EXTRACTED"
+  },
+  {
+   "source_label": "防守回挑",
+   "english_gloss": "defensive return lob",
+   "stroke_count": 913,
+   "category": "DEFENCE_CANDIDATE"
+  },
+  {
+   "source_label": "防守回抽",
+   "english_gloss": "defensive return drive",
+   "stroke_count": 899,
+   "category": "DEFENCE_CANDIDATE"
+  },
+  {
+   "source_label": "小平球",
+   "english_gloss": "short flat shot",
+   "stroke_count": 94,
+   "category": "OTHER_NOT_EXTRACTED"
+  }
+ ],
+ "known_spelling_discrepancy": "The README translation table spells the passive drop 過渡切球; the data contains 過度切球. The data spelling is used and the discrepancy is recorded rather than silently normalised."
+}

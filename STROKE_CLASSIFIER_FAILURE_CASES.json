@@ -1,0 +1,10 @@
+{
+ "generated_at": "2026-09-15T05:30:33.637489+00:00",
+ "status": "BLOCKED",
+ "reason": "no trained model and no approved TEST samples exist",
+ "failure_cases": null,
+ "misclassification_count": null,
+ "per_class_failures": null,
+ "confidence_of_failures": null,
+ "note": "A failure-case report requires predictions to have failed. No model made any prediction, so the list is null rather than empty - an empty list would read as 'no failures'."
+}

@@ -1,0 +1,11 @@
+{
+ "schema": "video_analysis_policy/1",
+ "analysis": "UNRESTRICTED",
+ "applies_to_uses": ["product", "local", "evaluation"],
+ "decided_by": "project owner",
+ "decided_at": "2026-11-03",
+ "decision": "Remove the global five-record eligibility requirement from both analysis modes (local/evaluation and product/coach); allow upload, local path selection and new analysis through the existing pipeline; keep product/coach deployment separate from the ability to run analysis; do not claim any video is product-cleared.",
+ "what_this_changes": "Analysis (upload, local path, the pipeline, results, annotated renders, playback) needs no rights, consent, candidate, reviewer or review record. Each answer still carries the records' notices (research-only licence, third-party broadcast, consumed test set) and whether the records clear the video for product deployment.",
+ "what_this_does_not_change": "It is not a rights, consent or review record and clears nothing for deployment. Annotation, training and the formal evaluations keep their records gate (video_eligibility_service.records_clear, src/stroke_temporal/data_readiness.py). Production feature flags, the rollout gate and the release gates are unchanged.",
+ "to_restore_the_records_requirement": "set \"analysis\" to \"RECORDS\" or delete this file (a missing or malformed file means RECORDS)"
+}

@@ -1,0 +1,91 @@
+{
+ "decision_id": "DEC-2-LABEL-POLICY",
+ "status": "APPROVED",
+ "decided_by": null,
+ "decided_at": null,
+ "policy_approved": true,
+ "source_data_deleted": false,
+ "rule": "Excluded rows stay in the audit manifest with an exclusion reason. No source row is deleted, renamed or rewritten.",
+ "labels": [
+  {
+   "exact_original_spelling": "過度切球",
+   "codepoints": [
+    "0x904e",
+    "0x5ea6",
+    "0x5207",
+    "0x7403"
+   ],
+   "sample_count": 1087,
+   "share_of_corpus": 0.0208,
+   "matches_containing_it": 56,
+   "in_published_table": false,
+   "published_table_nearest": {
+    "spelling": "過渡切球",
+    "codepoints": [
+     "0x904e",
+     "0x6e21",
+     "0x5207",
+     "0x7403"
+    ],
+    "gloss": "passive drop",
+    "occurrences_in_data": 0,
+    "difference": "one character: data writes 度 (U+5EA6, 'degree'), the table writes 渡 (U+6E21, 'to cross over')"
+   },
+   "meaning_supported_by_source_documentation": false,
+   "behavioural_evidence": {
+    "comparison_class": "切球",
+    "observation": "landing_height distribution and median landing_y are close to 切球 (drop): 745/1087 land above the net line versus 2852/3942, median landing_y 458 vs 451",
+    "reading": "consistent with 'passive drop', i.e. the data carries a typo for the documented label",
+    "status": "EVIDENCE_NOT_A_DECISION"
+   },
+   "options": [
+    "MAP_TO_PASSIVE_DROP",
+    "KEEP_AS_ITS_OWN_CLASS",
+    "EXCLUDE_FROM_TRAINING",
+    "MANUAL_REVIEW"
+   ],
+   "proposed_default": "PRESERVE_UNCHANGED_PENDING_MANUAL_REVIEW",
+   "reviewer_decision": "KEEP_AS_ITS_OWN_CLASS",
+   "effect_on_class_distribution": "removing it leaves 18 classes and 51,269 strokes; the imbalance ratio is unchanged at 356:1 because neither the largest nor the smallest class is affected",
+   "effect_on_evaluation": "if mapped to passive drop, that class grows from 1,087 to 2,174-ish depending on the decision; if kept separate, a 2.08% class competes with a near-identical one and both scores fall",
+   "decided_by": "JONES WILLIAM",
+   "decided_at": "2026-09-16T04:18:21.079977+00:00",
+   "decision_note": null
+  },
+  {
+   "exact_original_spelling": "未知球種",
+   "codepoints": [
+    "0x672a",
+    "0x77e5",
+    "0x7403",
+    "0x7a2e"
+   ],
+   "sample_count": 1078,
+   "share_of_corpus": 0.0206,
+   "matches_containing_it": 52,
+   "in_published_table": false,
+   "meaning_supported_by_source_documentation": true,
+   "meaning": "未知球種 literally reads 'unknown ball type'. It is an absence marker, not a stroke.",
+   "behavioural_evidence": {
+    "observation": "298 of 1,078 rows have an EMPTY landing_height, against almost none in the real classes",
+    "reading": "these rows are under-annotated generally, not just unlabelled - consistent with an annotator marking uncertainty",
+    "status": "EVIDENCE_NOT_A_DECISION"
+   },
+   "options": [
+    "EXCLUDE_FROM_SUPERVISED_TRAINING",
+    "KEEP_AS_AUXILIARY_UNKNOWN_CATEGORY",
+    "TREAT_AS_ORDINARY_CLASS",
+    "MANUAL_REVIEW"
+   ],
+   "proposed_default": "EXCLUDE_FROM_SUPERVISED_TRAINING",
+   "reviewer_decision": "EXCLUDE_FROM_TRAINING",
+   "effect_on_class_distribution": "removing it leaves 18 classes and 51,278 strokes; imbalance unchanged at 356:1",
+   "effect_on_evaluation": "training on it teaches the classifier to emit 'unknown' as a prediction, which inflates accuracy on genuinely ambiguous strokes while making the output unusable downstream",
+   "decided_by": "JONES WILLIAM",
+   "decided_at": "2026-09-16T03:52:29.703634+00:00",
+   "decision_note": "absence marker, not a stroke class"
+  }
+ ],
+ "distribution_note": "Both labels are spread across nearly every match (56 and 52 of 58), so excluding either removes no match and distorts no match-level split.",
+ "imbalance_note": "No exclusion changes the imbalance ratio. It is 356:1 under every policy because the extremes are 小平球 (26) and 放小球 (9,262), and neither label under review is at either extreme. Class imbalance is a separate problem and is not solved by this decision."
+}

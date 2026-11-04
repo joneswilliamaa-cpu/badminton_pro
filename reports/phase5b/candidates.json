@@ -1,0 +1,4201 @@
+{
+ "generated_by": "scripts/phase5b_serve_seed.py select",
+ "pools": {
+  "high_interval_only": 249,
+  "high_cross_annotated": 13,
+  "low_shuttleset_in_pass_matches": 1120,
+  "low_videobadminton_short": 881,
+  "bfmd_generic_serves": 833
+ },
+ "generated_at": "2026-09-28T16:21:26.593468+00:00",
+ "seed_sizes": {
+  "fb20k": [
+   [
+    "0068",
+    10
+   ],
+   [
+    "0025",
+    10
+   ],
+   [
+    "0069",
+    9
+   ]
+  ],
+  "zenodo_high": "ALL",
+  "shuttleset_low": 30,
+  "bfmd_generic": 10,
+  "videobadminton_short": 10,
+  "flick_control": 20
+ },
+ "counts": {
+  "FineBadminton-20K:high_serve": 29,
+  "Fine-Badminton:high_serve": 21,
+  "FineBadminton-20K x ShuttleSet:high_serve": 13,
+  "ShuttleSet:low_serve": 30,
+  "BFMD:low_serve_review": 10,
+  "BFMD:flick_control": 20,
+  "VideoBadminton:low_serve": 10
+ },
+ "candidates": [
+  {
+   "event_id": "fb20k_0068_11263",
+   "dataset": "FineBadminton-20K",
+   "target": "high_serve",
+   "video_id": "0068",
+   "video_path": "badminton_dataset/raw/finebadminton/videos/0068.mp4",
+   "source_label": "high serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "FineBadminton 'hitter' field",
+   "contact_annotation": null,
+   "interval": [
+    11263,
+    11315
+   ],
+   "search": [
+    11260,
+    11283
+   ],
+   "source_player": "Nozomi Okuhara",
+   "fps_annotation": 30.0,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0068_updated.json",
+    "source_row": "rally 11263-12052 hit start 11263",
+    "video_url": "https://huggingface.co/datasets/Moujuruo/Finebadminton-20K/resolve/main/videos/0068.mp4",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton annotation (paper: human annotators review and refine pipeline output)"
+   }
+  },
+  {
+   "event_id": "fb20k_0068_13520",
+   "dataset": "FineBadminton-20K",
+   "target": "high_serve",
+   "video_id": "0068",
+   "video_path": "badminton_dataset/raw/finebadminton/videos/0068.mp4",
+   "source_label": "high serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "FineBadminton 'hitter' field",
+   "contact_annotation": null,
+   "interval": [
+    13520,
+    13574
+   ],
+   "search": [
+    13517,
+    13540
+   ],
+   "source_player": "Line H?jmark Kj?rsfeldt",
+   "fps_annotation": 30.0,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0068_updated.json",
+    "source_row": "rally 13520-13763 hit start 13520",
+    "video_url": "https://huggingface.co/datasets/Moujuruo/Finebadminton-20K/resolve/main/videos/0068.mp4",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton annotation (paper: human annotators review and refine pipeline output)"
+   }
+  },
+  {
+   "event_id": "fb20k_0068_14829",
+   "dataset": "FineBadminton-20K",
+   "target": "high_serve",
+   "video_id": "0068",
+   "video_path": "badminton_dataset/raw/finebadminton/videos/0068.mp4",
+   "source_label": "high serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "FineBadminton 'hitter' field",
+   "contact_annotation": null,
+   "interval": [
+    14829,
+    14883
+   ],
+   "search": [
+    14826,
+    14849
+   ],
+   "source_player": "Nozomi Okuhara",
+   "fps_annotation": 30.0,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0068_updated.json",
+    "source_row": "rally 14829-15067 hit start 14829",
+    "video_url": "https://huggingface.co/datasets/Moujuruo/Finebadminton-20K/resolve/main/videos/0068.mp4",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton annotation (paper: human annotators review and refine pipeline output)"
+   }
+  },
+  {
+   "event_id": "fb20k_0068_15545",
+   "dataset": "FineBadminton-20K",
+   "target": "high_serve",
+   "video_id": "0068",
+   "video_path": "badminton_dataset/raw/finebadminton/videos/0068.mp4",
+   "source_label": "high serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "FineBadminton 'hitter' field",
+   "contact_annotation": null,
+   "interval": [
+    15545,
+    15599
+   ],
+   "search": [
+    15542,
+    15565
+   ],
+   "source_player": "Nozomi Okuhara",
+   "fps_annotation": 30.0,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0068_updated.json",
+    "source_row": "rally 15545-15702 hit start 15545",
+    "video_url": "https://huggingface.co/datasets/Moujuruo/Finebadminton-20K/resolve/main/videos/0068.mp4",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton annotation (paper: human annotators review and refine pipeline output)"
+   }
+  },
+  {
+   "event_id": "fb20k_0068_16061",
+   "dataset": "FineBadminton-20K",
+   "target": "high_serve",
+   "video_id": "0068",
+   "video_path": "badminton_dataset/raw/finebadminton/videos/0068.mp4",
+   "source_label": "high serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "FineBadminton 'hitter' field",
+   "contact_annotation": null,
+   "interval": [
+    16061,
+    16115
+   ],
+   "search": [
+    16058,
+    16081
+   ],
+   "source_player": "Nozomi Okuhara",
+   "fps_annotation": 30.0,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0068_updated.json",
+    "source_row": "rally 16061-16235 hit start 16061",
+    "video_url": "https://huggingface.co/datasets/Moujuruo/Finebadminton-20K/resolve/main/videos/0068.mp4",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton annotation (paper: human annotators review and refine pipeline output)"
+   }
+  },
+  {
+   "event_id": "fb20k_0068_19409",
+   "dataset": "FineBadminton-20K",
+   "target": "high_serve",
+   "video_id": "0068",
+   "video_path": "badminton_dataset/raw/finebadminton/videos/0068.mp4",
+   "source_label": "high serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "FineBadminton 'hitter' field",
+   "contact_annotation": null,
+   "interval": [
+    19409,
+    19462
+   ],
+   "search": [
+    19406,
+    19429
+   ],
+   "source_player": "Nozomi Okuhara",
+   "fps_annotation": 30.0,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0068_updated.json",
+    "source_row": "rally 19409-19597 hit start 19409",
+    "video_url": "https://huggingface.co/datasets/Moujuruo/Finebadminton-20K/resolve/main/videos/0068.mp4",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton annotation (paper: human annotators review and refine pipeline output)"
+   }
+  },
+  {
+   "event_id": "fb20k_0068_23406",
+   "dataset": "FineBadminton-20K",
+   "target": "high_serve",
+   "video_id": "0068",
+   "video_path": "badminton_dataset/raw/finebadminton/videos/0068.mp4",
+   "source_label": "high serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "FineBadminton 'hitter' field",
+   "contact_annotation": null,
+   "interval": [
+    23406,
+    23458
+   ],
+   "search": [
+    23403,
+    23426
+   ],
+   "source_player": "Nozomi Okuhara",
+   "fps_annotation": 30.0,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0068_updated.json",
+    "source_row": "rally 23406-23699 hit start 23406",
+    "video_url": "https://huggingface.co/datasets/Moujuruo/Finebadminton-20K/resolve/main/videos/0068.mp4",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton annotation (paper: human annotators review and refine pipeline output)"
+   }
+  },
+  {
+   "event_id": "fb20k_0068_32124",
+   "dataset": "FineBadminton-20K",
+   "target": "high_serve",
+   "video_id": "0068",
+   "video_path": "badminton_dataset/raw/finebadminton/videos/0068.mp4",
+   "source_label": "high serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "FineBadminton 'hitter' field",
+   "contact_annotation": null,
+   "interval": [
+    32124,
+    32178
+   ],
+   "search": [
+    32121,
+    32144
+   ],
+   "source_player": "Nozomi Okuhara",
+   "fps_annotation": 30.0,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0068_updated.json",
+    "source_row": "rally 32124-32676 hit start 32124",
+    "video_url": "https://huggingface.co/datasets/Moujuruo/Finebadminton-20K/resolve/main/videos/0068.mp4",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton annotation (paper: human annotators review and refine pipeline output)"
+   }
+  },
+  {
+   "event_id": "fb20k_0068_34713",
+   "dataset": "FineBadminton-20K",
+   "target": "high_serve",
+   "video_id": "0068",
+   "video_path": "badminton_dataset/raw/finebadminton/videos/0068.mp4",
+   "source_label": "high serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "FineBadminton 'hitter' field",
+   "contact_annotation": null,
+   "interval": [
+    34713,
+    34765
+   ],
+   "search": [
+    34710,
+    34733
+   ],
+   "source_player": "Nozomi Okuhara",
+   "fps_annotation": 30.0,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0068_updated.json",
+    "source_row": "rally 34713-35183 hit start 34713",
+    "video_url": "https://huggingface.co/datasets/Moujuruo/Finebadminton-20K/resolve/main/videos/0068.mp4",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton annotation (paper: human annotators review and refine pipeline output)"
+   }
+  },
+  {
+   "event_id": "fb20k_0068_44360",
+   "dataset": "FineBadminton-20K",
+   "target": "high_serve",
+   "video_id": "0068",
+   "video_path": "badminton_dataset/raw/finebadminton/videos/0068.mp4",
+   "source_label": "high serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "FineBadminton 'hitter' field",
+   "contact_annotation": null,
+   "interval": [
+    44360,
+    44413
+   ],
+   "search": [
+    44357,
+    44380
+   ],
+   "source_player": "Nozomi Okuhara",
+   "fps_annotation": 30.0,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0068_updated.json",
+    "source_row": "rally 44360-44624 hit start 44360",
+    "video_url": "https://huggingface.co/datasets/Moujuruo/Finebadminton-20K/resolve/main/videos/0068.mp4",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton annotation (paper: human annotators review and refine pipeline output)"
+   }
+  },
+  {
+   "event_id": "fb20k_0025_760",
+   "dataset": "FineBadminton-20K",
+   "target": "high_serve",
+   "video_id": "0025",
+   "video_path": "badminton_dataset/raw/finebadminton/videos/0025.mp4",
+   "source_label": "high serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "FineBadminton 'hitter' field",
+   "contact_annotation": null,
+   "interval": [
+    760,
+    804
+   ],
+   "search": [
+    757,
+    780
+   ],
+   "source_player": "Chen Yu Fei",
+   "fps_annotation": 24.721766719586658,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0025_updated.json",
+    "source_row": "rally 760-891 hit start 760",
+    "video_url": "https://huggingface.co/datasets/Moujuruo/Finebadminton-20K/resolve/main/videos/0025.mp4",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton annotation (paper: human annotators review and refine pipeline output)"
+   }
+  },
+  {
+   "event_id": "fb20k_0025_1211",
+   "dataset": "FineBadminton-20K",
+   "target": "high_serve",
+   "video_id": "0025",
+   "video_path": "badminton_dataset/raw/finebadminton/videos/0025.mp4",
+   "source_label": "high serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "FineBadminton 'hitter' field",
+   "contact_annotation": null,
+   "interval": [
+    1211,
+    1258
+   ],
+   "search": [
+    1208,
+    1231
+   ],
+   "source_player": "Chen Yu Fei",
+   "fps_annotation": 24.721766719586658,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0025_updated.json",
+    "source_row": "rally 1211-1409 hit start 1211",
+    "video_url": "https://huggingface.co/datasets/Moujuruo/Finebadminton-20K/resolve/main/videos/0025.mp4",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton annotation (paper: human annotators review and refine pipeline output)"
+   }
+  },
+  {
+   "event_id": "fb20k_0025_2565",
+   "dataset": "FineBadminton-20K",
+   "target": "high_serve",
+   "video_id": "0025",
+   "video_path": "badminton_dataset/raw/finebadminton/videos/0025.mp4",
+   "source_label": "high serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "FineBadminton 'hitter' field",
+   "contact_annotation": null,
+   "interval": [
+    2565,
+    2624
+   ],
+   "search": [
+    2562,
+    2585
+   ],
+   "source_player": "Chen Yu Fei",
+   "fps_annotation": 24.721766719586658,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0025_updated.json",
+    "source_row": "rally 2565-2765 hit start 2565",
+    "video_url": "https://huggingface.co/datasets/Moujuruo/Finebadminton-20K/resolve/main/videos/0025.mp4",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton annotation (paper: human annotators review and refine pipeline output)"
+   }
+  },
+  {
+   "event_id": "fb20k_0025_3185",
+   "dataset": "FineBadminton-20K",
+   "target": "high_serve",
+   "video_id": "0025",
+   "video_path": "badminton_dataset/raw/finebadminton/videos/0025.mp4",
+   "source_label": "high serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "FineBadminton 'hitter' field",
+   "contact_annotation": null,
+   "interval": [
+    3185,
+    3229
+   ],
+   "search": [
+    3182,
+    3205
+   ],
+   "source_player": "Chen Yu Fei",
+   "fps_annotation": 24.721766719586658,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0025_updated.json",
+    "source_row": "rally 3185-3487 hit start 3185",
+    "video_url": "https://huggingface.co/datasets/Moujuruo/Finebadminton-20K/resolve/main/videos/0025.mp4",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton annotation (paper: human annotators review and refine pipeline output)"
+   }
+  },
+  {
+   "event_id": "fb20k_0025_4838",
+   "dataset": "FineBadminton-20K",
+   "target": "high_serve",
+   "video_id": "0025",
+   "video_path": "badminton_dataset/raw/finebadminton/videos/0025.mp4",
+   "source_label": "high serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "FineBadminton 'hitter' field",
+   "contact_annotation": null,
+   "interval": [
+    4838,
+    4881
+   ],
+   "search": [
+    4835,
+    4858
+   ],
+   "source_player": "Chen Yu Fei",
+   "fps_annotation": 24.721766719586658,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0025_updated.json",
+    "source_row": "rally 4838-5328 hit start 4838",
+    "video_url": "https://huggingface.co/datasets/Moujuruo/Finebadminton-20K/resolve/main/videos/0025.mp4",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton annotation (paper: human annotators review and refine pipeline output)"
+   }
+  },
+  {
+   "event_id": "fb20k_0025_6483",
+   "dataset": "FineBadminton-20K",
+   "target": "high_serve",
+   "video_id": "0025",
+   "video_path": "badminton_dataset/raw/finebadminton/videos/0025.mp4",
+   "source_label": "high serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "FineBadminton 'hitter' field",
+   "contact_annotation": null,
+   "interval": [
+    6483,
+    6523
+   ],
+   "search": [
+    6480,
+    6503
+   ],
+   "source_player": "Chen Yu Fei",
+   "fps_annotation": 24.721766719586658,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0025_updated.json",
+    "source_row": "rally 6483-6588 hit start 6483",
+    "video_url": "https://huggingface.co/datasets/Moujuruo/Finebadminton-20K/resolve/main/videos/0025.mp4",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton annotation (paper: human annotators review and refine pipeline output)"
+   }
+  },
+  {
+   "event_id": "fb20k_0025_7688",
+   "dataset": "FineBadminton-20K",
+   "target": "high_serve",
+   "video_id": "0025",
+   "video_path": "badminton_dataset/raw/finebadminton/videos/0025.mp4",
+   "source_label": "high serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "FineBadminton 'hitter' field",
+   "contact_annotation": null,
+   "interval": [
+    7688,
+    7751
+   ],
+   "search": [
+    7685,
+    7708
+   ],
+   "source_player": "Chen Yu Fei",
+   "fps_annotation": 24.721766719586658,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0025_updated.json",
+    "source_row": "rally 7688-7903 hit start 7688",
+    "video_url": "https://huggingface.co/datasets/Moujuruo/Finebadminton-20K/resolve/main/videos/0025.mp4",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton annotation (paper: human annotators review and refine pipeline output)"
+   }
+  },
+  {
+   "event_id": "fb20k_0025_10501",
+   "dataset": "FineBadminton-20K",
+   "target": "high_serve",
+   "video_id": "0025",
+   "video_path": "badminton_dataset/raw/finebadminton/videos/0025.mp4",
+   "source_label": "high serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "FineBadminton 'hitter' field",
+   "contact_annotation": null,
+   "interval": [
+    10501,
+    10559
+   ],
+   "search": [
+    10498,
+    10521
+   ],
+   "source_player": "Chen Yu Fei",
+   "fps_annotation": 24.721766719586658,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0025_updated.json",
+    "source_row": "rally 10501-10781 hit start 10501",
+    "video_url": "https://huggingface.co/datasets/Moujuruo/Finebadminton-20K/resolve/main/videos/0025.mp4",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton annotation (paper: human annotators review and refine pipeline output)"
+   }
+  },
+  {
+   "event_id": "fb20k_0025_11551",
+   "dataset": "FineBadminton-20K",
+   "target": "high_serve",
+   "video_id": "0025",
+   "video_path": "badminton_dataset/raw/finebadminton/videos/0025.mp4",
+   "source_label": "high serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "FineBadminton 'hitter' field",
+   "contact_annotation": null,
+   "interval": [
+    11551,
+    11613
+   ],
+   "search": [
+    11548,
+    11571
+   ],
+   "source_player": "Chen Yu Fei",
+   "fps_annotation": 24.721766719586658,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0025_updated.json",
+    "source_row": "rally 11551-11795 hit start 11551",
+    "video_url": "https://huggingface.co/datasets/Moujuruo/Finebadminton-20K/resolve/main/videos/0025.mp4",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton annotation (paper: human annotators review and refine pipeline output)"
+   }
+  },
+  {
+   "event_id": "fb20k_0025_12235",
+   "dataset": "FineBadminton-20K",
+   "target": "high_serve",
+   "video_id": "0025",
+   "video_path": "badminton_dataset/raw/finebadminton/videos/0025.mp4",
+   "source_label": "high serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "FineBadminton 'hitter' field",
+   "contact_annotation": null,
+   "interval": [
+    12235,
+    12294
+   ],
+   "search": [
+    12232,
+    12255
+   ],
+   "source_player": "Chen Yu Fei",
+   "fps_annotation": 24.721766719586658,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0025_updated.json",
+    "source_row": "rally 12235-12765 hit start 12235",
+    "video_url": "https://huggingface.co/datasets/Moujuruo/Finebadminton-20K/resolve/main/videos/0025.mp4",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton annotation (paper: human annotators review and refine pipeline output)"
+   }
+  },
+  {
+   "event_id": "fb20k_0069_9593",
+   "dataset": "FineBadminton-20K",
+   "target": "high_serve",
+   "video_id": "0069",
+   "video_path": "badminton_dataset/raw/finebadminton/videos/0069.mp4",
+   "source_label": "high serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "FineBadminton 'hitter' field",
+   "contact_annotation": null,
+   "interval": [
+    9593,
+    9646
+   ],
+   "search": [
+    9590,
+    9613
+   ],
+   "source_player": "Wen Chi Hsu",
+   "fps_annotation": 30.0,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0069_updated.json",
+    "source_row": "rally 9593-9940 hit start 9593",
+    "video_url": "https://huggingface.co/datasets/Moujuruo/Finebadminton-20K/resolve/main/videos/0069.mp4",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton annotation (paper: human annotators review and refine pipeline output)"
+   }
+  },
+  {
+   "event_id": "fb20k_0069_10425",
+   "dataset": "FineBadminton-20K",
+   "target": "high_serve",
+   "video_id": "0069",
+   "video_path": "badminton_dataset/raw/finebadminton/videos/0069.mp4",
+   "source_label": "high serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "bottom",
+   "side_source": "FineBadminton 'hitter' field",
+   "contact_annotation": null,
+   "interval": [
+    10425,
+    10478
+   ],
+   "search": [
+    10422,
+    10445
+   ],
+   "source_player": "Nozomi Okuhara",
+   "fps_annotation": 30.0,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0069_updated.json",
+    "source_row": "rally 10425-10544 hit start 10425",
+    "video_url": "https://huggingface.co/datasets/Moujuruo/Finebadminton-20K/resolve/main/videos/0069.mp4",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton annotation (paper: human annotators review and refine pipeline output)"
+   }
+  },
+  {
+   "event_id": "fb20k_0069_10901",
+   "dataset": "FineBadminton-20K",
+   "target": "high_serve",
+   "video_id": "0069",
+   "video_path": "badminton_dataset/raw/finebadminton/videos/0069.mp4",
+   "source_label": "high serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "bottom",
+   "side_source": "FineBadminton 'hitter' field",
+   "contact_annotation": null,
+   "interval": [
+    10901,
+    10955
+   ],
+   "search": [
+    10898,
+    10921
+   ],
+   "source_player": "Nozomi Okuhara",
+   "fps_annotation": 30.0,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0069_updated.json",
+    "source_row": "rally 10901-11096 hit start 10901",
+    "video_url": "https://huggingface.co/datasets/Moujuruo/Finebadminton-20K/resolve/main/videos/0069.mp4",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton annotation (paper: human annotators review and refine pipeline output)"
+   }
+  },
+  {
+   "event_id": "fb20k_0069_11572",
+   "dataset": "FineBadminton-20K",
+   "target": "high_serve",
+   "video_id": "0069",
+   "video_path": "badminton_dataset/raw/finebadminton/videos/0069.mp4",
+   "source_label": "high serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "FineBadminton 'hitter' field",
+   "contact_annotation": null,
+   "interval": [
+    11572,
+    11624
+   ],
+   "search": [
+    11569,
+    11592
+   ],
+   "source_player": "Wen Chi Hsu",
+   "fps_annotation": 30.0,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0069_updated.json",
+    "source_row": "rally 11572-11716 hit start 11572",
+    "video_url": "https://huggingface.co/datasets/Moujuruo/Finebadminton-20K/resolve/main/videos/0069.mp4",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton annotation (paper: human annotators review and refine pipeline output)"
+   }
+  },
+  {
+   "event_id": "fb20k_0069_12071",
+   "dataset": "FineBadminton-20K",
+   "target": "high_serve",
+   "video_id": "0069",
+   "video_path": "badminton_dataset/raw/finebadminton/videos/0069.mp4",
+   "source_label": "high serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "FineBadminton 'hitter' field",
+   "contact_annotation": null,
+   "interval": [
+    12071,
+    12124
+   ],
+   "search": [
+    12068,
+    12091
+   ],
+   "source_player": "Wen Chi Hsu",
+   "fps_annotation": 30.0,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0069_updated.json",
+    "source_row": "rally 12071-12406 hit start 12071",
+    "video_url": "https://huggingface.co/datasets/Moujuruo/Finebadminton-20K/resolve/main/videos/0069.mp4",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton annotation (paper: human annotators review and refine pipeline output)"
+   }
+  },
+  {
+   "event_id": "fb20k_0069_14179",
+   "dataset": "FineBadminton-20K",
+   "target": "high_serve",
+   "video_id": "0069",
+   "video_path": "badminton_dataset/raw/finebadminton/videos/0069.mp4",
+   "source_label": "high serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "FineBadminton 'hitter' field",
+   "contact_annotation": null,
+   "interval": [
+    14179,
+    14231
+   ],
+   "search": [
+    14176,
+    14199
+   ],
+   "source_player": "Wen Chi Hsu",
+   "fps_annotation": 30.0,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0069_updated.json",
+    "source_row": "rally 14179-14603 hit start 14179",
+    "video_url": "https://huggingface.co/datasets/Moujuruo/Finebadminton-20K/resolve/main/videos/0069.mp4",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton annotation (paper: human annotators review and refine pipeline output)"
+   }
+  },
+  {
+   "event_id": "fb20k_0069_15216",
+   "dataset": "FineBadminton-20K",
+   "target": "high_serve",
+   "video_id": "0069",
+   "video_path": "badminton_dataset/raw/finebadminton/videos/0069.mp4",
+   "source_label": "high serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "bottom",
+   "side_source": "FineBadminton 'hitter' field",
+   "contact_annotation": null,
+   "interval": [
+    15216,
+    15270
+   ],
+   "search": [
+    15213,
+    15236
+   ],
+   "source_player": "Nozomi Okuhara",
+   "fps_annotation": 30.0,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0069_updated.json",
+    "source_row": "rally 15216-15426 hit start 15216",
+    "video_url": "https://huggingface.co/datasets/Moujuruo/Finebadminton-20K/resolve/main/videos/0069.mp4",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton annotation (paper: human annotators review and refine pipeline output)"
+   }
+  },
+  {
+   "event_id": "fb20k_0069_15985",
+   "dataset": "FineBadminton-20K",
+   "target": "high_serve",
+   "video_id": "0069",
+   "video_path": "badminton_dataset/raw/finebadminton/videos/0069.mp4",
+   "source_label": "high serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "FineBadminton 'hitter' field",
+   "contact_annotation": null,
+   "interval": [
+    15985,
+    16038
+   ],
+   "search": [
+    15982,
+    16005
+   ],
+   "source_player": "Wen Chi Hsu",
+   "fps_annotation": 30.0,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0069_updated.json",
+    "source_row": "rally 15985-16159 hit start 15985",
+    "video_url": "https://huggingface.co/datasets/Moujuruo/Finebadminton-20K/resolve/main/videos/0069.mp4",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton annotation (paper: human annotators review and refine pipeline output)"
+   }
+  },
+  {
+   "event_id": "fb20k_0069_16626",
+   "dataset": "FineBadminton-20K",
+   "target": "high_serve",
+   "video_id": "0069",
+   "video_path": "badminton_dataset/raw/finebadminton/videos/0069.mp4",
+   "source_label": "high serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "bottom",
+   "side_source": "FineBadminton 'hitter' field",
+   "contact_annotation": null,
+   "interval": [
+    16626,
+    16678
+   ],
+   "search": [
+    16623,
+    16646
+   ],
+   "source_player": "Nozomi Okuhara",
+   "fps_annotation": 30.0,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0069_updated.json",
+    "source_row": "rally 16626-17352 hit start 16626",
+    "video_url": "https://huggingface.co/datasets/Moujuruo/Finebadminton-20K/resolve/main/videos/0069.mp4",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton annotation (paper: human annotators review and refine pipeline output)"
+   }
+  },
+  {
+   "event_id": "fbzen_4337ff94_19940",
+   "dataset": "Fine-Badminton",
+   "target": "high_serve",
+   "video_id": "2011 OSIM BWF World Superseries Finals-MS-MS - Group A-Chong Wei Lee vs. Peter Hoeg Gade",
+   "video_path": "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/2011 OSIM BWF World Superseries Finals-MS-MS - Group A-Chong Wei Lee vs. Peter Hoeg Gade.mp4",
+   "source_label": "High Serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "bottom",
+   "side_source": "Fine-Badminton 'location' (Lower Half)",
+   "contact_annotation": null,
+   "interval": [
+    19940,
+    19964
+   ],
+   "search": [
+    19940,
+    19964
+   ],
+   "source_player": null,
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/fine_badminton_zenodo/extract/annotations/2011 OSIM BWF World Superseries Finals-MS-MS - Group A-Chong Wei Lee vs. Peter Hoeg Gade_dataframe.csv",
+    "source_row": "start 19940 end 19964",
+    "video_url": "inside https://zenodo.org/records/20292976/files/Fine-Badminton.zip (md5-verified)",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "Fine-Badminton frame-level annotation"
+   }
+  },
+  {
+   "event_id": "fbzen_e5792d24_10053",
+   "dataset": "Fine-Badminton",
+   "target": "high_serve",
+   "video_id": "2011 OSIM BWF World Superseries Finals-MS-MS - Group B-Dan Lin vs. Kenichi Tago",
+   "video_path": "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/2011 OSIM BWF World Superseries Finals-MS-MS - Group B-Dan Lin vs. Kenichi Tago.mp4",
+   "source_label": "High Serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "bottom",
+   "side_source": "Fine-Badminton 'location' (Lower Half)",
+   "contact_annotation": null,
+   "interval": [
+    10053,
+    10071
+   ],
+   "search": [
+    10053,
+    10071
+   ],
+   "source_player": null,
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/fine_badminton_zenodo/extract/annotations/2011 OSIM BWF World Superseries Finals-MS-MS - Group B-Dan Lin vs. Kenichi Tago_dataframe.csv",
+    "source_row": "start 10053 end 10071",
+    "video_url": "inside https://zenodo.org/records/20292976/files/Fine-Badminton.zip (md5-verified)",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "Fine-Badminton frame-level annotation"
+   }
+  },
+  {
+   "event_id": "fbzen_e5792d24_41975",
+   "dataset": "Fine-Badminton",
+   "target": "high_serve",
+   "video_id": "2011 OSIM BWF World Superseries Finals-MS-MS - Group B-Dan Lin vs. Kenichi Tago",
+   "video_path": "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/2011 OSIM BWF World Superseries Finals-MS-MS - Group B-Dan Lin vs. Kenichi Tago.mp4",
+   "source_label": "High Serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "Fine-Badminton 'location' (Upper Half)",
+   "contact_annotation": null,
+   "interval": [
+    41975,
+    41993
+   ],
+   "search": [
+    41975,
+    41993
+   ],
+   "source_player": null,
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/fine_badminton_zenodo/extract/annotations/2011 OSIM BWF World Superseries Finals-MS-MS - Group B-Dan Lin vs. Kenichi Tago_dataframe.csv",
+    "source_row": "start 41975 end 41993",
+    "video_url": "inside https://zenodo.org/records/20292976/files/Fine-Badminton.zip (md5-verified)",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "Fine-Badminton frame-level annotation"
+   }
+  },
+  {
+   "event_id": "fbzen_e5792d24_48726",
+   "dataset": "Fine-Badminton",
+   "target": "high_serve",
+   "video_id": "2011 OSIM BWF World Superseries Finals-MS-MS - Group B-Dan Lin vs. Kenichi Tago",
+   "video_path": "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/2011 OSIM BWF World Superseries Finals-MS-MS - Group B-Dan Lin vs. Kenichi Tago.mp4",
+   "source_label": "High Serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "Fine-Badminton 'location' (Upper Half)",
+   "contact_annotation": null,
+   "interval": [
+    48726,
+    48744
+   ],
+   "search": [
+    48726,
+    48744
+   ],
+   "source_player": null,
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/fine_badminton_zenodo/extract/annotations/2011 OSIM BWF World Superseries Finals-MS-MS - Group B-Dan Lin vs. Kenichi Tago_dataframe.csv",
+    "source_row": "start 48726 end 48744",
+    "video_url": "inside https://zenodo.org/records/20292976/files/Fine-Badminton.zip (md5-verified)",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "Fine-Badminton frame-level annotation"
+   }
+  },
+  {
+   "event_id": "fbzen_67500bdc_43583",
+   "dataset": "Fine-Badminton",
+   "target": "high_serve",
+   "video_id": "2014 THE STAR AUSTRALIAN BADMINTON OPEN-F-MS-Lin Dan (CHN) VS Simon Santoso (INA)",
+   "video_path": "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/2014 THE STAR AUSTRALIAN BADMINTON OPEN-F-MS-Lin Dan (CHN) VS Simon Santoso (INA).mp4",
+   "source_label": "High Serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "bottom",
+   "side_source": "Fine-Badminton 'location' (Lower Half)",
+   "contact_annotation": null,
+   "interval": [
+    43583,
+    43613
+   ],
+   "search": [
+    43583,
+    43613
+   ],
+   "source_player": null,
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/fine_badminton_zenodo/extract/annotations/2014 THE STAR AUSTRALIAN BADMINTON OPEN-F-MS-Lin Dan (CHN) VS Simon Santoso (INA)_dataframe.csv",
+    "source_row": "start 43583 end 43613",
+    "video_url": "inside https://zenodo.org/records/20292976/files/Fine-Badminton.zip (md5-verified)",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "Fine-Badminton frame-level annotation"
+   }
+  },
+  {
+   "event_id": "fbzen_67500bdc_75407",
+   "dataset": "Fine-Badminton",
+   "target": "high_serve",
+   "video_id": "2014 THE STAR AUSTRALIAN BADMINTON OPEN-F-MS-Lin Dan (CHN) VS Simon Santoso (INA)",
+   "video_path": "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/2014 THE STAR AUSTRALIAN BADMINTON OPEN-F-MS-Lin Dan (CHN) VS Simon Santoso (INA).mp4",
+   "source_label": "High Serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "bottom",
+   "side_source": "Fine-Badminton 'location' (Lower Half)",
+   "contact_annotation": null,
+   "interval": [
+    75407,
+    75433
+   ],
+   "search": [
+    75407,
+    75433
+   ],
+   "source_player": null,
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/fine_badminton_zenodo/extract/annotations/2014 THE STAR AUSTRALIAN BADMINTON OPEN-F-MS-Lin Dan (CHN) VS Simon Santoso (INA)_dataframe.csv",
+    "source_row": "start 75407 end 75433",
+    "video_url": "inside https://zenodo.org/records/20292976/files/Fine-Badminton.zip (md5-verified)",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "Fine-Badminton frame-level annotation"
+   }
+  },
+  {
+   "event_id": "fbzen_67500bdc_98730",
+   "dataset": "Fine-Badminton",
+   "target": "high_serve",
+   "video_id": "2014 THE STAR AUSTRALIAN BADMINTON OPEN-F-MS-Lin Dan (CHN) VS Simon Santoso (INA)",
+   "video_path": "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/2014 THE STAR AUSTRALIAN BADMINTON OPEN-F-MS-Lin Dan (CHN) VS Simon Santoso (INA).mp4",
+   "source_label": "High Serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "bottom",
+   "side_source": "Fine-Badminton 'location' (Lower Half)",
+   "contact_annotation": null,
+   "interval": [
+    98730,
+    98758
+   ],
+   "search": [
+    98730,
+    98758
+   ],
+   "source_player": null,
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/fine_badminton_zenodo/extract/annotations/2014 THE STAR AUSTRALIAN BADMINTON OPEN-F-MS-Lin Dan (CHN) VS Simon Santoso (INA)_dataframe.csv",
+    "source_row": "start 98730 end 98758",
+    "video_url": "inside https://zenodo.org/records/20292976/files/Fine-Badminton.zip (md5-verified)",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "Fine-Badminton frame-level annotation"
+   }
+  },
+  {
+   "event_id": "fbzen_12d23666_49174",
+   "dataset": "Fine-Badminton",
+   "target": "high_serve",
+   "video_id": "SF - 2014 China Open -  Lin Dan vs Chou Tien Chen",
+   "video_path": "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/SF - 2014 China Open -  Lin Dan vs Chou Tien Chen.mp4",
+   "source_label": "High Serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "Fine-Badminton 'location' (Upper Half)",
+   "contact_annotation": null,
+   "interval": [
+    49174,
+    49208
+   ],
+   "search": [
+    49174,
+    49208
+   ],
+   "source_player": null,
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/fine_badminton_zenodo/extract/annotations/SF - 2014 China Open -  Lin Dan vs Chou Tien Chen_dataframe.csv",
+    "source_row": "start 49174 end 49208",
+    "video_url": "inside https://zenodo.org/records/20292976/files/Fine-Badminton.zip (md5-verified)",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "Fine-Badminton frame-level annotation"
+   }
+  },
+  {
+   "event_id": "fbzen_12d23666_65537",
+   "dataset": "Fine-Badminton",
+   "target": "high_serve",
+   "video_id": "SF - 2014 China Open -  Lin Dan vs Chou Tien Chen",
+   "video_path": "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/SF - 2014 China Open -  Lin Dan vs Chou Tien Chen.mp4",
+   "source_label": "High Serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "Fine-Badminton 'location' (Upper Half)",
+   "contact_annotation": null,
+   "interval": [
+    65537,
+    65571
+   ],
+   "search": [
+    65537,
+    65571
+   ],
+   "source_player": null,
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/fine_badminton_zenodo/extract/annotations/SF - 2014 China Open -  Lin Dan vs Chou Tien Chen_dataframe.csv",
+    "source_row": "start 65537 end 65571",
+    "video_url": "inside https://zenodo.org/records/20292976/files/Fine-Badminton.zip (md5-verified)",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "Fine-Badminton frame-level annotation"
+   }
+  },
+  {
+   "event_id": "fbzen_12d23666_67654",
+   "dataset": "Fine-Badminton",
+   "target": "high_serve",
+   "video_id": "SF - 2014 China Open -  Lin Dan vs Chou Tien Chen",
+   "video_path": "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/SF - 2014 China Open -  Lin Dan vs Chou Tien Chen.mp4",
+   "source_label": "High Serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "bottom",
+   "side_source": "Fine-Badminton 'location' (Lower Half)",
+   "contact_annotation": null,
+   "interval": [
+    67654,
+    67678
+   ],
+   "search": [
+    67654,
+    67678
+   ],
+   "source_player": null,
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/fine_badminton_zenodo/extract/annotations/SF - 2014 China Open -  Lin Dan vs Chou Tien Chen_dataframe.csv",
+    "source_row": "start 67654 end 67678",
+    "video_url": "inside https://zenodo.org/records/20292976/files/Fine-Badminton.zip (md5-verified)",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "Fine-Badminton frame-level annotation"
+   }
+  },
+  {
+   "event_id": "fbzen_b309e318_11581",
+   "dataset": "Fine-Badminton",
+   "target": "high_serve",
+   "video_id": "TOTAL BWF World Championships 2017 _ Badminton F M3-MS _ Lin Dan vs Viktor Axelsen",
+   "video_path": "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/TOTAL BWF World Championships 2017 _ Badminton F M3-MS _ Lin Dan vs Viktor Axelsen.mp4",
+   "source_label": "High Serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "Fine-Badminton 'location' (Upper Half)",
+   "contact_annotation": null,
+   "interval": [
+    11581,
+    11619
+   ],
+   "search": [
+    11581,
+    11619
+   ],
+   "source_player": null,
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/fine_badminton_zenodo/extract/annotations/TOTAL BWF World Championships 2017 _ Badminton F M3-MS _ Lin Dan vs Viktor Axelsen_dataframe.csv",
+    "source_row": "start 11581 end 11619",
+    "video_url": "inside https://zenodo.org/records/20292976/files/Fine-Badminton.zip (md5-verified)",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "Fine-Badminton frame-level annotation"
+   }
+  },
+  {
+   "event_id": "fbzen_b309e318_87068",
+   "dataset": "Fine-Badminton",
+   "target": "high_serve",
+   "video_id": "TOTAL BWF World Championships 2017 _ Badminton F M3-MS _ Lin Dan vs Viktor Axelsen",
+   "video_path": "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/TOTAL BWF World Championships 2017 _ Badminton F M3-MS _ Lin Dan vs Viktor Axelsen.mp4",
+   "source_label": "High Serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "bottom",
+   "side_source": "Fine-Badminton 'location' (Lower Half)",
+   "contact_annotation": null,
+   "interval": [
+    87068,
+    87098
+   ],
+   "search": [
+    87068,
+    87098
+   ],
+   "source_player": null,
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/fine_badminton_zenodo/extract/annotations/TOTAL BWF World Championships 2017 _ Badminton F M3-MS _ Lin Dan vs Viktor Axelsen_dataframe.csv",
+    "source_row": "start 87068 end 87098",
+    "video_url": "inside https://zenodo.org/records/20292976/files/Fine-Badminton.zip (md5-verified)",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "Fine-Badminton frame-level annotation"
+   }
+  },
+  {
+   "event_id": "fbzen_114106c4_24821",
+   "dataset": "Fine-Badminton",
+   "target": "high_serve",
+   "video_id": "[1080P] Lee Chong Wei vs Kento Momota - 2018 Badminton Asian Championship Semi Final",
+   "video_path": "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/[1080P] Lee Chong Wei vs Kento Momota - 2018 Badminton Asian Championship Semi Final.mp4",
+   "source_label": "High Serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "bottom",
+   "side_source": "Fine-Badminton 'location' (Lower Half)",
+   "contact_annotation": null,
+   "interval": [
+    24821,
+    24853
+   ],
+   "search": [
+    24821,
+    24853
+   ],
+   "source_player": null,
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/fine_badminton_zenodo/extract/annotations/[1080P] Lee Chong Wei vs Kento Momota - 2018 Badminton Asian Championship Semi Final_dataframe.csv",
+    "source_row": "start 24821 end 24853",
+    "video_url": "inside https://zenodo.org/records/20292976/files/Fine-Badminton.zip (md5-verified)",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "Fine-Badminton frame-level annotation"
+   }
+  },
+  {
+   "event_id": "fbzen_47b47c83_1048",
+   "dataset": "Fine-Badminton",
+   "target": "high_serve",
+   "video_id": "[4K50FPS] BEST MS MATCH！Lin Dan vs Lee Chong Wei _ 2011 World Championships",
+   "video_path": "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/[4K50FPS] BEST MS MATCH！Lin Dan vs Lee Chong Wei _ 2011 World Championships.mp4",
+   "source_label": "High Serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "bottom",
+   "side_source": "Fine-Badminton 'location' (Lower Half)",
+   "contact_annotation": null,
+   "interval": [
+    1048,
+    1067
+   ],
+   "search": [
+    1048,
+    1067
+   ],
+   "source_player": null,
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/fine_badminton_zenodo/extract/annotations/[4K50FPS] BEST MS MATCH！Lin Dan vs Lee Chong Wei _ 2011 World Championships_dataframe.csv",
+    "source_row": "start 1048 end 1067",
+    "video_url": "inside https://zenodo.org/records/20292976/files/Fine-Badminton.zip (md5-verified)",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "Fine-Badminton frame-level annotation"
+   }
+  },
+  {
+   "event_id": "fbzen_47b47c83_3647",
+   "dataset": "Fine-Badminton",
+   "target": "high_serve",
+   "video_id": "[4K50FPS] BEST MS MATCH！Lin Dan vs Lee Chong Wei _ 2011 World Championships",
+   "video_path": "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/[4K50FPS] BEST MS MATCH！Lin Dan vs Lee Chong Wei _ 2011 World Championships.mp4",
+   "source_label": "High Serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "bottom",
+   "side_source": "Fine-Badminton 'location' (Lower Half)",
+   "contact_annotation": null,
+   "interval": [
+    3647,
+    3673
+   ],
+   "search": [
+    3647,
+    3673
+   ],
+   "source_player": null,
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/fine_badminton_zenodo/extract/annotations/[4K50FPS] BEST MS MATCH！Lin Dan vs Lee Chong Wei _ 2011 World Championships_dataframe.csv",
+    "source_row": "start 3647 end 3673",
+    "video_url": "inside https://zenodo.org/records/20292976/files/Fine-Badminton.zip (md5-verified)",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "Fine-Badminton frame-level annotation"
+   }
+  },
+  {
+   "event_id": "fbzen_50f30b68_14924",
+   "dataset": "Fine-Badminton",
+   "target": "high_serve",
+   "video_id": "[HD] SF - 2014 Asian Games - MS - LIN Dan vs LEE Chong Wei (1)",
+   "video_path": "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/[HD] SF - 2014 Asian Games - MS - LIN Dan vs LEE Chong Wei (1).mp4",
+   "source_label": "High Serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "bottom",
+   "side_source": "Fine-Badminton 'location' (Lower Half)",
+   "contact_annotation": null,
+   "interval": [
+    14924,
+    14950
+   ],
+   "search": [
+    14924,
+    14950
+   ],
+   "source_player": null,
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/fine_badminton_zenodo/extract/annotations/[HD] SF - 2014 Asian Games - MS - LIN Dan vs LEE Chong Wei (1)_dataframe.csv",
+    "source_row": "start 14924 end 14950",
+    "video_url": "inside https://zenodo.org/records/20292976/files/Fine-Badminton.zip (md5-verified)",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "Fine-Badminton frame-level annotation"
+   }
+  },
+  {
+   "event_id": "fbzen_50f30b68_48294",
+   "dataset": "Fine-Badminton",
+   "target": "high_serve",
+   "video_id": "[HD] SF - 2014 Asian Games - MS - LIN Dan vs LEE Chong Wei (1)",
+   "video_path": "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/[HD] SF - 2014 Asian Games - MS - LIN Dan vs LEE Chong Wei (1).mp4",
+   "source_label": "High Serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "bottom",
+   "side_source": "Fine-Badminton 'location' (Lower Half)",
+   "contact_annotation": null,
+   "interval": [
+    48294,
+    48326
+   ],
+   "search": [
+    48294,
+    48326
+   ],
+   "source_player": null,
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/fine_badminton_zenodo/extract/annotations/[HD] SF - 2014 Asian Games - MS - LIN Dan vs LEE Chong Wei (1)_dataframe.csv",
+    "source_row": "start 48294 end 48326",
+    "video_url": "inside https://zenodo.org/records/20292976/files/Fine-Badminton.zip (md5-verified)",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "Fine-Badminton frame-level annotation"
+   }
+  },
+  {
+   "event_id": "fbzen_50f30b68_59744",
+   "dataset": "Fine-Badminton",
+   "target": "high_serve",
+   "video_id": "[HD] SF - 2014 Asian Games - MS - LIN Dan vs LEE Chong Wei (1)",
+   "video_path": "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/[HD] SF - 2014 Asian Games - MS - LIN Dan vs LEE Chong Wei (1).mp4",
+   "source_label": "High Serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "Fine-Badminton 'location' (Upper Half)",
+   "contact_annotation": null,
+   "interval": [
+    59744,
+    59776
+   ],
+   "search": [
+    59744,
+    59776
+   ],
+   "source_player": null,
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/fine_badminton_zenodo/extract/annotations/[HD] SF - 2014 Asian Games - MS - LIN Dan vs LEE Chong Wei (1)_dataframe.csv",
+    "source_row": "start 59744 end 59776",
+    "video_url": "inside https://zenodo.org/records/20292976/files/Fine-Badminton.zip (md5-verified)",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "Fine-Badminton frame-level annotation"
+   }
+  },
+  {
+   "event_id": "fbzen_50f30b68_69674",
+   "dataset": "Fine-Badminton",
+   "target": "high_serve",
+   "video_id": "[HD] SF - 2014 Asian Games - MS - LIN Dan vs LEE Chong Wei (1)",
+   "video_path": "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/[HD] SF - 2014 Asian Games - MS - LIN Dan vs LEE Chong Wei (1).mp4",
+   "source_label": "High Serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "bottom",
+   "side_source": "Fine-Badminton 'location' (Lower Half)",
+   "contact_annotation": null,
+   "interval": [
+    69674,
+    69698
+   ],
+   "search": [
+    69674,
+    69698
+   ],
+   "source_player": null,
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/fine_badminton_zenodo/extract/annotations/[HD] SF - 2014 Asian Games - MS - LIN Dan vs LEE Chong Wei (1)_dataframe.csv",
+    "source_row": "start 69674 end 69698",
+    "video_url": "inside https://zenodo.org/records/20292976/files/Fine-Badminton.zip (md5-verified)",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "Fine-Badminton frame-level annotation"
+   }
+  },
+  {
+   "event_id": "fbzen_003dd87b_42309",
+   "dataset": "Fine-Badminton",
+   "target": "high_serve",
+   "video_id": "videoplayback (1) copy",
+   "video_path": "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/videoplayback (1) copy.mp4",
+   "source_label": "High Serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "Fine-Badminton 'location' (Upper Half)",
+   "contact_annotation": null,
+   "interval": [
+    42309,
+    42341
+   ],
+   "search": [
+    42309,
+    42341
+   ],
+   "source_player": null,
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/fine_badminton_zenodo/extract/annotations/videoplayback (1) copy_dataframe.csv",
+    "source_row": "start 42309 end 42341",
+    "video_url": "inside https://zenodo.org/records/20292976/files/Fine-Badminton.zip (md5-verified)",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "Fine-Badminton frame-level annotation"
+   }
+  },
+  {
+   "event_id": "fbzen_003dd87b_67705",
+   "dataset": "Fine-Badminton",
+   "target": "high_serve",
+   "video_id": "videoplayback (1) copy",
+   "video_path": "badminton_dataset/raw/fine_badminton_zenodo/extract/videos/videoplayback (1) copy.mp4",
+   "source_label": "High Serve",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "bottom",
+   "side_source": "Fine-Badminton 'location' (Lower Half)",
+   "contact_annotation": null,
+   "interval": [
+    67705,
+    67725
+   ],
+   "search": [
+    67705,
+    67725
+   ],
+   "source_player": null,
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/raw/fine_badminton_zenodo/extract/annotations/videoplayback (1) copy_dataframe.csv",
+    "source_row": "start 67705 end 67725",
+    "video_url": "inside https://zenodo.org/records/20292976/files/Fine-Badminton.zip (md5-verified)",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "Fine-Badminton frame-level annotation"
+   }
+  },
+  {
+   "event_id": "xhigh_evt_62a06855cc8fed4558979edc",
+   "dataset": "FineBadminton-20K x ShuttleSet",
+   "target": "high_serve",
+   "video_id": "yt_TXT-qlniM90",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_TXT-qlniM90/source.mp4",
+   "source_label": "high serve (FineBadminton) / 發長球 (ShuttleSet)",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "label_consistency": "ShuttleSet calls the same serve 發長球 (long serve): consistent with High Serve",
+   "side": null,
+   "side_source": "ShuttleSet player_location [612.0, 356.0] through the contact-local court",
+   "player_location": [
+    612.0,
+    356.0
+   ],
+   "contact_annotation": 10418,
+   "interval": null,
+   "search": [
+    10403,
+    10433
+   ],
+   "source_player": "Pornpawee Chochuwong",
+   "fps_annotation": null,
+   "seed_stage": "extension_after_block",
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0033_updated.json",
+    "source_row": "FineBadminton 0033 hit start 10410; ShuttleSet An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set1#rally1-ball1.0",
+    "contact_source_file": "badminton_dataset/raw/shuttleset_main/set/An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set1.csv",
+    "video_url": "https://www.youtube.com/watch?v=TXT-qlniM90",
+    "video_equivalence": "FineBadminton 0033 == ShuttleSet An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals: identical frame count and frame hashes (5A)",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton subtype; contact = ShuttleSet human hit-frame annotation of the same serve"
+   }
+  },
+  {
+   "event_id": "xhigh_evt_01ad8417117ed02e09b502ba",
+   "dataset": "FineBadminton-20K x ShuttleSet",
+   "target": "high_serve",
+   "video_id": "yt_TXT-qlniM90",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_TXT-qlniM90/source.mp4",
+   "source_label": "high serve (FineBadminton) / 發長球 (ShuttleSet)",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "label_consistency": "ShuttleSet calls the same serve 發長球 (long serve): consistent with High Serve",
+   "side": null,
+   "side_source": "ShuttleSet player_location [647.0, 348.0] through the contact-local court",
+   "player_location": [
+    647.0,
+    348.0
+   ],
+   "contact_annotation": 11662,
+   "interval": null,
+   "search": [
+    11647,
+    11677
+   ],
+   "source_player": "Pornpawee Chochuwong",
+   "fps_annotation": null,
+   "seed_stage": "extension_after_block",
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0033_updated.json",
+    "source_row": "FineBadminton 0033 hit start 11653; ShuttleSet An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set1#rally3-ball1.0",
+    "contact_source_file": "badminton_dataset/raw/shuttleset_main/set/An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set1.csv",
+    "video_url": "https://www.youtube.com/watch?v=TXT-qlniM90",
+    "video_equivalence": "FineBadminton 0033 == ShuttleSet An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals: identical frame count and frame hashes (5A)",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton subtype; contact = ShuttleSet human hit-frame annotation of the same serve"
+   }
+  },
+  {
+   "event_id": "xhigh_evt_4043756830491ced42148651",
+   "dataset": "FineBadminton-20K x ShuttleSet",
+   "target": "high_serve",
+   "video_id": "yt_TXT-qlniM90",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_TXT-qlniM90/source.mp4",
+   "source_label": "high serve (FineBadminton) / 發長球 (ShuttleSet)",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "label_consistency": "ShuttleSet calls the same serve 發長球 (long serve): consistent with High Serve",
+   "side": null,
+   "side_source": "ShuttleSet player_location [612.0, 355.0] through the contact-local court",
+   "player_location": [
+    612.0,
+    355.0
+   ],
+   "contact_annotation": 19343,
+   "interval": null,
+   "search": [
+    19328,
+    19358
+   ],
+   "source_player": "Pornpawee Chochuwong",
+   "fps_annotation": null,
+   "seed_stage": "extension_after_block",
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0033_updated.json",
+    "source_row": "FineBadminton 0033 hit start 19334; ShuttleSet An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set1#rally12-ball1.0",
+    "contact_source_file": "badminton_dataset/raw/shuttleset_main/set/An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set1.csv",
+    "video_url": "https://www.youtube.com/watch?v=TXT-qlniM90",
+    "video_equivalence": "FineBadminton 0033 == ShuttleSet An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals: identical frame count and frame hashes (5A)",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton subtype; contact = ShuttleSet human hit-frame annotation of the same serve"
+   }
+  },
+  {
+   "event_id": "xhigh_evt_ffec4edce65b47a2ca7a231d",
+   "dataset": "FineBadminton-20K x ShuttleSet",
+   "target": "high_serve",
+   "video_id": "yt_TXT-qlniM90",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_TXT-qlniM90/source.mp4",
+   "source_label": "high serve (FineBadminton) / 發長球 (ShuttleSet)",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "label_consistency": "ShuttleSet calls the same serve 發長球 (long serve): consistent with High Serve",
+   "side": null,
+   "side_source": "ShuttleSet player_location [646.0, 350.0] through the contact-local court",
+   "player_location": [
+    646.0,
+    350.0
+   ],
+   "contact_annotation": 27149,
+   "interval": null,
+   "search": [
+    27134,
+    27164
+   ],
+   "source_player": "Pornpawee Chochuwong",
+   "fps_annotation": null,
+   "seed_stage": "extension_after_block",
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0033_updated.json",
+    "source_row": "FineBadminton 0033 hit start 27141; ShuttleSet An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set1#rally19-ball1.0",
+    "contact_source_file": "badminton_dataset/raw/shuttleset_main/set/An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set1.csv",
+    "video_url": "https://www.youtube.com/watch?v=TXT-qlniM90",
+    "video_equivalence": "FineBadminton 0033 == ShuttleSet An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals: identical frame count and frame hashes (5A)",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton subtype; contact = ShuttleSet human hit-frame annotation of the same serve"
+   }
+  },
+  {
+   "event_id": "xhigh_evt_4ad4feaf492eb57792203fd0",
+   "dataset": "FineBadminton-20K x ShuttleSet",
+   "target": "high_serve",
+   "video_id": "yt_TXT-qlniM90",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_TXT-qlniM90/source.mp4",
+   "source_label": "high serve (FineBadminton) / 發長球 (ShuttleSet)",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "label_consistency": "ShuttleSet calls the same serve 發長球 (long serve): consistent with High Serve",
+   "side": null,
+   "side_source": "ShuttleSet player_location [616.0, 353.0] through the contact-local court",
+   "player_location": [
+    616.0,
+    353.0
+   ],
+   "contact_annotation": 28570,
+   "interval": null,
+   "search": [
+    28555,
+    28585
+   ],
+   "source_player": "Pornpawee Chochuwong",
+   "fps_annotation": null,
+   "seed_stage": "extension_after_block",
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0033_updated.json",
+    "source_row": "FineBadminton 0033 hit start 28560; ShuttleSet An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set1#rally20-ball1.0",
+    "contact_source_file": "badminton_dataset/raw/shuttleset_main/set/An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set1.csv",
+    "video_url": "https://www.youtube.com/watch?v=TXT-qlniM90",
+    "video_equivalence": "FineBadminton 0033 == ShuttleSet An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals: identical frame count and frame hashes (5A)",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton subtype; contact = ShuttleSet human hit-frame annotation of the same serve"
+   }
+  },
+  {
+   "event_id": "xhigh_evt_d571cfdc5ac49fbcb2056c00",
+   "dataset": "FineBadminton-20K x ShuttleSet",
+   "target": "high_serve",
+   "video_id": "yt_TXT-qlniM90",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_TXT-qlniM90/source.mp4",
+   "source_label": "high serve (FineBadminton) / 發長球 (ShuttleSet)",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "label_consistency": "ShuttleSet calls the same serve 發長球 (long serve): consistent with High Serve",
+   "side": null,
+   "side_source": "ShuttleSet player_location [610.0, 357.0] through the contact-local court",
+   "player_location": [
+    610.0,
+    357.0
+   ],
+   "contact_annotation": 33970,
+   "interval": null,
+   "search": [
+    33955,
+    33985
+   ],
+   "source_player": "Pornpawee Chochuwong",
+   "fps_annotation": null,
+   "seed_stage": "extension_after_block",
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0033_updated.json",
+    "source_row": "FineBadminton 0033 hit start 33959; ShuttleSet An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set1#rally24-ball1.0",
+    "contact_source_file": "badminton_dataset/raw/shuttleset_main/set/An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set1.csv",
+    "video_url": "https://www.youtube.com/watch?v=TXT-qlniM90",
+    "video_equivalence": "FineBadminton 0033 == ShuttleSet An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals: identical frame count and frame hashes (5A)",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton subtype; contact = ShuttleSet human hit-frame annotation of the same serve"
+   }
+  },
+  {
+   "event_id": "xhigh_evt_f31480c4961e77f26068ef12",
+   "dataset": "FineBadminton-20K x ShuttleSet",
+   "target": "high_serve",
+   "video_id": "yt_TXT-qlniM90",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_TXT-qlniM90/source.mp4",
+   "source_label": "high serve (FineBadminton) / 發長球 (ShuttleSet)",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "label_consistency": "ShuttleSet calls the same serve 發長球 (long serve): consistent with High Serve",
+   "side": null,
+   "side_source": "ShuttleSet player_location [612.0, 359.0] through the contact-local court",
+   "player_location": [
+    612.0,
+    359.0
+   ],
+   "contact_annotation": 40911,
+   "interval": null,
+   "search": [
+    40896,
+    40926
+   ],
+   "source_player": "Pornpawee Chochuwong",
+   "fps_annotation": null,
+   "seed_stage": "extension_after_block",
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0033_updated.json",
+    "source_row": "FineBadminton 0033 hit start 40900; ShuttleSet An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set1#rally32-ball1.0",
+    "contact_source_file": "badminton_dataset/raw/shuttleset_main/set/An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set1.csv",
+    "video_url": "https://www.youtube.com/watch?v=TXT-qlniM90",
+    "video_equivalence": "FineBadminton 0033 == ShuttleSet An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals: identical frame count and frame hashes (5A)",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton subtype; contact = ShuttleSet human hit-frame annotation of the same serve"
+   }
+  },
+  {
+   "event_id": "xhigh_evt_1d1e2185f3899164d327e1e2",
+   "dataset": "FineBadminton-20K x ShuttleSet",
+   "target": "high_serve",
+   "video_id": "yt_TXT-qlniM90",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_TXT-qlniM90/source.mp4",
+   "source_label": "high serve (FineBadminton) / 發長球 (ShuttleSet)",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "label_consistency": "ShuttleSet calls the same serve 發長球 (long serve): consistent with High Serve",
+   "side": null,
+   "side_source": "ShuttleSet player_location [647.0, 359.0] through the contact-local court",
+   "player_location": [
+    647.0,
+    359.0
+   ],
+   "contact_annotation": 42381,
+   "interval": null,
+   "search": [
+    42366,
+    42396
+   ],
+   "source_player": "Pornpawee Chochuwong",
+   "fps_annotation": null,
+   "seed_stage": "extension_after_block",
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0033_updated.json",
+    "source_row": "FineBadminton 0033 hit start 42368; ShuttleSet An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set1#rally34-ball1.0",
+    "contact_source_file": "badminton_dataset/raw/shuttleset_main/set/An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set1.csv",
+    "video_url": "https://www.youtube.com/watch?v=TXT-qlniM90",
+    "video_equivalence": "FineBadminton 0033 == ShuttleSet An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals: identical frame count and frame hashes (5A)",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton subtype; contact = ShuttleSet human hit-frame annotation of the same serve"
+   }
+  },
+  {
+   "event_id": "xhigh_evt_8d0b0b7695d84d769e233bb1",
+   "dataset": "FineBadminton-20K x ShuttleSet",
+   "target": "high_serve",
+   "video_id": "yt_YP8YlZkrQq8",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_YP8YlZkrQq8/source.mp4",
+   "source_label": "high serve (FineBadminton) / 發長球 (ShuttleSet)",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "label_consistency": "ShuttleSet calls the same serve 發長球 (long serve): consistent with High Serve",
+   "side": null,
+   "side_source": "ShuttleSet player_location [655.0, 518.0] through the contact-local court",
+   "player_location": [
+    655.0,
+    518.0
+   ],
+   "contact_annotation": 53801,
+   "interval": null,
+   "search": [
+    53786,
+    53816
+   ],
+   "source_player": "Anders Antonsen",
+   "fps_annotation": null,
+   "seed_stage": "extension_after_block",
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0034_updated.json",
+    "source_row": "FineBadminton 0034 hit start 53793; ShuttleSet Anders_Antonsen_Sameer_Verma_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set2#rally1-ball1.0",
+    "contact_source_file": "badminton_dataset/raw/shuttleset_main/set/Anders_Antonsen_Sameer_Verma_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set2.csv",
+    "video_url": "https://www.youtube.com/watch?v=YP8YlZkrQq8",
+    "video_equivalence": "FineBadminton 0034 == ShuttleSet Anders_Antonsen_Sameer_Verma_TOYOTA_THAILAND_OPEN_2021_QuarterFinals: identical frame count and frame hashes (5A)",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton subtype; contact = ShuttleSet human hit-frame annotation of the same serve"
+   }
+  },
+  {
+   "event_id": "xhigh_evt_c8225e77151c367d85d9c396",
+   "dataset": "FineBadminton-20K x ShuttleSet",
+   "target": "high_serve",
+   "video_id": "yt_YP8YlZkrQq8",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_YP8YlZkrQq8/source.mp4",
+   "source_label": "high serve (FineBadminton) / 發長球 (ShuttleSet)",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "label_consistency": "ShuttleSet calls the same serve 發長球 (long serve): consistent with High Serve",
+   "side": null,
+   "side_source": "ShuttleSet player_location [651.0, 513.0] through the contact-local court",
+   "player_location": [
+    651.0,
+    513.0
+   ],
+   "contact_annotation": 96909,
+   "interval": null,
+   "search": [
+    96894,
+    96924
+   ],
+   "source_player": "Anders Antonsen",
+   "fps_annotation": null,
+   "seed_stage": "extension_after_block",
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0034_updated.json",
+    "source_row": "FineBadminton 0034 hit start 96901; ShuttleSet Anders_Antonsen_Sameer_Verma_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set2#rally37-ball1.0",
+    "contact_source_file": "badminton_dataset/raw/shuttleset_main/set/Anders_Antonsen_Sameer_Verma_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set2.csv",
+    "video_url": "https://www.youtube.com/watch?v=YP8YlZkrQq8",
+    "video_equivalence": "FineBadminton 0034 == ShuttleSet Anders_Antonsen_Sameer_Verma_TOYOTA_THAILAND_OPEN_2021_QuarterFinals: identical frame count and frame hashes (5A)",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton subtype; contact = ShuttleSet human hit-frame annotation of the same serve"
+   }
+  },
+  {
+   "event_id": "xhigh_evt_72002f5cea3490ec868a8737",
+   "dataset": "FineBadminton-20K x ShuttleSet",
+   "target": "high_serve",
+   "video_id": "yt_y6QbtrTV-K0",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_y6QbtrTV-K0/source.mp4",
+   "source_label": "high serve (FineBadminton) / 發長球 (ShuttleSet)",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "label_consistency": "ShuttleSet calls the same serve 發長球 (long serve): consistent with High Serve",
+   "side": null,
+   "side_source": "ShuttleSet player_location [616.0, 319.0] through the contact-local court",
+   "player_location": [
+    616.0,
+    319.0
+   ],
+   "contact_annotation": 16959,
+   "interval": null,
+   "search": [
+    16944,
+    16974
+   ],
+   "source_player": "CHOU Tien Chen",
+   "fps_annotation": null,
+   "seed_stage": "extension_after_block",
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0036_updated.json",
+    "source_row": "FineBadminton 0036 hit start 16951; ShuttleSet CHEN_Long_CHOU_Tien_Chen_Denmark_Open_2019_QuarterFinal/set1#rally9-ball1.0",
+    "contact_source_file": "badminton_dataset/raw/shuttleset_main/set/CHEN_Long_CHOU_Tien_Chen_Denmark_Open_2019_QuarterFinal/set1.csv",
+    "video_url": "https://www.youtube.com/watch?v=y6QbtrTV-K0",
+    "video_equivalence": "FineBadminton 0036 == ShuttleSet CHEN_Long_CHOU_Tien_Chen_Denmark_Open_2019_QuarterFinal: identical frame count and frame hashes (5A)",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton subtype; contact = ShuttleSet human hit-frame annotation of the same serve"
+   }
+  },
+  {
+   "event_id": "xhigh_evt_7247499a5015bebbe3057e10",
+   "dataset": "FineBadminton-20K x ShuttleSet",
+   "target": "high_serve",
+   "video_id": "yt_8u_UHCnYSkk",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_8u_UHCnYSkk/source.mp4",
+   "source_label": "high serve (FineBadminton) / 發長球 (ShuttleSet)",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "label_consistency": "ShuttleSet calls the same serve 發長球 (long serve): consistent with High Serve",
+   "side": null,
+   "side_source": "ShuttleSet player_location [677.0, 550.0] through the contact-local court",
+   "player_location": [
+    677.0,
+    550.0
+   ],
+   "contact_annotation": 15932,
+   "interval": null,
+   "search": [
+    15917,
+    15947
+   ],
+   "source_player": "Busanan Ongbamrungphan",
+   "fps_annotation": null,
+   "seed_stage": "extension_after_block",
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0038_updated.json",
+    "source_row": "FineBadminton 0038 hit start 15924; ShuttleSet Mia_Blichfeldt_Busanan_Ongbamrungphan_YONEX_Thailand_Open_2021_QuarterFinals/set1#rally5-ball1.0",
+    "contact_source_file": "badminton_dataset/raw/shuttleset_main/set/Mia_Blichfeldt_Busanan_Ongbamrungphan_YONEX_Thailand_Open_2021_QuarterFinals/set1.csv",
+    "video_url": "https://www.youtube.com/watch?v=8u_UHCnYSkk",
+    "video_equivalence": "FineBadminton 0038 == ShuttleSet Mia_Blichfeldt_Busanan_Ongbamrungphan_YONEX_Thailand_Open_2021_QuarterFinals: identical frame count and frame hashes (5A)",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton subtype; contact = ShuttleSet human hit-frame annotation of the same serve"
+   }
+  },
+  {
+   "event_id": "xhigh_evt_df3653afed878d1a26b0e88e",
+   "dataset": "FineBadminton-20K x ShuttleSet",
+   "target": "high_serve",
+   "video_id": "yt_FZPrpoGdyHI",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_FZPrpoGdyHI/source.mp4",
+   "source_label": "high serve (FineBadminton) / 發長球 (ShuttleSet)",
+   "proposed_class": "high_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "label_consistency": "ShuttleSet calls the same serve 發長球 (long serve): consistent with High Serve",
+   "side": null,
+   "side_source": "ShuttleSet player_location [665.0, 362.0] through the contact-local court",
+   "player_location": [
+    665.0,
+    362.0
+   ],
+   "contact_annotation": 27401,
+   "interval": null,
+   "search": [
+    27386,
+    27416
+   ],
+   "source_player": "",
+   "fps_annotation": null,
+   "seed_stage": "extension_after_block",
+   "provenance": {
+    "source_file": "badminton_dataset/raw/finebadminton/annotations/0039_updated.json",
+    "source_row": "FineBadminton 0039 hit start 27393; ShuttleSet Carolina_Marin_Supanida_Katethong_YONEX_Thailand_Open_2021_QuarterFinals/set1#rally17-ball1.0",
+    "contact_source_file": "badminton_dataset/raw/shuttleset_main/set/Carolina_Marin_Supanida_Katethong_YONEX_Thailand_Open_2021_QuarterFinals/set1.csv",
+    "video_url": "https://www.youtube.com/watch?v=FZPrpoGdyHI",
+    "video_equivalence": "FineBadminton 0039 == ShuttleSet Carolina_Marin_Supanida_Katethong_YONEX_Thailand_Open_2021_QuarterFinals: identical frame count and frame hashes (5A)",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "FineBadminton subtype; contact = ShuttleSet human hit-frame annotation of the same serve"
+   }
+  },
+  {
+   "event_id": "evt_6c695224c880ee7aab4815ee",
+   "dataset": "ShuttleSet",
+   "target": "low_serve",
+   "video_id": "yt_TXT-qlniM90",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_TXT-qlniM90/source.mp4",
+   "source_label": "發短球",
+   "proposed_class": "low_serve",
+   "label_basis": "EVIDENCE_RULE (LOW_SERVE_BY_LANDING_HEIGHT, landing_height=2.0)",
+   "side": null,
+   "side_source": "ShuttleSet player_location [647.0, 531.0] through the contact-local court",
+   "player_location": [
+    647.0,
+    531.0
+   ],
+   "contact_annotation": 12727,
+   "interval": null,
+   "search": [
+    12712,
+    12742
+   ],
+   "source_player": "An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals:A",
+   "fps_annotation": 30.0,
+   "match_id": "An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals",
+   "players_in_match": [
+    "an se young",
+    "chochuwong pornpawee"
+   ],
+   "provenance": {
+    "source_file": "badminton_dataset/raw/shuttleset_main/set/An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set1.csv",
+    "source_row": "An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set1#rally4-ball1.0",
+    "video_url": "https://www.youtube.com/watch?v=TXT-qlniM90",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "ShuttleSet human annotation + landing_height rule"
+   }
+  },
+  {
+   "event_id": "evt_562a7a40794a307c1c81d203",
+   "dataset": "ShuttleSet",
+   "target": "low_serve",
+   "video_id": "yt_gloiZ_gTJaE",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_gloiZ_gTJaE/source.mp4",
+   "source_label": "發短球",
+   "proposed_class": "low_serve",
+   "label_basis": "EVIDENCE_RULE (LOW_SERVE_BY_LANDING_HEIGHT, landing_height=2.0)",
+   "side": null,
+   "side_source": "ShuttleSet player_location [654.0, 365.0] through the contact-local court",
+   "player_location": [
+    654.0,
+    365.0
+   ],
+   "contact_annotation": 14551,
+   "interval": null,
+   "search": [
+    14536,
+    14566
+   ],
+   "source_player": "An_Se_Young_Ratchanok_Intanon_YONEX_Thailand_Open_2021_QuarterFinals:A",
+   "fps_annotation": 30.0,
+   "match_id": "An_Se_Young_Ratchanok_Intanon_YONEX_Thailand_Open_2021_QuarterFinals",
+   "players_in_match": [
+    "an se young",
+    "intanon ratchanok"
+   ],
+   "provenance": {
+    "source_file": "badminton_dataset/raw/shuttleset_main/set/An_Se_Young_Ratchanok_Intanon_YONEX_Thailand_Open_2021_QuarterFinals/set1.csv",
+    "source_row": "An_Se_Young_Ratchanok_Intanon_YONEX_Thailand_Open_2021_QuarterFinals/set1#rally3-ball1.0",
+    "video_url": "https://www.youtube.com/watch?v=gloiZ_gTJaE",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "ShuttleSet human annotation + landing_height rule"
+   }
+  },
+  {
+   "event_id": "evt_0d2e1f20a3e7cfe40e4d6aff",
+   "dataset": "ShuttleSet",
+   "target": "low_serve",
+   "video_id": "yt_5W6txLGZ1Rs",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_5W6txLGZ1Rs/source.mp4",
+   "source_label": "發短球",
+   "proposed_class": "low_serve",
+   "label_basis": "EVIDENCE_RULE (LOW_SERVE_BY_LANDING_HEIGHT, landing_height=2.0)",
+   "side": null,
+   "side_source": "ShuttleSet player_location [649.0, 480.0] through the contact-local court",
+   "player_location": [
+    649.0,
+    480.0
+   ],
+   "contact_annotation": 13715,
+   "interval": null,
+   "search": [
+    13700,
+    13730
+   ],
+   "source_player": "Anders_ANTONSEN_Jonatan_CHRISTIE Indonesia_Masters_2020_QuarterFinals:A",
+   "fps_annotation": 25.0,
+   "match_id": "Anders_ANTONSEN_Jonatan_CHRISTIE Indonesia_Masters_2020_QuarterFinals",
+   "players_in_match": [
+    "anders antonsen",
+    "christie jonatan"
+   ],
+   "provenance": {
+    "source_file": "badminton_dataset/raw/shuttleset_main/set/Anders_ANTONSEN_Jonatan_CHRISTIE Indonesia_Masters_2020_QuarterFinals/set1.csv",
+    "source_row": "Anders_ANTONSEN_Jonatan_CHRISTIE Indonesia_Masters_2020_QuarterFinals/set1#rally1-ball1.0",
+    "video_url": "https://www.youtube.com/watch?v=5W6txLGZ1Rs",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "ShuttleSet human annotation + landing_height rule"
+   }
+  },
+  {
+   "event_id": "evt_0e1473c9a981cf3d670cd6bc",
+   "dataset": "ShuttleSet",
+   "target": "low_serve",
+   "video_id": "yt_YP8YlZkrQq8",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_YP8YlZkrQq8/source.mp4",
+   "source_label": "發短球",
+   "proposed_class": "low_serve",
+   "label_basis": "EVIDENCE_RULE (LOW_SERVE_BY_LANDING_HEIGHT, landing_height=2.0)",
+   "side": null,
+   "side_source": "ShuttleSet player_location [629.0, 381.0] through the contact-local court",
+   "player_location": [
+    629.0,
+    381.0
+   ],
+   "contact_annotation": 13362,
+   "interval": null,
+   "search": [
+    13347,
+    13377
+   ],
+   "source_player": "Anders_Antonsen_Sameer_Verma_TOYOTA_THAILAND_OPEN_2021_QuarterFinals:A",
+   "fps_annotation": 30.0,
+   "match_id": "Anders_Antonsen_Sameer_Verma_TOYOTA_THAILAND_OPEN_2021_QuarterFinals",
+   "players_in_match": [
+    "anders antonsen",
+    "sameer verma"
+   ],
+   "provenance": {
+    "source_file": "badminton_dataset/raw/shuttleset_main/set/Anders_Antonsen_Sameer_Verma_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set1.csv",
+    "source_row": "Anders_Antonsen_Sameer_Verma_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set1#rally3-ball1.0",
+    "video_url": "https://www.youtube.com/watch?v=YP8YlZkrQq8",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "ShuttleSet human annotation + landing_height rule"
+   }
+  },
+  {
+   "event_id": "evt_facfd7641697c9bd3a9f095a",
+   "dataset": "ShuttleSet",
+   "target": "low_serve",
+   "video_id": "yt_j7_cjmJDYNU",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_j7_cjmJDYNU/source.mp4",
+   "source_label": "發短球",
+   "proposed_class": "low_serve",
+   "label_basis": "EVIDENCE_RULE (LOW_SERVE_BY_LANDING_HEIGHT, landing_height=2.0)",
+   "side": null,
+   "side_source": "ShuttleSet player_location [618.0, 360.0] through the contact-local court",
+   "player_location": [
+    618.0,
+    360.0
+   ],
+   "contact_annotation": 16798,
+   "interval": null,
+   "search": [
+    16783,
+    16813
+   ],
+   "source_player": "Anders_Antonsen_Viktor_Axelsen_HSBC_BWF_WORLD_TOUR_FINALS_2020_Finals:B",
+   "fps_annotation": 30.0,
+   "match_id": "Anders_Antonsen_Viktor_Axelsen_HSBC_BWF_WORLD_TOUR_FINALS_2020_Finals",
+   "players_in_match": [
+    "anders antonsen",
+    "axelsen viktor"
+   ],
+   "provenance": {
+    "source_file": "badminton_dataset/raw/shuttleset_main/set/Anders_Antonsen_Viktor_Axelsen_HSBC_BWF_WORLD_TOUR_FINALS_2020_Finals/set1.csv",
+    "source_row": "Anders_Antonsen_Viktor_Axelsen_HSBC_BWF_WORLD_TOUR_FINALS_2020_Finals/set1#rally1-ball1.0",
+    "video_url": "https://www.youtube.com/watch?v=j7_cjmJDYNU",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "ShuttleSet human annotation + landing_height rule"
+   }
+  },
+  {
+   "event_id": "evt_9fb61722e4c8fb5adea60245",
+   "dataset": "ShuttleSet",
+   "target": "low_serve",
+   "video_id": "yt_yu9oyMXRGHY",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_yu9oyMXRGHY/source.mp4",
+   "source_label": "發短球",
+   "proposed_class": "low_serve",
+   "label_basis": "EVIDENCE_RULE (LOW_SERVE_BY_LANDING_HEIGHT, landing_height=2.0)",
+   "side": null,
+   "side_source": "ShuttleSet player_location [656.0, 499.0] through the contact-local court",
+   "player_location": [
+    656.0,
+    499.0
+   ],
+   "contact_annotation": 23661,
+   "interval": null,
+   "search": [
+    23646,
+    23676
+   ],
+   "source_player": "Anthony_Sinisuka_GINTING_Anders_ANTONSEN_Indonesia_Masters_2020_Final:A",
+   "fps_annotation": 25.0,
+   "match_id": "Anthony_Sinisuka_GINTING_Anders_ANTONSEN_Indonesia_Masters_2020_Final",
+   "players_in_match": [
+    "anders antonsen",
+    "anthony ginting sinisuka"
+   ],
+   "provenance": {
+    "source_file": "badminton_dataset/raw/shuttleset_main/set/Anthony_Sinisuka_GINTING_Anders_ANTONSEN_Indonesia_Masters_2020_Final/set1.csv",
+    "source_row": "Anthony_Sinisuka_GINTING_Anders_ANTONSEN_Indonesia_Masters_2020_Final/set1#rally1-ball1.0",
+    "video_url": "https://www.youtube.com/watch?v=yu9oyMXRGHY",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "ShuttleSet human annotation + landing_height rule"
+   }
+  },
+  {
+   "event_id": "evt_bdd9303f4393ff7b1fe3e5cd",
+   "dataset": "ShuttleSet",
+   "target": "low_serve",
+   "video_id": "yt_5kS_a7vS5xI",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_5kS_a7vS5xI/source.mp4",
+   "source_label": "發短球",
+   "proposed_class": "low_serve",
+   "label_basis": "EVIDENCE_RULE (LOW_SERVE_BY_LANDING_HEIGHT, landing_height=2.0)",
+   "side": null,
+   "side_source": "ShuttleSet player_location [622.0, 317.0] through the contact-local court",
+   "player_location": [
+    622.0,
+    317.0
+   ],
+   "contact_annotation": 13671,
+   "interval": null,
+   "search": [
+    13656,
+    13686
+   ],
+   "source_player": "Anthony_Sinisuka_GINTING_Viktor_AXELSEN _Indonesia_Masters_2020_SemiFinals:B",
+   "fps_annotation": 25.0,
+   "match_id": "Anthony_Sinisuka_GINTING_Viktor_AXELSEN _Indonesia_Masters_2020_SemiFinals",
+   "players_in_match": [
+    "anthony ginting sinisuka",
+    "axelsen viktor"
+   ],
+   "provenance": {
+    "source_file": "badminton_dataset/raw/shuttleset_main/set/Anthony_Sinisuka_GINTING_Viktor_AXELSEN _Indonesia_Masters_2020_SemiFinals/set1.csv",
+    "source_row": "Anthony_Sinisuka_GINTING_Viktor_AXELSEN _Indonesia_Masters_2020_SemiFinals/set1#rally1-ball1.0",
+    "video_url": "https://www.youtube.com/watch?v=5kS_a7vS5xI",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "ShuttleSet human annotation + landing_height rule"
+   }
+  },
+  {
+   "event_id": "evt_5bb755394766188558eed106",
+   "dataset": "ShuttleSet",
+   "target": "low_serve",
+   "video_id": "yt_XYY6YXv6Nss",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_XYY6YXv6Nss/source.mp4",
+   "source_label": "發短球",
+   "proposed_class": "low_serve",
+   "label_basis": "EVIDENCE_RULE (LOW_SERVE_BY_LANDING_HEIGHT, landing_height=2.0)",
+   "side": null,
+   "side_source": "ShuttleSet player_location [645.0, 522.0] through the contact-local court",
+   "player_location": [
+    645.0,
+    522.0
+   ],
+   "contact_annotation": 15891,
+   "interval": null,
+   "search": [
+    15876,
+    15906
+   ],
+   "source_player": "Anthony_Sinisuka_Ginting_Lee_Zii_Jia_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals:B",
+   "fps_annotation": 30.0,
+   "match_id": "Anthony_Sinisuka_Ginting_Lee_Zii_Jia_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals",
+   "players_in_match": [
+    "anthony ginting sinisuka",
+    "jia lee zii"
+   ],
+   "provenance": {
+    "source_file": "badminton_dataset/raw/shuttleset_main/set/Anthony_Sinisuka_Ginting_Lee_Zii_Jia_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals/set1.csv",
+    "source_row": "Anthony_Sinisuka_Ginting_Lee_Zii_Jia_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals/set1#rally7-ball1.0",
+    "video_url": "https://www.youtube.com/watch?v=XYY6YXv6Nss",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "ShuttleSet human annotation + landing_height rule"
+   }
+  },
+  {
+   "event_id": "evt_8a2ef575e72f09dad797dcd2",
+   "dataset": "ShuttleSet",
+   "target": "low_serve",
+   "video_id": "yt_NlDrJyQUTSI",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_NlDrJyQUTSI/source.mp4",
+   "source_label": "發短球",
+   "proposed_class": "low_serve",
+   "label_basis": "EVIDENCE_RULE (LOW_SERVE_BY_LANDING_HEIGHT, landing_height=2.0)",
+   "side": null,
+   "side_source": "ShuttleSet player_location [621.0, 370.0] through the contact-local court",
+   "player_location": [
+    621.0,
+    370.0
+   ],
+   "contact_annotation": 9346,
+   "interval": null,
+   "search": [
+    9331,
+    9361
+   ],
+   "source_player": "Anthony_Sinisuka_Ginting_Rasmus_Gemke_YONEX_Thailand_Open_2021_QuarterFinals:B",
+   "fps_annotation": 30.0,
+   "match_id": "Anthony_Sinisuka_Ginting_Rasmus_Gemke_YONEX_Thailand_Open_2021_QuarterFinals",
+   "players_in_match": [
+    "anthony ginting sinisuka",
+    "gemke rasmus"
+   ],
+   "provenance": {
+    "source_file": "badminton_dataset/raw/shuttleset_main/set/Anthony_Sinisuka_Ginting_Rasmus_Gemke_YONEX_Thailand_Open_2021_QuarterFinals/set1.csv",
+    "source_row": "Anthony_Sinisuka_Ginting_Rasmus_Gemke_YONEX_Thailand_Open_2021_QuarterFinals/set1#rally1-ball1.0",
+    "video_url": "https://www.youtube.com/watch?v=NlDrJyQUTSI",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "ShuttleSet human annotation + landing_height rule"
+   }
+  },
+  {
+   "event_id": "evt_b922b9e1ea6d75798218bfce",
+   "dataset": "ShuttleSet",
+   "target": "low_serve",
+   "video_id": "yt_-aOI9_JxoWc",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_-aOI9_JxoWc/source.mp4",
+   "source_label": "發短球",
+   "proposed_class": "low_serve",
+   "label_basis": "EVIDENCE_RULE (LOW_SERVE_BY_LANDING_HEIGHT, landing_height=2.0)",
+   "side": null,
+   "side_source": "ShuttleSet player_location [648.0, 410.0] through the contact-local court",
+   "player_location": [
+    648.0,
+    410.0
+   ],
+   "contact_annotation": 53631,
+   "interval": null,
+   "search": [
+    53616,
+    53646
+   ],
+   "source_player": "CHEN_Long_CHOU_Tien_Chen_World_Tour_Finals_Group_Stage:B",
+   "fps_annotation": 25.0,
+   "match_id": "CHEN_Long_CHOU_Tien_Chen_World_Tour_Finals_Group_Stage",
+   "players_in_match": [
+    "chen chou tien",
+    "chen long"
+   ],
+   "provenance": {
+    "source_file": "badminton_dataset/raw/shuttleset_main/set/CHEN_Long_CHOU_Tien_Chen_World_Tour_Finals_Group_Stage/set2.csv",
+    "source_row": "CHEN_Long_CHOU_Tien_Chen_World_Tour_Finals_Group_Stage/set2#rally6-ball1.0",
+    "video_url": "https://www.youtube.com/watch?v=-aOI9_JxoWc",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "ShuttleSet human annotation + landing_height rule"
+   }
+  },
+  {
+   "event_id": "evt_5e0506340e7f26f7367f8706",
+   "dataset": "ShuttleSet",
+   "target": "low_serve",
+   "video_id": "yt_32j2Tg64Zbg",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_32j2Tg64Zbg/source.mp4",
+   "source_label": "發短球",
+   "proposed_class": "low_serve",
+   "label_basis": "EVIDENCE_RULE (LOW_SERVE_BY_LANDING_HEIGHT, landing_height=2.0)",
+   "side": null,
+   "side_source": "ShuttleSet player_location [660.0, 533.0] through the contact-local court",
+   "player_location": [
+    660.0,
+    533.0
+   ],
+   "contact_annotation": 49339,
+   "interval": null,
+   "search": [
+    49324,
+    49354
+   ],
+   "source_player": "CHOU_Tien_Chen_Anders_ANTONSEN_Fuzhou_Open_2019_Semi-finals:B",
+   "fps_annotation": 25.0,
+   "match_id": "CHOU_Tien_Chen_Anders_ANTONSEN_Fuzhou_Open_2019_Semi-finals",
+   "players_in_match": [
+    "anders antonsen",
+    "chen chou tien"
+   ],
+   "provenance": {
+    "source_file": "badminton_dataset/raw/shuttleset_main/set/CHOU_Tien_Chen_Anders_ANTONSEN_Fuzhou_Open_2019_Semi-finals/set2.csv",
+    "source_row": "CHOU_Tien_Chen_Anders_ANTONSEN_Fuzhou_Open_2019_Semi-finals/set2#rally9-ball1.0",
+    "video_url": "https://www.youtube.com/watch?v=32j2Tg64Zbg",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "ShuttleSet human annotation + landing_height rule"
+   }
+  },
+  {
+   "event_id": "evt_5e7bdb35594799d24cdadb8d",
+   "dataset": "ShuttleSet",
+   "target": "low_serve",
+   "video_id": "yt_yD6WKVqsAKc",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_yD6WKVqsAKc/source.mp4",
+   "source_label": "發短球",
+   "proposed_class": "low_serve",
+   "label_basis": "EVIDENCE_RULE (LOW_SERVE_BY_LANDING_HEIGHT, landing_height=2.0)",
+   "side": null,
+   "side_source": "ShuttleSet player_location [625.0, 340.0] through the contact-local court",
+   "player_location": [
+    625.0,
+    340.0
+   ],
+   "contact_annotation": 9597,
+   "interval": null,
+   "search": [
+    9582,
+    9612
+   ],
+   "source_player": "CHOU_Tien_Chen_Jonatan_CHRISTIE_Indonesia_Open_2019_Quarter-finals:B",
+   "fps_annotation": 25.0,
+   "match_id": "CHOU_Tien_Chen_Jonatan_CHRISTIE_Indonesia_Open_2019_Quarter-finals",
+   "players_in_match": [
+    "chen chou tien",
+    "christie jonatan"
+   ],
+   "provenance": {
+    "source_file": "badminton_dataset/raw/shuttleset_main/set/CHOU_Tien_Chen_Jonatan_CHRISTIE_Indonesia_Open_2019_Quarter-finals/set1.csv",
+    "source_row": "CHOU_Tien_Chen_Jonatan_CHRISTIE_Indonesia_Open_2019_Quarter-finals/set1#rally1-ball1.0",
+    "video_url": "https://www.youtube.com/watch?v=yD6WKVqsAKc",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "ShuttleSet human annotation + landing_height rule"
+   }
+  },
+  {
+   "event_id": "evt_7ef75d50e1c6f2e0dd54352c",
+   "dataset": "ShuttleSet",
+   "target": "low_serve",
+   "video_id": "yt_OH6dnTXhZy4",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_OH6dnTXhZy4/source.mp4",
+   "source_label": "發短球",
+   "proposed_class": "low_serve",
+   "label_basis": "EVIDENCE_RULE (LOW_SERVE_BY_LANDING_HEIGHT, landing_height=2.0)",
+   "side": null,
+   "side_source": "ShuttleSet player_location [636.0, 531.0] through the contact-local court",
+   "player_location": [
+    636.0,
+    531.0
+   ],
+   "contact_annotation": 18614,
+   "interval": null,
+   "search": [
+    18599,
+    18629
+   ],
+   "source_player": "Carolina_Marin_An_Se_Young_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals:B",
+   "fps_annotation": 30.0,
+   "match_id": "Carolina_Marin_An_Se_Young_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals",
+   "players_in_match": [
+    "an se young",
+    "carolina marin"
+   ],
+   "provenance": {
+    "source_file": "badminton_dataset/raw/shuttleset_main/set/Carolina_Marin_An_Se_Young_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals/set1.csv",
+    "source_row": "Carolina_Marin_An_Se_Young_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals/set1#rally11-ball1.0",
+    "video_url": "https://www.youtube.com/watch?v=OH6dnTXhZy4",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "ShuttleSet human annotation + landing_height rule"
+   }
+  },
+  {
+   "event_id": "evt_6a8162bb55d2025b1b60b8dd",
+   "dataset": "ShuttleSet",
+   "target": "low_serve",
+   "video_id": "yt_XmJ-OdVFQtk",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_XmJ-OdVFQtk/source.mp4",
+   "source_label": "發短球",
+   "proposed_class": "low_serve",
+   "label_basis": "EVIDENCE_RULE (LOW_SERVE_BY_LANDING_HEIGHT, landing_height=2.0)",
+   "side": null,
+   "side_source": "ShuttleSet player_location [624.0, 373.0] through the contact-local court",
+   "player_location": [
+    624.0,
+    373.0
+   ],
+   "contact_annotation": 12780,
+   "interval": null,
+   "search": [
+    12765,
+    12795
+   ],
+   "source_player": "Carolina_Marin_An_Se_Young_TOYOTA_THAILAND_OPEN_2021_SemiFinals:B",
+   "fps_annotation": 30.0,
+   "match_id": "Carolina_Marin_An_Se_Young_TOYOTA_THAILAND_OPEN_2021_SemiFinals",
+   "players_in_match": [
+    "an se young",
+    "carolina marin"
+   ],
+   "provenance": {
+    "source_file": "badminton_dataset/raw/shuttleset_main/set/Carolina_Marin_An_Se_Young_TOYOTA_THAILAND_OPEN_2021_SemiFinals/set1.csv",
+    "source_row": "Carolina_Marin_An_Se_Young_TOYOTA_THAILAND_OPEN_2021_SemiFinals/set1#rally1-ball1.0",
+    "video_url": "https://www.youtube.com/watch?v=XmJ-OdVFQtk",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "ShuttleSet human annotation + landing_height rule"
+   }
+  },
+  {
+   "event_id": "evt_4cc57c6b591f2c4d02692ea9",
+   "dataset": "ShuttleSet",
+   "target": "low_serve",
+   "video_id": "yt_gJ_KHu0EC6I",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_gJ_KHu0EC6I/source.mp4",
+   "source_label": "發短球",
+   "proposed_class": "low_serve",
+   "label_basis": "EVIDENCE_RULE (LOW_SERVE_BY_LANDING_HEIGHT, landing_height=2.0)",
+   "side": null,
+   "side_source": "ShuttleSet player_location [645.0, 530.0] through the contact-local court",
+   "player_location": [
+    645.0,
+    530.0
+   ],
+   "contact_annotation": 11678,
+   "interval": null,
+   "search": [
+    11663,
+    11693
+   ],
+   "source_player": "Carolina_Marin_Neslihan_Yigit_TOYOTA_THAILAND_OPEN_2021_QuarterFinals:A",
+   "fps_annotation": 30.0,
+   "match_id": "Carolina_Marin_Neslihan_Yigit_TOYOTA_THAILAND_OPEN_2021_QuarterFinals",
+   "players_in_match": [
+    "carolina marin",
+    "neslihan yigit"
+   ],
+   "provenance": {
+    "source_file": "badminton_dataset/raw/shuttleset_main/set/Carolina_Marin_Neslihan_Yigit_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set1.csv",
+    "source_row": "Carolina_Marin_Neslihan_Yigit_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set1#rally1-ball1.0",
+    "video_url": "https://www.youtube.com/watch?v=gJ_KHu0EC6I",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "ShuttleSet human annotation + landing_height rule"
+   }
+  },
+  {
+   "event_id": "evt_c663d2297f05c96ce6952582",
+   "dataset": "ShuttleSet",
+   "target": "low_serve",
+   "video_id": "yt_vfzkc3lFTdM",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_vfzkc3lFTdM/source.mp4",
+   "source_label": "發短球",
+   "proposed_class": "low_serve",
+   "label_basis": "EVIDENCE_RULE (LOW_SERVE_BY_LANDING_HEIGHT, landing_height=2.0)",
+   "side": null,
+   "side_source": "ShuttleSet player_location [634.0, 525.0] through the contact-local court",
+   "player_location": [
+    634.0,
+    525.0
+   ],
+   "contact_annotation": 18597,
+   "interval": null,
+   "search": [
+    18582,
+    18612
+   ],
+   "source_player": "Carolina_Marin_Pornpawee_Chochuwong_HSBC_BWF_WORLD_TOUR_FINALS_2020_SemiFinals:A",
+   "fps_annotation": 30.0,
+   "match_id": "Carolina_Marin_Pornpawee_Chochuwong_HSBC_BWF_WORLD_TOUR_FINALS_2020_SemiFinals",
+   "players_in_match": [
+    "carolina marin",
+    "chochuwong pornpawee"
+   ],
+   "provenance": {
+    "source_file": "badminton_dataset/raw/shuttleset_main/set/Carolina_Marin_Pornpawee_Chochuwong_HSBC_BWF_WORLD_TOUR_FINALS_2020_SemiFinals/set1.csv",
+    "source_row": "Carolina_Marin_Pornpawee_Chochuwong_HSBC_BWF_WORLD_TOUR_FINALS_2020_SemiFinals/set1#rally2-ball1.0",
+    "video_url": "https://www.youtube.com/watch?v=vfzkc3lFTdM",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "ShuttleSet human annotation + landing_height rule"
+   }
+  },
+  {
+   "event_id": "evt_6f77757a0140972f97d7f9c0",
+   "dataset": "ShuttleSet",
+   "target": "low_serve",
+   "video_id": "yt_FZPrpoGdyHI",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_FZPrpoGdyHI/source.mp4",
+   "source_label": "發短球",
+   "proposed_class": "low_serve",
+   "label_basis": "EVIDENCE_RULE (LOW_SERVE_BY_LANDING_HEIGHT, landing_height=2.0)",
+   "side": null,
+   "side_source": "ShuttleSet player_location [629.0, 360.0] through the contact-local court",
+   "player_location": [
+    629.0,
+    360.0
+   ],
+   "contact_annotation": 12474,
+   "interval": null,
+   "search": [
+    12459,
+    12489
+   ],
+   "source_player": "Carolina_Marin_Supanida_Katethong_YONEX_Thailand_Open_2021_QuarterFinals:B",
+   "fps_annotation": 30.0,
+   "match_id": "Carolina_Marin_Supanida_Katethong_YONEX_Thailand_Open_2021_QuarterFinals",
+   "players_in_match": [
+    "carolina marin",
+    "katethong supanida"
+   ],
+   "provenance": {
+    "source_file": "badminton_dataset/raw/shuttleset_main/set/Carolina_Marin_Supanida_Katethong_YONEX_Thailand_Open_2021_QuarterFinals/set1.csv",
+    "source_row": "Carolina_Marin_Supanida_Katethong_YONEX_Thailand_Open_2021_QuarterFinals/set1#rally1-ball1.0",
+    "video_url": "https://www.youtube.com/watch?v=FZPrpoGdyHI",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "ShuttleSet human annotation + landing_height rule"
+   }
+  },
+  {
+   "event_id": "evt_ff7d5901ea54b5f555e4cb28",
+   "dataset": "ShuttleSet",
+   "target": "low_serve",
+   "video_id": "yt_IDSr0z5f52k",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_IDSr0z5f52k/source.mp4",
+   "source_label": "發短球",
+   "proposed_class": "low_serve",
+   "label_basis": "EVIDENCE_RULE (LOW_SERVE_BY_LANDING_HEIGHT, landing_height=2.0)",
+   "side": null,
+   "side_source": "ShuttleSet player_location [651.0, 364.0] through the contact-local court",
+   "player_location": [
+    651.0,
+    364.0
+   ],
+   "contact_annotation": 20881,
+   "interval": null,
+   "search": [
+    20866,
+    20896
+   ],
+   "source_player": "Evgeniya_Kosetskaya_Michelle_Li_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals:A",
+   "fps_annotation": 30.0,
+   "match_id": "Evgeniya_Kosetskaya_Michelle_Li_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals",
+   "players_in_match": [
+    "evgeniya kosetskaya",
+    "li michelle"
+   ],
+   "provenance": {
+    "source_file": "badminton_dataset/raw/shuttleset_main/set/Evgeniya_Kosetskaya_Michelle_Li_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals/set1.csv",
+    "source_row": "Evgeniya_Kosetskaya_Michelle_Li_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals/set1#rally13-ball1.0",
+    "video_url": "https://www.youtube.com/watch?v=IDSr0z5f52k",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "ShuttleSet human annotation + landing_height rule"
+   }
+  },
+  {
+   "event_id": "evt_35ec38a5d023a56fc281b67d",
+   "dataset": "ShuttleSet",
+   "target": "low_serve",
+   "video_id": "yt_D27aAZvuRTw",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_D27aAZvuRTw/source.mp4",
+   "source_label": "發短球",
+   "proposed_class": "low_serve",
+   "label_basis": "EVIDENCE_RULE (LOW_SERVE_BY_LANDING_HEIGHT, landing_height=2.0)",
+   "side": null,
+   "side_source": "ShuttleSet player_location [592.0, 369.0] through the contact-local court",
+   "player_location": [
+    592.0,
+    369.0
+   ],
+   "contact_annotation": 11962,
+   "interval": null,
+   "search": [
+    11947,
+    11977
+   ],
+   "source_player": "Hans-Kristian_Solberg_Vittinghus_Anders_Antonsen_TOYOTA_THAILAND_OPEN_2021_SemiFinals:A",
+   "fps_annotation": 30.0,
+   "match_id": "Hans-Kristian_Solberg_Vittinghus_Anders_Antonsen_TOYOTA_THAILAND_OPEN_2021_SemiFinals",
+   "players_in_match": [
+    "anders antonsen",
+    "hans-kristian solberg vittinghus"
+   ],
+   "provenance": {
+    "source_file": "badminton_dataset/raw/shuttleset_main/set/Hans-Kristian_Solberg_Vittinghus_Anders_Antonsen_TOYOTA_THAILAND_OPEN_2021_SemiFinals/set1.csv",
+    "source_row": "Hans-Kristian_Solberg_Vittinghus_Anders_Antonsen_TOYOTA_THAILAND_OPEN_2021_SemiFinals/set1#rally1-ball1.0",
+    "video_url": "https://www.youtube.com/watch?v=D27aAZvuRTw",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "ShuttleSet human annotation + landing_height rule"
+   }
+  },
+  {
+   "event_id": "evt_a3de2b43c67ee470e096b285",
+   "dataset": "ShuttleSet",
+   "target": "low_serve",
+   "video_id": "yt_SYyvDrUgClc",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_SYyvDrUgClc/source.mp4",
+   "source_label": "發短球",
+   "proposed_class": "low_serve",
+   "label_basis": "EVIDENCE_RULE (LOW_SERVE_BY_LANDING_HEIGHT, landing_height=2.0)",
+   "side": null,
+   "side_source": "ShuttleSet player_location [692.0, 517.0] through the contact-local court",
+   "player_location": [
+    692.0,
+    517.0
+   ],
+   "contact_annotation": 83796,
+   "interval": null,
+   "search": [
+    83781,
+    83811
+   ],
+   "source_player": "Kento_MOMOTA_CHOU_Tien_Chen_Denmark_Open_2018_Finals:A",
+   "fps_annotation": 25.0,
+   "match_id": "Kento_MOMOTA_CHOU_Tien_Chen_Denmark_Open_2018_Finals",
+   "players_in_match": [
+    "chen chou tien",
+    "kento momota"
+   ],
+   "provenance": {
+    "source_file": "badminton_dataset/raw/shuttleset_main/set/Kento_MOMOTA_CHOU_Tien_Chen_Denmark_Open_2018_Finals/set2.csv",
+    "source_row": "Kento_MOMOTA_CHOU_Tien_Chen_Denmark_Open_2018_Finals/set2#rally23-ball1.0",
+    "video_url": "https://www.youtube.com/watch?v=SYyvDrUgClc",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "ShuttleSet human annotation + landing_height rule"
+   }
+  },
+  {
+   "event_id": "evt_3cb9d10be091cf1ac7bca2fe",
+   "dataset": "ShuttleSet",
+   "target": "low_serve",
+   "video_id": "yt_O669aZhH0LI",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_O669aZhH0LI/source.mp4",
+   "source_label": "發短球",
+   "proposed_class": "low_serve",
+   "label_basis": "EVIDENCE_RULE (LOW_SERVE_BY_LANDING_HEIGHT, landing_height=2.0)",
+   "side": null,
+   "side_source": "ShuttleSet player_location [620.0, 541.0] through the contact-local court",
+   "player_location": [
+    620.0,
+    541.0
+   ],
+   "contact_annotation": 11881,
+   "interval": null,
+   "search": [
+    11866,
+    11896
+   ],
+   "source_player": "Kento_MOMOTA_CHOU_Tien_Chen_Fuzhou_Open_2019_Finals:A",
+   "fps_annotation": 25.0,
+   "match_id": "Kento_MOMOTA_CHOU_Tien_Chen_Fuzhou_Open_2019_Finals",
+   "players_in_match": [
+    "chen chou tien",
+    "kento momota"
+   ],
+   "provenance": {
+    "source_file": "badminton_dataset/raw/shuttleset_main/set/Kento_MOMOTA_CHOU_Tien_Chen_Fuzhou_Open_2019_Finals/set1.csv",
+    "source_row": "Kento_MOMOTA_CHOU_Tien_Chen_Fuzhou_Open_2019_Finals/set1#rally2-ball1.0",
+    "video_url": "https://www.youtube.com/watch?v=O669aZhH0LI",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "ShuttleSet human annotation + landing_height rule"
+   }
+  },
+  {
+   "event_id": "evt_819b3914ddc7707ff822ead3",
+   "dataset": "ShuttleSet",
+   "target": "low_serve",
+   "video_id": "yt_eugfCRwSBJo",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_eugfCRwSBJo/source.mp4",
+   "source_label": "發短球",
+   "proposed_class": "low_serve",
+   "label_basis": "EVIDENCE_RULE (LOW_SERVE_BY_LANDING_HEIGHT, landing_height=2.0)",
+   "side": null,
+   "side_source": "ShuttleSet player_location [614.0, 342.0] through the contact-local court",
+   "player_location": [
+    614.0,
+    342.0
+   ],
+   "contact_annotation": 15862,
+   "interval": null,
+   "search": [
+    15847,
+    15877
+   ],
+   "source_player": "Kento_MOMOTA_CHOU_Tien_Chen_KOREA_OPEN_2019_Final:A",
+   "fps_annotation": 25.0,
+   "match_id": "Kento_MOMOTA_CHOU_Tien_Chen_KOREA_OPEN_2019_Final",
+   "players_in_match": [
+    "chen chou tien",
+    "kento momota"
+   ],
+   "provenance": {
+    "source_file": "badminton_dataset/raw/shuttleset_main/set/Kento_MOMOTA_CHOU_Tien_Chen_KOREA_OPEN_2019_Final/set1.csv",
+    "source_row": "Kento_MOMOTA_CHOU_Tien_Chen_KOREA_OPEN_2019_Final/set1#rally6-ball1.0",
+    "video_url": "https://www.youtube.com/watch?v=eugfCRwSBJo",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "ShuttleSet human annotation + landing_height rule"
+   }
+  },
+  {
+   "event_id": "evt_8611c681bb6de5f7037f8be9",
+   "dataset": "ShuttleSet",
+   "target": "low_serve",
+   "video_id": "yt_8u_UHCnYSkk",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_8u_UHCnYSkk/source.mp4",
+   "source_label": "發短球",
+   "proposed_class": "low_serve",
+   "label_basis": "EVIDENCE_RULE (LOW_SERVE_BY_LANDING_HEIGHT, landing_height=2.0)",
+   "side": null,
+   "side_source": "ShuttleSet player_location [657.0, 373.0] through the contact-local court",
+   "player_location": [
+    657.0,
+    373.0
+   ],
+   "contact_annotation": 16931,
+   "interval": null,
+   "search": [
+    16916,
+    16946
+   ],
+   "source_player": "Mia_Blichfeldt_Busanan_Ongbamrungphan_YONEX_Thailand_Open_2021_QuarterFinals:A",
+   "fps_annotation": 30.0,
+   "match_id": "Mia_Blichfeldt_Busanan_Ongbamrungphan_YONEX_Thailand_Open_2021_QuarterFinals",
+   "players_in_match": [
+    "blichfeldt mia",
+    "busanan ongbamrungphan"
+   ],
+   "provenance": {
+    "source_file": "badminton_dataset/raw/shuttleset_main/set/Mia_Blichfeldt_Busanan_Ongbamrungphan_YONEX_Thailand_Open_2021_QuarterFinals/set1.csv",
+    "source_row": "Mia_Blichfeldt_Busanan_Ongbamrungphan_YONEX_Thailand_Open_2021_QuarterFinals/set1#rally6-ball1.0",
+    "video_url": "https://www.youtube.com/watch?v=8u_UHCnYSkk",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "ShuttleSet human annotation + landing_height rule"
+   }
+  },
+  {
+   "event_id": "evt_b5f3a39dac4638aecffc4513",
+   "dataset": "ShuttleSet",
+   "target": "low_serve",
+   "video_id": "yt_G9r400zkkz8",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_G9r400zkkz8/source.mp4",
+   "source_label": "發短球",
+   "proposed_class": "low_serve",
+   "label_basis": "EVIDENCE_RULE (LOW_SERVE_BY_LANDING_HEIGHT, landing_height=2.0)",
+   "side": null,
+   "side_source": "ShuttleSet player_location [658.0, 539.0] through the contact-local court",
+   "player_location": [
+    658.0,
+    539.0
+   ],
+   "contact_annotation": 7712,
+   "interval": null,
+   "search": [
+    7697,
+    7727
+   ],
+   "source_player": "NG_Ka_Long_Angus_Jonatan_CHRISTIE_Malaysia_Masters_2020_QuarterFinals:B",
+   "fps_annotation": 25.0,
+   "match_id": "NG_Ka_Long_Angus_Jonatan_CHRISTIE_Malaysia_Masters_2020_QuarterFinals",
+   "players_in_match": [
+    "angus ka long ng",
+    "christie jonatan"
+   ],
+   "provenance": {
+    "source_file": "badminton_dataset/raw/shuttleset_main/set/NG_Ka_Long_Angus_Jonatan_CHRISTIE_Malaysia_Masters_2020_QuarterFinals/set1.csv",
+    "source_row": "NG_Ka_Long_Angus_Jonatan_CHRISTIE_Malaysia_Masters_2020_QuarterFinals/set1#rally1-ball1.0",
+    "video_url": "https://www.youtube.com/watch?v=G9r400zkkz8",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "ShuttleSet human annotation + landing_height rule"
+   }
+  },
+  {
+   "event_id": "evt_f784436de604a3bff50f8e45",
+   "dataset": "ShuttleSet",
+   "target": "low_serve",
+   "video_id": "yt_yr2JQTdzNjY",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_yr2JQTdzNjY/source.mp4",
+   "source_label": "發短球",
+   "proposed_class": "low_serve",
+   "label_basis": "EVIDENCE_RULE (LOW_SERVE_BY_LANDING_HEIGHT, landing_height=2.0)",
+   "side": null,
+   "side_source": "ShuttleSet player_location [652.0, 527.0] through the contact-local court",
+   "player_location": [
+    652.0,
+    527.0
+   ],
+   "contact_annotation": 9731,
+   "interval": null,
+   "search": [
+    9716,
+    9746
+   ],
+   "source_player": "Ng_Ka_Long_Angus_Kidambi_Srikanth_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals:B",
+   "fps_annotation": 30.0,
+   "match_id": "Ng_Ka_Long_Angus_Kidambi_Srikanth_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals",
+   "players_in_match": [
+    "angus ka long ng",
+    "kidambi srikanth"
+   ],
+   "provenance": {
+    "source_file": "badminton_dataset/raw/shuttleset_main/set/Ng_Ka_Long_Angus_Kidambi_Srikanth_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals/set1.csv",
+    "source_row": "Ng_Ka_Long_Angus_Kidambi_Srikanth_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals/set1#rally1-ball1.0",
+    "video_url": "https://www.youtube.com/watch?v=yr2JQTdzNjY",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "ShuttleSet human annotation + landing_height rule"
+   }
+  },
+  {
+   "event_id": "evt_7e03cacfaf22195cfa2c385e",
+   "dataset": "ShuttleSet",
+   "target": "low_serve",
+   "video_id": "yt_rSK9Qx8LapE",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_rSK9Qx8LapE/source.mp4",
+   "source_label": "發短球",
+   "proposed_class": "low_serve",
+   "label_basis": "EVIDENCE_RULE (LOW_SERVE_BY_LANDING_HEIGHT, landing_height=2.0)",
+   "side": null,
+   "side_source": "ShuttleSet player_location [628.0, 364.0] through the contact-local court",
+   "player_location": [
+    628.0,
+    364.0
+   ],
+   "contact_annotation": 10827,
+   "interval": null,
+   "search": [
+    10812,
+    10842
+   ],
+   "source_player": "Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals:A",
+   "fps_annotation": 30.0,
+   "match_id": "Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals",
+   "players_in_match": [
+    "angus ka long ng",
+    "cheuk lee yiu"
+   ],
+   "provenance": {
+    "source_file": "badminton_dataset/raw/shuttleset_main/set/Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals/set1.csv",
+    "source_row": "Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals/set1#rally1-ball1.0",
+    "video_url": "https://www.youtube.com/watch?v=rSK9Qx8LapE",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "ShuttleSet human annotation + landing_height rule"
+   }
+  },
+  {
+   "event_id": "evt_e2a57621c947bfee09ec0887",
+   "dataset": "ShuttleSet",
+   "target": "low_serve",
+   "video_id": "yt_Mawo3l3Hb9E",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_Mawo3l3Hb9E/source.mp4",
+   "source_label": "發短球",
+   "proposed_class": "low_serve",
+   "label_basis": "EVIDENCE_RULE (LOW_SERVE_BY_LANDING_HEIGHT, landing_height=2.0)",
+   "side": null,
+   "side_source": "ShuttleSet player_location [631.0, 537.0] through the contact-local court",
+   "player_location": [
+    631.0,
+    537.0
+   ],
+   "contact_annotation": 42700,
+   "interval": null,
+   "search": [
+    42685,
+    42715
+   ],
+   "source_player": "Pusarla_V._Sindhu_Pornpawee_Chochuwong_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals:A",
+   "fps_annotation": 30.0,
+   "match_id": "Pusarla_V._Sindhu_Pornpawee_Chochuwong_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals",
+   "players_in_match": [
+    "chochuwong pornpawee",
+    "pusarla sindhu v."
+   ],
+   "provenance": {
+    "source_file": "badminton_dataset/raw/shuttleset_main/set/Pusarla_V._Sindhu_Pornpawee_Chochuwong_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals/set1.csv",
+    "source_row": "Pusarla_V._Sindhu_Pornpawee_Chochuwong_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals/set1#rally31-ball1.0",
+    "video_url": "https://www.youtube.com/watch?v=Mawo3l3Hb9E",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "ShuttleSet human annotation + landing_height rule"
+   }
+  },
+  {
+   "event_id": "evt_0873c9c43e15a0f8fdc49a28",
+   "dataset": "ShuttleSet",
+   "target": "low_serve",
+   "video_id": "yt_o51ingUOU20",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_o51ingUOU20/source.mp4",
+   "source_label": "發短球",
+   "proposed_class": "low_serve",
+   "label_basis": "EVIDENCE_RULE (LOW_SERVE_BY_LANDING_HEIGHT, landing_height=2.0)",
+   "side": null,
+   "side_source": "ShuttleSet player_location [629.0, 553.0] through the contact-local court",
+   "player_location": [
+    629.0,
+    553.0
+   ],
+   "contact_annotation": 46904,
+   "interval": null,
+   "search": [
+    46889,
+    46919
+   ],
+   "source_player": "Ratchanok_Intanon_Pusarla_V._Sindhu_TOYOTA_THAILAND_OPEN_2021_QuarterFinals:A",
+   "fps_annotation": 30.0,
+   "match_id": "Ratchanok_Intanon_Pusarla_V._Sindhu_TOYOTA_THAILAND_OPEN_2021_QuarterFinals",
+   "players_in_match": [
+    "intanon ratchanok",
+    "pusarla sindhu v."
+   ],
+   "provenance": {
+    "source_file": "badminton_dataset/raw/shuttleset_main/set/Ratchanok_Intanon_Pusarla_V._Sindhu_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set1.csv",
+    "source_row": "Ratchanok_Intanon_Pusarla_V._Sindhu_TOYOTA_THAILAND_OPEN_2021_QuarterFinals/set1#rally33-ball1.0",
+    "video_url": "https://www.youtube.com/watch?v=o51ingUOU20",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "ShuttleSet human annotation + landing_height rule"
+   }
+  },
+  {
+   "event_id": "evt_f344c14b2109377f014d5531",
+   "dataset": "ShuttleSet",
+   "target": "low_serve",
+   "video_id": "yt_4e3JJ4rvT3Q",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_4e3JJ4rvT3Q/source.mp4",
+   "source_label": "發短球",
+   "proposed_class": "low_serve",
+   "label_basis": "EVIDENCE_RULE (LOW_SERVE_BY_LANDING_HEIGHT, landing_height=2.0)",
+   "side": null,
+   "side_source": "ShuttleSet player_location [665.0, 543.0] through the contact-local court",
+   "player_location": [
+    665.0,
+    543.0
+   ],
+   "contact_annotation": 11974,
+   "interval": null,
+   "search": [
+    11959,
+    11989
+   ],
+   "source_player": "Viktor_AXELSEN_NG_Ka_Long_Angus_Malaysia_Masters_2020_SemiFinals:A",
+   "fps_annotation": 25.0,
+   "match_id": "Viktor_AXELSEN_NG_Ka_Long_Angus_Malaysia_Masters_2020_SemiFinals",
+   "players_in_match": [
+    "angus ka long ng",
+    "axelsen viktor"
+   ],
+   "provenance": {
+    "source_file": "badminton_dataset/raw/shuttleset_main/set/Viktor_AXELSEN_NG_Ka_Long_Angus_Malaysia_Masters_2020_SemiFinals/set1.csv",
+    "source_row": "Viktor_AXELSEN_NG_Ka_Long_Angus_Malaysia_Masters_2020_SemiFinals/set1#rally1-ball1.0",
+    "video_url": "https://www.youtube.com/watch?v=4e3JJ4rvT3Q",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "ShuttleSet human annotation + landing_height rule"
+   }
+  },
+  {
+   "event_id": "evt_e9463578be4429e7a1cc6d4d",
+   "dataset": "ShuttleSet",
+   "target": "low_serve",
+   "video_id": "yt_4rQUHv9oGpI",
+   "video_path": "data/raw/broadcast/ShuttleSet/yt_4rQUHv9oGpI/source.mp4",
+   "source_label": "發短球",
+   "proposed_class": "low_serve",
+   "label_basis": "EVIDENCE_RULE (LOW_SERVE_BY_LANDING_HEIGHT, landing_height=2.0)",
+   "side": null,
+   "side_source": "ShuttleSet player_location [668.0, 556.0] through the contact-local court",
+   "player_location": [
+    668.0,
+    556.0
+   ],
+   "contact_annotation": 12751,
+   "interval": null,
+   "search": [
+    12736,
+    12766
+   ],
+   "source_player": "Viktor_Axelsen_Hans-Kristian_Solberg_VIittinghus_TOYOTA_THAILAND_OPEN_2021_Finals:A",
+   "fps_annotation": 30.0,
+   "match_id": "Viktor_Axelsen_Hans-Kristian_Solberg_VIittinghus_TOYOTA_THAILAND_OPEN_2021_Finals",
+   "players_in_match": [
+    "axelsen viktor",
+    "hans-kristian solberg vittinghus"
+   ],
+   "provenance": {
+    "source_file": "badminton_dataset/raw/shuttleset_main/set/Viktor_Axelsen_Hans-Kristian_Solberg_VIittinghus_TOYOTA_THAILAND_OPEN_2021_Finals/set1.csv",
+    "source_row": "Viktor_Axelsen_Hans-Kristian_Solberg_VIittinghus_TOYOTA_THAILAND_OPEN_2021_Finals/set1#rally1-ball1.0",
+    "video_url": "https://www.youtube.com/watch?v=4rQUHv9oGpI",
+    "alignment": "FRAME_ALIGNMENT_PASS",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "ShuttleSet human annotation + landing_height rule"
+   }
+  },
+  {
+   "event_id": "evt_275bc680f2825a404c17cdb1",
+   "dataset": "BFMD",
+   "target": "low_serve_review",
+   "video_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "video_path": "dataset/BFMD_data/videos/KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F.mp4",
+   "source_label": "serve",
+   "proposed_class": "MANUAL_REVIEW",
+   "label_basis": "GENERIC",
+   "side": "top",
+   "side_source": "BFMD contact annotation notes",
+   "contact_annotation": 16201,
+   "interval": null,
+   "search": [
+    16186,
+    16216
+   ],
+   "source_player": "Chou Tien Chen",
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/unified/annotations/contacts/contact_annotations.jsonl",
+    "source_row": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F @ 16201",
+    "video_url": "see dataset/BFMD_data/Badminton_video_list.csv",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "BFMD contact annotation"
+   }
+  },
+  {
+   "event_id": "evt_303689b3bdc72a8290b0be59",
+   "dataset": "BFMD",
+   "target": "low_serve_review",
+   "video_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "video_path": "dataset/BFMD_data/videos/KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF.mp4",
+   "source_label": "serve",
+   "proposed_class": "MANUAL_REVIEW",
+   "label_basis": "GENERIC",
+   "side": "bottom",
+   "side_source": "BFMD contact annotation notes",
+   "contact_annotation": 11091,
+   "interval": null,
+   "search": [
+    11076,
+    11106
+   ],
+   "source_player": "Kunlavut Vitidsarn",
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/unified/annotations/contacts/contact_annotations.jsonl",
+    "source_row": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF @ 11091",
+    "video_url": "see dataset/BFMD_data/Badminton_video_list.csv",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "BFMD contact annotation"
+   }
+  },
+  {
+   "event_id": "evt_69fdb36dafc5722e1c9f87dd",
+   "dataset": "BFMD",
+   "target": "low_serve_review",
+   "video_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "video_path": "dataset/BFMD_data/videos/KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF.mp4",
+   "source_label": "serve",
+   "proposed_class": "MANUAL_REVIEW",
+   "label_basis": "GENERIC",
+   "side": "top",
+   "side_source": "BFMD contact annotation notes",
+   "contact_annotation": 10467,
+   "interval": null,
+   "search": [
+    10452,
+    10482
+   ],
+   "source_player": "Anders Antonsen",
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/unified/annotations/contacts/contact_annotations.jsonl",
+    "source_row": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF @ 10467",
+    "video_url": "see dataset/BFMD_data/Badminton_video_list.csv",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "BFMD contact annotation"
+   }
+  },
+  {
+   "event_id": "evt_c0f83df6cbabe3e42efb35bc",
+   "dataset": "BFMD",
+   "target": "low_serve_review",
+   "video_id": "PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF",
+   "video_path": "dataset/BFMD_data/videos/PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF.mp4",
+   "source_label": "serve",
+   "proposed_class": "MANUAL_REVIEW",
+   "label_basis": "GENERIC",
+   "side": "top",
+   "side_source": "BFMD contact annotation notes",
+   "contact_annotation": 10324,
+   "interval": null,
+   "search": [
+    10309,
+    10339
+   ],
+   "source_player": "Kodai Naraok",
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/unified/annotations/contacts/contact_annotations.jsonl",
+    "source_row": "PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF @ 10324",
+    "video_url": "see dataset/BFMD_data/Badminton_video_list.csv",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "BFMD contact annotation"
+   }
+  },
+  {
+   "event_id": "evt_c6723c136933085c1e276a0c",
+   "dataset": "BFMD",
+   "target": "low_serve_review",
+   "video_id": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "video_path": "dataset/BFMD_data/videos/PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F.mp4",
+   "source_label": "serve",
+   "proposed_class": "MANUAL_REVIEW",
+   "label_basis": "GENERIC",
+   "side": "top",
+   "side_source": "BFMD contact annotation notes",
+   "contact_annotation": 10626,
+   "interval": null,
+   "search": [
+    10611,
+    10641
+   ],
+   "source_player": "Shi Yu Qi",
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/unified/annotations/contacts/contact_annotations.jsonl",
+    "source_row": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F @ 10626",
+    "video_url": "see dataset/BFMD_data/Badminton_video_list.csv",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "BFMD contact annotation"
+   }
+  },
+  {
+   "event_id": "evt_0bb70c807a5ebaccc4e73ae2",
+   "dataset": "BFMD",
+   "target": "low_serve_review",
+   "video_id": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF",
+   "video_path": "dataset/BFMD_data/videos/PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF.mp4",
+   "source_label": "serve",
+   "proposed_class": "MANUAL_REVIEW",
+   "label_basis": "GENERIC",
+   "side": "top",
+   "side_source": "BFMD contact annotation notes",
+   "contact_annotation": 9269,
+   "interval": null,
+   "search": [
+    9254,
+    9284
+   ],
+   "source_player": "Shi Yu Qi",
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/unified/annotations/contacts/contact_annotations.jsonl",
+    "source_row": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF @ 9269",
+    "video_url": "see dataset/BFMD_data/Badminton_video_list.csv",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "BFMD contact annotation"
+   }
+  },
+  {
+   "event_id": "evt_59420d2f15c08d32bd25ae36",
+   "dataset": "BFMD",
+   "target": "low_serve_review",
+   "video_id": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+   "video_path": "dataset/BFMD_data/videos/VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF.mp4",
+   "source_label": "serve",
+   "proposed_class": "MANUAL_REVIEW",
+   "label_basis": "GENERIC",
+   "side": "top",
+   "side_source": "BFMD contact annotation notes",
+   "contact_annotation": 11955,
+   "interval": null,
+   "search": [
+    11940,
+    11970
+   ],
+   "source_player": "Shi Yu Qi",
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/unified/annotations/contacts/contact_annotations.jsonl",
+    "source_row": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF @ 11955",
+    "video_url": "see dataset/BFMD_data/Badminton_video_list.csv",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "BFMD contact annotation"
+   }
+  },
+  {
+   "event_id": "evt_0edd47ee428f2f4462c0b42f",
+   "dataset": "BFMD",
+   "target": "low_serve_review",
+   "video_id": "VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F",
+   "video_path": "dataset/BFMD_data/videos/VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F.mp4",
+   "source_label": "serve",
+   "proposed_class": "MANUAL_REVIEW",
+   "label_basis": "GENERIC",
+   "side": "bottom",
+   "side_source": "BFMD contact annotation notes",
+   "contact_annotation": 14381,
+   "interval": null,
+   "search": [
+    14366,
+    14396
+   ],
+   "source_player": "Shi Yu Qi",
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/unified/annotations/contacts/contact_annotations.jsonl",
+    "source_row": "VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F @ 14381",
+    "video_url": "see dataset/BFMD_data/Badminton_video_list.csv",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "BFMD contact annotation"
+   }
+  },
+  {
+   "event_id": "evt_fdbf457a640f4e9ad4479f42",
+   "dataset": "BFMD",
+   "target": "low_serve_review",
+   "video_id": "VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF",
+   "video_path": "dataset/BFMD_data/videos/VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF.mp4",
+   "source_label": "serve",
+   "proposed_class": "MANUAL_REVIEW",
+   "label_basis": "GENERIC",
+   "side": "top",
+   "side_source": "BFMD contact annotation notes",
+   "contact_annotation": 18061,
+   "interval": null,
+   "search": [
+    18046,
+    18076
+   ],
+   "source_player": "Wang Zheng Xing",
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/unified/annotations/contacts/contact_annotations.jsonl",
+    "source_row": "VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF @ 18061",
+    "video_url": "see dataset/BFMD_data/Badminton_video_list.csv",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "BFMD contact annotation"
+   }
+  },
+  {
+   "event_id": "evt_626fde33fd45068dbfa8eec9",
+   "dataset": "BFMD",
+   "target": "low_serve_review",
+   "video_id": "YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF",
+   "video_path": "dataset/BFMD_data/videos/YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF.mp4",
+   "source_label": "serve",
+   "proposed_class": "MANUAL_REVIEW",
+   "label_basis": "GENERIC",
+   "side": "top",
+   "side_source": "BFMD contact annotation notes",
+   "contact_annotation": 11203,
+   "interval": null,
+   "search": [
+    11188,
+    11218
+   ],
+   "source_player": "Alex Lanier",
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/unified/annotations/contacts/contact_annotations.jsonl",
+    "source_row": "YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF @ 11203",
+    "video_url": "see dataset/BFMD_data/Badminton_video_list.csv",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "BFMD contact annotation"
+   }
+  },
+  {
+   "event_id": "evt_354d2141d70f9df2e40d7df3",
+   "dataset": "BFMD",
+   "target": "flick_control",
+   "video_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "video_path": "dataset/BFMD_data/videos/KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F.mp4",
+   "source_label": "flick_serve",
+   "proposed_class": "flick_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "bottom",
+   "side_source": "BFMD contact annotation notes",
+   "contact_annotation": 19169,
+   "interval": null,
+   "search": [
+    19154,
+    19184
+   ],
+   "source_player": "Anders Antonsen",
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/unified/annotations/contacts/contact_annotations.jsonl",
+    "source_row": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F @ 19169",
+    "video_url": "see dataset/BFMD_data/Badminton_video_list.csv",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "BFMD contact annotation"
+   }
+  },
+  {
+   "event_id": "evt_c50db01268dbd1100c92a5a8",
+   "dataset": "BFMD",
+   "target": "flick_control",
+   "video_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "video_path": "dataset/BFMD_data/videos/KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F.mp4",
+   "source_label": "flick_serve",
+   "proposed_class": "flick_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "BFMD contact annotation notes",
+   "contact_annotation": 24967,
+   "interval": null,
+   "search": [
+    24952,
+    24982
+   ],
+   "source_player": "Chou Tien Chen",
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/unified/annotations/contacts/contact_annotations.jsonl",
+    "source_row": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F @ 24967",
+    "video_url": "see dataset/BFMD_data/Badminton_video_list.csv",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "BFMD contact annotation"
+   }
+  },
+  {
+   "event_id": "evt_38f123da2b81fdf5b815f44e",
+   "dataset": "BFMD",
+   "target": "flick_control",
+   "video_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "video_path": "dataset/BFMD_data/videos/KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF.mp4",
+   "source_label": "flick_serve",
+   "proposed_class": "flick_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "bottom",
+   "side_source": "BFMD contact annotation notes",
+   "contact_annotation": 24069,
+   "interval": null,
+   "search": [
+    24054,
+    24084
+   ],
+   "source_player": "Kunlavut Vitidsarn",
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/unified/annotations/contacts/contact_annotations.jsonl",
+    "source_row": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF @ 24069",
+    "video_url": "see dataset/BFMD_data/Badminton_video_list.csv",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "BFMD contact annotation"
+   }
+  },
+  {
+   "event_id": "evt_bae577822fb15fdd0e38c9ae",
+   "dataset": "BFMD",
+   "target": "flick_control",
+   "video_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "video_path": "dataset/BFMD_data/videos/KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF.mp4",
+   "source_label": "flick_serve",
+   "proposed_class": "flick_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "bottom",
+   "side_source": "BFMD contact annotation notes",
+   "contact_annotation": 40844,
+   "interval": null,
+   "search": [
+    40829,
+    40859
+   ],
+   "source_player": "Kunlavut Vitidsarn",
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/unified/annotations/contacts/contact_annotations.jsonl",
+    "source_row": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF @ 40844",
+    "video_url": "see dataset/BFMD_data/Badminton_video_list.csv",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "BFMD contact annotation"
+   }
+  },
+  {
+   "event_id": "evt_385e7d1392535ea5ccf6d516",
+   "dataset": "BFMD",
+   "target": "flick_control",
+   "video_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "video_path": "dataset/BFMD_data/videos/KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF.mp4",
+   "source_label": "flick_serve",
+   "proposed_class": "flick_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "BFMD contact annotation notes",
+   "contact_annotation": 11062,
+   "interval": null,
+   "search": [
+    11047,
+    11077
+   ],
+   "source_player": "Anders Antonsen",
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/unified/annotations/contacts/contact_annotations.jsonl",
+    "source_row": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF @ 11062",
+    "video_url": "see dataset/BFMD_data/Badminton_video_list.csv",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "BFMD contact annotation"
+   }
+  },
+  {
+   "event_id": "evt_ebfc9e67f9f2d51fc29b3d6a",
+   "dataset": "BFMD",
+   "target": "flick_control",
+   "video_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "video_path": "dataset/BFMD_data/videos/KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF.mp4",
+   "source_label": "flick_serve",
+   "proposed_class": "flick_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "BFMD contact annotation notes",
+   "contact_annotation": 19162,
+   "interval": null,
+   "search": [
+    19147,
+    19177
+   ],
+   "source_player": "Anders Antonsen",
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/unified/annotations/contacts/contact_annotations.jsonl",
+    "source_row": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF @ 19162",
+    "video_url": "see dataset/BFMD_data/Badminton_video_list.csv",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "BFMD contact annotation"
+   }
+  },
+  {
+   "event_id": "evt_dc64d66700b7345a31bee27a",
+   "dataset": "BFMD",
+   "target": "flick_control",
+   "video_id": "PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF",
+   "video_path": "dataset/BFMD_data/videos/PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF.mp4",
+   "source_label": "flick_serve",
+   "proposed_class": "flick_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "bottom",
+   "side_source": "BFMD contact annotation notes",
+   "contact_annotation": 10931,
+   "interval": null,
+   "search": [
+    10916,
+    10946
+   ],
+   "source_player": "Anders Antonsen",
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/unified/annotations/contacts/contact_annotations.jsonl",
+    "source_row": "PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF @ 10931",
+    "video_url": "see dataset/BFMD_data/Badminton_video_list.csv",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "BFMD contact annotation"
+   }
+  },
+  {
+   "event_id": "evt_160e2e8156f6e3efa805c697",
+   "dataset": "BFMD",
+   "target": "flick_control",
+   "video_id": "PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF",
+   "video_path": "dataset/BFMD_data/videos/PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF.mp4",
+   "source_label": "flick_serve",
+   "proposed_class": "flick_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "bottom",
+   "side_source": "BFMD contact annotation notes",
+   "contact_annotation": 14916,
+   "interval": null,
+   "search": [
+    14901,
+    14931
+   ],
+   "source_player": "Anders Antonsen",
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/unified/annotations/contacts/contact_annotations.jsonl",
+    "source_row": "PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF @ 14916",
+    "video_url": "see dataset/BFMD_data/Badminton_video_list.csv",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "BFMD contact annotation"
+   }
+  },
+  {
+   "event_id": "evt_aacd260d6a23db99c500f9f1",
+   "dataset": "BFMD",
+   "target": "flick_control",
+   "video_id": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "video_path": "dataset/BFMD_data/videos/PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F.mp4",
+   "source_label": "flick_serve",
+   "proposed_class": "flick_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "bottom",
+   "side_source": "BFMD contact annotation notes",
+   "contact_annotation": 16563,
+   "interval": null,
+   "search": [
+    16548,
+    16578
+   ],
+   "source_player": "Anders Antonsen",
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/unified/annotations/contacts/contact_annotations.jsonl",
+    "source_row": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F @ 16563",
+    "video_url": "see dataset/BFMD_data/Badminton_video_list.csv",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "BFMD contact annotation"
+   }
+  },
+  {
+   "event_id": "evt_0502e8785846e72b3dbd95ef",
+   "dataset": "BFMD",
+   "target": "flick_control",
+   "video_id": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF",
+   "video_path": "dataset/BFMD_data/videos/PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF.mp4",
+   "source_label": "flick_serve",
+   "proposed_class": "flick_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "bottom",
+   "side_source": "BFMD contact annotation notes",
+   "contact_annotation": 27137,
+   "interval": null,
+   "search": [
+    27122,
+    27152
+   ],
+   "source_player": "Li Shi Feng",
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/unified/annotations/contacts/contact_annotations.jsonl",
+    "source_row": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF @ 27137",
+    "video_url": "see dataset/BFMD_data/Badminton_video_list.csv",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "BFMD contact annotation"
+   }
+  },
+  {
+   "event_id": "evt_7f6bba0d162b4bea2550262c",
+   "dataset": "BFMD",
+   "target": "flick_control",
+   "video_id": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+   "video_path": "dataset/BFMD_data/videos/VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF.mp4",
+   "source_label": "flick_serve",
+   "proposed_class": "flick_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "BFMD contact annotation notes",
+   "contact_annotation": 24978,
+   "interval": null,
+   "search": [
+    24963,
+    24993
+   ],
+   "source_player": "Shi Yu Qi",
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/unified/annotations/contacts/contact_annotations.jsonl",
+    "source_row": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF @ 24978",
+    "video_url": "see dataset/BFMD_data/Badminton_video_list.csv",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "BFMD contact annotation"
+   }
+  },
+  {
+   "event_id": "evt_a71862fdf04eccb209c3fd5a",
+   "dataset": "BFMD",
+   "target": "flick_control",
+   "video_id": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+   "video_path": "dataset/BFMD_data/videos/VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF.mp4",
+   "source_label": "flick_serve",
+   "proposed_class": "flick_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "BFMD contact annotation notes",
+   "contact_annotation": 59490,
+   "interval": null,
+   "search": [
+    59475,
+    59505
+   ],
+   "source_player": "Chou Tien Chen",
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/unified/annotations/contacts/contact_annotations.jsonl",
+    "source_row": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF @ 59490",
+    "video_url": "see dataset/BFMD_data/Badminton_video_list.csv",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "BFMD contact annotation"
+   }
+  },
+  {
+   "event_id": "evt_b2d100bb18d1da5e61e2909e",
+   "dataset": "BFMD",
+   "target": "flick_control",
+   "video_id": "VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F",
+   "video_path": "dataset/BFMD_data/videos/VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F.mp4",
+   "source_label": "flick_serve",
+   "proposed_class": "flick_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "BFMD contact annotation notes",
+   "contact_annotation": 100900,
+   "interval": null,
+   "search": [
+    100885,
+    100915
+   ],
+   "source_player": "Wang Zheng Xing",
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/unified/annotations/contacts/contact_annotations.jsonl",
+    "source_row": "VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F @ 100900",
+    "video_url": "see dataset/BFMD_data/Badminton_video_list.csv",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "BFMD contact annotation"
+   }
+  },
+  {
+   "event_id": "evt_f0a67d1746d5f3a352f3527d",
+   "dataset": "BFMD",
+   "target": "flick_control",
+   "video_id": "VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F",
+   "video_path": "dataset/BFMD_data/videos/VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F.mp4",
+   "source_label": "flick_serve",
+   "proposed_class": "flick_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "bottom",
+   "side_source": "BFMD contact annotation notes",
+   "contact_annotation": 113412,
+   "interval": null,
+   "search": [
+    113397,
+    113427
+   ],
+   "source_player": "Wang Zheng Xing",
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/unified/annotations/contacts/contact_annotations.jsonl",
+    "source_row": "VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F @ 113412",
+    "video_url": "see dataset/BFMD_data/Badminton_video_list.csv",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "BFMD contact annotation"
+   }
+  },
+  {
+   "event_id": "evt_22a0966f60f9eff6f92c9300",
+   "dataset": "BFMD",
+   "target": "flick_control",
+   "video_id": "VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF",
+   "video_path": "dataset/BFMD_data/videos/VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF.mp4",
+   "source_label": "flick_serve",
+   "proposed_class": "flick_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "BFMD contact annotation notes",
+   "contact_annotation": 30107,
+   "interval": null,
+   "search": [
+    30092,
+    30122
+   ],
+   "source_player": "Wang Zheng Xing",
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/unified/annotations/contacts/contact_annotations.jsonl",
+    "source_row": "VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF @ 30107",
+    "video_url": "see dataset/BFMD_data/Badminton_video_list.csv",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "BFMD contact annotation"
+   }
+  },
+  {
+   "event_id": "evt_a27f1283e4b471cb1d23a94c",
+   "dataset": "BFMD",
+   "target": "flick_control",
+   "video_id": "VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF",
+   "video_path": "dataset/BFMD_data/videos/VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF.mp4",
+   "source_label": "flick_serve",
+   "proposed_class": "flick_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "bottom",
+   "side_source": "BFMD contact annotation notes",
+   "contact_annotation": 43242,
+   "interval": null,
+   "search": [
+    43227,
+    43257
+   ],
+   "source_player": "Anders Antonsen",
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/unified/annotations/contacts/contact_annotations.jsonl",
+    "source_row": "VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF @ 43242",
+    "video_url": "see dataset/BFMD_data/Badminton_video_list.csv",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "BFMD contact annotation"
+   }
+  },
+  {
+   "event_id": "evt_39369a7bebfdd21fe681e203",
+   "dataset": "BFMD",
+   "target": "flick_control",
+   "video_id": "YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF",
+   "video_path": "dataset/BFMD_data/videos/YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF.mp4",
+   "source_label": "flick_serve",
+   "proposed_class": "flick_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "bottom",
+   "side_source": "BFMD contact annotation notes",
+   "contact_annotation": 14681,
+   "interval": null,
+   "search": [
+    14666,
+    14696
+   ],
+   "source_player": "Lee Chia Hao",
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/unified/annotations/contacts/contact_annotations.jsonl",
+    "source_row": "YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF @ 14681",
+    "video_url": "see dataset/BFMD_data/Badminton_video_list.csv",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "BFMD contact annotation"
+   }
+  },
+  {
+   "event_id": "evt_bc112b9757aca6a0be6bfefe",
+   "dataset": "BFMD",
+   "target": "flick_control",
+   "video_id": "YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF",
+   "video_path": "dataset/BFMD_data/videos/YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF.mp4",
+   "source_label": "flick_serve",
+   "proposed_class": "flick_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "BFMD contact annotation notes",
+   "contact_annotation": 15680,
+   "interval": null,
+   "search": [
+    15665,
+    15695
+   ],
+   "source_player": "Alex Lanier",
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/unified/annotations/contacts/contact_annotations.jsonl",
+    "source_row": "YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF @ 15680",
+    "video_url": "see dataset/BFMD_data/Badminton_video_list.csv",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "BFMD contact annotation"
+   }
+  },
+  {
+   "event_id": "evt_66931aef7393727b9abc3900",
+   "dataset": "BFMD",
+   "target": "flick_control",
+   "video_id": "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F",
+   "video_path": "dataset/BFMD_data/videos/YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F.mp4",
+   "source_label": "flick_serve",
+   "proposed_class": "flick_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "bottom",
+   "side_source": "BFMD contact annotation notes",
+   "contact_annotation": 33162,
+   "interval": null,
+   "search": [
+    33147,
+    33177
+   ],
+   "source_player": "Shi Yu Qi",
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/unified/annotations/contacts/contact_annotations.jsonl",
+    "source_row": "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F @ 33162",
+    "video_url": "see dataset/BFMD_data/Badminton_video_list.csv",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "BFMD contact annotation"
+   }
+  },
+  {
+   "event_id": "evt_87d7f8b4d55ca049666e6234",
+   "dataset": "BFMD",
+   "target": "flick_control",
+   "video_id": "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F",
+   "video_path": "dataset/BFMD_data/videos/YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F.mp4",
+   "source_label": "flick_serve",
+   "proposed_class": "flick_serve",
+   "label_basis": "EXPLICIT_NAME",
+   "side": "top",
+   "side_source": "BFMD contact annotation notes",
+   "contact_annotation": 36828,
+   "interval": null,
+   "search": [
+    36813,
+    36843
+   ],
+   "source_player": "Lee Chia Hao",
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "badminton_dataset/unified/annotations/contacts/contact_annotations.jsonl",
+    "source_row": "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F @ 36828",
+    "video_url": "see dataset/BFMD_data/Badminton_video_list.csv",
+    "rights_status": "LICENSE_BLOCKED",
+    "label_origin": "BFMD contact annotation"
+   }
+  },
+  {
+   "event_id": "vb_2022-08-30_18-00-09_dataset_set1_009_001424_001452_A_00",
+   "dataset": "VideoBadminton",
+   "target": "low_serve",
+   "video_id": "2022-08-30_18-00-09_dataset_set1_009_001424_001452_A_00",
+   "video_path": "badminton_dataset/raw/videobadminton/extract/VideoBadminton_Dataset/00_Short Serve/2022-08-30_18-00-09_dataset_set1_009_001424_001452_A_00.mp4",
+   "source_label": "Short Serve",
+   "proposed_class": "low_serve",
+   "label_basis": "DOCUMENTED_DEFINITION",
+   "side": null,
+   "side_source": "not needed - rejected on pre-contact evidence before association",
+   "contact_annotation": null,
+   "interval": [
+    0,
+    null
+   ],
+   "search": null,
+   "clip_starts_at_contact": true,
+   "source_player": null,
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "VideoBadminton_Dataset.zip / 00_Short Serve/2022-08-30_18-00-09_dataset_set1_009_001424_001452_A_00.mp4",
+    "video_url": "https://drive.google.com/file/d/1KW5Q8Hd8-J75FdnehMjHw1WvdXDv1UxB/view",
+    "rights_status": "LICENSE_UNKNOWN",
+    "label_origin": "VideoBadminton class folder"
+   }
+  },
+  {
+   "event_id": "vb_2022-08-30_18-00-09_dataset_set1_016_001916_001941_A_00",
+   "dataset": "VideoBadminton",
+   "target": "low_serve",
+   "video_id": "2022-08-30_18-00-09_dataset_set1_016_001916_001941_A_00",
+   "video_path": "badminton_dataset/raw/videobadminton/extract/VideoBadminton_Dataset/00_Short Serve/2022-08-30_18-00-09_dataset_set1_016_001916_001941_A_00.mp4",
+   "source_label": "Short Serve",
+   "proposed_class": "low_serve",
+   "label_basis": "DOCUMENTED_DEFINITION",
+   "side": null,
+   "side_source": "not needed - rejected on pre-contact evidence before association",
+   "contact_annotation": null,
+   "interval": [
+    0,
+    null
+   ],
+   "search": null,
+   "clip_starts_at_contact": true,
+   "source_player": null,
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "VideoBadminton_Dataset.zip / 00_Short Serve/2022-08-30_18-00-09_dataset_set1_016_001916_001941_A_00.mp4",
+    "video_url": "https://drive.google.com/file/d/1KW5Q8Hd8-J75FdnehMjHw1WvdXDv1UxB/view",
+    "rights_status": "LICENSE_UNKNOWN",
+    "label_origin": "VideoBadminton class folder"
+   }
+  },
+  {
+   "event_id": "vb_2022-08-30_18-00-09_dataset_set1_023_002458_002481_A_00",
+   "dataset": "VideoBadminton",
+   "target": "low_serve",
+   "video_id": "2022-08-30_18-00-09_dataset_set1_023_002458_002481_A_00",
+   "video_path": "badminton_dataset/raw/videobadminton/extract/VideoBadminton_Dataset/00_Short Serve/2022-08-30_18-00-09_dataset_set1_023_002458_002481_A_00.mp4",
+   "source_label": "Short Serve",
+   "proposed_class": "low_serve",
+   "label_basis": "DOCUMENTED_DEFINITION",
+   "side": null,
+   "side_source": "not needed - rejected on pre-contact evidence before association",
+   "contact_annotation": null,
+   "interval": [
+    0,
+    null
+   ],
+   "search": null,
+   "clip_starts_at_contact": true,
+   "source_player": null,
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "VideoBadminton_Dataset.zip / 00_Short Serve/2022-08-30_18-00-09_dataset_set1_023_002458_002481_A_00.mp4",
+    "video_url": "https://drive.google.com/file/d/1KW5Q8Hd8-J75FdnehMjHw1WvdXDv1UxB/view",
+    "rights_status": "LICENSE_UNKNOWN",
+    "label_origin": "VideoBadminton class folder"
+   }
+  },
+  {
+   "event_id": "vb_2022-08-30_18-00-09_dataset_set1_051_004045_004071_A_00",
+   "dataset": "VideoBadminton",
+   "target": "low_serve",
+   "video_id": "2022-08-30_18-00-09_dataset_set1_051_004045_004071_A_00",
+   "video_path": "badminton_dataset/raw/videobadminton/extract/VideoBadminton_Dataset/00_Short Serve/2022-08-30_18-00-09_dataset_set1_051_004045_004071_A_00.mp4",
+   "source_label": "Short Serve",
+   "proposed_class": "low_serve",
+   "label_basis": "DOCUMENTED_DEFINITION",
+   "side": null,
+   "side_source": "not needed - rejected on pre-contact evidence before association",
+   "contact_annotation": null,
+   "interval": [
+    0,
+    null
+   ],
+   "search": null,
+   "clip_starts_at_contact": true,
+   "source_player": null,
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "VideoBadminton_Dataset.zip / 00_Short Serve/2022-08-30_18-00-09_dataset_set1_051_004045_004071_A_00.mp4",
+    "video_url": "https://drive.google.com/file/d/1KW5Q8Hd8-J75FdnehMjHw1WvdXDv1UxB/view",
+    "rights_status": "LICENSE_UNKNOWN",
+    "label_origin": "VideoBadminton class folder"
+   }
+  },
+  {
+   "event_id": "vb_2022-08-30_18-00-09_dataset_set1_053_004370_004394_A_00",
+   "dataset": "VideoBadminton",
+   "target": "low_serve",
+   "video_id": "2022-08-30_18-00-09_dataset_set1_053_004370_004394_A_00",
+   "video_path": "badminton_dataset/raw/videobadminton/extract/VideoBadminton_Dataset/00_Short Serve/2022-08-30_18-00-09_dataset_set1_053_004370_004394_A_00.mp4",
+   "source_label": "Short Serve",
+   "proposed_class": "low_serve",
+   "label_basis": "DOCUMENTED_DEFINITION",
+   "side": null,
+   "side_source": "not needed - rejected on pre-contact evidence before association",
+   "contact_annotation": null,
+   "interval": [
+    0,
+    null
+   ],
+   "search": null,
+   "clip_starts_at_contact": true,
+   "source_player": null,
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "VideoBadminton_Dataset.zip / 00_Short Serve/2022-08-30_18-00-09_dataset_set1_053_004370_004394_A_00.mp4",
+    "video_url": "https://drive.google.com/file/d/1KW5Q8Hd8-J75FdnehMjHw1WvdXDv1UxB/view",
+    "rights_status": "LICENSE_UNKNOWN",
+    "label_origin": "VideoBadminton class folder"
+   }
+  },
+  {
+   "event_id": "vb_2022-08-30_18-00-09_dataset_set1_060_004920_004943_A_00",
+   "dataset": "VideoBadminton",
+   "target": "low_serve",
+   "video_id": "2022-08-30_18-00-09_dataset_set1_060_004920_004943_A_00",
+   "video_path": "badminton_dataset/raw/videobadminton/extract/VideoBadminton_Dataset/00_Short Serve/2022-08-30_18-00-09_dataset_set1_060_004920_004943_A_00.mp4",
+   "source_label": "Short Serve",
+   "proposed_class": "low_serve",
+   "label_basis": "DOCUMENTED_DEFINITION",
+   "side": null,
+   "side_source": "not needed - rejected on pre-contact evidence before association",
+   "contact_annotation": null,
+   "interval": [
+    0,
+    null
+   ],
+   "search": null,
+   "clip_starts_at_contact": true,
+   "source_player": null,
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "VideoBadminton_Dataset.zip / 00_Short Serve/2022-08-30_18-00-09_dataset_set1_060_004920_004943_A_00.mp4",
+    "video_url": "https://drive.google.com/file/d/1KW5Q8Hd8-J75FdnehMjHw1WvdXDv1UxB/view",
+    "rights_status": "LICENSE_UNKNOWN",
+    "label_origin": "VideoBadminton class folder"
+   }
+  },
+  {
+   "event_id": "vb_2022-08-30_18-00-09_dataset_set1_068_005601_005628_A_00",
+   "dataset": "VideoBadminton",
+   "target": "low_serve",
+   "video_id": "2022-08-30_18-00-09_dataset_set1_068_005601_005628_A_00",
+   "video_path": "badminton_dataset/raw/videobadminton/extract/VideoBadminton_Dataset/00_Short Serve/2022-08-30_18-00-09_dataset_set1_068_005601_005628_A_00.mp4",
+   "source_label": "Short Serve",
+   "proposed_class": "low_serve",
+   "label_basis": "DOCUMENTED_DEFINITION",
+   "side": null,
+   "side_source": "not needed - rejected on pre-contact evidence before association",
+   "contact_annotation": null,
+   "interval": [
+    0,
+    null
+   ],
+   "search": null,
+   "clip_starts_at_contact": true,
+   "source_player": null,
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "VideoBadminton_Dataset.zip / 00_Short Serve/2022-08-30_18-00-09_dataset_set1_068_005601_005628_A_00.mp4",
+    "video_url": "https://drive.google.com/file/d/1KW5Q8Hd8-J75FdnehMjHw1WvdXDv1UxB/view",
+    "rights_status": "LICENSE_UNKNOWN",
+    "label_origin": "VideoBadminton class folder"
+   }
+  },
+  {
+   "event_id": "vb_2022-08-30_18-00-09_dataset_set1_082_006502_006528_A_00",
+   "dataset": "VideoBadminton",
+   "target": "low_serve",
+   "video_id": "2022-08-30_18-00-09_dataset_set1_082_006502_006528_A_00",
+   "video_path": "badminton_dataset/raw/videobadminton/extract/VideoBadminton_Dataset/00_Short Serve/2022-08-30_18-00-09_dataset_set1_082_006502_006528_A_00.mp4",
+   "source_label": "Short Serve",
+   "proposed_class": "low_serve",
+   "label_basis": "DOCUMENTED_DEFINITION",
+   "side": null,
+   "side_source": "not needed - rejected on pre-contact evidence before association",
+   "contact_annotation": null,
+   "interval": [
+    0,
+    null
+   ],
+   "search": null,
+   "clip_starts_at_contact": true,
+   "source_player": null,
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "VideoBadminton_Dataset.zip / 00_Short Serve/2022-08-30_18-00-09_dataset_set1_082_006502_006528_A_00.mp4",
+    "video_url": "https://drive.google.com/file/d/1KW5Q8Hd8-J75FdnehMjHw1WvdXDv1UxB/view",
+    "rights_status": "LICENSE_UNKNOWN",
+    "label_origin": "VideoBadminton class folder"
+   }
+  },
+  {
+   "event_id": "vb_2022-08-30_18-00-09_dataset_set1_088_006954_006978_A_00",
+   "dataset": "VideoBadminton",
+   "target": "low_serve",
+   "video_id": "2022-08-30_18-00-09_dataset_set1_088_006954_006978_A_00",
+   "video_path": "badminton_dataset/raw/videobadminton/extract/VideoBadminton_Dataset/00_Short Serve/2022-08-30_18-00-09_dataset_set1_088_006954_006978_A_00.mp4",
+   "source_label": "Short Serve",
+   "proposed_class": "low_serve",
+   "label_basis": "DOCUMENTED_DEFINITION",
+   "side": null,
+   "side_source": "not needed - rejected on pre-contact evidence before association",
+   "contact_annotation": null,
+   "interval": [
+    0,
+    null
+   ],
+   "search": null,
+   "clip_starts_at_contact": true,
+   "source_player": null,
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "VideoBadminton_Dataset.zip / 00_Short Serve/2022-08-30_18-00-09_dataset_set1_088_006954_006978_A_00.mp4",
+    "video_url": "https://drive.google.com/file/d/1KW5Q8Hd8-J75FdnehMjHw1WvdXDv1UxB/view",
+    "rights_status": "LICENSE_UNKNOWN",
+    "label_origin": "VideoBadminton class folder"
+   }
+  },
+  {
+   "event_id": "vb_2022-08-30_18-00-09_dataset_set1_094_007359_007384_A_00",
+   "dataset": "VideoBadminton",
+   "target": "low_serve",
+   "video_id": "2022-08-30_18-00-09_dataset_set1_094_007359_007384_A_00",
+   "video_path": "badminton_dataset/raw/videobadminton/extract/VideoBadminton_Dataset/00_Short Serve/2022-08-30_18-00-09_dataset_set1_094_007359_007384_A_00.mp4",
+   "source_label": "Short Serve",
+   "proposed_class": "low_serve",
+   "label_basis": "DOCUMENTED_DEFINITION",
+   "side": null,
+   "side_source": "not needed - rejected on pre-contact evidence before association",
+   "contact_annotation": null,
+   "interval": [
+    0,
+    null
+   ],
+   "search": null,
+   "clip_starts_at_contact": true,
+   "source_player": null,
+   "fps_annotation": null,
+   "provenance": {
+    "source_file": "VideoBadminton_Dataset.zip / 00_Short Serve/2022-08-30_18-00-09_dataset_set1_094_007359_007384_A_00.mp4",
+    "video_url": "https://drive.google.com/file/d/1KW5Q8Hd8-J75FdnehMjHw1WvdXDv1UxB/view",
+    "rights_status": "LICENSE_UNKNOWN",
+    "label_origin": "VideoBadminton class folder"
+   }
+  }
+ ]
+}

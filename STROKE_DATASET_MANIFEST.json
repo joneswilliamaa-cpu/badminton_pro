@@ -1,0 +1,24 @@
+{
+ "dataset_version": "stroke_training_dataset/1",
+ "generated_at": "2026-09-15T05:30:40.373944+00:00",
+ "row_count": 0,
+ "is_empty": true,
+ "empty_reason": "Zero labels have been approved by a registered domain reviewer. No rows were fabricated to fill the dataset.",
+ "approved_labels_consumed": 0,
+ "excluded": [],
+ "excluded_count": 0,
+ "split_counts": {},
+ "class_counts": {},
+ "per_split_class_counts": {},
+ "isolation": {
+  "matches_spanning_partitions": [],
+  "rallies_spanning_partitions": [],
+  "events_spanning_partitions": []
+ },
+ "isolation_clean": true,
+ "duplicate_feature_vectors": [],
+ "content_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+ "feature_schema_version": "stroke_feature_schema/1",
+ "feature_count": 19,
+ "ready_to_train": false
+}

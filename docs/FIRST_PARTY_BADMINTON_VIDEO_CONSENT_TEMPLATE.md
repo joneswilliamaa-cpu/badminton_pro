@@ -142,9 +142,13 @@ Once signed, add the session to `config/first_party_recording_consent.json`:
   `commercial_model_deployment` must record that.
 - `declaration_status: COMPLETE` only when every required field is supplied.
 
-A completed entry is the **evidence** a human reviewer needs before recording `RIGHTS_CLEARED` in
-`config/stroke_video_rights_registry.json`. It does not itself clear anything: no part of the
-pipeline reads this form, or that file, as a clearance.
+A completed entry is the **evidence** a human reviewer needs before recording a `RIGHTS_CLEARED`
+decision with `scripts/stroke_annotation_governance.py rights-decision` (it is appended to
+`config/footage_rights_review_ledger.jsonl`; the reviewer must hold `DATASET_RIGHTS_REVIEW`). It
+does not itself clear anything: no part of the pipeline reads this form, or that file, as a
+clearance. The video also needs its rights declaration and the owner's candidate entry;
+`python -X utf8 scripts/video_clearance.py --sha256 HEX` lists what is still missing for one
+video, and `reports/VIDEO_CLEARANCE_OWNER_PACK_20261103.md` walks through every step.
 
 **Translate the form** into the language the participants actually speak before asking anyone to
 sign it. A signature on a form somebody could not read is not consent.

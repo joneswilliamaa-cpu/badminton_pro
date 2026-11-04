@@ -75,7 +75,27 @@ NEW = ["tests/test_contact_stroke_increment.py", "tests/test_contact_evidence_di
        "tests/test_court_side_validation.py",
        "tests/test_evaluation_registration.py",
        "tests/test_restricted_video_guard.py",
-       "tests/test_ablation_analysis.py"]
+       "tests/test_ablation_analysis.py",
+       "tests/test_stroke_report_diagnostics.py",
+       "tests/test_hitter_attribution.py",
+       "tests/test_landing_estimate.py",
+       "tests/test_trajectory_layers.py",
+       "tests/test_video_eligibility.py",
+       "tests/test_trajectory_evidence_panel.py",
+       "tests/test_trajectory_scoring.py",
+       # 2026-11-02: eligibility on every route, the doubles stroke gate, court and overlay checks
+       "tests/test_video_eligibility_routes.py",
+       "tests/test_doubles_stroke_model.py",
+       "tests/test_four_player_court_and_evidence.py",
+       # 2026-11-02: the explainable rule-based doubles stroke classifier (off by its own switch)
+       "tests/test_doubles_stroke_rules.py",
+       # 2026-11-02: its real-footage evaluation path (gated; blocked until the records exist)
+       "tests/test_doubles_footage_evaluation.py",
+       # 2026-11-03: the contact evaluation scope (evaluation-only activation; production stays off)
+       "tests/test_contact_evaluation_scope.py",
+       "tests/test_scoreboard_ocr.py",
+       # 2026-11-04: four canonical doubles player slots (the five-card fix)
+       "tests/test_doubles_slots.py"]
 
 
 def _env():

@@ -1,0 +1,91 @@
+{
+ "generated_at": "2026-09-14T15:25:59.795163+00:00",
+ "phase": 29,
+ "READ_ONLY": true,
+ "population": {
+  "NO_EVENT": 3614,
+  "MATCHED": 4158
+ },
+ "eng_002_status": "ROOT_CAUSE_IDENTIFIED",
+ "eng_002_remediation": "UNRESOLVED",
+ "root_cause": "At a missed contact the shuttle is detected and a racket is detected, but the shuttle never comes within the production proximity criterion of any detected racket. Median minimum shuttle-to-racket gap is 0.4969 racket diagonals against 0.0 for matched contacts, and only 17.2% meet the 0.08 threshold against 90.4%. The contact is therefore never observable to the detector's proximity test.",
+ "categories": {
+  "1_genuinely_unobserved_contacts": "NOT_DISTINGUISHED - requires visual review",
+  "2_observable_but_rejected_before_event_creation": 0,
+  "3_sub_threshold_candidates": 0,
+  "4_suppressed_by_cooldown_or_smoothing": 0,
+  "5_rejected_by_temporal_context": 0,
+  "6_rejected_by_player_racket_shuttle_court_geometry_gates": "the proximity criterion is never satisfied - 82.8% of the sample",
+  "7_downstream_events_discarded_after_creation": 3310,
+  "8_not_diagnosable_with_available_evidence": "37% have no observation within +-30 frames of any kind"
+ },
+ "H2_detector_threshold": {
+  "verdict": "REJECTED",
+  "missed_contacts_with_a_sub_threshold_candidate": 0,
+  "observations_within_15_frames_of_a_missed_contact": 0,
+  "current_threshold": 0.08,
+  "score_distribution_no_event": [
+   0.4104,
+   0.7416,
+   1.0
+  ],
+  "score_distribution_matched": [
+   0.5256,
+   0.7404,
+   1.0
+  ],
+  "score_note": "Where an observation exists near a missed annotation it is a median 23 frames away and belongs to a neighbouring stroke; its score distribution (median 0.7416) is indistinguishable from matched observations (0.7404). There is no population of weak-but-nearly-passing candidates.",
+  "threshold_sweep_hypothetical_not_applied": {
+   "0.08": {
+    "no_event_recovered": 43,
+    "matched_retained": 226
+   },
+   "0.3": {
+    "no_event_recovered": 89,
+    "matched_retained": 232
+   },
+   "1.0": {
+    "no_event_recovered": 139,
+    "matched_retained": 235
+   },
+   "2.0": {
+    "no_event_recovered": 171,
+    "matched_retained": 245
+   }
+  },
+  "conclusion": "Lowering the threshold is not the fix. At 2.0 - twenty-five times looser - only 68% of missed contacts would be recovered, and a threshold that permissive is no longer a proximity criterion."
+ },
+ "H8_shuttle_evidence": {
+  "verdict": "SUPPORTED_WITH_A_CORRECTION",
+  "shuttle_detected_near_the_missed_contact": "92% within +-3 frames (Phase 28)",
+  "shuttle_AND_racket_both_present": "99.6% against 100.0% for matched",
+  "min_gap_median_no_event": 0.2393,
+  "min_gap_median_matched": 0.0,
+  "meets_threshold_pct": {
+   "no_event": 32.0,
+   "matched": 100.0
+  },
+  "widened_scan": {
+   "window_3": {
+    "median_gap": 0.4969,
+    "pct_meets": 17.2
+   },
+   "window_8": {
+    "median_gap": 0.3637,
+    "pct_meets": 22.0
+   },
+   "window_15": {
+    "median_gap": 0.2393,
+    "pct_meets": 32.0
+   }
+  },
+  "correction": "The shuttle is NOT missing - it is detected. What fails is its measured position relative to a detected racket. Widening the scan to +-15 frames only moves the median gap from 0.497 to 0.239 racket diagonals, still three times the threshold, so this is not an annotation-frame offset either.",
+  "what_is_not_determined": "Whether the hitting racket is undetected, the shuttle is mislocalised at contact, or both. Distinguishing them requires visual review, and no registered reviewer exists to perform it."
+ },
+ "evidence_layers_disabled_in_production": {
+  "pose_support": "NOT_PERMITTED on 100% of observations (pose quality policy)",
+  "association_support": "LAYER_DISABLED on 100% of observations",
+  "note": "Two of seven evidence inputs are switched off for BOTH groups equally, so they do not explain the difference - but the detector is deciding on proximity and trajectory alone."
+ },
+ "why_remediation_is_still_unresolved": "The cause is now measured, and the fix is not a threshold change. It requires better racket or shuttle localisation at contact, which is a production detector change requiring its own design, approval and validation. Nothing in this phase authorises it."
+}

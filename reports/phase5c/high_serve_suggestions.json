@@ -1,0 +1,1250 @@
+{
+ "note": "context for the reviewer only; never a contact",
+ "suggestions": {
+  "fb20k_0001_98711": {
+   "frame": 98730,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0003_10881": {
+   "frame": 10887,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0003_45713": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0003_58415": {
+   "frame": 58446,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0003_91059": {
+   "frame": 91080,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0003_125109": {
+   "frame": 125213,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0005_11757": {
+   "frame": 11771,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0005_14675": {
+   "frame": 14688,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0005_18404": {
+   "frame": 18411,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0005_21113": {
+   "frame": 21133,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0005_22734": {
+   "frame": 22750,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0005_24012": {
+   "frame": 24026,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0005_28334": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0005_31273": {
+   "frame": 31290,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0005_33329": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0005_37737": {
+   "frame": 37779,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0005_49440": {
+   "frame": 49455,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0005_50398": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0005_53038": {
+   "frame": 53058,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0005_65388": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0005_71414": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0005_75656": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0005_84037": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0012_10542": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0012_15081": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0012_15901": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0012_20805": {
+   "frame": 20818,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0012_26415": {
+   "frame": 26425,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0012_32817": {
+   "frame": 32825,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0012_33849": {
+   "frame": 33885,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0012_37109": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0012_57945": {
+   "frame": 57949,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0012_67641": {
+   "frame": 67663,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0012_83852": {
+   "frame": 83861,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0017_4051": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0017_14665": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0017_16322": {
+   "frame": 16335,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0017_22075": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0022_2818": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0022_19090": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0022_25036": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0025_760": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0025_1211": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0025_2565": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0025_3185": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0025_4838": {
+   "frame": 4875,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0025_6483": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0025_7688": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0025_10501": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0025_11551": {
+   "frame": 11608,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0025_12235": {
+   "frame": 12253,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0025_14500": {
+   "frame": 14509,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0025_16466": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0025_17111": {
+   "frame": 17124,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0025_17617": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0025_18427": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0025_19469": {
+   "frame": 19476,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0025_19878": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0025_20347": {
+   "frame": 20351,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0025_20785": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0025_24359": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0025_25637": {
+   "frame": 25644,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0025_27159": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0025_27746": {
+   "frame": 27752,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0025_28520": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0025_28967": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0025_33605": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0025_35603": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0025_37188": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0025_37919": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0025_40648": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0025_42201": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0028_28501": {
+   "frame": 28503,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0033_10410": {
+   "frame": 10410,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0033_11653": {
+   "frame": 11655,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0033_14101": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0033_15290": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0033_16263": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0033_16939": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0033_19334": {
+   "frame": 19341,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0033_27141": {
+   "frame": 27143,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0033_28560": {
+   "frame": 28562,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0033_33959": {
+   "frame": 33969,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0033_37642": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0033_40900": {
+   "frame": 40911,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0033_42368": {
+   "frame": 42378,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0034_36031": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0034_38097": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0034_53793": {
+   "frame": 53799,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0034_65293": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0034_96901": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0036_16951": {
+   "frame": 16958,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0036_20689": {
+   "frame": 20700,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0038_14097": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0038_15924": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0038_19590": {
+   "frame": 19599,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0038_56836": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0039_27393": {
+   "frame": 27404,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0042_65102": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0042_83185": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0042_83900": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0042_84564": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0042_87465": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0042_89043": {
+   "frame": 89054,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0042_89737": {
+   "frame": 89753,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0042_100080": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0042_112719": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0043_88711": {
+   "frame": 88722,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0049_14497": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0049_17006": {
+   "frame": 17011,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0049_22659": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0049_25481": {
+   "frame": 25492,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0049_28527": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0049_29601": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0049_35329": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0049_46917": {
+   "frame": 46922,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0049_49809": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0049_70037": {
+   "frame": 70041,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0050_13265": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0050_17643": {
+   "frame": 17648,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0050_23873": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0050_32235": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0050_34926": {
+   "frame": 34932,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0050_51258": {
+   "frame": 51264,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0050_59568": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0050_60382": {
+   "frame": 60387,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0050_61274": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0050_64765": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0050_78776": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0050_79566": {
+   "frame": 79571,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0050_80425": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0050_85500": {
+   "frame": 85506,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0050_88210": {
+   "frame": 88216,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0052_69943": {
+   "frame": 69960,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0053_98486": {
+   "frame": 98492,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0054_29402": {
+   "frame": 29409,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0055_16722": {
+   "frame": 16729,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0055_34021": {
+   "frame": 34030,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0057_8701": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0057_10712": {
+   "frame": 10719,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0057_11467": {
+   "frame": 11471,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0057_12736": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0057_13487": {
+   "frame": 13491,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0057_16283": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0057_17248": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0057_17738": {
+   "frame": 17743,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0057_19149": {
+   "frame": 19158,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0057_21598": {
+   "frame": 21603,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0057_22643": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0057_35445": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0057_35932": {
+   "frame": 35940,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0057_40221": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0057_43341": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0057_46074": {
+   "frame": 46079,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0057_48326": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0059_10484": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0059_11212": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0059_11819": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0059_14261": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0062_14361": {
+   "frame": 14367,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0062_16257": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0062_18557": {
+   "frame": 18568,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0062_24636": {
+   "frame": 24641,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0062_49605": {
+   "frame": 49616,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0062_51804": {
+   "frame": 51808,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0062_54650": {
+   "frame": 54660,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0062_64726": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0062_69678": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0062_72064": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0062_73039": {
+   "frame": 73050,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0063_28793": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0063_44806": {
+   "frame": 44811,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0063_50629": {
+   "frame": 50633,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0063_73272": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0064_70996": {
+   "frame": 71007,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0065_30618": {
+   "frame": 30629,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0068_11263": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0068_13520": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0068_14829": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0068_15545": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0068_16061": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0068_19409": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0068_23406": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0068_32124": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0068_34713": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0068_44360": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0068_52106": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0068_54054": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0068_58597": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0068_59931": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0068_60894": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0068_63690": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0068_65466": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0069_9593": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0069_10425": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0069_10901": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0069_11572": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0069_12071": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0069_14179": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0069_15216": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0069_15985": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0069_16626": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0069_18116": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0069_21809": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0069_24759": {
+   "frame": 24764,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0069_29130": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0069_29808": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0069_36940": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0069_37487": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0069_38697": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0069_40393": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0069_40957": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0069_53106": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0069_54236": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0069_54916": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0069_57098": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0069_57931": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0069_59385": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0069_60796": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0069_61463": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0069_63001": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0069_63937": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0069_65532": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0069_66814": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0069_71337": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0069_72754": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0069_73566": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fb20k_0069_78862": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fbzen_4337ff94_19940": {
+   "frame": 19944,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fbzen_e5792d24_10053": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fbzen_e5792d24_41975": {
+   "frame": 41978,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fbzen_e5792d24_48726": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fbzen_67500bdc_43583": {
+   "frame": 43602,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fbzen_67500bdc_75407": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fbzen_67500bdc_98730": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fbzen_12d23666_49174": {
+   "frame": 49177,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fbzen_12d23666_65537": {
+   "frame": 65544,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fbzen_12d23666_67654": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fbzen_b309e318_11581": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fbzen_b309e318_87068": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fbzen_114106c4_24821": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fbzen_47b47c83_1048": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fbzen_47b47c83_3647": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fbzen_50f30b68_14924": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fbzen_50f30b68_48294": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fbzen_50f30b68_59744": {
+   "frame": 59763,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fbzen_50f30b68_69674": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fbzen_003dd87b_42309": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  },
+  "fbzen_003dd87b_67705": {
+   "frame": null,
+   "label": "AUTOMATIC_SUGGESTION",
+   "method": "shuttle flight onset at the server (FAILED its BFMD validation: coverage 0.43, agreement 0.69)"
+  }
+ }
+}

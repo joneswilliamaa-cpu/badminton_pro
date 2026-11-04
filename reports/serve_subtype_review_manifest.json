@@ -1,0 +1,43 @@
+{
+ "manifest_version": "serve_subtype_review_manifest/1",
+ "generated_at": "2026-09-22T06:54:42.744308+00:00",
+ "review_root": "data/stroke_review/serve_subtypes/",
+ "allowed_verdicts": [
+  "high_serve",
+  "flick_serve",
+  "low_serve",
+  "not_a_serve",
+  "uncertain"
+ ],
+ "verdict_rules": {
+  "uncertain": "UNCERTAIN REMAINS UNCERTAIN. It is never promoted to a subtype, never resolved by a tie-break, and never counted as training evidence. A reviewer who cannot tell is recording a fact about the footage.",
+  "not_a_serve": "Removes the candidate from the serve pool entirely; it does not become another class here.",
+  "no_forced_label": "A reviewer may leave any candidate unreviewed. Nothing in this workflow requires a verdict to proceed."
+ },
+ "candidates_awaiting_review": 918,
+ "reviewed": 0,
+ "approved": 0,
+ "rejected": 0,
+ "uncertain": 0,
+ "reviewer_registry_state": "EMPTY",
+ "status": "BLOCKED_NO_REVIEWERS",
+ "record_schema": {
+  "annotation_id": "str",
+  "source_video": "str",
+  "match_id": "str",
+  "frame": "int",
+  "frame_range": "[int,int]",
+  "existing_label": "str",
+  "verdict": "one of ['high_serve', 'flick_serve', 'low_serve', 'not_a_serve', 'uncertain']",
+  "reviewer_id": "str - must exist in config/reviewer_registry.json",
+  "review_date": "ISO-8601",
+  "review_scope": "str",
+  "confidence": "optional",
+  "provenance": "GROUND_TRUTH once a registered reviewer signs it"
+ },
+ "independent_review": {
+  "required_percentage": null,
+  "status": "NOT_ESTABLISHED",
+  "reason": "no review policy is defined anywhere in this repository; inventing a percentage would be inventing a quality threshold"
+ }
+}

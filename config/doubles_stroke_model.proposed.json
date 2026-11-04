@@ -1,0 +1,52 @@
+{
+ "schema": "doubles_stroke_model_selection/1",
+ "status": "SELECTED_BY_COMPATIBILITY_NOT_MEASURED_NOT_TRAINED",
+ "decided_on": "2026-11-02",
+ "selected": {
+  "architecture": "TCN (src/stroke/model.py, arch tcn), 3 dilated blocks, 96 channels, attention pooling",
+  "training_loop": "src/stroke/train.py train_one (class-weighted focal loss, AdamW, early stopping on DEV macro-F1)",
+  "input": "31 x 122 window (src/doubles_stroke/features.py, doubles_stroke_features/1): src/stroke/feature_builder.py's columns for the ATTRIBUTED hitter's measured rows and OBSERVED shuttle points, without its four single-opponent columns, plus 22 columns placing the partner and both opponents (roles fixed at the contact by track id); offline mode (reads 15 frames after the contact)",
+  "output": "one class of the owner-approved doubles taxonomy, in its order, or UNKNOWN below an owner-set threshold; the score is uncalibrated",
+  "hitter": "taken from the side-first attribution; the model does not identify the hitter",
+  "checkpoint_format": "torch.save of tensors and plain values, loaded with weights_only=True; sha256 recorded and checked",
+  "dependencies": "torch, numpy (already in .venv313). No new package",
+  "licence": "the project's own code; weights would derive only from the project's own authorised footage",
+  "minimum_evidence": "the hitter's measured pose in at least 8 of 31 frames and at least 3 observed shuttle points; declared, not tuned; the same rule in training and inference"
+ },
+ "why_this_one": [
+  "It is the architecture of the served 12-class checkpoint, so its behaviour on this feature set is known: validation macro-F1 0.60 on singles (not a doubles figure).",
+  "First-party doubles data will start small (the owner's minimum for an earlier comparison was 3 matches and 30 events per class), which favours a small model over a large one.",
+  "The architecture is a choice made before any doubles data exists. It should be compared against the rule baseline and a GRU on DEV once labelled data exists.",
+  "It already consumes the project's pose and contact data; the only new feature code is the doubles context block, and no new dependency is needed."
+ ],
+ "rejected": [
+  {
+   "option": "COURTSIDE stacked boosted trees",
+   "why": "fitted at run time on ShuttleSet singles; no fitted model exists; its author says it is not validated on doubles"
+  },
+  {
+   "option": "BST-0",
+   "why": "no verifiable weights (Google Drive folders, no checksum, no terms); two player slots, so it must drop two of four players"
+  },
+  {
+   "option": "the served BFMD TCN checkpoint",
+   "why": "licence UNRESOLVED; trained with the opponent present on 96 % of frames, so doubles input is out of distribution; BFMD's own terms restrict it to non-commercial research"
+  },
+  {
+   "option": "ST-GCN or a Transformer",
+   "why": "more parameters than a small labelled set can support, and no evidence yet that the TCN is the limit"
+  },
+  {
+   "option": "BFMD doubles labels",
+   "why": "generic hit events with no stroke type, on broadcast footage; never ground truth for a stroke"
+  }
+ ],
+ "trained": false,
+ "checkpoint": null,
+ "approval_needed_to_serve": "config/doubles_stroke_taxonomy.json approved by the owner (status APPROVED, labels in order), then config/doubles_stroke_model.json written by the owner: checkpoint, checkpoint_sha256, classes (exactly the approved labels, in order), confidence_threshold, approved_by. The checkpoint must record the same classes and feature schema doubles_stroke_features/1",
+ "singles_assumptions_replaced": [
+  "feature_builder binds the hitter by court side, which two partners share: the window is given only the attributed track's rows, so the binding has one candidate",
+  "feature_builder's opponent.* columns describe exactly one opponent and were always zero on doubles: dropped, and replaced by partner, opponent_front and opponent_rear",
+  "the TCN itself has no singles assumption: it takes any number of columns and classes"
+ ]
+}

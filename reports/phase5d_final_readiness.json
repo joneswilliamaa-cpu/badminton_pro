@@ -1,0 +1,1343 @@
+{
+ "generated_by": "scripts/phase5d_readiness_audit.py audit",
+ "generated_at": "2026-09-29T09:51:17.363602+00:00",
+ "training_performed": false,
+ "splits_written": false,
+ "status": {
+  "TOTAL_FEATURE_READY_EVENTS": 7895,
+  "SMASH": 1147,
+  "DROP": 841,
+  "CLEAR": 568,
+  "DRIVE": 736,
+  "LIFT": 1822,
+  "NET_SHOT": 2417,
+  "HIGH_SERVE": 3,
+  "FLICK_SERVE": 48,
+  "LOW_SERVE": 313,
+  "UNIQUE_VIDEOS": 42,
+  "UNIQUE_MATCHES": 42,
+  "UNIQUE_PLAYERS": 33,
+  "HIGH_SERVE_CONTACT_CONFIRMED": 0,
+  "HIGH_SERVE_CONTACT_UNCERTAIN": 0,
+  "LOW_SERVE_FEATURE_READY": 313,
+  "FLICK_SERVE_FEATURE_READY": 48,
+  "VIDEO_LEAKAGE": 0,
+  "MATCH_LEAKAGE": 0,
+  "PLAYER_OVERLAP": "train/val 2, train/test 1, val/test 2 players",
+  "UNSEEN_VIDEO_LEAKAGE": 0,
+  "FEATURE_SHAPE": "[31,104]",
+  "FEATURE_ARTIFACT_FRESH": "YES",
+  "PROVENANCE_COMPLETE": "YES",
+  "ALL_NINE_CLASSES_PRESENT": "YES",
+  "TRAINING": "NOT_PERFORMED",
+  "FINAL_STATUS": "NOT_READY_FOR_SPLIT"
+ },
+ "decision": {
+  "status": "NOT_READY_FOR_SPLIT",
+  "zero_classes": [],
+  "feature_source_share_perception": {
+   "smash": 0.0,
+   "drop": 0.0,
+   "clear": 0.0,
+   "drive": 0.0,
+   "lift": 0.0,
+   "net_shot": 0.0,
+   "high_serve": 1.0,
+   "flick_serve": 0.0,
+   "low_serve": 1.0
+  },
+  "perception_only_classes": [
+   "high_serve",
+   "low_serve"
+  ],
+  "annotation_only_classes": [
+   "smash",
+   "drop",
+   "clear",
+   "drive",
+   "lift",
+   "net_shot",
+   "flick_serve"
+  ],
+  "source_aligned_with_class": true,
+  "paired_large_effect_groups": [
+   "pose.y_rel",
+   "pose.visibility",
+   "player",
+   "opponent"
+  ],
+  "feature_source_confound": true,
+  "limitations": {
+   "high_serve": [
+    "events < 30"
+   ]
+  },
+  "high_serve_data_limitation": true
+ },
+ "classes": {
+  "smash": {
+   "feature_ready": 1147,
+   "unique_videos": 12,
+   "unique_matches": 12,
+   "unique_players": 9,
+   "source_datasets": {
+    "BFMD": 1147
+   },
+   "feature_sources": {
+    "BFMD_ANNOTATION": 1147
+   },
+   "accepted_windows": 1147,
+   "rejected_windows": 120,
+   "rejection_reasons": {
+    "PLAYER_SELECTION_UNCERTAIN": 102,
+    "MISSING_COURT": 14,
+    "DUPLICATE_EVENT": 1,
+    "MISSING_SHUTTLE": 1,
+    "CAMERA_CUT": 2
+   },
+   "per_video": {
+    "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F": 118,
+    "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF": 122,
+    "PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF": 120,
+    "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F": 67,
+    "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF": 143,
+    "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF": 71,
+    "YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF": 80,
+    "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F": 76,
+    "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF": 114,
+    "VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F": 59,
+    "VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF": 58,
+    "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-6-SF": 119
+   },
+   "missing_evidence": {
+    "player_absent_frame_rate": 0.0,
+    "shuttle_absent_frame_rate": 0.0004,
+    "opponent_absent_frame_rate": 0.0442,
+    "pose_visibility_mean": 0.6747
+   },
+   "serve_measures": {
+    "pre_contact_player_presence": 1.0,
+    "post_contact_shuttle_presence": 0.9991
+   },
+   "feature_audit": {
+    "nan": 0,
+    "inf": 0,
+    "mask_violations": 0,
+    "windows_player_all_31": 1147,
+    "ranges": {
+     "pose.x_rel": [
+      -0.379,
+      1.283
+     ],
+     "pose.y_rel": [
+      -0.146,
+      1.548
+     ],
+     "pose.visibility": [
+      0.055,
+      1.154
+     ],
+     "player": [
+      -65.733,
+      77.716
+     ],
+     "joint": [
+      -1.821,
+      620.661
+     ],
+     "shuttle": [
+      -4286.121,
+      4530.584
+     ],
+     "interaction": [
+      -8.457,
+      8.569
+     ],
+     "opponent": [
+      -0.392,
+      1.27
+     ],
+     "context": [
+      -1.0,
+      1.0
+     ]
+    }
+   }
+  },
+  "drop": {
+   "feature_ready": 841,
+   "unique_videos": 12,
+   "unique_matches": 12,
+   "unique_players": 9,
+   "source_datasets": {
+    "BFMD": 841
+   },
+   "feature_sources": {
+    "BFMD_ANNOTATION": 841
+   },
+   "accepted_windows": 841,
+   "rejected_windows": 25,
+   "rejection_reasons": {
+    "PLAYER_SELECTION_UNCERTAIN": 14,
+    "CAMERA_CUT": 2,
+    "MISSING_COURT": 9
+   },
+   "per_video": {
+    "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F": 52,
+    "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF": 56,
+    "PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF": 156,
+    "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F": 77,
+    "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF": 96,
+    "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF": 28,
+    "YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF": 58,
+    "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F": 64,
+    "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF": 63,
+    "VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F": 55,
+    "VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF": 37,
+    "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-6-SF": 99
+   },
+   "missing_evidence": {
+    "player_absent_frame_rate": 0.0004,
+    "shuttle_absent_frame_rate": 0.0,
+    "opponent_absent_frame_rate": 0.0091,
+    "pose_visibility_mean": 0.6887
+   },
+   "serve_measures": {
+    "pre_contact_player_presence": 0.9991,
+    "post_contact_shuttle_presence": 1.0
+   },
+   "feature_audit": {
+    "nan": 0,
+    "inf": 0,
+    "mask_violations": 0,
+    "windows_player_all_31": 839,
+    "ranges": {
+     "pose.x_rel": [
+      -0.395,
+      1.473
+     ],
+     "pose.y_rel": [
+      -0.125,
+      1.042
+     ],
+     "pose.visibility": [
+      0.0,
+      1.167
+     ],
+     "player": [
+      -67.157,
+      73.262
+     ],
+     "joint": [
+      -1.532,
+      471.074
+     ],
+     "shuttle": [
+      -6083.219,
+      6169.065
+     ],
+     "interaction": [
+      -8.203,
+      8.277
+     ],
+     "opponent": [
+      -0.284,
+      1.401
+     ],
+     "context": [
+      -1.0,
+      1.0
+     ]
+    }
+   }
+  },
+  "clear": {
+   "feature_ready": 568,
+   "unique_videos": 12,
+   "unique_matches": 12,
+   "unique_players": 9,
+   "source_datasets": {
+    "BFMD": 568
+   },
+   "feature_sources": {
+    "BFMD_ANNOTATION": 568
+   },
+   "accepted_windows": 568,
+   "rejected_windows": 16,
+   "rejection_reasons": {
+    "CAMERA_CUT": 3,
+    "PLAYER_SELECTION_UNCERTAIN": 8,
+    "MISSING_COURT": 5
+   },
+   "per_video": {
+    "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F": 23,
+    "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF": 34,
+    "PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF": 195,
+    "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F": 38,
+    "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF": 54,
+    "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF": 26,
+    "YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF": 27,
+    "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F": 40,
+    "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF": 20,
+    "VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F": 51,
+    "VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF": 11,
+    "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-6-SF": 49
+   },
+   "missing_evidence": {
+    "player_absent_frame_rate": 0.0001,
+    "shuttle_absent_frame_rate": 0.0001,
+    "opponent_absent_frame_rate": 0.0041,
+    "pose_visibility_mean": 0.6951
+   },
+   "serve_measures": {
+    "pre_contact_player_presence": 0.9999,
+    "post_contact_shuttle_presence": 1.0
+   },
+   "feature_audit": {
+    "nan": 0,
+    "inf": 0,
+    "mask_violations": 0,
+    "windows_player_all_31": 567,
+    "ranges": {
+     "pose.x_rel": [
+      -0.253,
+      1.245
+     ],
+     "pose.y_rel": [
+      -0.189,
+      1.123
+     ],
+     "pose.visibility": [
+      0.0,
+      1.111
+     ],
+     "player": [
+      -71.483,
+      72.29
+     ],
+     "joint": [
+      -1.411,
+      572.298
+     ],
+     "shuttle": [
+      -3126.012,
+      3498.03
+     ],
+     "interaction": [
+      -8.417,
+      9.097
+     ],
+     "opponent": [
+      -0.201,
+      1.268
+     ],
+     "context": [
+      -1.0,
+      1.0
+     ]
+    }
+   }
+  },
+  "drive": {
+   "feature_ready": 736,
+   "unique_videos": 12,
+   "unique_matches": 12,
+   "unique_players": 9,
+   "source_datasets": {
+    "BFMD": 736
+   },
+   "feature_sources": {
+    "BFMD_ANNOTATION": 736
+   },
+   "accepted_windows": 736,
+   "rejected_windows": 50,
+   "rejection_reasons": {
+    "MISSING_PLAYER": 1,
+    "PLAYER_SELECTION_UNCERTAIN": 15,
+    "MISSING_COURT": 23,
+    "CAMERA_CUT": 9,
+    "MISSING_SHUTTLE": 1,
+    "DUPLICATE_EVENT": 1
+   },
+   "per_video": {
+    "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F": 64,
+    "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF": 79,
+    "PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF": 64,
+    "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F": 38,
+    "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF": 65,
+    "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF": 38,
+    "YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF": 91,
+    "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F": 53,
+    "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF": 75,
+    "VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F": 60,
+    "VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF": 45,
+    "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-6-SF": 64
+   },
+   "missing_evidence": {
+    "player_absent_frame_rate": 0.0007,
+    "shuttle_absent_frame_rate": 0.0013,
+    "opponent_absent_frame_rate": 0.0139,
+    "pose_visibility_mean": 0.7185
+   },
+   "serve_measures": {
+    "pre_contact_player_presence": 0.9992,
+    "post_contact_shuttle_presence": 0.9986
+   },
+   "feature_audit": {
+    "nan": 0,
+    "inf": 0,
+    "mask_violations": 0,
+    "windows_player_all_31": 733,
+    "ranges": {
+     "pose.x_rel": [
+      -0.433,
+      1.356
+     ],
+     "pose.y_rel": [
+      -0.125,
+      1.472
+     ],
+     "pose.visibility": [
+      0.0,
+      1.171
+     ],
+     "player": [
+      -71.462,
+      71.647
+     ],
+     "joint": [
+      -1.401,
+      561.38
+     ],
+     "shuttle": [
+      -3820.055,
+      4530.584
+     ],
+     "interaction": [
+      -5.551,
+      5.849
+     ],
+     "opponent": [
+      -0.308,
+      1.099
+     ],
+     "context": [
+      -1.0,
+      1.0
+     ]
+    }
+   }
+  },
+  "lift": {
+   "feature_ready": 1822,
+   "unique_videos": 12,
+   "unique_matches": 12,
+   "unique_players": 9,
+   "source_datasets": {
+    "BFMD": 1822
+   },
+   "feature_sources": {
+    "BFMD_ANNOTATION": 1822
+   },
+   "accepted_windows": 1822,
+   "rejected_windows": 143,
+   "rejection_reasons": {
+    "PLAYER_SELECTION_UNCERTAIN": 75,
+    "CAMERA_CUT": 17,
+    "MISSING_COURT": 50,
+    "DUPLICATE_EVENT": 1
+   },
+   "per_video": {
+    "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F": 155,
+    "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF": 148,
+    "PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF": 242,
+    "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F": 149,
+    "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF": 220,
+    "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF": 94,
+    "YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF": 111,
+    "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F": 128,
+    "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF": 161,
+    "VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F": 126,
+    "VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF": 84,
+    "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-6-SF": 204
+   },
+   "missing_evidence": {
+    "player_absent_frame_rate": 0.0006,
+    "shuttle_absent_frame_rate": 0.0013,
+    "opponent_absent_frame_rate": 0.016,
+    "pose_visibility_mean": 0.6844
+   },
+   "serve_measures": {
+    "pre_contact_player_presence": 0.9988,
+    "post_contact_shuttle_presence": 0.9997
+   },
+   "feature_audit": {
+    "nan": 0,
+    "inf": 0,
+    "mask_violations": 0,
+    "windows_player_all_31": 1811,
+    "ranges": {
+     "pose.x_rel": [
+      -0.633,
+      1.625
+     ],
+     "pose.y_rel": [
+      -0.197,
+      1.569
+     ],
+     "pose.visibility": [
+      0.0,
+      1.199
+     ],
+     "player": [
+      -68.395,
+      79.238
+     ],
+     "joint": [
+      -1.057,
+      365.634
+     ],
+     "shuttle": [
+      -3379.083,
+      4757.687
+     ],
+     "interaction": [
+      -8.238,
+      8.24
+     ],
+     "opponent": [
+      -0.268,
+      1.127
+     ],
+     "context": [
+      -1.0,
+      1.0
+     ]
+    }
+   }
+  },
+  "net_shot": {
+   "feature_ready": 2417,
+   "unique_videos": 12,
+   "unique_matches": 12,
+   "unique_players": 9,
+   "source_datasets": {
+    "BFMD": 2417
+   },
+   "feature_sources": {
+    "BFMD_ANNOTATION": 2417
+   },
+   "accepted_windows": 2417,
+   "rejected_windows": 271,
+   "rejection_reasons": {
+    "MISSING_COURT": 83,
+    "PLAYER_SELECTION_UNCERTAIN": 98,
+    "CAMERA_CUT": 88,
+    "MISSING_SHUTTLE": 2
+   },
+   "per_video": {
+    "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F": 246,
+    "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF": 251,
+    "PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF": 166,
+    "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F": 196,
+    "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF": 250,
+    "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF": 115,
+    "YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF": 161,
+    "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F": 142,
+    "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF": 262,
+    "VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F": 214,
+    "VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF": 151,
+    "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-6-SF": 263
+   },
+   "missing_evidence": {
+    "player_absent_frame_rate": 0.0017,
+    "shuttle_absent_frame_rate": 0.0028,
+    "opponent_absent_frame_rate": 0.0141,
+    "pose_visibility_mean": 0.6894
+   },
+   "serve_measures": {
+    "pre_contact_player_presence": 0.9966,
+    "post_contact_shuttle_presence": 0.9995
+   },
+   "feature_audit": {
+    "nan": 0,
+    "inf": 0,
+    "mask_violations": 0,
+    "windows_player_all_31": 2390,
+    "ranges": {
+     "pose.x_rel": [
+      -0.51,
+      1.815
+     ],
+     "pose.y_rel": [
+      -0.135,
+      1.527
+     ],
+     "pose.visibility": [
+      0.0,
+      1.15
+     ],
+     "player": [
+      -79.591,
+      83.816
+     ],
+     "joint": [
+      -1.037,
+      385.075
+     ],
+     "shuttle": [
+      -3881.267,
+      4985.619
+     ],
+     "interaction": [
+      -7.627,
+      5.935
+     ],
+     "opponent": [
+      -0.488,
+      1.278
+     ],
+     "context": [
+      -1.0,
+      1.0
+     ]
+    }
+   }
+  },
+  "high_serve": {
+   "feature_ready": 3,
+   "unique_videos": 3,
+   "unique_matches": 3,
+   "unique_players": 6,
+   "source_datasets": {
+    "FineBadminton-20K x ShuttleSet": 3
+   },
+   "feature_sources": {
+    "PERCEPTION": 3
+   },
+   "accepted_windows": 3,
+   "rejected_windows": 60,
+   "rejection_reasons": {
+    "CONTACT_UNCERTAIN": 57,
+    "CAMERA_CUT": 3
+   },
+   "per_video": {
+    "An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals": 1,
+    "Anders_Antonsen_Sameer_Verma_TOYOTA_THAILAND_OPEN_2021_QuarterFinals": 1,
+    "Carolina_Marin_Supanida_Katethong_YONEX_Thailand_Open_2021_QuarterFinals": 1
+   },
+   "missing_evidence": {
+    "player_absent_frame_rate": 0.0,
+    "shuttle_absent_frame_rate": 0.3011,
+    "opponent_absent_frame_rate": 0.0,
+    "pose_visibility_mean": 0.8769
+   },
+   "serve_measures": {
+    "pre_contact_player_presence": 1.0,
+    "post_contact_shuttle_presence": 0.7556
+   },
+   "feature_audit": {
+    "nan": 0,
+    "inf": 0,
+    "mask_violations": 0,
+    "windows_player_all_31": 3,
+    "ranges": {
+     "pose.x_rel": [
+      -0.064,
+      1.117
+     ],
+     "pose.y_rel": [
+      0.012,
+      0.902
+     ],
+     "pose.visibility": [
+      0.17,
+      1.108
+     ],
+     "player": [
+      -3.489,
+      5.532
+     ],
+     "joint": [
+      -0.424,
+      48.375
+     ],
+     "shuttle": [
+      -1454.292,
+      1633.807
+     ],
+     "interaction": [
+      -2.893,
+      2.58
+     ],
+     "opponent": [
+      0.158,
+      1.0
+     ],
+     "context": [
+      -1.0,
+      1.0
+     ]
+    }
+   }
+  },
+  "flick_serve": {
+   "feature_ready": 48,
+   "unique_videos": 10,
+   "unique_matches": 10,
+   "unique_players": 9,
+   "source_datasets": {
+    "BFMD": 48
+   },
+   "feature_sources": {
+    "BFMD_ANNOTATION": 48
+   },
+   "accepted_windows": 48,
+   "rejected_windows": 10,
+   "rejection_reasons": {
+    "CAMERA_CUT": 9,
+    "MISSING_COURT": 1
+   },
+   "per_video": {
+    "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F": 2,
+    "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF": 2,
+    "PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF": 18,
+    "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F": 1,
+    "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF": 1,
+    "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF": 1,
+    "YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF": 14,
+    "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F": 5,
+    "VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF": 1,
+    "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-6-SF": 3
+   },
+   "missing_evidence": {
+    "player_absent_frame_rate": 0.1875,
+    "shuttle_absent_frame_rate": 0.4872,
+    "opponent_absent_frame_rate": 0.1875,
+    "pose_visibility_mean": 0.5913
+   },
+   "serve_measures": {
+    "pre_contact_player_presence": 0.6125,
+    "post_contact_shuttle_presence": 0.9819
+   },
+   "feature_audit": {
+    "nan": 0,
+    "inf": 0,
+    "mask_violations": 0,
+    "windows_player_all_31": 11,
+    "ranges": {
+     "pose.x_rel": [
+      -0.008,
+      1.026
+     ],
+     "pose.y_rel": [
+      0.0,
+      0.939
+     ],
+     "pose.visibility": [
+      0.0,
+      0.988
+     ],
+     "player": [
+      -8.302,
+      9.748
+     ],
+     "joint": [
+      -0.473,
+      61.283
+     ],
+     "shuttle": [
+      -708.429,
+      804.072
+     ],
+     "interaction": [
+      -4.645,
+      4.65
+     ],
+     "opponent": [
+      0.0,
+      1.0
+     ],
+     "context": [
+      -1.0,
+      1.0
+     ]
+    }
+   }
+  },
+  "low_serve": {
+   "feature_ready": 313,
+   "unique_videos": 30,
+   "unique_matches": 30,
+   "unique_players": 26,
+   "source_datasets": {
+    "ShuttleSet": 313
+   },
+   "feature_sources": {
+    "PERCEPTION": 313
+   },
+   "accepted_windows": 313,
+   "rejected_windows": 807,
+   "rejection_reasons": {
+    "CONTACT_UNCERTAIN": 742,
+    "CAMERA_CUT": 46,
+    "PLAYER_SELECTION_UNCERTAIN": 8,
+    "MISSING_PLAYER": 5,
+    "MISSING_SHUTTLE": 6
+   },
+   "per_video": {
+    "An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals": 11,
+    "An_Se_Young_Ratchanok_Intanon_YONEX_Thailand_Open_2021_QuarterFinals": 5,
+    "Anders_ANTONSEN_Jonatan_CHRISTIE Indonesia_Masters_2020_QuarterFinals": 36,
+    "Anders_Antonsen_Sameer_Verma_TOYOTA_THAILAND_OPEN_2021_QuarterFinals": 9,
+    "Anders_Antonsen_Viktor_Axelsen_HSBC_BWF_WORLD_TOUR_FINALS_2020_Finals": 5,
+    "Anthony_Sinisuka_GINTING_Anders_ANTONSEN_Indonesia_Masters_2020_Final": 12,
+    "Anthony_Sinisuka_GINTING_Viktor_AXELSEN _Indonesia_Masters_2020_SemiFinals": 2,
+    "Anthony_Sinisuka_Ginting_Lee_Zii_Jia_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals": 22,
+    "Anthony_Sinisuka_Ginting_Rasmus_Gemke_YONEX_Thailand_Open_2021_QuarterFinals": 11,
+    "CHEN_Long_CHOU_Tien_Chen_World_Tour_Finals_Group_Stage": 1,
+    "CHOU_Tien_Chen_Jonatan_CHRISTIE_Indonesia_Open_2019_Quarter-finals": 2,
+    "Carolina_Marin_An_Se_Young_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals": 3,
+    "Carolina_Marin_An_Se_Young_TOYOTA_THAILAND_OPEN_2021_SemiFinals": 6,
+    "Carolina_Marin_Neslihan_Yigit_TOYOTA_THAILAND_OPEN_2021_QuarterFinals": 23,
+    "Carolina_Marin_Pornpawee_Chochuwong_HSBC_BWF_WORLD_TOUR_FINALS_2020_SemiFinals": 10,
+    "Carolina_Marin_Supanida_Katethong_YONEX_Thailand_Open_2021_QuarterFinals": 17,
+    "Evgeniya_Kosetskaya_Michelle_Li_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals": 7,
+    "Hans-Kristian_Solberg_Vittinghus_Anders_Antonsen_TOYOTA_THAILAND_OPEN_2021_SemiFinals": 6,
+    "Kento_MOMOTA_CHOU_Tien_Chen_Denmark_Open_2018_Finals": 7,
+    "Kento_MOMOTA_CHOU_Tien_Chen_Fuzhou_Open_2019_Finals": 4,
+    "Mia_Blichfeldt_Busanan_Ongbamrungphan_YONEX_Thailand_Open_2021_QuarterFinals": 7,
+    "NG_Ka_Long_Angus_Jonatan_CHRISTIE_Malaysia_Masters_2020_QuarterFinals": 1,
+    "Ng_Ka_Long_Angus_Kidambi_Srikanth_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals": 29,
+    "Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals": 10,
+    "Pusarla_V._Sindhu_Pornpawee_Chochuwong_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals": 2,
+    "Viktor_AXELSEN_NG_Ka_Long_Angus_Malaysia_Masters_2020_SemiFinals": 13,
+    "Viktor_Axelsen_Hans-Kristian_Solberg_VIittinghus_TOYOTA_THAILAND_OPEN_2021_Finals": 13,
+    "Viktor_Axelsen_Jonatan_Christie_YONEX_Thailand_Open_2021_QuarterFinals": 12,
+    "Viktor_Axelsen_Liew_Daren_TOYOTA_THAILAND_OPEN_2021_QuarterFinals": 16,
+    "Viktor_Axelsen_Ng_Ka_Long_Angus_YONEX_Thailand_Open_2021_Finals": 11
+   },
+   "missing_evidence": {
+    "player_absent_frame_rate": 0.0004,
+    "shuttle_absent_frame_rate": 0.4237,
+    "opponent_absent_frame_rate": 0.0571,
+    "pose_visibility_mean": 0.868
+   },
+   "serve_measures": {
+    "pre_contact_player_presence": 0.9991,
+    "post_contact_shuttle_presence": 0.7883
+   },
+   "feature_audit": {
+    "nan": 0,
+    "inf": 0,
+    "mask_violations": 0,
+    "windows_player_all_31": 311,
+    "ranges": {
+     "pose.x_rel": [
+      -0.387,
+      1.09
+     ],
+     "pose.y_rel": [
+      0.0,
+      0.963
+     ],
+     "pose.visibility": [
+      0.0,
+      1.139
+     ],
+     "player": [
+      -16.093,
+      21.898
+     ],
+     "joint": [
+      -0.451,
+      86.731
+     ],
+     "shuttle": [
+      -1363.76,
+      2497.953
+     ],
+     "interaction": [
+      -2.005,
+      2.139
+     ],
+     "opponent": [
+      -0.41,
+      1.417
+     ],
+     "context": [
+      -1.0,
+      1.0
+     ]
+    }
+   }
+  }
+ },
+ "reconciliation": {
+  "smash": {
+   "reported": 1147,
+   "tensors": 1147,
+   "unique_keys": 1147
+  },
+  "drop": {
+   "reported": 841,
+   "tensors": 841,
+   "unique_keys": 841
+  },
+  "clear": {
+   "reported": 568,
+   "tensors": 568,
+   "unique_keys": 568
+  },
+  "drive": {
+   "reported": 736,
+   "tensors": 736,
+   "unique_keys": 736
+  },
+  "lift": {
+   "reported": 1822,
+   "tensors": 1822,
+   "unique_keys": 1822
+  },
+  "net_shot": {
+   "reported": 2417,
+   "tensors": 2417,
+   "unique_keys": 2417
+  },
+  "high_serve": {
+   "reported": 3,
+   "tensors": 3,
+   "unique_keys": 3
+  },
+  "flick_serve": {
+   "reported": 48,
+   "tensors": 48,
+   "unique_keys": 48
+  },
+  "low_serve": {
+   "reported": 313,
+   "tensors": 313,
+   "unique_keys": 313
+  }
+ },
+ "paired_source_comparison": {
+  "pairs": 14,
+  "events_tried": 30,
+  "groups": {
+   "pose.x_rel": {
+    "max_abs_effect": 0.705,
+    "feature": "pose.left_hip.x_rel",
+    "median_abs_effect": 0.386
+   },
+   "pose.y_rel": {
+    "max_abs_effect": 2.86,
+    "feature": "pose.left_hip.y_rel",
+    "median_abs_effect": 1.433
+   },
+   "pose.visibility": {
+    "max_abs_effect": 4.506,
+    "feature": "pose.left_shoulder.visibility",
+    "median_abs_effect": 3.054
+   },
+   "player": {
+    "max_abs_effect": 8.256,
+    "feature": "player.present",
+    "median_abs_effect": 0.704
+   },
+   "joint": {
+    "max_abs_effect": 0.439,
+    "feature": "joint.right_elbow.court_x",
+    "median_abs_effect": 0.097
+   },
+   "shuttle": {
+    "max_abs_effect": 0.516,
+    "feature": "shuttle.vx",
+    "median_abs_effect": 0.205
+   },
+   "interaction": {
+    "max_abs_effect": 0.302,
+    "feature": "interaction.shuttle_above_player_head",
+    "median_abs_effect": 0.174
+   },
+   "opponent": {
+    "max_abs_effect": 1.239,
+    "feature": "opponent.present",
+    "median_abs_effect": 1.037
+   },
+   "context": {
+    "max_abs_effect": 0.519,
+    "feature": "context.court_valid",
+    "median_abs_effect": 0.0
+   }
+  },
+  "largest": [
+   {
+    "feature": "player.present",
+    "effect": 8.256
+   },
+   {
+    "feature": "pose.left_shoulder.visibility",
+    "effect": 4.506
+   },
+   {
+    "feature": "pose.left_hip.visibility",
+    "effect": 4.48
+   },
+   {
+    "feature": "pose.right_hip.visibility",
+    "effect": 4.281
+   },
+   {
+    "feature": "pose.right_shoulder.visibility",
+    "effect": 4.28
+   },
+   {
+    "feature": "pose.left_knee.visibility",
+    "effect": 3.957
+   },
+   {
+    "feature": "pose.right_knee.visibility",
+    "effect": 3.441
+   },
+   {
+    "feature": "pose.left_elbow.visibility",
+    "effect": 3.366
+   },
+   {
+    "feature": "pose.right_ear.visibility",
+    "effect": 3.356
+   },
+   {
+    "feature": "pose.right_elbow.visibility",
+    "effect": 3.054
+   }
+  ],
+  "presence_rates": {
+   "player_perception": 1.0,
+   "player_annotation": 0.818,
+   "shuttle_perception": 0.562,
+   "shuttle_annotation": 0.546
+  },
+  "large_effect_groups": [
+   "pose.y_rel",
+   "pose.visibility",
+   "player",
+   "opponent"
+  ]
+ },
+ "source_proxy_separability": {
+  "statistic": "window-mean pose visibility",
+  "median_by_class": {
+   "drive": 0.725,
+   "drop": 0.685,
+   "flick_serve": 0.585,
+   "low_serve": 0.851,
+   "lift": 0.686,
+   "high_serve": 0.897,
+   "smash": 0.671,
+   "net_shot": 0.689,
+   "clear": 0.691
+  },
+  "auc": {
+   "high_serve vs smash": 0.9983,
+   "high_serve vs drop": 0.9988,
+   "high_serve vs clear": 0.9982,
+   "high_serve vs drive": 0.9914,
+   "high_serve vs lift": 0.9993,
+   "high_serve vs net_shot": 0.9989,
+   "high_serve vs flick_serve": 1.0,
+   "low_serve vs smash": 0.9994,
+   "low_serve vs drop": 0.9993,
+   "low_serve vs clear": 0.9994,
+   "low_serve vs drive": 0.9958,
+   "low_serve vs lift": 0.9997,
+   "low_serve vs net_shot": 0.9995,
+   "low_serve vs flick_serve": 1.0
+  }
+ },
+ "split_feasibility": {
+  "existing_split": "badminton_dataset/unified/splits (video-level, BFMD only)",
+  "class_by_partition": {
+   "train": {
+    "smash": 797,
+    "net_shot": 1527,
+    "drive": 492,
+    "lift": 1247,
+    "clear": 437,
+    "drop": 587,
+    "flick_serve": 44
+   },
+   "val": {
+    "net_shot": 476,
+    "lift": 287,
+    "smash": 173,
+    "drive": 135,
+    "clear": 71,
+    "drop": 118
+   },
+   "test": {
+    "net_shot": 151,
+    "lift": 84,
+    "smash": 58,
+    "drop": 37,
+    "drive": 45,
+    "clear": 11,
+    "flick_serve": 1
+   },
+   "unseen_video_test": {
+    "lift": 204,
+    "drop": 99,
+    "net_shot": 263,
+    "clear": 49,
+    "smash": 119,
+    "drive": 64,
+    "flick_serve": 3
+   },
+   "UNASSIGNED (serve sources)": {
+    "low_serve": 313,
+    "high_serve": 3
+   }
+  },
+  "video_leakage": [],
+  "match_leakage": [],
+  "cross_source_video_overlap": [],
+  "player_overlap": {
+   "train_val": [
+    "anders antonsen",
+    "qi shi yu"
+   ],
+   "train_test": [
+    "anders antonsen"
+   ],
+   "val_test": [
+    "anders antonsen",
+    "wang xing zheng"
+   ],
+   "unseen_vs_train": [
+    "feng li shi",
+    "qi shi yu"
+   ],
+   "serve_sources_vs_train": [
+    "anders antonsen",
+    "chen chou tien"
+   ],
+   "serve_sources_vs_test": [
+    "anders antonsen"
+   ]
+  },
+  "unseen_video_leakage": [],
+  "unseen_video_test_classes": {
+   "lift": 204,
+   "drop": 99,
+   "net_shot": 263,
+   "clear": 49,
+   "smash": 119,
+   "drive": 64,
+   "flick_serve": 3
+  },
+  "matches_per_class": {
+   "smash": 12,
+   "drop": 12,
+   "clear": 12,
+   "drive": 12,
+   "lift": 12,
+   "net_shot": 12,
+   "high_serve": 3,
+   "flick_serve": 10,
+   "low_serve": 30
+  },
+  "classes_that_cannot_reach_train_val_test": []
+ },
+ "blind_check": {
+  "generated_at": "2026-09-29T09:51:13.003089+00:00",
+  "rows": [
+   {
+    "event_id": "fb20k_0033_10410",
+    "reference_frame": 10418,
+    "human_frame": null,
+    "status": "NOT_YET_ANNOTATED",
+    "abs_difference": null
+   },
+   {
+    "event_id": "fb20k_0033_11653",
+    "reference_frame": 11662,
+    "human_frame": null,
+    "status": "NOT_YET_ANNOTATED",
+    "abs_difference": null
+   },
+   {
+    "event_id": "fb20k_0033_19334",
+    "reference_frame": 19343,
+    "human_frame": null,
+    "status": "NOT_YET_ANNOTATED",
+    "abs_difference": null
+   },
+   {
+    "event_id": "fb20k_0033_27141",
+    "reference_frame": 27149,
+    "human_frame": null,
+    "status": "NOT_YET_ANNOTATED",
+    "abs_difference": null
+   },
+   {
+    "event_id": "fb20k_0033_28560",
+    "reference_frame": 28570,
+    "human_frame": null,
+    "status": "NOT_YET_ANNOTATED",
+    "abs_difference": null
+   },
+   {
+    "event_id": "fb20k_0033_33959",
+    "reference_frame": 33970,
+    "human_frame": null,
+    "status": "NOT_YET_ANNOTATED",
+    "abs_difference": null
+   },
+   {
+    "event_id": "fb20k_0033_40900",
+    "reference_frame": 40911,
+    "human_frame": null,
+    "status": "NOT_YET_ANNOTATED",
+    "abs_difference": null
+   },
+   {
+    "event_id": "fb20k_0033_42368",
+    "reference_frame": 42381,
+    "human_frame": null,
+    "status": "NOT_YET_ANNOTATED",
+    "abs_difference": null
+   },
+   {
+    "event_id": "fb20k_0034_53793",
+    "reference_frame": 53801,
+    "human_frame": null,
+    "status": "NOT_YET_ANNOTATED",
+    "abs_difference": null
+   },
+   {
+    "event_id": "fb20k_0034_96901",
+    "reference_frame": 96909,
+    "human_frame": null,
+    "status": "NOT_YET_ANNOTATED",
+    "abs_difference": null
+   },
+   {
+    "event_id": "fb20k_0036_16951",
+    "reference_frame": 16959,
+    "human_frame": null,
+    "status": "NOT_YET_ANNOTATED",
+    "abs_difference": null
+   },
+   {
+    "event_id": "fb20k_0038_15924",
+    "reference_frame": 15932,
+    "human_frame": null,
+    "status": "NOT_YET_ANNOTATED",
+    "abs_difference": null
+   },
+   {
+    "event_id": "fb20k_0039_27393",
+    "reference_frame": 27401,
+    "human_frame": null,
+    "status": "NOT_YET_ANNOTATED",
+    "abs_difference": null
+   }
+  ],
+  "distribution": {
+   "not yet annotated": 13
+  },
+  "cumulative": {
+   "exact": 0,
+   "within_1": 0,
+   "within_3": 0,
+   "within_5": 0
+  },
+  "greater_than_5": 0,
+  "note": "validation only: a human frame is never changed to match the reference"
+ },
+ "high_serve": {
+  "candidates": 249,
+  "human_reviewed": 0,
+  "contact_confirmed": 0,
+  "contact_uncertain": 0,
+  "rejected_by_reviewer": 0,
+  "deferred_awaiting_human_review": 249,
+  "accepted_5c": 0
+ },
+ "bfmd_uniform_qc": {
+  "windows_checked": 8214,
+  "passed": 7579,
+  "by_class": {
+   "smash": {
+    "checked": 1267,
+    "passed": 1147
+   },
+   "drop": {
+    "checked": 866,
+    "passed": 841
+   },
+   "clear": {
+    "checked": 584,
+    "passed": 568
+   },
+   "drive": {
+    "checked": 786,
+    "passed": 736
+   },
+   "lift": {
+    "checked": 1965,
+    "passed": 1822
+   },
+   "net_shot": {
+    "checked": 2688,
+    "passed": 2417
+   },
+   "flick_serve": {
+    "checked": 58,
+    "passed": 48
+   }
+  },
+  "any_failure_tally": {
+   "MISSING_COURT": 265,
+   "PLAYER_SELECTION_UNCERTAIN": 344,
+   "CAMERA_CUT": 130,
+   "MISSING_PLAYER": 1,
+   "MISSING_SHUTTLE": 4,
+   "DUPLICATE_EVENT": 3
+  }
+ },
+ "feature_artifacts": {
+  "outputs/phase5d/bfmd_windows.npz": {
+   "sha256": "8b91d57ea2bf68e5ec091ba70528201cb287c250c13442dfafff8f667df1e016",
+   "mtime": 1790669069.7462943
+  },
+  "outputs/phase5c/low_serve_features.npz": {
+   "sha256": "374559eb2724896dc7cf751244f4339936b08eafb818bbe59a69be0a9ebbf3a2",
+   "mtime": 1790660105.7736433
+  },
+  "outputs/phase5b/serve_seed_features.npz": {
+   "sha256": "2e675fdca867c48e77719fe7c09872520c0f9e2fd58b47d6a078481e91ef92e2",
+   "mtime": 1790594288.3356428
+  },
+  "outputs/phase5c/high_serve_features.npz": {
+   "sha256": "4a440beab42350f32fc6f7a93596c6b73e3f9b522cdc9d4c81bbb41e2335c7c7",
+   "mtime": 1790669446.3650634
+  },
+  "outputs/stroke_windows/BFMD_offline.npz": {
+   "sha256": "acbeb44020f07f1436ed92ef2af48b15c486bcc07a354141526b963b85b026b7",
+   "mtime": 1789717555.756783
+  }
+ },
+ "feature_index": "outputs/phase5d/final_feature_index.jsonl",
+ "rights": "every source is LICENSE_BLOCKED for production (reports/serve_dataset_audit.json); split readiness is a data question and grants no licence",
+ "freshness": {
+  "newest_feature_artifact_mtime": 1790669446.3650634,
+  "report_mtimes": {
+   "reports/PHASE_5D_FINAL_DATASET_READINESS_REPORT.md": 1790675477.3700426,
+   "reports/PHASE_5D_CLASS_DISTRIBUTION.md": 1790675477.3700426,
+   "reports/PHASE_5D_SPLIT_FEASIBILITY.md": 1790675477.3700426,
+   "reports/phase5d_final_readiness.json": 1790675477.3734047
+  },
+  "stale_reports": []
+ }
+}

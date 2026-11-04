@@ -1,0 +1,1084 @@
+{
+ "generated_by": "scripts/check_serve_source_leakage.py",
+ "generated_at": "2026-09-27T15:01:36.668197+00:00",
+ "thresholds": {
+  "duration_tolerance_s": 2.0,
+  "hash_samples": 5,
+  "hash_match_bits": 10
+ },
+ "finebadminton_videos": 70,
+ "compared_against": [
+  "BFMD",
+  "BadmintonDB",
+  "ShuttleSet",
+  "ShuttleSet22"
+ ],
+ "rows": [
+  {
+   "finebadminton_video": "0001",
+   "players": [
+    "Chou Tien Chen",
+    "Jonatan Christie"
+   ],
+   "dataset": "ShuttleSet",
+   "match": "CHOU_Tien_Chen_Jonatan_CHRISTIE_Indonesia_Open_2019_Quarter-finals",
+   "other_players": [
+    "chen chou tien",
+    "christie jonatan"
+   ],
+   "finebadminton_duration": {
+    "fps": 30.0,
+    "frames": 126450,
+    "seconds": 4215.0
+   },
+   "other_duration": {
+    "fps": 25.0,
+    "frames": 130581,
+    "seconds": 5223.24
+   },
+   "other_video": "data/raw/broadcast/ShuttleSet/yt_yD6WKVqsAKc/source.mp4",
+   "verdict": "DIFFERENT_VIDEO_SAME_PLAYERS",
+   "duration_delta_s": -1008.24
+  },
+  {
+   "finebadminton_video": "0001",
+   "players": [
+    "Chou Tien Chen",
+    "Jonatan Christie"
+   ],
+   "dataset": "ShuttleSet",
+   "match": "CHOU_Tien_Chen_Jonatan_CHRISTIE_Sudirman_Cup_2019_Quarter-finals",
+   "other_players": [
+    "chen chou tien",
+    "christie jonatan"
+   ],
+   "finebadminton_duration": {
+    "fps": 30.0,
+    "frames": 126450,
+    "seconds": 4215.0
+   },
+   "other_duration": {
+    "fps": 25.0,
+    "frames": 73738,
+    "seconds": 2949.52
+   },
+   "other_video": "data/raw/broadcast/ShuttleSet/yt_8E98Gpk-fOM/source.mp4",
+   "verdict": "DIFFERENT_VIDEO_SAME_PLAYERS",
+   "duration_delta_s": 1265.48
+  },
+  {
+   "finebadminton_video": "0010",
+   "players": [
+    "Anders Antonsen",
+    "Kenta Nishimoto"
+   ],
+   "dataset": "ShuttleSet22",
+   "match": "Kenta_NISHIMOTO_Anders_ANTONSEN_Japan_Open_2022_SemiFinals",
+   "other_players": [
+    "anders antonsen",
+    "kenta nishimoto"
+   ],
+   "finebadminton_duration": {
+    "fps": 30.0,
+    "frames": 29055,
+    "seconds": 968.5
+   },
+   "verdict": "UNRESOLVED_NO_LOCAL_VIDEO"
+  },
+  {
+   "finebadminton_video": "0011",
+   "players": [
+    "Kento MOMOTA",
+    "Viktor AXELSEN"
+   ],
+   "dataset": "ShuttleSet",
+   "match": "Kento_MOMOTA_Viktor_AXELSEN_Malaysia_Masters_2020_Finals",
+   "other_players": [
+    "axelsen viktor",
+    "kento momota"
+   ],
+   "finebadminton_duration": {
+    "fps": 25.0,
+    "frames": 113751,
+    "seconds": 4550.04
+   },
+   "other_duration": {
+    "fps": 25.0,
+    "frames": 113751,
+    "seconds": 4550.04
+   },
+   "other_video": "data/raw/broadcast/ShuttleSet/yt_boQC4J4E1ZQ/source.mp4",
+   "duration_delta_s": 0.0,
+   "frame_count_equal": true,
+   "frame_hash_distances": [
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "verdict": "SAME_BROADCAST"
+  },
+  {
+   "finebadminton_video": "0011",
+   "players": [
+    "Kento MOMOTA",
+    "Viktor AXELSEN"
+   ],
+   "dataset": "ShuttleSet22",
+   "match": "Viktor_AXELSEN_Kento_MOMOTA_PETRONAS_Malaysia_Open_2022_Finals",
+   "other_players": [
+    "axelsen viktor",
+    "kento momota"
+   ],
+   "finebadminton_duration": {
+    "fps": 25.0,
+    "frames": 113751,
+    "seconds": 4550.04
+   },
+   "verdict": "UNRESOLVED_NO_LOCAL_VIDEO"
+  },
+  {
+   "finebadminton_video": "0021",
+   "players": [
+    "Anders Antonsen",
+    "Jonatan Christie"
+   ],
+   "dataset": "ShuttleSet",
+   "match": "Anders_ANTONSEN_Jonatan_CHRISTIE Indonesia_Masters_2020_QuarterFinals",
+   "other_players": [
+    "anders antonsen",
+    "christie jonatan"
+   ],
+   "finebadminton_duration": {
+    "fps": 25.0,
+    "frames": 78759,
+    "seconds": 3150.36
+   },
+   "other_duration": {
+    "fps": 25.0,
+    "frames": 120939,
+    "seconds": 4837.56
+   },
+   "other_video": "data/raw/broadcast/ShuttleSet/yt_5W6txLGZ1Rs/source.mp4",
+   "verdict": "DIFFERENT_VIDEO_SAME_PLAYERS",
+   "duration_delta_s": -1687.2
+  },
+  {
+   "finebadminton_video": "0022",
+   "players": [
+    "Akane Yamaguchi",
+    "Carolina Marin"
+   ],
+   "dataset": "ShuttleSet22",
+   "match": "Carolina_MARIN_Akane_YAMAGUCHI_French_Open_2022_SemiFinals",
+   "other_players": [
+    "akane yamaguchi",
+    "carolina marin"
+   ],
+   "finebadminton_duration": {
+    "fps": 24.736,
+    "frames": 77171,
+    "seconds": 3119.82
+   },
+   "verdict": "UNRESOLVED_NO_LOCAL_VIDEO"
+  },
+  {
+   "finebadminton_video": "0030",
+   "players": [
+    "Ng Ka Long Angus",
+    "Viktor Axelsen"
+   ],
+   "dataset": "ShuttleSet",
+   "match": "Viktor_AXELSEN_NG_Ka_Long_Angus_Malaysia_Masters_2020_SemiFinals",
+   "other_players": [
+    "angus ka long ng",
+    "axelsen viktor"
+   ],
+   "finebadminton_duration": {
+    "fps": 24.635,
+    "frames": 59204,
+    "seconds": 2403.23
+   },
+   "other_duration": {
+    "fps": 25.0,
+    "frames": 81650,
+    "seconds": 3266.0
+   },
+   "other_video": "data/raw/broadcast/ShuttleSet/yt_4e3JJ4rvT3Q/source.mp4",
+   "verdict": "DIFFERENT_VIDEO_SAME_PLAYERS",
+   "duration_delta_s": -862.77
+  },
+  {
+   "finebadminton_video": "0030",
+   "players": [
+    "Ng Ka Long Angus",
+    "Viktor Axelsen"
+   ],
+   "dataset": "ShuttleSet",
+   "match": "Viktor_Axelsen_Ng_Ka_Long_Angus_YONEX_Thailand_Open_2021_Finals",
+   "other_players": [
+    "angus ka long ng",
+    "axelsen viktor"
+   ],
+   "finebadminton_duration": {
+    "fps": 24.635,
+    "frames": 59204,
+    "seconds": 2403.23
+   },
+   "other_duration": {
+    "fps": 30.0,
+    "frames": 114600,
+    "seconds": 3820.0
+   },
+   "other_video": "data/raw/broadcast/ShuttleSet/yt_IuXmsimDOW8/source.mp4",
+   "verdict": "DIFFERENT_VIDEO_SAME_PLAYERS",
+   "duration_delta_s": -1416.77
+  },
+  {
+   "finebadminton_video": "0033",
+   "players": [
+    "An Se Young",
+    "Pornpawee Chochuwong"
+   ],
+   "dataset": "ShuttleSet",
+   "match": "An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals",
+   "other_players": [
+    "an se young",
+    "chochuwong pornpawee"
+   ],
+   "finebadminton_duration": {
+    "fps": 30.0,
+    "frames": 97500,
+    "seconds": 3250.0
+   },
+   "other_duration": {
+    "fps": 30.0,
+    "frames": 97500,
+    "seconds": 3250.0
+   },
+   "other_video": "data/raw/broadcast/ShuttleSet/yt_TXT-qlniM90/source.mp4",
+   "duration_delta_s": 0.0,
+   "frame_count_equal": true,
+   "frame_hash_distances": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "verdict": "SAME_BROADCAST"
+  },
+  {
+   "finebadminton_video": "0033",
+   "players": [
+    "An Se Young",
+    "Pornpawee Chochuwong"
+   ],
+   "dataset": "ShuttleSet22",
+   "match": "AN_Se_Young_Pornpawee_CHOCHUWONG_Korea_Open_Badminton_Championships_2022_Finals",
+   "other_players": [
+    "an se young",
+    "chochuwong pornpawee"
+   ],
+   "finebadminton_duration": {
+    "fps": 30.0,
+    "frames": 97500,
+    "seconds": 3250.0
+   },
+   "verdict": "UNRESOLVED_NO_LOCAL_VIDEO"
+  },
+  {
+   "finebadminton_video": "0034",
+   "players": [
+    "Anders Antonsen",
+    "Sameer Verma"
+   ],
+   "dataset": "ShuttleSet",
+   "match": "Anders_Antonsen_Sameer_Verma_TOYOTA_THAILAND_OPEN_2021_QuarterFinals",
+   "other_players": [
+    "anders antonsen",
+    "sameer verma"
+   ],
+   "finebadminton_duration": {
+    "fps": 30.0,
+    "frames": 164250,
+    "seconds": 5475.0
+   },
+   "other_duration": {
+    "fps": 30.0,
+    "frames": 164250,
+    "seconds": 5475.0
+   },
+   "other_video": "data/raw/broadcast/ShuttleSet/yt_YP8YlZkrQq8/source.mp4",
+   "duration_delta_s": 0.0,
+   "frame_count_equal": true,
+   "frame_hash_distances": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "verdict": "SAME_BROADCAST"
+  },
+  {
+   "finebadminton_video": "0035",
+   "players": [
+    "CHOU Tien Chen",
+    "Kento MOMOTA"
+   ],
+   "dataset": "ShuttleSet",
+   "match": "Kento_MOMOTA_CHOU_Tien_Chen_Denmark_Open_2018_Finals",
+   "other_players": [
+    "chen chou tien",
+    "kento momota"
+   ],
+   "finebadminton_duration": {
+    "fps": 25.0,
+    "frames": 151301,
+    "seconds": 6052.04
+   },
+   "other_duration": {
+    "fps": 25.0,
+    "frames": 151301,
+    "seconds": 6052.04
+   },
+   "other_video": "data/raw/broadcast/ShuttleSet/yt_SYyvDrUgClc/source.mp4",
+   "duration_delta_s": 0.0,
+   "frame_count_equal": true,
+   "frame_hash_distances": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "verdict": "SAME_BROADCAST"
+  },
+  {
+   "finebadminton_video": "0035",
+   "players": [
+    "CHOU Tien Chen",
+    "Kento MOMOTA"
+   ],
+   "dataset": "ShuttleSet",
+   "match": "Kento_MOMOTA_CHOU_Tien_Chen_Fuzhou_Open_2018_Finals",
+   "other_players": [
+    "chen chou tien",
+    "kento momota"
+   ],
+   "finebadminton_duration": {
+    "fps": 25.0,
+    "frames": 151301,
+    "seconds": 6052.04
+   },
+   "other_duration": {
+    "fps": 25.0,
+    "frames": 128780,
+    "seconds": 5151.2
+   },
+   "other_video": "data/raw/broadcast/ShuttleSet/yt_xhUi2KpmVkI/source.mp4",
+   "verdict": "DIFFERENT_VIDEO_SAME_PLAYERS",
+   "duration_delta_s": 900.84
+  },
+  {
+   "finebadminton_video": "0035",
+   "players": [
+    "CHOU Tien Chen",
+    "Kento MOMOTA"
+   ],
+   "dataset": "ShuttleSet",
+   "match": "Kento_MOMOTA_CHOU_Tien_Chen_Fuzhou_Open_2019_Finals",
+   "other_players": [
+    "chen chou tien",
+    "kento momota"
+   ],
+   "finebadminton_duration": {
+    "fps": 25.0,
+    "frames": 151301,
+    "seconds": 6052.04
+   },
+   "other_duration": {
+    "fps": 25.0,
+    "frames": 154393,
+    "seconds": 6175.72
+   },
+   "other_video": "data/raw/broadcast/ShuttleSet/yt_O669aZhH0LI/source.mp4",
+   "verdict": "DIFFERENT_VIDEO_SAME_PLAYERS",
+   "duration_delta_s": -123.68
+  },
+  {
+   "finebadminton_video": "0035",
+   "players": [
+    "CHOU Tien Chen",
+    "Kento MOMOTA"
+   ],
+   "dataset": "ShuttleSet",
+   "match": "Kento_MOMOTA_CHOU_Tien_Chen_KOREA_OPEN_2019_Final",
+   "other_players": [
+    "chen chou tien",
+    "kento momota"
+   ],
+   "finebadminton_duration": {
+    "fps": 25.0,
+    "frames": 151301,
+    "seconds": 6052.04
+   },
+   "other_duration": {
+    "fps": 25.0,
+    "frames": 107901,
+    "seconds": 4316.04
+   },
+   "other_video": "data/raw/broadcast/ShuttleSet/yt_eugfCRwSBJo/source.mp4",
+   "verdict": "DIFFERENT_VIDEO_SAME_PLAYERS",
+   "duration_delta_s": 1736.0
+  },
+  {
+   "finebadminton_video": "0035",
+   "players": [
+    "CHOU Tien Chen",
+    "Kento MOMOTA"
+   ],
+   "dataset": "ShuttleSet",
+   "match": "Kento_MOMOTA_CHOU_Tien_Chen_Malaysia_Open_2018_QuarterFinals",
+   "other_players": [
+    "chen chou tien",
+    "kento momota"
+   ],
+   "finebadminton_duration": {
+    "fps": 25.0,
+    "frames": 151301,
+    "seconds": 6052.04
+   },
+   "other_duration": {
+    "fps": 25.0,
+    "frames": 102329,
+    "seconds": 4093.16
+   },
+   "other_video": "data/raw/broadcast/ShuttleSet/yt_Y0tCJ6DWXKM/source.mp4",
+   "verdict": "DIFFERENT_VIDEO_SAME_PLAYERS",
+   "duration_delta_s": 1958.88
+  },
+  {
+   "finebadminton_video": "0036",
+   "players": [
+    "CHEN Long",
+    "CHOU Tien Chen"
+   ],
+   "dataset": "ShuttleSet",
+   "match": "CHEN_Long_CHOU_Tien_Chen_Denmark_Open_2019_QuarterFinal",
+   "other_players": [
+    "chen chou tien",
+    "chen long"
+   ],
+   "finebadminton_duration": {
+    "fps": 25.0,
+    "frames": 103476,
+    "seconds": 4139.04
+   },
+   "other_duration": {
+    "fps": 25.0,
+    "frames": 103476,
+    "seconds": 4139.04
+   },
+   "other_video": "data/raw/broadcast/ShuttleSet/yt_y6QbtrTV-K0/source.mp4",
+   "duration_delta_s": 0.0,
+   "frame_count_equal": true,
+   "frame_hash_distances": [
+    3,
+    0,
+    1,
+    0,
+    1
+   ],
+   "verdict": "SAME_BROADCAST"
+  },
+  {
+   "finebadminton_video": "0036",
+   "players": [
+    "CHEN Long",
+    "CHOU Tien Chen"
+   ],
+   "dataset": "ShuttleSet",
+   "match": "CHEN_Long_CHOU_Tien_Chen_World_Tour_Finals_Group_Stage",
+   "other_players": [
+    "chen chou tien",
+    "chen long"
+   ],
+   "finebadminton_duration": {
+    "fps": 25.0,
+    "frames": 103476,
+    "seconds": 4139.04
+   },
+   "other_duration": {
+    "fps": 25.0,
+    "frames": 95417,
+    "seconds": 3816.68
+   },
+   "other_video": "data/raw/broadcast/ShuttleSet/yt_-aOI9_JxoWc/source.mp4",
+   "verdict": "DIFFERENT_VIDEO_SAME_PLAYERS",
+   "duration_delta_s": 322.36
+  },
+  {
+   "finebadminton_video": "0037",
+   "players": [
+    "Kidambi Srikanth",
+    "Ng Ka Long Angus"
+   ],
+   "dataset": "ShuttleSet",
+   "match": "Ng_Ka_Long_Angus_Kidambi_Srikanth_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals",
+   "other_players": [
+    "angus ka long ng",
+    "kidambi srikanth"
+   ],
+   "finebadminton_duration": {
+    "fps": 30.0,
+    "frames": 133950,
+    "seconds": 4465.0
+   },
+   "other_duration": {
+    "fps": 30.0,
+    "frames": 133950,
+    "seconds": 4465.0
+   },
+   "other_video": "data/raw/broadcast/ShuttleSet/yt_yr2JQTdzNjY/source.mp4",
+   "duration_delta_s": 0.0,
+   "frame_count_equal": true,
+   "frame_hash_distances": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "verdict": "SAME_BROADCAST"
+  },
+  {
+   "finebadminton_video": "0038",
+   "players": [
+    "Busanan Ongbamrungphan",
+    "Mia Blichfeldt"
+   ],
+   "dataset": "ShuttleSet",
+   "match": "Mia_Blichfeldt_Busanan_Ongbamrungphan_YONEX_Thailand_Open_2021_QuarterFinals",
+   "other_players": [
+    "blichfeldt mia",
+    "busanan ongbamrungphan"
+   ],
+   "finebadminton_duration": {
+    "fps": 30.0,
+    "frames": 100896,
+    "seconds": 3363.2
+   },
+   "other_duration": {
+    "fps": 30.0,
+    "frames": 100896,
+    "seconds": 3363.2
+   },
+   "other_video": "data/raw/broadcast/ShuttleSet/yt_8u_UHCnYSkk/source.mp4",
+   "duration_delta_s": 0.0,
+   "frame_count_equal": true,
+   "frame_hash_distances": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "verdict": "SAME_BROADCAST"
+  },
+  {
+   "finebadminton_video": "0039",
+   "players": [
+    "Carolina Marin",
+    "Supanida Katethong"
+   ],
+   "dataset": "ShuttleSet",
+   "match": "Carolina_Marin_Supanida_Katethong_YONEX_Thailand_Open_2021_QuarterFinals",
+   "other_players": [
+    "carolina marin",
+    "katethong supanida"
+   ],
+   "finebadminton_duration": {
+    "fps": 30.0,
+    "frames": 94493,
+    "seconds": 3149.77
+   },
+   "other_duration": {
+    "fps": 30.0,
+    "frames": 94493,
+    "seconds": 3149.77
+   },
+   "other_video": "data/raw/broadcast/ShuttleSet/yt_FZPrpoGdyHI/source.mp4",
+   "duration_delta_s": 0.0,
+   "frame_count_equal": true,
+   "frame_hash_distances": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "verdict": "SAME_BROADCAST"
+  },
+  {
+   "finebadminton_video": "0040",
+   "players": [
+    "CHOU Tien Chen",
+    "Kento MOMOTA"
+   ],
+   "dataset": "ShuttleSet",
+   "match": "Kento_MOMOTA_CHOU_Tien_Chen_Denmark_Open_2018_Finals",
+   "other_players": [
+    "chen chou tien",
+    "kento momota"
+   ],
+   "finebadminton_duration": {
+    "fps": 25.0,
+    "frames": 154393,
+    "seconds": 6175.72
+   },
+   "other_duration": {
+    "fps": 25.0,
+    "frames": 151301,
+    "seconds": 6052.04
+   },
+   "other_video": "data/raw/broadcast/ShuttleSet/yt_SYyvDrUgClc/source.mp4",
+   "verdict": "DIFFERENT_VIDEO_SAME_PLAYERS",
+   "duration_delta_s": 123.68
+  },
+  {
+   "finebadminton_video": "0040",
+   "players": [
+    "CHOU Tien Chen",
+    "Kento MOMOTA"
+   ],
+   "dataset": "ShuttleSet",
+   "match": "Kento_MOMOTA_CHOU_Tien_Chen_Fuzhou_Open_2018_Finals",
+   "other_players": [
+    "chen chou tien",
+    "kento momota"
+   ],
+   "finebadminton_duration": {
+    "fps": 25.0,
+    "frames": 154393,
+    "seconds": 6175.72
+   },
+   "other_duration": {
+    "fps": 25.0,
+    "frames": 128780,
+    "seconds": 5151.2
+   },
+   "other_video": "data/raw/broadcast/ShuttleSet/yt_xhUi2KpmVkI/source.mp4",
+   "verdict": "DIFFERENT_VIDEO_SAME_PLAYERS",
+   "duration_delta_s": 1024.52
+  },
+  {
+   "finebadminton_video": "0040",
+   "players": [
+    "CHOU Tien Chen",
+    "Kento MOMOTA"
+   ],
+   "dataset": "ShuttleSet",
+   "match": "Kento_MOMOTA_CHOU_Tien_Chen_Fuzhou_Open_2019_Finals",
+   "other_players": [
+    "chen chou tien",
+    "kento momota"
+   ],
+   "finebadminton_duration": {
+    "fps": 25.0,
+    "frames": 154393,
+    "seconds": 6175.72
+   },
+   "other_duration": {
+    "fps": 25.0,
+    "frames": 154393,
+    "seconds": 6175.72
+   },
+   "other_video": "data/raw/broadcast/ShuttleSet/yt_O669aZhH0LI/source.mp4",
+   "duration_delta_s": 0.0,
+   "frame_count_equal": true,
+   "frame_hash_distances": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "verdict": "SAME_BROADCAST"
+  },
+  {
+   "finebadminton_video": "0040",
+   "players": [
+    "CHOU Tien Chen",
+    "Kento MOMOTA"
+   ],
+   "dataset": "ShuttleSet",
+   "match": "Kento_MOMOTA_CHOU_Tien_Chen_KOREA_OPEN_2019_Final",
+   "other_players": [
+    "chen chou tien",
+    "kento momota"
+   ],
+   "finebadminton_duration": {
+    "fps": 25.0,
+    "frames": 154393,
+    "seconds": 6175.72
+   },
+   "other_duration": {
+    "fps": 25.0,
+    "frames": 107901,
+    "seconds": 4316.04
+   },
+   "other_video": "data/raw/broadcast/ShuttleSet/yt_eugfCRwSBJo/source.mp4",
+   "verdict": "DIFFERENT_VIDEO_SAME_PLAYERS",
+   "duration_delta_s": 1859.68
+  },
+  {
+   "finebadminton_video": "0040",
+   "players": [
+    "CHOU Tien Chen",
+    "Kento MOMOTA"
+   ],
+   "dataset": "ShuttleSet",
+   "match": "Kento_MOMOTA_CHOU_Tien_Chen_Malaysia_Open_2018_QuarterFinals",
+   "other_players": [
+    "chen chou tien",
+    "kento momota"
+   ],
+   "finebadminton_duration": {
+    "fps": 25.0,
+    "frames": 154393,
+    "seconds": 6175.72
+   },
+   "other_duration": {
+    "fps": 25.0,
+    "frames": 102329,
+    "seconds": 4093.16
+   },
+   "other_video": "data/raw/broadcast/ShuttleSet/yt_Y0tCJ6DWXKM/source.mp4",
+   "verdict": "DIFFERENT_VIDEO_SAME_PLAYERS",
+   "duration_delta_s": 2082.56
+  },
+  {
+   "finebadminton_video": "0041",
+   "players": [
+    "Anders Antonsen",
+    "Shi Yu Qi"
+   ],
+   "dataset": "BFMD",
+   "match": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "other_players": [
+    "anders antonsen",
+    "qi shi yu"
+   ],
+   "finebadminton_duration": {
+    "fps": 30.0,
+    "frames": 132232,
+    "seconds": 4407.73
+   },
+   "other_duration": {
+    "fps": 30.0,
+    "frames": 140700,
+    "seconds": 4690.0
+   },
+   "other_video": "dataset/BFMD_data/videos/KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF.mp4",
+   "verdict": "DIFFERENT_VIDEO_SAME_PLAYERS",
+   "duration_delta_s": -282.27
+  },
+  {
+   "finebadminton_video": "0041",
+   "players": [
+    "Anders Antonsen",
+    "Shi Yu Qi"
+   ],
+   "dataset": "BFMD",
+   "match": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "other_players": [
+    "anders antonsen",
+    "qi shi yu"
+   ],
+   "finebadminton_duration": {
+    "fps": 30.0,
+    "frames": 132232,
+    "seconds": 4407.73
+   },
+   "other_duration": {
+    "fps": 30.0,
+    "frames": 96450,
+    "seconds": 3215.0
+   },
+   "other_video": "dataset/BFMD_data/videos/PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F.mp4",
+   "verdict": "DIFFERENT_VIDEO_SAME_PLAYERS",
+   "duration_delta_s": 1192.73
+  },
+  {
+   "finebadminton_video": "0071",
+   "players": [
+    "An Se Young",
+    "Gregoria Mariska Tunjung"
+   ],
+   "dataset": "ShuttleSet22",
+   "match": "AN_Se_Young_Gregoria_Mariska_TUNJUNG_Malaysia_Masters_2022_SemiFinals",
+   "other_players": [
+    "an se young",
+    "gregoria mariska tunjung"
+   ],
+   "finebadminton_duration": {
+    "fps": 30.0,
+    "frames": 96300,
+    "seconds": 3210.0
+   },
+   "verdict": "UNRESOLVED_NO_LOCAL_VIDEO"
+  }
+ ],
+ "negative_controls": [
+  {
+   "finebadminton_video": "0011",
+   "decoy_match": "An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals",
+   "frame_hash_distances": [
+    10,
+    5,
+    23,
+    6,
+    22
+   ],
+   "control_passed_as_same": true
+  },
+  {
+   "finebadminton_video": "0033",
+   "decoy_match": "An_Se_Young_Ratchanok_Intanon_YONEX_Thailand_Open_2021_QuarterFinals",
+   "frame_hash_distances": [
+    42,
+    13,
+    17,
+    40,
+    22
+   ],
+   "control_passed_as_same": false
+  },
+  {
+   "finebadminton_video": "0034",
+   "decoy_match": "An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals",
+   "frame_hash_distances": [
+    23,
+    10,
+    27,
+    20,
+    22
+   ],
+   "control_passed_as_same": false
+  },
+  {
+   "finebadminton_video": "0035",
+   "decoy_match": "An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals",
+   "frame_hash_distances": [
+    11,
+    14,
+    26,
+    16,
+    16
+   ],
+   "control_passed_as_same": false
+  },
+  {
+   "finebadminton_video": "0036",
+   "decoy_match": "An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals",
+   "frame_hash_distances": [
+    15,
+    19,
+    27,
+    24,
+    23
+   ],
+   "control_passed_as_same": false
+  },
+  {
+   "finebadminton_video": "0037",
+   "decoy_match": "An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals",
+   "frame_hash_distances": [
+    22,
+    17,
+    28,
+    23,
+    22
+   ],
+   "control_passed_as_same": false
+  },
+  {
+   "finebadminton_video": "0038",
+   "decoy_match": "An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals",
+   "frame_hash_distances": [
+    16,
+    10,
+    28,
+    31,
+    20
+   ],
+   "control_passed_as_same": false
+  },
+  {
+   "finebadminton_video": "0039",
+   "decoy_match": "An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals",
+   "frame_hash_distances": [
+    29,
+    23,
+    19,
+    13,
+    24
+   ],
+   "control_passed_as_same": false
+  },
+  {
+   "finebadminton_video": "0040",
+   "decoy_match": "An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals",
+   "frame_hash_distances": [
+    15,
+    21,
+    25,
+    19,
+    19
+   ],
+   "control_passed_as_same": false
+  }
+ ],
+ "fine_badminton_zenodo": {
+  "status": "CHECKED",
+  "rows": [
+   {
+    "zenodo_video": "2011 OSIM BWF World Superseries Finals-MS-MS - Group A-Chong Wei Lee vs. Peter Hoeg Gade.mp4",
+    "duration": {
+     "fps": 25.0,
+     "frames": 62401,
+     "seconds": 2496.04
+    },
+    "corpus_videos_compared": 73,
+    "duration_matches": [],
+    "verdict": "NO_DURATION_MATCH"
+   },
+   {
+    "zenodo_video": "2011 OSIM BWF World Superseries Finals-MS-MS - Group B-Dan Lin vs. Kenichi Tago.mp4",
+    "duration": {
+     "fps": 25.0,
+     "frames": 73262,
+     "seconds": 2930.48
+    },
+    "corpus_videos_compared": 73,
+    "duration_matches": [],
+    "verdict": "NO_DURATION_MATCH"
+   },
+   {
+    "zenodo_video": "2014 THE STAR AUSTRALIAN BADMINTON OPEN-F-MS-Lin Dan (CHN) VS Simon Santoso (INA).mp4",
+    "duration": {
+     "fps": 25.0,
+     "frames": 142222,
+     "seconds": 5688.88
+    },
+    "corpus_videos_compared": 73,
+    "duration_matches": [],
+    "verdict": "NO_DURATION_MATCH"
+   },
+   {
+    "zenodo_video": "SF - 2014 China Open -  Lin Dan vs Chou Tien Chen.mp4",
+    "duration": {
+     "fps": 25.0,
+     "frames": 79469,
+     "seconds": 3178.76
+    },
+    "corpus_videos_compared": 73,
+    "duration_matches": [],
+    "verdict": "NO_DURATION_MATCH"
+   },
+   {
+    "zenodo_video": "TOTAL BWF World Championships 2017 _ Badminton F M3-MS _ Lin Dan vs Viktor Axelsen.mp4",
+    "duration": {
+     "fps": 25.033,
+     "frames": 120015,
+     "seconds": 4794.28
+    },
+    "corpus_videos_compared": 73,
+    "duration_matches": [
+     {
+      "video": "PETRONAS-Malaysia-Open-2023-Rankireddy-Shetty-IND-7-vs.-Liu-Ou-CHN-QF.mp4",
+      "duration": {
+       "fps": 30.0,
+       "frames": 143783,
+       "seconds": 4792.77
+      },
+      "frame_hash_distances": [
+       18,
+       26,
+       13,
+       12,
+       23
+      ],
+      "same_by_hash": false
+     }
+    ],
+    "verdict": "DURATION_MATCH_ONLY"
+   },
+   {
+    "zenodo_video": "[1080P] Lee Chong Wei vs Kento Momota - 2018 Badminton Asian Championship Semi Final.mp4",
+    "duration": {
+     "fps": 29.97,
+     "frames": 94861,
+     "seconds": 3165.2
+    },
+    "corpus_videos_compared": 73,
+    "duration_matches": [],
+    "verdict": "NO_DURATION_MATCH"
+   },
+   {
+    "zenodo_video": "[4K50FPS] BEST MS MATCH！Lin Dan vs Lee Chong Wei _ 2011 World Championships.mp4",
+    "duration": {
+     "fps": 25.0,
+     "frames": 32651,
+     "seconds": 1306.04
+    },
+    "corpus_videos_compared": 73,
+    "duration_matches": [],
+    "verdict": "NO_DURATION_MATCH"
+   },
+   {
+    "zenodo_video": "[Full] Badminton Lin Dan vs Lee Chong Wei 2010 Asian Games MS Final.mp4",
+    "duration": {
+     "fps": 25.0,
+     "frames": 130420,
+     "seconds": 5216.8
+    },
+    "corpus_videos_compared": 73,
+    "duration_matches": [],
+    "verdict": "NO_DURATION_MATCH"
+   },
+   {
+    "zenodo_video": "[HD] SF - 2014 Asian Games - MS - LIN Dan vs LEE Chong Wei (1).mp4",
+    "duration": {
+     "fps": 25.0,
+     "frames": 118201,
+     "seconds": 4728.04
+    },
+    "corpus_videos_compared": 73,
+    "duration_matches": [],
+    "verdict": "NO_DURATION_MATCH"
+   },
+   {
+    "zenodo_video": "videoplayback (1) copy.mp4",
+    "duration": {
+     "fps": 25.0,
+     "frames": 127201,
+     "seconds": 5088.04
+    },
+    "corpus_videos_compared": 73,
+    "duration_matches": [],
+    "verdict": "NO_DURATION_MATCH"
+   }
+  ],
+  "corpus_videos": 73
+ },
+ "hash_rule_alone_rejects_every_decoy": false,
+ "separation": {
+  "same_broadcast_max_distance": 3,
+  "decoy_min_median_distance": 10.0,
+  "same_broadcast_all_frame_counts_equal": true
+ }
+}

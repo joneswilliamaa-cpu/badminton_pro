@@ -1,0 +1,182 @@
+{
+ "generated_at": "2026-09-14T15:27:56.495944+00:00",
+ "phase": 29,
+ "gate_count": 16,
+ "passed": 4,
+ "blocked": 12,
+ "all_gates_satisfied": false,
+ "TRAINING_ELIGIBLE": 0,
+ "FIT_CALLS": 0,
+ "TEST_PARTITION_READS": 0,
+ "STROKE_CLASSIFIER_TRAINING_APPROVED": false,
+ "LEAKAGE_CHECKS_PASSED": false,
+ "GOVERNANCE_REVIEW_REQUIRED": true,
+ "training_permitted_by_the_service": false,
+ "rule": "Training is permitted only if every mandatory gate is PASS. While any is BLOCKED, TRAINING_ELIGIBLE stays 0, FIT_CALLS stays 0 and no fitting function is called. No reviewer, approval, threshold, mapping or label was invented to open one.",
+ "engineering_eligible_rows": 759,
+ "rows_with_an_approved_label": 0,
+ "approved_label_mappings": 0,
+ "dataset_fingerprint": "40e22e01950a9e4f6dbeec15abbf07df0e11a93f03ada0b645bbdfd2f36f497c",
+ "split": {
+  "TEST": 152,
+  "VALIDATION": 150,
+  "TRAIN": 457
+ },
+ "eng_002": {
+  "root_cause": "IDENTIFIED",
+  "remediation": "UNRESOLVED"
+ },
+ "eng_003": "EXPERIMENTAL_ONLY",
+ "gates": [
+  {
+   "gate_id": "G01",
+   "title": "Detector-recall decision recorded",
+   "status": "PASS",
+   "evidence": "ENG-002 root cause identified and recorded in CONTACT_RECALL_ROOT_CAUSE_RESULTS.json: the shuttle never reaches the proximity criterion of any detected racket (median gap 0.4969 racket diagonals vs 0.0 matched). Remediation remains UNRESOLVED.",
+   "owner": "UNASSIGNED",
+   "satisfied": true
+  },
+  {
+   "gate_id": "G02",
+   "title": "Matching-window decision recorded",
+   "status": "BLOCKED",
+   "evidence": "ENG-003 measured (+-9 resolves 371 contested events, +27 rows) but unapproved; production remains +-15",
+   "owner": "UNASSIGNED",
+   "satisfied": false
+  },
+  {
+   "gate_id": "G03",
+   "title": "Approved label mappings",
+   "status": "BLOCKED",
+   "evidence": "0 of 12 source labels carry an approved mapping",
+   "owner": "registered badminton domain reviewer (NONE REGISTERED)",
+   "satisfied": false
+  },
+  {
+   "gate_id": "G04",
+   "title": "Approved taxonomy",
+   "status": "BLOCKED",
+   "evidence": "7 stroke definitions PENDING; SERVE absent from them; taxonomy not formally expanded",
+   "owner": "registered badminton domain reviewer (NONE REGISTERED)",
+   "satisfied": false
+  },
+  {
+   "gate_id": "G05",
+   "title": "Approved ground-truth policy",
+   "status": "BLOCKED",
+   "evidence": "HUMAN_ANNOTATED = BLOCKED",
+   "owner": "registered badminton domain reviewer (NONE REGISTERED)",
+   "satisfied": false
+  },
+  {
+   "gate_id": "G06",
+   "title": "Authorized reviewer registry",
+   "status": "BLOCKED",
+   "evidence": "0 reviewers registered with role BADMINTON_DOMAIN_REVIEWER or APPROVING_AUTHORITY",
+   "owner": "registered badminton domain reviewer (NONE REGISTERED)",
+   "satisfied": false
+  },
+  {
+   "gate_id": "G07",
+   "title": "Annotation / adjudication requirements",
+   "status": "BLOCKED",
+   "evidence": "INTER_RATER_POLICY_APPROVED = BLOCKED; 0 adjudication records",
+   "owner": "registered badminton domain reviewer (NONE REGISTERED)",
+   "satisfied": false
+  },
+  {
+   "gate_id": "G08",
+   "title": "Complete feature schema",
+   "status": "PASS",
+   "evidence": "stroke_feature_schema/1 width 19; PRODUCTION_SCHEMA_UNCHANGED = PASS",
+   "owner": "UNASSIGNED",
+   "satisfied": true
+  },
+  {
+   "gate_id": "G09",
+   "title": "Class coverage",
+   "status": "BLOCKED",
+   "evidence": "6 classes present, net_shot 46% of rows, 7.8x the smallest; no per-class minimum exists (READINESS_THRESHOLD = NOT_DEFINED) so acceptability cannot be evaluated",
+   "owner": "registered badminton domain reviewer (NONE REGISTERED)",
+   "satisfied": false
+  },
+  {
+   "gate_id": "G10",
+   "title": "Valid split",
+   "status": "PASS",
+   "evidence": "deterministic match-level split TRAIN 457 / VALIDATION 150 / TEST 152; TRAIN > TEST; no match in two partitions. COMPUTED, not approved - see G11.",
+   "owner": "UNASSIGNED",
+   "satisfied": true
+  },
+  {
+   "gate_id": "G11",
+   "title": "Split policy approved",
+   "status": "BLOCKED",
+   "evidence": "the split above is computed and deterministic but no approval record exists",
+   "owner": "UNASSIGNED",
+   "satisfied": false
+  },
+  {
+   "gate_id": "G12",
+   "title": "Leakage checks passed",
+   "status": "BLOCKED",
+   "evidence": "corpus-level no_feature_record_reused_across_conflicting_labels still fails: 662 events carry contradictory labels under the production policy",
+   "owner": "UNASSIGNED",
+   "satisfied": false
+  },
+  {
+   "gate_id": "G13",
+   "title": "Reproducible dataset fingerprint",
+   "status": "PASS",
+   "evidence": "dataset fingerprint 40e22e01950a9e4f... stable across recomputation",
+   "owner": "UNASSIGNED",
+   "satisfied": true
+  },
+  {
+   "gate_id": "G14",
+   "title": "Evaluation protocol approved",
+   "status": "BLOCKED",
+   "evidence": "EVALUATION_POLICY_APPROVED = BLOCKED; 20 thresholds unset",
+   "owner": "registered badminton domain reviewer (NONE REGISTERED)",
+   "satisfied": false
+  },
+  {
+   "gate_id": "G15",
+   "title": "Training configuration approved",
+   "status": "BLOCKED",
+   "evidence": "a baseline configuration exists in the training service but no approval record does",
+   "owner": "UNASSIGNED",
+   "satisfied": false
+  },
+  {
+   "gate_id": "G16",
+   "title": "Training permission explicitly granted",
+   "status": "BLOCKED",
+   "evidence": "GOVERNANCE_PERMITS_TRAINING = BLOCKED; training_gate().training_permitted = False",
+   "owner": "registered badminton domain reviewer (NONE REGISTERED)",
+   "satisfied": false
+  }
+ ],
+ "integrity_of_the_candidate_set": {
+  "duplicate_feature_vectors": 0,
+  "cross_split_duplicate_vectors": 0,
+  "cross_video_joins": 0,
+  "events_with_more_than_one_annotation": 0,
+  "rows_without_a_complete_19_vector": 0,
+  "rows_mapped_to_DEFENCE": 0,
+  "rows_carrying_a_defence_candidate_source_label": 0,
+  "class_counts": {
+   "net_shot": 349,
+   "lift": 161,
+   "drop": 73,
+   "smash": 68,
+   "clear": 63,
+   "drive": 45
+  },
+  "split_counts": {
+   "TEST": 300,
+   "TRAIN": 276,
+   "VALIDATION": 183
+  }
+ }
+}

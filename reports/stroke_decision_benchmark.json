@@ -1,0 +1,205 @@
+{
+ "benchmark_version": "stroke_decision_benchmark/1",
+ "generated_at": "2026-09-24T18:35:45Z",
+ "status": "ACCURACY_NOT_MEASURABLE_NO_GROUND_TRUTH",
+ "ground_truth": {
+  "approved_samples": 0,
+  "sources_checked": [
+   "data\\production\\annotations\\stroke_annotations.jsonl",
+   "data\\production\\manifest\\annotated_production_manifest.jsonl"
+  ],
+  "sources_present": [],
+  "sufficient_for_accuracy": false,
+  "why": "no APPROVED annotation with a canonical label exists. The Roboflow manual annotation queue admitted 0 of 16,751 windowed candidates because every one is licence-blocked, so nothing has been annotated yet."
+ },
+ "accuracy_metrics_status": "NOT_MEASURABLE",
+ "accuracy_metrics_reason": "no APPROVED annotation with a canonical label exists. The Roboflow manual annotation queue admitted 0 of 16,751 windowed candidates because every one is licence-blocked, so nothing has been annotated yet.",
+ "what_was_measured": "Latency, abstention rate, ambiguous rate and record validity. These need no labels. They are MECHANISM measurements on a deterministic suite of configured class shapes, not accuracy on real badminton.",
+ "what_was_not_measured": [
+  "accuracy",
+  "macro F1",
+  "per-class precision",
+  "per-class recall",
+  "confusion matrix"
+ ],
+ "laya_arms_caveat": "The laya_only and rule_plus_laya arms use a stand-in transport that returns the class each shape was built for. That exercises the fusion logic and measures its latency. It is NOT a measurement of Laya, which is absent from this repository - so the two Laya arms carry no information about how a real Laya would perform.",
+ "arms": {
+  "rule_only": {
+   "arm": "rule_only",
+   "decisions": 260,
+   "by_state": {
+    "CONFIDENT": 220,
+    "UNCERTAIN": 20,
+    "AMBIGUOUS": 20
+   },
+   "by_label": {
+    "smash": 60,
+    "drop": 20,
+    "clear": 20,
+    "drive": 20,
+    "lift": 20,
+    "net_shot": 20,
+    "high_serve": 20,
+    "flick_serve": 20,
+    "low_serve": 20,
+    "<none>": 40
+   },
+   "abstention_rate": 0.153846,
+   "ambiguous_rate": 0.076923,
+   "insufficient_evidence_rate": 0.0,
+   "invalid_records": 0,
+   "latency_ms": {
+    "total_p50": 0.23,
+    "total_mean": 0.23,
+    "total_max": 0.567,
+    "per_stage_mean": {
+     "feature_extraction_ms": 0.018,
+     "fusion_ms": 0.001,
+     "laya_ms": 0.011,
+     "rule_engine_ms": 0.043,
+     "total_decision_ms": 0.073
+    }
+   },
+   "accuracy": "NOT_MEASURABLE",
+   "macro_f1": "NOT_MEASURABLE",
+   "per_class_precision": "NOT_MEASURABLE",
+   "per_class_recall": "NOT_MEASURABLE",
+   "confusion_matrix": "NOT_MEASURABLE"
+  },
+  "laya_only": {
+   "arm": "laya_only",
+   "decisions": 260,
+   "by_state": {
+    "CONFIDENT": 220,
+    "UNCERTAIN": 20,
+    "AMBIGUOUS": 20
+   },
+   "by_label": {
+    "smash": 60,
+    "drop": 20,
+    "clear": 20,
+    "drive": 20,
+    "lift": 20,
+    "net_shot": 20,
+    "high_serve": 20,
+    "flick_serve": 20,
+    "low_serve": 20,
+    "<none>": 40
+   },
+   "abstention_rate": 0.153846,
+   "ambiguous_rate": 0.076923,
+   "insufficient_evidence_rate": 0.0,
+   "invalid_records": 0,
+   "latency_ms": {
+    "total_p50": 0.352,
+    "total_mean": 0.368,
+    "total_max": 2.567,
+    "per_stage_mean": {
+     "feature_extraction_ms": 0.019,
+     "fusion_ms": 0.002,
+     "laya_ms": 0.116,
+     "rule_engine_ms": 0.045,
+     "total_decision_ms": 0.182
+    }
+   },
+   "accuracy": "NOT_MEASURABLE",
+   "macro_f1": "NOT_MEASURABLE",
+   "per_class_precision": "NOT_MEASURABLE",
+   "per_class_recall": "NOT_MEASURABLE",
+   "confusion_matrix": "NOT_MEASURABLE"
+  },
+  "rule_plus_laya": {
+   "arm": "rule_plus_laya",
+   "decisions": 260,
+   "by_state": {
+    "CONFIDENT": 220,
+    "UNCERTAIN": 20,
+    "AMBIGUOUS": 20
+   },
+   "by_label": {
+    "smash": 60,
+    "drop": 20,
+    "clear": 20,
+    "drive": 20,
+    "lift": 20,
+    "net_shot": 20,
+    "high_serve": 20,
+    "flick_serve": 20,
+    "low_serve": 20,
+    "<none>": 40
+   },
+   "abstention_rate": 0.153846,
+   "ambiguous_rate": 0.076923,
+   "insufficient_evidence_rate": 0.0,
+   "invalid_records": 0,
+   "latency_ms": {
+    "total_p50": 0.353,
+    "total_mean": 0.325,
+    "total_max": 0.607,
+    "per_stage_mean": {
+     "feature_extraction_ms": 0.019,
+     "fusion_ms": 0.002,
+     "laya_ms": 0.082,
+     "rule_engine_ms": 0.045,
+     "total_decision_ms": 0.148
+    }
+   },
+   "accuracy": "NOT_MEASURABLE",
+   "macro_f1": "NOT_MEASURABLE",
+   "per_class_precision": "NOT_MEASURABLE",
+   "per_class_recall": "NOT_MEASURABLE",
+   "confusion_matrix": "NOT_MEASURABLE"
+  }
+ },
+ "arm_comparison_status": {
+  "arms_distinguishable": false,
+  "status": "NOT_COMPARABLE",
+  "why": "All three arms produced identical state distributions. That is not evidence that Laya adds nothing: the stand-in transport returns the class each shape was built for, so the fusion layer never sees a disagreement and the rule verdict passes through unchanged. A real comparison needs a real Laya AND ground truth to score against; neither exists."
+ },
+ "failure_cases": [
+  {
+   "case": "missing_shuttle",
+   "decision_state": "UNCERTAIN",
+   "label": null,
+   "reasons": [
+    "TOP_SCORE_0.000_BELOW_0.55",
+    "LAYA_DISABLED_RULE_VERDICT_STANDS"
+   ],
+   "feature_quality": 0.384615
+  },
+  {
+   "case": "missing_racket",
+   "decision_state": "CONFIDENT",
+   "label": "smash",
+   "reasons": [
+    "LAYA_DISABLED_RULE_VERDICT_STANDS"
+   ],
+   "feature_quality": 0.615385
+  },
+  {
+   "case": "missing_contact_height",
+   "decision_state": "CONFIDENT",
+   "label": "smash",
+   "reasons": [
+    "LAYA_DISABLED_RULE_VERDICT_STANDS"
+   ],
+   "feature_quality": 0.615385
+  },
+  {
+   "case": "between_drop_and_net_shot",
+   "decision_state": "AMBIGUOUS",
+   "label": null,
+   "reasons": [
+    "MARGIN_0.000_BELOW_0.12",
+    "LAYA_DISABLED_RULE_VERDICT_STANDS"
+   ],
+   "feature_quality": 0.692308
+  }
+ ],
+ "mechanism_suite": {
+  "class_shapes": 9,
+  "degraded_cases": 4,
+  "repeats": 20,
+  "not_a_test_set": "these shapes were written from the configured thresholds. Scoring the engine on them would measure whether the code matches its own config, which is what the unit tests already do."
+ }
+}

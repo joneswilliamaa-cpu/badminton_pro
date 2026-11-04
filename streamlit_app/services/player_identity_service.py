@@ -24,7 +24,9 @@ from typing import Any, Dict, List, Optional, Sequence
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ANALYSIS_DIR = os.path.join(ROOT, "outputs", "analysis")
-_PLAYER_KEY = re.compile(r"P\d+")
+# P<n>: a persistent player of the identity layer. D<n>: a doubles player slot
+# (doubles_slot_service) - a different numbering on purpose, so the two are never confused.
+_PLAYER_KEY = re.compile(r"P\d+|D\d+")
 
 _CACHE: Dict[str, Any] = {}
 
@@ -58,9 +60,13 @@ def resolution_for_session(session_id: Optional[str]):
         return None
     try:
         with open(p, encoding="utf-8") as fh:
-            return resolution(json.load(fh))
+            doc = json.load(fh)
     except (OSError, ValueError):
         return None
+    # the same view the dashboard loader serves: a doubles match resolves to its four slots,
+    # so frame annotation and the cards can never name different players
+    from streamlit_app.services import doubles_slot_service as DSS
+    return resolution(DSS.view(doc))
 
 
 def has_persistent_players(analysis: Optional[dict]) -> bool:

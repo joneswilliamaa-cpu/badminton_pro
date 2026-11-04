@@ -1,6 +1,8 @@
 """
 Pipeline service: upload handling, video validation, and driving the existing pipeline.
 
+NOTHING HERE READS A VIDEO THE RIGHTS RECORDS DO NOT CLEAR (video_eligibility_service).
+
 THIS LAYER RUNS NO INFERENCE.
     Every detection, track, pose, contact, shot and rally comes from
     `scripts/analyse_video.py`, which drives `src.unified_pipeline`. Nothing here reopens a
@@ -76,6 +78,8 @@ ERROR_MESSAGES: Dict[str, str] = {
     "VIDEO_INVALID": "This file could not be decoded as a video.",
     "VIDEO_TOO_LARGE": "This file exceeds the upload size limit.",
     "VIDEO_TYPE_REFUSED": "This file type is not accepted.",
+    "VIDEO_NOT_ELIGIBLE": "The project's rights records do not clear this video, so nothing may "
+                          "read it.",
     "PIPELINE_FAILED": "The analysis did not complete. Technical details are below.",
     "ANALYSIS_TIMEOUT": "The analysis exceeded its time limit and was stopped.",
     "ANALYSIS_STOPPED": "The analysis was stopped before it finished.",
@@ -97,6 +101,31 @@ class PipelineError(RuntimeError):
         self.code = code
         self.detail = detail
         super().__init__(f"{code}: {detail}"[:400])
+
+
+# ============================================================ eligibility
+def not_eligible(answer: Dict[str, Any]) -> "PipelineError":
+    return PipelineError("VIDEO_NOT_ELIGIBLE", ", ".join(answer.get("reasons") or []))
+
+
+def require_eligible_upload(stored: Dict[str, Any]) -> Dict[str, Any]:
+    """After an upload is stored: its digest must be a cleared record's, or the file is removed.
+
+    An upload has no identity until its bytes are hashed, so this is the one hash ahead of the
+    answer. The panels offer no upload box unless `processing_status` says a video is cleared, so
+    it never runs while none is, and bytes that match no clearance do not stay on disk."""
+    from streamlit_app.services import video_eligibility_service as VE
+    answer = VE.check_path(stored["path"])
+    if answer["state"] != VE.CLEARED:
+        try:
+            inside = os.path.commonpath([os.path.abspath(stored["path"]), UPLOAD_DIR]) == UPLOAD_DIR
+        except ValueError:                      # another drive: not in the upload folder
+            inside = False
+        if inside:
+            os.remove(stored["path"])
+        raise not_eligible(answer)
+    return {**stored, "licence_notices": answer.get("licence_notices") or [],
+            "product_cleared": answer.get("product_cleared", answer.get("basis") != VE.BASIS_POLICY)}
 
 
 # ============================================================ upload safety
@@ -211,13 +240,20 @@ def adopt_local_path(path: str) -> Dict[str, Any]:
     ext = os.path.splitext(path)[1].lower()
     if ext not in ALLOWED_EXTENSIONS:
         raise PipelineError("VIDEO_TYPE_REFUSED", f"{ext} is not in {ALLOWED_EXTENSIONS}")
+    from streamlit_app.services import video_eligibility_service as VE
+    answer = VE.check_path(path)
+    if answer["state"] != VE.CLEARED:
+        raise not_eligible(answer)
     h = hashlib.sha256()
     with open(path, "rb") as f:
         for c in iter(lambda: f.read(1 << 22), b""):
             h.update(c)
     return {"path": path, "video_id": h.hexdigest()[:32],
             "display_name": safe_filename(os.path.basename(path)),
-            "bytes": os.path.getsize(path), "extension": ext}
+            "bytes": os.path.getsize(path), "extension": ext,
+            "licence_notices": answer.get("licence_notices") or [],
+            "product_cleared": answer.get("product_cleared",
+                                          answer.get("basis") != VE.BASIS_POLICY)}
 
 
 # ============================================================ validation
@@ -240,6 +276,14 @@ def validate_video(path: str) -> Dict[str, Any]:
     if out["bytes"] == 0:
         return {**out, "valid": False, "error_code": "VIDEO_INVALID",
                 "reason": "file is empty"}
+    if os.path.splitext(path)[1].lower() not in ALLOWED_EXTENSIONS:
+        return {**out, "valid": False, "error_code": "VIDEO_INVALID",
+                "reason": "this is not one of the accepted video types"}
+    from streamlit_app.services import video_eligibility_service as VE
+    answer = VE.check_path(path)
+    if answer["state"] != VE.CLEARED:
+        return {**out, "valid": False, "error_code": "VIDEO_NOT_ELIGIBLE",
+                "reason": ", ".join(answer.get("reasons") or []), "eligibility": answer}
     try:
         import cv2
     except ImportError:
@@ -362,11 +406,23 @@ class AnalysisRun:
     # -------------------------------------------------- execution
     def run(self, on_progress: Optional[Callable[[dict], None]] = None,
             timeout_seconds: float = 3600.0) -> Dict[str, Any]:
+        from streamlit_app.services import video_eligibility_service as VE
+        answer = VE.check_path(self.path)
+        if answer["state"] != VE.CLEARED:
+            self.error = {"code": "VIDEO_NOT_ELIGIBLE",
+                          "detail": ", ".join(answer.get("reasons") or [])}
+            return self._finish()
         cmd = self.command()
+        # The script checks the video again in its own process. It must ask about the same use
+        # this process asked about (an evaluation dashboard asks `evaluation`); without this it
+        # asked `product`, and a video cleared for evaluation failed as an unexplained exit 3.
+        env = dict(os.environ)
+        if VE.process_use():
+            env[VE.ENV_USE] = VE.process_use()
         try:
             self.proc = subprocess.Popen(
                 cmd, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                text=True, encoding="utf-8", errors="replace", bufsize=1)
+                text=True, encoding="utf-8", errors="replace", bufsize=1, env=env)
         except OSError as exc:
             self.error = {"code": "PIPELINE_FAILED", "detail": str(exc)[:300]}
             return self._finish()
@@ -391,6 +447,16 @@ class AnalysisRun:
                 except ValueError:
                     self.error = {"code": "PIPELINE_FAILED",
                                   "detail": "result record was not valid JSON"}
+            elif line.startswith("@@REFUSED@@"):
+                # the script's own rights check refused the video: say so, with its reasons,
+                # instead of reporting a bare non-zero exit
+                try:
+                    refused = json.loads(line[len("@@REFUSED@@"):])
+                except ValueError:
+                    refused = {}
+                self.error = {"code": refused.get("code") or "VIDEO_NOT_ELIGIBLE",
+                              "detail": ", ".join(refused.get("reasons") or [])
+                              or "refused by the analysis script's rights check"}
             else:
                 self.log.append(line)
                 if len(self.log) > 400:
@@ -399,8 +465,11 @@ class AnalysisRun:
         if self.stopped and self.result is None:
             self.error = {"code": "ANALYSIS_STOPPED", "detail": "stopped by the operator"}
         elif self.result is None and self.error is None:
+            # the last thing the script printed is usually the exception that stopped it
+            last = next((ln.strip() for ln in reversed(self.log) if ln.strip()), "")
             self.error = {"code": "PIPELINE_FAILED",
-                          "detail": f"exit {self.proc.returncode}; no result record"}
+                          "detail": f"exit {self.proc.returncode}; no result record"
+                                    + (f" (last output: {last[:300]})" if last else "")}
         return self._finish()
 
     def _finish(self) -> Dict[str, Any]:
@@ -546,7 +615,8 @@ def list_analyses():
     """
     import glob as _glob
     rows = []
-    for path in _glob.glob(os.path.join(ROOT, "outputs", "analysis", "*.json")):
+    # ANALYSIS_DIR, the folder the analysis script writes to (one definition, not a second copy)
+    for path in _glob.glob(os.path.join(ANALYSIS_DIR, "*.json")):
         try:
             with open(path, encoding="utf-8") as f:
                 doc = json.load(f)
@@ -554,6 +624,10 @@ def list_analyses():
             continue
         if not doc.get("session_id"):
             continue
+        # a doubles match is listed with the player count its cards will show (four slots)
+        from streamlit_app.services import doubles_slot_service as DSS
+        if DSS.is_doubles(doc):
+            doc = DSS.view(doc)
         rows.append({
             "session_id": doc["session_id"],
             "path": path,
@@ -568,12 +642,16 @@ def list_analyses():
 
 
 def load_analysis(session_id):
-    """One analysis by session id, or None. Reads what the run wrote; computes nothing."""
+    """One analysis by session id, or None. Reads what the run wrote; computes nothing
+    except, for a doubles match, the four-slot view (doubles_slot_service.view: the stored
+    file is untouched, and the identity layer's players are kept as diagnostics)."""
     for row in list_analyses():
         if row["session_id"] == session_id:
             try:
                 with open(row["path"], encoding="utf-8") as f:
-                    return json.load(f)
+                    doc = json.load(f)
             except (OSError, ValueError):
                 return None
+            from streamlit_app.services import doubles_slot_service as DSS
+            return DSS.view(doc)
     return None

@@ -38,10 +38,12 @@ from streamlit_app.services import session_service as SS                  # noqa
 from streamlit_app.dashboard import state as ST                          # noqa: E402
 from streamlit_app.dashboard import styles                                # noqa: E402
 from streamlit_app.dashboard.components import navigation as NAV          # noqa: E402
+from streamlit_app.services import video_eligibility_service as VE          # noqa: E402
 from streamlit_app.dashboard.views import ai_coach as V_COACH             # noqa: E402
 from streamlit_app.dashboard.views import analytics as V_ANALYTICS        # noqa: E402
 from streamlit_app.dashboard.views import comparison as V_COMPARE         # noqa: E402
 from streamlit_app.dashboard.views import contact_stroke as V_EVENTS      # noqa: E402
+from streamlit_app.dashboard.views import trajectory_evidence as V_LAYERS  # noqa: E402
 from streamlit_app.dashboard.views import reports as V_REPORTS          # noqa: E402
 from streamlit_app.dashboard.views import overview as V_OVERVIEW          # noqa: E402
 from streamlit_app.dashboard.views import performance as V_PERFORMANCE    # noqa: E402
@@ -57,6 +59,11 @@ from streamlit_app.dashboard.views import training as V_TRAINING          # noqa
 from streamlit_app.dashboard.views import identity_review as V_IDENTITY   # noqa: E402
 from streamlit_app.dashboard.views import hybrid_identity as V_HYBRID     # noqa: E402
 from streamlit_app.dashboard.views import identity_diagnostics as V_IDIAG  # noqa: E402
+from streamlit_app.dashboard.views import points as V_POINTS            # noqa: E402
+from streamlit_app.dashboard.views import court_map as V_COURT          # noqa: E402
+from streamlit_app.dashboard.views import patterns as V_PATTERNS        # noqa: E402
+from streamlit_app.dashboard.views import film_room as V_FILM           # noqa: E402
+from streamlit_app.dashboard.views import ai_lab as V_LAB               # noqa: E402
 
 VIEWS = {
     "overview": V_OVERVIEW.render,
@@ -80,6 +87,11 @@ VIEWS = {
     "identity": V_IDENTITY.render,
     "whoami": V_HYBRID.render,
     "identity_diagnostics": V_IDIAG.render,
+    "points": V_POINTS.render,
+    "court": V_COURT.render,
+    "patterns": V_PATTERNS.render,
+    "film": V_FILM.render,
+    "lab": V_LAB.render,
 }
 
 st.set_page_config(page_title="Badminton AI Coach", page_icon="🏸", layout="wide",
@@ -164,7 +176,11 @@ NAV.header(active, _header_status())
 if scope.get("cleared"):
     st.warning("⚠️ " + scope["message"])
 
-VIEWS[active](ST.context(analysis))
+_view_context = ST.context(VE.without_uncleared_media(analysis))
+VIEWS[active](_view_context)
+# The hitter and landing panel under the Contact & Stroke page (nothing on the default route).
+if active == "events":
+    V_LAYERS.render(_view_context)
 
 # Rendered on every screen; revealed by the stylesheet below 861px.
 NAV.bottom(active)

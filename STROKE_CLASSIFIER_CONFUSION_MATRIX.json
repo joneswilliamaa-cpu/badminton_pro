@@ -1,0 +1,9 @@
+{
+ "generated_at": "2026-09-15T04:47:20.722657+00:00",
+ "status": "BLOCKED",
+ "reason": "no trained model and no approved TEST samples exist",
+ "labels": null,
+ "matrix": null,
+ "support": null,
+ "note": "A confusion matrix of zeros would look like a model that predicted nothing. There is no model, so the matrix is null."
+}

@@ -1,0 +1,437 @@
+{
+ "verdict_counts": {
+  "FRAME_ALIGNMENT_PASS": 12,
+  "FRAME_ALIGNMENT_REVIEW": 7
+ },
+ "videos": [
+  {
+   "video_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "dataset": "BFMD",
+   "video_sha256": "bacad333eac979ca3fec0afa8515b2e99dc95dde2393dc3e3cc04856f52b5132",
+   "measured_fps": 30.0,
+   "frame_count": 145950,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotated_frames_count": 145952,
+   "frame_count_matches_annotators": true,
+   "sampled_keyframes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.458,
+    "-30": 0.667,
+    "0": 0.833,
+    "30": 0.625,
+    "60": 0.5
+   },
+   "hit_rate_borrowed_location_control": 0.292,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "dataset": "BFMD",
+   "video_sha256": "27e848072e9bbf2acea81a99bbdc529a5c764fe08c7e71f1ece6f2650bac853a",
+   "measured_fps": 30.0,
+   "frame_count": 124650,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotated_frames_count": 124652,
+   "frame_count_matches_annotators": true,
+   "sampled_keyframes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.417,
+    "-30": 0.5,
+    "0": 0.958,
+    "30": 0.625,
+    "60": 0.208
+   },
+   "hit_rate_borrowed_location_control": 0.417,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "dataset": "BFMD",
+   "video_sha256": "a6215524493bc9bb2730d0cd31b5fec44dcfa5f4a442339d2dcb207e1a9fb6c9",
+   "measured_fps": 30.0,
+   "frame_count": 140700,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotated_frames_count": 140702,
+   "frame_count_matches_annotators": true,
+   "sampled_keyframes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.333,
+    "-30": 0.375,
+    "0": 1.0,
+    "30": 0.625,
+    "60": 0.375
+   },
+   "hit_rate_borrowed_location_control": 0.458,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF",
+   "dataset": "BFMD",
+   "video_sha256": "9cec8cc5432e2f3095fa8d37262677c7117b4abde8d37cf8d6a418dec03fd7b3",
+   "measured_fps": 30.0,
+   "frame_count": 124050,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotated_frames_count": 124052,
+   "frame_count_matches_annotators": true,
+   "sampled_keyframes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.333,
+    "-30": 0.417,
+    "0": 1.0,
+    "30": 0.417,
+    "60": 0.375
+   },
+   "hit_rate_borrowed_location_control": 0.375,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "dataset": "BFMD",
+   "video_sha256": "251a7b61db3eff992aff7fb4f9a04149fae9eb135512db21894efb46a7eb34ba",
+   "measured_fps": 30.0,
+   "frame_count": 96450,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotated_frames_count": 96452,
+   "frame_count_matches_annotators": true,
+   "sampled_keyframes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.333,
+    "-30": 0.375,
+    "0": 0.958,
+    "30": 0.5,
+    "60": 0.333
+   },
+   "hit_rate_borrowed_location_control": 0.375,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF",
+   "dataset": "BFMD",
+   "video_sha256": "c328441670a207c190fd13b55765c38fda2bb71ff1a789c4f211727d022b5098",
+   "measured_fps": 30.0,
+   "frame_count": 134700,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotated_frames_count": 134702,
+   "frame_count_matches_annotators": true,
+   "sampled_keyframes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.417,
+    "-30": 0.542,
+    "0": 0.958,
+    "30": 0.458,
+    "60": 0.208
+   },
+   "hit_rate_borrowed_location_control": 0.333,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+   "dataset": "BFMD",
+   "video_sha256": "85301b979d0e97c080ba150124ff8c897b3923c8081103b7b2bce1076470919c",
+   "measured_fps": 30.0,
+   "frame_count": 102601,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotated_frames_count": 102602,
+   "frame_count_matches_annotators": true,
+   "sampled_keyframes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.417,
+    "-30": 0.375,
+    "0": 0.958,
+    "30": 0.333,
+    "60": 0.292
+   },
+   "hit_rate_borrowed_location_control": 0.375,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F",
+   "dataset": "BFMD",
+   "video_sha256": "40fe3ba967842e0b43bdafb3c4e2f5653a5d9b5fb4b921a45ed90b3717281e22",
+   "measured_fps": 30.0,
+   "frame_count": 148950,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotated_frames_count": 148952,
+   "frame_count_matches_annotators": true,
+   "sampled_keyframes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.375,
+    "-30": 0.458,
+    "0": 0.958,
+    "30": 0.375,
+    "60": 0.417
+   },
+   "hit_rate_borrowed_location_control": 0.208,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF",
+   "dataset": "BFMD",
+   "video_sha256": "131a35fbee8595619398d55aa5a300c2747efc87d74e453e4657ab95b38be05d",
+   "measured_fps": 30.0,
+   "frame_count": 109950,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotated_frames_count": 109952,
+   "frame_count_matches_annotators": true,
+   "sampled_keyframes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.292,
+    "-30": 0.292,
+    "0": 1.0,
+    "30": 0.458,
+    "60": 0.25
+   },
+   "hit_rate_borrowed_location_control": 0.208,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF",
+   "dataset": "BFMD",
+   "video_sha256": "e9d6ba28d2c347fd903a7b3a8fc1026d98911f43f3b6721592f56e197c99e402",
+   "measured_fps": 30.0,
+   "frame_count": 144150,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotated_frames_count": 144152,
+   "frame_count_matches_annotators": true,
+   "sampled_keyframes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.375,
+    "-30": 0.375,
+    "0": 0.958,
+    "30": 0.542,
+    "60": 0.208
+   },
+   "hit_rate_borrowed_location_control": 0.375,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F",
+   "dataset": "BFMD",
+   "video_sha256": "4dc9559bc6aa44eae6e9825807d204cc7ed365a4052e1cb291ca5a43def60bf0",
+   "measured_fps": 30.0,
+   "frame_count": 132900,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotated_frames_count": 132902,
+   "frame_count_matches_annotators": true,
+   "sampled_keyframes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.542,
+    "-30": 0.417,
+    "0": 1.0,
+    "30": 0.458,
+    "60": 0.333
+   },
+   "hit_rate_borrowed_location_control": 0.25,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-6-SF",
+   "dataset": "BFMD",
+   "video_sha256": "a77307da9649498688365352a65d0a745d297d9f30c028e4b9543646cb03a443",
+   "measured_fps": 30.0,
+   "frame_count": 159600,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotated_frames_count": 159602,
+   "frame_count_matches_annotators": true,
+   "sampled_keyframes": 24,
+   "hit_px": 60,
+   "hit_rate_by_offset_frames": {
+    "-60": 0.375,
+    "-30": 0.375,
+    "0": 0.958,
+    "30": 0.5,
+    "60": 0.208
+   },
+   "hit_rate_borrowed_location_control": 0.375,
+   "peaks_at_zero": true,
+   "beats_spatial_control": true,
+   "verdict": "FRAME_ALIGNMENT_PASS",
+   "reasons": []
+  },
+  {
+   "video_id": "PETRONAS-Malaysia-Open-2023-Rankireddy-Shetty-IND-7-vs.-Liu-Ou-CHN-QF",
+   "dataset": "BFMD",
+   "video_sha256": "0d735c13743a97072b7faec43a4d784e9761bfb640847b629e5d29cd7f7e5887",
+   "measured_fps": 30.0,
+   "frame_count": 143783,
+   "resolution": [
+    1280,
+    720
+   ],
+   "verdict": "FRAME_ALIGNMENT_REVIEW",
+   "reasons": [
+    "no player_bbox track for this video (BFMD ships tracks for the 12 singles matches only), so neither identity nor alignment can be verified here"
+   ]
+  },
+  {
+   "video_id": "PETRONAS-Malaysia-Open-2024-Liang-Wang -CHN-1-vs.-Rankireddy-Shetty-IND-2-F",
+   "dataset": "BFMD",
+   "video_sha256": "f783eb5ebf6fff6f4e2fd13e1065eb5158bd7e6609880f9dee3187465863e804",
+   "measured_fps": 30.0,
+   "frame_count": 133950,
+   "resolution": [
+    1280,
+    720
+   ],
+   "verdict": "FRAME_ALIGNMENT_REVIEW",
+   "reasons": [
+    "no player_bbox track for this video (BFMD ships tracks for the 12 singles matches only), so neither identity nor alignment can be verified here"
+   ]
+  },
+  {
+   "video_id": "VICTOR-China-Open-2024-Fikri-Marthin-INA-vs.-Goh-Izzuddin-MAS-7-SF",
+   "dataset": "BFMD",
+   "video_sha256": "e4e0e7e43f6842019b6339fb342dfa8ac9b1a6caff3cb12d5eb7c828466f6f9c",
+   "measured_fps": 30.0,
+   "frame_count": 94800,
+   "resolution": [
+    1280,
+    720
+   ],
+   "verdict": "FRAME_ALIGNMENT_REVIEW",
+   "reasons": [
+    "no player_bbox track for this video (BFMD ships tracks for the 12 singles matches only), so neither identity nor alignment can be verified here"
+   ]
+  },
+  {
+   "video_id": "VICTOR-China-Open-2024-Fikri-Marthin-INA-vs.-Kj-r-S-gaard-DEN-8-QF",
+   "dataset": "BFMD",
+   "video_sha256": "06379866ccbde0fb41ddec77f4caf8162e33076a6a586aa2636b909187e9cae8",
+   "measured_fps": 30.0,
+   "frame_count": 94200,
+   "resolution": [
+    1280,
+    720
+   ],
+   "verdict": "FRAME_ALIGNMENT_REVIEW",
+   "reasons": [
+    "no player_bbox track for this video (BFMD ships tracks for the 12 singles matches only), so neither identity nor alignment can be verified here"
+   ]
+  },
+  {
+   "video_id": "VICTOR-China-Open-2024-Goh-Izzuddin-MAS-7-vs.-He-Ren-CHN-5-F",
+   "dataset": "BFMD",
+   "video_sha256": "29b2e50ed85409a2aff5a9577548efebf63bb16675e8015175598cfe5229331e",
+   "measured_fps": 30.0,
+   "frame_count": 139050,
+   "resolution": [
+    1280,
+    720
+   ],
+   "verdict": "FRAME_ALIGNMENT_REVIEW",
+   "reasons": [
+    "no player_bbox track for this video (BFMD ships tracks for the 12 singles matches only), so neither identity nor alignment can be verified here"
+   ]
+  },
+  {
+   "video_id": "VICTOR-China-Open-2024-Ong-Teo-MAS-vs.-Alfian-Ardianto-INA-4-QF",
+   "dataset": "BFMD",
+   "video_sha256": "27b9a33503d611c1fa9d36fecaf3bad74d74ce86e7e8c8970a2e4dd0c60719dc",
+   "measured_fps": 30.0,
+   "frame_count": 121500,
+   "resolution": [
+    1280,
+    720
+   ],
+   "verdict": "FRAME_ALIGNMENT_REVIEW",
+   "reasons": [
+    "no player_bbox track for this video (BFMD ships tracks for the 12 singles matches only), so neither identity nor alignment can be verified here"
+   ]
+  },
+  {
+   "video_id": "VICTOR-China-Open-2024-Ong-Teo-MAS-vs.-He-Ren-CHN-5-SF",
+   "dataset": "BFMD",
+   "video_sha256": "201a44e91850e5d50ba96d305524214b7baca8db87cd2ff843bfa4223e89622c",
+   "measured_fps": 30.0,
+   "frame_count": 96150,
+   "resolution": [
+    1280,
+    720
+   ],
+   "verdict": "FRAME_ALIGNMENT_REVIEW",
+   "reasons": [
+    "no player_bbox track for this video (BFMD ships tracks for the 12 singles matches only), so neither identity nor alignment can be verified here"
+   ]
+  }
+ ]
+}

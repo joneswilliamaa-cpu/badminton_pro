@@ -48,6 +48,7 @@ from streamlit_app.services import stroke_annotation_service as ANN       # noqa
 from streamlit_app.services import shot_event_service as SE                # noqa: E402
 from streamlit_app.services import stroke_dataset_service as DS            # noqa: E402
 from streamlit_app.services import stroke_service as STK                   # noqa: E402
+from streamlit_app.services import video_eligibility_service as VE                    # noqa: E402
 from streamlit_app.services import trajectory_quality_service as TQ        # noqa: E402
 from streamlit_app.dashboard.components import capability_panel as CP      # noqa: E402
 from streamlit_app.dashboard.components import empty_state as ES           # noqa: E402
@@ -1150,12 +1151,21 @@ def _upload(ctx) -> None:
     st.markdown("<div class='bd-section'>1 \u00b7 Upload and analysis controls</div>",
                 unsafe_allow_html=True)
     limit = PS.streamlit_upload_limit_mb()
+    # While no video is cleared the box is shut: not one byte arrives, so nothing can be hashed.
+    eligibility = VE.processing_status()
+    attesting = eligibility["state"] != VE.OPEN and VE.attestation_allowed()
+    blocked = eligibility["state"] != VE.OPEN and not attesting
+    if blocked:
+        st.warning(VE.blocked_text(eligibility))
+    from streamlit_app.dashboard.views import overview as OV
+    authorised_by = OV.attestation_controls("sh") if attesting else None
+    inputs_off = blocked or (attesting and not authorised_by)
     columns = st.columns([3, 2])
     uploaded = columns[0].file_uploader(
         f"Match video (up to {limit} MB)" if limit else "Match video",
-        type=["mp4", "mov", "avi", "mkv"], key="sh_upload")
+        type=["mp4", "mov", "avi", "mkv"], key="sh_upload", disabled=inputs_off)
     typed = columns[1].text_input("\u2026or a path already on this machine", "",
-                                  key="sh_path")
+                                  key="sh_path", disabled=inputs_off)
     columns[0].caption("Supported formats: MP4, MOV, AVI, MKV.")
 
     stored = None
@@ -1166,11 +1176,16 @@ def _upload(ctx) -> None:
             try:
                 with st.spinner(f"Storing {uploaded.name}\u2026"):
                     stored = PS.store_upload_stream(uploaded)
+                    if authorised_by:
+                        OV.attest_quietly(stored["path"], authorised_by)
+                    stored = PS.require_eligible_upload(stored)
                 st.session_state["_sh_fingerprint"] = fingerprint
             except PS.PipelineError as exc:
                 st.error(f"{exc.code}: {exc.detail}")
     elif typed.strip():
         try:
+            if authorised_by:
+                OV.attest_quietly(typed, authorised_by)
             stored = PS.adopt_local_path(typed)
         except PS.PipelineError as exc:
             st.error(f"{exc.code}: {exc.detail}")
@@ -1182,6 +1197,7 @@ def _upload(ctx) -> None:
     metadata = None
     if video:
         st.markdown(f"**{video['display_name']}**")
+        OV.licence_notes(video)
         metadata = PS.validate_video(video["path"])
         st.session_state["video_metadata"] = metadata
         _facts_row(VA.video_facts(metadata, video))
@@ -1233,6 +1249,9 @@ def _upload(ctx) -> None:
             error = out.get("error") or {}
             code = error.get("code", "PIPELINE_FAILED")
             st.error(f"{code}: {error.get('detail')}")
+            if out.get("log_tail"):
+                with st.expander("Last lines the analysis printed"):
+                    st.code("\n".join(out["log_tail"])[-4000:])
             return
         st.session_state["analysis"] = out["result"]
         st.rerun()
@@ -1266,6 +1285,9 @@ def _preview(ctx) -> None:
     else:
         st.caption("No event or rally marker was produced for this analysis, so the "
                    "only seek point is the start.")
+    if VE.check(analysis)["state"] != VE.CLEARED:
+        st.caption("The rights records do not clear this video, so it is not played here.")
+        return
     st.video(str(source), start_time=seek)
 
 

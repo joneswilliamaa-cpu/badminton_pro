@@ -115,6 +115,8 @@ def calibrate_threshold(video, start, seconds, out_png=None, candidates=None):
     actually satisfiable.
     """
     candidates = candidates or [0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60]
+    from streamlit_app.services import video_eligibility_service as VE
+    VE.require(video)
     cap = cv2.VideoCapture(video)
     fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
     if start > 0:

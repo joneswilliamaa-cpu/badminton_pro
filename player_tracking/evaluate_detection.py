@@ -39,6 +39,8 @@ def run(video, cfg, start, seconds, expected, chunk=8):
     here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     court = CourtMapper(os.path.join(here, cfg["court"]["checkpoint"]), cfg)
 
+    from streamlit_app.services import video_eligibility_service as VE
+    VE.require(video)
     cap = cv2.VideoCapture(video)
     fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
     W = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))

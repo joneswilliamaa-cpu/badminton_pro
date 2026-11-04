@@ -1,0 +1,153 @@
+{
+ "generated_at": "2026-09-15T06:41:19.849193+00:00",
+ "UNSEEN_PLAYER_GENERALIZATION": "NOT_MEASURABLE",
+ "selected_split": null,
+ "selection_blocked_by": "no registered domain reviewer or designated engineering authority; no split was adopted",
+ "components": {
+  "existing": 1,
+  "external": 3,
+  "combined": 3
+ },
+ "options": [
+  {
+   "option": "1_CURRENT_MATCH_LEVEL_SPLIT",
+   "scope": "existing corpus only",
+   "matches": 12,
+   "players": 9,
+   "rallies": 440,
+   "samples": 759,
+   "class_distribution": {
+    "lift": 161,
+    "net_shot": 349,
+    "clear": 63,
+    "drop": 73,
+    "drive": 45,
+    "smash": 68
+   },
+   "duplicate_status": "no duplicates within the existing corpus",
+   "player_overlap_status": "FAILS - 6 of 9 players span partitions",
+   "advantages": [
+    "already computed and deterministic",
+    "TRAIN > TEST",
+    "match, rally, event and feature-vector isolation all hold"
+   ],
+   "limitations": [
+    "6 of 9 players span partitions",
+    "cannot measure unseen-player generalisation"
+   ]
+  },
+  {
+   "option": "2_PLAYER_DISJOINT_SPLIT",
+   "scope": "existing corpus only",
+   "matches": 12,
+   "players": 9,
+   "rallies": 440,
+   "samples": 759,
+   "class_distribution": {
+    "lift": 161,
+    "net_shot": 349,
+    "clear": 63,
+    "drop": 73,
+    "drive": 45,
+    "smash": 68
+   },
+   "duplicate_status": "n/a",
+   "player_overlap_status": "IMPOSSIBLE",
+   "possible": false,
+   "advantages": [
+    "would permit unseen-player evaluation"
+   ],
+   "limitations": [
+    "MATHEMATICALLY IMPOSSIBLE: all 12 matches form one connected component through shared players, so any player-disjoint partition contains every match"
+   ]
+  },
+  {
+   "option": "3_ALTERNATIVE_MINIMISING_PLAYER_OVERLAP",
+   "scope": "existing corpus only",
+   "matches": 12,
+   "players": 9,
+   "rallies": 440,
+   "samples": 759,
+   "class_distribution": {
+    "TRAIN": {
+     "net_shot": 215,
+     "lift": 91,
+     "smash": 47,
+     "drop": 41,
+     "clear": 40,
+     "drive": 26
+    },
+    "VALIDATION": {
+     "net_shot": 66,
+     "lift": 44,
+     "drop": 18,
+     "smash": 14,
+     "clear": 12,
+     "drive": 11
+    },
+    "TEST": {
+     "net_shot": 68,
+     "lift": 26,
+     "drop": 14,
+     "clear": 11,
+     "drive": 8,
+     "smash": 7
+    }
+   },
+   "counts": {
+    "TRAIN": 460,
+    "VALIDATION": 165,
+    "TEST": 134
+   },
+   "duplicate_status": "no duplicates",
+   "player_overlap_status": "2 of 9 players span (best achievable of 531,441 searched)",
+   "advantages": [
+    "cuts player leakage from 6 to 2",
+    "TRAIN > TEST retained"
+   ],
+   "limitations": [
+    "still not player-disjoint",
+    "TEST loses 18 rows",
+    "smash 7 and drive 8 in TEST are too thin for a stable per-class F1"
+   ]
+  },
+  {
+   "option": "4_EXPANDED_WITH_EXTERNAL_SHUTTLESET",
+   "scope": "existing + external",
+   "matches": 114,
+   "players": 47,
+   "rallies": 3971,
+   "samples": 24369,
+   "class_distribution": {
+    "existing": {
+     "lift": 161,
+     "net_shot": 349,
+     "clear": 63,
+     "drop": 73,
+     "drive": 45,
+     "smash": 68
+    },
+    "external_proposed": {
+     "SERVE": 6081,
+     "NEEDS_REVIEW": 15851,
+     "DEFENCE": 1678
+    }
+   },
+   "duplicate_status": "2122 duplicate strokes removed; 2122 retained rows carry a duplicate group id",
+   "player_overlap_status": "5 of 9 existing players also appear in the external data",
+   "connected_components": 3,
+   "player_disjoint_possible_on_combined": true,
+   "advantages": [
+    "adds SERVE and DEFENCE coverage the existing corpus lacks entirely",
+    "many more matches and players",
+    "enough components that a player-disjoint split becomes possible"
+   ],
+   "limitations": [
+    "0 labels approved, so 0 usable rows today",
+    "external rows have no project feature vectors - the 19-feature schema is computed from this project's own video pipeline, and no ShuttleSet video is present locally",
+    "12,849 external rows have no video reference at all"
+   ]
+  }
+ ],
+ "critical_caveat_on_option_4": "A player-disjoint split becomes mathematically possible on the COMBINED corpus (3 connected components rather than 1). That does NOT make option 4 usable: the external rows carry no project 19-feature vectors, because the schema is computed by this project's own pipeline from video and no ShuttleSet video is present locally. Option 4 buys the possibility of a clean split and supplies nothing trainable."
+}

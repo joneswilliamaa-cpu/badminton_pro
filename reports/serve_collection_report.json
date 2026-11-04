@@ -1,0 +1,210 @@
+{
+  "report_version": "serve_collection_report/1",
+  "generated_at": "2026-09-24",
+  "taxonomy_version": "production_9_class_v1",
+  "production_version": "production_9class_v1",
+
+  "status": "DATA_BLOCKED",
+  "status_reason": "RIGHTS_GATE_BLOCKED - no video is declared for serve collection, so nothing was ingested and nothing was annotated.",
+  "collection_executed": false,
+  "annotation_executed": false,
+  "training_started": false,
+
+  "premise_correction": {
+    "severity": "MATERIAL - the task's starting assumption does not hold",
+    "the_brief_stated": "an existing production-candidate dataset covers smash 1354, drop 905, clear 606, drive 868, lift 2098, net_shot 2875, flick_serve 85, and only high_serve and low_serve are missing",
+    "what_is_actually_true": "Those seven counts are exactly the BFMD per-class counts. Every one of those samples is source_dataset=BFMD with license_status=LICENSE_BLOCKED. Across the whole production manifest, annotation_status=APPROVED appears on 0 of 75,799 rows and training_eligible is true on 0.",
+    "verification": "recomputed from data/production/manifest/production_manifest.jsonl; each of the seven classes matched the brief's number exactly, and every matching row carried source BFMD and license LICENSE_BLOCKED",
+    "the_contradiction": "Section 2 of the same brief says 'Do not use BFMD footage'. The seven classes it says not to recollect ARE BFMD footage. Both instructions cannot be satisfied at once.",
+    "consequence": "The production gap is 9 classes with zero approved samples, not 2. high_serve and low_serve are the only classes with no SOURCE at all; the other seven have a source that is licence-blocked.",
+    "not_done_about_it": "The seven were not recollected and BFMD was not used. No attempt was made to reinterpret the BFMD determination, which stands."
+  },
+
+  "videos_used": {
+    "count": 0,
+    "note": "No video was ingested. The rights gate refused every candidate because none is declared."
+  },
+  "matches_used": {"count": 0},
+  "players_used": {"count": 0},
+  "sessions_used": {"count": 0},
+  "cameras_used": {"count": 0},
+
+  "high_serve_candidates": 0,
+  "high_serve_approved": 0,
+  "low_serve_candidates": 0,
+  "low_serve_approved": 0,
+  "rejected": 0,
+  "uncertain": 0,
+  "review_required": 0,
+  "duplicates": 0,
+  "missing_or_corrupt_windows": 0,
+  "counts_note": "All zero because collection did not run, not because collection ran and found nothing. The distinction is recorded so a later reader cannot mistake an unexecuted gate for an empty result.",
+
+  "class_distribution_approved": {
+    "smash": 0, "drop": 0, "clear": 0, "drive": 0, "lift": 0, "net_shot": 0,
+    "high_serve": 0, "flick_serve": 0, "low_serve": 0
+  },
+  "player_distribution": {},
+  "match_distribution": {},
+  "session_distribution": {},
+
+  "provenance_status": {
+    "declaration_file": "config/footage_rights_declaration.json",
+    "declaration_state": "EMPTY",
+    "declarations_present": 0,
+    "no_declaration_was_invented": true,
+    "candidates_surveyed": 23,
+    "candidates_declared": 0
+  },
+
+  "candidate_footage_survey": {
+    "source": "the user's Downloads directory, surveyed 2026-09-24",
+    "detail_file": "data/production/metadata/candidate_footage_survey.json",
+    "videos_found": 23,
+    "total_duration_hours": 2.12,
+    "excluded_broadcast_flagged": {
+      "count": 5,
+      "hours": 1.01,
+      "basis": "filename identifies BWF TV, FIFA World Cup or tournament broadcast coverage",
+      "files": [
+        "KFF Singapore Badminton Open 2026 ... BWF TV (1080p, h264) - Trim.mp4",
+        "YONEX US Open 2026 ... BWF TV (1080p, h264) - Trim.mp4",
+        "Lin Dan Vs. Lee Chong Wei - best rallies and highlights ... (x2)",
+        "Highlights Colombia 0-0 Portugal FIFA World Cup 2026 - FIFA (1080p, h264).mp4"
+      ]
+    },
+    "excluded_pipeline_derivatives": {
+      "count": 4,
+      "basis": "outputs of this project's own perception pipeline (_detected, _detected_tiled, analysis_video); they inherit whatever rights their source had and add none"
+    },
+    "remaining_candidates": {"count": 14, "hours": 1.08},
+    "remaining_at_required_30_fps": {"count": 10, "hours": 0.56},
+    "per_candidate_assessment": [
+      {
+        "file": "1. Ardor 04-07-2026.MP4 (+3 trims)",
+        "duration_s": 1885.5,
+        "fps": 59.94,
+        "resolution": "3840x2160",
+        "assessment": "STRONGEST CANDIDATE. 4K at ~75 Mbps is consistent with an unprocessed camera original, and no broadcast or download marker is present. Frame rate is 60, not the required 30, so it needs a deterministic downsample before ingest.",
+        "rights": "UNDECLARED - only the user knows whether they recorded this and whether the players consented"
+      },
+      {
+        "file": "s Ashith & Amrutha - ALL INDIA SENIOR RANKING TOURNAMENT (x3)",
+        "duration_s": 1629.1,
+        "fps": 30.0,
+        "resolution": "1280x720",
+        "assessment": "FLAGGED AS THIRD-PARTY. The filename identifies named players at a national ranking tournament. This is event coverage, not own footage. The automated broadcast filter did not catch it because the pattern matched 'Championship' but not 'TOURNAMENT' - recorded as a filter gap.",
+        "rights": "TREAT AS THIRD-PARTY unless the user holds the event recording rights"
+      },
+      {
+        "file": "21_ Video.mp4 + 21_ Video.webm",
+        "duration_s": 126.7,
+        "fps": 30.0,
+        "resolution": "1920x1080",
+        "assessment": "SUSPECTED DOWNLOAD. A matched .webm/.mp4 pair with a Lavf muxer marker is the signature of a yt-dlp fetch-and-merge, the same pattern seen in the BFMD acquisition.",
+        "rights": "TREAT AS THIRD-PARTY pending the user's account of its origin"
+      },
+      {
+        "file": "21_7_2026, 10_08_06 pm - Screen - Video Project 1.webm",
+        "duration_s": 84.5,
+        "fps": 30.303,
+        "assessment": "SCREEN RECORDING - the filename says so. Whatever was on the screen carries its own rights.",
+        "rights": "TREAT AS THIRD-PARTY"
+      },
+      {
+        "file": "WhatsApp Video 2026-07-* (x3)",
+        "duration_s": 40.4,
+        "fps": 30.0,
+        "resolution": "478x850",
+        "assessment": "Plausibly amateur first-party, but 478x850 is BELOW the protocol's 1280x720 minimum and the total is 40 seconds.",
+        "rights": "UNDECLARED"
+      },
+      {
+        "file": "Pixel 6 Night video test Badminton Gameplay.mp4",
+        "duration_s": 10.7,
+        "fps": 30.0,
+        "resolution": "720x1280",
+        "assessment": "Plausibly first-party, 10.7 seconds, portrait. A device test, not a collection session.",
+        "rights": "UNDECLARED"
+      }
+    ],
+    "plausibly_first_party_total": {
+      "hours": 0.54,
+      "note": "Ardor (31.4 min) + WhatsApp (40 s) + Pixel test (11 s). Every one is undeclared, the largest is at the wrong frame rate, and two are below the resolution minimum."
+    }
+  },
+
+  "feasibility_against_target": {
+    "target_per_class": {"min": 500, "max": 1000},
+    "target_total_minimum": 1000,
+    "serves_per_rally": 1,
+    "why_serves_are_the_hardest_class": "A serve occurs once per rally, which makes it the rarest event in any badminton footage. Every other class occurs many times per rally.",
+    "rallies_per_hour_of_play": "roughly 120-250",
+    "plausible_first_party_footage_hours": 0.54,
+    "estimated_serve_events_available": {"low": 65, "high": 135},
+    "share_of_minimum_target": "roughly 3% to 13%",
+    "verdict": "The footage available in this environment cannot meet the target even if every rights question resolved favourably. It is short by roughly an order of magnitude.",
+    "additional_footage_needed_estimate": {
+      "for_1000_total_serves_from_match_play": "roughly 4-8 further hours of play",
+      "for_2000_total_serves_from_match_play": "roughly 8-16 further hours",
+      "much_cheaper_alternative": "drilled serve sessions. A dedicated serve drill yields a serve every few seconds rather than once per rally, and is the only practical route to a balanced high_serve count, which is comparatively rare in real play."
+    },
+    "skew_warning": "low_serve dominates doubles and much of singles. Filming more matches will not fix a high_serve shortfall; high serves must be drilled deliberately."
+  },
+
+  "what_could_not_be_executed_and_why": {
+    "collection": "Recording badminton footage is a physical act requiring a camera, a court, players and their written consent. A coding agent cannot perform it. No amount of pipeline work substitutes for it.",
+    "annotation": "Requires a human reviewer with badminton domain scope viewing the 31-frame sequence. The one registered reviewer holds serve_subtype_annotation scope, so they are qualified - but there are no candidates to review, because the rights gate refused every video.",
+    "rights_declaration": "Ownership and consent are facts only the person who obtained the footage knows. Writing a declaration on their behalf would fabricate the human judgement the gate exists to require, which is the failure mode the BFMD and drill-corpus assessments were built to prevent."
+  },
+
+  "what_was_built_and_is_ready_to_run": [
+    "config/footage_rights_declaration.json - the gate, empty, with the schema and the accepted/refused rights bases",
+    "config/serve_collection_protocol.json - recording spec, diversity requirements, consent requirement, labelling rules",
+    "scripts/collect_serve_candidates.py - gated ingest; reuses the existing contact detector, never builds a second one; emits CONTACT_REVIEW_REQUIRED instead of guessing",
+    "scripts/integrate_serve_annotations.py - merges APPROVED decisions into production_9class_v1, rebuilds match-disjoint splits, reports the eight gates tri-state",
+    "tests/test_serve_collection.py - 20 tests, each gate driven in both directions"
+  ],
+
+  "gates": {
+    "rights_gate": "NOT_MEASURED",
+    "provenance_gate": "NOT_MEASURED",
+    "annotation_gate": "NOT_MEASURED",
+    "taxonomy_gate": "NOT_MEASURED",
+    "duplicate_gate": "NOT_MEASURED",
+    "temporal_window_gate": "NOT_MEASURED",
+    "split_leakage_gate": "NOT_MEASURED",
+    "nine_class_coverage_gate": "FAIL",
+    "note": "Seven gates are NOT_MEASURED rather than PASS. An `all(...)` over an empty set returns true, so a naive implementation would have reported seven green gates over a dataset containing nothing. NOT_MEASURED never counts towards all_gates_pass."
+  },
+  "all_gates_pass": false,
+  "player_independent_split_supported": false,
+  "player_independent_split_note": "Reported false and not claimed otherwise. With zero approved samples there is no player graph to partition.",
+
+  "nine_class_check": {
+    "classes_with_approved_samples": 0,
+    "classes_with_zero_approved": ["smash", "drop", "clear", "drive", "lift", "net_shot", "high_serve", "flick_serve", "low_serve"],
+    "unsupported_class_in_manifest": false,
+    "verdict": "FAIL - all nine classes have zero approved production samples"
+  },
+
+  "final_equation": {
+    "existing_approved_data": 0,
+    "new_high_serve_data": 0,
+    "new_low_serve_data": 0,
+    "final_production_dataset": 0
+  },
+
+  "actions_taken": {
+    "taxonomy_modified": false,
+    "reviewer_registry_modified": false,
+    "bfmd_policy_modified": false,
+    "checkpoint_modified": false,
+    "source_datasets_modified": false,
+    "existing_manifest_overwritten": false,
+    "split_files_written": false,
+    "split_files_not_written_reason": "no row is eligible; empty train/val/test files would read as a shipped dataset that happens to be empty",
+    "footage_rights_declaration_written_by_agent": false,
+    "training_started": false
+  }
+}

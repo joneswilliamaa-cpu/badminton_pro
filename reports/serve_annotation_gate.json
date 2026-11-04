@@ -1,0 +1,129 @@
+{
+ "gate_version": "serve_annotation_gate/1",
+ "generated_at": "2026-09-22T16:48:29.119328+00:00",
+ "status": "DATA_BLOCKED",
+ "checks": [
+  {
+   "check": "reviewer_registry",
+   "status": "PASS",
+   "evidence": "state=ACTIVE, 1 active reviewer(s)"
+  },
+  {
+   "check": "event_count",
+   "status": "PASS",
+   "evidence": "918 candidates, 918 review records"
+  },
+  {
+   "check": "media_availability",
+   "status": "PASS",
+   "evidence": "918 of 918 candidates media-eligible"
+  },
+  {
+   "check": "annotation_complete",
+   "status": "BLOCKED",
+   "evidence": "pending=918, review_blocked=0, exclusion_policy=False"
+  },
+  {
+   "check": "allowed_labels",
+   "status": "PASS",
+   "evidence": "5 canonical labels"
+  },
+  {
+   "check": "provenance",
+   "status": "BLOCKED",
+   "evidence": "0 approved, 0 fully traceable, 0 incomplete"
+  },
+  {
+   "check": "audit_log",
+   "status": "PASS",
+   "evidence": "0 audit entries for 0 approved examples"
+  },
+  {
+   "check": "match_coverage",
+   "status": "BLOCKED",
+   "evidence": "matches per subtype: {'high_serve': 0, 'flick_serve': 0, 'low_serve': 0}"
+  },
+  {
+   "check": "production_split_integrity",
+   "status": "BLOCKED",
+   "evidence": "not rebuilt - requires approved labels"
+  },
+  {
+   "check": "serve_subtype_coverage",
+   "status": "BLOCKED",
+   "evidence": "requires an approved-label split; none exists"
+  },
+  {
+   "check": "nine_class_coverage",
+   "status": "BLOCKED",
+   "evidence": "requires an approved-label split; none exists"
+  },
+  {
+   "check": "no_invented_labels",
+   "status": "PASS",
+   "evidence": "invented labels: none"
+  },
+  {
+   "check": "no_unapproved_cross_corpus_mappings",
+   "status": "PASS",
+   "evidence": "2 mapping candidates, all UNAPPROVED; 0 shuttleset records in the pool"
+  },
+  {
+   "check": "legacy_checkpoint_unchanged",
+   "status": "PASS",
+   "evidence": "sha256 matches the manifest"
+  }
+ ],
+ "blocked_on": [
+  "annotation_complete",
+  "provenance",
+  "match_coverage",
+  "production_split_integrity",
+  "serve_subtype_coverage",
+  "nine_class_coverage"
+ ],
+ "reviewer_registry_state": "ACTIVE",
+ "policy": {
+  "policy_version": "stroke_annotation_policy/1",
+  "generated_at": "2026-09-22T07:10:42.425740+00:00",
+  "existing_bfmd_flick_serve_policy": "REVIEW_REQUIRED",
+  "allowed_policy_values": [
+   "REVIEW_REQUIRED",
+   "ACCEPT_AS_SOURCE_GROUND_TRUTH"
+  ],
+  "policy_rationale": "Default REVIEW_REQUIRED. The 85 existing BFMD flick_serve labels are human annotations with complete media, and accepting them as production ground truth is defensible - but it is a project decision about what counts as evidence, not an engineering one, so it is not made here. Setting ACCEPT_AS_SOURCE_GROUND_TRUTH must be a recorded, attributable act.",
+  "who_may_change_this": "a registered APPROVING_AUTHORITY in config/reviewer_registry.json",
+  "changed_by": null,
+  "changed_at": null,
+  "independent_review_percentage": null,
+  "independent_review_status": "NOT_ESTABLISHED",
+  "independent_review_note": "No project policy defines an independent-review rate. The system supports primary_reviewer / secondary_reviewer / agreement_status so it can be enabled later; until a real policy exists the percentage stays null and agreement stays NOT_ESTABLISHED.",
+  "allow_pending_exclusion": false,
+  "allow_pending_exclusion_note": "annotation_complete requires pending == 0. Flipping this to true is how a half-reviewed corpus becomes a 'complete' dataset, so it requires a documented decision.",
+  "serve_subtype_inference_prohibited_from": [
+   "trajectory",
+   "speed",
+   "shuttle_height",
+   "court_position",
+   "pose",
+   "an existing model",
+   "frame timing",
+   "confidence"
+  ],
+  "inference_prohibition_note": "A serve subtype may only come from a human watching the footage. Nothing in serve_annotation_service reads any of the signals above, which is the only reliable way to guarantee they are not used."
+ },
+ "status_counts": {
+  "PENDING": 918,
+  "APPROVED": 0,
+  "REJECTED": 0,
+  "UNCERTAIN": 0,
+  "REVIEW_BLOCKED": 0
+ },
+ "agreement": {
+  "status": "NOT_ESTABLISHED",
+  "independent_review_percentage": null,
+  "reason": "fewer than two reviewers have recorded a decision, so agreement is undefined rather than unknown",
+  "doubly_reviewed": 0,
+  "distinct_reviewers": 0
+ }
+}

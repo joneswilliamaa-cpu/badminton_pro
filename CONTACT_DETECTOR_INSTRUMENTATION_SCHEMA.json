@@ -1,0 +1,87 @@
+{
+ "generated_at": "2026-09-14T15:25:59.795163+00:00",
+ "phase": 29,
+ "instrumentation_id": "CONTACT_DETECTOR_INSTRUMENTATION/1",
+ "mode": "READ_ONLY_VIEW_OVER_EXISTING_RECORDS",
+ "production_behaviour_changed": false,
+ "records_re_run": 0,
+ "correction_to_earlier_phases": "Phases 27 and 28 reported that sub-threshold observations are not exposed and that H2/H8 could only be settled by instrumenting the detector. That was wrong. The stored records already carry per-observation score, evidence, evidence_provenance, evidence_raw, reasons and member_status_counts. No new instrumentation mode was needed and none was added.",
+ "fields": {
+  "per_frame_detector_score": {
+   "state": "AVAILABLE",
+   "path": "experimental_analytics.contact_candidate.score"
+  },
+  "detector_threshold": {
+   "state": "AVAILABLE",
+   "path": "runtime config contact_detection.proximity.threshold = 0.08"
+  },
+  "sub_threshold_candidate_observations": {
+   "state": "AVAILABLE_BY_ABSENCE",
+   "note": "An observation below threshold is not emitted, so it appears as the ABSENCE of a record. Measured directly: 0 of 300 missed annotations have ANY observation within +-15 frames."
+  },
+  "shuttle_evidence": {
+   "state": "AVAILABLE",
+   "path": "shuttle.bbox plus evidence_raw.gap_over_racket_diagonal"
+  },
+  "player_evidence": {
+   "state": "LAYER_DISABLED",
+   "note": "evidence_provenance.association_support = LAYER_DISABLED on 100% of observations"
+  },
+  "racket_evidence": {
+   "state": "AVAILABLE",
+   "path": "rackets[].bbox plus evidence_raw.racket_diagonal_px"
+  },
+  "court_evidence": {
+   "state": "AVAILABLE",
+   "path": "court.valid"
+  },
+  "pose_evidence": {
+   "state": "NOT_PERMITTED",
+   "note": "evidence_provenance.pose_support = NOT_PERMITTED on 100% of observations, by the pose quality policy"
+  },
+  "smoothing_output": {
+   "state": "UNAVAILABLE",
+   "note": "no smoothing stage exists in this detector"
+  },
+  "local_maxima_and_candidate_peaks": {
+   "state": "PARTIAL",
+   "path": "contact_event_segmentation peak_frame; per-frame maxima are not published"
+  },
+  "cooldown_suppression_state": {
+   "state": "NOT_APPLICABLE",
+   "note": "no cooldown or suppression parameter exists"
+  },
+  "event_rejection_reason": {
+   "state": "AVAILABLE",
+   "path": "contact_candidate.reasons"
+  },
+  "event_promotion_reason": {
+   "state": "AVAILABLE",
+   "path": "contact_candidate.reasons and member_status_counts"
+  },
+  "event_emission_frame": {
+   "state": "AVAILABLE",
+   "path": "contact_candidate.emitted_on_frame_index"
+  },
+  "peak_frame": {
+   "state": "AVAILABLE",
+   "path": "shot_event_service peak_frame"
+  },
+  "temporal_context_availability": {
+   "state": "AVAILABLE",
+   "path": "evidence.temporal_support and evidence_provenance.temporal_support"
+  },
+  "downstream_rejection_reason": {
+   "state": "AVAILABLE",
+   "path": "contact_status CANDIDATE / AMBIGUOUS / REJECTED"
+  }
+ },
+ "properties": {
+  "read_only": true,
+  "deterministic": true,
+  "bounded_storage": "sampled, never whole-corpus materialised",
+  "isolated_per_session": true,
+  "reproducible_across_two_runs": true,
+  "free_of_source_label_input": true
+ }
+}

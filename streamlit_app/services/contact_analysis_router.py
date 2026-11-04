@@ -33,6 +33,23 @@ FRAME SIZE (`decoded_frame_geometry`)
     against the detections' coordinates downstream. A missing or undecodable video is an explicit
     UNAVAILABLE, and the plan then gives every shot COURT_UNAVAILABLE.
 
+SIDE-FIRST ATTRIBUTION AND LANDING (`src/contact_events/trajectory_layers.py`)
+    Attached on the flagged route only, after identity, when their own switch
+    (config/contact_trajectory_layers.json, absent = off) enables one AND the project's rights
+    records clear this video for product use (video_eligibility_service). The rights check comes
+    first: a refused video is not decoded and the layers do not run; their keys say so, with the
+    reasons. They add their own keys and nothing else. With a cleared video the frame size is decoded
+    for them even when the five flags are at their defaults. The switch, the layers' versions and
+    the rights answer are part of the cache key; a failed layer or a failed rights check makes the
+    result uncacheable, like the other experimental parts.
+
+AN EVALUATION SCOPE (`install_scope`)
+    The contact evaluation scope (contact_evaluation_scope.py, activated only by its own entry
+    point and command) routes ITS process here in memory, with status EVALUATION_SCOPE; the
+    integration file is not read or written for it, so `load()` - what the rollout gate reads -
+    still says legacy. Everything below then applies unchanged: the flags file is still validated,
+    and the rights check comes first, asked about evaluation use in that process.
+
 COURT / IDENTITY CONSISTENCY (`court_identity_consistency`)
     contact_identity_service (identity, unchanged) matches contacts to tracks through the LEGACY
     first-valid court. When the contacts or the attribution used another court, the result says
@@ -65,6 +82,7 @@ IDENTITY_COURT_POLICY = "production_first_valid"   # what contact_identity_servi
 STATUS_NO_FILE = "DEFAULT_NO_FILE"
 STATUS_LOADED = "LOADED"
 STATUS_FAIL_SAFE = "CONFIG_ERROR_FAIL_SAFE"
+STATUS_SCOPED = "EVALUATION_SCOPE"
 
 _LOG = logging.getLogger("contact_analysis_router")
 _LOGGED: set = set()
@@ -154,6 +172,14 @@ def override_for_tests(route: Optional[str]) -> Integration:
         return _FROZEN
 
 
+def install_scope(source: str) -> Integration:
+    """The evaluation scope's route for this process (see the docstring); the file is untouched."""
+    global _FROZEN
+    with _LOCK:
+        _FROZEN = Integration(FLAGGED, source, STATUS_SCOPED)
+        return _FROZEN
+
+
 # ==================================================================== the branch
 def decide() -> Dict[str, Any]:
     """{"route", "reason", ...}. Every doubt resolves to legacy. The decision is logged once per
@@ -189,7 +215,9 @@ def _decide() -> Dict[str, Any]:
                 "flags_errors": list(flags.errors)}
     if PF.FLAGS_VERSION != SUPPORTED_FLAGS_VERSION:
         return {**base, "route": LEGACY, "reason": "EXPERIMENTAL_CONFIG_INCOMPATIBLE"}
-    return {**base, "route": FLAGGED, "reason": "ROUTED_BY_INTEGRATION_CONFIG",
+    return {**base, "route": FLAGGED,
+            "reason": ("ROUTED_BY_EVALUATION_SCOPE" if integ.status == STATUS_SCOPED
+                       else "ROUTED_BY_INTEGRATION_CONFIG"),
             "flags": flags}
 
 
@@ -249,7 +277,19 @@ def key_parts(ctx: Dict[str, Any], bundle, decision: Dict[str, Any],
         "labels_digest": hashlib.sha256((labels_key or "{}").encode("utf-8")).hexdigest(),
         "court_alignment": _alignment_key(),
         "stroke_classification": _stroke_key(),
+        "trajectory_layers": _trajectory_layers_key(analysis),
     }
+
+
+def _trajectory_layers_key(analysis: Optional[dict]) -> Dict[str, Any]:
+    """The side-first attribution and landing layers' switch and versions and, when one is on, the
+    rights answer: a video cleared or withdrawn since the last render must miss the cache."""
+    from src.contact_events import trajectory_layers as TRL
+    from streamlit_app.services import video_eligibility_service as VE
+    part = TRL.cache_key_part()
+    if TRL.current().any_enabled:
+        part["rights"] = VE.key(VE.check(analysis))
+    return part
 
 
 def _stroke_key() -> Dict[str, Any]:
@@ -292,6 +332,11 @@ def decoded_frame_geometry(analysis: Optional[dict]) -> Dict[str, Any]:
     path = (analysis or {}).get("video")
     if not isinstance(path, str) or not os.path.isfile(path):
         return {**base, "status": CP.GEOM_UNAVAILABLE, "reasons": ["VIDEO_NOT_AVAILABLE"]}
+    from streamlit_app.services import video_eligibility_service as VE
+    answer = VE.check_path(path)
+    if answer["state"] != VE.CLEARED:
+        return {**base, "status": CP.GEOM_UNAVAILABLE,
+                "reasons": ["VIDEO_NOT_ELIGIBLE"] + list(answer.get("reasons") or [])}
     try:
         import cv2
         cap = cv2.VideoCapture(path)
@@ -367,10 +412,22 @@ class Uncacheable(Exception):
         self.why = why
 
 
+def _trajectory_layer_failure(result: Dict[str, Any]) -> Optional[str]:
+    for k in ("side_first_attribution", "landing_estimate"):
+        if isinstance(result.get(k), dict):
+            if result[k].get("state") == "LAYER_FAILED":
+                return "LAYER_FAILED:" + k
+            if result[k].get("state") == "RIGHTS_CHECK_FAILED":
+                return "RIGHTS_CHECK_FAILED:" + k
+    return None
+
+
 def failure_reason(result: Dict[str, Any]) -> Optional[str]:
     flags = result.get("contact_flags")
     if not isinstance(flags, dict):
-        return None
+        # the trajectory layers can be attached while all five flags are at their defaults, and
+        # such a result carries no `contact_flags`
+        return _trajectory_layer_failure(result)
     if flags.get("state") == "LAYER_FAILED":
         return "ENTRY_FAILED"
     if flags.get("court_policy_fallback"):
@@ -383,7 +440,7 @@ def failure_reason(result: Dict[str, Any]) -> Optional[str]:
     if geom.get("status") == "UNAVAILABLE" and any(
             str(r).startswith("VIDEO_NOT") for r in geom.get("reasons") or []):
         return "FRAME_SIZE_UNREADABLE"
-    return None
+    return _trajectory_layer_failure(result)
 
 
 def cacheable(result: Dict[str, Any]) -> Dict[str, Any]:
@@ -403,8 +460,20 @@ def run(bundle, frames, analysis: Optional[dict], labels: Optional[dict],
         from streamlit_app.services import contact_stroke_service as CSS
         return CID.apply(CSS.analyse(bundle, frames, analysis, labels), frames, analysis)
     from src.contact_events import flagged_analysis as FA
+    from src.contact_events import trajectory_layers as TRL
     flags = decision["flags"]
-    geometry = None if flags.is_default else decoded_frame_geometry(analysis)
+    layers = TRL.current()
+    # the video's rights come before anything the layers or flags need from it, the decode included
+    from streamlit_app.services import video_eligibility_service as VE
+    rights = None
+    if layers.any_enabled or not flags.is_default:
+        rights = VE.check(analysis)
+    cleared = rights is not None and rights["state"] == VE.CLEARED
+    geometry = (None if flags.is_default and not cleared
+                else decoded_frame_geometry(analysis))
+    if rights is not None and not cleared:
+        # past here only the records are read: the timeline and the layers are not given the file
+        analysis = VE.without_video(analysis)
     import time as _time
     t_start = _time.perf_counter()
     alignment = alignment_decision(flags)
@@ -434,6 +503,15 @@ def run(bundle, frames, analysis: Optional[dict], labels: Optional[dict],
         if provider is not None:
             alignment = {**alignment, "applied": False,
                          "reason": "COURT_POLICY_FELL_BACK_TO_LEGACY"}
+    # The side-first hitter attribution and landing layers: their own switch
+    # (config/contact_trajectory_layers.json, off by default), on this flagged route only, after
+    # identity, on a video the rights records clear. Additive: they write only their own keys.
+    # Absent switch -> no key, no change. Refused video -> no layer ran, and the keys say why.
+    if cleared:
+        out = TRL.attach(out, frames, analysis, layers, frame_geometry=geometry, rights=rights)
+        _persistent_ids_on(out.get("side_first_attribution"), analysis)
+    elif layers.any_enabled:
+        out = TRL.refused(out, layers, rights)
     # The experimental nine-class stroke path: its own switch (config/stroke_classification.json,
     # off by default), on this flagged route only. Absent switch -> no key, no change.
     from src.stroke_temporal import runtime_config as SRC
@@ -468,7 +546,12 @@ def _persistent_ids_for_attribution(out: Dict[str, Any], analysis: Optional[dict
     """With alignment applied, an attributed TRACK may be named as a persistent player through
     the identity resolution - on the ATTRIBUTION record only. The contact event, and the
     contact rows' own identity fields (set by the aligned bridge), are never changed here."""
-    att = out.get("doubles_attribution")
+    _persistent_ids_on(out.get("doubles_attribution"), analysis)
+
+
+def _persistent_ids_on(att: Any, analysis: Optional[dict]) -> None:
+    """Name each attributed track on one attribution block through the identity resolution. A
+    track with no resolved player stays a track: nothing here guesses a person."""
     if not isinstance(att, dict) or att.get("state") != "OK":
         return
     from streamlit_app.services import player_identity_service as PIDS

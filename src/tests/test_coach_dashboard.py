@@ -176,6 +176,12 @@ def test_07_the_production_navigation_is_exactly_what_the_cleanup_brief_names():
         ("🏸", "Rallies"),
         ("👤", "Players"),
         ("📊", "Performance"),
+        # the COURTSIDE-style match pages the owner asked for (2026-11-04)
+        ("🏆", "Points"),
+        ("🗺", "Court"),
+        ("🧩", "Patterns"),
+        ("🎬", "Film Room"),
+        ("🧪", "AI Lab"),
         ("📄", "Reports"),
         ("🤖", "AI Coach"),
         ("⚖️", "Compare"),

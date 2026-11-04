@@ -61,3 +61,13 @@ Thumbs.db
 # Reports, metrics and hashes are kept elsewhere; this directory is removable by
 # scripts/cleanup_external_validation.py and is never committed.
 validation_external/
+
+# ---------------------------------------------------------------- local datasets and tool state
+# Third-party dataset copies, manifests derived from them, experimental model files and
+# browser-automation captures. Licence-restricted or reproducible; never committed.
+badminton_dataset/
+data/
+artifacts/
+models/
+.playwright-mcp/
+_superseded/

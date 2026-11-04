@@ -23,6 +23,10 @@ for p in (ROOT, os.path.join(ROOT, "scripts")):
     if p not in sys.path:
         sys.path.insert(0, p)
 
+from streamlit_app.services import video_eligibility_service as _VE       # noqa: E402
+# this file generates its clips in the temp folder; no footage is read
+_CLIPS = tempfile.mkdtemp(prefix="flagged_clips_")      # this module's generated clips, and only them
+_VE.register_synthetic_dir(_CLIPS)
 import contact_stroke_baseline as B                                       # noqa: E402
 import stored_analysis_media as SAM                                       # noqa: E402
 from src.contact_events import court_policy as CP                      # noqa: E402
@@ -30,6 +34,8 @@ from src.contact_events import production_flags as PF                  # noqa: E
 from streamlit_app.services import contact_analysis_router as CAR      # noqa: E402
 
 SAM.install()       # the three stored analyses load with synthetic stand-ins for their videos
+for _aid in SAM.STAND_IN_SIZE:      # each stand-in is a generated clip, named as one by its own path
+    _VE.register_synthetic(SAM.stand_in_clip(_aid))
 
 _PASSED, _FAILED = [], []
 CSS_SHA = "6aa2a68c0745b745e0a37bb43c6aa18f8335fe5647f17c466185c9a11da90575"
@@ -195,7 +201,7 @@ def test_04_service_and_fingerprint_hashes_are_unchanged():
 
 # ==================================================================== 5-8
 def test_05_malformed_configuration_fails_safe_to_legacy():
-    with tempfile.TemporaryDirectory() as d:
+    with tempfile.TemporaryDirectory(dir=_CLIPS) as d:
         path = os.path.join(d, "integration.json")
 
         def write(doc):
@@ -441,7 +447,7 @@ def test_09_actual_frame_dimensions_drive_court_validation():
     # decoded frames: landscape and portrait synthetic videos, a missing file, no path returned
     import cv2
     import numpy as np
-    with tempfile.TemporaryDirectory() as d:
+    with tempfile.TemporaryDirectory(dir=_CLIPS) as d:
         for (w, h) in ((320, 176), (176, 320)):
             path = os.path.join(d, f"clip_{w}x{h}.avi")
             vw = cv2.VideoWriter(path, cv2.VideoWriter_fourcc(*"MJPG"), 25.0, (w, h))

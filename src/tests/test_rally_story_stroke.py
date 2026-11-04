@@ -27,6 +27,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, ROOT)
 
 from streamlit_app.services import analysis_capability as CAP               # noqa: E402
+from streamlit_app.services import video_eligibility_service as _VE     # noqa: E402
+
+# These tests render stored analyses of real footage. Under the owner's video analysis
+# policy (config/video_analysis_policy.json) a page would open the video to play it; the
+# tests are about the records, never the footage, so they ask under the records rule.
+_VE.override_policy_for_tests(_VE.POLICY_RECORDS)
 from streamlit_app.services import coach_question_router as ROUTE           # noqa: E402
 from streamlit_app.services import intent_specificity as IS                 # noqa: E402
 from streamlit_app.services import match_story as MS                        # noqa: E402

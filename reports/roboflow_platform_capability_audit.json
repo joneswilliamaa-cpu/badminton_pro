@@ -1,0 +1,115 @@
+{
+ "audit_version": "roboflow_platform_capability_audit/1",
+ "audited_at": "2026-09-26",
+ "audited_how": "the connected Roboflow MCP connector's own tool schemas and project listing, read directly. Not inferred from documentation or from memory of the platform.",
+ "connector_status": "AUTHORIZED_AND_CONNECTED",
+
+ "question": "Does Roboflow support temporal / action-recognition annotation, where the annotated unit is a multi-frame stroke window rather than a single image?",
+ "answer": "NO",
+ "answer_confidence": "HIGH - established from three independent schemas, each quoted below",
+
+ "evidence": [
+  {
+   "source": "mcp__claude_ai_Roboflow__projects_create -> project_type enum",
+   "observation": "the complete enumerated set of project types the platform will create",
+   "values": [
+    "object-detection",
+    "single-label-classification",
+    "multi-label-classification",
+    "instance-segmentation",
+    "semantic-segmentation"
+   ],
+   "what_it_establishes": "every available project type is a frame-level task. There is no video, action-recognition, temporal-segment, clip or sequence type. This is an enum, so it is exhaustive rather than a sample.",
+   "note_on_naming_conventions": "Step 2 of the brief allowed for Roboflow using a different name for temporal annotation. The enum was checked for any such alias; there is none. No option was rejected for its name alone."
+  },
+  {
+   "source": "mcp__claude_ai_Roboflow__annotations_save -> required parameters",
+   "observation": "saving an annotation requires `image_id`, described as 'ID of the image to annotate'",
+   "what_it_establishes": "an annotation attaches to exactly one image. There is no parameter for a frame range, a start and end frame, a time span, or a clip, so a 31-frame window cannot be the object an annotation is attached to."
+  },
+  {
+   "source": "mcp__claude_ai_Roboflow__image_upload -> description",
+   "observation": "'Images only - no annotation files in the zip', and annotation jobs are populated via `annotation_jobs_images_add(image_ids=[...])`",
+   "what_it_establishes": "the ingestion and job-assignment path is image-keyed end to end. Nothing in the annotation path accepts a video as an annotatable unit."
+  },
+  {
+   "source": "mcp__claude_ai_Roboflow__media_upload -> description",
+   "observation": "video upload exists, but lands in the 'workspace Asset Library' and is described as preparing media 'for analysis with media_analyze', a vision-model call that 'costs workspace credits'",
+   "what_it_establishes": "the video path is for automated analysis and batch inference, not for human temporal annotation. Using it to produce production labels would also violate the brief's Step 9, which requires every production label to be human-assigned."
+  }
+ ],
+
+ "consequence_for_this_phase": {
+  "brief_step_2_requirement": "the project must support temporal/action recognition annotation; ordinary image classification must not be the primary stroke annotation mechanism",
+  "can_it_be_satisfied_on_roboflow": false,
+  "why": "not a configuration or permissions problem, and not something a different project or workspace would fix. The platform has no temporal annotation primitive, so no Roboflow project can be configured to have one.",
+  "stop_condition_triggered": "project does not support temporal/action annotation",
+  "invented_nothing": "Step 2 also said not to invent unsupported Roboflow features. No temporal capability was assumed, worked around or simulated."
+ },
+
+ "existing_project_config_contradiction": {
+  "file": "config/roboflow_annotation_project.json",
+  "it_declares": "project.project_type = 'single-label classification'",
+  "this_brief_forbids": "ordinary image classification as the PRIMARY stroke annotation mechanism",
+  "resolution": "the earlier config was not wrong about Roboflow; it had already picked the nearest frame-level approximation the platform offers, because a temporal type does not exist. The contradiction is between the brief's requirement and the platform, not between the brief and the config. Recorded rather than silently reconciled, and the config was not edited to match the brief, because editing it would misrepresent what Roboflow can do.",
+  "config_left_unmodified": true
+ },
+
+ "options_that_do_exist": [
+  {
+   "option": "single-label-classification on the contact frame only",
+   "preserves_31_frame_window": false,
+   "verdict": "REJECTED",
+   "why": "the brief forbids labelling from a single frame, and it is the substantive objection rather than a formal one: a smash and a clear can be near-identical at contact and are separated by the follow-through and the shuttle's departure angle. This is also how `lift` came to score 1.000 on a high serve."
+  },
+  {
+   "option": "single-label-classification where each uploaded image is a 31-frame filmstrip or grid montage",
+   "preserves_31_frame_window": "VISUALLY_YES_STRUCTURALLY_NO",
+   "verdict": "POSSIBLE_BUT_A_DEPARTURE - operator decision, not implemented",
+   "why": "the annotator would see all 31 frames and could judge preparation, contact and follow-through, so the human decision would be temporal. But Roboflow would still hold one image with one label, frame order would be a convention of the montage rather than data, and the per-frame provenance would live only in our sidecar. It is a workaround, so it is recorded for a human to accept or reject rather than adopted.",
+   "what_would_carry_provenance": "the uploaded filename is already the sample_id under config/roboflow_annotation_project.json, with a JSON sidecar for the rest, so the round trip would survive"
+  },
+  {
+   "option": "keep human temporal annotation in the local Streamlit app that already exists",
+   "preserves_31_frame_window": true,
+   "verdict": "POSSIBLE - operator decision, not implemented",
+   "why": "streamlit_app/manual_stroke_annotation_app.py already presents a 31-frame window with frame-by-frame scrubbing and 9-class assignment, which is exactly the temporal unit required. It conflicts with the earlier instruction that manual annotation must happen in Roboflow, so it is a decision to be taken explicitly rather than by drift.",
+   "note": "this option was built in earlier work and is idle, not newly created for this phase"
+  }
+ ],
+
+ "workspace_observed": {
+  "workspace_id": "joness-workspace-eyaow",
+  "project_count": 11,
+  "project_types_present": {
+   "object-detection": 6,
+   "classification": 2,
+   "instance-segmentation": 1,
+   "keypoint-detection": 1
+  },
+  "note_on_keypoint_detection": "an existing project has type 'keypoint-detection', which the projects_create enum does not offer. So the platform holds more types than it will newly create. Checked for a temporal type among the existing projects as well; there is none.",
+  "any_project_holding_the_nine_stroke_classes": false,
+  "badminton_projects_found": [
+   {"name": "Badminton Detection", "type": "object-detection", "classes": ["person", "Shuttle", "racket"]},
+   {"name": "badminton", "type": "object-detection", "classes": ["shuttle", "racket", "person"]},
+   {"name": "Court", "type": "keypoint-detection", "classes": ["court"]},
+   {"name": "shuttlecockDataset", "type": "object-detection", "classes": ["0", "shuttle", "person", "racket"]},
+   {"name": "Lin Dan vs Viktor 1", "type": "object-detection", "classes": ["shuttlecock", "scoreboard", "racket", "court", "player"]}
+  ],
+  "what_those_are": "the perception layer - person, racket, shuttle and court detection. None is a stroke-classification project, and none contains any of the nine production stroke classes.",
+  "production_project_confirmed": false,
+  "no_project_was_created": "The brief says to STOP and report ROBOFLOW_PROJECT_NOT_CONFIRMED if no appropriate project exists, and not to upload to an arbitrary project. No project was created, forked or modified."
+ },
+
+ "nothing_was_written_to_roboflow": {
+  "projects_created": 0,
+  "projects_modified": 0,
+  "images_uploaded": 0,
+  "videos_uploaded": 0,
+  "annotations_saved": 0,
+  "annotation_jobs_created": 0,
+  "credits_spent": 0,
+  "calls_made": ["projects_list (read-only)"],
+  "note": "media_analyze and agent_chat would each cost workspace credits and neither was called. Only the project listing was read."
+ }
+}

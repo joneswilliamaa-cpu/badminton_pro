@@ -1,0 +1,17 @@
+{
+ "generated_at": "2026-09-15T06:41:19.849193+00:00",
+ "fact": "ShuttleSet22's match.csv has no url column at all; it carries db where ShuttleSet carries url.",
+ "rows_without_a_video_reference": 12849,
+ "rows_with_a_video_reference": 10761,
+ "shuttleset_matches_with_url": 44,
+ "shuttleset22_matches_with_url": 0,
+ "handling": "Reported as a data limitation. Rows are RETAINED and flagged, never rejected on this ground alone.",
+ "first_attempt_was_wrong": "An earlier pass treated a missing url as disqualifying and rejected 14,971 rows (58%), which would have discarded the larger of the two datasets over a column it never had.",
+ "reviewer_decision_required": {
+  "annotation_metadata_sufficient": null,
+  "video_mandatory_for_approval": null,
+  "samples_without_video_approvable": null,
+  "effect_on_evaluation": null
+ },
+ "independent_limitation": "Even WITH a url, no ShuttleSet video is present locally, so the project's 19-feature schema cannot be computed for any external row. Video reference and video availability are different problems and both are open."
+}

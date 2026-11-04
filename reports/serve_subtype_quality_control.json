@@ -1,0 +1,16 @@
+{
+ "manifest_version": "serve_subtype_quality_control/1",
+ "generated_at": "2026-09-22T06:54:42.744308+00:00",
+ "independent_review_percentage": null,
+ "status": "NOT_ESTABLISHED",
+ "reason": "no review policy is defined in this repository",
+ "measured": {
+  "review_agreement": null,
+  "disagreement": null,
+  "uncertain_rate": null,
+  "status": "NOT_ESTABLISHED",
+  "why": "0 annotations have been reviewed, so agreement between reviewers is not merely unknown - it is undefined"
+ },
+ "no_threshold_was_invented": true,
+ "note": "Section 8 asks for a configurable independent-review percentage and forbids inventing a quality threshold. The percentage is therefore left null and the status NOT_ESTABLISHED until a policy is set by someone with the authority to set one."
+}

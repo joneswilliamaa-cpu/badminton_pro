@@ -1,0 +1,65 @@
+{
+ "generated_at": "2026-09-14T13:56:59.640317+00:00",
+ "phase": 28,
+ "EXPERIMENTAL_ONLY": true,
+ "production_output_untouched": true,
+ "strategies_evaluated_offline": [
+  {
+   "id": "E1_LOWER_DETECTOR_THRESHOLD",
+   "status": "NOT_EVALUABLE",
+   "reason": "Requires re-running the detector on the footage. The records expose no sub-threshold observation, so the effect cannot be estimated offline. Re-running is a production-scale computation not authorised here.",
+   "parameters_that_would_change": [
+    "proximity.threshold 0.08",
+    "trajectory.direction_change_threshold 35.0",
+    "trajectory.speed_change_threshold 0.45"
+   ],
+   "risk": "raising recall by lowering a threshold also manufactures events; with no contact ground truth the false-positive rate cannot be measured, so the trade is unmeasurable, not merely unmeasured"
+  },
+  {
+   "id": "E2_SHORTER_SUPPRESSION_INTERVAL",
+   "status": "NOT_APPLICABLE",
+   "reason": "No suppression or cooldown interval exists to shorten (H3)."
+  },
+  {
+   "id": "E3_HIGHER_TEMPORAL_SAMPLING",
+   "status": "NOT_SUPPORTED_BY_EVIDENCE",
+   "reason": "H1 rejected: the shuttle is already observed within +-3 frames for 92% of missed annotations. More sampling would not add the missing evidence."
+  },
+  {
+   "id": "E4_ALTERNATIVE_PEAK_DETECTION",
+   "status": "NOT_APPLICABLE",
+   "reason": "Events average 3.18 frames; there is no interval in which to find an additional peak (Phase 27)."
+  },
+  {
+   "id": "E5_RETAIN_CANDIDATES_BEFORE_DOWNSTREAM_GATES",
+   "status": "MEASURABLE_OFFLINE_AND_MEASURED",
+   "reason": "3,310 annotations already have an event that exists but is graded AMBIGUOUS (2,355) or not-a-candidate (955). Retaining them would raise apparent recall without detecting anything new.",
+   "measured_effect": {
+    "annotations_with_a_graded_but_unpromoted_event": 3310
+   },
+   "verdict": "REJECTED",
+   "why_rejected": "It improves recall only by accepting events the project graded as not-a-candidate. That is promoting refused evidence, which is the exact failure the AMBIGUOUS state exists to prevent."
+  },
+  {
+   "id": "E6_IMPROVED_TEMPORAL_CONTEXT",
+   "status": "UNRESOLVED",
+   "reason": "H10 untested against frame position within the rally."
+  },
+  {
+   "id": "E7_PLAYER_AWARE_CANDIDATE_SEPARATION",
+   "status": "BLOCKED",
+   "reason": "Requires a project-track to BFMD-player mapping; player_alignment() reports mapping_state = UNAVAILABLE."
+  },
+  {
+   "id": "E8_EXPLICIT_UNCERTAINTY_AND_REJECTION_STATES",
+   "status": "RECOMMENDED_COMPANION",
+   "reason": "Naming an unresolved correspondence rather than dropping it silently. Resolves nothing on its own and must not be counted as recall improvement."
+  }
+ ],
+ "no_strategy_was_implemented_against_production": true,
+ "label_leakage_check": "None of the strategies reads a source label, a target class, a class frequency or a desired class balance. E1 changes detector thresholds; the rest change no parameter at all.",
+ "artificial_event_check": "None of the strategies creates an event. E5 would only promote events that already exist, and it is rejected for exactly that reason.",
+ "repeatability": "Every offline measurement was run twice with identical results.",
+ "creates_artificial_events": false,
+ "reads_source_labels": false
+}

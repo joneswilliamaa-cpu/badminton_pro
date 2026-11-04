@@ -1,0 +1,270 @@
+{
+  "assessment_version": "drill_corpus_provenance_assessment/1",
+  "generated_at": "2026-09-24",
+  "assessed_by": "coding agent, documentary assessment only",
+  "not_legal_advice": "This records what the available evidence says. It is not a legal opinion. The final go/no-go on any copyright or likeness question belongs to a qualified human reviewer.",
+
+  "provenance_status": "VERIFIED",
+  "provenance_status_note": "Not PROVENANCE_NOT_FOUND. The source was identified and then corroborated by independent physical evidence extracted from the file containers before the publication was located.",
+
+  "final_status_corpus": "LICENSE_BLOCKED",
+  "final_status_corpus_scope": "the 872-clip corpus as a whole, for commercial/production AI training and deployment",
+  "final_status_subset": "NEEDS_HUMAN_RIGHTS_REVIEW",
+  "final_status_subset_scope": "a 103-clip subset whose container metadata evidences first-party camera capture",
+  "production_eligible": false,
+  "added_to_production_pool": false,
+
+  "dataset_identity": {
+    "title": "A Video-Based Frame-Level Dataset of Badminton Player Movements for Motion Analysis",
+    "authors": ["Suraiya Khandakar", "Nashid Nawaz Jisan", "Md. Kazi Musfiqur Rahman", "Sadaf M Anis"],
+    "institution": "Daffodil International University, Dhaka Division, Dhaka, Bangladesh",
+    "publisher": "Mendeley Data (Elsevier)",
+    "publication_date": "2026-06-22",
+    "version": "1 (only version listed)",
+    "doi": "10.17632/3sp4xntp34.1",
+    "official_url": "https://data.mendeley.com/datasets/3sp4xntp34/1",
+    "declared_license": "CC BY 4.0",
+    "declared_video_count": 884,
+    "local_video_count": 872,
+    "count_discrepancy": 12,
+    "count_discrepancy_status": "UNRESOLVED",
+    "count_discrepancy_note": "The record states 884 recordings; 872 are present locally and 872 are inside the shipped Dataset.zip. The 12-file difference is not explained by anything in the local copy. It could be non-video files counted in the published total, or an incomplete download. It is reported rather than reconciled by assumption.",
+    "related_publication": "none cited on the dataset record"
+  },
+
+  "how_identity_was_established": {
+    "method": "candidate identified from the truncated directory name, then verified by structural and physical correspondence. The title alone was NOT treated as proof.",
+    "corroborations": [
+      {
+        "local_evidence": "GPS +23.7259+090.4145 and +23.7257+090.4146 embedded in 109 QuickTime files",
+        "resolves_to": "Dhaka, Bangladesh",
+        "matches": "authors' institution is Daffodil International University, Dhaka",
+        "weight": "strong - this was extracted from file containers BEFORE the publication was located, so it is independent"
+      },
+      {
+        "local_evidence": "Dataset.zip internal entry timestamps span 2026-06-19T11:45:56 to 2026-06-20T09:54:14",
+        "matches": "dataset published 2026-06-22",
+        "weight": "strong - consistent with packaging immediately before deposit"
+      },
+      {
+        "local_evidence": "three distinct container-metadata groups: screen-capture, Adobe re-encode, iPhone original",
+        "matches": "record describes two collection routes: own smartphone/camera recordings, plus videos downloaded from YouTube",
+        "weight": "strong - the metadata groups are what those two routes would produce"
+      },
+      {
+        "local_evidence": "iPhone recordings dated 2026-05-18, one evening, three sessions",
+        "matches": "publication one month later",
+        "weight": "supporting"
+      }
+    ],
+    "residual_uncertainty": "the 12-file count discrepancy is unexplained; the identification is otherwise consistent on every checkable attribute"
+  },
+
+  "local_evidence": [
+    {
+      "id": "L1",
+      "what": "The package contains NO provenance documentation of any kind",
+      "method": "recursive walk of the dataset directory and full listing of Dataset.zip",
+      "finding": "872 .mp4 + 1 Dataset.zip on disk. The zip holds 872 entries, of which ZERO are non-video. No README, no LICENSE, no CSV, no JSON, no citation file, no HTML, no notebook, and the zip carries an empty archive comment.",
+      "consequence": "No licence, URL, DOI or author could be established from the delivered package. Everything below came from container metadata or from the external record."
+    },
+    {
+      "id": "L2",
+      "what": "Repository-side records carry no licence either",
+      "method": "grep across the repository",
+      "finding": "ATTRIBUTION_FOOTAGE_REGISTRY.json holds 848 entries with source_id 'video_based_frame_level_badminton_dataset' and source_type 'PUBLISHED_RESEARCH_DATASET', but no licence field, no URL and no DOI. badminton_content_status is 'DECLARED_UNVERIFIED'.",
+      "consequence": "'PUBLISHED_RESEARCH_DATASET' was an unverified declaration made inside this project, not external evidence. It is now verified - but it was not evidence when written."
+    },
+    {
+      "id": "L3",
+      "what": "Group A - screen-capture utility",
+      "count": 529,
+      "share": "60.7%",
+      "method": "MP4 udta/ilst atom parse",
+      "finding": "ilst 'nam' tag = 'EVCapture4.2.2', 'too' tag = 'Lavf57.25.100', 'cmt' tag = 'EV www.ieway.cn'. All 529 are exactly 1920x1080. Frame rates cluster at 21.8-22.6 fps, non-standard and variable.",
+      "interpretation": "EVCapture is a video/screen capture product. Uniform 1080p output with sub-standard variable frame rate is the signature of capturing video played back on a screen, not of a camera."
+    },
+    {
+      "id": "L4",
+      "what": "Group B - Adobe re-encode",
+      "count": 233,
+      "share": "26.7%",
+      "method": "XMP packet parse",
+      "finding": "xmp:CreatorTool values: 'Adobe Adobe Media Encoder 2023.0 (Windows)' (157), 'Adobe Photoshop 23.2 (Windows)' (67), 'Adobe Premiere Pro 2023.0 (Windows)' (9). CreateDate 2023-03-08, timezone +08:00. Frame rates 24, 25, 29.97, 30, 50, 60. Resolutions 1920x1080 (188), 854x480 (28), 1280x720 (17). 233 distinct xmpMM:OriginalDocumentID values.",
+      "interpretation": "Broadcast frame rates (25, 29.97, 50, 60) and downloaded-video renditions (480p, 720p) across 233 distinct source documents indicate material aggregated from many different pre-existing videos and re-encoded, not filmed in a session."
+    },
+    {
+      "id": "L5",
+      "what": "Group C - iPhone original camera",
+      "count": 109,
+      "share": "12.5%",
+      "method": "QuickTime apple-maker-note and ilst parse",
+      "finding": "Device 'iPhone 13 Pro Max back camera 5.7mm f/1.5', iOS 26.4.2. GPS +23.7259+090.4145 (76 files) and +23.7257+090.4146 (33 files) - two points about 20 m apart, one venue. Creation 2026-05-18T20:47:54+0600 (55), 21:19:46 (21), 21:25:52 (33). Resolutions 2160x3840 and 1080x1920, portrait.",
+      "interpretation": "Genuine first-party camera recordings: intact maker-note, intact GPS, coherent single-evening session structure, portrait phone framing. This is what an original recording looks like and what a re-encode or screen capture does not."
+    },
+    {
+      "id": "L6",
+      "what": "Group D - unattributed",
+      "count": 1,
+      "finding": "one 1920x1080 / 22.5 fps file in Backhand_net_shot with no identifying container metadata",
+      "interpretation": "resolution and frame rate match Group A; treated as indeterminate, not assumed"
+    },
+    {
+      "id": "L7",
+      "what": "Two needles investigated and DISCARDED as false positives",
+      "finding": "'BWF' matched 25 files - every context is binary noise inside compressed H.264. About 436 MB was scanned, so the expected chance count of any 3 specific bytes is ~26; 25 were observed. 'Pixel' matched 233 files - it matches the XMP key 'videoPixelAspectRatio', not a Google Pixel device, which the identical count to 'Adobe' (233) gives away.",
+      "consequence": "Neither is evidence of anything. Recorded so they are not rediscovered and reported as findings later."
+    }
+  ],
+
+  "external_evidence": [
+    {
+      "id": "X1",
+      "source": "https://data.mendeley.com/datasets/3sp4xntp34/1",
+      "verification": "fetched 2026-09-24",
+      "established": ["title", "four authors", "Daffodil International University, Dhaka", "publication date 2026-06-22", "DOI 10.17632/3sp4xntp34.1", "licence CC BY 4.0", "884 recordings"],
+      "data_collection_quote": "Physical recordings using smartphones and digital cameras in indoor badminton courts, captured from multiple viewing angles; and 'Publicly available badminton match and training videos' downloaded from YouTube, selected for visual quality and clear player visibility."
+    },
+    {
+      "id": "X2",
+      "source": "https://data.mendeley.com/datasets/3sp4xntp34",
+      "verification": "fetched 2026-09-24",
+      "quote_video_sources": "Publicly available badminton match and training videos were identified on YouTube",
+      "absent_from_record": [
+        "any statement of copyright ownership of the source videos",
+        "any statement of consent from the YouTube video creators",
+        "any ethics approval statement",
+        "any clarification of how CC BY 4.0 applies to the YouTube-sourced material"
+      ],
+      "versions": "Version 1 only, published 2026-06-22"
+    }
+  ],
+
+  "the_decisive_finding": {
+    "statement": "The depositors state that part of the corpus was downloaded from YouTube. Independent container metadata shows that part is the large majority: 763 of 872 clips (87.4%) are screen-captured, re-encoded at broadcast frame rates, or unattributed. A CC BY 4.0 licence applied by a depositor cannot convey rights in third-party copyrighted footage the depositor does not own.",
+    "why_it_matters": "This is the same structural defect as BFMD, with one difference that makes it more hazardous rather than less: BFMD states plainly that it does not own the video, whereas this record attaches a permissive licence over material it does not identify as third-party. A downstream user reading only 'CC BY 4.0' would conclude commercial use is permitted.",
+    "evidence": ["X1", "X2", "L3", "L4", "L6"]
+  },
+
+  "rights_by_layer": {
+    "dataset_compilation": {
+      "holder": "the four depositors",
+      "licence": "CC BY 4.0",
+      "status": "ESTABLISHED",
+      "effect": "CC BY 4.0 does permit commercial use, ML training, derivative works and redistribution, with attribution - but only over what the licensor actually holds rights in."
+    },
+    "annotation_layer": {
+      "holder": "the four depositors",
+      "licence": "CC BY 4.0 (the labels are directory placement only)",
+      "status": "ESTABLISHED",
+      "note": "There is no annotation file. The 'annotation' is the folder a clip sits in. No label definitions are supplied, as SHOT_DATASET_AUDIT.md already recorded."
+    },
+    "underlying_video_group_A_and_B_and_D": {
+      "holder": "unknown third parties - the original YouTube uploaders and/or broadcasters",
+      "licence": "NONE to this project",
+      "status": "LICENSE_BLOCKED",
+      "count": 763,
+      "effect": "Not the depositors' to license. Production use is blocked on the same basis as BFMD."
+    },
+    "underlying_video_group_C": {
+      "holder": "plausibly the depositors themselves",
+      "licence": "CC BY 4.0, if the footage is theirs",
+      "status": "NEEDS_HUMAN_RIGHTS_REVIEW",
+      "count": 109,
+      "count_production_mappable": 103,
+      "open_questions": [
+        "Group membership is inferred from container metadata, not stated by the depositors. The inference is strong but it is an inference.",
+        "CC BY 4.0 does not convey personality or likeness rights. The clips show identifiable players, and the record carries no consent or ethics statement (X2).",
+        "The depositors' own rights in footage of third-party players at a court are not established by the record."
+      ]
+    }
+  },
+
+  "step3_permission_matrix": {
+    "note": "Answered separately for the two rights positions, because a single answer for the corpus would be wrong in one direction or the other.",
+    "group_C_103_clips_if_first_party_confirmed": {
+      "academic_research": "PERMITTED (CC BY 4.0)",
+      "commercial_research": "PERMITTED (CC BY 4.0)",
+      "commercial_ml_training": "PERMITTED (CC BY 4.0)",
+      "model_deployment": "PERMITTED (CC BY 4.0)",
+      "creation_of_derived_clips": "PERMITTED (CC BY 4.0 allows adaptations)",
+      "redistribution_of_derived_clips": "PERMITTED with attribution (CC BY 4.0)",
+      "upload_to_third_party_annotation_service": "PERMITTED with attribution (CC BY 4.0)",
+      "use_in_commercial_ai_product": "PERMITTED by CC BY 4.0, SUBJECT TO the unresolved likeness-rights question",
+      "gating_condition": "all of the above are conditional on confirming the footage is the depositors' own and on resolving likeness rights"
+    },
+    "group_A_B_D_763_clips": {
+      "academic_research": "NOT ESTABLISHED - the depositors' CC BY cannot grant it over third-party footage",
+      "commercial_research": "NOT PERMITTED",
+      "commercial_ml_training": "NOT PERMITTED",
+      "model_deployment": "NOT PERMITTED",
+      "creation_of_derived_clips": "NOT PERMITTED",
+      "redistribution_of_derived_clips": "NOT PERMITTED",
+      "upload_to_third_party_annotation_service": "NOT PERMITTED - this would be redistribution of third-party footage",
+      "use_in_commercial_ai_product": "NOT PERMITTED"
+    }
+  },
+
+  "fourteen_questions": {
+    "1_exact_source_of_the_872_clips": "Mendeley Data DOI 10.17632/3sp4xntp34.1, 'A Video-Based Frame-Level Dataset of Badminton Player Movements for Motion Analysis', v1, 2026-06-22. The record declares 884 recordings; 872 are held locally.",
+    "2_who_created_the_dataset": "Suraiya Khandakar, Nashid Nawaz Jisan, Md. Kazi Musfiqur Rahman and Sadaf M Anis, Daffodil International University, Dhaka, Bangladesh.",
+    "3_paper_or_publication": "None. The record cites no related publication. It is a standalone data deposit, not a paper's supplementary material.",
+    "4_official_source_url": "https://data.mendeley.com/datasets/3sp4xntp34/1",
+    "5_doi": "10.17632/3sp4xntp34.1",
+    "6_dataset_license": "CC BY 4.0, declared by the depositors on the Mendeley record.",
+    "7_annotation_license": "CC BY 4.0. There is no separate annotation artefact - the label is the containing directory name, with no supplied definitions.",
+    "8_underlying_video_rights": "Split. 763 of 872 clips (87.4%) are YouTube-sourced or indeterminate and carry NO grant to this project. 109 clips (12.5%) show first-party iPhone capture and are plausibly covered by the depositors' CC BY 4.0.",
+    "9_who_owns_the_underlying_video": "For the 763: unknown third-party YouTube uploaders and/or broadcasters, not identified anywhere in the record. For the 109: plausibly the depositors, subject to the likeness rights of the players filmed.",
+    "10_is_commercial_ml_training_allowed": "NO for the corpus as delivered. Conditionally yes for the 103 production-mappable first-party clips, once first-party status and likeness rights are confirmed.",
+    "11_is_model_deployment_allowed": "Same answer as 10. CC BY 4.0 imposes no field-of-use restriction, so the constraint is ownership, not the licence.",
+    "12_are_derived_clips_allowed": "CC BY 4.0 permits adaptations, so yes for whatever the depositors actually hold rights in - the 103 clips. No for the 763.",
+    "13_can_the_clips_be_uploaded_to_roboflow": "NO for the corpus. Uploading the 763 YouTube-derived clips to a third-party service is redistribution of third-party footage. Permitted for the 103 first-party clips under CC BY 4.0 with attribution, once their status is confirmed.",
+    "14_is_the_dataset_production_eligible": "NO. The corpus is LICENSE_BLOCKED. A 103-clip subset is NEEDS_HUMAN_RIGHTS_REVIEW and is NOT in the production pool."
+  },
+
+  "replacement_value_after_this_assessment": {
+    "before": {"clips": 866, "classes_covered": 6, "rights": "UNKNOWN"},
+    "after": {
+      "rights_clean_candidate_clips": 103,
+      "classes_covered": 6,
+      "status": "NEEDS_HUMAN_RIGHTS_REVIEW, not in the production pool",
+      "blocked_clips": 763
+    },
+    "per_class_first_party_counts": {
+      "smash": {"total": 16, "first_party": 16, "share": "100.0%"},
+      "drop": {"total": 10, "first_party": 10, "share": "100.0%"},
+      "clear": {"total": 118, "first_party": 18, "share": "15.3%"},
+      "drive": {"total": 260, "first_party": 15, "share": "5.8%"},
+      "lift": {"total": 201, "first_party": 27, "share": "13.4%"},
+      "net_shot": {"total": 261, "first_party": 17, "share": "6.5%"},
+      "high_serve": {"total": 0, "first_party": 0, "share": "n/a"},
+      "flick_serve": {"total": 0, "first_party": 0, "share": "n/a"},
+      "low_serve": {"total": 0, "first_party": 0, "share": "n/a"}
+    },
+    "notable": "Every smash (16/16) and every drop (10/10) comes from the first-party group. The two scarcest production classes sit entirely in the rights-cleanest material, while the bulk classes are 85-94% YouTube-derived.",
+    "unchanged": "Still zero serves of any kind. The three serve classes remain without any source in this corpus."
+  },
+
+  "remaining_blockers_independent_of_rights": [
+    "no annotated contact frame - a contact-centred 31-frame window cannot be cut from the label alone",
+    "frame rate varies from 21.8 to 60 fps across the corpus, so 31 frames is not a constant duration",
+    "34 clips are shorter than 31 frames",
+    "grip x stroke granularity; the Forehand/Backhand collapse is recorded NOT_APPROVED",
+    "no label definitions supplied",
+    "24 of 872 clips are unregistered because of a filename defect (space before the extension)"
+  ],
+
+  "actions_taken": {
+    "clips_relabelled": false,
+    "clips_deleted": false,
+    "clips_renamed": false,
+    "clips_registered": false,
+    "taxonomy_modified": false,
+    "reviewer_registry_modified": false,
+    "bfmd_policy_modified": false,
+    "checkpoint_modified": false,
+    "drill_corpus_added_to_production": false,
+    "training_started": false,
+    "note": "Investigation only. The corpus was read, never written. No file in the Downloads directory was modified."
+  }
+}

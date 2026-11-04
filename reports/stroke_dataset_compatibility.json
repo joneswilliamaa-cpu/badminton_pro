@@ -1,0 +1,829 @@
+{
+ "audit_version": "stroke_dataset_compatibility/1",
+ "generated_at": "2026-09-22T10:17:25.010525+00:00",
+ "production_taxonomy": [
+  "Smash",
+  "Drop",
+  "Clear",
+  "Drive",
+  "Lift",
+  "Net Shot",
+  "High Serve",
+  "Flick Serve",
+  "Low Serve"
+ ],
+ "datasets": {
+  "BFMD": {
+   "dataset_name": "BFMD",
+   "present_on_disk": true,
+   "local_path": "dataset/BFMD_data",
+   "searched_paths": [
+    "dataset/BFMD_data"
+   ],
+   "source_url": "BFMD_data package; videos from BWF TV via YouTube",
+   "dataset_hash": "fde2cd7752209a5f054875925c75c709",
+   "annotation_format": "Label Studio JSON reshaped to per-hit JSON",
+   "annotation_count": 11301,
+   "match_count": 12,
+   "video_count_local": 12,
+   "extracted_frame_count": 11317,
+   "label_files": {
+    "csv": 0,
+    "json": 12
+   },
+   "structure": {
+    "frame_ids": "AVAILABLE",
+    "timestamps": "NOT_AVAILABLE",
+    "rally_ids": "AVAILABLE",
+    "player_ids": "AVAILABLE",
+    "annotations_with_frame_id": 11301,
+    "annotations_with_timestamp": 0
+   },
+   "media": {
+    "videos": "AVAILABLE",
+    "extracted_frames": "AVAILABLE"
+   },
+   "original_labels": {
+    "net_shot": 2875,
+    "lift": 2098,
+    "smash": 1354,
+    "block": 919,
+    "drop": 905,
+    "drive": 868,
+    "serve": 833,
+    "clear": 606,
+    "push": 510,
+    "press": 155,
+    "net_kill": 93,
+    "flick_serve": 85
+   }
+  },
+  "ShuttleSet": {
+   "dataset_name": "ShuttleSet",
+   "present_on_disk": true,
+   "local_path": "badminton_dataset/raw/shuttleset",
+   "searched_paths": [
+    "badminton_dataset/raw/shuttleset"
+   ],
+   "source_url": "https://github.com/wywyWang/CoachAI-Projects/tree/main/ShuttleSet",
+   "dataset_hash": "5e55606a1168d9f00b918c046f112216",
+   "annotation_format": "CSV",
+   "annotation_count": 52356,
+   "match_count": 1,
+   "video_count_local": 0,
+   "extracted_frame_count": 0,
+   "label_files": {
+    "csv": 142,
+    "json": 0
+   },
+   "structure": {
+    "frame_ids": "AVAILABLE",
+    "timestamps": "AVAILABLE",
+    "rally_ids": "AVAILABLE",
+    "player_ids": "AVAILABLE",
+    "annotations_with_frame_id": 52356,
+    "annotations_with_timestamp": 52356
+   },
+   "media": {
+    "videos": "NOT_AVAILABLE",
+    "extracted_frames": "NOT_AVAILABLE"
+   },
+   "original_labels": {
+    "放小球": 9262,
+    "挑球": 8831,
+    "擋小球": 5628,
+    "長球": 5000,
+    "殺球": 4032,
+    "切球": 3942,
+    "發短球": 3054,
+    "推球": 2797,
+    "點扣": 2371,
+    "過度切球": 1087,
+    "未知球種": 1078,
+    "發長球": 1029,
+    "勾球": 877,
+    "平球": 794,
+    "後場抽平球": 783,
+    "撲球": 660,
+    "防守回挑": 612,
+    "防守回抽": 493,
+    "小平球": 26
+   }
+  },
+  "ShuttleSet22": {
+   "dataset_name": "ShuttleSet22",
+   "present_on_disk": true,
+   "local_path": "data/shuttleset22",
+   "searched_paths": [
+    "data/shuttleset22",
+    "badminton_dataset/raw/shuttleset/shuttleset22"
+   ],
+   "source_url": "https://github.com/wywyWang/CoachAI-Projects",
+   "dataset_hash": "5e55606a1168d9f00b918c046f112216",
+   "annotation_format": "CSV",
+   "annotation_count": 52356,
+   "match_count": 1,
+   "video_count_local": 0,
+   "extracted_frame_count": 0,
+   "label_files": {
+    "csv": 142,
+    "json": 0
+   },
+   "structure": {
+    "frame_ids": "AVAILABLE",
+    "timestamps": "AVAILABLE",
+    "rally_ids": "AVAILABLE",
+    "player_ids": "AVAILABLE",
+    "annotations_with_frame_id": 52356,
+    "annotations_with_timestamp": 52356
+   },
+   "media": {
+    "videos": "NOT_AVAILABLE",
+    "extracted_frames": "NOT_AVAILABLE"
+   },
+   "original_labels": {
+    "放小球": 9262,
+    "挑球": 8831,
+    "擋小球": 5628,
+    "長球": 5000,
+    "殺球": 4032,
+    "切球": 3942,
+    "發短球": 3054,
+    "推球": 2797,
+    "點扣": 2371,
+    "過度切球": 1087,
+    "未知球種": 1078,
+    "發長球": 1029,
+    "勾球": 877,
+    "平球": 794,
+    "後場抽平球": 783,
+    "撲球": 660,
+    "防守回挑": 612,
+    "防守回抽": 493,
+    "小平球": 26
+   }
+  },
+  "BadmintonDB": {
+   "dataset_name": "BadmintonDB",
+   "present_on_disk": false,
+   "local_path": null,
+   "searched_paths": [
+    "badminton_dataset/raw/badmintondb",
+    "dataset/badmintondb",
+    "data/badmintondb"
+   ],
+   "source_url": "https://github.com/kwban/badminton-db",
+   "dataset_hash": null,
+   "annotation_format": "UNKNOWN",
+   "annotation_count": 0,
+   "match_count": 0,
+   "video_count_local": 0,
+   "extracted_frame_count": 0,
+   "label_files": {
+    "csv": 0,
+    "json": 0
+   },
+   "structure": {},
+   "media": {
+    "videos": "NOT_AVAILABLE",
+    "extracted_frames": "NOT_AVAILABLE"
+   },
+   "original_labels": {}
+  },
+  "Fine-Badminton": {
+   "dataset_name": "Fine-Badminton",
+   "present_on_disk": false,
+   "local_path": null,
+   "searched_paths": [
+    "dataset/fine_badminton",
+    "badminton_dataset/raw/fine_badminton",
+    "data/fine_badminton"
+   ],
+   "source_url": "(not referenced anywhere in this repository)",
+   "dataset_hash": null,
+   "annotation_format": "UNKNOWN",
+   "annotation_count": 0,
+   "match_count": 0,
+   "video_count_local": 0,
+   "extracted_frame_count": 0,
+   "label_files": {
+    "csv": 0,
+    "json": 0
+   },
+   "structure": {},
+   "media": {
+    "videos": "NOT_AVAILABLE",
+    "extracted_frames": "NOT_AVAILABLE"
+   },
+   "original_labels": {}
+  }
+ },
+ "duplication": {
+  "data/shuttleset22 vs badminton_dataset/raw/shuttleset/shuttleset22": "CONFIRMED_OVERLAP - byte-identical, 142 CSV files each",
+  "ShuttleSet vs ShuttleSet22": "CONFIRMED_OVERLAP - the only 'ShuttleSet' directory on disk contains solely the shuttleset22 corpus; they are one corpus stored twice, not two datasets",
+  "BFMD vs ShuttleSet22": "NO_OVERLAP_FOUND - different tournaments, different naming, different annotation schema; no shared match name was found"
+ },
+ "coverage": {
+  "Smash": {
+   "BFMD": {
+    "direct": 1354,
+    "candidate": 0,
+    "ambiguous": 0
+   },
+   "ShuttleSet22": {
+    "direct": 0,
+    "candidate": 4032,
+    "ambiguous": 0
+   },
+   "BadmintonDB": {
+    "direct": 0,
+    "candidate": 0,
+    "ambiguous": 0,
+    "note": "NOT_PRESENT_ON_DISK"
+   },
+   "Fine-Badminton": {
+    "direct": 0,
+    "candidate": 0,
+    "ambiguous": 0,
+    "note": "NOT_PRESENT_AND_NOT_REFERENCED"
+   }
+  },
+  "Drop": {
+   "BFMD": {
+    "direct": 905,
+    "candidate": 0,
+    "ambiguous": 0
+   },
+   "ShuttleSet22": {
+    "direct": 0,
+    "candidate": 3942,
+    "ambiguous": 0
+   },
+   "BadmintonDB": {
+    "direct": 0,
+    "candidate": 0,
+    "ambiguous": 0,
+    "note": "NOT_PRESENT_ON_DISK"
+   },
+   "Fine-Badminton": {
+    "direct": 0,
+    "candidate": 0,
+    "ambiguous": 0,
+    "note": "NOT_PRESENT_AND_NOT_REFERENCED"
+   }
+  },
+  "Clear": {
+   "BFMD": {
+    "direct": 606,
+    "candidate": 0,
+    "ambiguous": 0
+   },
+   "ShuttleSet22": {
+    "direct": 0,
+    "candidate": 5000,
+    "ambiguous": 0
+   },
+   "BadmintonDB": {
+    "direct": 0,
+    "candidate": 0,
+    "ambiguous": 0,
+    "note": "NOT_PRESENT_ON_DISK"
+   },
+   "Fine-Badminton": {
+    "direct": 0,
+    "candidate": 0,
+    "ambiguous": 0,
+    "note": "NOT_PRESENT_AND_NOT_REFERENCED"
+   }
+  },
+  "Drive": {
+   "BFMD": {
+    "direct": 868,
+    "candidate": 0,
+    "ambiguous": 0
+   },
+   "ShuttleSet22": {
+    "direct": 0,
+    "candidate": 794,
+    "ambiguous": 0
+   },
+   "BadmintonDB": {
+    "direct": 0,
+    "candidate": 0,
+    "ambiguous": 0,
+    "note": "NOT_PRESENT_ON_DISK"
+   },
+   "Fine-Badminton": {
+    "direct": 0,
+    "candidate": 0,
+    "ambiguous": 0,
+    "note": "NOT_PRESENT_AND_NOT_REFERENCED"
+   }
+  },
+  "Lift": {
+   "BFMD": {
+    "direct": 2098,
+    "candidate": 0,
+    "ambiguous": 0
+   },
+   "ShuttleSet22": {
+    "direct": 0,
+    "candidate": 8831,
+    "ambiguous": 0
+   },
+   "BadmintonDB": {
+    "direct": 0,
+    "candidate": 0,
+    "ambiguous": 0,
+    "note": "NOT_PRESENT_ON_DISK"
+   },
+   "Fine-Badminton": {
+    "direct": 0,
+    "candidate": 0,
+    "ambiguous": 0,
+    "note": "NOT_PRESENT_AND_NOT_REFERENCED"
+   }
+  },
+  "Net Shot": {
+   "BFMD": {
+    "direct": 2875,
+    "candidate": 0,
+    "ambiguous": 0
+   },
+   "ShuttleSet22": {
+    "direct": 0,
+    "candidate": 9262,
+    "ambiguous": 0
+   },
+   "BadmintonDB": {
+    "direct": 0,
+    "candidate": 0,
+    "ambiguous": 0,
+    "note": "NOT_PRESENT_ON_DISK"
+   },
+   "Fine-Badminton": {
+    "direct": 0,
+    "candidate": 0,
+    "ambiguous": 0,
+    "note": "NOT_PRESENT_AND_NOT_REFERENCED"
+   }
+  },
+  "High Serve": {
+   "BFMD": {
+    "direct": 0,
+    "candidate": 0,
+    "ambiguous": 833
+   },
+   "ShuttleSet22": {
+    "direct": 0,
+    "candidate": 1029,
+    "ambiguous": 0
+   },
+   "BadmintonDB": {
+    "direct": 0,
+    "candidate": 0,
+    "ambiguous": 0,
+    "note": "NOT_PRESENT_ON_DISK"
+   },
+   "Fine-Badminton": {
+    "direct": 0,
+    "candidate": 0,
+    "ambiguous": 0,
+    "note": "NOT_PRESENT_AND_NOT_REFERENCED"
+   }
+  },
+  "Flick Serve": {
+   "BFMD": {
+    "direct": 85,
+    "candidate": 0,
+    "ambiguous": 833
+   },
+   "ShuttleSet22": {
+    "direct": 0,
+    "candidate": 0,
+    "ambiguous": 0
+   },
+   "BadmintonDB": {
+    "direct": 0,
+    "candidate": 0,
+    "ambiguous": 0,
+    "note": "NOT_PRESENT_ON_DISK"
+   },
+   "Fine-Badminton": {
+    "direct": 0,
+    "candidate": 0,
+    "ambiguous": 0,
+    "note": "NOT_PRESENT_AND_NOT_REFERENCED"
+   }
+  },
+  "Low Serve": {
+   "BFMD": {
+    "direct": 0,
+    "candidate": 0,
+    "ambiguous": 833
+   },
+   "ShuttleSet22": {
+    "direct": 0,
+    "candidate": 3054,
+    "ambiguous": 0
+   },
+   "BadmintonDB": {
+    "direct": 0,
+    "candidate": 0,
+    "ambiguous": 0,
+    "note": "NOT_PRESENT_ON_DISK"
+   },
+   "Fine-Badminton": {
+    "direct": 0,
+    "candidate": 0,
+    "ambiguous": 0,
+    "note": "NOT_PRESENT_AND_NOT_REFERENCED"
+   }
+  }
+ },
+ "mapping_candidates": {
+  "manifest_version": "stroke_dataset_mapping_candidates/1",
+  "generated_at": "2026-09-22T10:17:25.010525+00:00",
+  "approved_mappings": 0,
+  "nothing_is_approved_automatically": true,
+  "serve_rule": "serve -> High Serve, serve -> Low Serve and serve -> Flick Serve are flagged AMBIGUOUS and require explicit human evidence. No automatic conversion is permitted.",
+  "cross_lingual_rule": "Every ShuttleSet22 mapping is CANDIDATE at best. A gloss is not an approval: the label sets were authored in different coaching traditions and no definition comparison has been performed.",
+  "candidates": [
+   {
+    "source_dataset": "BFMD",
+    "source_label": "smash",
+    "source_count": 1354,
+    "target_class": "Smash",
+    "mapping_status": "DIRECT",
+    "reason": "same label string; already mapped by stroke_display_taxonomy and trained on",
+    "evidence": "dataset_audit_raw.json label counts; reports/stroke_dataset_compatibility.json",
+    "requires_human_approval": false,
+    "approved": false
+   },
+   {
+    "source_dataset": "BFMD",
+    "source_label": "drop",
+    "source_count": 905,
+    "target_class": "Drop",
+    "mapping_status": "DIRECT",
+    "reason": "same label string; already mapped",
+    "evidence": "dataset_audit_raw.json label counts; reports/stroke_dataset_compatibility.json",
+    "requires_human_approval": false,
+    "approved": false
+   },
+   {
+    "source_dataset": "BFMD",
+    "source_label": "clear",
+    "source_count": 606,
+    "target_class": "Clear",
+    "mapping_status": "DIRECT",
+    "reason": "same label string; already mapped",
+    "evidence": "dataset_audit_raw.json label counts; reports/stroke_dataset_compatibility.json",
+    "requires_human_approval": false,
+    "approved": false
+   },
+   {
+    "source_dataset": "BFMD",
+    "source_label": "drive",
+    "source_count": 868,
+    "target_class": "Drive",
+    "mapping_status": "DIRECT",
+    "reason": "same label string; already mapped",
+    "evidence": "dataset_audit_raw.json label counts; reports/stroke_dataset_compatibility.json",
+    "requires_human_approval": false,
+    "approved": false
+   },
+   {
+    "source_dataset": "BFMD",
+    "source_label": "lift",
+    "source_count": 2098,
+    "target_class": "Lift",
+    "mapping_status": "DIRECT",
+    "reason": "same label string; already mapped",
+    "evidence": "dataset_audit_raw.json label counts; reports/stroke_dataset_compatibility.json",
+    "requires_human_approval": false,
+    "approved": false
+   },
+   {
+    "source_dataset": "BFMD",
+    "source_label": "net_shot",
+    "source_count": 2875,
+    "target_class": "Net Shot",
+    "mapping_status": "DIRECT",
+    "reason": "same label string; already mapped",
+    "evidence": "dataset_audit_raw.json label counts; reports/stroke_dataset_compatibility.json",
+    "requires_human_approval": false,
+    "approved": false
+   },
+   {
+    "source_dataset": "BFMD",
+    "source_label": "flick_serve",
+    "source_count": 85,
+    "target_class": "Flick Serve",
+    "mapping_status": "DIRECT",
+    "reason": "same label string; already mapped. Production use still gated by existing_bfmd_flick_serve_policy",
+    "evidence": "dataset_audit_raw.json label counts; reports/stroke_dataset_compatibility.json",
+    "requires_human_approval": false,
+    "approved": false
+   },
+   {
+    "source_dataset": "BFMD",
+    "source_label": "serve",
+    "source_count": 833,
+    "target_class": "High Serve | Low Serve | Flick Serve",
+    "mapping_status": "AMBIGUOUS",
+    "reason": "an undifferentiated serve. The corpus records THAT a serve happened, not how high. Cannot be resolved without watching the footage",
+    "evidence": "dataset_audit_raw.json label counts; reports/stroke_dataset_compatibility.json",
+    "requires_human_approval": true,
+    "approved": false
+   },
+   {
+    "source_dataset": "BFMD",
+    "source_label": "block",
+    "source_count": 919,
+    "target_class": null,
+    "mapping_status": "NOT_APPLICABLE",
+    "reason": "outside the production taxonomy",
+    "evidence": "dataset_audit_raw.json label counts; reports/stroke_dataset_compatibility.json",
+    "requires_human_approval": false,
+    "approved": false
+   },
+   {
+    "source_dataset": "BFMD",
+    "source_label": "net_kill",
+    "source_count": 93,
+    "target_class": null,
+    "mapping_status": "NOT_APPLICABLE",
+    "reason": "outside the production taxonomy",
+    "evidence": "dataset_audit_raw.json label counts; reports/stroke_dataset_compatibility.json",
+    "requires_human_approval": false,
+    "approved": false
+   },
+   {
+    "source_dataset": "BFMD",
+    "source_label": "press",
+    "source_count": 155,
+    "target_class": null,
+    "mapping_status": "NOT_APPLICABLE",
+    "reason": "outside the production taxonomy",
+    "evidence": "dataset_audit_raw.json label counts; reports/stroke_dataset_compatibility.json",
+    "requires_human_approval": false,
+    "approved": false
+   },
+   {
+    "source_dataset": "BFMD",
+    "source_label": "push",
+    "source_count": 510,
+    "target_class": null,
+    "mapping_status": "NOT_APPLICABLE",
+    "reason": "outside the production taxonomy",
+    "evidence": "dataset_audit_raw.json label counts; reports/stroke_dataset_compatibility.json",
+    "requires_human_approval": false,
+    "approved": false
+   },
+   {
+    "source_dataset": "ShuttleSet22",
+    "source_label": "殺球",
+    "source_count": 4032,
+    "target_class": "Smash",
+    "mapping_status": "CANDIDATE",
+    "reason": "glosses as smash; cross-lingual and definition never compared to ours",
+    "evidence": "dataset_audit_raw.json label counts; reports/stroke_dataset_compatibility.json",
+    "requires_human_approval": true,
+    "approved": false
+   },
+   {
+    "source_dataset": "ShuttleSet22",
+    "source_label": "切球",
+    "source_count": 3942,
+    "target_class": "Drop",
+    "mapping_status": "CANDIDATE",
+    "reason": "glosses as cut/drop; the cut/drop boundary differs between coaching traditions",
+    "evidence": "dataset_audit_raw.json label counts; reports/stroke_dataset_compatibility.json",
+    "requires_human_approval": true,
+    "approved": false
+   },
+   {
+    "source_dataset": "ShuttleSet22",
+    "source_label": "長球",
+    "source_count": 5000,
+    "target_class": "Clear",
+    "mapping_status": "CANDIDATE",
+    "reason": "glosses as long/clear",
+    "evidence": "dataset_audit_raw.json label counts; reports/stroke_dataset_compatibility.json",
+    "requires_human_approval": true,
+    "approved": false
+   },
+   {
+    "source_dataset": "ShuttleSet22",
+    "source_label": "平球",
+    "source_count": 794,
+    "target_class": "Drive",
+    "mapping_status": "CANDIDATE",
+    "reason": "glosses as flat/drive",
+    "evidence": "dataset_audit_raw.json label counts; reports/stroke_dataset_compatibility.json",
+    "requires_human_approval": true,
+    "approved": false
+   },
+   {
+    "source_dataset": "ShuttleSet22",
+    "source_label": "挑球",
+    "source_count": 8831,
+    "target_class": "Lift",
+    "mapping_status": "CANDIDATE",
+    "reason": "glosses as lift",
+    "evidence": "dataset_audit_raw.json label counts; reports/stroke_dataset_compatibility.json",
+    "requires_human_approval": true,
+    "approved": false
+   },
+   {
+    "source_dataset": "ShuttleSet22",
+    "source_label": "放小球",
+    "source_count": 9262,
+    "target_class": "Net Shot",
+    "mapping_status": "CANDIDATE",
+    "reason": "glosses as net shot",
+    "evidence": "dataset_audit_raw.json label counts; reports/stroke_dataset_compatibility.json",
+    "requires_human_approval": true,
+    "approved": false
+   },
+   {
+    "source_dataset": "ShuttleSet22",
+    "source_label": "發長球",
+    "source_count": 1029,
+    "target_class": "High Serve",
+    "mapping_status": "CANDIDATE",
+    "reason": "glosses as LONG serve. 'Long' and 'high' are plausibly the same stroke but that is a domain judgement, not a translation",
+    "evidence": "dataset_audit_raw.json label counts; reports/stroke_dataset_compatibility.json",
+    "requires_human_approval": true,
+    "approved": false
+   },
+   {
+    "source_dataset": "ShuttleSet22",
+    "source_label": "發短球",
+    "source_count": 3054,
+    "target_class": "Low Serve",
+    "mapping_status": "CANDIDATE",
+    "reason": "glosses as SHORT serve. Same caveat as above",
+    "evidence": "dataset_audit_raw.json label counts; reports/stroke_dataset_compatibility.json",
+    "requires_human_approval": true,
+    "approved": false
+   },
+   {
+    "source_dataset": "ShuttleSet22",
+    "source_label": "(no equivalent found)",
+    "source_count": 0,
+    "target_class": "Flick Serve",
+    "mapping_status": "UNMAPPED",
+    "reason": "no flick-serve label exists in this corpus",
+    "evidence": "dataset_audit_raw.json label counts; reports/stroke_dataset_compatibility.json",
+    "requires_human_approval": false,
+    "approved": false
+   },
+   {
+    "source_dataset": "ShuttleSet22",
+    "source_label": "擋小球",
+    "source_count": 5628,
+    "target_class": null,
+    "mapping_status": "NOT_APPLICABLE",
+    "reason": "glosses as block",
+    "evidence": "dataset_audit_raw.json label counts; reports/stroke_dataset_compatibility.json",
+    "requires_human_approval": false,
+    "approved": false
+   },
+   {
+    "source_dataset": "ShuttleSet22",
+    "source_label": "推球",
+    "source_count": 2797,
+    "target_class": null,
+    "mapping_status": "NOT_APPLICABLE",
+    "reason": "glosses as push",
+    "evidence": "dataset_audit_raw.json label counts; reports/stroke_dataset_compatibility.json",
+    "requires_human_approval": false,
+    "approved": false
+   },
+   {
+    "source_dataset": "ShuttleSet22",
+    "source_label": "點扣",
+    "source_count": 2371,
+    "target_class": null,
+    "mapping_status": "NOT_APPLICABLE",
+    "reason": "no production equivalent",
+    "evidence": "dataset_audit_raw.json label counts; reports/stroke_dataset_compatibility.json",
+    "requires_human_approval": false,
+    "approved": false
+   },
+   {
+    "source_dataset": "ShuttleSet22",
+    "source_label": "撲球",
+    "source_count": 660,
+    "target_class": null,
+    "mapping_status": "NOT_APPLICABLE",
+    "reason": "glosses as net kill/rush",
+    "evidence": "dataset_audit_raw.json label counts; reports/stroke_dataset_compatibility.json",
+    "requires_human_approval": false,
+    "approved": false
+   },
+   {
+    "source_dataset": "ShuttleSet22",
+    "source_label": "勾球",
+    "source_count": 877,
+    "target_class": null,
+    "mapping_status": "NOT_APPLICABLE",
+    "reason": "glosses as cross-court net",
+    "evidence": "dataset_audit_raw.json label counts; reports/stroke_dataset_compatibility.json",
+    "requires_human_approval": false,
+    "approved": false
+   },
+   {
+    "source_dataset": "ShuttleSet22",
+    "source_label": "過度切球",
+    "source_count": 1087,
+    "target_class": null,
+    "mapping_status": "NOT_APPLICABLE",
+    "reason": "glosses as passive/over-cut",
+    "evidence": "dataset_audit_raw.json label counts; reports/stroke_dataset_compatibility.json",
+    "requires_human_approval": false,
+    "approved": false
+   },
+   {
+    "source_dataset": "ShuttleSet22",
+    "source_label": "後場抽平球",
+    "source_count": 783,
+    "target_class": null,
+    "mapping_status": "NOT_APPLICABLE",
+    "reason": "rear-court flat drive variant",
+    "evidence": "dataset_audit_raw.json label counts; reports/stroke_dataset_compatibility.json",
+    "requires_human_approval": false,
+    "approved": false
+   },
+   {
+    "source_dataset": "ShuttleSet22",
+    "source_label": "防守回抽",
+    "source_count": 493,
+    "target_class": null,
+    "mapping_status": "NOT_APPLICABLE",
+    "reason": "defensive drive variant",
+    "evidence": "dataset_audit_raw.json label counts; reports/stroke_dataset_compatibility.json",
+    "requires_human_approval": false,
+    "approved": false
+   },
+   {
+    "source_dataset": "ShuttleSet22",
+    "source_label": "防守回挑",
+    "source_count": 612,
+    "target_class": null,
+    "mapping_status": "NOT_APPLICABLE",
+    "reason": "defensive lift variant",
+    "evidence": "dataset_audit_raw.json label counts; reports/stroke_dataset_compatibility.json",
+    "requires_human_approval": false,
+    "approved": false
+   },
+   {
+    "source_dataset": "ShuttleSet22",
+    "source_label": "小平球",
+    "source_count": 26,
+    "target_class": null,
+    "mapping_status": "NOT_APPLICABLE",
+    "reason": "small flat variant",
+    "evidence": "dataset_audit_raw.json label counts; reports/stroke_dataset_compatibility.json",
+    "requires_human_approval": false,
+    "approved": false
+   },
+   {
+    "source_dataset": "ShuttleSet22",
+    "source_label": "未知球種",
+    "source_count": 1078,
+    "target_class": null,
+    "mapping_status": "NOT_APPLICABLE",
+    "reason": "explicitly 'unknown shot type'",
+    "evidence": "dataset_audit_raw.json label counts; reports/stroke_dataset_compatibility.json",
+    "requires_human_approval": false,
+    "approved": false
+   }
+  ]
+ },
+ "workload": {
+  "current_manual_workload_events": 918,
+  "breakdown": {
+   "generic_serve": 833,
+   "existing_flick_serve": 85
+  },
+  "directly_usable_from_external": 0,
+  "requires_human_mapping": 4083,
+  "requires_human_review": 918,
+  "not_usable": 0,
+  "unknown": 0,
+  "potential_reduced_workload_events": 918,
+  "remaining_manual_workload_events": 918,
+  "reduction_possible_today": 0,
+  "why": "ShuttleSet22 holds 4,083 serve-subtype labels (3,054 short + 1,029 long) but has zero video and zero extracted frames, so not one can produce the 31-frame window this classifier consumes. Its mappings are also UNAPPROVED. BadmintonDB and Fine-Badminton are not on disk at all. No external corpus removes a single event from the BFMD review queue.",
+  "conditional_reduction": {
+   "if_policy_set_to_ACCEPT_AS_SOURCE_GROUND_TRUTH": {
+    "events_removed_from_queue": 85,
+    "remaining": 833,
+    "note": "an internal BFMD policy decision, not external data"
+   }
+  }
+ }
+}

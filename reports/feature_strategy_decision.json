@@ -1,0 +1,118 @@
+{
+ "decision_id": "DEC-1-FEATURE-STRATEGY",
+ "status": "APPROVED",
+ "decided_by": "JONES WILLIAM",
+ "decided_at": "2026-09-16T04:45:59.186140+00:00",
+ "selected_option": "OPTION_B_10_FEATURE",
+ "recommendation": "OPTION_B_12_FEATURE",
+ "recommendation_is_not_a_decision": "This file records a recommendation with its reasoning. `selected_option` stays null until a human sets it. Nothing downstream reads the recommendation.",
+ "corrected_finding": {
+  "what": "The five 'directly available' features are in CAMERA PIXEL space, not court space.",
+  "evidence": "hit_x spans 280-987 and hit_y 140-683 over 46,592 values; landing_x spans 80-1224. These are 1280x720 broadcast frame coordinates, not normalised court coordinates.",
+  "consequence": "None of the five is usable without a per-match homography transform. The earlier compatibility report said 'needs a documented transform' without establishing which; this names it.",
+  "resolved": "homography.csv is present and carries a 3x3 matrix plus the four court corners for all 58 of 58 matches, so the transform is supported. It must be implemented and tested, not assumed."
+ },
+ "options": {
+  "A_19_plus_mask": {
+   "input_dimensionality": 19,
+   "mask_dimensionality": 19,
+   "total_model_input": 38,
+   "features_always_masked_on_shuttleset22": [
+    "motion.pre_observation_count",
+    "motion.post_observation_count",
+    "motion.curvature_pre",
+    "motion.curvature_post",
+    "player_geometry.pose_body_extent_x",
+    "player_geometry.pose_body_extent_y",
+    "player_geometry.pose_coverage"
+   ],
+   "missing_value_handling": "unavailable features are never written; the mask bit is 0 and the value slot is NaN, so an absence is distinguishable from a measured 0",
+   "unavailable_distinct_from_measured_zero": true,
+   "model_support": "sklearn HistGradientBoostingClassifier consumes NaN natively and splits on missingness, so the mask is honoured without a custom architecture. LogisticRegression and RandomForest do NOT and would need imputation - which is the thing being avoided.",
+   "decisive_weakness": "On a ShuttleSet22-only baseline the mask is CONSTANT: the same 7 bits are 0 for all 52,356 rows. A constant column carries zero information, so Option A adds 7 dead value slots and 19 constant mask bits and cannot outperform Option B on this dataset. Its value appears only when a corpus with those features is mixed in - and merging BFMD is explicitly deferred.",
+   "dataset_identity_leakage_risk": "HIGH once BFMD is merged",
+   "leakage_mechanism": "The mask is a perfect dataset fingerprint. Every ShuttleSet22 row has pose bits 0 and every BFMD row has them 1, so a model can read the mask, infer the source dataset, and use the class priors of that dataset. It would score well and have learned nothing about strokes.",
+   "implementation_complexity": "MEDIUM"
+  },
+  "B_reduced_feature": {
+   "variant_5": {
+    "features": [
+     "court_geometry.shuttle_court_x",
+     "court_geometry.shuttle_court_y",
+     "court_geometry.player_court_x",
+     "court_geometry.player_court_y",
+     "court_geometry.distance_to_net"
+    ],
+    "usable_strokes": 46559,
+    "usable_share": 0.8893,
+    "excluded": 5797,
+    "exclusion_cause": "missing hit_x/hit_y or player_location_x/y"
+   },
+   "variant_12": {
+    "features": [
+     "court_geometry.shuttle_court_x",
+     "court_geometry.shuttle_court_y",
+     "court_geometry.player_court_x",
+     "court_geometry.player_court_y",
+     "court_geometry.distance_to_net",
+     "motion.pre_contact_speed",
+     "motion.pre_contact_direction",
+     "motion.post_contact_speed",
+     "motion.post_contact_direction",
+     "motion.direction_change",
+     "shuttle_geometry.approach_direction",
+     "shuttle_geometry.departure_direction"
+    ],
+    "usable_strokes": 41774,
+    "usable_share": 0.7979,
+    "excluded": 10582,
+    "exclusion_cause": "as above, plus landing coordinates and a preceding stroke in the same rally",
+    "structural_exclusion": {
+     "first_stroke_of_each_rally": 4944,
+     "why": "no predecessor exists, so no pre-contact quantity can be reconstructed. This removes every serve from the reconstructible set, which is a class-dependent exclusion and must be reported with any per-class metric."
+    }
+   },
+   "reconstruction_loss": {
+    "motion.pre_contact_speed": "stroke-to-stroke interval, not a short pre-contact window",
+    "motion.post_contact_speed": "hit-to-landing displacement; landing ends the flight and is not a post-contact window",
+    "motion.direction_change": "inherits both approximations",
+    "shuttle_geometry.departure_direction": "reconstructs to the SAME hit->landing bearing as motion.post_contact_direction, so the two collapse into one duplicated feature"
+   },
+   "duplicate_feature_warning": "Under reconstruction, post_contact_direction and departure_direction are the same number. A 12-feature vector therefore carries 11 distinct quantities. Either drop one or document the duplication.",
+   "not_comparable_to_bfmd": "A model trained on 5 or 12 features cannot be compared with a 19-feature BFMD model. The difference between them would be the feature reduction plus the domain shift, inseparably. Reporting that difference as domain shift would be wrong.",
+   "dataset_identity_leakage_risk": "NONE within a single dataset",
+   "implementation_complexity": "LOW"
+  }
+ },
+ "comparison": {
+  "scientific_validity": "B. A constant mask is not evidence; A's extra dimensions encode nothing on this corpus.",
+  "model_compatibility": "B. Any classifier works. A restricts the choice to models with native missingness support.",
+  "missing_data_handling": "A in principle, but the advantage is unrealised while the mask is constant.",
+  "cross_dataset_comparability": "Neither is comparable to a 19-feature BFMD model. A LOOKS comparable, which is worse than B being obviously not.",
+  "implementation_complexity": "B is lower.",
+  "dataset_identity_leakage_risk": "A carries a real risk on merge; B carries none.",
+  "suitability_as_first_baseline": "B, 12-feature variant."
+ },
+ "recommendation_reasoning": "Option A's only advantage is handling a mask that varies, and on this corpus it does not vary. It would add 7 dead value slots and 19 constant bits, restrict the model family, and create a dataset fingerprint that becomes a leakage channel the moment BFMD is merged. Option B at 12 features uses 79.8% of the corpus, needs no imputation, and is honestly incomparable to a 19-feature model rather than deceptively comparable.",
+ "what_approval_commits_to": [
+  "The baseline's headline numbers describe a REDUCED feature space and must carry that label wherever they appear.",
+  "Serves are structurally absent from the reconstructible set, so serve classes cannot be evaluated under the 12-feature variant.",
+  "A later BFMD comparison needs a matched protocol - either BFMD restricted to the same features, or Option A revisited with a mask that actually varies."
+ ],
+ "approval_note": "OPTION_B_12_FEATURE not computable on ShuttleSet22; approach_direction undefined, departure_direction duplicate",
+ "superseded_selections": [
+  {
+   "selected_option": "OPTION_B_12_FEATURE",
+   "status": "APPROVED",
+   "decided_by": "JONES WILLIAM",
+   "decided_at": "2026-09-16T03:52:29.511001+00:00",
+   "approval_note": "selected via approval prompt 2026-09-16; accepts reduced feature space and serve-class exclusion",
+   "superseded_at": "2026-09-16T04:45:59.184925+00:00",
+   "superseded_by": "OPTION_B_10_FEATURE",
+   "why": [
+    "forbidden features present: shuttle_geometry.approach_direction (NOT_COMPUTABLE), shuttle_geometry.departure_direction (DUPLICATE)",
+    "OPTION_B_12_FEATURE is not computable on ShuttleSet22: Two of the twelve cannot be represented faithfully by ShuttleSet22: shuttle_geometry.approach_direction is undefined because the previous landing point and the current hit point are the same point, and shuttle_geometry.departure_direction duplicates motion.post_contact_direction. Building the twelve produced 1 usable vector from 51,278 strokes."
+   ]
+  }
+ ]
+}

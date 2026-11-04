@@ -1,0 +1,85 @@
+fb_video,verdict,dataset,match,other_video,evidence,fb_local,rally_alignment
+0001,SAME_PLAYERS_DIFFERENT_MATCH,ShuttleSet,CHOU_Tien_Chen_Jonatan_CHRISTIE_Indonesia_Open_2019_Quarter-finals,data/raw/broadcast/ShuttleSet/yt_yD6WKVqsAKc/source.mp4,rally timing: 9 of 47 FB rallies align within 1 s at offset 761.49 s,True,"{""fb_rallies"": 47, ""other_rallies"": 111, ""aligned"": 9, ""fraction"": 0.191, ""offset_s"": 761.49}"
+0001,SAME_PLAYERS_DIFFERENT_MATCH,ShuttleSet,CHOU_Tien_Chen_Jonatan_CHRISTIE_Sudirman_Cup_2019_Quarter-finals,data/raw/broadcast/ShuttleSet/yt_8E98Gpk-fOM/source.mp4,rally timing: 9 of 47 FB rallies align within 1 s at offset -851.55 s,True,"{""fb_rallies"": 47, ""other_rallies"": 66, ""aligned"": 9, ""fraction"": 0.191, ""offset_s"": -851.55}"
+0002,UNRELATED,,,,"no sha, frame or player-pair match",False,
+0003,UNRELATED,,,,"no sha, frame or player-pair match",True,
+0004,UNRELATED,,,,"no sha, frame or player-pair match",False,
+0005,UNRELATED,,,,"no sha, frame or player-pair match",True,
+0006,UNRELATED,,,,"no sha, frame or player-pair match",False,
+0007,UNRELATED,,,,"no sha, frame or player-pair match",False,
+0008,UNRELATED,,,,"no sha, frame or player-pair match",False,
+0009,UNRELATED,,,,"no sha, frame or player-pair match",False,
+0010,SAME_MATCH_CANDIDATE_UNVERIFIED,ShuttleSet22,Kenta_NISHIMOTO_Anders_ANTONSEN_Japan_Open_2022_SemiFinals,,both players match,False,"{""fb_rallies"": 25, ""other_rallies"": 0, ""aligned"": 0, ""fraction"": null}"
+0011,BROADCAST_TWIN,ShuttleSet,Kento_MOMOTA_Viktor_AXELSEN_Malaysia_Masters_2020_Finals,data/raw/broadcast/ShuttleSet/yt_boQC4J4E1ZQ/source.mp4,identical frame count + frame hashes (Phase 5A),False,
+0011,SAME_PLAYERS_DIFFERENT_MATCH,ShuttleSet22,Viktor_AXELSEN_Kento_MOMOTA_PETRONAS_Malaysia_Open_2022_Finals,,"this FB video is frame-identical to Kento_MOMOTA_Viktor_AXELSEN_Malaysia_Masters_2020_Finals (data/raw/broadcast/ShuttleSet/yt_boQC4J4E1ZQ/source.mp4), so it cannot also be this match",False,"{""fb_rallies"": 24, ""other_rallies"": 0, ""aligned"": 0, ""fraction"": null}"
+0012,UNRELATED,,,,"no sha, frame or player-pair match",True,
+0013,UNRELATED,,,,"no sha, frame or player-pair match",False,
+0014,UNRELATED,,,,"no sha, frame or player-pair match",False,
+0015,UNRELATED,,,,"no sha, frame or player-pair match",False,
+0016,UNRELATED,,,,"no sha, frame or player-pair match",False,
+0017,UNRELATED,,,,"no sha, frame or player-pair match",True,
+0018,UNRELATED,,,,"no sha, frame or player-pair match",False,
+0019,UNRELATED,,,,"no sha, frame or player-pair match",False,
+0020,UNRELATED,,,,"no sha, frame or player-pair match",False,
+0021,SAME_PLAYERS_DIFFERENT_MATCH,ShuttleSet,Anders_ANTONSEN_Jonatan_CHRISTIE Indonesia_Masters_2020_QuarterFinals,data/raw/broadcast/ShuttleSet/yt_5W6txLGZ1Rs/source.mp4,rally timing: 6 of 25 FB rallies align within 1 s at offset 1533.0 s,False,"{""fb_rallies"": 25, ""other_rallies"": 97, ""aligned"": 6, ""fraction"": 0.24, ""offset_s"": 1533.0}"
+0022,SAME_MATCH_CANDIDATE_UNVERIFIED,ShuttleSet22,Carolina_MARIN_Akane_YAMAGUCHI_French_Open_2022_SemiFinals,,both players match,True,"{""fb_rallies"": 25, ""other_rallies"": 0, ""aligned"": 0, ""fraction"": null}"
+0023,UNRELATED,,,,"no sha, frame or player-pair match",False,
+0024,UNRELATED,,,,"no sha, frame or player-pair match",False,
+0025,UNRELATED,,,,"no sha, frame or player-pair match",True,
+0026,UNRELATED,,,,"no sha, frame or player-pair match",False,
+0027,UNRELATED,,,,"no sha, frame or player-pair match",False,
+0028,UNRELATED,,,,"no sha, frame or player-pair match",True,
+0029,UNRELATED,,,,"no sha, frame or player-pair match",False,
+0030,SAME_PLAYERS_DIFFERENT_MATCH,ShuttleSet,Viktor_AXELSEN_NG_Ka_Long_Angus_Malaysia_Masters_2020_SemiFinals,data/raw/broadcast/ShuttleSet/yt_4e3JJ4rvT3Q/source.mp4,rally timing: 6 of 15 FB rallies align within 1 s at offset 696.55 s,False,"{""fb_rallies"": 15, ""other_rallies"": 74, ""aligned"": 6, ""fraction"": 0.4, ""offset_s"": 696.55}"
+0030,SAME_PLAYERS_DIFFERENT_MATCH,ShuttleSet,Viktor_Axelsen_Ng_Ka_Long_Angus_YONEX_Thailand_Open_2021_Finals,data/raw/broadcast/ShuttleSet/yt_IuXmsimDOW8/source.mp4,rally timing: 5 of 15 FB rallies align within 1 s at offset 631.55 s,False,"{""fb_rallies"": 15, ""other_rallies"": 69, ""aligned"": 5, ""fraction"": 0.333, ""offset_s"": 631.55}"
+0032,UNRELATED,,,,"no sha, frame or player-pair match",False,
+0033,BROADCAST_TWIN,ShuttleSet,An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals,data/raw/broadcast/ShuttleSet/yt_TXT-qlniM90/source.mp4,identical frame count + frame hashes (Phase 5A),True,
+0033,SAME_PLAYERS_DIFFERENT_MATCH,ShuttleSet22,AN_Se_Young_Pornpawee_CHOCHUWONG_Korea_Open_Badminton_Championships_2022_Finals,,"this FB video is frame-identical to An_Se_Young_Pornpawee_Chochuwong_TOYOTA_THAILAND_OPEN_2021_QuarterFinals (data/raw/broadcast/ShuttleSet/yt_TXT-qlniM90/source.mp4), so it cannot also be this match",True,"{""fb_rallies"": 48, ""other_rallies"": 0, ""aligned"": 0, ""fraction"": null}"
+0034,BROADCAST_TWIN,ShuttleSet,Anders_Antonsen_Sameer_Verma_TOYOTA_THAILAND_OPEN_2021_QuarterFinals,data/raw/broadcast/ShuttleSet/yt_YP8YlZkrQq8/source.mp4,identical frame count + frame hashes (Phase 5A),True,
+0035,BROADCAST_TWIN,ShuttleSet,Kento_MOMOTA_CHOU_Tien_Chen_Denmark_Open_2018_Finals,data/raw/broadcast/ShuttleSet/yt_SYyvDrUgClc/source.mp4,identical frame count + frame hashes (Phase 5A),False,
+0035,SAME_PLAYERS_DIFFERENT_MATCH,ShuttleSet,Kento_MOMOTA_CHOU_Tien_Chen_Fuzhou_Open_2018_Finals,data/raw/broadcast/ShuttleSet/yt_xhUi2KpmVkI/source.mp4,"this FB video is frame-identical to Kento_MOMOTA_CHOU_Tien_Chen_Denmark_Open_2018_Finals (data/raw/broadcast/ShuttleSet/yt_SYyvDrUgClc/source.mp4), so it cannot also be this match",False,"{""fb_rallies"": 38, ""other_rallies"": 103, ""aligned"": 8, ""fraction"": 0.211, ""offset_s"": 607.72}"
+0035,SAME_PLAYERS_DIFFERENT_MATCH,ShuttleSet,Kento_MOMOTA_CHOU_Tien_Chen_Fuzhou_Open_2019_Finals,data/raw/broadcast/ShuttleSet/yt_O669aZhH0LI/source.mp4,"this FB video is frame-identical to Kento_MOMOTA_CHOU_Tien_Chen_Denmark_Open_2018_Finals (data/raw/broadcast/ShuttleSet/yt_SYyvDrUgClc/source.mp4), so it cannot also be this match",False,"{""fb_rallies"": 38, ""other_rallies"": 113, ""aligned"": 7, ""fraction"": 0.184, ""offset_s"": 1251.68}"
+0035,SAME_PLAYERS_DIFFERENT_MATCH,ShuttleSet,Kento_MOMOTA_CHOU_Tien_Chen_KOREA_OPEN_2019_Final,data/raw/broadcast/ShuttleSet/yt_eugfCRwSBJo/source.mp4,"this FB video is frame-identical to Kento_MOMOTA_CHOU_Tien_Chen_Denmark_Open_2018_Finals (data/raw/broadcast/ShuttleSet/yt_SYyvDrUgClc/source.mp4), so it cannot also be this match",False,"{""fb_rallies"": 38, ""other_rallies"": 78, ""aligned"": 6, ""fraction"": 0.158, ""offset_s"": -302.84}"
+0035,SAME_PLAYERS_DIFFERENT_MATCH,ShuttleSet,Kento_MOMOTA_CHOU_Tien_Chen_Malaysia_Open_2018_QuarterFinals,data/raw/broadcast/ShuttleSet/yt_Y0tCJ6DWXKM/source.mp4,"this FB video is frame-identical to Kento_MOMOTA_CHOU_Tien_Chen_Denmark_Open_2018_Finals (data/raw/broadcast/ShuttleSet/yt_SYyvDrUgClc/source.mp4), so it cannot also be this match",False,"{""fb_rallies"": 38, ""other_rallies"": 72, ""aligned"": 6, ""fraction"": 0.158, ""offset_s"": -134.56}"
+0036,BROADCAST_TWIN,ShuttleSet,CHEN_Long_CHOU_Tien_Chen_Denmark_Open_2019_QuarterFinal,data/raw/broadcast/ShuttleSet/yt_y6QbtrTV-K0/source.mp4,identical frame count + frame hashes (Phase 5A),True,
+0036,SAME_PLAYERS_DIFFERENT_MATCH,ShuttleSet,CHEN_Long_CHOU_Tien_Chen_World_Tour_Finals_Group_Stage,data/raw/broadcast/ShuttleSet/yt_-aOI9_JxoWc/source.mp4,"this FB video is frame-identical to CHEN_Long_CHOU_Tien_Chen_Denmark_Open_2019_QuarterFinal (data/raw/broadcast/ShuttleSet/yt_y6QbtrTV-K0/source.mp4), so it cannot also be this match",True,"{""fb_rallies"": 34, ""other_rallies"": 75, ""aligned"": 8, ""fraction"": 0.235, ""offset_s"": -185.24}"
+0037,BROADCAST_TWIN,ShuttleSet,Ng_Ka_Long_Angus_Kidambi_Srikanth_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals,data/raw/broadcast/ShuttleSet/yt_yr2JQTdzNjY/source.mp4,identical frame count + frame hashes (Phase 5A),False,
+0038,BROADCAST_TWIN,ShuttleSet,Mia_Blichfeldt_Busanan_Ongbamrungphan_YONEX_Thailand_Open_2021_QuarterFinals,data/raw/broadcast/ShuttleSet/yt_8u_UHCnYSkk/source.mp4,identical frame count + frame hashes (Phase 5A),True,
+0039,BROADCAST_TWIN,ShuttleSet,Carolina_Marin_Supanida_Katethong_YONEX_Thailand_Open_2021_QuarterFinals,data/raw/broadcast/ShuttleSet/yt_FZPrpoGdyHI/source.mp4,identical frame count + frame hashes (Phase 5A),True,
+0040,BROADCAST_TWIN,ShuttleSet,Kento_MOMOTA_CHOU_Tien_Chen_Fuzhou_Open_2019_Finals,data/raw/broadcast/ShuttleSet/yt_O669aZhH0LI/source.mp4,identical frame count + frame hashes (Phase 5A),False,
+0040,SAME_PLAYERS_DIFFERENT_MATCH,ShuttleSet,Kento_MOMOTA_CHOU_Tien_Chen_Denmark_Open_2018_Finals,data/raw/broadcast/ShuttleSet/yt_SYyvDrUgClc/source.mp4,"this FB video is frame-identical to Kento_MOMOTA_CHOU_Tien_Chen_Fuzhou_Open_2019_Finals (data/raw/broadcast/ShuttleSet/yt_O669aZhH0LI/source.mp4), so it cannot also be this match",False,"{""fb_rallies"": 10, ""other_rallies"": 112, ""aligned"": 3, ""fraction"": 0.3, ""offset_s"": 300.72}"
+0040,SAME_PLAYERS_DIFFERENT_MATCH,ShuttleSet,Kento_MOMOTA_CHOU_Tien_Chen_Fuzhou_Open_2018_Finals,data/raw/broadcast/ShuttleSet/yt_xhUi2KpmVkI/source.mp4,"this FB video is frame-identical to Kento_MOMOTA_CHOU_Tien_Chen_Fuzhou_Open_2019_Finals (data/raw/broadcast/ShuttleSet/yt_O669aZhH0LI/source.mp4), so it cannot also be this match",False,"{""fb_rallies"": 10, ""other_rallies"": 103, ""aligned"": 3, ""fraction"": 0.3, ""offset_s"": 237.36}"
+0040,SAME_PLAYERS_DIFFERENT_MATCH,ShuttleSet,Kento_MOMOTA_CHOU_Tien_Chen_KOREA_OPEN_2019_Final,data/raw/broadcast/ShuttleSet/yt_eugfCRwSBJo/source.mp4,"this FB video is frame-identical to Kento_MOMOTA_CHOU_Tien_Chen_Fuzhou_Open_2019_Finals (data/raw/broadcast/ShuttleSet/yt_O669aZhH0LI/source.mp4), so it cannot also be this match",False,"{""fb_rallies"": 10, ""other_rallies"": 78, ""aligned"": 3, ""fraction"": 0.3, ""offset_s"": 297.36}"
+0040,SAME_PLAYERS_DIFFERENT_MATCH,ShuttleSet,Kento_MOMOTA_CHOU_Tien_Chen_Malaysia_Open_2018_QuarterFinals,data/raw/broadcast/ShuttleSet/yt_Y0tCJ6DWXKM/source.mp4,"this FB video is frame-identical to Kento_MOMOTA_CHOU_Tien_Chen_Fuzhou_Open_2019_Finals (data/raw/broadcast/ShuttleSet/yt_O669aZhH0LI/source.mp4), so it cannot also be this match",False,"{""fb_rallies"": 10, ""other_rallies"": 72, ""aligned"": 3, ""fraction"": 0.3, ""offset_s"": 75.48}"
+0041,SAME_PLAYERS_DIFFERENT_MATCH,BFMD,KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF,dataset/BFMD_data/videos/KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF.mp4,rally timing: 7 of 32 FB rallies align within 1 s at offset 94.57 s,False,"{""fb_rallies"": 32, ""other_rallies"": 109, ""aligned"": 7, ""fraction"": 0.219, ""offset_s"": 94.57}"
+0041,SAME_PLAYERS_DIFFERENT_MATCH,BFMD,PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F,dataset/BFMD_data/videos/PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F.mp4,rally timing: 6 of 32 FB rallies align within 1 s at offset 1254.4 s,False,"{""fb_rallies"": 32, ""other_rallies"": 65, ""aligned"": 6, ""fraction"": 0.188, ""offset_s"": 1254.4}"
+0042,UNRELATED,,,,"no sha, frame or player-pair match",True,
+0043,UNRELATED,,,,"no sha, frame or player-pair match",True,
+0044,UNRELATED,,,,"no sha, frame or player-pair match",False,
+0045,UNRELATED,,,,"no sha, frame or player-pair match",False,
+0046,UNRELATED,,,,"no sha, frame or player-pair match",False,
+0047,UNRELATED,,,,"no sha, frame or player-pair match",False,
+0049,UNRELATED,,,,"no sha, frame or player-pair match",True,
+0050,UNRELATED,,,,"no sha, frame or player-pair match",True,
+0051,UNRELATED,,,,"no sha, frame or player-pair match",False,
+0052,UNRELATED,,,,"no sha, frame or player-pair match",True,
+0053,UNRELATED,,,,"no sha, frame or player-pair match",True,
+0054,UNRELATED,,,,"no sha, frame or player-pair match",True,
+0055,UNRELATED,,,,"no sha, frame or player-pair match",True,
+0056,UNRELATED,,,,"no sha, frame or player-pair match",False,
+0057,UNRELATED,,,,"no sha, frame or player-pair match",True,
+0058,UNRELATED,,,,"no sha, frame or player-pair match",False,
+0059,UNRELATED,,,,"no sha, frame or player-pair match",True,
+0060,UNRELATED,,,,"no sha, frame or player-pair match",False,
+0061,UNRELATED,,,,"no sha, frame or player-pair match",False,
+0062,UNRELATED,,,,"no sha, frame or player-pair match",True,
+0063,UNRELATED,,,,"no sha, frame or player-pair match",True,
+0064,UNRELATED,,,,"no sha, frame or player-pair match",True,
+0065,UNRELATED,,,,"no sha, frame or player-pair match",True,
+0066,UNRELATED,,,,"no sha, frame or player-pair match",False,
+0067,UNRELATED,,,,"no sha, frame or player-pair match",False,
+0068,UNRELATED,,,,"no sha, frame or player-pair match",True,
+0069,UNRELATED,,,,"no sha, frame or player-pair match",True,
+0070,UNRELATED,,,,"no sha, frame or player-pair match",False,
+0071,SAME_MATCH_CANDIDATE_UNVERIFIED,ShuttleSet22,AN_Se_Young_Gregoria_Mariska_TUNJUNG_Malaysia_Masters_2022_SemiFinals,,both players match,False,"{""fb_rallies"": 40, ""other_rallies"": 0, ""aligned"": 0, ""fraction"": null}"
+0072,UNRELATED,,,,"no sha, frame or player-pair match",False,

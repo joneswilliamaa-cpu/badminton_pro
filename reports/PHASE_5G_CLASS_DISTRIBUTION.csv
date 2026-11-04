@@ -1,0 +1,10 @@
+class,source_a,finebadminton20k,source_c,combined,videos,matches,players,flag,unseen_video
+smash,17,0,0,17,7,7,7,CRITICALLY_LOW,"""NO_UNSEEN_VIDEO_EVALUATION_FOR_CLASS"""
+drop,7,0,0,7,5,5,5,CRITICALLY_LOW,"""NO_UNSEEN_VIDEO_EVALUATION_FOR_CLASS"""
+clear,2,0,0,2,1,1,2,CRITICALLY_LOW,"""NO_UNSEEN_VIDEO_EVALUATION_FOR_CLASS"""
+drive,9,0,0,9,5,5,6,CRITICALLY_LOW,"{""events"": 1, ""videos"": 1, ""matches"": 1}"
+lift,19,0,0,19,10,10,9,CRITICALLY_LOW,"{""events"": 2, ""videos"": 1, ""matches"": 1}"
+net_shot,38,0,0,38,11,11,9,ADEQUATE,"{""events"": 2, ""videos"": 1, ""matches"": 1}"
+high_serve,3,0,0,3,3,3,6,CRITICALLY_LOW,"""NO_UNSEEN_VIDEO_EVALUATION_FOR_CLASS"""
+flick_serve,28,0,0,28,5,5,7,CRITICALLY_LOW,"{""events"": 3, ""videos"": 1, ""matches"": 1}"
+low_serve,313,0,0,313,30,30,26,ADEQUATE,"""NO_UNSEEN_VIDEO_EVALUATION_FOR_CLASS"""

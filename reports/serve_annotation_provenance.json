@@ -1,0 +1,51 @@
+{
+ "provenance_version": "serve_annotation_provenance/1",
+ "generated_at": "2026-09-22T16:48:28.971121+00:00",
+ "policy": {
+  "policy_version": "stroke_annotation_policy/1",
+  "generated_at": "2026-09-22T07:10:42.425740+00:00",
+  "existing_bfmd_flick_serve_policy": "REVIEW_REQUIRED",
+  "allowed_policy_values": [
+   "REVIEW_REQUIRED",
+   "ACCEPT_AS_SOURCE_GROUND_TRUTH"
+  ],
+  "policy_rationale": "Default REVIEW_REQUIRED. The 85 existing BFMD flick_serve labels are human annotations with complete media, and accepting them as production ground truth is defensible - but it is a project decision about what counts as evidence, not an engineering one, so it is not made here. Setting ACCEPT_AS_SOURCE_GROUND_TRUTH must be a recorded, attributable act.",
+  "who_may_change_this": "a registered APPROVING_AUTHORITY in config/reviewer_registry.json",
+  "changed_by": null,
+  "changed_at": null,
+  "independent_review_percentage": null,
+  "independent_review_status": "NOT_ESTABLISHED",
+  "independent_review_note": "No project policy defines an independent-review rate. The system supports primary_reviewer / secondary_reviewer / agreement_status so it can be enabled later; until a real policy exists the percentage stays null and agreement stays NOT_ESTABLISHED.",
+  "allow_pending_exclusion": false,
+  "allow_pending_exclusion_note": "annotation_complete requires pending == 0. Flipping this to true is how a half-reviewed corpus becomes a 'complete' dataset, so it requires a documented decision.",
+  "serve_subtype_inference_prohibited_from": [
+   "trajectory",
+   "speed",
+   "shuttle_height",
+   "court_position",
+   "pose",
+   "an existing model",
+   "frame timing",
+   "confidence"
+  ],
+  "inference_prohibition_note": "A serve subtype may only come from a human watching the footage. Nothing in serve_annotation_service reads any of the signals above, which is the only reliable way to guarantee they are not used."
+ },
+ "reviewer_registry_state": "ACTIVE",
+ "required_fields": [
+  "reviewer_id",
+  "review_timestamp",
+  "source_video",
+  "match_id",
+  "original_label",
+  "reviewed_label",
+  "frame_id",
+  "timestamp_seconds",
+  "policy_version"
+ ],
+ "approved_examples": 0,
+ "provenance_complete": 0,
+ "provenance_incomplete": 0,
+ "examples": [],
+ "incomplete_examples": [],
+ "every_example_traceable": false
+}

@@ -1,0 +1,50 @@
+{
+ "locked": false,
+ "reason": "no human ground truth exists yet (0 labelled events); the lock is created by `validate_external_dataset.py lock` after annotation",
+ "written_at": "2026-10-03T13:48:39.266691+00:00",
+ "label": "EXPERIMENTAL_EXTERNAL_VALIDATION",
+ "pre_lock_snapshot": {
+  "manifest_sha256": "3124dc34df8d9f5020f03cfb4d4e197d177d724f7243809fbeeccf7e01321e84",
+  "checkpoint_sha256": "3369e811b6d79654c26193ddb32f20cad763ccb12a531147a264201c048a0e57",
+  "pipeline_fingerprint": "870a3bc8db682a00001cdffb3634413182fc18af63d2971ed6223b7c58647b0e",
+  "inventory_sha256": "3ff59ef6a904c127287a7c67efbe38ef2cc863faa5e4ef9c64e1e8b74f73a51b",
+  "leakage_sha256": "3916d37c1b12418ede44c73de275f5dd1198ca3311f3146770229f12477b89e5",
+  "accepted_videos": {
+   "EV-A01": "2b8095bfdc3d9e7b89242667badc21e38abe4ca0a98cd014b0540364a1d5c6ff",
+   "EV-A02": "8ac4dfb7b7cb045bb975c05827033588766e491b26402a5388a9b4507d5f0d81",
+   "EV-A03": "8b9cac6f911b60cf3240f8426c96d55d4af931017af0c665e59002a4e54a15ed",
+   "EV-A04": "33a3ba4819650ec444ea3b562580323dbe621727a059281c31929752f4a8f211",
+   "EV-A05": "80d9c5be022baef9ce57773cbadfb28647d8e11c651fc4528eec5d8e7b32c4b7",
+   "EV-A06": "d3b2f63cc237ebb3f22944e12f95f8776e5a2a1031a1568f4a784e583c3e6d69",
+   "EV-A07": "b210dc39a219d5ec5bb87ef980f5bce0d3ed1ebf1234d21d5342b24273a1f913",
+   "EV-A08": "3857ef3cdd5e52b2badb5c0fc1432cc5359ed9a3df8e08036988be59baf9d5a2",
+   "EV-A09": "a70c12f0c1ecbc21ff27ad212bbe6a87c6cff76b0a4874c7cf735158acac4aa1",
+   "EV-A10": "e3209edc70f0ede17378609a5d7d254e5f17636d0aea7e13ff23300d27c4c17f",
+   "EV-A11": "6cf5c762e49fe077cf50def1b2784fe6319c1a1576d13da85a8b437f4738bfb7",
+   "EV-A12": "a7fda09d8f8d02b9a6f1b23f9626a12e60b7ca32cee7a4d3afbc0086e97e9620",
+   "EV-B01": "c3b748e38dc38936826b72f159feb1db303f90b6ea4343181014076657923c43",
+   "EV-B02": "ca977719a32e772c614db60437a626deb902a1b9a5cda198572b5a1f01128675",
+   "EV-B03": "5232bc4eab7a7d093261f24cb90501147e402a8c77bbed6f68ea7514255b32e7",
+   "EV-B06-1": "0d735c13743a97072b7faec43a4d784e9761bfb640847b629e5d29cd7f7e5887",
+   "EV-B06-2": "f783eb5ebf6fff6f4e2fd13e1065eb5158bd7e6609880f9dee3187465863e804",
+   "EV-B06-3": "e4e0e7e43f6842019b6339fb342dfa8ac9b1a6caff3cb12d5eb7c828466f6f9c",
+   "EV-B06-4": "06379866ccbde0fb41ddec77f4caf8162e33076a6a586aa2636b909187e9cae8",
+   "EV-B06-5": "29b2e50ed85409a2aff5a9577548efebf63bb16675e8015175598cfe5229331e",
+   "EV-B06-6": "27b9a33503d611c1fa9d36fecaf3bad74d74ce86e7e8c8970a2e4dd0c60719dc",
+   "EV-B06-7": "201a44e91850e5d50ba96d305524214b7baca8db87cd2ff843bfa4223e89622c",
+   "EV-C01": "ace52375cd244908bf58dbaf0d7ab82a3b2b361c9afc6e03588f8234107472ef",
+   "EV-C02": "7dde9c2032fcfdcdbcecd74d1f7e1a95210c4482718f0d93dfaf1e11a11d651e",
+   "EV-C03": "8a92b8d4b56845d4c996317c43d102aee2076b47162b53cd7a223bd09489965a"
+  },
+  "pass_criteria": {
+   "registered_at": "2026-10-03 (before any ground truth existed)",
+   "min_per_class": 30,
+   "min_total": 270,
+   "macro_f1_pass": 0.7,
+   "min_class_recall": 0.5,
+   "group_macro_f1": 0.6,
+   "primary_metric": "macro-F1 of the top-1 prediction over evaluable events of classes with >= min_per_class events"
+  },
+  "git_commit": "bb4363a1748332b85c190694ee6cf3f865ceaac8"
+ }
+}

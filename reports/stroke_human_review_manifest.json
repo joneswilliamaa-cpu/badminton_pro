@@ -1,0 +1,33 @@
+{
+ "manifest_version": "stroke_human_review_manifest/1",
+ "generated_at": "2026-09-22T05:01:03.201694+00:00",
+ "status": "NOT_ESTABLISHED",
+ "reason": "no_reviewers_registered",
+ "reviewer_registry_state": "EMPTY - 0 reviewers with role BADMINTON_DOMAIN_REVIEWER or APPROVING_AUTHORITY",
+ "samples_reviewed": 0,
+ "required_before_training": true,
+ "label_provenance_vocabulary": {
+  "GROUND_TRUTH": "a human annotated this event directly",
+  "MODEL_PREDICTION": "a model produced this label; never usable as ground truth",
+  "DERIVED_LABEL": "deterministically reshaped from a human annotation, e.g. BFMD hit_inferred"
+ },
+ "bfmd_label_provenance": "GROUND_TRUTH labels (manual Label Studio, from_name shotType), DERIVED per-hit flattening (hit_inferred)",
+ "serve_subtype_review": {
+  "high_serve": {
+   "samples_available": 0,
+   "reviewed": 0,
+   "status": "CANNOT_REVIEW - no instances exist"
+  },
+  "low_serve": {
+   "samples_available": 0,
+   "reviewed": 0,
+   "status": "CANNOT_REVIEW - no instances exist"
+  },
+  "flick_serve": {
+   "samples_available": 170,
+   "reviewed": 0,
+   "status": "AWAITING_REVIEWER"
+  }
+ },
+ "note": "Section 9 requires semantic verification of every production class before training, with High/Low/Flick Serve verified especially. Two of the three cannot be reviewed because no annotated instance exists, and the third has no reviewer. This is a people blocker, not a tooling one."
+}

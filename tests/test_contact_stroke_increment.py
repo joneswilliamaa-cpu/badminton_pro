@@ -480,7 +480,13 @@ def test_25_production_entry_points_never_reach_the_new_package():
                # for every flagged layer, built on the existing timebase module's container
                # timestamps, and the temporal contact-event detector. Both flagged, default off.
                "src.contact_events.timeline", "src.contact_events.timebase",
-               "src.contact_events.event_detector"}
+               "src.contact_events.event_detector",
+               # owner-approved 2026-11-01 (reports/DASHBOARD_WIRING_20261101.md): the side-first
+               # attribution and landing layers, attached on the flagged route only, behind
+               # config/contact_trajectory_layers.json (absent = off)
+               "src.contact_events.trajectory_layers",
+               "src.contact_events.hitter_attribution",
+               "src.contact_events.landing_estimate"}
     bad = sorted(m for m in reached if m.startswith("src.contact_events") and m not in allowed)
     assert not bad, f"production reaches the experimental package: {bad}"
     trial = [m for m in reached if m.startswith(("src.contact_events.trial_", "trial_apps"))]

@@ -41,6 +41,11 @@ def reader(path):
 
 
 def read(path, f):
+    # asked on every read, outside the cached decoder: a withdrawn clearance applies at once, and a
+    # refused video reads as unreadable, which this app already shows
+    from streamlit_app.services import video_eligibility_service as VE
+    if VE.check_path(path, "annotation")["state"] != VE.CLEARED:
+        return None, None, S.UNREADABLE
     return reader(path).read(f)
 
 

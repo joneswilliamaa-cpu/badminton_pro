@@ -1,0 +1,107 @@
+{
+ "generated_at": "2026-09-29T09:51:13.003089+00:00",
+ "rows": [
+  {
+   "event_id": "fb20k_0033_10410",
+   "reference_frame": 10418,
+   "human_frame": null,
+   "status": "NOT_YET_ANNOTATED",
+   "abs_difference": null
+  },
+  {
+   "event_id": "fb20k_0033_11653",
+   "reference_frame": 11662,
+   "human_frame": null,
+   "status": "NOT_YET_ANNOTATED",
+   "abs_difference": null
+  },
+  {
+   "event_id": "fb20k_0033_19334",
+   "reference_frame": 19343,
+   "human_frame": null,
+   "status": "NOT_YET_ANNOTATED",
+   "abs_difference": null
+  },
+  {
+   "event_id": "fb20k_0033_27141",
+   "reference_frame": 27149,
+   "human_frame": null,
+   "status": "NOT_YET_ANNOTATED",
+   "abs_difference": null
+  },
+  {
+   "event_id": "fb20k_0033_28560",
+   "reference_frame": 28570,
+   "human_frame": null,
+   "status": "NOT_YET_ANNOTATED",
+   "abs_difference": null
+  },
+  {
+   "event_id": "fb20k_0033_33959",
+   "reference_frame": 33970,
+   "human_frame": null,
+   "status": "NOT_YET_ANNOTATED",
+   "abs_difference": null
+  },
+  {
+   "event_id": "fb20k_0033_40900",
+   "reference_frame": 40911,
+   "human_frame": null,
+   "status": "NOT_YET_ANNOTATED",
+   "abs_difference": null
+  },
+  {
+   "event_id": "fb20k_0033_42368",
+   "reference_frame": 42381,
+   "human_frame": null,
+   "status": "NOT_YET_ANNOTATED",
+   "abs_difference": null
+  },
+  {
+   "event_id": "fb20k_0034_53793",
+   "reference_frame": 53801,
+   "human_frame": null,
+   "status": "NOT_YET_ANNOTATED",
+   "abs_difference": null
+  },
+  {
+   "event_id": "fb20k_0034_96901",
+   "reference_frame": 96909,
+   "human_frame": null,
+   "status": "NOT_YET_ANNOTATED",
+   "abs_difference": null
+  },
+  {
+   "event_id": "fb20k_0036_16951",
+   "reference_frame": 16959,
+   "human_frame": null,
+   "status": "NOT_YET_ANNOTATED",
+   "abs_difference": null
+  },
+  {
+   "event_id": "fb20k_0038_15924",
+   "reference_frame": 15932,
+   "human_frame": null,
+   "status": "NOT_YET_ANNOTATED",
+   "abs_difference": null
+  },
+  {
+   "event_id": "fb20k_0039_27393",
+   "reference_frame": 27401,
+   "human_frame": null,
+   "status": "NOT_YET_ANNOTATED",
+   "abs_difference": null
+  }
+ ],
+ "distribution": {
+  "not yet annotated": 13
+ },
+ "cumulative": {
+  "exact": 0,
+  "within_1": 0,
+  "within_3": 0,
+  "within_5": 0
+ },
+ "greater_than_5": 0,
+ "note": "validation only: a human frame is never changed to match the reference"
+}

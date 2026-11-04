@@ -1,0 +1,45 @@
+{
+ "manifest_version": "shuttleset22_mapping_candidates/1",
+ "generated_at": "2026-09-22T06:54:42.744308+00:00",
+ "source_corpus": "ShuttleSet22",
+ "media_state": {
+  "video_files": 0,
+  "extracted_frames": 0,
+  "note": "142 CSV files, 5.7 MB, annotations only. Not one of these labels can become a training example for the current 104-feature / 31-frame classifier."
+ },
+ "candidates": [
+  {
+   "source_label": "發長球",
+   "romanised": "fa chang qiu",
+   "gloss": "long serve",
+   "instances": 1029,
+   "proposed_target": "high_serve",
+   "status": "UNAPPROVED",
+   "usable_as_training_example": false,
+   "blocking_reasons": [
+    "no approved cross-corpus mapping",
+    "no video or frames in this corpus"
+   ]
+  },
+  {
+   "source_label": "發短球",
+   "romanised": "fa duan qiu",
+   "gloss": "short serve",
+   "instances": 3054,
+   "proposed_target": "low_serve",
+   "status": "UNAPPROVED",
+   "usable_as_training_example": false,
+   "blocking_reasons": [
+    "no approved cross-corpus mapping",
+    "no video or frames in this corpus"
+   ]
+  }
+ ],
+ "why_not_applied": "A gloss is not an approval. 'Long serve' and 'high serve' are plausibly the same stroke, but deciding that is a domain judgement, and APPROVED_STROKE_LABEL_MAPPINGS.json holds 0 approved mappings with an EMPTY reviewer registry. Even if approved, this corpus has no media, so the mapping would yield 0 training examples.",
+ "approval_requires": [
+  "a registered BADMINTON_DOMAIN_REVIEWER",
+  "an explicit recorded approval per label",
+  "media for the mapped corpus"
+ ],
+ "approved_mappings": 0
+}

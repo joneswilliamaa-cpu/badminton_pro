@@ -1,0 +1,679 @@
+{
+ "report_version": "temporal_stroke_classifier_implementation/1",
+ "generated_at": "2026-09-25T03:45:45Z",
+ "status": "NOT_PRODUCTION_READY",
+ "blocked_by": [
+  "no approved annotations exist, so the classifier cannot be trained",
+  "accuracy, macro F1, per-class metrics and the confusion matrix are NOT_MEASURABLE"
+ ],
+ "existing_components_reused": {
+  "src/stroke/model.py": "MLP/GRU/TCN backbones, FeatureNormaliser, AttentionPool, FocalLoss - unchanged. build_model already parameterises n_classes and n_features, so 9 classes needed no new architecture.",
+  "src/stroke/feature_builder.py": "104 features over a 31-frame window with *_present masks - unchanged",
+  "src/stroke_decision/": "rule/physics evidence engine - unchanged, demoted from decider to validator",
+  "perception pipeline / contact detector / tracking / pose / court": "unchanged, not re-instantiated"
+ },
+ "new_components": {
+  "src/stroke_temporal/labels.py": "frozen 9-class production label space, no source mapping",
+  "src/stroke_temporal/modalities.py": "modality grouping, NaN masking, 7 ablation arms with degeneracy detection",
+  "src/stroke_temporal/dataset.py": "section 14 contract + match-disjoint split with measured player independence",
+  "src/stroke_temporal/classifier.py": "9-class wrapper over the existing architecture; UNTRAINED is a state",
+  "src/stroke_temporal/validation.py": "model-primary fusion with rule validation and abstention"
+ },
+ "files_created": [
+  "src/stroke_temporal/__init__.py",
+  "src/stroke_temporal/labels.py",
+  "src/stroke_temporal/modalities.py",
+  "src/stroke_temporal/dataset.py",
+  "src/stroke_temporal/classifier.py",
+  "src/stroke_temporal/validation.py",
+  "config/temporal_stroke_classifier.json",
+  "scripts/train_temporal_stroke_classifier.py",
+  "scripts/ablate_temporal_stroke_classifier.py",
+  "tests/test_temporal_stroke_classifier.py",
+  "docs/TEMPORAL_STROKE_CLASSIFIER.md",
+  "reports/temporal_stroke_ablation.json",
+  "outputs/stroke_temporal/training_gate_report.json"
+ ],
+ "files_modified": [],
+ "files_deliberately_untouched": {
+  "streamlit_app/services/stroke_annotation_service.py": "the 7-class contract; a test asserts NOT_A_SHOT is still present and stroke_temporal is absent",
+  "src/stroke/model.py": "reused unchanged; no architecture was added",
+  "src/stroke/feature_builder.py": "reused unchanged",
+  "src/stroke/labels.py": "left alone; it is deliberately per-SOURCE with assert_no_unification()",
+  "outputs/stroke_models/BFMD_*.pt": "12-class licence-blocked checkpoints, refused by name",
+  "outputs/analysis/": "no perception record was written"
+ },
+ "model_architecture": {
+  "classifier_version": "temporal_stroke_classifier/1",
+  "arch": "tcn",
+  "architecture_source": "src/stroke/model.py (reused unchanged)",
+  "classes": [
+   "smash",
+   "drop",
+   "clear",
+   "drive",
+   "lift",
+   "net_shot",
+   "high_serve",
+   "flick_serve",
+   "low_serve"
+  ],
+  "n_classes": 9,
+  "window": 31,
+  "n_features": 104,
+  "modalities_used": [
+   "pose",
+   "joint_kinematics",
+   "shuttle",
+   "player",
+   "court",
+   "racket"
+  ],
+  "columns_by_modality": {
+   "pose": 51,
+   "joint_kinematics": 16,
+   "shuttle": 11,
+   "player": 12,
+   "court": 14,
+   "racket": 0
+  },
+  "active_column_count": 104,
+  "hidden": 128,
+  "dropout": 0.3,
+  "model_state": "UNTRAINED",
+  "checkpoint": null,
+  "trained": false,
+  "why_untrained": "no 9-class checkpoint exists. Training requires approved annotations on rights-cleared footage, of which the project currently holds 0.",
+  "forbidden_checkpoints": [
+   "BFMD_offline_tcn.pt",
+   "BFMD_online_tcn.pt"
+  ]
+ },
+ "dataset_status": {
+  "dataset_version": "temporal_stroke_dataset/1",
+  "taxonomy": {
+   "labels_version": "temporal_stroke_labels/1",
+   "taxonomy_version": "production_9_class_v1",
+   "classes": [
+    "smash",
+    "drop",
+    "clear",
+    "drive",
+    "lift",
+    "net_shot",
+    "high_serve",
+    "flick_serve",
+    "low_serve"
+   ],
+   "class_count": 9,
+   "display_names": [
+    "Smash",
+    "Drop",
+    "Clear",
+    "Drive",
+    "Lift",
+    "Net Shot",
+    "High Serve",
+    "Flick Serve",
+    "Low Serve"
+   ],
+   "serve_classes": [
+    "high_serve",
+    "flick_serve",
+    "low_serve"
+   ],
+   "non_serve_classes": [
+    "smash",
+    "drop",
+    "clear",
+    "drive",
+    "lift",
+    "net_shot"
+   ],
+   "label_to_index": {
+    "smash": 0,
+    "drop": 1,
+    "clear": 2,
+    "drive": 3,
+    "lift": 4,
+    "net_shot": 5,
+    "high_serve": 6,
+    "flick_serve": 7,
+    "low_serve": 8
+   },
+   "review_states": [
+    "UNCERTAIN",
+    "NOT_A_STROKE",
+    "INSUFFICIENT_EVIDENCE",
+    "AMBIGUOUS"
+   ],
+   "review_states_are_not_classes": "UNCERTAIN, NOT_A_STROKE, INSUFFICIENT_EVIDENCE and AMBIGUOUS never occupy a model logit. A 9-logit head plus an abstention policy is not a 13-class model.",
+   "forbidden_labels": [
+    "Generic Serve",
+    "Serve",
+    "Service",
+    "backhand",
+    "block",
+    "block_shot",
+    "defence",
+    "forehand",
+    "generic_serve",
+    "kill",
+    "long_serve",
+    "net_kill",
+    "other",
+    "press",
+    "push",
+    "push_shot",
+    "serve",
+    "short_serve",
+    "unknown"
+   ],
+   "no_source_mapping_exists": "there is no push->drive, block->net_shot, kill->smash or serve->subtype mapping in this module. A source label reaches the production space only through a human annotation.",
+   "confusion_pairs": [
+    [
+     "smash",
+     "clear"
+    ],
+    [
+     "smash",
+     "drop"
+    ],
+    [
+     "clear",
+     "drop"
+    ],
+    [
+     "drive",
+     "net_shot"
+    ],
+    [
+     "lift",
+     "high_serve"
+    ],
+    [
+     "high_serve",
+     "flick_serve"
+    ],
+    [
+     "high_serve",
+     "low_serve"
+    ],
+    [
+     "flick_serve",
+     "low_serve"
+    ]
+   ]
+  },
+  "modalities": {
+   "modalities_version": "stroke_temporal_modalities/1",
+   "feature_count": 104,
+   "window": 31,
+   "pre_frames": 15,
+   "post_frames": 15,
+   "columns_per_modality": {
+    "pose": 51,
+    "joint_kinematics": 16,
+    "shuttle": 11,
+    "player": 12,
+    "court": 14,
+    "racket": 0
+   },
+   "every_column_is_grouped": true,
+   "presence_flags": {
+    "player": [
+     "player.present"
+    ],
+    "shuttle": [
+     "shuttle.present"
+    ],
+    "court": [
+     "opponent.present",
+     "context.court_valid"
+    ],
+    "pose": [],
+    "joint_kinematics": [],
+    "racket": []
+   },
+   "racket_features_present": false,
+   "racket_absent_reason": "BFMD publishes no racket annotation family; the unified racket directory is empty. Detector output would be an unvalidated pseudo-label at training time and a real measurement at inference time, which is a train/inference distribution mismatch.",
+   "racket_proxy": "left_wrist / right_wrist position and speed",
+   "pose_representation": "body-relative x_rel / y_rel plus per-keypoint visibility. Not raw pixels, which satisfies the requirement for a stable body reference."
+  },
+  "eligibility": {
+   "dataset_version": "temporal_stroke_dataset/1",
+   "sources_checked": [
+    "data\\production\\annotations\\stroke_annotations.jsonl",
+    "data\\production\\manifest\\annotated_production_manifest.jsonl"
+   ],
+   "sources_present": [],
+   "rows_read": 0,
+   "eligible_count": 0,
+   "refused_count": 0,
+   "refusal_reasons": {},
+   "class_distribution": {
+    "smash": 0,
+    "drop": 0,
+    "clear": 0,
+    "drive": 0,
+    "lift": 0,
+    "net_shot": 0,
+    "high_serve": 0,
+    "flick_serve": 0,
+    "low_serve": 0
+   },
+   "classes_with_zero": [
+    "smash",
+    "drop",
+    "clear",
+    "drive",
+    "lift",
+    "net_shot",
+    "high_serve",
+    "flick_serve",
+    "low_serve"
+   ],
+   "all_nine_represented": false,
+   "empty_explanation": "0 row(s) were read and none is eligible. The contract is a conjunction; the refusal counts above say which clause each row failed. An empty training set here means 'nothing qualifies', not 'no annotation workflow exists'."
+  },
+  "split": {
+   "possible": false,
+   "reason": "a match-disjoint train/val/test split needs at least 3 matches; 0 present. Producing it anyway would leave a side empty, and every leakage check passes trivially on an empty side.",
+   "match_count": 0,
+   "assignment": {},
+   "counts": {
+    "train": 0,
+    "val": 0,
+    "test": 0
+   },
+   "match_independent_split_supported": false,
+   "player_independent_split_supported": false,
+   "player_components": []
+  },
+  "training_possible": false,
+  "training_blocked_because": "0 eligible samples; no match-disjoint split is possible; classes with zero samples: ['smash', 'drop', 'clear', 'drive', 'lift', 'net_shot', 'high_serve', 'flick_serve', 'low_serve']"
+ },
+ "approved_samples": 0,
+ "class_distribution": {
+  "smash": 0,
+  "drop": 0,
+  "clear": 0,
+  "drive": 0,
+  "lift": 0,
+  "net_shot": 0,
+  "high_serve": 0,
+  "flick_serve": 0,
+  "low_serve": 0
+ },
+ "split": {
+  "possible": false,
+  "reason": "a match-disjoint train/val/test split needs at least 3 matches; 0 present. Producing it anyway would leave a side empty, and every leakage check passes trivially on an empty side.",
+  "match_count": 0,
+  "assignment": {},
+  "counts": {
+   "train": 0,
+   "val": 0,
+   "test": 0
+  },
+  "match_independent_split_supported": false,
+  "player_independent_split_supported": false,
+  "player_components": []
+ },
+ "training_status": "BLOCKED_NO_APPROVED_ANNOTATIONS",
+ "validation_metrics": "NOT_MEASURABLE",
+ "per_class_metrics": "NOT_MEASURABLE",
+ "confusion_matrix": "NOT_MEASURABLE",
+ "ablation": {
+  "ablation_version": "temporal_stroke_ablation/1",
+  "generated_at": "2026-09-25T03:44:12Z",
+  "status": "METRICS_BLOCKED_NO_APPROVED_ANNOTATIONS",
+  "approved_samples": 0,
+  "metrics_blocked_because": "0 eligible samples; no match-disjoint split is possible; classes with zero samples: ['smash', 'drop', 'clear', 'drive', 'lift', 'net_shot', 'high_serve', 'flick_serve', 'low_serve']",
+  "arm_count": 7,
+  "distinguishable_arm_count": 5,
+  "degenerate_arms": [
+   "B_pose_racket",
+   "D_pose_racket_shuttle"
+  ],
+  "why_arms_are_degenerate": "The racket modality contributes 0 columns (see racket_absent_reason), so every arm that adds only racket is identical to the arm before it. 2 of 7 arms are therefore not independently measurable.",
+  "ablation_method": "MASK_NOT_SLICE",
+  "ablation_method_note": "An arm masks the columns it excludes; it does not narrow the input layer. So every arm has the SAME parameter count, and a reader expecting an ablation to shrink the model should know that. The choice keeps one architecture and one checkpoint format across arms, which makes arms comparable without retraining a differently-shaped network - but it means an excluded modality is present-and-masked rather than absent, and a model could in principle learn from the mask pattern itself. Slicing instead would need one architecture per arm.",
+  "racket_absent_reason": "BFMD publishes no racket annotation family; the unified racket directory is empty. Detector output would be an unvalidated pseudo-label at training time and a real measurement at inference time, which is a train/inference distribution mismatch.",
+  "arms": {
+   "A_pose_only": {
+    "arm": "A_pose_only",
+    "modalities": [
+     "pose"
+    ],
+    "modalities_with_columns": [
+     "pose"
+    ],
+    "modalities_that_are_empty": [],
+    "active_columns": 51,
+    "uses_rule_validation": false,
+    "degenerate": false,
+    "identical_to": null,
+    "why_degenerate": null,
+    "parameters": 302730,
+    "latency_ms_p50": 1.596,
+    "latency_ms_mean": 2.252,
+    "latency_ms_max": 6.868,
+    "vram_mb_peak": 0.0,
+    "vram_note": null,
+    "accuracy": "NOT_MEASURABLE",
+    "macro_f1": "NOT_MEASURABLE",
+    "per_class_precision": "NOT_MEASURABLE",
+    "per_class_recall": "NOT_MEASURABLE",
+    "confusion_matrix": "NOT_MEASURABLE",
+    "abstention_rate": "NOT_MEASURABLE",
+    "ambiguous_rate": "NOT_MEASURABLE",
+    "metrics_blocked_because": "0 approved annotations exist, so there is nothing to score against. A rate computed on random weights would measure the random head, not the arm.",
+    "latency_caveat": "measured with randomly-initialised weights. Latency is a property of the architecture and the active column count, so it is valid. Nothing else here is."
+   },
+   "B_pose_racket": {
+    "arm": "B_pose_racket",
+    "modalities": [
+     "pose",
+     "racket"
+    ],
+    "modalities_with_columns": [
+     "pose"
+    ],
+    "modalities_that_are_empty": [
+     "racket"
+    ],
+    "active_columns": 51,
+    "uses_rule_validation": false,
+    "degenerate": true,
+    "identical_to": "A_pose_only",
+    "why_degenerate": "this arm requests racket, which contributes 0 columns, so it uses exactly the same features as A_pose_only",
+    "parameters": 302730,
+    "latency_ms_p50": 2.252,
+    "latency_ms_mean": 1.949,
+    "latency_ms_max": 2.483,
+    "vram_mb_peak": 0.0,
+    "vram_note": null,
+    "accuracy": "NOT_MEASURABLE",
+    "macro_f1": "NOT_MEASURABLE",
+    "per_class_precision": "NOT_MEASURABLE",
+    "per_class_recall": "NOT_MEASURABLE",
+    "confusion_matrix": "NOT_MEASURABLE",
+    "abstention_rate": "NOT_MEASURABLE",
+    "ambiguous_rate": "NOT_MEASURABLE",
+    "metrics_blocked_because": "0 approved annotations exist, so there is nothing to score against. A rate computed on random weights would measure the random head, not the arm.",
+    "latency_caveat": "measured with randomly-initialised weights. Latency is a property of the architecture and the active column count, so it is valid. Nothing else here is."
+   },
+   "C_pose_shuttle": {
+    "arm": "C_pose_shuttle",
+    "modalities": [
+     "pose",
+     "shuttle"
+    ],
+    "modalities_with_columns": [
+     "pose",
+     "shuttle"
+    ],
+    "modalities_that_are_empty": [],
+    "active_columns": 62,
+    "uses_rule_validation": false,
+    "degenerate": false,
+    "identical_to": null,
+    "why_degenerate": null,
+    "parameters": 302730,
+    "latency_ms_p50": 2.405,
+    "latency_ms_mean": 2.056,
+    "latency_ms_max": 2.622,
+    "vram_mb_peak": 0.0,
+    "vram_note": null,
+    "accuracy": "NOT_MEASURABLE",
+    "macro_f1": "NOT_MEASURABLE",
+    "per_class_precision": "NOT_MEASURABLE",
+    "per_class_recall": "NOT_MEASURABLE",
+    "confusion_matrix": "NOT_MEASURABLE",
+    "abstention_rate": "NOT_MEASURABLE",
+    "ambiguous_rate": "NOT_MEASURABLE",
+    "metrics_blocked_because": "0 approved annotations exist, so there is nothing to score against. A rate computed on random weights would measure the random head, not the arm.",
+    "latency_caveat": "measured with randomly-initialised weights. Latency is a property of the architecture and the active column count, so it is valid. Nothing else here is."
+   },
+   "D_pose_racket_shuttle": {
+    "arm": "D_pose_racket_shuttle",
+    "modalities": [
+     "pose",
+     "racket",
+     "shuttle"
+    ],
+    "modalities_with_columns": [
+     "pose",
+     "shuttle"
+    ],
+    "modalities_that_are_empty": [
+     "racket"
+    ],
+    "active_columns": 62,
+    "uses_rule_validation": false,
+    "degenerate": true,
+    "identical_to": "C_pose_shuttle",
+    "why_degenerate": "this arm requests racket, which contributes 0 columns, so it uses exactly the same features as C_pose_shuttle",
+    "parameters": 302730,
+    "latency_ms_p50": 1.22,
+    "latency_ms_mean": 1.351,
+    "latency_ms_max": 2.258,
+    "vram_mb_peak": 0.0,
+    "vram_note": null,
+    "accuracy": "NOT_MEASURABLE",
+    "macro_f1": "NOT_MEASURABLE",
+    "per_class_precision": "NOT_MEASURABLE",
+    "per_class_recall": "NOT_MEASURABLE",
+    "confusion_matrix": "NOT_MEASURABLE",
+    "abstention_rate": "NOT_MEASURABLE",
+    "ambiguous_rate": "NOT_MEASURABLE",
+    "metrics_blocked_because": "0 approved annotations exist, so there is nothing to score against. A rate computed on random weights would measure the random head, not the arm.",
+    "latency_caveat": "measured with randomly-initialised weights. Latency is a property of the architecture and the active column count, so it is valid. Nothing else here is."
+   },
+   "E_pose_racket_shuttle_court": {
+    "arm": "E_pose_racket_shuttle_court",
+    "modalities": [
+     "pose",
+     "racket",
+     "shuttle",
+     "court"
+    ],
+    "modalities_with_columns": [
+     "pose",
+     "shuttle",
+     "court"
+    ],
+    "modalities_that_are_empty": [
+     "racket"
+    ],
+    "active_columns": 76,
+    "uses_rule_validation": false,
+    "degenerate": false,
+    "identical_to": null,
+    "why_degenerate": null,
+    "parameters": 302730,
+    "latency_ms_p50": 1.218,
+    "latency_ms_mean": 1.292,
+    "latency_ms_max": 1.651,
+    "vram_mb_peak": 0.0,
+    "vram_note": null,
+    "accuracy": "NOT_MEASURABLE",
+    "macro_f1": "NOT_MEASURABLE",
+    "per_class_precision": "NOT_MEASURABLE",
+    "per_class_recall": "NOT_MEASURABLE",
+    "confusion_matrix": "NOT_MEASURABLE",
+    "abstention_rate": "NOT_MEASURABLE",
+    "ambiguous_rate": "NOT_MEASURABLE",
+    "metrics_blocked_because": "0 approved annotations exist, so there is nothing to score against. A rate computed on random weights would measure the random head, not the arm.",
+    "latency_caveat": "measured with randomly-initialised weights. Latency is a property of the architecture and the active column count, so it is valid. Nothing else here is."
+   },
+   "F_all_modalities": {
+    "arm": "F_all_modalities",
+    "modalities": [
+     "pose",
+     "joint_kinematics",
+     "shuttle",
+     "player",
+     "court",
+     "racket"
+    ],
+    "modalities_with_columns": [
+     "pose",
+     "joint_kinematics",
+     "shuttle",
+     "player",
+     "court"
+    ],
+    "modalities_that_are_empty": [
+     "racket"
+    ],
+    "active_columns": 104,
+    "uses_rule_validation": false,
+    "degenerate": false,
+    "identical_to": null,
+    "why_degenerate": null,
+    "parameters": 302730,
+    "latency_ms_p50": 1.483,
+    "latency_ms_mean": 1.521,
+    "latency_ms_max": 1.809,
+    "vram_mb_peak": 0.0,
+    "vram_note": null,
+    "accuracy": "NOT_MEASURABLE",
+    "macro_f1": "NOT_MEASURABLE",
+    "per_class_precision": "NOT_MEASURABLE",
+    "per_class_recall": "NOT_MEASURABLE",
+    "confusion_matrix": "NOT_MEASURABLE",
+    "abstention_rate": "NOT_MEASURABLE",
+    "ambiguous_rate": "NOT_MEASURABLE",
+    "metrics_blocked_because": "0 approved annotations exist, so there is nothing to score against. A rate computed on random weights would measure the random head, not the arm.",
+    "latency_caveat": "measured with randomly-initialised weights. Latency is a property of the architecture and the active column count, so it is valid. Nothing else here is."
+   },
+   "G_all_plus_rule_validation": {
+    "arm": "G_all_plus_rule_validation",
+    "modalities": [
+     "pose",
+     "joint_kinematics",
+     "shuttle",
+     "player",
+     "court",
+     "racket"
+    ],
+    "modalities_with_columns": [
+     "pose",
+     "joint_kinematics",
+     "shuttle",
+     "player",
+     "court"
+    ],
+    "modalities_that_are_empty": [
+     "racket"
+    ],
+    "active_columns": 104,
+    "uses_rule_validation": true,
+    "degenerate": false,
+    "identical_to": null,
+    "why_degenerate": null,
+    "parameters": 302730,
+    "latency_ms_p50": 1.467,
+    "latency_ms_mean": 1.49,
+    "latency_ms_max": 1.583,
+    "vram_mb_peak": 0.0,
+    "vram_note": null,
+    "accuracy": "NOT_MEASURABLE",
+    "macro_f1": "NOT_MEASURABLE",
+    "per_class_precision": "NOT_MEASURABLE",
+    "per_class_recall": "NOT_MEASURABLE",
+    "confusion_matrix": "NOT_MEASURABLE",
+    "abstention_rate": "NOT_MEASURABLE",
+    "ambiguous_rate": "NOT_MEASURABLE",
+    "metrics_blocked_because": "0 approved annotations exist, so there is nothing to score against. A rate computed on random weights would measure the random head, not the arm.",
+    "latency_caveat": "measured with randomly-initialised weights. Latency is a property of the architecture and the active column count, so it is valid. Nothing else here is."
+   }
+  },
+  "confusion_pairs": {
+   "pairs": [
+    [
+     "smash",
+     "clear"
+    ],
+    [
+     "smash",
+     "drop"
+    ],
+    [
+     "clear",
+     "drop"
+    ],
+    [
+     "drive",
+     "net_shot"
+    ],
+    [
+     "lift",
+     "high_serve"
+    ],
+    [
+     "high_serve",
+     "flick_serve"
+    ],
+    [
+     "high_serve",
+     "low_serve"
+    ],
+    [
+     "flick_serve",
+     "low_serve"
+    ]
+   ],
+   "status": "NOT_MEASURABLE",
+   "why": "per-pair error analysis requires a confusion matrix, which requires labels. The pairs are listed so the analysis is ready to run.",
+   "note_on_lift_vs_high_serve": "this pair is already handled structurally rather than statistically: the rule engine gates rally classes when serve context is established, after lift was measured scoring 1.000 on a high serve. The pair remains listed because the MODEL must also be checked on it once trained."
+  }
+ },
+ "rule_validation": "implemented and tested; 2-direction serve gating inherited from the rule engine",
+ "latency": {
+  "per_event_ms_p50": {
+   "A_pose_only": 1.596,
+   "B_pose_racket": 2.252,
+   "C_pose_shuttle": 2.405,
+   "D_pose_racket_shuttle": 1.22,
+   "E_pose_racket_shuttle_court": 1.218,
+   "F_all_modalities": 1.483,
+   "G_all_plus_rule_validation": 1.467
+  },
+  "caveat": "random-weight stand-in. Latency is a property of architecture and active columns, so valid; nothing else in that run is."
+ },
+ "vram": {
+  "measured": false,
+  "reason": "CUDA unavailable in the ablation process",
+  "perception_peak_mb_measured_previously": 2116.4,
+  "budget_mb": 12000
+ },
+ "failure_cases": "abstention paths tested: untrained model, incomplete window, wrong shape, low confidence, low feature quality, unavailable upstream features, serve-context contradiction, model/rule disagreement",
+ "abstention_rate": "NOT_MEASURABLE",
+ "laya_status": "ABSENT_AND_NOT_REQUIRED",
+ "laya_note": "Laya is not present in the repository and no module in src/stroke_temporal imports it. Stroke inference completes without it. A test walks the AST to prove it.",
+ "tests": {
+  "tests/test_temporal_stroke_classifier.py": "35 passed, 0 failed"
+ },
+ "production_readiness_gates": {
+  "rights_cleared_training_data_exists": false,
+  "approved_manual_annotations_exist": false,
+  "all_nine_classes_represented": false,
+  "match_disjoint_split_exists": false,
+  "no_temporal_leakage": "NOT_MEASURED_NO_SAMPLES",
+  "temporal_classifier_trained": false,
+  "validation_completed": false,
+  "unseen_video_test_completed": false,
+  "rule_validation_completed": true,
+  "latency_measured": true,
+  "gpu_memory_measured": false,
+  "failure_abstention_behaviour_verified": true,
+  "schema_validated": true,
+  "regression_suite_passes": true,
+  "laya_remains_optional": true,
+  "documentation_complete": true
+ },
+ "gates_passing": 7,
+ "gates_total": 16
+}

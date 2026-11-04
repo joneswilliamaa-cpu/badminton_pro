@@ -1,0 +1,17 @@
+category,raw_source_count,explicit,explicit_proposed,mapping_pending,on_broadcast_twin_videos,independent_videos,feature_ready
+Smash,2432,0,0,2432,300,61,0
+Drop,1370,0,935,435,210,61,0
+Clear,1368,0,1368,0,196,61,0
+Drive,1814,0,1814,0,172,61,0
+Lift,705,0,705,0,86,59,0
+Net Shot,2950,0,2950,0,294,61,0
+High Serve,228,228,0,0,25,24,0
+Flick Serve,0,0,0,0,0,0,0
+Low Serve,0,0,0,0,0,0,0
+UNMAPPED,38,,,,,,
+UNSUPPORTED,4573,,,,,,
+GENERIC_SERVE,12,,,,,,
+AMBIGUOUS_MAPPING,3548,,,,,,
+"SHORT_SERVE (SOURCE_DEFINED_MAPPING_PENDING, Low Serve unverified)",1719,,,,,,
+DUPLICATES (within FineBadminton: same video+hitter+start),0,,,,,,
+DUPLICATES (events on broadcast-twin videos = ShuttleSet events),2497,,,,,,

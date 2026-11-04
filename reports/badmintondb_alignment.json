@@ -1,0 +1,230 @@
+{
+ "pre_registered": {
+  "cut_correlation": 0.5,
+  "tolerance_frames": 5,
+  "cut_rate_min": 0.6,
+  "margin": 0.3,
+  "control_shift_s": 5.0
+ },
+ "verdict_counts": {
+  "FRAME_ALIGNMENT_REVIEW": 9
+ },
+ "videos": [
+  {
+   "video_id": "yt_-vBEdAfSX4w",
+   "match_id": "2019-50-5F-MS-Anthony Sinisuka GINTING (INA)-Kento MOMOTA (JPN)-HSBC BWF World Tour Finals",
+   "dataset": "BadmintonDB",
+   "video_sha256": "92ab3cad9457b28ff6697cb1240042d7fd1e7d15ebb4501ab035971e0fbc800c",
+   "measured_fps": 25.0,
+   "frame_count": 168777,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_file": "badminton_dataset/raw/badmintondb/json/2019-50-5F-MS-Anthony Sinisuka GINTING (INA)-Kento MOMOTA (JPN)-HSBC BWF World Tour Finals-1080p.json",
+   "strokes": 1269,
+   "stroke_times_in_range": true,
+   "camera_switches_tested": 138,
+   "cut_rate_at_annotated_switch": 0.261,
+   "cut_rate_shifted_control": 0.036,
+   "test": "camera-switch cut coincidence (no pixel coordinates in this dataset)",
+   "verdict": "FRAME_ALIGNMENT_REVIEW",
+   "reasons": [
+    "cut rate at annotated switches 0.26 < 0.60",
+    "annotated switches do not beat the +-5 s control by 0.30"
+   ]
+  },
+  {
+   "video_id": "yt_1kZwH8SU4BQ",
+   "match_id": "2019-20-6SF-MS-Anthony Sinisuka GINTING (INA)-Kento MOMOTA (JPN)-Sudirman Cup",
+   "dataset": "BadmintonDB",
+   "video_sha256": "6b190594a84c73257f33bad9aca2092f703e2f3f3485d011d87624766d672fe7",
+   "measured_fps": 25.0,
+   "frame_count": 121088,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_file": "badminton_dataset/raw/badmintondb/json/2019-20-6SF-MS-Anthony Sinisuka GINTING (INA)-Kento MOMOTA (JPN)-Sudirman Cup-1080p.json",
+   "strokes": 992,
+   "stroke_times_in_range": true,
+   "camera_switches_tested": 30,
+   "cut_rate_at_annotated_switch": 0.333,
+   "cut_rate_shifted_control": 0.067,
+   "test": "camera-switch cut coincidence (no pixel coordinates in this dataset)",
+   "verdict": "FRAME_ALIGNMENT_REVIEW",
+   "reasons": [
+    "cut rate at annotated switches 0.33 < 0.60",
+    "annotated switches do not beat the +-5 s control by 0.30"
+   ]
+  },
+  {
+   "video_id": "yt_3mMzr0Rc94c",
+   "match_id": "2018-38-5F-MS-Anthony Sinisuka GINTING (INA)-Kento MOMOTA (JPN)-Victor China Open",
+   "dataset": "BadmintonDB",
+   "video_sha256": "78de04625ec10ec6d7adaf27bea878ba8bc047b70145915178481a6ad056fc58",
+   "measured_fps": 25.0,
+   "frame_count": 124182,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_file": "badminton_dataset/raw/badmintondb/json/2018-38-5F-MS-Anthony Sinisuka GINTING (INA)-Kento MOMOTA (JPN)-Victor China Open-1080p.json",
+   "strokes": 1050,
+   "stroke_times_in_range": true,
+   "camera_switches_tested": 18,
+   "cut_rate_at_annotated_switch": 0.389,
+   "cut_rate_shifted_control": 0.056,
+   "test": "camera-switch cut coincidence (no pixel coordinates in this dataset)",
+   "verdict": "FRAME_ALIGNMENT_REVIEW",
+   "reasons": [
+    "cut rate at annotated switches 0.39 < 0.60"
+   ]
+  },
+  {
+   "video_id": "yt_KDRdcHx3dmI",
+   "match_id": "2019-04-3QF-MS-Anthony Sinisuka GINTING (INA)-Kento MOMOTA (JPN)-Daihatsu Indonesia Masters",
+   "dataset": "BadmintonDB",
+   "video_sha256": "45c8aec3050bd86b23e95d1c2f5ee7eb64b883c363de8801d755360509314a50",
+   "measured_fps": 25.0,
+   "frame_count": 79597,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_file": "badminton_dataset/raw/badmintondb/json/2019-04-3QF-MS-Anthony Sinisuka GINTING (INA)-Kento MOMOTA (JPN)-Daihatsu Indonesia Masters-1080p.json",
+   "strokes": 733,
+   "stroke_times_in_range": true,
+   "camera_switches_tested": 110,
+   "cut_rate_at_annotated_switch": 0.309,
+   "cut_rate_shifted_control": 0.041,
+   "test": "camera-switch cut coincidence (no pixel coordinates in this dataset)",
+   "verdict": "FRAME_ALIGNMENT_REVIEW",
+   "reasons": [
+    "cut rate at annotated switches 0.31 < 0.60",
+    "annotated switches do not beat the +-5 s control by 0.30"
+   ]
+  },
+  {
+   "video_id": "yt_KkwNopIQkP4",
+   "match_id": "2019-15-5F-MS-Anthony Sinisuka GINTING (INA)-Kento MOMOTA (JPN)-Singapore Open 2019",
+   "dataset": "BadmintonDB",
+   "video_sha256": "458fbd6410c899ae032ae2e622e56a15d6837f782b7d0380cd6dae72b6843918",
+   "measured_fps": 25.0,
+   "frame_count": 139710,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_file": "badminton_dataset/raw/badmintondb/json/2019-15-5F-MS-Anthony Sinisuka GINTING (INA)-Kento MOMOTA (JPN)-Singapore Open 2019-1080p.json",
+   "strokes": 1182,
+   "stroke_times_in_range": true,
+   "camera_switches_tested": 134,
+   "cut_rate_at_annotated_switch": 0.03,
+   "cut_rate_shifted_control": 0.026,
+   "test": "camera-switch cut coincidence (no pixel coordinates in this dataset)",
+   "verdict": "FRAME_ALIGNMENT_REVIEW",
+   "reasons": [
+    "cut rate at annotated switches 0.03 < 0.60",
+    "annotated switches do not beat the +-5 s control by 0.30"
+   ]
+  },
+  {
+   "video_id": "yt_MkBe-khRTNs",
+   "match_id": "2019-43-3QF-MS-Anthony Sinisuka GINTING (INA)-Kento Momota (JPN)-YONEX French Open",
+   "dataset": "BadmintonDB",
+   "video_sha256": "2c64ac73bb4931b109990a330a44485056bbea4a6b986012041290b203424765",
+   "measured_fps": 50.0,
+   "frame_count": 139325,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_file": "badminton_dataset/raw/badmintondb/json/2019-43-3QF-MS-Anthony Sinisuka GINTING (INA)-Kento Momota (JPN)-YONEX French Open-1080p-50fps.json",
+   "strokes": 753,
+   "stroke_times_in_range": true,
+   "camera_switches_tested": 0,
+   "cut_rate_at_annotated_switch": null,
+   "cut_rate_shifted_control": null,
+   "test": "camera-switch cut coincidence (no pixel coordinates in this dataset)",
+   "verdict": "FRAME_ALIGNMENT_REVIEW",
+   "reasons": [
+    "only 0 annotated camera switches - too few to test",
+    "cut rate at annotated switches 0.00 < 0.60",
+    "annotated switches do not beat the +-5 s control by 0.30"
+   ]
+  },
+  {
+   "video_id": "yt_YKjJVB3d860",
+   "match_id": "2018-27-2R16-MS-Anthony Sinisuka GINTING (INA)-Kento MOMOTA (JPN)-BLIBLI Indonesia Open",
+   "dataset": "BadmintonDB",
+   "video_sha256": "7390568c85d4447db89491f1865f0a5fb9fee815f4fc9bbd3ccfb0583657c7c8",
+   "measured_fps": 25.0,
+   "frame_count": 87494,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_file": "badminton_dataset/raw/badmintondb/json/2018-27-2R16-MS-Anthony Sinisuka GINTING (INA)-Kento MOMOTA (JPN)-BLIBLI Indonesia Open-1080p.json",
+   "strokes": 952,
+   "stroke_times_in_range": true,
+   "camera_switches_tested": 116,
+   "cut_rate_at_annotated_switch": 0.147,
+   "cut_rate_shifted_control": 0.043,
+   "test": "camera-switch cut coincidence (no pixel coordinates in this dataset)",
+   "verdict": "FRAME_ALIGNMENT_REVIEW",
+   "reasons": [
+    "cut rate at annotated switches 0.15 < 0.60",
+    "annotated switches do not beat the +-5 s control by 0.30"
+   ]
+  },
+  {
+   "video_id": "yt_YfyTSydRknQ",
+   "match_id": "2019-30-3QF-MS-Anthony Sinisuka GINTING (INA)-Kento MOMOTA (JPN)-Daihatsu Yonex Japan Open",
+   "dataset": "BadmintonDB",
+   "video_sha256": "4b656d5e4e1d16a6294b23efc3b985a5cdfde381d5e3b59f063884a2f8fac809",
+   "measured_fps": 25.0,
+   "frame_count": 148887,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_file": "badminton_dataset/raw/badmintondb/json/2019-30-3QF-MS-Anthony Sinisuka GINTING (INA)-Kento MOMOTA (JPN)-Daihatsu Yonex Japan Open-1080p.json",
+   "strokes": 1348,
+   "stroke_times_in_range": true,
+   "camera_switches_tested": 6,
+   "cut_rate_at_annotated_switch": 0.333,
+   "cut_rate_shifted_control": 0.083,
+   "test": "camera-switch cut coincidence (no pixel coordinates in this dataset)",
+   "verdict": "FRAME_ALIGNMENT_REVIEW",
+   "reasons": [
+    "cut rate at annotated switches 0.33 < 0.60",
+    "annotated switches do not beat the +-5 s control by 0.30"
+   ]
+  },
+  {
+   "video_id": "yt_zPAuJIkpR3k",
+   "match_id": "2019-38-5F-MS-Anthony Sinisuka GINTING (INA)-Kento MOMOTA (JPN)-Victor China Open",
+   "dataset": "BadmintonDB",
+   "video_sha256": "92090605dab221e3f14af16c1976fa43b9725a9bb9157dfb4d8dc1d388f5bd17",
+   "measured_fps": 25.0,
+   "frame_count": 164314,
+   "resolution": [
+    1280,
+    720
+   ],
+   "annotation_file": "badminton_dataset/raw/badmintondb/json/2019-38-5F-MS-Anthony Sinisuka GINTING (INA)-Kento MOMOTA (JPN)-Victor China Open-1080p.json",
+   "strokes": 1392,
+   "stroke_times_in_range": true,
+   "camera_switches_tested": 130,
+   "cut_rate_at_annotated_switch": 0.308,
+   "cut_rate_shifted_control": 0.031,
+   "test": "camera-switch cut coincidence (no pixel coordinates in this dataset)",
+   "verdict": "FRAME_ALIGNMENT_REVIEW",
+   "reasons": [
+    "cut rate at annotated switches 0.31 < 0.60",
+    "annotated switches do not beat the +-5 s control by 0.30"
+   ]
+  }
+ ]
+}

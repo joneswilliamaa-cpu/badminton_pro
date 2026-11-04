@@ -146,7 +146,8 @@ def track_order(track_id: Optional[str]):
     if match:
         return (0, int(bare), "")
     # Persistent player ids ("P1", "P12") order numerically too: P12 is not before P5.
-    player = re.fullmatch(r"P(\d+)", bare)
+    # Doubles slots ("D1".."D4") likewise.
+    player = re.fullmatch(r"[PD](\d+)", bare)
     return (0, int(player.group(1)), "") if player else (1, 0, bare)
 
 
@@ -254,6 +255,15 @@ def _verified_identity(records: Optional[Sequence[dict]], analysis, track_id):
     return None
 
 
+def _slot_label(analysis: Optional[Dict[str, Any]], track_id: str) -> Optional[str]:
+    """A doubles slot's own default ("Near 1" .. "Far 2"): a court position, not a person."""
+    ds = (analysis or {}).get("doubles_slots") or {}
+    for slot, key in (ds.get("player_keys") or {}).items():
+        if key == str(track_id):
+            return (ds.get("labels") or {}).get(slot)
+    return None
+
+
 def _fallback(track_id: str, ordinals: Dict[str, int]) -> str:
     position = ordinals.get(str(track_id))
     return f"{FALLBACK_PREFIX} {position}" if position else FALLBACK_PREFIX
@@ -301,7 +311,10 @@ def resolve(analysis: Optional[Dict[str, Any]], track_id: str,
         if label:
             source, verified = VERIFIED_IDENTITY, True
         else:
-            label, source, verified = _fallback(track, ordinals), DEFAULT, False
+            label = _slot_label(analysis, track)
+            if not label:
+                label = _fallback(track, ordinals)
+            source, verified = DEFAULT, False
 
     return {
         "service_version": SERVICE_VERSION,

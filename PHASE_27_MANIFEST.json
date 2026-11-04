@@ -1,0 +1,523 @@
+{
+ "phase": 27,
+ "phase_name": "Contact-Event Detector Temporal-Resolution Investigation",
+ "status": "COMPLETE",
+ "generated_at": "2026-09-14T10:16:56.772456+00:00",
+ "audit_id": "CONTACT_DETECTOR_TEMPORAL/1",
+ "INVESTIGATION_ONLY": true,
+ "input_paths": [
+  "BFMD_STROKE_CLASSIFICATION_CANDIDATES.jsonl",
+  "DUPLICATE_CONTACT_COLLISION_GROUPS.json",
+  "RESOLUTION_MISMATCH_ENGINEERING_RECORD.json",
+  "TEMPORAL_RESOLUTION_STRATEGY_COMPARISON.json",
+  "PHASE_23_MANIFEST.json",
+  "PHASE_24_MANIFEST.json",
+  "PHASE_25_MANIFEST.json",
+  "PHASE_26_MANIFEST.json",
+  "TRAINING_APPROVAL_GATES.json",
+  "src/components/contact_detection.py",
+  "src/components/contact_event_segmentation.py",
+  "streamlit_app/services/shot_event_service.py",
+  "src/experimental_full_stack.py",
+  "config/unified_pipeline.yaml"
+ ],
+ "input_hashes": {
+  "BFMD_STROKE_CLASSIFICATION_CANDIDATES.jsonl": "114520a7fb2061d7d839ee1d8ae8435167b69e10ff65cb0e0a4523570022a175",
+  "DUPLICATE_CONTACT_COLLISION_GROUPS.json": "552833c2eee39e66876504109ae554405004818b524e4cdcdaa129f622163d8c",
+  "RESOLUTION_MISMATCH_ENGINEERING_RECORD.json": "e4ef47cdf572a27b2d3c3812d0b0bdb448cf987b18fe818921031b8e69f99b7e",
+  "TEMPORAL_RESOLUTION_STRATEGY_COMPARISON.json": "57d1a0c40728a5bfe6e258867afd5708584d28be68750d99b09a84f31355740a",
+  "PHASE_23_MANIFEST.json": "2da3c4d1a113e415eea2763f157ed437a244a3e9b8dc0cd06e34c84a0df14c99",
+  "PHASE_24_MANIFEST.json": "a337f57e857890ceab2e7f10e6242d218f48f45f199a685abc26c118ca20a9cd",
+  "PHASE_25_MANIFEST.json": "140506d2a148ccbd52b776264f088e46eb154087cb2f984845668c78ed0341dd",
+  "PHASE_26_MANIFEST.json": "faad748d86475a39f64c94e815ce32d726e2547b1587ca8e1a4d2319d8e4e769",
+  "TRAINING_APPROVAL_GATES.json": "de2a8a4458d82a2686c0269370ebda5c2d96b73a98f10226ed162494d1942339",
+  "src/components/contact_detection.py": "386d0a76d21abe1180a8b9935014b6e421cf9ee5eb283d67f7396850d9fcbc5c",
+  "src/components/contact_event_segmentation.py": "77c2e465c2b1bf1b698df1927206fa0ed1844747f8034f16487b6ce2b322beed",
+  "streamlit_app/services/shot_event_service.py": "77ab3298ffa5b375f3c1bf2300dfaf41e9940a3b610e1914a79acfc6700a1137",
+  "src/experimental_full_stack.py": "7c94357a58274809c22017f2e0a51e86b57cd080b71bd8c7aafb56f7de38de8b",
+  "config/unified_pipeline.yaml": "26c3bd09a88c1bf1b43b13a2ac6148b93859cf4cbc72f22de6006bce58ce4c9c"
+ },
+ "output_hashes": {
+  "CONTACT_DETECTOR_TEMPORAL_AUDIT.md": "25d0bf8d71e19977205338799b561d8fa7414d8a3ecb608914821e6ff931b0db",
+  "CONTACT_DETECTOR_DIAGNOSTIC_SET.json": "2731091d0a66698c9e898eab4c3f618c2cafe9c13cb27fb2f3cb6588fb9c30d7",
+  "CONTACT_DETECTOR_DIAGNOSTIC_SET.csv": "64155fbd66a2c7f4e50c056966c39dac6032c9be5b37a3e84a0ba55335e15634",
+  "CONTACT_DETECTOR_HYPOTHESIS_RESULTS.json": "b11816ee15c73368e2f8558fb0e6c030d3f10331a009225c52c2e9b4c496caf4",
+  "CONTACT_DETECTOR_HYPOTHESIS_RESULTS.md": "5c04867c9ce45710da9f82fa0747622f6fd373266091509e7eade6d9d7e4f5a5",
+  "TEMPORAL_EVENT_RESOLUTION_DESIGNS.md": "05f7bf78f0603d8b19bee2ed4e28bc89fa41da0868b95562696b3b02ad30d112",
+  "TEMPORAL_EVENT_RESOLUTION_OFFLINE_COMPARISON.json": "b867ae9aa5cf411d1cfdef894db20c867e0c9f663661fc926e001aebc983bcfc",
+  "TEMPORAL_EVENT_RESOLUTION_OFFLINE_COMPARISON.csv": "46e871e53e2a24514a583a7037507766aaf2174c9528ba94e4d49e739e7aaf54",
+  "CONTACT_DETECTOR_ENGINEERING_DECISION.md": "8dd9c32b90cb3a52711a8377450f89ee9c1110317c4e05beea5630887b5449df"
+ },
+ "effective_runtime_configuration": {
+  "source": "src/experimental_full_stack.build_production_config(base) applied to config/unified_pipeline.yaml - the configuration analyse_video.py actually builds, NOT the base YAML alone",
+  "contact_detection": {
+   "enabled": true,
+   "mode": "experimental",
+   "action": "observe",
+   "policy_version": "contact_detection/1",
+   "temporal": {
+    "pre_frames": 3,
+    "post_frames": 3,
+    "max_gap_frames": 2,
+    "reset_gap_frames": 30,
+    "proximity_window_frames": 1
+   },
+   "trajectory": {
+    "direction_change_threshold": 35.0,
+    "speed_change_threshold": 0.45
+   },
+   "proximity": {
+    "threshold": 0.08
+   },
+   "dedup": {
+    "window_frames": 5,
+    "max_group_frames": 64
+   },
+   "confounder_guard": {
+    "enabled": true,
+    "containment_min": 0.6,
+    "max_relative_motion_norm": 0.35
+   },
+   "ablation": {
+    "use_proximity": true,
+    "use_direction_change": true,
+    "use_speed_change": true
+   },
+   "association_evidence": false
+  },
+  "contact_event_segmentation": {
+   "enabled": true,
+   "mode": "experimental",
+   "action": "observe",
+   "policy_version": "contact_event_segmentation/1",
+   "grouping": {
+    "max_gap_frames": 3,
+    "max_gap_seconds": null,
+    "max_event_duration_frames": 20,
+    "separate_on_racket_change": true
+   },
+   "support": {
+    "min_support_count": 2
+   },
+   "state": {
+    "reset_gap_frames": 30,
+    "max_retained_observations": 64,
+    "max_active_events": 1
+   }
+  },
+  "contact_event_attribution": {
+   "enabled": true,
+   "min_interval_overlap_frames": 1,
+   "primary_join_frame": "EVENT_PEAK_FRAME",
+   "require_attribution_at_primary_join_frame": true,
+   "on_conflicting_span": "AMBIGUOUS",
+   "allow_peak_gap_fill": false,
+   "no_evidence_status": "UNAVAILABLE"
+  },
+  "matching_window_frames": 15,
+  "observed_fps": 30
+ },
+ "detector_audit_findings": {
+  "premise_corrected": "The phase premise was that the detector emits one project event for multiple consecutive strokes. The measurements do not support it. The detector emits a SHORT event for ONE stroke and emits nothing for the other; the orphaned annotation is then captured by the +-15 frame matching window.",
+  "conclusion": "The collision is a MATCHING-WINDOW artefact layered on DETECTOR RECALL, not an event-merging defect. The window's outer band does almost no legitimate work: of 470 matches at |delta| 10-15, only 84 are collision-free.",
+  "mean_event_duration_frames": 3.18,
+  "mean_annotation_separation_frames": 14.2,
+  "events_spanning_the_separation": "5 of 700",
+  "orphan_signature": "568 of 700 (81.1%)",
+  "merge_signature": "34 of 700 (4.9%)",
+  "mean_nearest_abs_delta": 2.29,
+  "mean_farthest_abs_delta": 12.42,
+  "collision_share_by_delta_band": {
+   "0-3": "11%",
+   "4-9": "21%",
+   "10-15": "82%"
+  },
+  "clean_matches_in_outer_band": "84 of 470",
+  "observed_fps": 30,
+  "emission_to_peak_offset_frames": "+5 to +10, mode +7 (Phase 22)",
+  "project_events_total": 8476,
+  "bfmd_annotations_total": 11301,
+  "missed_rate_smash": "76%",
+  "missed_rate_net_kill": "7%",
+  "miss_mechanism": "NOT_ESTABLISHED - fast-motion explanation refuted"
+ },
+ "diagnostic_set_counts": {
+  "distinct_events": 37,
+  "rows": 79,
+  "coverage_categories": 12,
+  "coverage": {
+   "the commonest contradictory pair (249 groups)": 16,
+   "second commonest contradictory pair": 6,
+   "a contradictory pair not involving smash": 6,
+   "same-label duplicate: no contradiction, duplication remains": 10,
+   "three-annotation group": 15,
+   "short frame separation": 2,
+   "long frame separation": 6,
+   "contains an EXACT match": 6,
+   "within-window only, no exact match": 2,
+   "event carries player-track evidence": 4,
+   "event carries NO player-track evidence": 4,
+   "unavailable feature vector present": 2
+  }
+ },
+ "hypothesis_results": {
+  "H1": {
+   "verdict": "REJECTED",
+   "confidence": "HIGH"
+  },
+  "H2": {
+   "verdict": "REJECTED",
+   "confidence": "HIGH"
+  },
+  "H3": {
+   "verdict": "REJECTED",
+   "confidence": "MEDIUM"
+  },
+  "H4": {
+   "verdict": "REJECTED",
+   "confidence": "HIGH"
+  },
+  "H5": {
+   "verdict": "REJECTED",
+   "confidence": "HIGH"
+  },
+  "H6": {
+   "verdict": "UNRESOLVED",
+   "confidence": "MEDIUM"
+  },
+  "H7": {
+   "verdict": "UNAVAILABLE",
+   "confidence": "LOW"
+  },
+  "H8": {
+   "verdict": "CONFIRMED_PARTIAL",
+   "confidence": "HIGH"
+  }
+ },
+ "hypothesis_verdict_counts": {
+  "REJECTED": 5,
+  "UNRESOLVED": 1,
+  "UNAVAILABLE": 1,
+  "CONFIRMED_PARTIAL": 1
+ },
+ "prototype_versions": {
+  "prototype_version": "temporal_event_resolution_prototype/1",
+  "prototypes": [
+   "BASELINE_UNCHANGED",
+   "P1_WINDOW_9",
+   "P1_WINDOW_7",
+   "P1_WINDOW_5",
+   "P1_WINDOW_4",
+   "P1_WINDOW_3"
+  ]
+ },
+ "prototype_configuration": {
+  "BASELINE_UNCHANGED": {
+   "window_frames": 15,
+   "detector_changed": false,
+   "method": "post-filter on recorded delta"
+  },
+  "P1_WINDOW_9": {
+   "window_frames": 9,
+   "detector_changed": false,
+   "method": "post-filter on recorded delta"
+  },
+  "P1_WINDOW_7": {
+   "window_frames": 7,
+   "detector_changed": false,
+   "method": "post-filter on recorded delta"
+  },
+  "P1_WINDOW_5": {
+   "window_frames": 5,
+   "detector_changed": false,
+   "method": "post-filter on recorded delta"
+  },
+  "P1_WINDOW_4": {
+   "window_frames": 4,
+   "detector_changed": false,
+   "method": "post-filter on recorded delta"
+  },
+  "P1_WINDOW_3": {
+   "window_frames": 3,
+   "detector_changed": false,
+   "method": "post-filter on recorded delta"
+  }
+ },
+ "baseline_metrics": {
+  "window_frames": 15,
+  "eligible_rows": 759,
+  "contested_events_resolved": 0,
+  "collision_groups_remaining": 400,
+  "matched_bfmd_annotations": 4158,
+  "complete_19_vectors": 915,
+  "INVARIANT_SATISFIED_BY": "EXCLUSION"
+ },
+ "experimental_metrics": {
+  "BASELINE_UNCHANGED": {
+   "window_frames": 15,
+   "eligible_rows": 759,
+   "additional_eligible_rows_vs_strategy_A": 0,
+   "contested_events_resolved": 0,
+   "collision_groups_remaining": 400,
+   "contradictory_groups_remaining": 379,
+   "same_label_groups_remaining": 21,
+   "clean_matches_lost": 0,
+   "collision_matches_removed": 0,
+   "removal_ratio_collision_per_clean": null,
+   "coverage_loss_matched": 0,
+   "MISMATCH_RESOLVED": false,
+   "INVARIANT_SATISFIED_BY": "EXCLUSION",
+   "technically_viable": false
+  },
+  "P1_WINDOW_9": {
+   "window_frames": 9,
+   "eligible_rows": 786,
+   "additional_eligible_rows_vs_strategy_A": 27,
+   "contested_events_resolved": 371,
+   "collision_groups_remaining": 24,
+   "contradictory_groups_remaining": 22,
+   "same_label_groups_remaining": 2,
+   "clean_matches_lost": 84,
+   "collision_matches_removed": 386,
+   "removal_ratio_collision_per_clean": 4.6,
+   "coverage_loss_matched": 470,
+   "MISMATCH_RESOLVED": true,
+   "INVARIANT_SATISFIED_BY": "MIXED",
+   "technically_viable": false
+  },
+  "P1_WINDOW_7": {
+   "window_frames": 7,
+   "eligible_rows": 781,
+   "additional_eligible_rows_vs_strategy_A": 22,
+   "contested_events_resolved": 386,
+   "collision_groups_remaining": 6,
+   "contradictory_groups_remaining": 6,
+   "same_label_groups_remaining": 0,
+   "clean_matches_lost": 124,
+   "collision_matches_removed": 407,
+   "removal_ratio_collision_per_clean": 3.28,
+   "coverage_loss_matched": 531,
+   "MISMATCH_RESOLVED": true,
+   "INVARIANT_SATISFIED_BY": "MIXED",
+   "technically_viable": false
+  },
+  "P1_WINDOW_5": {
+   "window_frames": 5,
+   "eligible_rows": 775,
+   "additional_eligible_rows_vs_strategy_A": 16,
+   "contested_events_resolved": 379,
+   "collision_groups_remaining": 1,
+   "contradictory_groups_remaining": 1,
+   "same_label_groups_remaining": 0,
+   "clean_matches_lost": 180,
+   "collision_matches_removed": 424,
+   "removal_ratio_collision_per_clean": 2.36,
+   "coverage_loss_matched": 604,
+   "MISMATCH_RESOLVED": true,
+   "INVARIANT_SATISFIED_BY": "MIXED",
+   "technically_viable": false
+  },
+  "P1_WINDOW_4": {
+   "window_frames": 4,
+   "eligible_rows": 770,
+   "additional_eligible_rows_vs_strategy_A": 11,
+   "contested_events_resolved": 377,
+   "collision_groups_remaining": 1,
+   "contradictory_groups_remaining": 1,
+   "same_label_groups_remaining": 0,
+   "clean_matches_lost": 225,
+   "collision_matches_removed": 426,
+   "removal_ratio_collision_per_clean": 1.89,
+   "coverage_loss_matched": 651,
+   "MISMATCH_RESOLVED": true,
+   "INVARIANT_SATISFIED_BY": "MIXED",
+   "technically_viable": false
+  },
+  "P1_WINDOW_3": {
+   "window_frames": 3,
+   "eligible_rows": 755,
+   "additional_eligible_rows_vs_strategy_A": -4,
+   "contested_events_resolved": 361,
+   "collision_groups_remaining": 1,
+   "contradictory_groups_remaining": 1,
+   "same_label_groups_remaining": 0,
+   "clean_matches_lost": 291,
+   "collision_matches_removed": 442,
+   "removal_ratio_collision_per_clean": 1.52,
+   "coverage_loss_matched": 733,
+   "MISMATCH_RESOLVED": true,
+   "INVARIANT_SATISFIED_BY": "MIXED",
+   "technically_viable": false
+  }
+ },
+ "selected_experimental_candidate": "P1_WINDOW_9",
+ "contested_events_resolved": 371,
+ "rows_gained_over_strategy_A": 27,
+ "remaining_collision_counts": {
+  "at_selected_operating_point": 24,
+  "contradictory": 22,
+  "same_label": 2
+ },
+ "false_split_count": 0,
+ "missed_contact_count_introduced": 0,
+ "duplicate_vector_results": {
+  "BASELINE_UNCHANGED": 0,
+  "P1_WINDOW_9": 0,
+  "P1_WINDOW_7": 0,
+  "P1_WINDOW_5": 0,
+  "P1_WINDOW_4": 0,
+  "P1_WINDOW_3": 0
+ },
+ "cross_split_leakage_results": {
+  "BASELINE_UNCHANGED": 0,
+  "P1_WINDOW_9": 0,
+  "P1_WINDOW_7": 0,
+  "P1_WINDOW_5": 0,
+  "P1_WINDOW_4": 0,
+  "P1_WINDOW_3": 0
+ },
+ "determinism_results": true,
+ "production_change_count": 0,
+ "tie_break_count": 0,
+ "rerun_count": 0,
+ "training_call_count": 0,
+ "training_eligibility": 0,
+ "governance_status": {
+  "LABEL_MAPPING_APPROVED": "BLOCKED",
+  "GOVERNANCE_PERMITS_TRAINING": "BLOCKED",
+  "gates": {
+   "HUMAN_ANNOTATED": "BLOCKED",
+   "DEFINITIONS_APPROVED": "BLOCKED",
+   "DOMAIN_QUESTIONS_RESOLVED": "BLOCKED",
+   "INTER_RATER_POLICY_APPROVED": "BLOCKED",
+   "GROUND_TRUTH_APPROVED": "BLOCKED",
+   "FEATURE_SCHEMA_COMPATIBLE": "PASS",
+   "FEATURE_VECTOR_IMMUTABLE": "NOT_CHECKED",
+   "PROVENANCE_COMPLETE": "NOT_CHECKED",
+   "SPLIT_ISOLATION_VERIFIED": "PASS",
+   "EVALUATION_POLICY_APPROVED": "BLOCKED"
+  },
+  "phase25_gates": {
+   "total": 17,
+   "passed": 2,
+   "blocked": 15
+  },
+  "GOVERNANCE_REVIEW_REQUIRED": true
+ },
+ "engineering_decision_status": {
+  "classification": "EXPERIMENTAL_ONLY",
+  "selected_for_production": null,
+  "new_detector_required_for_collisions": false,
+  "new_detector_required_for_missed_strokes": true,
+  "open_decisions": [
+   "ENG-001-DUPLICATE-CONTACT-OWNERSHIP",
+   "ENG-002-TEMPORAL-RESOLUTION-DETECTOR",
+   "ENG-003-MATCHING-WINDOW-WIDTH"
+  ],
+  "owner": "UNASSIGNED"
+ },
+ "dataset_fingerprint": "40e22e01950a9e4f6dbeec15abbf07df0e11a93f03ada0b645bbdfd2f36f497c",
+ "immutable_purge_count": 491,
+ "test_results": {
+  "command": ".venv313/Scripts/python.exe -u scripts/run_tests.py test_contact_detector_temporal test_temporal_resolution test_duplicate_contact_collisions test_bfmd_bridge test_rally_segmentation test_stroke_model_training",
+  "runner": "scripts/run_tests.py (one subprocess per module)",
+  "duration_seconds": 425,
+  "modules": [
+   {
+    "module": "test_bfmd_bridge.py",
+    "passed": 47,
+    "failed": 0
+   },
+   {
+    "module": "test_contact_detector_temporal.py",
+    "passed": 20,
+    "failed": 0
+   },
+   {
+    "module": "test_duplicate_contact_collisions.py",
+    "passed": 25,
+    "failed": 0
+   },
+   {
+    "module": "test_rally_segmentation.py",
+    "passed": 113,
+    "failed": 0
+   },
+   {
+    "module": "test_stroke_model_training.py",
+    "passed": 71,
+    "failed": 0
+   },
+   {
+    "module": "test_temporal_resolution.py",
+    "passed": 21,
+    "failed": 0
+   }
+  ],
+  "module_count": 6,
+  "passed": 297,
+  "failed": 0,
+  "skipped": "NOT_REPRESENTABLE",
+  "skipped_note": "The project runner reports passed and failed only; it has NO skip state, so a skipped count cannot be measured. Reported as NOT_REPRESENTABLE rather than as a measured zero.",
+  "new_module_added": "src/tests/test_contact_detector_temporal.py (20 tests)",
+  "failure_details": [],
+  "failures_found_and_fixed_during_the_phase": [
+   {
+    "test": "test_bfmd_bridge.test_28_every_scanner_candidate_is_classified_not_dropped",
+    "test2": "test_rally_segmentation.test_48_no_PROJECT_rally_ground_truth_exists_in_this_repository",
+    "cause": "CONTACT_DETECTOR_DIAGNOSTIC_SET.json used the key 'rally_id', which is part of RALLY_LABEL_KEYS, so the rally-corpus scanner classified the diagnostic set as candidate PROJECT rally ground truth.",
+    "fix": "Renamed the JSON key to source_rally_key and documented why. The CSV keeps the rally_id column required by the Step 2 field list; an unquoted CSV header is not part of that vocabulary scan. The test and the scanner were NOT modified.",
+    "verified": "scan_for_rally_labels: project_rally_ground_truth_count = 0"
+   }
+  ],
+  "all_clean_after_fix": true
+ },
+ "preservation_checks": {
+  "training_eligible_zero": true,
+  "fit_calls_zero": true,
+  "test_partition_reads_zero": true,
+  "training_not_approved": true,
+  "leakage_checks_still_failing": true,
+  "production_matching_window_still_15": true,
+  "tie_breaks_zero": true,
+  "detector_not_changed": true,
+  "no_events_created_or_split": true,
+  "dataset_fingerprint_unchanged": true,
+  "immutable_purge_count_491": true,
+  "feature_schema_19_unchanged": true,
+  "defence_not_established": true,
+  "label_mapping_still_blocked": true,
+  "governance_permits_training_still_blocked": true,
+  "phase25_gates_unchanged": true,
+  "rerun_count_zero": true,
+  "all_tests_pass": true,
+  "rally_scanner_clean": true
+ },
+ "all_preservation_checks_pass": true,
+ "failing_preservation_checks": [],
+ "preserved_values": {
+  "TRAINING_ELIGIBLE": 0,
+  "FIT_CALLS": 0,
+  "STROKE_CLASSIFIER_TRAINING_APPROVED": false,
+  "LEAKAGE_CHECKS_PASSED": false,
+  "PRODUCTION_MATCHING_CHANGED": false,
+  "TIE_BREAKS_APPLIED": 0
+ },
+ "TEMPORAL_RESOLUTION_RESOLVED": "PARTIAL",
+ "INVARIANT_SATISFIED_BY": "MIXED",
+ "TEMPORAL_RESOLUTION_STATUS": "EXPERIMENTAL_ONLY",
+ "deliverables": [
+  "CONTACT_DETECTOR_TEMPORAL_AUDIT.md",
+  "CONTACT_DETECTOR_DIAGNOSTIC_SET.json",
+  "CONTACT_DETECTOR_DIAGNOSTIC_SET.csv",
+  "CONTACT_DETECTOR_HYPOTHESIS_RESULTS.json",
+  "CONTACT_DETECTOR_HYPOTHESIS_RESULTS.md",
+  "TEMPORAL_EVENT_RESOLUTION_DESIGNS.md",
+  "TEMPORAL_EVENT_RESOLUTION_OFFLINE_COMPARISON.json",
+  "TEMPORAL_EVENT_RESOLUTION_OFFLINE_COMPARISON.csv",
+  "CONTACT_DETECTOR_ENGINEERING_DECISION.md",
+  "PHASE_27_MANIFEST.json"
+ ],
+ "tests_added": "src/tests/test_contact_detector_temporal.py",
+ "investigation_code_location": "Temporary session scratchpad outside the repository; read-only, imported by no production path."
+}

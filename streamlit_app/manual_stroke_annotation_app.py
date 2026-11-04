@@ -58,6 +58,11 @@ def read_window(video_path, window_start, window_end):
     import cv2
     if not video_path or not os.path.exists(video_path):
         return [], "video file not found at %s" % video_path
+    from streamlit_app.services import video_eligibility_service as VE
+    answer = VE.check_path(video_path, "annotation")
+    if answer["state"] != VE.CLEARED:
+        return [], "the rights records do not clear this video: %s" % ", ".join(
+            answer.get("reasons") or [])
     cap = cv2.VideoCapture(video_path)
     if not cap.isOpened():
         return [], "video could not be opened"

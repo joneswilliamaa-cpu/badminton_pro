@@ -28,6 +28,11 @@ import src.unified_pipeline as UP
 from player_tracking.config import load_config
 from player_tracking.court_mapper import CourtFrame
 from player_tracking.schemas import Detection
+import tempfile                                                            # noqa: E402
+from streamlit_app.services import video_eligibility_service as _VE       # noqa: E402
+# this file generates its clips in the temp folder; no footage is read
+_CLIPS = tempfile.mkdtemp(prefix="isolation_clips_")    # this module's generated clips, and only them
+_VE.register_synthetic_dir(_CLIPS)
 from src.schemas import perception_schema as S
 from _runner import main
 
@@ -39,7 +44,7 @@ CONSTRUCTIONS = []          # every fake component appends its name here on __in
 def synth_video():
     if "path" in _TMP:
         return _TMP["path"]
-    d = tempfile.mkdtemp(prefix="unified_fail_")
+    d = tempfile.mkdtemp(prefix="unified_fail_", dir=_CLIPS)
     p = os.path.join(d, "synth.mp4")
     vw = cv2.VideoWriter(p, cv2.VideoWriter_fourcc(*"mp4v"), FPS, (W, H))
     for i in range(N):

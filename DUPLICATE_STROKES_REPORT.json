@@ -1,0 +1,620 @@
+{
+ "generated_at": "2026-09-15T06:41:19.849193+00:00",
+ "duplicate_strokes_removed": 2122,
+ "duplicate_groups": 2122,
+ "retained_rows_carrying_a_duplicate_group_id": 2122,
+ "shared_match_folders": 8,
+ "canonicalisation": "Numeric fields are canonicalised before hashing. ShuttleSet writes ball_round '1.0' and frame_num '10478.0' where ShuttleSet22 writes '1' and '18300'. Hashing raw strings finds ZERO duplicates - the first attempt did exactly that - and would let one copy land in TRAIN and the other in TEST.",
+ "partition_rule": "Every retained row carries duplicate_group_id. A duplicate group must never be split across partitions; both copies travel together. This is recorded as a rule, and no partition has been assigned.",
+ "content_key_fields": [
+  "match",
+  "set",
+  "rally",
+  "ball_round",
+  "frame_num",
+  "type",
+  "player"
+ ],
+ "samples": [
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r1|b1",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r1|b1.0",
+   "content_key": "84e8a478de3b525f229315c8b7a9f8e8acad7438efaebc0c273886ee4588eac9",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r2|b10",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r2|b10.0",
+   "content_key": "9e8fa3e36cc1c0d21d08ed5da4dda9efae86ead1db847a8f7493ff3994895577",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r2|b13",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r2|b13.0",
+   "content_key": "fa4be2564464bc67a93c2f35c5c4e6ca496a1ecb441b94726ea002e4ae18b895",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r3|b4",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r3|b4.0",
+   "content_key": "9d9dc857a5340925f0f4dd258425286c4f2b408bb958ce17ad20c62b622b4ab3",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r3|b6",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r3|b6.0",
+   "content_key": "061fe3fe63eed5d89783bbe0587b2a19aabf724a28cfc54a43f339f59e24866b",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r3|b18",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r3|b18.0",
+   "content_key": "a4c8ac2b89c6b1f0e1dc096b00a4aa6b565447c638dd4e828b06a47813ee3f93",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r5|b1",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r5|b1.0",
+   "content_key": "ff27ed3e93c5b58048332e20d1c54f5f5a2e28b999f5d96ec9fc5f0443e42d75",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r6|b5",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r6|b5.0",
+   "content_key": "e1106987ab076a4d175c841abb9e988ca8bd471e4429d728739d43326aa773e8",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r6|b7",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r6|b7.0",
+   "content_key": "a58c1ef9d25ba99517b3e4ea92892904a4f1487f7fb2498b4b64554cf0a6468e",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r6|b8",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r6|b8.0",
+   "content_key": "e2f50221463f786e173886e985d925869cebd8942be427b5ddb69f4481d42239",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r6|b9",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r6|b9.0",
+   "content_key": "d8fdc49c3291966f615e90dfcac66b404672292ad573c3b966a9fa26ff3d1674",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r6|b17",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r6|b17.0",
+   "content_key": "4a66187d09a6fbe9e05e2a255a61b622e0e9944f702066c8f67199683ced1539",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r6|b19",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r6|b19.0",
+   "content_key": "da444704f768f99c1cf17a852bbf1c8f527433a54bad848867f80592cd166cb6",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r6|b22",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r6|b22.0",
+   "content_key": "5f0fb1426318bdaa4feb0f15144858799de2672b2fe7a0b52688facb11dcb43e",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r8|b1",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r8|b1.0",
+   "content_key": "dca1595cbaf174bf1353c048c8eda6517dad911b21242fe79972fc9cf3e0e4dd",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r8|b2",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r8|b2.0",
+   "content_key": "ba7ed4fdd22f992beeb19ec0bfdeef177ef3eb7ecdb0becc285a9cdcaf4d7ad2",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r9|b1",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r9|b1.0",
+   "content_key": "f301be10ee2929f14df55ca642d26d12f11241a31b795dc0e690ad0b8dee4f5a",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r9|b8",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r9|b8.0",
+   "content_key": "905a879e08a1cab976dc137effe403d644a273171be3366cd715a1455a884c0e",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r9|b23",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r9|b23.0",
+   "content_key": "cb857aa7facbd7e230f165a5055fb215b1b9f6f4e6ade49fd452890677142a3d",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r11|b1",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r11|b1.0",
+   "content_key": "4ecdadf7104d22fd3d639a3b7da210b0533aafc3f5439771cfbaa89c27f7b596",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r11|b5",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r11|b5.0",
+   "content_key": "bb81f8dddbc59aa1b63b6dc230a8922505718cabc803d4b2abb7c18b782e0a30",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r11|b8",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r11|b8.0",
+   "content_key": "922dae69271a2b143d9ffb456cb3a3f885766e7f92dff605cf2e2b1c26a7b1e3",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r12|b1",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r12|b1.0",
+   "content_key": "577f606d81d2b27de98907adcfc298b6b764232aab06e105fc99af37a9e74d9b",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r12|b5",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r12|b5.0",
+   "content_key": "03a80720e29a1ff1eba028c8b41c3f56f6dfacb07578dcba1c98f99e6317599d",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r12|b11",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r12|b11.0",
+   "content_key": "deb6e9331568b9392236e7348f0b28ac8cde7104672c66906f118b704e3f404c",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r12|b13",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r12|b13.0",
+   "content_key": "ff1856e942ea32557cb091130ffe0310e6c9bc98b662856a3459c8ab97dce35f",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r13|b7",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r13|b7.0",
+   "content_key": "4ed1b6f3060eecbc74c7838854ed93e2b2b1e3ef866c6d9f22867daac73188f8",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r13|b10",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r13|b10.0",
+   "content_key": "0dd261e872a7c826df502c446808fc491db25dc1dc8a51e9061b28bb40181dff",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r13|b14",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r13|b14.0",
+   "content_key": "654c42d86e6193562ee315c6bad776251fe7e68561488cb36d3a1f9660339476",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r13|b20",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r13|b20.0",
+   "content_key": "1ccac62e2a71305df3709b6008beaf236dc617a5287f90a1302462345a30059e",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r15|b1",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r15|b1.0",
+   "content_key": "878d0f8e159f559ca18f69ce2961e604ab275d7449865f7cd533019edbe060f8",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r15|b5",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r15|b5.0",
+   "content_key": "264f6c3e2af6d6cbc750aa435c30b620c53c0db1e20a8b6edbf1b9e854ea51a6",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r16|b6",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r16|b6.0",
+   "content_key": "e8d76ae49524f37ef298265bda887f5cc8fb244f71fa0c9610d27dbee432acfd",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r16|b8",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r16|b8.0",
+   "content_key": "8b5c63d3fbf7d22d9a1bec386ccf619a7788cecf015354d9e22eadf3c3ee1447",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r16|b9",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r16|b9.0",
+   "content_key": "60cb1d765e5f06a8c81db3064f86cee1da330e83b869576c6c2859407ec74888",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r16|b24",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r16|b24.0",
+   "content_key": "446399e8b9d81ad488a58fc362e108856135aef83962e31224efafaf52ddaf78",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r17|b7",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r17|b7.0",
+   "content_key": "188b24b5ac02b5ebfe656b0742b2bda47dda8cfec3a9fc94fbedc1da486f083f",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r17|b11",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r17|b11.0",
+   "content_key": "e01f34bfa8d9d85e9e983ee61e5a6330d4fc0f95dafb5e528f673cd3fd915706",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r17|b13",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r17|b13.0",
+   "content_key": "f6592a26a8e2ad0675f56527e53d0702613833fbb0104293945f6d008cf97cd1",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r17|b14",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r17|b14.0",
+   "content_key": "eb985e73cb1683a74bb36d9d07c403210413766ccd8b981e092aa6dc59540615",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r17|b22",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r17|b22.0",
+   "content_key": "8af86783a3f89683bbebfd0a131cd07c5f755cacdf6aadc405751d677b939c78",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r18|b2",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r18|b2.0",
+   "content_key": "ec92723eae1651f6750ad6d0a3ceb53f6e0973e959dcc877aca5228181afed25",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r20|b5",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r20|b5.0",
+   "content_key": "b6d1c15c8e23f79d2cc72b7b1bb289a9323999f44591fcb83ae8393b7753552a",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r20|b6",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r20|b6.0",
+   "content_key": "f9a6c8f0a1f62b6c166280473c28828b79221d808c72467084e72da46a92b112",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r20|b8",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r20|b8.0",
+   "content_key": "6c4444a52a5acfa99513f58cded2f5355cf9a8abf325dcf3cfd86fd92137ad9e",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r20|b9",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r20|b9.0",
+   "content_key": "4c533c2b085d83099dca918c4810055ac502a51a8d0e325c3b13595af034be17",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r20|b14",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r20|b14.0",
+   "content_key": "a0908e698d89370cd7ff561d077a57672840aada6dd8555c61a1e3097d31a163",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r21|b2",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r21|b2.0",
+   "content_key": "770f674f4e8b9a73f84a1ca178beefd04d1d30a67d09e6cce662e2c8f8a5f6c2",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r21|b4",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r21|b4.0",
+   "content_key": "03629b3a70829d6bcd26b54d13775b84a50636fb30d51f32a7adb00a296110d1",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r21|b7",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r21|b7.0",
+   "content_key": "4f7c241dc4ea5a9109d34aa920728e04de0b432faaecc30aeb46acad627bb461",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r21|b11",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r21|b11.0",
+   "content_key": "14c78e1608b7ad43b9d21f3c3ff1356e1b2db33e6afefa62f57d39b2785db80e",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r21|b12",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r21|b12.0",
+   "content_key": "6b052ebf64600054f39493912f6182ae11bdba360c14ed16fd93e72618c8ff00",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r21|b14",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r21|b14.0",
+   "content_key": "32ce2d3a3d7c709658ec88194ee513e83e8822427445f7a8288943ef8c62b7f6",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r21|b16",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r21|b16.0",
+   "content_key": "9dda2212308dd8af468dcda7076c75881d40b66586ec211f33b4f4ef62ec8856",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r22|b1",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r22|b1.0",
+   "content_key": "e66a7e407e769b53646c75fde88721148bca38613265b8e40c19421cb5608399",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r22|b4",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r22|b4.0",
+   "content_key": "30b5fd188dfbf3921ced2f91be39d74979dfa9423d895bfe0c86753a6a754e22",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r22|b8",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r22|b8.0",
+   "content_key": "76d429a8bbda1903c81c5f483c4c998b403a5ebd9eafd6d553dc6ba300fb46ba",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r23|b1",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r23|b1.0",
+   "content_key": "22b04c260ce2a05d0d2ac3d7dd2d11a2242f6a9a42bb33fb7315568952c0ea59",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r23|b3",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r23|b3.0",
+   "content_key": "070c7335ed7a6bcf754b131721569fe6433cc2c782ac675002785574b70870df",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r23|b6",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r23|b6.0",
+   "content_key": "41fd659cf5dd778d4997b52e49f8c4496836942a0ccfe8f876af6d0761ffb52a",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r24|b5",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r24|b5.0",
+   "content_key": "8fc645c17570e0d66d744f6d8d9698126c015c8161f5eb313baae8eef1f29013",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r25|b4",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r25|b4.0",
+   "content_key": "ec5527f756ce0e1608ba4c9ff1afc1ef5f36a4472cfd08ae406c2815f90cda6a",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r25|b18",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r25|b18.0",
+   "content_key": "65d028e6979da121a7c034622616e7b27beac30ed320dd53e7dd6dce5307aa37",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r26|b5",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r26|b5.0",
+   "content_key": "a5f4aab7b6ba1573632b15b94d719d0ad8e47749f264864683e65308aa5c262c",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r26|b15",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r26|b15.0",
+   "content_key": "4fbec23445f16213c01d1df5efb7808963c6ebc80c9a97e9711148539b928bfe",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r27|b2",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r27|b2.0",
+   "content_key": "ec84841d802774181524dbabdd3e05fc7c4482157eb9fbd3f3402c54b8573834",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r27|b4",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r27|b4.0",
+   "content_key": "d6e59b3e41c745d29184c03abbc505fc397cbb6366998a53b03517e17c7d2373",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r27|b7",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r27|b7.0",
+   "content_key": "8a1e1cf65853fa0de6a3bc182bf3fe20b9a8816673e5564b498c495af950abbb",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r28|b1",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r28|b1.0",
+   "content_key": "50446d2ef430c892aa3ef54350c44b8d8de2a4057fe6e4b2fcb2ab4cb6a308fa",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r28|b7",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r28|b7.0",
+   "content_key": "910ab8c547568e6a025ca97eac00120cfd8c3f2b869ac5fd3da8a9c943cac733",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r28|b8",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r28|b8.0",
+   "content_key": "d6d65729c3a7d58d83b4a9c14a21761573f08d44d1a85b38499629272a28e72f",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r29|b1",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r29|b1.0",
+   "content_key": "1239ed050cdc7f30c1dd101867a8ec6f573871b34e0274011fee7f6e330d20d2",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r29|b7",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r29|b7.0",
+   "content_key": "473df30adcdd28c57e9fc694a7a286388a3fd8b980532dff03f3bf778a770139",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r29|b13",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r29|b13.0",
+   "content_key": "aa3a4e0f11b0bfb6bddfa85604a7e063a9ac6476248f24ffdac79f0357cd3458",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r30|b1",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r30|b1.0",
+   "content_key": "fd06604021102eaf58611e88e821c07a7134cbb045445e940a7d191e2024dbfd",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r30|b4",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r30|b4.0",
+   "content_key": "745aa904bbbb369dd48850ecc698ad9e3c543eea0bfb6dd56ee4ec604391275a",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r30|b14",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r30|b14.0",
+   "content_key": "111f8ad32f9b0f41321000792e6f9411d392f1592d3866f76106bd7ad08af28f",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r30|b17",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r30|b17.0",
+   "content_key": "e2df3ce4df089347e142d984c87c43352cf14ad90c9a55808ecc4f299301af5e",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r31|b1",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r31|b1.0",
+   "content_key": "00794d34500708836cb99ed2dd152fa52710cd2c69ffd36334e7f54fbc024f72",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r31|b3",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r31|b3.0",
+   "content_key": "2daa40551e9990d422d14aa51fe6bf3c5396da656627cd4682f0d122369e692f",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r33|b1",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r33|b1.0",
+   "content_key": "43fdcf48e89c13de3849f683d41277d434ecf8a47ccc48a0abd313572591b8b0",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r33|b9",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r33|b9.0",
+   "content_key": "c9f14d067c65c45d32418d2f0a77b9704729f9059054885d0fa1e68118a22f8f",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r35|b1",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r35|b1.0",
+   "content_key": "367aadddfbd469f8609769d7f43fd85997eb542fdbbb524a2b7fab07768a8a7b",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r35|b5",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r35|b5.0",
+   "content_key": "2e3a301176fd8e423da357c61d4596c83cde2f5b4195786e172590924cb2a6fc",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r35|b9",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r35|b9.0",
+   "content_key": "cc4f0e74f88234c4558890d155bf11a779025460bb847fa82ed9c7e6f3a92bd3",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r35|b15",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r35|b15.0",
+   "content_key": "c4703e7c78b9d8da080e44f62154b1f70d3533edc071d1007e44b7d97257c455",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r35|b22",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r35|b22.0",
+   "content_key": "16b87d5e67d1cf303e05aa2ec614f9af7e3ac5565eb702dc140198b150cd4776",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r36|b1",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r36|b1.0",
+   "content_key": "f74b48bd1e94f4d417402b2209e4e3ccc9ec6ee1e9b3bc3e794edacca918aeb6",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r36|b6",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r36|b6.0",
+   "content_key": "71e0b894593e6a9ce20e5b95837540e863cdbc4ebbb0798bdec084899a1aeb65",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r37|b4",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r37|b4.0",
+   "content_key": "75dbc27ffca46576d2a3874d9bcb368dc3629516225d6bbf542536914ea05ffb",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r38|b1",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r38|b1.0",
+   "content_key": "e959a2e4b069b6689c4a0d8166364efdf4204bf42231136ad61367b6f4fce460",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r38|b4",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set1|r38|b4.0",
+   "content_key": "ca22c43092fed42dc09fc95e5117178e1f1945f35aa02a42257ea91123b614ca",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set2|r1|b1",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set2|r1|b1.0",
+   "content_key": "ac32397f37dd22550ffe723ee24e50446f09b9cab0a357a65e04fb5ccb2f0946",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set2|r1|b7",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set2|r1|b7.0",
+   "content_key": "2b0a1cb2f99942b13d719fc78cd8cc36ed26f55bdb0f5e3325badbd386e964b4",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set2|r1|b10",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set2|r1|b10.0",
+   "content_key": "c0c507d2090926ab9d9510bef45fea36909858588b89ad54798f3fa344a49b83",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set2|r1|b11",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set2|r1|b11.0",
+   "content_key": "d0727ba75ba6404ac1b6a854aeb9132063c7cd36c1cdd7551ec8aa9b86ebdfbb",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set2|r2|b3",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set2|r2|b3.0",
+   "content_key": "f550c84b89516c747ddcbaebdde3056cc3f595432acb1022af03a3b27e8aa553",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set2|r2|b7",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set2|r2|b7.0",
+   "content_key": "2b52d1695015e637697b18abfd5c2f2850d48d66aaee6df00a842dc6f92aae35",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set2|r2|b12",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set2|r2|b12.0",
+   "content_key": "9c0db2cffe12b3f4ca84d1a87eeb88c8bbe889f0b00cb2d7bdc0bcf5320afa32",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  },
+  {
+   "original_sample_id": "ShuttleSet22|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set2|r2|b13",
+   "duplicate_of": "ShuttleSet|Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals|set2|r2|b13.0",
+   "content_key": "7e1e6577a8150a237327a3c8894c0a38de1cfa1212c6281c4a2e51b2667ee120",
+   "reason": "EXACT_DUPLICATE_ACROSS_DATASETS"
+  }
+ ]
+}

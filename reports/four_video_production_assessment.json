@@ -1,0 +1,573 @@
+{
+ "assessment_version": "four_video_production_assessment/1",
+ "generated_at": "2026-09-24",
+ "assessed_by": "coding agent, documentary assessment only",
+ "not_legal_advice": "This records what the available evidence says. It is not a legal opinion.",
+ "final_status": "DATA_BLOCKED",
+ "videos_production_eligible": 0,
+ "samples_added_to_production": 0,
+ "manifest_modified": false,
+ "splits_modified": false,
+ "roboflow_prepared": false,
+ "roboflow_not_prepared_reason": "Section 8 permits Roboflow preparation only for a rights-cleared video. No video cleared, so nothing was prepared and nothing was uploaded.",
+ "training_started": false,
+ "taxonomy_modified": false,
+ "reviewer_registry_modified": false,
+ "bfmd_policy_modified": false,
+ "checkpoints_modified": false,
+ "source_files_modified": false,
+ "footage_rights_declaration_written_by_agent": false,
+ "verdicts": {
+  "video_1_kff_singapore": "LICENSE_BLOCKED",
+  "video_2_yonex_us_open": "LICENSE_BLOCKED",
+  "video_3_ashith_amrutha": "NEEDS_HUMAN_RIGHTS_REVIEW",
+  "video_4_akshan_shetty": "NEEDS_HUMAN_RIGHTS_REVIEW"
+ },
+ "videos": [
+  {
+   "video_key": "video_1_kff_singapore",
+   "absolute_path": "C:\\Users\\Welcome\\Downloads\\KFF Singapore Badminton Open 2026  Rankireddy_Shetty (IND) [4] vs Lee_Yang (TPE)  R16 - BWF TV (1080p, h264) - Trim.mp4",
+   "sha256": "c3b748e38dc38936826b72f159feb1db303f90b6ea4343181014076657923c43",
+   "technical": {
+    "file_size_mb": 328.77,
+    "duration_s": 1313.272,
+    "fps": 30.0014,
+    "frame_count": 39400,
+    "width": 1920,
+    "height": 1080,
+    "codec": "avc1",
+    "h264_profile": "Main",
+    "h264_level": 4.0,
+    "pixel_format": "yuv420p",
+    "bit_depth_luma": 8,
+    "bitrate_mbps": 2.0,
+    "audio_present": true,
+    "container_shape": "PROGRESSIVE_MP4",
+    "frame_rate_mode": "VARIABLE_OR_MULTI_ENTRY",
+    "decode_success": true,
+    "fps_matches_production_requirement": true
+   },
+   "provenance_evidence": [
+    {
+     "kind": "EMBEDDED_CONTAINER_ATTRIBUTION",
+     "weight": "DECISIVE",
+     "finding": "The container carries the string 'BWF TV' and the full broadcast episode title 'KFF Singapore Badminton Open 2026 | Rankireddy/Shetty (IND) [4] vs Lee/Yang (TPE) | R16'.",
+     "why_it_matters": "This is attribution inside the file, not an inference from the filename. The prohibition on inferring from filenames does not apply to a tag the muxer wrote."
+    },
+    {
+     "kind": "PROJECT_OWN_REGISTRY",
+     "weight": "DECISIVE",
+     "finding": "SESSION_REGISTRY.json entry s_kff_singapore records source = 'BWF TV broadcast, Singapore Open 2026 R16', declared_by = OPERATOR. Its recorded digest c3b748e38dc38936826b72f159feb1db and byte count 328772960 match this file exactly.",
+     "why_it_matters": "The user has already characterised this file as BWF TV broadcast footage in this project's own registry. That is the operator's own statement, not the agent's reading."
+    },
+    {
+     "kind": "ABSENCE_OF_CAMERA_EVIDENCE",
+     "weight": "SUPPORTING",
+     "finding": "No device make or model, no maker note, no GPS, no creation timestamp. camera_original_indicators = 0."
+    },
+    {
+     "kind": "LOCAL_PROCESSING_MARKER",
+     "weight": "SUPPORTING",
+     "finding": "Container contains '10.0.26200.0', a Windows 11 build number, plus a '- Trim' suffix in the filename, indicating the file was trimmed locally from a longer source."
+    }
+   ],
+   "who_recorded_it": "BWF TV (Badminton World Federation broadcast operation)",
+   "who_owns_the_recording": "BWF / its broadcast rights holders. Not the user.",
+   "is_broadcast_footage": true,
+   "downloaded_from_third_party": "Yes, on the evidence available: broadcast attribution embedded, no camera evidence, locally trimmed, and the project's own registry calls it a BWF TV broadcast.",
+   "permission_for_ml_training": "NOT ESTABLISHED - no permission evidence of any kind exists",
+   "commercial_ml_training_allowed": false,
+   "derived_31_frame_clips_allowed": false,
+   "roboflow_upload_allowed": false,
+   "model_deployment_allowed": false,
+   "verdict": "LICENSE_BLOCKED",
+   "exact_reason": "Third-party broadcast footage owned by BWF, with no grant of any kind to this project. Identical in kind to the BFMD determination of 2026-09-23, and the same rights holder.",
+   "perception": {
+    "run_exists": true,
+    "run_record": "outputs/analysis/upload_5f3b8c2ce1.json",
+    "frames_processed": 810,
+    "frames_processed_note": "810 of 39,400 frames, roughly 27 seconds. All counts below are for that window only and are NOT whole-video figures.",
+    "wall_seconds": 325.41,
+    "pipeline_fps": 2.489,
+    "peak_vram_mb": 2116.4,
+    "component_failures": {},
+    "court_frames_with_valid_court": 377,
+    "player_frames_with_players": 808,
+    "distinct_local_track_ids": 13,
+    "pose_frames": 808,
+    "people_posed": 2741,
+    "racket_frames": 789,
+    "racket_boxes": 1590,
+    "shuttle_frames": 339,
+    "shuttle_visibility_rate": 0.419,
+    "contact_candidates": {
+     "CANDIDATE": 9,
+     "REJECTED": 3,
+     "AMBIGUOUS": 4,
+     "HIGH_EVIDENCE": 1
+    },
+    "contact_events": {
+     "CONTACT_EVENT_CANDIDATE": 7
+    },
+    "attribution": {
+     "UNAVAILABLE": 803,
+     "AMBIGUOUS": 2,
+     "ATTRIBUTED": 5
+    },
+    "shot_class": {
+     "UNAVAILABLE": 803,
+     "CANDIDATE": 7
+    },
+    "rally": {
+     "RALLY_CANDIDATE": 337,
+     "distinct_rally_candidate_ids": 4
+    },
+    "contact_layer_status": "NOT_VALIDATED",
+    "constructible_31_frame_windows": 0,
+    "constructible_31_frame_windows_reason": "Not computed. Window construction is only performed for rights-cleared footage, and this video is LICENSE_BLOCKED. Cutting 31-frame clips from blocked broadcast material is the act the rights gate exists to prevent."
+   },
+   "camera_angle": "broadcast main camera, elevated behind-baseline",
+   "camera_stability": "broadcast production - includes cuts, replays and camera changes; court validity held on only 377 of 810 frames (46.5%), consistent with production cutting",
+   "video_quality": "highest of the four - 1080p at 2.0 Mbps",
+   "lighting": "professional tournament lighting, consistent",
+   "occlusion": "doubles footage; four players on court increases mutual occlusion"
+  },
+  {
+   "video_key": "video_2_yonex_us_open",
+   "absolute_path": "C:\\Users\\Welcome\\Downloads\\YONEX US Open 2026  Su Li Yang (TPE) [8] vs Kidambi Srikanth (IND) [5]  F - BWF TV (1080p, h264) - Trim.mp4",
+   "sha256": "ca977719a32e772c614db60437a626deb902a1b9a5cda198572b5a1f01128675",
+   "technical": {
+    "file_size_mb": 324.12,
+    "duration_s": 1299.883,
+    "fps": 30.0004,
+    "frame_count": 39000,
+    "width": 1920,
+    "height": 1080,
+    "codec": "avc1",
+    "h264_profile": "Main",
+    "h264_level": 4.0,
+    "pixel_format": "yuv420p",
+    "bit_depth_luma": 8,
+    "bitrate_mbps": 1.99,
+    "audio_present": true,
+    "container_shape": "PROGRESSIVE_MP4",
+    "frame_rate_mode": "VARIABLE_OR_MULTI_ENTRY",
+    "decode_success": true,
+    "fps_matches_production_requirement": true
+   },
+   "provenance_evidence": [
+    {
+     "kind": "EMBEDDED_CONTAINER_ATTRIBUTION",
+     "weight": "DECISIVE",
+     "finding": "The container carries 'BWF TV' and the title 'YONEX US Open 2026 | Su Li Yang (TPE) [8] vs Kidambi Srikanth (IND) [5] | F'."
+    },
+    {
+     "kind": "PROJECT_OWN_REGISTRY",
+     "weight": "DECISIVE",
+     "finding": "SESSION_REGISTRY.json entry s_usopen records source = 'BWF TV broadcast, US Open 2026 final', declared_by = OPERATOR, with digest ca977719a32e772c614db60437a626de and 324123910 bytes - an exact match to this file."
+    },
+    {
+     "kind": "ABSENCE_OF_CAMERA_EVIDENCE",
+     "weight": "SUPPORTING",
+     "finding": "camera_original_indicators = 0; no device, no GPS, no creation date."
+    }
+   ],
+   "who_recorded_it": "BWF TV",
+   "who_owns_the_recording": "BWF / its broadcast rights holders. Not the user.",
+   "is_broadcast_footage": true,
+   "downloaded_from_third_party": "Yes, on the same evidence pattern as video 1.",
+   "permission_for_ml_training": "NOT ESTABLISHED",
+   "commercial_ml_training_allowed": false,
+   "derived_31_frame_clips_allowed": false,
+   "roboflow_upload_allowed": false,
+   "model_deployment_allowed": false,
+   "verdict": "LICENSE_BLOCKED",
+   "exact_reason": "Third-party BWF broadcast footage with no grant. Same rights holder and same position as video 1 and as BFMD.",
+   "perception": {
+    "run_exists": true,
+    "run_record": "outputs/analysis/upload_b44dd2375c.json",
+    "frames_processed": 240,
+    "frames_processed_note": "240 of 39,000 frames, roughly 8 seconds.",
+    "wall_seconds": 101.06,
+    "pipeline_fps": 2.375,
+    "court_frames_with_valid_court": 240,
+    "player_frames_with_players": 238,
+    "distinct_local_track_ids": 2,
+    "pose_frames": 238,
+    "people_posed": 476,
+    "racket_frames": 238,
+    "racket_boxes": 397,
+    "shuttle_frames": 0,
+    "shuttle_visibility_rate": 0.0,
+    "shuttle_finding": "ZERO shuttle detections across 240 frames. The contact detector depends on shuttle evidence, so it produced 0 contact events.",
+    "contact_events": {
+     "distinct_event_ids": 0
+    },
+    "attribution": {
+     "UNAVAILABLE": 240
+    },
+    "shot_class": {
+     "UNAVAILABLE": 240
+    },
+    "rally": {
+     "distinct_rally_candidate_ids": 0
+    },
+    "contact_layer_status": "NOT_VALIDATED",
+    "constructible_31_frame_windows": 0,
+    "constructible_31_frame_windows_reason": "Zero contacts were detected in the sampled window, and the video is LICENSE_BLOCKED in any case."
+   },
+   "camera_angle": "broadcast main camera",
+   "camera_stability": "broadcast production; court validity was 240/240 in the sampled window, which was evidently a continuous rally segment",
+   "video_quality": "1080p at 1.99 Mbps",
+   "lighting": "professional tournament lighting",
+   "occlusion": "singles; lower occlusion than video 1"
+  },
+  {
+   "video_key": "video_3_ashith_amrutha",
+   "absolute_path": "C:\\Users\\Welcome\\Downloads\\s Ashith & Amrutha - ALL INDIA SENIOR RANKING TOURNAMENT.mp4",
+   "sha256": "ace52375cd244908bf58dbaf0d7ab82a3b2b361c9afc6e03588f8234107472ef",
+   "technical": {
+    "file_size_mb": 188.87,
+    "duration_s": 1330.667,
+    "fps": 30.0,
+    "frame_count": 39920,
+    "width": 1280,
+    "height": 720,
+    "codec": "avc1",
+    "h264_profile": "High",
+    "h264_level": 3.1,
+    "pixel_format": "yuv420p",
+    "bit_depth_luma": 8,
+    "bitrate_mbps": 1.14,
+    "audio_present": true,
+    "container_shape": "FRAGMENTED_MP4",
+    "moof_fragment_count": 267,
+    "has_mfra_index": true,
+    "frame_rate_mode": "NOT_DETERMINABLE_FROM_MOOV_FRAGMENTED",
+    "decode_success": true,
+    "fps_matches_production_requirement": true
+   },
+   "provenance_evidence": [
+    {
+     "kind": "NO_RIGHTS_RECORD_ANYWHERE",
+     "weight": "DECISIVE_FOR_REVIEW",
+     "finding": "A repository-wide search for this file's digest (ace52375cd24...) returned only the technical audit this assessment just wrote. There is no licence, no source URL, no rights basis and no declaration for this exact file anywhere in the project.",
+     "important_distinction": "SESSION_REGISTRY.json entry s_allindia references a DIFFERENT file - 's Ashith & Amrutha - ALL INDIA SENIOR RANKING TOURNAMENT - Trim.mp4', digest 09675ecf84361f561c80f615f2b943b4, 59,933,869 bytes. That is a 59.9 MB trim; this is the 188.9 MB full file. Different bytes are a different video for rights purposes, so the registered trim's record does not cover this file."
+    },
+    {
+     "kind": "CONTAINER_SHAPE",
+     "weight": "SUPPORTING",
+     "finding": "Fragmented MP4 with 267 moof fragments and an mfra index, muxed by Lavf59.27.100 (FFmpeg). This is the shape of streaming delivery re-muxed by FFmpeg, not of a camera original."
+    },
+    {
+     "kind": "ABSENCE_OF_CAMERA_EVIDENCE",
+     "weight": "SUPPORTING",
+     "finding": "camera_original_indicators = 0. No device make or model, no maker note, no GPS, no creation timestamp, no title, no artist. Only an 'mdirappl' metadata handler with empty tags."
+    },
+    {
+     "kind": "OPERATOR_DESCRIPTION_OF_THE_RELATED_TRIM",
+     "weight": "CONTEXT_ONLY",
+     "finding": "The registered trim is described as 'All India Senior Ranking, doubles' by OPERATOR. That is a description of content, not a statement of rights, and it attaches to the trim rather than to this file."
+    },
+    {
+     "kind": "NAMING_PATTERN_ACROSS_FILES",
+     "weight": "WEAK_CONTEXT_ONLY",
+     "finding": "This file and video 4 share a 'PLAYER NAME _ TOURNAMENT' pattern with a third file on the Desktop, 'EDWIN JOY _ KERALA STATE SENIOR RANKING BADMINTON 2026.mp4'. All three appear to come from the same kind of source.",
+     "explicitly_not_used_as": "evidence of ownership. A player's name in a filename says nothing about who owns the recording, and the brief prohibits that inference."
+    }
+   ],
+   "who_recorded_it": "UNKNOWN - no evidence in the file or the repository identifies the recordist",
+   "who_owns_the_recording": "UNKNOWN. Tournament footage is normally owned by the event organiser, the federation or a contracted videographer, not by a player appearing in it.",
+   "is_broadcast_footage": "NOT ESTABLISHED - no broadcast attribution is embedded, unlike videos 1 and 2. The streaming container shape is consistent with a stream download but does not identify the source.",
+   "downloaded_from_third_party": "PROBABLE on the container evidence (fragmented streaming MP4, FFmpeg remux, zero camera metadata), but not established.",
+   "permission_for_ml_training": "NOT ESTABLISHED",
+   "commercial_ml_training_allowed": "UNKNOWN",
+   "derived_31_frame_clips_allowed": "UNKNOWN",
+   "roboflow_upload_allowed": "UNKNOWN",
+   "model_deployment_allowed": "UNKNOWN",
+   "verdict": "NEEDS_HUMAN_RIGHTS_REVIEW",
+   "exact_reason": "No rights evidence exists for this file, and the container shows no camera origin. It cannot be cleared without a human declaration, and it cannot be called blocked either, because nothing establishes that it is third-party.",
+   "what_confirmation_is_required": [
+    "Who recorded this video? If the user recorded it, on what device and with whose permission to film at the venue?",
+    "If it was obtained from someone else, from whom and under what terms? A URL, a licence, an email or a written permission.",
+    "Does the user hold the right to use it for COMMERCIAL ML training and for deploying a commercial model?",
+    "May derived 31-frame clips be created and uploaded to a third-party annotation service?",
+    "Have the identifiable players consented in writing to commercial use of their likeness? Copyright permission does not convey this.",
+    "Note that the tournament organiser, not the named player, is the likely rights holder for event footage."
+   ],
+   "perception": {
+    "run_exists": true,
+    "run_record": "reports/four_video_audit/upload_eab7111411.json",
+    "run_launched_for_this_audit": true,
+    "frames_processed": 1800,
+    "sampled_from_s": 600,
+    "sampled_seconds": 60,
+    "frames_processed_note": "1,800 of 39,920 frames (4.5%), sampled from t=600s.",
+    "pipeline_fps": 1.667,
+    "court_frames_with_valid_court": 1800,
+    "court_validity_rate": 1.0,
+    "player_frames_with_players": 1798,
+    "distinct_local_track_ids": 12,
+    "pose_frames": 1798,
+    "people_posed": 4871,
+    "racket_frames": 1330,
+    "racket_boxes": 1891,
+    "racket_visibility_rate": 0.739,
+    "shuttle_frames": 1392,
+    "shuttle_visibility_rate": 0.773,
+    "contact_candidates": {
+     "HIGH_EVIDENCE": 5,
+     "CANDIDATE": 6,
+     "AMBIGUOUS": 1,
+     "REJECTED": 1
+    },
+    "contact_events": {
+     "CONTACT_EVENT_AMBIGUOUS": 5
+    },
+    "shot_class": {
+     "UNAVAILABLE": 1792,
+     "CANDIDATE": 8
+    },
+    "rally": {
+     "RALLY_CANDIDATE": 1391,
+     "distinct_rally_candidate_ids": 6
+    },
+    "contact_layer_status": "NOT_VALIDATED",
+    "constructible_31_frame_windows": 0,
+    "constructible_31_frame_windows_reason": "Not cut. Window construction is performed only for rights-cleared footage, and this video is NEEDS_HUMAN_RIGHTS_REVIEW. Cutting clips would prejudge the review."
+   },
+   "camera_angle": "fixed elevated side/baseline camera, single viewpoint throughout",
+   "camera_stability": "stable - court homography held on 1800 of 1800 frames (100%), with no production cutting",
+   "video_quality": "720p at 1.14 Mbps, the lowest bitrate of the four",
+   "lighting": "indoor hall lighting, consistent across the sampled window",
+   "occlusion": "doubles - 12 distinct local tracks in 60s indicates crowd or adjacent-court people in frame as well as the four players"
+  },
+  {
+   "video_key": "video_4_akshan_shetty",
+   "absolute_path": "C:\\Users\\Welcome\\Desktop\\AKSHAN SHETTY_ YONEX SUNRISE ALL INDIA RANKING RAJAMUNDRY 2025.mp4",
+   "sha256": "f274affa4d4f35b1f88e3d781189aefc0c5dbba6f0500656a21f608de6cd4f2d",
+   "technical": {
+    "file_size_mb": 271.39,
+    "duration_s": 1292.233,
+    "fps": 30.0,
+    "frame_count": 38767,
+    "width": 1280,
+    "height": 720,
+    "codec": "avc1",
+    "h264_profile": "High",
+    "h264_level": 3.1,
+    "pixel_format": "yuv420p",
+    "bit_depth_luma": 8,
+    "bitrate_mbps": 1.68,
+    "audio_present": true,
+    "container_shape": "FRAGMENTED_MP4",
+    "moof_fragment_count": 216,
+    "has_mfra_index": true,
+    "frame_rate_mode": "NOT_DETERMINABLE_FROM_MOOV_FRAGMENTED",
+    "decode_success": true,
+    "fps_matches_production_requirement": true
+   },
+   "provenance_evidence": [
+    {
+     "kind": "NO_RECORD_ANYWHERE_IN_THE_PROJECT",
+     "weight": "DECISIVE_FOR_REVIEW",
+     "finding": "A repository-wide search for the digest (f274affa4d4f...), for 'AKSHAN' and for 'RAJAMUNDRY' returned only the technical audit this assessment just wrote. This video has no entry in SESSION_REGISTRY.json, no entry in ATTRIBUTION_FOOTAGE_REGISTRY.json, and no rights record of any kind. It is new to the project - the file was added to the Desktop on 2026-09-24."
+    },
+    {
+     "kind": "CONTAINER_SHAPE",
+     "weight": "SUPPORTING",
+     "finding": "Fragmented MP4, 216 moof fragments, mfra index, muxed by Lavf59.27.100 - byte-for-byte the same acquisition signature as video 3, at the identical profile, level and resolution (High 3.1, 1280x720)."
+    },
+    {
+     "kind": "ABSENCE_OF_CAMERA_EVIDENCE",
+     "weight": "SUPPORTING",
+     "finding": "camera_original_indicators = 0. No device, no GPS, no creation date, no title. Only an empty 'mdirappl' handler."
+    },
+    {
+     "kind": "TOURNAMENT_CONTENT",
+     "weight": "CONTEXT_ONLY",
+     "finding": "The filename references 'YONEX SUNRISE ALL INDIA RANKING RAJAMUNDRY 2025', a sanctioned ranking event.",
+     "explicitly_not_used_as": "evidence about ownership. The named player is not presumed to own the footage, and the tournament name is not presumed to establish who does."
+    }
+   ],
+   "who_recorded_it": "UNKNOWN",
+   "who_owns_the_recording": "UNKNOWN. As with video 3, event footage is normally the organiser's or a contracted videographer's, not the named player's.",
+   "is_broadcast_footage": "NOT ESTABLISHED",
+   "downloaded_from_third_party": "PROBABLE on container evidence, not established.",
+   "permission_for_ml_training": "NOT ESTABLISHED",
+   "commercial_ml_training_allowed": "UNKNOWN",
+   "derived_31_frame_clips_allowed": "UNKNOWN",
+   "roboflow_upload_allowed": "UNKNOWN",
+   "model_deployment_allowed": "UNKNOWN",
+   "verdict": "NEEDS_HUMAN_RIGHTS_REVIEW",
+   "exact_reason": "Entirely unregistered and unrecorded in this project, with no rights evidence and no camera-origin evidence. Same confirmation is required as for video 3.",
+   "what_confirmation_is_required": "Identical list to video 3.",
+   "perception": {
+    "run_exists": true,
+    "run_record": "reports/four_video_audit/upload_7c6a4df767.json",
+    "run_launched_for_this_audit": true,
+    "frames_processed": 1800,
+    "sampled_from_s": 600,
+    "sampled_seconds": 60,
+    "frames_processed_note": "1,800 of 38,767 frames (4.6%), sampled from t=600s.",
+    "pipeline_fps": 1.651,
+    "court_frames_with_valid_court": 1730,
+    "court_validity_rate": 0.961,
+    "player_frames_with_players": 1798,
+    "distinct_local_track_ids": 13,
+    "pose_frames": 1798,
+    "people_posed": 6905,
+    "racket_frames": 1786,
+    "racket_boxes": 4381,
+    "racket_visibility_rate": 0.992,
+    "shuttle_frames": 1710,
+    "shuttle_visibility_rate": 0.95,
+    "contact_candidates": {
+     "HIGH_EVIDENCE": 11,
+     "CANDIDATE": 1
+    },
+    "contact_events": {
+     "CONTACT_EVENT_CANDIDATE": 11,
+     "CONTACT_EVENT_AMBIGUOUS": 1
+    },
+    "shot_class": {
+     "UNAVAILABLE": 1789,
+     "CANDIDATE": 11
+    },
+    "rally": {
+     "RALLY_CANDIDATE": 1709,
+     "distinct_rally_candidate_ids": 1
+    },
+    "contact_layer_status": "NOT_VALIDATED",
+    "constructible_31_frame_windows": 0,
+    "constructible_31_frame_windows_reason": "Not cut, same reason as video 3."
+   },
+   "camera_angle": "fixed camera, single viewpoint",
+   "camera_stability": "stable - court homography held on 1730 of 1800 frames (96.1%)",
+   "video_quality": "720p at 1.68 Mbps",
+   "lighting": "indoor hall lighting, consistent",
+   "occlusion": "13 distinct local tracks in 60s; players plus background people"
+  }
+ ],
+ "taxonomy": {
+  "frozen": true,
+  "classes": [
+   "smash",
+   "drop",
+   "clear",
+   "drive",
+   "lift",
+   "net_shot",
+   "high_serve",
+   "flick_serve",
+   "low_serve"
+  ],
+  "modified_by_this_assessment": false,
+  "labels_assigned_by_this_assessment": 0,
+  "labels_assigned_note": "No stroke label was assigned to any event in any video. The perception pipeline's shot_analysis stage reports class_UNAVAILABLE or class_CANDIDATE and nothing was promoted from candidate to label."
+ },
+ "stroke_candidate_analysis": {
+  "method": "Contact candidates were counted from existing or newly-run perception records. No candidate was converted into a stroke label, and no class was estimated per candidate, because the project has no validated stroke classifier for the nine-class taxonomy and the contact layer itself is NOT_VALIDATED.",
+  "estimated_class_if_obvious": "NOT_PROVIDED for any candidate",
+  "estimated_class_rationale": "Section 6 invites an estimate where obvious. Providing one would require reading a stroke type off the footage, which is exactly the human judgement the annotation workflow reserves for a reviewer. A per-candidate class guess in this report would be quoted later as though it were evidence.",
+  "annotation_required_for_every_candidate": true
+ },
+ "duplicate_protection": {
+  "identity_definition": "video_sha256 + contact_frame + player_id + match_id",
+  "events_registered": 0,
+  "duplicates_created": 0,
+  "note": "No event was written to any dataset, so no duplicate could be created."
+ },
+ "splits": {
+  "match_independent_split_supported": true,
+  "match_independent_split_evidence": "The four videos are four distinct matches at four distinct events, so a match-disjoint partition exists in principle.",
+  "player_independent_split_supported": false,
+  "player_independent_split_evidence": "Not claimed. With zero approved samples there is no player graph to partition. Additionally videos 3 and 4 both reference All India Ranking events and video 1's players (Rankireddy/Shetty) may recur across Indian and international draws, so player disjointness would have to be measured rather than assumed once samples exist.",
+  "splits_written": false
+ },
+ "nine_class_coverage": {
+  "smash": 0,
+  "drop": 0,
+  "clear": 0,
+  "drive": 0,
+  "lift": 0,
+  "net_shot": 0,
+  "high_serve": 0,
+  "flick_serve": 0,
+  "low_serve": 0,
+  "classes_represented": [],
+  "classes_missing": [
+   "smash",
+   "drop",
+   "clear",
+   "drive",
+   "lift",
+   "net_shot",
+   "high_serve",
+   "flick_serve",
+   "low_serve"
+  ],
+  "verdict": "No class gained a production sample from these four videos."
+ },
+ "qc_tests_after_audit": {
+  "note": "recorded in the markdown report after execution"
+ },
+ "final_answers": {
+  "1_which_videos_can_be_used_for_production": "None. Zero of four.",
+  "2_which_require_a_human_rights_declaration": [
+   "video_3_ashith_amrutha",
+   "video_4_akshan_shetty"
+  ],
+  "3_which_must_never_enter_production": [
+   "video_1_kff_singapore",
+   "video_2_yonex_us_open"
+  ],
+  "4_how_many_usable_temporal_samples_are_available": 0,
+  "5_which_of_the_nine_classes_are_represented": "none",
+  "6_which_classes_remain_missing": "all nine",
+  "7_how_much_additional_annotation_is_required": "None is possible yet. Annotation cannot start on blocked footage, and it cannot start on review-required footage either. If videos 3 and 4 were both cleared, their 43.7 minutes of play would first need a full perception pass (roughly 9 hours at the measured 2.4 fps) before any candidate existed to annotate."
+ },
+ "perception_quality_ranking": {
+  "note": "Measured shuttle visibility, which is the binding input for the contact detector.",
+  "ranking": [
+   {
+    "video": "video_4_akshan_shetty",
+    "shuttle_visibility": 0.95,
+    "contacts_in_60s": 11,
+    "rights": "NEEDS_HUMAN_RIGHTS_REVIEW"
+   },
+   {
+    "video": "video_3_ashith_amrutha",
+    "shuttle_visibility": 0.773,
+    "contacts_in_60s": 5,
+    "rights": "NEEDS_HUMAN_RIGHTS_REVIEW"
+   },
+   {
+    "video": "video_1_kff_singapore",
+    "shuttle_visibility": 0.419,
+    "contacts_in_60s": 7,
+    "rights": "LICENSE_BLOCKED"
+   },
+   {
+    "video": "video_2_yonex_us_open",
+    "shuttle_visibility": 0.0,
+    "contacts_in_60s": 0,
+    "rights": "LICENSE_BLOCKED"
+   }
+  ],
+  "finding": "The two rights-BLOCKED broadcast videos are the two WORST perception inputs, and the two fixed-camera review-required videos are the two best. Broadcast production cutting, zoom and graphics hurt court homography and shuttle tracking; a static club/tournament camera does not. The rights-clean path is also the technically better path."
+ },
+ "perception_run_records_relocated": {
+  "what": "The two perception runs this audit launched are retained OUTSIDE the repository. scripts/analyse_video.py wrote them to outputs/analysis/; they were removed from there.",
+  "final_location": "C:/Users/Welcome/AppData/Local/Temp/claude/e--badmitnton/dbf5e4d1-c44e-4bf2-976d-8d89ffe8070d/scratchpad/four_video_perception_jsonl/",
+  "files": [
+   "upload_eab7111411.json + .jsonl - video 3 (Ashith & Amrutha)",
+   "upload_7c6a4df767.json + .jsonl - video 4 (Akshan Shetty)"
+  ],
+  "why_not_in_outputs_analysis": "outputs/analysis/ is the project analysis corpus, tracked against a frozen baseline (outputs/bfmd_analysis/_project_corpus_baseline.json). Anything not in that baseline counts as a leaked session, and Phase 12's freeze gate and Phase 13's coverage enumerate the directory - so a new file there moves published figures and reads as new project data rather than an audit artefact. Leaving them raised leaked_sessions from 2 to 4.",
+  "why_not_in_reports_either": "Moving them to reports/four_video_audit/ traded one contamination for another: every record carries a `rally_id` key, so RC.scan_for_rally_labels classified them as PROJECT rally ground truth, breaking test_27_a_bare_rally_index_appears_in_no_bfmd_artefact and raising the rally candidate count from 315 to 317. Both the 272-292 KB summaries and the 38-45 MB per-frame logs carry the key, so both had to leave the repository.",
+  "evidence_is_not_lost": "Every measured figure cited in this assessment - court validity, shuttle visibility, racket counts, contact candidates, rally candidates - is recorded inline in the `perception` block of each video entry above. The raw records are the derivation, not the finding.",
+  "verified_restored": "test_bfmd_dataset.py is back to its pre-existing 35 passed / 3 failed, test_27 passes again, the rally candidate count is back to 315, and leaked_sessions is back to the 2 entries that pre-date this session.",
+  "what_was_not_done": "The baseline file was NOT edited, and no test was changed. Rewriting a freeze record so a contamination test passes would defeat the test."
+ }
+}

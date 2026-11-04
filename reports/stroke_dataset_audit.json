@@ -1,0 +1,478 @@
+{
+ "audit_version": "stroke_dataset_audit/1",
+ "generated_at": "2026-09-22T06:56:05.432390+00:00",
+ "production_taxonomy": [
+  "smash",
+  "drop",
+  "clear",
+  "drive",
+  "lift",
+  "net_shot",
+  "high_serve",
+  "flick_serve",
+  "low_serve"
+ ],
+ "sources": [
+  {
+   "source": "BFMD",
+   "language": "en",
+   "label_root": "dataset\\BFMD_data\\annotations",
+   "label_root_present": true,
+   "label_files_read": 116,
+   "malformed_files": 0,
+   "dataset_hash": "f7664baa475759eb449af4247e7c46090a720fe0cf5b8503a458a89d51db7f30",
+   "total_annotations": 56658,
+   "annotations_missing_label": 0,
+   "annotations_off_taxonomy": 39076,
+   "distinct_labels": 15,
+   "labels": {
+    "timelinelabels": 33077,
+    "net_shot": 5750,
+    "lift": 4196,
+    "smash": 2708,
+    "block": 1838,
+    "drop": 1810,
+    "drive": 1736,
+    "serve": 1666,
+    "clear": 1212,
+    "push": 1020,
+    "choices": 943,
+    "press": 310,
+    "net_kill": 186,
+    "flick_serve": 170,
+    "videorectangle": 36
+   },
+   "source_videos": 6,
+   "source_matches": 6,
+   "annotations_with_frame_id": 22602,
+   "annotations_with_timestamp": 0,
+   "media": {
+    "frame_root": "badminton_dataset\\extracted\\bfmd",
+    "extracted_frames": 11317,
+    "video_root": "dataset\\BFMD_data\\videos",
+    "video_files": 12,
+    "trainable": true
+   },
+   "production_class_presence": {
+    "smash": 2708,
+    "drop": 1810,
+    "clear": 1212,
+    "drive": 1736,
+    "lift": 4196,
+    "net_shot": 5750,
+    "high_serve": 0,
+    "flick_serve": 170,
+    "low_serve": 0
+   },
+   "per_label_source_counts": {
+    "serve": {
+     "videos": 2,
+     "matches": 2
+    },
+    "push": {
+     "videos": 2,
+     "matches": 2
+    },
+    "smash": {
+     "videos": 2,
+     "matches": 2
+    },
+    "block": {
+     "videos": 2,
+     "matches": 2
+    },
+    "net_shot": {
+     "videos": 2,
+     "matches": 2
+    },
+    "drive": {
+     "videos": 2,
+     "matches": 2
+    },
+    "press": {
+     "videos": 2,
+     "matches": 2
+    },
+    "lift": {
+     "videos": 2,
+     "matches": 2
+    },
+    "net_kill": {
+     "videos": 2,
+     "matches": 2
+    },
+    "flick_serve": {
+     "videos": 2,
+     "matches": 2
+    },
+    "clear": {
+     "videos": 2,
+     "matches": 2
+    },
+    "drop": {
+     "videos": 2,
+     "matches": 2
+    },
+    "timelinelabels": {
+     "videos": 2,
+     "matches": 2
+    },
+    "choices": {
+     "videos": 1,
+     "matches": 1
+    },
+    "videorectangle": {
+     "videos": 2,
+     "matches": 2
+    }
+   }
+  },
+  {
+   "source": "ShuttleSet22",
+   "language": "zh",
+   "label_root": "data\\shuttleset22",
+   "label_root_present": true,
+   "label_files_read": 142,
+   "malformed_files": 0,
+   "dataset_hash": "0d5ea230b73546c6c5212e7f4d8d91f5409ff6702db424a6fab6919e5329b067",
+   "total_annotations": 52356,
+   "annotations_missing_label": 0,
+   "annotations_off_taxonomy": 52356,
+   "distinct_labels": 19,
+   "labels": {
+    "放小球": 9262,
+    "挑球": 8831,
+    "擋小球": 5628,
+    "長球": 5000,
+    "殺球": 4032,
+    "切球": 3942,
+    "發短球": 3054,
+    "推球": 2797,
+    "點扣": 2371,
+    "過度切球": 1087,
+    "未知球種": 1078,
+    "發長球": 1029,
+    "勾球": 877,
+    "平球": 794,
+    "後場抽平球": 783,
+    "撲球": 660,
+    "防守回挑": 612,
+    "防守回抽": 493,
+    "小平球": 26
+   },
+   "source_videos": 3,
+   "source_matches": 3,
+   "annotations_with_frame_id": 52356,
+   "annotations_with_timestamp": 52356,
+   "media": {
+    "frame_root": "badminton_dataset\\extracted\\shuttleset",
+    "extracted_frames": 0,
+    "video_root": null,
+    "video_files": 0,
+    "trainable": false
+   },
+   "production_class_presence": {
+    "smash": 0,
+    "drop": 0,
+    "clear": 0,
+    "drive": 0,
+    "lift": 0,
+    "net_shot": 0,
+    "high_serve": 0,
+    "flick_serve": 0,
+    "low_serve": 0
+   },
+   "per_label_source_counts": {
+    "發長球": {
+     "videos": 3,
+     "matches": 3
+    },
+    "長球": {
+     "videos": 3,
+     "matches": 3
+    },
+    "點扣": {
+     "videos": 3,
+     "matches": 3
+    },
+    "擋小球": {
+     "videos": 3,
+     "matches": 3
+    },
+    "放小球": {
+     "videos": 3,
+     "matches": 3
+    },
+    "推球": {
+     "videos": 3,
+     "matches": 3
+    },
+    "切球": {
+     "videos": 3,
+     "matches": 3
+    },
+    "殺球": {
+     "videos": 3,
+     "matches": 3
+    },
+    "未知球種": {
+     "videos": 3,
+     "matches": 3
+    },
+    "過度切球": {
+     "videos": 3,
+     "matches": 3
+    },
+    "挑球": {
+     "videos": 3,
+     "matches": 3
+    },
+    "防守回抽": {
+     "videos": 3,
+     "matches": 3
+    },
+    "防守回挑": {
+     "videos": 3,
+     "matches": 3
+    },
+    "撲球": {
+     "videos": 3,
+     "matches": 3
+    },
+    "勾球": {
+     "videos": 3,
+     "matches": 3
+    },
+    "平球": {
+     "videos": 3,
+     "matches": 3
+    },
+    "後場抽平球": {
+     "videos": 3,
+     "matches": 3
+    },
+    "發短球": {
+     "videos": 3,
+     "matches": 3
+    },
+    "小平球": {
+     "videos": 2,
+     "matches": 2
+    }
+   }
+  },
+  {
+   "source": "S2_doubles",
+   "language": "unknown",
+   "label_root": "badminton_dataset\\raw\\s2",
+   "label_root_present": false,
+   "label_files_read": 0,
+   "malformed_files": 0,
+   "dataset_hash": "ABSENT",
+   "total_annotations": 0,
+   "annotations_missing_label": 0,
+   "annotations_off_taxonomy": 0,
+   "distinct_labels": 0,
+   "labels": {},
+   "source_videos": 0,
+   "source_matches": 0,
+   "annotations_with_frame_id": 0,
+   "annotations_with_timestamp": 0,
+   "media": {
+    "frame_root": "badminton_dataset\\extracted\\s2_doubles",
+    "extracted_frames": 0,
+    "video_root": null,
+    "video_files": 0,
+    "trainable": false
+   },
+   "production_class_presence": {
+    "smash": 0,
+    "drop": 0,
+    "clear": 0,
+    "drive": 0,
+    "lift": 0,
+    "net_shot": 0,
+    "high_serve": 0,
+    "flick_serve": 0,
+    "low_serve": 0
+   },
+   "per_label_source_counts": {}
+  },
+  {
+   "source": "unified_workspace",
+   "language": "mixed",
+   "label_root": "badminton_dataset\\unified\\annotations",
+   "label_root_present": true,
+   "label_files_read": 5,
+   "malformed_files": 6,
+   "dataset_hash": "0c65fd6954f2430044b6605e0d881c5775bd767640e0caf7988d2ba09cc9c01a",
+   "total_annotations": 0,
+   "annotations_missing_label": 0,
+   "annotations_off_taxonomy": 0,
+   "distinct_labels": 0,
+   "labels": {},
+   "source_videos": 0,
+   "source_matches": 0,
+   "annotations_with_frame_id": 0,
+   "annotations_with_timestamp": 0,
+   "media": {
+    "frame_root": "badminton_dataset\\unified\\images",
+    "extracted_frames": 0,
+    "video_root": "badminton_dataset\\unified\\videos",
+    "video_files": 0,
+    "trainable": false
+   },
+   "production_class_presence": {
+    "smash": 0,
+    "drop": 0,
+    "clear": 0,
+    "drive": 0,
+    "lift": 0,
+    "net_shot": 0,
+    "high_serve": 0,
+    "flick_serve": 0,
+    "low_serve": 0
+   },
+   "per_label_source_counts": {}
+  }
+ ],
+ "combined_labels": {
+  "timelinelabels": 33077,
+  "放小球": 9262,
+  "挑球": 8831,
+  "net_shot": 5750,
+  "擋小球": 5628,
+  "長球": 5000,
+  "lift": 4196,
+  "殺球": 4032,
+  "切球": 3942,
+  "發短球": 3054,
+  "推球": 2797,
+  "smash": 2708,
+  "點扣": 2371,
+  "block": 1838,
+  "drop": 1810,
+  "drive": 1736,
+  "serve": 1666,
+  "clear": 1212,
+  "過度切球": 1087,
+  "未知球種": 1078,
+  "發長球": 1029,
+  "push": 1020,
+  "choices": 943,
+  "勾球": 877,
+  "平球": 794,
+  "後場抽平球": 783,
+  "撲球": 660,
+  "防守回挑": 612,
+  "防守回抽": 493,
+  "press": 310,
+  "net_kill": 186,
+  "flick_serve": 170,
+  "videorectangle": 36,
+  "小平球": 26
+ },
+ "production_class_coverage": {
+  "smash": {
+   "total_instances": 2708,
+   "trainable_instances": 2708,
+   "trainable_sources": [
+    "BFMD"
+   ]
+  },
+  "drop": {
+   "total_instances": 1810,
+   "trainable_instances": 1810,
+   "trainable_sources": [
+    "BFMD"
+   ]
+  },
+  "clear": {
+   "total_instances": 1212,
+   "trainable_instances": 1212,
+   "trainable_sources": [
+    "BFMD"
+   ]
+  },
+  "drive": {
+   "total_instances": 1736,
+   "trainable_instances": 1736,
+   "trainable_sources": [
+    "BFMD"
+   ]
+  },
+  "lift": {
+   "total_instances": 4196,
+   "trainable_instances": 4196,
+   "trainable_sources": [
+    "BFMD"
+   ]
+  },
+  "net_shot": {
+   "total_instances": 5750,
+   "trainable_instances": 5750,
+   "trainable_sources": [
+    "BFMD"
+   ]
+  },
+  "high_serve": {
+   "total_instances": 0,
+   "trainable_instances": 0,
+   "trainable_sources": []
+  },
+  "flick_serve": {
+   "total_instances": 170,
+   "trainable_instances": 170,
+   "trainable_sources": [
+    "BFMD"
+   ]
+  },
+  "low_serve": {
+   "total_instances": 0,
+   "trainable_instances": 0,
+   "trainable_sources": []
+  }
+ },
+ "serve_subtype_verdicts": {
+  "high_serve": {
+   "present_as_independent_label": false,
+   "instances": 0,
+   "sources_holding_it": [],
+   "sources_holding_it_with_trainable_media": [],
+   "trainable": false
+  },
+  "flick_serve": {
+   "present_as_independent_label": true,
+   "instances": 170,
+   "sources_holding_it": [
+    "BFMD"
+   ],
+   "sources_holding_it_with_trainable_media": [
+    "BFMD"
+   ],
+   "trainable": true
+  },
+  "low_serve": {
+   "present_as_independent_label": false,
+   "instances": 0,
+   "sources_holding_it": [],
+   "sources_holding_it_with_trainable_media": [],
+   "trainable": false
+  }
+ },
+ "imbalance": {
+  "min_class_count": 0,
+  "max_class_count": 5750,
+  "max_over_min_ratio": null,
+  "ratio_note": "not computable while any production class has 0 trainable instances; a ratio against zero is not a number",
+  "median_class_count": 1736,
+  "classes_with_zero_trainable_instances": [
+   "high_serve",
+   "low_serve"
+  ]
+ },
+ "serve_subtype_gate": {
+  "all_three_present_as_labels": false,
+  "all_three_trainable": false
+ }
+}

@@ -1,0 +1,67 @@
+PHASE_4_STATUS
+
+DATASET_REPOSITORIES_INSPECTED: 8 (BFMD, ShuttleSet, ShuttleSet22, BadmintonDB, S2, TemPose, Badminton-hit-detection, BST)
+SOURCE_VIDEOS_DISCOVERED: 52 published references (ShuttleSet 43, BadmintonDB 9) + 19 BFMD held
+SOURCE_VIDEOS_DOWNLOADED: 50
+SOURCE_VIDEOS_TECHNICALLY_VALID: 69
+SOURCE_VIDEOS_ALIGNMENT_PASS: 48
+SOURCE_VIDEOS_FAILED: 2
+SOURCE_VIDEOS_ACCESS_REQUIRED: 0
+
+UNIQUE_VIDEOS: 74
+DUPLICATE_VIDEOS: 0
+
+RAW_EVENTS: 122574
+DEDUPLICATED_EVENTS: 115672
+
+CONTACT_EVENTS: 102259
+SERVE_EVENTS: 8062
+BOUNCE_EVENTS: 1556
+NET_CONTACT_EVENTS: 419
+OTHER_EVENTS: 3376 (RALLY_START/END; PLAYER_ACTION and PLAYER_STATE have no source)
+
+(technically ready - class resolved, window valid, alignment PASS, identity known)
+SMASH: 3448
+DROP: 3758
+CLEAR: 3106
+DRIVE: 2274
+LIFT: 6691
+NET_SHOT: 9107
+HIGH_SERVE: 0
+FLICK_SERVE: 85
+LOW_SERVE: 1120
+
+REVIEW_REQUIRED: 25630
+UNSUPPORTED_LABELS: 21983 (Block, Push, Net Kill, Press, kill - label kept, class null)
+INVALID_WINDOWS: 54 (+620 SOURCE_FRAME_DEFECT)
+
+ATTRIBUTE_COVERAGE: MEASURED rally_phase 91411, player_position 29286; everything human-annotated NOT_VALIDATED; shuttle_speed and racket UNAVAILABLE everywhere
+
+TRAIN_EVENTS: 20168
+VAL_EVENTS: 4566
+TEST_EVENTS: 4855
+
+PLAYER_OVERLAP: train&val 9; train&test 10; val&test 5
+VIDEO_OVERLAP: none
+
+PROVENANCE_COMPLETE: 115672
+PROVENANCE_INCOMPLETE: 0
+
+RIGHTS_STATUS: LICENSE_BLOCKED 64506, NOT_APPLICABLE_NO_VIDEO 50410, NEEDS_HUMAN_RIGHTS_REVIEW 756
+
+TESTS_PASSED: 919 (485 tests/ + 434 src/stroke)
+TESTS_FAILED: 2 (pre-existing, unchanged: test_stroke_inference, test_stroke_model_training)
+
+MODEL_TRAINING:
+NOT_PERFORMED
+
+FINAL_STATUS:
+BLOCKED
+
+BLOCKING CONDITIONS:
+  1. no source video is rights-cleared (BWF broadcast, no grant; one personal re-upload NEEDS_HUMAN_RIGHTS_REVIEW) -> 0 of 29589 technically-ready events are production-eligible
+  2. HIGH_SERVE has no source anywhere; no annotation separates it from Flick
+  3. player independence is not achievable on this corpus
+
+MINIMUM REQUIRED ACTION:
+  record first-party footage with written participant consent (docs/FIRST_PARTY_BADMINTON_VIDEO_CONSENT_TEMPLATE.md). The pipeline built here applies to it unchanged.

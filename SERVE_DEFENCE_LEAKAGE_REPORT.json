@@ -1,0 +1,71 @@
+{
+ "generated_at": "2026-09-15T06:31:35.995076+00:00",
+ "report_version": "serve_defence_leakage/1",
+ "compared_against": "the existing BFMD corpus (12 matches, 9 players, 759 candidates)",
+ "duplicate_matches_within_shuttleset": {
+  "count": 8,
+  "matches": [
+   "Anders_Antonsen_Viktor_Axelsen_HSBC_BWF_WORLD_TOUR_FINALS_2020_Finals",
+   "Anthony_Sinisuka_Ginting_Lee_Zii_Jia_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals",
+   "Anthony_Sinisuka_Ginting_Rasmus_Gemke_YONEX_Thailand_Open_2021_QuarterFinals",
+   "Carolina_Marin_An_Se_Young_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals",
+   "Carolina_Marin_Pornpawee_Chochuwong_HSBC_BWF_WORLD_TOUR_FINALS_2020_SemiFinals",
+   "Ng_Ka_Long_Angus_Kidambi_Srikanth_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals",
+   "Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals",
+   "Pusarla_V._Sindhu_Pornpawee_Chochuwong_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals"
+  ],
+  "finding": "8 match folders appear in BOTH ShuttleSet and ShuttleSet22 with identical per-stroke content. 2,122 duplicate strokes were removed within the seven extracted labels alone.",
+  "trap": "The two datasets format numerics differently - ShuttleSet writes ball_round '1.0' and frame_num '10478.0' where ShuttleSet22 writes '1' and '18300'. A content key over the RAW strings finds zero duplicates and lets one copy land in TRAIN and the other in TEST. Numerics are canonicalised before hashing for exactly this reason."
+ },
+ "duplicate_rallies": {
+  "deduplicated_by": "content key over (match, set, rally, ball_round, frame_num, type, player)",
+  "duplicates_removed": 2122
+ },
+ "duplicate_frames_or_temporal_windows": {
+  "within_extracted": 0,
+  "note": "post-deduplication no two retained rows share a content key"
+ },
+ "player_overlap_with_existing_corpus": {
+  "overlapping_players": {
+   "Chou Tien Chen": [
+    "CHOU Tien Chen"
+   ],
+   "Anders Antonsen": [
+    "Anders ANTONSEN"
+   ],
+   "Shi Yu Qi": [
+    "SHI Yuqi"
+   ],
+   "Kunlavut Vitidsarn": [
+    "Kunlavut VITIDSARN"
+   ],
+   "Li Shi Feng": [
+    "LI Shi Feng"
+   ]
+  },
+  "count": 5,
+  "bfmd_players_total": 9,
+  "shuttleset_players_total": 43,
+  "why_reported_separately": "Player technique is stable across matches and tournaments, so a player present in both corpora is a leakage channel that match-level isolation does not close."
+ },
+ "match_overlap_with_existing_corpus": {
+  "overlapping_matches": [],
+  "count": 0,
+  "note": "Match identifiers use different conventions in the two corpora, so an empty intersection is weak evidence. Player overlap is the reliable signal and it is reported above."
+ },
+ "repeated_video_sources": {
+  "count": 0,
+  "urls": {}
+ },
+ "train_test_contamination": {
+  "status": "NOT_APPLICABLE",
+  "why": "No ShuttleSet sample has been placed in any partition. Nothing was merged into TRAINING_DATASET.jsonl, so there is no split to contaminate yet."
+ },
+ "integration_blocked": true,
+ "blocking_reasons": [
+  "0 registered domain reviewers - no mapping can be approved",
+  "the split policy is unapproved, and the existing corpus already fails player isolation (6 of 9 players span partitions)",
+  "5 players appear in BOTH ShuttleSet and the existing corpus",
+  "SERVE requires taxonomy expansion; DEFENCE is NOT_ESTABLISHED"
+ ]
+}

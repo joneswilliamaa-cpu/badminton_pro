@@ -1,0 +1,343 @@
+{
+ "ablation_version": "temporal_stroke_ablation/1",
+ "generated_at": "2026-09-25T03:44:12Z",
+ "status": "METRICS_BLOCKED_NO_APPROVED_ANNOTATIONS",
+ "approved_samples": 0,
+ "metrics_blocked_because": "0 eligible samples; no match-disjoint split is possible; classes with zero samples: ['smash', 'drop', 'clear', 'drive', 'lift', 'net_shot', 'high_serve', 'flick_serve', 'low_serve']",
+ "arm_count": 7,
+ "distinguishable_arm_count": 5,
+ "degenerate_arms": [
+  "B_pose_racket",
+  "D_pose_racket_shuttle"
+ ],
+ "why_arms_are_degenerate": "The racket modality contributes 0 columns (see racket_absent_reason), so every arm that adds only racket is identical to the arm before it. 2 of 7 arms are therefore not independently measurable.",
+ "ablation_method": "MASK_NOT_SLICE",
+ "ablation_method_note": "An arm masks the columns it excludes; it does not narrow the input layer. So every arm has the SAME parameter count, and a reader expecting an ablation to shrink the model should know that. The choice keeps one architecture and one checkpoint format across arms, which makes arms comparable without retraining a differently-shaped network - but it means an excluded modality is present-and-masked rather than absent, and a model could in principle learn from the mask pattern itself. Slicing instead would need one architecture per arm.",
+ "racket_absent_reason": "BFMD publishes no racket annotation family; the unified racket directory is empty. Detector output would be an unvalidated pseudo-label at training time and a real measurement at inference time, which is a train/inference distribution mismatch.",
+ "arms": {
+  "A_pose_only": {
+   "arm": "A_pose_only",
+   "modalities": [
+    "pose"
+   ],
+   "modalities_with_columns": [
+    "pose"
+   ],
+   "modalities_that_are_empty": [],
+   "active_columns": 51,
+   "uses_rule_validation": false,
+   "degenerate": false,
+   "identical_to": null,
+   "why_degenerate": null,
+   "parameters": 302730,
+   "latency_ms_p50": 1.596,
+   "latency_ms_mean": 2.252,
+   "latency_ms_max": 6.868,
+   "vram_mb_peak": 0.0,
+   "vram_note": null,
+   "accuracy": "NOT_MEASURABLE",
+   "macro_f1": "NOT_MEASURABLE",
+   "per_class_precision": "NOT_MEASURABLE",
+   "per_class_recall": "NOT_MEASURABLE",
+   "confusion_matrix": "NOT_MEASURABLE",
+   "abstention_rate": "NOT_MEASURABLE",
+   "ambiguous_rate": "NOT_MEASURABLE",
+   "metrics_blocked_because": "0 approved annotations exist, so there is nothing to score against. A rate computed on random weights would measure the random head, not the arm.",
+   "latency_caveat": "measured with randomly-initialised weights. Latency is a property of the architecture and the active column count, so it is valid. Nothing else here is."
+  },
+  "B_pose_racket": {
+   "arm": "B_pose_racket",
+   "modalities": [
+    "pose",
+    "racket"
+   ],
+   "modalities_with_columns": [
+    "pose"
+   ],
+   "modalities_that_are_empty": [
+    "racket"
+   ],
+   "active_columns": 51,
+   "uses_rule_validation": false,
+   "degenerate": true,
+   "identical_to": "A_pose_only",
+   "why_degenerate": "this arm requests racket, which contributes 0 columns, so it uses exactly the same features as A_pose_only",
+   "parameters": 302730,
+   "latency_ms_p50": 2.252,
+   "latency_ms_mean": 1.949,
+   "latency_ms_max": 2.483,
+   "vram_mb_peak": 0.0,
+   "vram_note": null,
+   "accuracy": "NOT_MEASURABLE",
+   "macro_f1": "NOT_MEASURABLE",
+   "per_class_precision": "NOT_MEASURABLE",
+   "per_class_recall": "NOT_MEASURABLE",
+   "confusion_matrix": "NOT_MEASURABLE",
+   "abstention_rate": "NOT_MEASURABLE",
+   "ambiguous_rate": "NOT_MEASURABLE",
+   "metrics_blocked_because": "0 approved annotations exist, so there is nothing to score against. A rate computed on random weights would measure the random head, not the arm.",
+   "latency_caveat": "measured with randomly-initialised weights. Latency is a property of the architecture and the active column count, so it is valid. Nothing else here is."
+  },
+  "C_pose_shuttle": {
+   "arm": "C_pose_shuttle",
+   "modalities": [
+    "pose",
+    "shuttle"
+   ],
+   "modalities_with_columns": [
+    "pose",
+    "shuttle"
+   ],
+   "modalities_that_are_empty": [],
+   "active_columns": 62,
+   "uses_rule_validation": false,
+   "degenerate": false,
+   "identical_to": null,
+   "why_degenerate": null,
+   "parameters": 302730,
+   "latency_ms_p50": 2.405,
+   "latency_ms_mean": 2.056,
+   "latency_ms_max": 2.622,
+   "vram_mb_peak": 0.0,
+   "vram_note": null,
+   "accuracy": "NOT_MEASURABLE",
+   "macro_f1": "NOT_MEASURABLE",
+   "per_class_precision": "NOT_MEASURABLE",
+   "per_class_recall": "NOT_MEASURABLE",
+   "confusion_matrix": "NOT_MEASURABLE",
+   "abstention_rate": "NOT_MEASURABLE",
+   "ambiguous_rate": "NOT_MEASURABLE",
+   "metrics_blocked_because": "0 approved annotations exist, so there is nothing to score against. A rate computed on random weights would measure the random head, not the arm.",
+   "latency_caveat": "measured with randomly-initialised weights. Latency is a property of the architecture and the active column count, so it is valid. Nothing else here is."
+  },
+  "D_pose_racket_shuttle": {
+   "arm": "D_pose_racket_shuttle",
+   "modalities": [
+    "pose",
+    "racket",
+    "shuttle"
+   ],
+   "modalities_with_columns": [
+    "pose",
+    "shuttle"
+   ],
+   "modalities_that_are_empty": [
+    "racket"
+   ],
+   "active_columns": 62,
+   "uses_rule_validation": false,
+   "degenerate": true,
+   "identical_to": "C_pose_shuttle",
+   "why_degenerate": "this arm requests racket, which contributes 0 columns, so it uses exactly the same features as C_pose_shuttle",
+   "parameters": 302730,
+   "latency_ms_p50": 1.22,
+   "latency_ms_mean": 1.351,
+   "latency_ms_max": 2.258,
+   "vram_mb_peak": 0.0,
+   "vram_note": null,
+   "accuracy": "NOT_MEASURABLE",
+   "macro_f1": "NOT_MEASURABLE",
+   "per_class_precision": "NOT_MEASURABLE",
+   "per_class_recall": "NOT_MEASURABLE",
+   "confusion_matrix": "NOT_MEASURABLE",
+   "abstention_rate": "NOT_MEASURABLE",
+   "ambiguous_rate": "NOT_MEASURABLE",
+   "metrics_blocked_because": "0 approved annotations exist, so there is nothing to score against. A rate computed on random weights would measure the random head, not the arm.",
+   "latency_caveat": "measured with randomly-initialised weights. Latency is a property of the architecture and the active column count, so it is valid. Nothing else here is."
+  },
+  "E_pose_racket_shuttle_court": {
+   "arm": "E_pose_racket_shuttle_court",
+   "modalities": [
+    "pose",
+    "racket",
+    "shuttle",
+    "court"
+   ],
+   "modalities_with_columns": [
+    "pose",
+    "shuttle",
+    "court"
+   ],
+   "modalities_that_are_empty": [
+    "racket"
+   ],
+   "active_columns": 76,
+   "uses_rule_validation": false,
+   "degenerate": false,
+   "identical_to": null,
+   "why_degenerate": null,
+   "parameters": 302730,
+   "latency_ms_p50": 1.218,
+   "latency_ms_mean": 1.292,
+   "latency_ms_max": 1.651,
+   "vram_mb_peak": 0.0,
+   "vram_note": null,
+   "accuracy": "NOT_MEASURABLE",
+   "macro_f1": "NOT_MEASURABLE",
+   "per_class_precision": "NOT_MEASURABLE",
+   "per_class_recall": "NOT_MEASURABLE",
+   "confusion_matrix": "NOT_MEASURABLE",
+   "abstention_rate": "NOT_MEASURABLE",
+   "ambiguous_rate": "NOT_MEASURABLE",
+   "metrics_blocked_because": "0 approved annotations exist, so there is nothing to score against. A rate computed on random weights would measure the random head, not the arm.",
+   "latency_caveat": "measured with randomly-initialised weights. Latency is a property of the architecture and the active column count, so it is valid. Nothing else here is."
+  },
+  "F_all_modalities": {
+   "arm": "F_all_modalities",
+   "modalities": [
+    "pose",
+    "joint_kinematics",
+    "shuttle",
+    "player",
+    "court",
+    "racket"
+   ],
+   "modalities_with_columns": [
+    "pose",
+    "joint_kinematics",
+    "shuttle",
+    "player",
+    "court"
+   ],
+   "modalities_that_are_empty": [
+    "racket"
+   ],
+   "active_columns": 104,
+   "uses_rule_validation": false,
+   "degenerate": false,
+   "identical_to": null,
+   "why_degenerate": null,
+   "parameters": 302730,
+   "latency_ms_p50": 1.483,
+   "latency_ms_mean": 1.521,
+   "latency_ms_max": 1.809,
+   "vram_mb_peak": 0.0,
+   "vram_note": null,
+   "accuracy": "NOT_MEASURABLE",
+   "macro_f1": "NOT_MEASURABLE",
+   "per_class_precision": "NOT_MEASURABLE",
+   "per_class_recall": "NOT_MEASURABLE",
+   "confusion_matrix": "NOT_MEASURABLE",
+   "abstention_rate": "NOT_MEASURABLE",
+   "ambiguous_rate": "NOT_MEASURABLE",
+   "metrics_blocked_because": "0 approved annotations exist, so there is nothing to score against. A rate computed on random weights would measure the random head, not the arm.",
+   "latency_caveat": "measured with randomly-initialised weights. Latency is a property of the architecture and the active column count, so it is valid. Nothing else here is."
+  },
+  "G_all_plus_rule_validation": {
+   "arm": "G_all_plus_rule_validation",
+   "modalities": [
+    "pose",
+    "joint_kinematics",
+    "shuttle",
+    "player",
+    "court",
+    "racket"
+   ],
+   "modalities_with_columns": [
+    "pose",
+    "joint_kinematics",
+    "shuttle",
+    "player",
+    "court"
+   ],
+   "modalities_that_are_empty": [
+    "racket"
+   ],
+   "active_columns": 104,
+   "uses_rule_validation": true,
+   "degenerate": false,
+   "identical_to": null,
+   "why_degenerate": null,
+   "parameters": 302730,
+   "latency_ms_p50": 1.467,
+   "latency_ms_mean": 1.49,
+   "latency_ms_max": 1.583,
+   "vram_mb_peak": 0.0,
+   "vram_note": null,
+   "accuracy": "NOT_MEASURABLE",
+   "macro_f1": "NOT_MEASURABLE",
+   "per_class_precision": "NOT_MEASURABLE",
+   "per_class_recall": "NOT_MEASURABLE",
+   "confusion_matrix": "NOT_MEASURABLE",
+   "abstention_rate": "NOT_MEASURABLE",
+   "ambiguous_rate": "NOT_MEASURABLE",
+   "metrics_blocked_because": "0 approved annotations exist, so there is nothing to score against. A rate computed on random weights would measure the random head, not the arm.",
+   "latency_caveat": "measured with randomly-initialised weights. Latency is a property of the architecture and the active column count, so it is valid. Nothing else here is."
+  }
+ },
+ "confusion_pairs": {
+  "pairs": [
+   [
+    "smash",
+    "clear"
+   ],
+   [
+    "smash",
+    "drop"
+   ],
+   [
+    "clear",
+    "drop"
+   ],
+   [
+    "drive",
+    "net_shot"
+   ],
+   [
+    "lift",
+    "high_serve"
+   ],
+   [
+    "high_serve",
+    "flick_serve"
+   ],
+   [
+    "high_serve",
+    "low_serve"
+   ],
+   [
+    "flick_serve",
+    "low_serve"
+   ]
+  ],
+  "status": "NOT_MEASURABLE",
+  "why": "per-pair error analysis requires a confusion matrix, which requires labels. The pairs are listed so the analysis is ready to run.",
+  "note_on_lift_vs_high_serve": "this pair is already handled structurally rather than statistically: the rule engine gates rally classes when serve context is established, after lift was measured scoring 1.000 on a high serve. The pair remains listed because the MODEL must also be checked on it once trained."
+ },
+ "dataset": {
+  "dataset_version": "temporal_stroke_dataset/1",
+  "sources_checked": [
+   "data\\production\\annotations\\stroke_annotations.jsonl",
+   "data\\production\\manifest\\annotated_production_manifest.jsonl"
+  ],
+  "sources_present": [],
+  "rows_read": 0,
+  "eligible_count": 0,
+  "refused_count": 0,
+  "refusal_reasons": {},
+  "class_distribution": {
+   "smash": 0,
+   "drop": 0,
+   "clear": 0,
+   "drive": 0,
+   "lift": 0,
+   "net_shot": 0,
+   "high_serve": 0,
+   "flick_serve": 0,
+   "low_serve": 0
+  },
+  "classes_with_zero": [
+   "smash",
+   "drop",
+   "clear",
+   "drive",
+   "lift",
+   "net_shot",
+   "high_serve",
+   "flick_serve",
+   "low_serve"
+  ],
+  "all_nine_represented": false,
+  "empty_explanation": "0 row(s) were read and none is eligible. The contract is a conjunction; the refusal counts above say which clause each row failed. An empty training set here means 'nothing qualifies', not 'no annotation workflow exists'."
+ }
+}

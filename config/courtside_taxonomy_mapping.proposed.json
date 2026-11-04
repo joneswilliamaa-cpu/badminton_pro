@@ -1,0 +1,40 @@
+{
+ "schema": "stroke_taxonomy_mapping/1",
+ "status": "PROPOSED_NOT_APPROVED_NOT_WIRED",
+ "note": "COURTSIDE (jayclim/BadmintonAI @5c356f05) class names against the project's seven draft labels. Nothing reads this file in production: no COURTSIDE classifier is integrated, because it has no fitted model (reports/COURTSIDE_PRODUCTION_INTEGRATION.md). The seven labels are themselves a draft the owner has not approved. Each row was compared on the raw ShuttleSet labels the class is built from, not on its English name. No row has been validated against labelled footage.",
+ "targets": ["smash", "clear", "drop", "drive", "net_shot", "lift", "serve"],
+ "unsupported_target": "UNKNOWN",
+ "preserve_source_output": true,
+ "serve_policy": "short and long service both map to the one undifferentiated `serve`. High, low and flick are not forced apart: COURTSIDE has no flick class, and short/long is not the project's high/low definition.",
+ "canonical_10": [
+  {"source": "smash", "raw": ["殺球", "點扣"], "gloss": ["smash", "wrist smash"], "target": "smash", "match": "EXACT", "rationale": "Both raw labels are smashes."},
+  {"source": "clear", "raw": ["長球"], "gloss": ["clear"], "target": "clear", "match": "EXACT", "rationale": "One raw label, a clear."},
+  {"source": "drop", "raw": ["切球", "過度切球"], "gloss": ["drop", "transitional drop"], "target": "drop", "match": "APPROXIMATE", "rationale": "A transitional slice is included; the project's definition of drop has not been checked against it."},
+  {"source": "drive", "raw": ["平球", "後場抽平球"], "gloss": ["drive", "rear-court drive"], "target": "drive", "match": "APPROXIMATE", "rationale": "COURTSIDE drops 小平球 and puts defensive drives under `defensive shot`, so this is a subset of drives."},
+  {"source": "net shot", "raw": ["網前球", "放小球", "勾球"], "gloss": ["net shot", "net shot", "cross-court net shot"], "target": "net_shot", "match": "APPROXIMATE", "rationale": "Includes cross-court net shots. The block (擋小球), often played at the net, sits under `defensive shot`."},
+  {"source": "lob", "raw": ["挑球"], "gloss": ["lift"], "target": "lift", "match": "APPROXIMATE", "rationale": "The English name differs but the raw label is a lift, and COURTSIDE displays it as `lift`. Defensive lifts (防守回挑) sit under `defensive shot`, so this is a subset."},
+  {"source": "short service", "raw": ["發短球"], "gloss": ["short serve"], "target": "serve", "match": "EXACT", "rationale": "A serve; the target does not distinguish serve types."},
+  {"source": "long service", "raw": ["發長球"], "gloss": ["long serve"], "target": "serve", "match": "EXACT", "rationale": "A serve; the target does not distinguish serve types."},
+  {"source": "push/rush", "raw": ["推撲球", "推球", "撲球"], "gloss": ["push/rush", "push", "net kill"], "target": "UNKNOWN", "match": "UNSUPPORTED", "rationale": "Merges a push and a net kill. Neither has a draft label, and the owner's record leaves push/rush unresolved."},
+  {"source": "defensive shot", "raw": ["接殺防守", "擋小球", "防守回挑", "防守回抽"], "gloss": ["smash defence", "block", "defensive lift", "defensive drive"], "target": "UNKNOWN", "match": "UNSUPPORTED", "rationale": "Merges a block, a lift and a drive. The merged class cannot say which, so no single target is true."}
+ ],
+ "bst_merged_12": [
+  {"source": "放小球", "gloss": "net shot", "target": "net_shot", "match": "EXACT", "rationale": "A net shot."},
+  {"source": "擋小球", "gloss": "block", "target": "UNKNOWN", "match": "UNSUPPORTED", "rationale": "Block has no draft label."},
+  {"source": "殺球", "gloss": "smash", "target": "smash", "match": "EXACT", "rationale": "A smash."},
+  {"source": "挑球", "gloss": "lift", "target": "lift", "match": "EXACT", "rationale": "A lift."},
+  {"source": "長球", "gloss": "clear", "target": "clear", "match": "EXACT", "rationale": "A clear."},
+  {"source": "平球", "gloss": "drive", "target": "drive", "match": "EXACT", "rationale": "A drive."},
+  {"source": "切球", "gloss": "drop", "target": "drop", "match": "EXACT", "rationale": "A drop."},
+  {"source": "推球", "gloss": "push", "target": "UNKNOWN", "match": "UNSUPPORTED", "rationale": "Push has no draft label."},
+  {"source": "撲球", "gloss": "net kill", "target": "UNKNOWN", "match": "UNSUPPORTED", "rationale": "Net kill has no draft label. Calling it a smash would be a mapping by resemblance."},
+  {"source": "勾球", "gloss": "cross-court net shot", "target": "net_shot", "match": "APPROXIMATE", "rationale": "A net shot with a direction the target does not carry."},
+  {"source": "發短球", "gloss": "short serve", "target": "serve", "match": "EXACT", "rationale": "A serve; not split further."},
+  {"source": "發長球", "gloss": "long serve", "target": "serve", "match": "EXACT", "rationale": "A serve; not split further."}
+ ],
+ "other_labels": [
+  {"source": "未知球種", "gloss": "unknown", "target": "UNKNOWN", "match": "UNSUPPORTED", "rationale": "The source itself does not know."},
+  {"source": "小平球", "gloss": "short drive", "target": "UNKNOWN", "match": "UNSUPPORTED", "rationale": "COURTSIDE leaves it unmapped; this table does not overrule that."},
+  {"source": "press", "gloss": "press", "target": "UNKNOWN", "match": "UNSUPPORTED", "rationale": "No COURTSIDE or BST class is called press. Nothing to map."}
+ ]
+}

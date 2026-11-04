@@ -165,7 +165,8 @@ def test_05_the_rollout_gate_blocks_every_feature_without_evidence():
     # with all evidence and dependencies, the gate would allow; nothing here provides that
     full = RO.gate({k: True for k in RO.FEATURES},
                    {"evaluations_passed": ["court_policy_shot_consensus", "identity_alignment",
-                                           "doubles_attribution"],
+                                           "doubles_attribution", "side_first_attribution",
+                                           "landing_estimate", "hitter_stroke_rules"],
                     "features_authorised": list(RO.FEATURES),
                     "human_review_for_unknown_hitters": True})
     assert sorted(full["allowed"]) == sorted(RO.FEATURES)

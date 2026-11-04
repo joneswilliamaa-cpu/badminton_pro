@@ -1,0 +1,140 @@
+{
+ "generated_at": "2026-09-15T05:28:57.576786+00:00",
+ "proposal_version": "player_disjoint_split_proposal/1",
+ "player_disjoint_possible": false,
+ "connected_components": 1,
+ "proof": "All 12 matches form a single connected component through shared players, so any player-disjoint partition would have to contain every match, leaving the other partitions empty.",
+ "assignments_searched": 531441,
+ "distinct_players": 9,
+ "matches": 12,
+ "player_match_counts": {
+  "Alex Lanier": 1,
+  "Anders Antonsen": 5,
+  "Chou Tien Chen": 3,
+  "Kodai Naraok": 1,
+  "Kunlavut Vitidsarn": 1,
+  "Lee Chia Hao": 2,
+  "Li Shi Feng": 2,
+  "Shi Yu Qi": 7,
+  "Wang Zheng Xing": 2
+ },
+ "current_split": {
+  "counts": {
+   "TRAIN": 457,
+   "TEST": 152,
+   "VALIDATION": 150
+  },
+  "spanning_players": {
+   "Anders Antonsen": [
+    "TEST",
+    "TRAIN"
+   ],
+   "Shi Yu Qi": [
+    "TEST",
+    "TRAIN",
+    "VALIDATION"
+   ],
+   "Li Shi Feng": [
+    "TRAIN",
+    "VALIDATION"
+   ],
+   "Chou Tien Chen": [
+    "TEST",
+    "TRAIN",
+    "VALIDATION"
+   ],
+   "Wang Zheng Xing": [
+    "TEST",
+    "VALIDATION"
+   ],
+   "Lee Chia Hao": [
+    "TEST",
+    "TRAIN"
+   ]
+  },
+  "spanning_count": 6,
+  "matches": {
+   "TRAIN": 6,
+   "TEST": 3,
+   "VALIDATION": 3
+  }
+ },
+ "best_achievable": {
+  "counts": {
+   "TRAIN": 460,
+   "VALIDATION": 165,
+   "TEST": 134
+  },
+  "spanning_players": {
+   "Anders Antonsen": [
+    "TEST",
+    "TRAIN"
+   ],
+   "Shi Yu Qi": [
+    "TEST",
+    "TRAIN",
+    "VALIDATION"
+   ]
+  },
+  "spanning_count": 2,
+  "matches": {
+   "TRAIN": 6,
+   "VALIDATION": 2,
+   "TEST": 4
+  },
+  "assignment": {
+   "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F": "TRAIN",
+   "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF": "TRAIN",
+   "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF": "TRAIN",
+   "PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF": "TRAIN",
+   "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F": "TRAIN",
+   "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF": "VALIDATION",
+   "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF": "TRAIN",
+   "VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F": "TEST",
+   "VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF": "TEST",
+   "YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF": "TEST",
+   "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F": "TEST",
+   "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-6-SF": "VALIDATION"
+  },
+  "per_split_class_counts": {
+   "TRAIN": {
+    "lift": 91,
+    "net_shot": 215,
+    "clear": 40,
+    "drop": 41,
+    "drive": 26,
+    "smash": 47
+   },
+   "VALIDATION": {
+    "smash": 14,
+    "lift": 44,
+    "drop": 18,
+    "net_shot": 66,
+    "clear": 12,
+    "drive": 11
+   },
+   "TEST": {
+    "clear": 11,
+    "net_shot": 68,
+    "lift": 26,
+    "drop": 14,
+    "drive": 8,
+    "smash": 7
+   }
+  },
+  "rallies": {
+   "TRAIN": 249,
+   "VALIDATION": 92,
+   "TEST": 99
+  },
+  "players": {
+   "TRAIN": 5,
+   "VALIDATION": 2,
+   "TEST": 5
+  }
+ },
+ "ADOPTED": false,
+ "adoption_note": "Neither split was adopted. TRAINING_DATASET_SPLIT.json is unchanged. This proposal requires formal approval before use.",
+ "owner": "UNASSIGNED",
+ "generalisation_caveat": "Shi Yu Qi and Anders Antonsen appear in 10 of 12 matches and cannot be isolated by any three-way split. Any evaluation on this corpus measures performance on players the model has already seen and must not be reported as generalisation to unseen players."
+}

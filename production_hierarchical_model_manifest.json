@@ -1,0 +1,92 @@
+{
+ "manifest_version": "production_hierarchical_model_manifest/1",
+ "generated_at": "2026-09-22T16:57:45.150908+00:00",
+ "status": "LICENSE_BLOCKED",
+ "evidence_complete": false,
+ "canonical_taxonomy": [
+  "Smash",
+  "Drop",
+  "Clear",
+  "Drive",
+  "Lift",
+  "Net Shot",
+  "High Serve",
+  "Flick Serve",
+  "Low Serve"
+ ],
+ "architecture": "family -> (serve subtype | non-serve stroke) -> canonical 9-class event",
+ "family_model": {
+  "model_version": null,
+  "checkpoint": null,
+  "sha256": null,
+  "dataset_version": null,
+  "dataset_hash": null,
+  "class_mapping": {
+   "0": "SERVE",
+   "1": "NON_SERVE"
+  },
+  "training_seed": null,
+  "training_config": null,
+  "license_status": "BLOCKED_BY_BFMD_RESTRICTED",
+  "metrics": "NOT_ESTABLISHED",
+  "data_state": "SUFFICIENT_ON_DATA_GROUNDS - 918 SERVE / 10,383 NON_SERVE across 12 matches"
+ },
+ "serve_model": {
+  "model_version": null,
+  "checkpoint": null,
+  "sha256": null,
+  "dataset_version": null,
+  "dataset_hash": null,
+  "class_mapping": {
+   "0": "High Serve",
+   "1": "Flick Serve",
+   "2": "Low Serve"
+  },
+  "training_seed": null,
+  "training_config": null,
+  "license_status": "BLOCKED_BY_BFMD_RESTRICTED",
+  "metrics": "NOT_ESTABLISHED",
+  "data_state": "INSUFFICIENT - 0 approved examples in all three classes"
+ },
+ "nonserve_model": {
+  "model_version": null,
+  "checkpoint": null,
+  "sha256": null,
+  "dataset_version": null,
+  "dataset_hash": null,
+  "class_mapping": {
+   "0": "Smash",
+   "1": "Drop",
+   "2": "Clear",
+   "3": "Drive",
+   "4": "Lift",
+   "5": "Net Shot"
+  },
+  "training_seed": null,
+  "training_config": null,
+  "license_status": "BLOCKED_BY_BFMD_RESTRICTED",
+  "metrics": "NOT_ESTABLISHED",
+  "data_state": "SUFFICIENT_ON_DATA_GROUNDS - 8,706 examples, all six classes in all 12 matches"
+ },
+ "uncertainty_policy": {
+  "uncertainty_threshold": null,
+  "status": "PROJECT_POLICY_REQUIRED",
+  "note": "No threshold is declared. It must be set as a production parameter and must never be tuned on the test set.",
+  "representable_states": [
+   "UNCERTAIN_FAMILY",
+   "UNCERTAIN_SERVE_SUBTYPE",
+   "UNCERTAIN_NON_SERVE"
+  ]
+ },
+ "runtime_requirements": {
+  "target_hardware": "RTX 3060 12GB, i7-13700K, 64GB RAM",
+  "measured": false,
+  "note": "No latency, VRAM or throughput figure is claimed. Phase 20 benchmarking runs after training, on this hardware."
+ },
+ "legacy_model": {
+  "checkpoint": "outputs/stroke_models/BFMD_offline_tcn.pt",
+  "sha256": "cb4b12b225660c1cff0b21132426340717aaa1fbb189284d1db025317d5317d9",
+  "production_status": "REJECTED",
+  "note": "unchanged by this redesign; still what the dashboard serves"
+ }
+}

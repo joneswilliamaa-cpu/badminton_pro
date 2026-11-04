@@ -1,0 +1,126 @@
+{
+ "feature_schema_version": "stroke_feature_schema/1",
+ "feature_count": 19,
+ "features": [
+  {
+   "feature": "motion.pre_contact_speed",
+   "shuttleset22_source": "hit_x/hit_y of this and the previous stroke, plus frame_num",
+   "availability": "RECONSTRUCTIBLE_WITH_LOSS",
+   "note": "Annotated hit coordinates are one point per stroke, not a shuttle track. Speed over a stroke-to-stroke interval is not the project's pre-contact speed, which is measured over a short frame window immediately before contact."
+  },
+  {
+   "feature": "motion.pre_contact_direction",
+   "shuttleset22_source": "hit_x/hit_y deltas between consecutive strokes",
+   "availability": "RECONSTRUCTIBLE_WITH_LOSS",
+   "note": "Same limitation: a stroke-to-stroke bearing, not the pre-contact heading."
+  },
+  {
+   "feature": "motion.pre_observation_count",
+   "shuttleset22_source": "not present",
+   "availability": "NOT_AVAILABLE",
+   "note": "Counts how many shuttle observations the detector had before contact. ShuttleSet22 has no per-frame shuttle track, so this has no analogue."
+  },
+  {
+   "feature": "motion.post_contact_speed",
+   "shuttleset22_source": "hit_x/hit_y to landing_x/landing_y, plus frame_num",
+   "availability": "RECONSTRUCTIBLE_WITH_LOSS",
+   "note": "Hit-to-landing displacement over the interval to the next stroke approximates it, but landing is the end of flight, not a post-contact window."
+  },
+  {
+   "feature": "motion.post_contact_direction",
+   "shuttleset22_source": "hit -> landing bearing",
+   "availability": "RECONSTRUCTIBLE_WITH_LOSS",
+   "note": "Direction of the whole flight, not of the frames just after contact."
+  },
+  {
+   "feature": "motion.post_observation_count",
+   "shuttleset22_source": "not present",
+   "availability": "NOT_AVAILABLE",
+   "note": "No per-frame shuttle track exists."
+  },
+  {
+   "feature": "motion.direction_change",
+   "shuttleset22_source": "difference of the two reconstructed bearings",
+   "availability": "RECONSTRUCTIBLE_WITH_LOSS",
+   "note": "Inherits both approximations above, so its error is the larger of the two."
+  },
+  {
+   "feature": "motion.curvature_pre",
+   "shuttleset22_source": "not present",
+   "availability": "NOT_AVAILABLE",
+   "note": "Curvature needs three or more consecutive shuttle positions within one flight."
+  },
+  {
+   "feature": "motion.curvature_post",
+   "shuttleset22_source": "not present",
+   "availability": "NOT_AVAILABLE",
+   "note": "Same: no intra-flight shuttle positions."
+  },
+  {
+   "feature": "court_geometry.shuttle_court_x",
+   "shuttleset22_source": "hit_x",
+   "availability": "AVAILABLE",
+   "note": "Annotated in the dataset's court coordinate system; needs a documented transform into the project's normalised court frame."
+  },
+  {
+   "feature": "court_geometry.shuttle_court_y",
+   "shuttleset22_source": "hit_y",
+   "availability": "AVAILABLE",
+   "note": "As above."
+  },
+  {
+   "feature": "court_geometry.player_court_x",
+   "shuttleset22_source": "player_location_x",
+   "availability": "AVAILABLE",
+   "note": "Annotated striker position at contact."
+  },
+  {
+   "feature": "court_geometry.player_court_y",
+   "shuttleset22_source": "player_location_y",
+   "availability": "AVAILABLE",
+   "note": "As above."
+  },
+  {
+   "feature": "court_geometry.distance_to_net",
+   "shuttleset22_source": "derived from hit_y and the court model",
+   "availability": "AVAILABLE",
+   "note": "Computable once the coordinate transform is fixed."
+  },
+  {
+   "feature": "player_geometry.pose_body_extent_x",
+   "shuttleset22_source": "not present",
+   "availability": "NOT_AVAILABLE",
+   "note": "Requires joint coordinates. ShuttleSet22 ships annotated court AREAS and positions, not pose keypoints."
+  },
+  {
+   "feature": "player_geometry.pose_body_extent_y",
+   "shuttleset22_source": "not present",
+   "availability": "NOT_AVAILABLE",
+   "note": "As above."
+  },
+  {
+   "feature": "player_geometry.pose_coverage",
+   "shuttleset22_source": "not present",
+   "availability": "NOT_AVAILABLE",
+   "note": "A property of the project's pose estimator output. There is no estimator output to describe."
+  },
+  {
+   "feature": "shuttle_geometry.approach_direction",
+   "shuttleset22_source": "previous landing -> this hit",
+   "availability": "RECONSTRUCTIBLE_WITH_LOSS",
+   "note": "Uses the previous stroke's landing point as the approach origin."
+  },
+  {
+   "feature": "shuttle_geometry.departure_direction",
+   "shuttleset22_source": "hit -> landing bearing",
+   "availability": "RECONSTRUCTIBLE_WITH_LOSS",
+   "note": "Same quantity as post_contact_direction under this reconstruction, so the two would be near-duplicates rather than independent features."
+  }
+ ],
+ "counts": {
+  "RECONSTRUCTIBLE_WITH_LOSS": 7,
+  "NOT_AVAILABLE": 7,
+  "AVAILABLE": 5
+ },
+ "never_fill_with_constants": "An unavailable feature is not zero, not the mean and not a placeholder. A constant is a measurement the data never made, and a classifier will learn it as a signal that separates this dataset from every other."
+}

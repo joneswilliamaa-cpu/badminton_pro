@@ -1,0 +1,20 @@
+{
+ "generated_at": "2026-09-15T06:41:19.849193+00:00",
+ "players_existing_corpus": 9,
+ "players_external": 43,
+ "players_combined": 47,
+ "players_in_both": 5,
+ "overlapping_players": [
+  "Chou Tien Chen / CHOU Tien Chen",
+  "Anders Antonsen / Anders ANTONSEN",
+  "Shi Yu Qi / SHI Yuqi",
+  "Kunlavut Vitidsarn / Kunlavut VITIDSARN",
+  "Li Shi Feng / LI Shi Feng"
+ ],
+ "external_rows_touching_an_overlapping_player": 7814,
+ "why_separate_from_match_overlap": "Technique is stable across matches and tournaments, so a player in both corpora is a leakage channel match-level isolation does not close.",
+ "compounding_risk": "Shi Yu Qi and Anders Antonsen are the two players the existing corpus cannot isolate at any cost - they appear in 10 of its 12 matches - and both are in the external data. Merging adds thousands of strokes from players already on both sides of the train/test boundary.",
+ "UNSEEN_PLAYER_GENERALIZATION": "NOT_MEASURABLE",
+ "existing_corpus_components": 1,
+ "combined_components": 3
+}

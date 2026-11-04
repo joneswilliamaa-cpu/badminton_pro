@@ -1,0 +1,33 @@
+{
+ "schema": "doubles_stroke_class_definitions/1",
+ "status": "PROPOSED_NOT_APPROVED_NOT_VALIDATED",
+ "note": "The draft annotation guidance's wording, gathered beside the mapping for review. Validation needs independently labelled doubles footage; none exists. Nothing in production reads this file.",
+ "classes": {
+  "smash": {"definition": "An attacking overhead stroke hit forcefully with a downward trajectory.", "confused_with": ["drop"]},
+  "clear": {"definition": "A stroke intended to travel high and deep toward the opponent's backcourt.", "confused_with": ["lift"]},
+  "drop": {"definition": "A stroke intended to travel over the net and fall into the opponent's front court.", "confused_with": ["smash", "net_shot"]},
+  "drive": {"definition": "A fast, relatively flat stroke travelling across the court.", "confused_with": []},
+  "net_shot": {"definition": "A controlled stroke played close to the net, intended to remain near the opponent's net area.", "confused_with": ["drop", "serve"]},
+  "lift": {"definition": "An upward stroke from the front or lower court area intended to send the shuttle toward the opponent's backcourt.", "confused_with": ["clear"]},
+  "serve": {"definition": "The stroke that initiates a rally. High, low and flick are not separated.", "confused_with": ["net_shot"]}
+ },
+ "not_classes": {
+  "block": "Record as UNKNOWN, reason NOT_A_CANDIDATE_LABEL. No target label exists.",
+  "push_rush": "Record as UNKNOWN, reason POSSIBLE_PUSH_RUSH. Owner decision pending.",
+  "net_kill": "Record as UNKNOWN, reason NOT_A_CANDIDATE_LABEL. Calling it a smash would be mapping by resemblance.",
+  "press": "Record as UNKNOWN, reason NOT_A_CANDIDATE_LABEL."
+ },
+ "annotation_instructions": [
+  "Label from the video around the contact, never from where the shuttle lands.",
+  "Record the hitter separately from the stroke, and never a guessed player.",
+  "When an example sits between two labels, record UNKNOWN with reason BETWEEN_CANDIDATES and name both.",
+  "Two annotators label each event blind to each other and to any model output; a third person adjudicates disagreements.",
+  "Keep whole matches together: every event of a match belongs to one partition."
+ ],
+ "validation_requirements": {
+  "minimum_events_per_class": 30,
+  "minimum_independent_matches": 3,
+  "source_of_those_minimums": "the owner's approved minimum sample for the earlier ablation comparison (2026-10-26), proposed here and not yet approved for this purpose",
+  "agreement_measure": "Cohen's kappa between the two blind passes, per class and overall"
+ }
+}

@@ -1,0 +1,400 @@
+{
+ "raw_events_by_dataset": {
+  "ShuttleSet": 36484,
+  "ShuttleSet22": 52356,
+  "S2": 1907,
+  "BadmintonDB": 9725,
+  "BFMD": 22102
+ },
+ "raw_events": 122574,
+ "deduplicated_events": 115672,
+ "duplicates_merged": 6902,
+ "events_by_dataset": {
+  "ShuttleSet": 36483,
+  "ShuttleSet22": 45455,
+  "S2": 1907,
+  "BadmintonDB": 9725,
+  "BFMD": 22102
+ },
+ "event_types": {
+  "SERVE": 8062,
+  "CONTACT": 102259,
+  "NET_CONTACT": 419,
+  "RALLY_START": 1688,
+  "RALLY_END": 1688,
+  "BOUNCE": 1556
+ },
+ "classification_status": {
+  "REVIEW_REQUIRED": 23986,
+  "CLASSIFIED": 76810,
+  "INSUFFICIENT_EVIDENCE": 2431,
+  "MANUAL_REQUIRED": 1644,
+  "NOT_A_STROKE": 10801
+ },
+ "stroke_class_all": {
+  "drop": 9620,
+  "lift": 18692,
+  "clear": 8599,
+  "smash": 8892,
+  "net_shot": 21713,
+  "drive": 4879,
+  "low_serve": 4285,
+  "flick_serve": 130
+ },
+ "stroke_class_technically_ready": {
+  "drop": 3758,
+  "lift": 6691,
+  "clear": 3106,
+  "smash": 3448,
+  "net_shot": 9107,
+  "drive": 2274,
+  "low_serve": 1120,
+  "flick_serve": 85
+ },
+ "window_status": {
+  "VALID": 64863,
+  "SOURCE_FRAME_DEFECT": 620,
+  "MISSING_SOURCE_VIDEO": 50135,
+  "INVALID_WINDOW": 54
+ },
+ "technically_ready": 29589,
+ "production_eligible": 0,
+ "source_labels": {
+  "ShuttleSet22|放小球": 8164,
+  "ShuttleSet22|挑球": 7962,
+  "ShuttleSet|放小球": 6290,
+  "BFMD|hit": 5450,
+  "ShuttleSet|挑球": 5330,
+  "ShuttleSet22|擋小球": 4987,
+  "ShuttleSet22|長球": 4362,
+  "ShuttleSet|擋小球": 3620,
+  "ShuttleSet22|切球": 3530,
+  "ShuttleSet22|殺球": 3470,
+  "BFMD|Rally": 3376,
+  "ShuttleSet|推球": 2925,
+  "ShuttleSet|長球": 2922,
+  "BFMD|net_shot": 2875,
+  "ShuttleSet22|發短球": 2730,
+  "ShuttleSet|殺球": 2586,
+  "ShuttleSet22|推球": 2160,
+  "ShuttleSet|切球": 2144,
+  "ShuttleSet22|點扣": 2138,
+  "BFMD|lift": 2098,
+  "ShuttleSet|發短球": 2051,
+  "ShuttleSet|點扣": 1648,
+  "BFMD|bounce": 1556,
+  "ShuttleSet|未知球種": 1407,
+  "ShuttleSet|勾球": 1371,
+  "ShuttleSet|過度切球": 1356,
+  "BFMD|smash": 1354,
+  "BadmintonDB|Net-Lift-Bh": 1211,
+  "BadmintonDB|Smash": 1202,
+  "BadmintonDB|Net-Shot-Bh": 1012,
+  "BadmintonDB|Net-Lift": 947,
+  "BadmintonDB|Net-Shot": 933,
+  "ShuttleSet22|發長球": 927,
+  "BFMD|block": 919,
+  "BFMD|drop": 905,
+  "BFMD|drive": 868,
+  "BadmintonDB|Block-Bh": 857,
+  "BFMD|serve": 833,
+  "BadmintonDB|Serve": 811,
+  "ShuttleSet22|過度切球": 803,
+  "ShuttleSet22|未知球種": 712,
+  "ShuttleSet|平球": 700,
+  "BadmintonDB|Dropshot": 666,
+  "ShuttleSet22|後場抽平球": 659,
+  "ShuttleSet22|平球": 655,
+  "ShuttleSet22|勾球": 651,
+  "BFMD|clear": 606,
+  "ShuttleSet22|防守回挑": 570,
+  "ShuttleSet22|撲球": 556,
+  "BadmintonDB|Block": 541,
+  "BadmintonDB|Clear": 515,
+  "ShuttleSet|撲球": 512,
+  "BFMD|push": 510,
+  "ShuttleSet|後場抽平球": 473,
+  "BFMD|net_hit": 419,
+  "ShuttleSet|防守回抽": 406,
+  "ShuttleSet22|防守回抽": 401,
+  "S2|網前小球": 390,
+  "ShuttleSet|發長球": 373,
+  "S2|平球": 363,
+  "BadmintonDB|FAULT": 307,
+  "ShuttleSet|防守回挑": 301,
+  "S2|挑球": 261,
+  "S2|殺球": 244,
+  "S2|推撲球": 223,
+  "BadmintonDB|Clear-Bh": 175,
+  "S2|發短球": 173,
+  "BFMD|press": 155,
+  "BadmintonDB|Dropshot-Bh": 142,
+  "BadmintonDB|Drive": 113,
+  "BFMD|net_kill": 93,
+  "BadmintonDB|Drive-Bh": 90,
+  "BFMD|flick_serve": 85,
+  "S2|切球": 74,
+  "BadmintonDB|Net-Kill": 70,
+  "ShuttleSet|小平球": 68,
+  "BadmintonDB|Net-Kill-Bh": 47,
+  "BadmintonDB|Flick-Serve": 45,
+  "S2|防守回抽": 38,
+  "BadmintonDB|Smash-Bh": 36,
+  "S2|發長球": 34,
+  "S2|放小球": 27,
+  "S2|擋小球": 22,
+  "S2|小平球": 19,
+  "S2|長球": 19,
+  "ShuttleSet22|小平球": 18,
+  "S2|防守回挑": 12,
+  "S2|後場抽平球": 8,
+  "BadmintonDB|None": 5
+ },
+ "bfmd_hit_coincidence": {
+  "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F": {
+   "family": "shot_type",
+   "timeline_hits": 978,
+   "coincide_with_stroke_annotation": 978
+  },
+  "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF": {
+   "family": "shot_type",
+   "timeline_hits": 1001,
+   "coincide_with_stroke_annotation": 1001
+  },
+  "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF": {
+   "family": "shot_type",
+   "timeline_hits": 1070,
+   "coincide_with_stroke_annotation": 1070
+  },
+  "PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF": {
+   "family": "shot_type",
+   "timeline_hits": 1158,
+   "coincide_with_stroke_annotation": 1158
+  },
+  "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F": {
+   "family": "shot_type",
+   "timeline_hits": 718,
+   "coincide_with_stroke_annotation": 718
+  },
+  "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF": {
+   "family": "shot_type",
+   "timeline_hits": 1137,
+   "coincide_with_stroke_annotation": 1137
+  },
+  "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF": {
+   "family": "shot_type",
+   "timeline_hits": 624,
+   "coincide_with_stroke_annotation": 624
+  },
+  "VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F": {
+   "family": "shot_type",
+   "timeline_hits": 928,
+   "coincide_with_stroke_annotation": 928
+  },
+  "VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF": {
+   "family": "shot_type",
+   "timeline_hits": 680,
+   "coincide_with_stroke_annotation": 680
+  },
+  "YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF": {
+   "family": "shot_type",
+   "timeline_hits": 920,
+   "coincide_with_stroke_annotation": 920
+  },
+  "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F": {
+   "family": "shot_type",
+   "timeline_hits": 785,
+   "coincide_with_stroke_annotation": 785
+  },
+  "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-6-SF": {
+   "family": "shot_type",
+   "timeline_hits": 1302,
+   "coincide_with_stroke_annotation": 1302
+  },
+  "PETRONAS-Malaysia-Open-2023-Rankireddy-Shetty-IND-7-vs.-Liu-Ou-CHN-QF": {
+   "family": "hits_doubles",
+   "timeline_hits": 891,
+   "coincide_with_stroke_annotation": 0
+  },
+  "PETRONAS-Malaysia-Open-2024-Liang-Wang -CHN-1-vs.-Rankireddy-Shetty-IND-2-F": {
+   "family": "hits_doubles",
+   "timeline_hits": 618,
+   "coincide_with_stroke_annotation": 0
+  },
+  "VICTOR-China-Open-2024-Fikri-Marthin-INA-vs.-Goh-Izzuddin-MAS-7-SF": {
+   "family": "hits_doubles",
+   "timeline_hits": 615,
+   "coincide_with_stroke_annotation": 0
+  },
+  "VICTOR-China-Open-2024-Fikri-Marthin-INA-vs.-Kj-r-S-gaard-DEN-8-QF": {
+   "family": "hits_doubles",
+   "timeline_hits": 546,
+   "coincide_with_stroke_annotation": 0
+  },
+  "VICTOR-China-Open-2024-Goh-Izzuddin-MAS-7-vs.-He-Ren-CHN-5-F": {
+   "family": "hits_doubles",
+   "timeline_hits": 943,
+   "coincide_with_stroke_annotation": 0
+  },
+  "VICTOR-China-Open-2024-Ong-Teo-MAS-vs.-Alfian-Ardianto-INA-4-QF": {
+   "family": "hits_doubles",
+   "timeline_hits": 1055,
+   "coincide_with_stroke_annotation": 0
+  },
+  "VICTOR-China-Open-2024-Ong-Teo-MAS-vs.-He-Ren-CHN-5-SF": {
+   "family": "hits_doubles",
+   "timeline_hits": 782,
+   "coincide_with_stroke_annotation": 0
+  }
+ },
+ "split": {
+  "unit": "video_sha256",
+  "authority": "badminton_dataset/unified/splits (inherited), new videos assigned here",
+  "inherited_videos": 20,
+  "newly_assigned_videos": 28,
+  "inherited_from": {
+   "6c6659cc624e0914178b0465f74d72b4050a57527c57023e911c8f10bded22e2": "ShuttleSet22:Anders_Antonsen_Viktor_Axelsen_HSBC_BWF_WORLD_TOUR_FINALS_2020_Finals",
+   "25f516fd11bf591b20b6f1861a42a7d77d75521efa1415a855282d0178f4c5fe": "ShuttleSet22:Anthony_Sinisuka_Ginting_Lee_Zii_Jia_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals",
+   "a9cc7fbb2571d52b1a33b95cbe8261efcee1834badf30dabeb4182d684537763": "ShuttleSet22:Anthony_Sinisuka_Ginting_Rasmus_Gemke_YONEX_Thailand_Open_2021_QuarterFinals",
+   "872d483e4fa2f2f6ce86526dd30a926df2dea723fecea6e9594e4677dd4b0c5e": "ShuttleSet22:Carolina_Marin_An_Se_Young_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals",
+   "95a54e5d917216ddf77b282e89feb2735d7518a203ef0eebe4e7a1b4b9b21ee6": "ShuttleSet22:Carolina_Marin_Pornpawee_Chochuwong_HSBC_BWF_WORLD_TOUR_FINALS_2020_SemiFinals",
+   "3a2667b9c3412999193a58ebcb0a9ab4556a85d25094b1bcf87c71b1ce103178": "ShuttleSet22:Ng_Ka_Long_Angus_Kidambi_Srikanth_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals",
+   "4103979529a2ad187b0494b8e599d14c5cc2335a7153082ac994edabb5f02cea": "ShuttleSet22:Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals",
+   "52fc13227bcba52d357eb6b0b68fa99c54af45d785b5c2928a358d7a2be48f40": "ShuttleSet22:Pusarla_V._Sindhu_Pornpawee_Chochuwong_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals",
+   "bacad333eac979ca3fec0afa8515b2e99dc95dde2393dc3e3cc04856f52b5132": "BFMD:KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+   "27e848072e9bbf2acea81a99bbdc529a5c764fe08c7e71f1ece6f2650bac853a": "BFMD:KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+   "a6215524493bc9bb2730d0cd31b5fec44dcfa5f4a442339d2dcb207e1a9fb6c9": "BFMD:KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "9cec8cc5432e2f3095fa8d37262677c7117b4abde8d37cf8d6a418dec03fd7b3": "BFMD:PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF",
+   "251a7b61db3eff992aff7fb4f9a04149fae9eb135512db21894efb46a7eb34ba": "BFMD:PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+   "c328441670a207c190fd13b55765c38fda2bb71ff1a789c4f211727d022b5098": "BFMD:PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF",
+   "85301b979d0e97c080ba150124ff8c897b3923c8081103b7b2bce1076470919c": "BFMD:VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF",
+   "40fe3ba967842e0b43bdafb3c4e2f5653a5d9b5fb4b921a45ed90b3717281e22": "BFMD:VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F",
+   "131a35fbee8595619398d55aa5a300c2747efc87d74e453e4657ab95b38be05d": "BFMD:VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF",
+   "e9d6ba28d2c347fd903a7b3a8fc1026d98911f43f3b6721592f56e197c99e402": "BFMD:YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF",
+   "4dc9559bc6aa44eae6e9825807d204cc7ed365a4052e1cb291ca5a43def60bf0": "BFMD:YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F",
+   "a77307da9649498688365352a65d0a745d297d9f30c028e4b9543646cb03a443": "BFMD:YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-6-SF"
+  },
+  "unit_note": "every window from one video stays in one split. The 8 ShuttleSet / ShuttleSet22 duplicate matches share one sha256 AND inherit the ShuttleSet22 assignment, so both copies travel together.",
+  "algorithm": "inherit the authoritative split; assign unseen videos by keyed-hash ordering, greedy toward 70/15/15; never into unseen_video_test",
+  "events": {
+   "train": 19924,
+   "val": 4460,
+   "test": 4159,
+   "unseen_video_test": 1046
+  },
+  "videos": {
+   "train": 32,
+   "val": 7,
+   "test": 8,
+   "unseen_video_test": 1
+  },
+  "players": {
+   "train": [
+    "alex lanier",
+    "an se young",
+    "anders antonsen",
+    "angus ka long ng",
+    "anthony ginting sinisuka",
+    "axelsen viktor",
+    "carolina marin",
+    "chen chou tien",
+    "chen long",
+    "cheuk lee yiu",
+    "chia hao lee",
+    "chochuwong pornpawee",
+    "christie jonatan",
+    "feng li shi",
+    "gemke rasmus",
+    "hans-kristian solberg vittinghus",
+    "jia lee zii",
+    "katethong supanida",
+    "kento momota",
+    "kidambi srikanth",
+    "kodai naraok",
+    "kunlavut vitidsarn",
+    "neslihan yigit",
+    "pusarla sindhu v.",
+    "qi shi yu",
+    "sameer verma"
+   ],
+   "val": [
+    "anders antonsen",
+    "axelsen viktor",
+    "chen chou tien",
+    "chen long",
+    "christie jonatan",
+    "daren liew",
+    "hans-kristian solberg vittinghus",
+    "kento momota",
+    "qi shi yu",
+    "wang xing zheng"
+   ],
+   "test": [
+    "an se young",
+    "anders antonsen",
+    "blichfeldt mia",
+    "busanan ongbamrungphan",
+    "carolina marin",
+    "chen chou tien",
+    "evgeniya kosetskaya",
+    "intanon ratchanok",
+    "kento momota",
+    "li michelle",
+    "pusarla sindhu v.",
+    "wang xing zheng"
+   ],
+   "unseen_video_test": [
+    "feng li shi",
+    "qi shi yu"
+   ]
+  },
+  "matches": {
+   "train": 32,
+   "val": 7,
+   "test": 8,
+   "unseen_video_test": 1
+  },
+  "shared_players": {
+   "train&val": [
+    "anders antonsen",
+    "axelsen viktor",
+    "chen chou tien",
+    "chen long",
+    "christie jonatan",
+    "hans-kristian solberg vittinghus",
+    "kento momota",
+    "qi shi yu"
+   ],
+   "train&test": [
+    "an se young",
+    "anders antonsen",
+    "carolina marin",
+    "chen chou tien",
+    "kento momota",
+    "pusarla sindhu v."
+   ],
+   "train&unseen_video_test": [
+    "feng li shi",
+    "qi shi yu"
+   ],
+   "val&test": [
+    "anders antonsen",
+    "chen chou tien",
+    "kento momota",
+    "wang xing zheng"
+   ],
+   "val&unseen_video_test": [
+    "qi shi yu"
+   ],
+   "test&unseen_video_test": []
+  },
+  "player_independent": false,
+  "video_overlap": [],
+  "video_independent": true
+ },
+ "video_registry": {
+  "unique_videos": 74,
+  "duplicate_videos": 0
+ },
+ "duplicates": []
+}

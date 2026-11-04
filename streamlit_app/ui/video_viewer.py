@@ -68,7 +68,12 @@ def overlay_controls(state: Any, key_prefix: str = "ov") -> Dict[str, bool]:
 
 def player(original_path: Optional[str], annotated_path: Optional[str],
            key: str = "vid") -> None:
-    """Original or annotated playback. The source file is opened read-only."""
+    """Original or annotated playback. The source file is opened read-only, and only when the
+    rights records clear it."""
+    from streamlit_app.services import video_eligibility_service as VE
+    if VE.check_path(original_path)["state"] != VE.CLEARED:
+        st.caption("The rights records do not clear this video, so it is not played here.")
+        return
     choices = []
     if original_path and os.path.isfile(original_path):
         choices.append("Original video")

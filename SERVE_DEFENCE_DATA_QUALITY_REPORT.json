@@ -1,0 +1,17 @@
+{
+ "generated_at": "2026-09-15T06:31:35.995076+00:00",
+ "rows_extracted_pre_dedup": 25732,
+ "exact_duplicates_removed": 2122,
+ "rows_retained": 23610,
+ "rows_rejected": 0,
+ "rejections": [],
+ "missing_value_warnings": {
+  "MISSING_VIDEO_REFERENCE": 12849
+ },
+ "missing_video_reference_explanation": "ShuttleSet22's match.csv has NO url column, so all 12,849 of its retained rows lack a video reference. This is a property of the dataset, not a fetch error. It is reported as a missing value and the rows are RETAINED - discarding them would silently drop the larger of the two datasets.",
+ "invalid_temporal_ranges": 0,
+ "inconsistent_player_or_rally_ids": 0,
+ "corrupted_files": 0,
+ "nothing_silently_discarded": true,
+ "rejection_report_location": "this file (rejections array)"
+}

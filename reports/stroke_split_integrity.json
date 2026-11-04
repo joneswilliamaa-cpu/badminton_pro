@@ -1,0 +1,181 @@
+{
+ "split_version": "stroke_production_split/1",
+ "generated_at": "2026-09-22T06:56:05.508687+00:00",
+ "seed": 20260922,
+ "split_unit": "MATCH",
+ "why_match": "frames from one match are near-duplicates; a frame-level split measures memorisation of a match, not recognition of a stroke",
+ "source_identity": "AVAILABLE - BFMD hit_inferred files are one file per match, each carrying match_name",
+ "label_provenance": {
+  "labels": "GROUND_TRUTH - manual Label Studio annotations (from_name shotType)",
+  "per_hit_flattening": "DERIVED - hit_inferred is a deterministic reshaping of those manual annotations, not a second opinion",
+  "not_model_output": true
+ },
+ "matches_usable": 12,
+ "matches_excluded": 0,
+ "excluded": [],
+ "assignment": {
+  "PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF": "test",
+  "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF": "test",
+  "VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F": "val",
+  "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF": "val",
+  "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F": "train",
+  "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F": "train",
+  "VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF": "train",
+  "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF": "train",
+  "YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF": "train",
+  "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF": "train",
+  "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F": "train",
+  "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-6-SF": "train"
+ },
+ "per_split": {
+  "train": {
+   "matches": [
+    "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+    "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF",
+    "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F",
+    "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF",
+    "VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF",
+    "YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF",
+    "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F",
+    "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-6-SF"
+   ],
+   "match_count": 8,
+   "annotations": 7521,
+   "extracted_frames": 6601,
+   "distinct_labels": 12
+  },
+  "val": {
+   "matches": [
+    "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+    "VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F"
+   ],
+   "match_count": 2,
+   "annotations": 1998,
+   "extracted_frames": 1998,
+   "distinct_labels": 12
+  },
+  "test": {
+   "matches": [
+    "PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF",
+    "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF"
+   ],
+   "match_count": 2,
+   "annotations": 1782,
+   "extracted_frames": 1782,
+   "distinct_labels": 12
+  }
+ },
+ "overlaps": {
+  "train_and_val": [],
+  "test_and_train": [],
+  "test_and_val": []
+ },
+ "SPLIT_INTEGRITY": "ESTABLISHED",
+ "class_coverage": {
+  "smash": {
+   "train_count": 944,
+   "train_matches": 8,
+   "val_count": 204,
+   "val_matches": 2,
+   "test_count": 206,
+   "test_matches": 2,
+   "unique_match_count": 12,
+   "present_in_all_splits": true,
+   "test_count_is_zero": false
+  },
+  "drop": {
+   "train_count": 581,
+   "train_matches": 8,
+   "val_count": 132,
+   "val_matches": 2,
+   "test_count": 192,
+   "test_matches": 2,
+   "unique_match_count": 12,
+   "present_in_all_splits": true,
+   "test_count_is_zero": false
+  },
+  "clear": {
+   "train_count": 298,
+   "train_matches": 8,
+   "val_count": 84,
+   "val_matches": 2,
+   "test_count": 224,
+   "test_matches": 2,
+   "unique_match_count": 12,
+   "present_in_all_splits": true,
+   "test_count_is_zero": false
+  },
+  "drive": {
+   "train_count": 600,
+   "train_matches": 8,
+   "val_count": 162,
+   "val_matches": 2,
+   "test_count": 106,
+   "test_matches": 2,
+   "unique_match_count": 12,
+   "present_in_all_splits": true,
+   "test_count_is_zero": false
+  },
+  "lift": {
+   "train_count": 1386,
+   "train_matches": 8,
+   "val_count": 344,
+   "val_matches": 2,
+   "test_count": 368,
+   "test_matches": 2,
+   "unique_match_count": 12,
+   "present_in_all_splits": true,
+   "test_count_is_zero": false
+  },
+  "net_shot": {
+   "train_count": 1940,
+   "train_matches": 8,
+   "val_count": 606,
+   "val_matches": 2,
+   "test_count": 329,
+   "test_matches": 2,
+   "unique_match_count": 12,
+   "present_in_all_splits": true,
+   "test_count_is_zero": false
+  },
+  "high_serve": {
+   "train_count": 0,
+   "train_matches": 0,
+   "val_count": 0,
+   "val_matches": 0,
+   "test_count": 0,
+   "test_matches": 0,
+   "unique_match_count": 0,
+   "present_in_all_splits": false,
+   "test_count_is_zero": true
+  },
+  "flick_serve": {
+   "train_count": 55,
+   "train_matches": 8,
+   "val_count": 9,
+   "val_matches": 2,
+   "test_count": 21,
+   "test_matches": 2,
+   "unique_match_count": 12,
+   "present_in_all_splits": true,
+   "test_count_is_zero": false
+  },
+  "low_serve": {
+   "train_count": 0,
+   "train_matches": 0,
+   "val_count": 0,
+   "val_matches": 0,
+   "test_count": 0,
+   "test_matches": 0,
+   "unique_match_count": 0,
+   "present_in_all_splits": false,
+   "test_count_is_zero": true
+  }
+ },
+ "classes_with_zero_test_instances": [
+  "high_serve",
+  "low_serve"
+ ],
+ "CLASS_COVERAGE_STATUS": "EVALUATION_LIMITED",
+ "coverage_note": "high_serve and low_serve have zero instances in every corpus, so no split can contain them. This is not a split defect; it is the section 4 gate failure appearing again downstream."
+}

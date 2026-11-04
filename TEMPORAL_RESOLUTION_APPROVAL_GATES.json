@@ -1,0 +1,85 @@
+{
+ "generated_at": "2026-09-14T05:42:44.385045+00:00",
+ "phase": 26,
+ "experiment_id": "TEMPORAL_RESOLUTION/1",
+ "strategy_evaluated": "A_STRICT_ONE_TO_ONE_REJECTION",
+ "technical_gates": [
+  {
+   "gate": "every_retained_event_has_at_most_one_annotation",
+   "status": "PASS",
+   "strategy": "A_STRICT_ONE_TO_ONE_REJECTION"
+  },
+  {
+   "gate": "every_retained_row_has_one_label",
+   "status": "PASS",
+   "strategy": "A_STRICT_ONE_TO_ONE_REJECTION"
+  },
+  {
+   "gate": "no_contradictory_duplicate_remains",
+   "status": "PASS",
+   "strategy": "A_STRICT_ONE_TO_ONE_REJECTION"
+  },
+  {
+   "gate": "no_same_label_duplicate_remains",
+   "status": "PASS",
+   "strategy": "A_STRICT_ONE_TO_ONE_REJECTION"
+  },
+  {
+   "gate": "no_feature_vector_in_multiple_splits",
+   "status": "PASS",
+   "strategy": "A_STRICT_ONE_TO_ONE_REJECTION"
+  },
+  {
+   "gate": "all_provenance_complete",
+   "status": "PASS",
+   "strategy": "A_STRICT_ONE_TO_ONE_REJECTION"
+  },
+  {
+   "gate": "all_source_labels_remain_separate",
+   "status": "PASS",
+   "strategy": "A_STRICT_ONE_TO_ONE_REJECTION"
+  },
+  {
+   "gate": "no_label_dependent_selection_rule",
+   "status": "PASS",
+   "strategy": "A_STRICT_ONE_TO_ONE_REJECTION"
+  },
+  {
+   "gate": "results_are_deterministic",
+   "status": "PASS",
+   "strategy": "A_STRICT_ONE_TO_ONE_REJECTION"
+  },
+  {
+   "gate": "all_exclusions_are_auditable",
+   "status": "PASS",
+   "strategy": "A_STRICT_ONE_TO_ONE_REJECTION"
+  },
+  {
+   "gate": "does_not_alter_production_behaviour",
+   "status": "PASS",
+   "strategy": "A_STRICT_ONE_TO_ONE_REJECTION"
+  }
+ ],
+ "technical_gates_passed": 11,
+ "technical_gates_total": 11,
+ "all_technical_gates_pass": true,
+ "TEMPORAL_RESOLUTION_SOLUTION_FOUND": true,
+ "TEMPORAL_RESOLUTION_STATUS": "EXPERIMENTAL_ONLY",
+ "what_passing_does_and_does_not_mean": {
+  "does_mean": "Strategy A produces a dataset satisfying one-event/one-annotation/one-label/one-vector, deterministically, with auditable exclusions and no production change.",
+  "does_NOT_mean": [
+   "that the temporal-resolution mismatch is resolved - 0 of 711 contested events were resolved",
+   "that training is authorised",
+   "that any label mapping is approved",
+   "that the dataset is larger than it was before this phase - it is identical"
+  ]
+ },
+ "contested_events_resolved": 0,
+ "contested_events_excluded": 711,
+ "TRAINING_ELIGIBLE": 0,
+ "FIT_CALLS": 0,
+ "STROKE_CLASSIFIER_TRAINING_APPROVED": false,
+ "LEAKAGE_CHECKS_PASSED": false,
+ "GOVERNANCE_REVIEW_REQUIRED": true,
+ "governance_gates_still_required": "The 17 gates in TRAINING_APPROVAL_GATES.json are unchanged: 2 PASS, 15 BLOCKED. Passing the technical gates here changes none of them."
+}

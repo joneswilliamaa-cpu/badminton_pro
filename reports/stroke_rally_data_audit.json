@@ -1,0 +1,731 @@
+{
+ "audit_version": "stroke_rally_data_audit/1",
+ "note": "Read-only. Counts measured from the annotation corpus, nothing inferred.",
+ "strokes_by_dataset": {
+  "BFMD": {
+   "strokes": 11301,
+   "videos": 12,
+   "distinct_source_labels": 12,
+   "source_label_counts": {
+    "net_shot": 2875,
+    "lift": 2098,
+    "smash": 1354,
+    "block": 919,
+    "drop": 905,
+    "drive": 868,
+    "serve": 833,
+    "clear": 606,
+    "push": 510,
+    "press": 155,
+    "net_kill": 93,
+    "flick_serve": 85
+   },
+   "label_scripts": {
+    "latin": 11301
+   },
+   "mapping_status": {
+    "UNAPPROVED_AWAITING_REVIEW": 11301
+   },
+   "serve_types": {
+    "unspecified_serve": 833,
+    "flick_serve": 85
+   },
+   "with_contact_frame": 11301,
+   "without_contact_frame": 0,
+   "with_player_id": 11301,
+   "rally_id_samples": [
+    "g1_r0",
+    "g1_r1",
+    "g1_r2",
+    "g1_r3",
+    "g1_r4"
+   ]
+  },
+  "ShuttleSet22": {
+   "strokes": 52356,
+   "videos": 58,
+   "distinct_source_labels": 19,
+   "source_label_counts": {
+    "放小球": 9262,
+    "挑球": 8831,
+    "擋小球": 5628,
+    "長球": 5000,
+    "殺球": 4032,
+    "切球": 3942,
+    "發短球": 3054,
+    "推球": 2797,
+    "點扣": 2371,
+    "過度切球": 1087,
+    "未知球種": 1078,
+    "發長球": 1029,
+    "勾球": 877,
+    "平球": 794,
+    "後場抽平球": 783,
+    "撲球": 660,
+    "防守回挑": 612,
+    "防守回抽": 493,
+    "小平球": 26
+   },
+   "label_scripts": {
+    "han": 52356
+   },
+   "mapping_status": {
+    "UNAPPROVED_AWAITING_REVIEW": 52356
+   },
+   "serve_types": {
+    "short_serve": 3054,
+    "long_serve": 1029
+   },
+   "with_contact_frame": 0,
+   "without_contact_frame": 52356,
+   "with_player_id": 52356,
+   "rally_id_samples": [
+    "set1.csv::1",
+    "set1.csv::2",
+    "set1.csv::3",
+    "set1.csv::4",
+    "set1.csv::5"
+   ]
+  },
+  "S2": {
+   "strokes": 1907,
+   "videos": 3,
+   "distinct_source_labels": 15,
+   "source_label_counts": {
+    "網前小球": 390,
+    "平球": 363,
+    "挑球": 261,
+    "殺球": 244,
+    "推撲球": 223,
+    "發短球": 173,
+    "切球": 74,
+    "防守回抽": 38,
+    "發長球": 34,
+    "放小球": 27,
+    "擋小球": 22,
+    "小平球": 19,
+    "長球": 19,
+    "防守回挑": 12,
+    "後場抽平球": 8
+   },
+   "label_scripts": {
+    "han": 1907
+   },
+   "mapping_status": {
+    "UNAPPROVED_AWAITING_REVIEW": 1907
+   },
+   "serve_types": {
+    "short_serve": 173,
+    "long_serve": 34
+   },
+   "with_contact_frame": 0,
+   "without_contact_frame": 1907,
+   "with_player_id": 1907,
+   "rally_id_samples": [
+    "set1.csv::1",
+    "set1.csv::2",
+    "set1.csv::3",
+    "set1.csv::4",
+    "set1.csv::5"
+   ]
+  }
+ },
+ "rallies_by_dataset": {
+  "BFMD": {
+   "rallies": 1058,
+   "videos": 12,
+   "with_frame_boundaries": 1058,
+   "with_ms_boundaries": 1058,
+   "source_explicit": 1058,
+   "source_derived": 0,
+   "boundary_provenance": "EXPLICIT_SOURCE",
+   "rally_id_samples": [
+    "game1_r0",
+    "game1_r1",
+    "game1_r2",
+    "game1_r3",
+    "game1_r4"
+   ],
+   "duration_ms_min": 467,
+   "duration_ms_median": 7766,
+   "duration_ms_max": 60633
+  },
+  "ShuttleSet22": {
+   "rallies": 4944,
+   "videos": 58,
+   "with_frame_boundaries": 4944,
+   "with_ms_boundaries": 0,
+   "source_explicit": 0,
+   "source_derived": 4944,
+   "boundary_provenance": "DERIVED",
+   "rally_id_samples": [
+    "set1.csv::1",
+    "set1.csv::2",
+    "set1.csv::3",
+    "set1.csv::4",
+    "set1.csv::5"
+   ],
+   "duration_ms_min": null,
+   "duration_ms_median": null,
+   "duration_ms_max": null
+  },
+  "S2": {
+   "rallies": 207,
+   "videos": 3,
+   "with_frame_boundaries": 207,
+   "with_ms_boundaries": 0,
+   "source_explicit": 207,
+   "source_derived": 0,
+   "boundary_provenance": "EXPLICIT_SOURCE",
+   "rally_id_samples": [
+    "1_01_00",
+    "1_02_00",
+    "1_02_01",
+    "1_03_01",
+    "1_03_02"
+   ],
+   "duration_ms_min": null,
+   "duration_ms_median": null,
+   "duration_ms_max": null
+  }
+ },
+ "stroke_to_rally_join": {
+  "BFMD": {
+   "videos_compared": 12,
+   "stroke_ids": 1053,
+   "rally_ids": 1058,
+   "intersecting_ids": 0,
+   "videos_with_zero_overlap": 12,
+   "example": {
+    "video_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F",
+    "stroke_rally_id_sample": [
+     "g1_r0",
+     "g1_r1",
+     "g1_r10",
+     "g1_r11"
+    ],
+    "rally_rally_id_sample": [
+     "game1_r0",
+     "game1_r1",
+     "game1_r10",
+     "game1_r11"
+    ]
+   },
+   "join_works": false
+  },
+  "ShuttleSet22": {
+   "videos_compared": 58,
+   "stroke_ids": 4944,
+   "rally_ids": 4944,
+   "intersecting_ids": 4944,
+   "videos_with_zero_overlap": 0,
+   "example": null,
+   "join_works": true
+  },
+  "S2": {
+   "videos_compared": 3,
+   "stroke_ids": 207,
+   "rally_ids": 207,
+   "intersecting_ids": 0,
+   "videos_with_zero_overlap": 3,
+   "example": {
+    "video_id": "Match_001",
+    "stroke_rally_id_sample": [
+     "set1.csv::1",
+     "set1.csv::10",
+     "set1.csv::11",
+     "set1.csv::12"
+    ],
+    "rally_rally_id_sample": [
+     "1_01_00",
+     "1_02_00",
+     "1_02_01",
+     "1_03_01"
+    ]
+   },
+   "join_works": false
+  }
+ },
+ "pose_totals": {
+  "pose_rows_total": 623611,
+  "pose_rows_with_player_id": 0
+ },
+ "per_frame_coverage_sample": {
+  "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F": {
+   "contacts": 978,
+   "shuttle_frames": 26028,
+   "pose_rows": 50308,
+   "pose_distinct_frames": 25954,
+   "contacts_with_full_pose_window_+-15": 881,
+   "contacts_with_full_shuttle_window_+-15": 892,
+   "contacts_with_any_pose_in_window": 969,
+   "contacts_with_any_shuttle_in_window": 978
+  },
+  "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF": {
+   "contacts": 1001,
+   "shuttle_frames": 26227,
+   "pose_rows": 51286,
+   "pose_distinct_frames": 26522,
+   "contacts_with_full_pose_window_+-15": 911,
+   "contacts_with_full_shuttle_window_+-15": 914,
+   "contacts_with_any_pose_in_window": 994,
+   "contacts_with_any_shuttle_in_window": 1001
+  },
+  "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF": {
+   "contacts": 1070,
+   "shuttle_frames": 29269,
+   "pose_rows": 56939,
+   "pose_distinct_frames": 29071,
+   "contacts_with_full_pose_window_+-15": 925,
+   "contacts_with_full_shuttle_window_+-15": 951,
+   "contacts_with_any_pose_in_window": 1057,
+   "contacts_with_any_shuttle_in_window": 1066
+  },
+  "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-6-SF": {
+   "contacts": 1302,
+   "shuttle_frames": 36291,
+   "pose_rows": 70641,
+   "pose_distinct_frames": 35976,
+   "contacts_with_full_pose_window_+-15": 1130,
+   "contacts_with_full_shuttle_window_+-15": 1183,
+   "contacts_with_any_pose_in_window": 1261,
+   "contacts_with_any_shuttle_in_window": 1301
+  }
+ },
+ "coverage_window_frames": 15,
+ "splits": {
+  "train": {
+   "entries": 49,
+   "by_dataset": {
+    "ShuttleSet22": 40,
+    "BFMD": 8,
+    "S2": 1
+   },
+   "videos": [
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "AN_Se_Young_Gregoria_Mariska_TUNJUNG_Malaysia_Masters_2022_SemiFinals"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "AN_Se_Young_Pornpawee_CHOCHUWONG_Korea_Open_Badminton_Championships_2022_Finals"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "AN_Seyoung_PUSARLA_V._Sindhu_Korea_Open_Badminton_Championships_2022_Semi_Final"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Akane_YAMAGUCHI_AN_Se_Young_BWF_World_Championships_2022_Semi_finals"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Akane_YAMAGUCHI_AN_Se_Young_DAIHATSU_YONEX_Japan_Open_2022_Finals"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Akane_YAMAGUCHI_CHEN_Yu_Fei_BWF_World_Championships_2022_Finals"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Anders_Antonsen_Viktor_Axelsen_HSBC_BWF_WORLD_TOUR_FINALS_2020_Finals"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Anthony_Sinisuka_Ginting_Lee_Zii_Jia_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Anthony_Sinisuka_Ginting_Rasmus_Gemke_YONEX_Thailand_Open_2021_QuarterFinals"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Busanan_ONGBAMRUNGPHAN_Aakarshi_KASHYAP_YONEX_SUNRISE_India_Open_2022_Semifinals"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Busanan_ONGBAMRUNGPHAN_Supanida_KATETHONG_India_Open_2022_Finals"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "CHEN_Yu_Fei_HE_Bing_Jiao_DAIHATSU_Indonesia_Masters_2022_Semifinals"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "CHEN_Yu_Fei_Ratchanok_INTANON_Denmark_Open_2022_SemiFinals"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Carolina_MARIN_Akane_YAMAGUCHI_French_Open_2022_SemiFinals"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Carolina_Marin_An_Se_Young_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Carolina_Marin_Pornpawee_Chochuwong_HSBC_BWF_WORLD_TOUR_FINALS_2020_SemiFinals"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Chico_Aura_DWI_WARDOYO_LU_Guang_Zu_PERODUA_Malaysia_Masters_2022_Semifinals"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Chico_Aura_DWI_WARDOYO_NG_Ka_Long_Angus_Malaysia_Masters_2022_Finals"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "HE_Bing_Jiao_Carolina_MARIN_French_Open_2022_Final"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Jonatan_CHRISTIE_KIDAMBI_Srikanth_Korea_Open_Badminton_Championships_2022_SemiFinals"
+    },
+    {
+     "dataset": "BFMD",
+     "video_id": "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F"
+    },
+    {
+     "dataset": "BFMD",
+     "video_id": "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Kento_MOMOTA_Kunlavut_VITIDSARN_Malaysia_Open_2022_ Semi_finals"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Kunlavut_VITIDSARN_LEE_Zii_Jia_YONEX_GAINWARD_German_Open_2022_SemiFinals"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Kunlavut_VITIDSARN_ZHAO_Jun_ Peng_BWF_World_Championships_2022_SemiFinals"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "LEE_Zii_Jia_Kento_MOMOTA_Tota_Energies_BWF_Thomas_and_Uber_Cup_Finals_2022_Group D_Trim"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "LEE_Zii_Jia_LIEW_Daren_Thailand_Open_2022_SemiFinals_Trim"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Lakshya_SEN_LEE_Zii_Jia_All_England_Open_2022_SemiFinals"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Lakshya_SEN_LOH_Kean_Yew_YONEX_SUNRISE_India_Open_2022_ Finals"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Lee_Zii_Jia_Li_Shi_Feng_GR_TOYOTA_GAZOO_RACING_Thailand_Open_2022_Finals"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Lee_Zii_Jia_Loh_Kean_Yew_Denmark_Open_2022_Semifinals"
+    },
+    {
+     "dataset": "S2",
+     "video_id": "Match_002"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Ng_Ka_Long_Angus_Kidambi_Srikanth_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Ng_Ka_Long_Angus_Lee_Cheuk_Yiu_YONEX_Thailand_Open_2021_QuarterFinals"
+    },
+    {
+     "dataset": "BFMD",
+     "video_id": "PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF"
+    },
+    {
+     "dataset": "BFMD",
+     "video_id": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F"
+    },
+    {
+     "dataset": "BFMD",
+     "video_id": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Pusarla_V._Sindhu_Pornpawee_Chochuwong_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Rasmus_GEMKE_LEE_Cheuk_Yiu_French_Open_2022_SemiFinals"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Ratchanok_INTANON_CHEN_Yu_Fei_PETRONAS_Malaysia_Open_2022_Finals"
+    },
+    {
+     "dataset": "BFMD",
+     "video_id": "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Viktor_AXELSEN_Jonatan_CHRISTIE_Malaysia_Open_2022_SemiFinals"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Viktor_AXELSEN_Kodai_NARAOKA_YONEX_French_Open_2022_Semifinals"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Viktor_AXELSEN_Lakshya_SEN_YONEX_All_England_Open_2022_Finals"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Viktor_AXELSEN_ZHAO_Jun_Peng_Indonesia_Open_2022_Final"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Viktor_Axelsen_Kunlavut_Vitidsarn_BWF_World_Championships_2022_Finals"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Wang_Zhi_Yi_He_Bing_Jiao_Indonesia_Open_2022_Semi_finals"
+    },
+    {
+     "dataset": "BFMD",
+     "video_id": "YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF"
+    },
+    {
+     "dataset": "BFMD",
+     "video_id": "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F"
+    }
+   ]
+  },
+  "val": {
+   "entries": 11,
+   "by_dataset": {
+    "ShuttleSet22": 9,
+    "BFMD": 2
+   },
+   "videos": [
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "AN_Se_Young_Akane_YAMAGUCHI_TotalEnergies_BWF_Thomas_and_Uber_Cup_Finals_2022_Semifinals"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "An_Se_Young_Chen_Yu_Fei_PERODUA_Malaysia_Masters_2022_Finals"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "EAST_VENTURES_Indonesia_Open_2022_Zhao_Jun_Peng_PRANNOY_H._S._Semifinals"
+    },
+    {
+     "dataset": "BFMD",
+     "video_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "LI_Shi_Feng_Kodai_NARAOKAGR_Thailand_Open_2022_Semi_finals"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Ratchanok_INTANON_WANG_Zhi_Yi_Malaysia_Open_2022_SemiFinals"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "SHI_Yu Qi_LEE_Zii_Jia_Denmark_Open_2022_Final"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "SHI_Yu_Qi_Kodai_NARAOKA_Denmark_Open_2022_SemiFinals"
+    },
+    {
+     "dataset": "BFMD",
+     "video_id": "VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Viktor_AXELSEN_Anthony_Sinisuka_GINTING_DAIHATSU_INDONESIA_MASTERS_2022_Semifinals"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Viktor_AXELSEN_Rasmus_GEMKE_French_Open_2022 _Finals"
+    }
+   ]
+  },
+  "test": {
+   "entries": 10,
+   "by_dataset": {
+    "ShuttleSet22": 8,
+    "S2": 1,
+    "BFMD": 1
+   },
+   "videos": [
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Akane_YAMAGUCHI_AN_Seyoung_YONEX_All_England_Open_Badminton_Championships_2022_Finals"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Akane_YAMAGUCHI_CHEN_Yu_Fei_England_Open_2022_Semi_finals"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "HE_Bing_Jiao_CHEN_Yu_Fei_Denmark_Open_2022_Final"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "He_Bing_Jiao_Chen_Yu_Fei_GWANGJU_YONEX_Korea_Masters_2022_Final"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Kenta_NISHIMOTO_Anders_ANTONSEN_Japan_Open_2022_SemiFinals"
+    },
+    {
+     "dataset": "S2",
+     "video_id": "Match_001"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Supanida_KATETHONG_PUSARLA_V._Sindhu_India_Open_2022_SemiFinals"
+    },
+    {
+     "dataset": "BFMD",
+     "video_id": "VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Viktor_AXELSEN_Kento_MOMOTA_PETRONAS_Malaysia_Open_2022_Finals"
+    },
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "Viktor_AXELSEN_LEE_Zii_Jia_EAST_VENTURES_Indonesia_Open_2022_Semifinals"
+    }
+   ]
+  },
+  "unseen_video_test": {
+   "entries": 3,
+   "by_dataset": {
+    "ShuttleSet22": 1,
+    "S2": 1,
+    "BFMD": 1
+   },
+   "videos": [
+    {
+     "dataset": "ShuttleSet22",
+     "video_id": "CHEN_Yu_Fei_PUSARLA_V._Sindhu_Thailand_Open_2022_SemiFinals"
+    },
+    {
+     "dataset": "S2",
+     "video_id": "Match_003"
+    },
+    {
+     "dataset": "BFMD",
+     "video_id": "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-6-SF"
+    }
+   ]
+  }
+ },
+ "strokes_per_video_top": [
+  {
+   "dataset": "ShuttleSet22",
+   "video_id": "LI_Shi_Feng_Kodai_NARAOKAGR_Thailand_Open_2022_Semi_finals",
+   "strokes": 1399
+  },
+  {
+   "dataset": "ShuttleSet22",
+   "video_id": "Lakshya_SEN_LEE_Zii_Jia_All_England_Open_2022_SemiFinals",
+   "strokes": 1377
+  },
+  {
+   "dataset": "ShuttleSet22",
+   "video_id": "Chico_Aura_DWI_WARDOYO_LU_Guang_Zu_PERODUA_Malaysia_Masters_2022_Semifinals",
+   "strokes": 1308
+  },
+  {
+   "dataset": "BFMD",
+   "video_id": "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-6-SF",
+   "strokes": 1302
+  },
+  {
+   "dataset": "ShuttleSet22",
+   "video_id": "AN_Se_Young_Akane_YAMAGUCHI_TotalEnergies_BWF_Thomas_and_Uber_Cup_Finals_2022_Semifinals",
+   "strokes": 1250
+  },
+  {
+   "dataset": "ShuttleSet22",
+   "video_id": "Akane_YAMAGUCHI_CHEN_Yu_Fei_BWF_World_Championships_2022_Finals",
+   "strokes": 1224
+  },
+  {
+   "dataset": "ShuttleSet22",
+   "video_id": "Viktor_AXELSEN_LEE_Zii_Jia_EAST_VENTURES_Indonesia_Open_2022_Semifinals",
+   "strokes": 1213
+  },
+  {
+   "dataset": "ShuttleSet22",
+   "video_id": "Ng_Ka_Long_Angus_Kidambi_Srikanth_HSBC_BWF_WORLD_TOUR_FINALS_2020_QuarterFinals",
+   "strokes": 1200
+  },
+  {
+   "dataset": "ShuttleSet22",
+   "video_id": "SHI_Yu_Qi_Kodai_NARAOKA_Denmark_Open_2022_SemiFinals",
+   "strokes": 1161
+  },
+  {
+   "dataset": "BFMD",
+   "video_id": "PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF",
+   "strokes": 1158
+  },
+  {
+   "dataset": "ShuttleSet22",
+   "video_id": "Viktor_AXELSEN_Jonatan_CHRISTIE_Malaysia_Open_2022_SemiFinals",
+   "strokes": 1139
+  },
+  {
+   "dataset": "BFMD",
+   "video_id": "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF",
+   "strokes": 1137
+  },
+  {
+   "dataset": "ShuttleSet22",
+   "video_id": "Anthony_Sinisuka_Ginting_Rasmus_Gemke_YONEX_Thailand_Open_2021_QuarterFinals",
+   "strokes": 1127
+  },
+  {
+   "dataset": "ShuttleSet22",
+   "video_id": "HE_Bing_Jiao_CHEN_Yu_Fei_Denmark_Open_2022_Final",
+   "strokes": 1097
+  },
+  {
+   "dataset": "ShuttleSet22",
+   "video_id": "He_Bing_Jiao_Chen_Yu_Fei_GWANGJU_YONEX_Korea_Masters_2022_Final",
+   "strokes": 1097
+  },
+  {
+   "dataset": "ShuttleSet22",
+   "video_id": "Kenta_NISHIMOTO_Anders_ANTONSEN_Japan_Open_2022_SemiFinals",
+   "strokes": 1072
+  },
+  {
+   "dataset": "ShuttleSet22",
+   "video_id": "Lakshya_SEN_LOH_Kean_Yew_YONEX_SUNRISE_India_Open_2022_ Finals",
+   "strokes": 1071
+  },
+  {
+   "dataset": "BFMD",
+   "video_id": "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF",
+   "strokes": 1070
+  },
+  {
+   "dataset": "ShuttleSet22",
+   "video_id": "Ratchanok_INTANON_CHEN_Yu_Fei_PETRONAS_Malaysia_Open_2022_Finals",
+   "strokes": 1069
+  },
+  {
+   "dataset": "ShuttleSet22",
+   "video_id": "Busanan_ONGBAMRUNGPHAN_Supanida_KATETHONG_India_Open_2022_Finals",
+   "strokes": 1048
+  }
+ ]
+}

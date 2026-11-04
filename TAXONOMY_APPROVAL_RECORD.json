@@ -1,0 +1,168 @@
+{
+ "generated_at": "2026-09-15T06:41:19.849193+00:00",
+ "taxonomy_version": "proposed_taxonomy/1",
+ "TAXONOMY_APPROVED": false,
+ "approved_by": null,
+ "approved_at": null,
+ "registered_domain_reviewers": 0,
+ "SERVE_decision": "UNDECIDED",
+ "DEFENCE_decision": "UNDECIDED",
+ "decisions_required": {
+  "A_SERVE": {
+   "questions": [
+    "does 發短球 map to SERVE?",
+    "does 發長球 map to SERVE?",
+    "do short and long serve belong to ONE class?",
+    "are serve subclasses required?",
+    "inclusion criteria",
+    "exclusion criteria",
+    "required evidence",
+    "ambiguous cases"
+   ],
+   "evidence": {
+    "發短球": 4781,
+    "發長球": 1300
+   },
+   "blocker": "SERVE is INACTIVE in the taxonomy and absent from the seven pending definitions; admitting it needs formal expansion",
+   "decision": null
+  },
+  "B_DEFENCE": {
+   "question": "does DEFENCE name the tactical SITUATION, the physical STROKE SHAPE, the RESPONSE to an attacking shot, or another documented criterion?",
+   "why_it_must_be_decided_first": "防守回抽 is a DRIVE by shape and DEFENCE by situation; 防守回挑 is a LIFT by shape and DEFENCE by situation. Neither can be mapped until the axis is chosen. Mixing the definitions is explicitly not permitted.",
+   "current_state": "NOT_ESTABLISHED",
+   "decision": null
+  },
+  "C_DEFENSIVE_LABELS": [
+   {
+    "source_label": "防守回挑",
+    "english_gloss": "defensive return lob",
+    "proposed_project_label": "DEFENCE",
+    "strokes": 871,
+    "evidence": "upward defensive return; LIFT by shape",
+    "ambiguity": "LIFT vs DEFENCE - different axes",
+    "reviewer_decision": null,
+    "approval_status": "REQUIRES_APPROVAL"
+   },
+   {
+    "source_label": "防守回抽",
+    "english_gloss": "defensive return drive",
+    "proposed_project_label": "DEFENCE",
+    "strokes": 807,
+    "evidence": "flat defensive return; DRIVE by shape",
+    "ambiguity": "DRIVE vs DEFENCE - different axes",
+    "reviewer_decision": null,
+    "approval_status": "REQUIRES_APPROVAL"
+   }
+  ],
+  "D_RELATED_LABELS": [
+   {
+    "label": "擋小球",
+    "gloss": "return net",
+    "strokes": 8607,
+    "options": [
+     "approved project class",
+     "NEEDS_REVIEW",
+     "excluded from this training version",
+     "separate future class"
+    ],
+    "reviewer_decision": null
+   },
+   {
+    "label": "推球",
+    "gloss": "push",
+    "strokes": 5085,
+    "options": [
+     "approved project class",
+     "NEEDS_REVIEW",
+     "excluded from this training version",
+     "separate future class"
+    ],
+    "reviewer_decision": null
+   },
+   {
+    "label": "過度切球",
+    "gloss": "passive drop",
+    "strokes": 2159,
+    "options": [
+     "approved project class",
+     "NEEDS_REVIEW",
+     "excluded from this training version",
+     "separate future class"
+    ],
+    "reviewer_decision": null
+   },
+   {
+    "label": "BLOCK (BFMD 擋小球-equivalent)",
+    "gloss": "block",
+    "strokes": 919,
+    "options": [
+     "approved project class",
+     "NEEDS_REVIEW",
+     "excluded from this training version",
+     "separate future class"
+    ],
+    "reviewer_decision": null
+   },
+   {
+    "label": "LIFT (BFMD 挑球-equivalent)",
+    "gloss": "lift",
+    "strokes": 2098,
+    "options": [
+     "approved project class",
+     "NEEDS_REVIEW",
+     "excluded from this training version",
+     "separate future class"
+    ],
+    "reviewer_decision": null
+   },
+   {
+    "label": "PUSH (BFMD)",
+    "gloss": "push",
+    "strokes": 510,
+    "options": [
+     "approved project class",
+     "NEEDS_REVIEW",
+     "excluded from this training version",
+     "separate future class"
+    ],
+    "reviewer_decision": null
+   },
+   {
+    "label": "PASSIVE DROP",
+    "gloss": "passive drop",
+    "strokes": 2159,
+    "options": [
+     "approved project class",
+     "NEEDS_REVIEW",
+     "excluded from this training version",
+     "separate future class"
+    ],
+    "reviewer_decision": null
+   },
+   {
+    "label": "RETURN NET",
+    "gloss": "return net",
+    "strokes": 8607,
+    "options": [
+     "approved project class",
+     "NEEDS_REVIEW",
+     "excluded from this training version",
+     "separate future class"
+    ],
+    "reviewer_decision": null
+   }
+  ],
+  "E_MISSING_VIDEO": {
+   "fact": "ShuttleSet22's match.csv has NO url column; 12,849 retained rows have no video reference",
+   "questions": [
+    "is annotation metadata sufficient?",
+    "is video mandatory for approval?",
+    "can samples without video be approved?",
+    "how does this limit evaluation?"
+   ],
+   "default_applied": "NONE - samples are RETAINED and flagged, not rejected",
+   "decision": null
+  }
+ },
+ "nothing_decided": "Every decision field is null. No reviewer exists to fill one."
+}

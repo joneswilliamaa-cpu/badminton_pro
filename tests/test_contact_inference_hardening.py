@@ -23,6 +23,10 @@ for p in (ROOT, os.path.join(ROOT, "scripts")):
 
 import numpy as np                                                        # noqa: E402
 
+from streamlit_app.services import video_eligibility_service as _VE       # noqa: E402
+# this file generates its clips in the temp folder; no footage is read
+_CLIPS = tempfile.mkdtemp(prefix="hardening_clips_")    # this module's generated clips, and only them
+_VE.register_synthetic_dir(_CLIPS)
 from src.contact_events import timebase as TB                          # noqa: E402
 from src.contact_events import trial_inference as TI                   # noqa: E402
 from src.contact_events import trial_reader as TR                      # noqa: E402
@@ -78,7 +82,7 @@ _V = {}
 def _videos():
     if _V:
         return _V
-    d = tempfile.mkdtemp(prefix="trial_reader_test_")
+    d = tempfile.mkdtemp(prefix="trial_reader_test_", dir=_CLIPS)
     cfr = [i * 40 for i in range(160)]
     vfr, t = [], 0
     for i in range(160):
@@ -458,7 +462,7 @@ def test_17_readiness_is_not_ready_today_and_ready_only_with_every_record():
     missing = {r["prerequisite"] for r in now["prerequisites"] if not r["met"]}
     assert now["status"] == "NOT_READY"
     assert {"footage", "people", "dataset", "authorization"} <= missing
-    d = tempfile.mkdtemp()
+    d = tempfile.mkdtemp(dir=_CLIPS)
     rights = os.path.join(d, "rights.json")
     json.dump({"rights_basis_values": ["OWNED"], "declarations": [
         {"player_consent_obtained": True, "rights_basis": "OWNED"}]}, open(rights, "w"))
@@ -485,7 +489,7 @@ def test_17_readiness_is_not_ready_today_and_ready_only_with_every_record():
 
 def test_18_the_trial_display_labels_masks_and_warns():
     from streamlit.testing.v1 import AppTest
-    d = tempfile.mkdtemp()
+    d = tempfile.mkdtemp(dir=_CLIPS)
     doc = {"trial_id": "t1", "video": "sha256:abcdef123456", "source_kind": "TEST",
            "trial_version": TI.TRIAL_VERSION,
            "timebase": {"timing_class": "VFR_OR_GAPS", "nominal_fps": 25.0,
@@ -567,7 +571,13 @@ def test_19_trial_code_is_unreachable_from_production_and_the_reader_is_restored
                # for every flagged layer, built on the existing timebase module's container
                # timestamps, and the temporal contact-event detector. Both flagged, default off.
                "src.contact_events.timeline", "src.contact_events.timebase",
-               "src.contact_events.event_detector"}
+               "src.contact_events.event_detector",
+               # owner-approved 2026-11-01 (reports/DASHBOARD_WIRING_20261101.md): the side-first
+               # attribution and landing layers, attached on the flagged route only, behind
+               # config/contact_trajectory_layers.json (absent = off)
+               "src.contact_events.trajectory_layers",
+               "src.contact_events.hitter_attribution",
+               "src.contact_events.landing_estimate"}
     trial = [m for m in reached if m.startswith(("src.contact_events.trial_", "trial_apps",
                                                  "src.contact_events.data_usage"))]
     assert not trial, trial

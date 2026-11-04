@@ -25,7 +25,8 @@ from streamlit_app.services import dashboard_state as DSTATE                # no
 from streamlit_app.services import display_service as DS                    # noqa: E402
 from streamlit_app.services import evidence_service as EV                   # noqa: E402
 from streamlit_app.services import identity_service as IDS                  # noqa: E402
-from streamlit_app.services import pipeline_service as PS                   # noqa: E402
+from streamlit_app.services import pipeline_service as PS
+from streamlit_app.services import video_eligibility_service as VE                   # noqa: E402
 from streamlit_app.services import player_performance_service as PPS        # noqa: E402
 from streamlit_app.services import player_reference as PR                   # noqa: E402
 from streamlit_app.services import session_service as SS                    # noqa: E402
@@ -42,13 +43,18 @@ st.title("🎥 Video Analysis")
 
 # ==================================================================== 1. upload
 st.markdown("## 1. Upload")
+# While no video is cleared the box is shut: not one byte arrives, so nothing can be hashed.
+_eligibility = VE.processing_status()
+_blocked = _eligibility["state"] != VE.OPEN
+if _blocked:
+    st.warning(VE.blocked_text(_eligibility))
 upload_row = st.columns([3, 2])
 _limit = PS.streamlit_upload_limit_mb()
 up = upload_row[0].file_uploader(
     f"Match video (up to {_limit} MB)" if _limit else "Match video",
-    type=["mp4", "mov", "avi", "mkv"], key="va_upload")
+    type=["mp4", "mov", "avi", "mkv"], key="va_upload", disabled=_blocked)
 typed = upload_row[1].text_input("…or a path already on this machine", "",
-                                 key="va_path")
+                                 key="va_path", disabled=_blocked)
 upload_row[1].caption("For a large file already on this machine, pasting the path is "
                       "faster: it is read in place rather than copied through the "
                       "browser.")
@@ -67,6 +73,7 @@ if up is not None:
         try:
             with st.spinner(f"Storing {up.name}…"):
                 stored = PS.store_upload_stream(up)
+                stored = PS.require_eligible_upload(stored)
             st.session_state["uploaded_video"] = stored
             st.session_state["video_id"] = stored["video_id"]
             st.session_state["_upload_fingerprint"] = fingerprint
@@ -227,7 +234,8 @@ left, right = st.columns([3, 2])
 
 with left:
     video_path = analysis.get("annotated_video") or analysis.get("video")
-    if video_path and os.path.isfile(str(video_path)):
+    if video_path and os.path.isfile(str(video_path)) and \
+            VE.check(analysis)["state"] == VE.CLEARED:
         st.video(str(video_path))
     else:
         st.info("The source video is not available at its recorded path, so it cannot "

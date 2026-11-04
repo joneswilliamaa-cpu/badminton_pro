@@ -1,0 +1,12 @@
+{
+ "label_version": "approved_stroke_labels/1",
+ "generated_at": "2026-09-15T04:47:20.722657+00:00",
+ "approved": [],
+ "rejected": [],
+ "ambiguous": [],
+ "needs_review": [],
+ "approved_count": 0,
+ "blocker": "no reviewer with role BADMINTON_DOMAIN_REVIEWER or APPROVING_AUTHORITY is registered",
+ "candidates_available_for_review": 759,
+ "note": "Empty by refusal, not by omission. label_review.record() raises unless the reviewer_id resolves in the live registry AND the source label carries an approved mapping. Both fail today."
+}

@@ -1,0 +1,7 @@
+prototype,window_frames,total_project_events,additional_events_created,events_split,events_merged,missed_contacts_introduced,false_splits_introduced,detector_changed,matched_bfmd_annotations,complete_19_vectors,eligible_rows,additional_eligible_rows_vs_strategy_A,contested_events_resolved,collision_groups_remaining,contradictory_groups_remaining,same_label_groups_remaining,excluded_rows,unresolved_rows,clean_matches_lost,collision_matches_removed,removal_ratio_collision_per_clean,coverage_loss_matched,duplicate_feature_vectors,cross_split_leakage,cross_video_leakage,provenance_incomplete,one_event_one_label_pass,duplicate_vector_check_pass,cross_split_leakage_check_pass,determinism_check_pass,MISMATCH_RESOLVED,INVARIANT_SATISFIED_BY,technically_viable
+BASELINE_UNCHANGED,15,8476,0,0,0,0,0,False,4158,915,759,0,0,400,379,21,3310,805,0,0,,0,0,0,0,0,False,True,True,True,False,EXCLUSION,False
+P1_WINDOW_9,9,8476,0,0,0,0,0,False,3688,1002,786,27,371,24,22,2,3780,48,84,386,4.6,470,0,0,0,0,False,True,True,True,True,MIXED,False
+P1_WINDOW_7,7,8476,0,0,0,0,0,False,3627,993,781,22,386,6,6,0,3841,12,124,407,3.28,531,0,0,0,0,False,True,True,True,True,MIXED,False
+P1_WINDOW_5,5,8476,0,0,0,0,0,False,3554,984,775,16,379,1,1,0,3914,2,180,424,2.36,604,0,0,0,0,False,True,True,True,True,MIXED,False
+P1_WINDOW_4,4,8476,0,0,0,0,0,False,3507,976,770,11,377,1,1,0,3961,2,225,426,1.89,651,0,0,0,0,False,True,True,True,True,MIXED,False
+P1_WINDOW_3,3,8476,0,0,0,0,0,False,3425,956,755,-4,361,1,1,0,4043,2,291,442,1.52,733,0,0,0,0,False,True,True,True,True,MIXED,False

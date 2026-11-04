@@ -71,7 +71,9 @@ def sequence_images(video: Optional[str], sequence: list, pad: float = 0.35) -> 
     """Policy v4 crossing cards: each frame of the short synchronized sequence, cropped to the
     region around both players, with Player 1 / Player 2 boxes drawn. A frame that cannot be
     read is None (shown as unavailable), never a substitute."""
-    if not video or not os.path.exists(video):
+    from streamlit_app.services import video_eligibility_service as VE
+    if not video or not os.path.exists(video) or \
+            VE.check_path(video)["state"] != VE.CLEARED:
         return [None] * len(sequence)
     import cv2
     colours = {1: (0, 200, 255), 2: (255, 80, 200)}

@@ -1,0 +1,76 @@
+{
+ "generated_at": "2026-09-14T15:25:59.795163+00:00",
+ "phase": 29,
+ "split_unit": "match",
+ "deterministic": true,
+ "method": "largest match first into the partition furthest below its target share; ties broken by match id, so the assignment is reproducible",
+ "targets": {
+  "TRAIN": 0.6,
+  "VALIDATION": 0.2,
+  "TEST": 0.2
+ },
+ "assignment": {
+  "PETRONAS-Malaysia-Open-2025-Kodai-Naraok-JPN-8-vs.-Anders-Antonsen-DEN-2-SF": "TRAIN",
+  "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-7-SF": "TRAIN",
+  "KAPAL-API-Indonesia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-3-SF": "TRAIN",
+  "KAPAL-API-Indonesia-Open-2025-Anders-Antonsen-DEN-3-vs.-Chou-Tien-Chen-TPE-6-F": "TEST",
+  "KAPAL-API-Indonesia-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Kunlavut-Vitidsarn-THA-2-SF": "VALIDATION",
+  "PETRONAS-Malaysia-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Anders-Antonsen-DEN-2-F": "TRAIN",
+  "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Li-Shi-Feng-CHN-6-SF": "VALIDATION",
+  "VICTOR-China-Open-2025-Chou-Tien-Chen-TPE-6-vs.-Shi-Yu-Qi-CHN-3-SF": "TRAIN",
+  "VICTOR-China-Open-2025-Wang-Zheng-Xing-CHN-vs.-Anders-Antonsen-DEN-2-SF": "TEST",
+  "YONEX-All-England-Open-2025-Lee-Chia-Hao-TPE-vs.-Alex-Lanier-FRA-SF": "TRAIN",
+  "YONEX-All-England-Open-2025-Shi-Yu-Qi-CHN-1-vs.-Lee-Chia-Hao-TPE-F": "TEST",
+  "VICTOR-China-Open-2025-Shi-Yu-Qi-CHN-3-vs.-Wang-Zheng-Xing-CHN-F": "VALIDATION"
+ },
+ "counts": {
+  "TEST": 152,
+  "VALIDATION": 150,
+  "TRAIN": 457
+ },
+ "train_greater_than_test": true,
+ "replaces_defective_split": {
+  "TRAIN": 276,
+  "VALIDATION": 183,
+  "TEST": 300,
+  "defect": "TEST exceeded TRAIN"
+ },
+ "per_split_class_counts": {
+  "TEST": {
+   "lift": 32,
+   "net_shot": 83,
+   "clear": 6,
+   "drop": 10,
+   "drive": 11,
+   "smash": 10
+  },
+  "VALIDATION": {
+   "drop": 14,
+   "net_shot": 80,
+   "drive": 8,
+   "lift": 28,
+   "smash": 10,
+   "clear": 10
+  },
+  "TRAIN": {
+   "net_shot": 186,
+   "lift": 101,
+   "drop": 49,
+   "drive": 26,
+   "clear": 47,
+   "smash": 48
+  }
+ },
+ "class_totals": {
+  "lift": 161,
+  "net_shot": 349,
+  "clear": 63,
+  "drop": 73,
+  "drive": 45,
+  "smash": 68
+ },
+ "no_match_in_two_splits": true,
+ "isolation": "the split unit is the match, so no rally, event or frame can span a partition",
+ "APPROVED": false,
+ "approval_note": "This split is COMPUTED and deterministic. It is not approved: T07 split policy remains BLOCKED and no owner is recorded."
+}

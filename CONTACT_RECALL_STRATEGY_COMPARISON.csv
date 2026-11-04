@@ -1,0 +1,10 @@
+strategy,verdict,newly_created_events,recovered_annotations,duplicate_events,creates_unsupported_events,uses_source_labels,deterministic,cross_video_isolation_preserved,reason
+S0_CURRENT_THRESHOLD_0.08,BASELINE,0,0,0,False,False,True,True,"the production configuration, unchanged"
+S1_LOWER_PROXIMITY_THRESHOLD,REJECTED,UNKNOWN,,0,True,False,True,True,"Even 25x looser recovers only 68%. A criterion that permissive stops being a proximity test, and the false-positive cost cannot be measured against any ground truth."
+S2_MODIFIED_SHUTTLE_EVIDENCE_REQUIREMENT,NOT_EVALUABLE,UNKNOWN,UNKNOWN,0,False,False,True,True,The shuttle is already detected at 92% of missed contacts; relaxing the requirement does not address a gap of 0.5 racket diagonals.
+S3_HIGHER_TEMPORAL_SAMPLING,REJECTED,0,0,0,False,False,True,True,Widening the scan to +-15 frames leaves the median gap at 0.239 - three times the threshold. More frames do not bring the shuttle nearer a racket.
+S4_ALTERED_SMOOTHING,NOT_APPLICABLE,,,0,False,False,True,True,no smoothing stage exists
+S5_ALTERED_COOLDOWN,NOT_APPLICABLE,,,0,False,False,True,True,no cooldown or suppression parameter exists
+S6_EXPANDED_TEMPORAL_CONTEXT,UNRESOLVED,,,0,False,False,True,True,"temporal_support is PRESENT on 100% of observations in both groups, so context availability does not separate them"
+S7_CANDIDATE_RETENTION_BEFORE_PROMOTION,REJECTED,,3310,0,False,False,True,True,"Recovers 3,310 annotations only by accepting events the project graded AMBIGUOUS or not-a-candidate. That promotes refused evidence and detects nothing new."
+S8_PLAYER_AWARE_EVENT_SEPARATION,BLOCKED,,,0,False,False,True,True,player evidence is LAYER_DISABLED on 100% of observations and no project-track to BFMD-player mapping exists

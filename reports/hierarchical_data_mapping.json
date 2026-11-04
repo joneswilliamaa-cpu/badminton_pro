@@ -1,0 +1,148 @@
+{
+ "report_version": "hierarchical_data_mapping/1",
+ "generated_at": "2026-09-22T16:57:45.150908+00:00",
+ "canonical_taxonomy": [
+  "Smash",
+  "Drop",
+  "Clear",
+  "Drive",
+  "Lift",
+  "Net Shot",
+  "High Serve",
+  "Flick Serve",
+  "Low Serve"
+ ],
+ "adapters": {
+  "BFMD": {
+   "dataset": "BFMD",
+   "total": 11301,
+   "training_eligible": 0,
+   "by_mapping_status": {
+    "AMBIGUOUS": 833,
+    "REJECTED": 1677,
+    "DIRECT": 8791
+   },
+   "eligible_by_class": {},
+   "license_status": "RESTRICTED"
+  },
+  "ShuttleSet22": {
+   "dataset": "ShuttleSet22",
+   "total": 52356,
+   "training_eligible": 0,
+   "by_mapping_status": {
+    "CANDIDATE": 35944,
+    "UNMAPPED": 16412
+   },
+   "eligible_by_class": {},
+   "license_status": "APPROVED"
+  }
+ },
+ "per_model_evidence": {
+  "stroke_family_classifier": {
+   "classes": [
+    "SERVE",
+    "NON_SERVE"
+   ],
+   "SERVE_examples": 918,
+   "NON_SERVE_examples": 10383,
+   "matches": 12,
+   "class_imbalance_ratio": 11.31,
+   "needs_serve_subtype_evidence": false,
+   "data_state": "SUFFICIENT_ON_DATA_GROUNDS",
+   "blocked_by": [
+    "BFMD license RESTRICTED"
+   ]
+  },
+  "non_serve_stroke_classifier": {
+   "classes": [
+    "Smash",
+    "Drop",
+    "Clear",
+    "Drive",
+    "Lift",
+    "Net Shot"
+   ],
+   "examples_per_class": {
+    "Smash": 1354,
+    "Net Shot": 2875,
+    "Drive": 868,
+    "Lift": 2098,
+    "Clear": 606,
+    "Drop": 905
+   },
+   "total_examples": 8706,
+   "matches_per_class": {
+    "Smash": 12,
+    "Net Shot": 12,
+    "Drive": 12,
+    "Lift": 12,
+    "Clear": 12,
+    "Drop": 12
+   },
+   "matches_containing_all_six": 12,
+   "needs_serve_subtype_evidence": false,
+   "data_state": "SUFFICIENT_ON_DATA_GROUNDS",
+   "blocked_by": [
+    "BFMD license RESTRICTED"
+   ]
+  },
+  "serve_subtype_classifier": {
+   "classes": [
+    "High Serve",
+    "Flick Serve",
+    "Low Serve"
+   ],
+   "approved_examples": {
+    "High Serve": 0,
+    "Flick Serve": 0,
+    "Low Serve": 0
+   },
+   "review_pool": 918,
+   "data_state": "INSUFFICIENT",
+   "blocked_by": [
+    "0 approved human annotations",
+    "BFMD license RESTRICTED"
+   ]
+  }
+ },
+ "player_overlap": {
+  "distinct_players": 9,
+  "players_in_multiple_matches": 6,
+  "player_match_counts": {
+   "Anders Antonsen": 5,
+   "Chou Tien Chen": 3,
+   "Kunlavut Vitidsarn": 1,
+   "Shi Yu Qi": 7,
+   "Kodai Naraok": 1,
+   "Li Shi Feng": 2,
+   "Wang Zheng Xing": 2,
+   "Alex Lanier": 1,
+   "Lee Chia Hao": 2
+  },
+  "player_independent_split_supported": false,
+  "claim_rule": "Match-level splitting is ESTABLISHED and gives match independence. It does NOT give player independence: 9 distinct players cover 12 matches and one appears in 7 of them, so every feasible split shares players across train and test. Player-independent generalization must NOT be claimed from this corpus.",
+  "consequence": "A model may learn a player rather than a stroke, and the held-out score would not reveal it. Report match-level generalization only."
+ },
+ "license_gate": {
+  "BFMD": {
+   "status": "RESTRICTED",
+   "evidence": "README declares BWF TV video copyright and 'do not redistribute'; no annotation licence",
+   "production_training": "BLOCKED"
+  },
+  "ShuttleSet22": {
+   "status": "APPROVED",
+   "evidence": "MIT, Copyright (c) 2022 Wei-Yao Wang, /LICENSE HTTP 200",
+   "production_training": "PERMITTED_BUT_NO_MEDIA"
+  },
+  "CoachAI Track 1": {
+   "status": "UNKNOWN",
+   "evidence": "never fetched",
+   "production_training": "BLOCKED"
+  },
+  "BadmintonDB": {
+   "status": "UNKNOWN",
+   "evidence": "not on disk",
+   "production_training": "BLOCKED"
+  }
+ }
+}

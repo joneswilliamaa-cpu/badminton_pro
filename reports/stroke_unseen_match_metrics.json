@@ -1,0 +1,80 @@
+{
+ "status": "NOT_ESTABLISHED",
+ "reason": "no_candidate_model_and_no_human_annotated_unseen_match",
+ "detail": "No 9-class model was trained. The release gate stopped at its hard requirement (serve subtypes): high_serve and low_serve have 0 instances in every corpus in this repository. Inventing these numbers, or reporting the 7 trainable classes as if they were the 9, would be the specific dishonesty this gate exists to prevent.",
+ "generated_at": "2026-09-22T04:52:42.458216+00:00",
+ "unseen_match_id": null,
+ "was_excluded_from_train_val_test": null,
+ "human_annotation": {
+  "exists": false,
+  "note": "No human-annotated unseen match exists. The project's own records put the human reviewer budget at 0, so this cannot be produced by engineering effort alone."
+ },
+ "event_precision": null,
+ "event_recall": null,
+ "event_f1": null,
+ "per_class": {
+  "smash": {
+   "precision": null,
+   "recall": null,
+   "f1": null,
+   "status": "NOT_ESTABLISHED"
+  },
+  "drop": {
+   "precision": null,
+   "recall": null,
+   "f1": null,
+   "status": "NOT_ESTABLISHED"
+  },
+  "clear": {
+   "precision": null,
+   "recall": null,
+   "f1": null,
+   "status": "NOT_ESTABLISHED"
+  },
+  "drive": {
+   "precision": null,
+   "recall": null,
+   "f1": null,
+   "status": "NOT_ESTABLISHED"
+  },
+  "lift": {
+   "precision": null,
+   "recall": null,
+   "f1": null,
+   "status": "NOT_ESTABLISHED"
+  },
+  "net_shot": {
+   "precision": null,
+   "recall": null,
+   "f1": null,
+   "status": "NOT_ESTABLISHED"
+  },
+  "high_serve": {
+   "precision": null,
+   "recall": null,
+   "f1": null,
+   "status": "NOT_ESTABLISHED"
+  },
+  "flick_serve": {
+   "precision": null,
+   "recall": null,
+   "f1": null,
+   "status": "NOT_ESTABLISHED"
+  },
+  "low_serve": {
+   "precision": null,
+   "recall": null,
+   "f1": null,
+   "status": "NOT_ESTABLISHED"
+  }
+ },
+ "temporal": {
+  "mean_frame_error": null,
+  "median_frame_error": null,
+  "p95_frame_error": null,
+  "max_frame_error": null,
+  "status": "NOT_ESTABLISHED",
+  "threshold_note": "No production temporal threshold is declared anywhere in this repository. Had these been measured, the correct status would be MEASURED_ONLY, not PASS."
+ },
+ "unknown_rate": null
+}

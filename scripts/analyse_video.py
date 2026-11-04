@@ -198,6 +198,14 @@ def main() -> int:
                     default=None)
     a = ap.parse_args()
 
+    # Before the session registers the file's digest, before anything opens it.
+    from streamlit_app.services import video_eligibility_service as VE
+    answer = VE.check_path(a.video)
+    if answer["state"] != VE.CLEARED:
+        emit("REFUSED", {"code": "VIDEO_NOT_ELIGIBLE", "reasons": answer.get("reasons")})
+        print("VIDEO_NOT_ELIGIBLE: %s" % ", ".join(answer.get("reasons") or []), file=sys.stderr)
+        return 3
+
     import yaml
     from src import experimental_full_stack as EFS
     from src.config_validation import apply_validated_thresholds

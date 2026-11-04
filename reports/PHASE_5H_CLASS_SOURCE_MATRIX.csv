@@ -1,0 +1,10 @@
+class,source_a,source_b,source_c,missing_cells,domains,domains_meeting_30_3_floor
+smash,17,0,0,source_b+source_c,"{""BFMD"": 17}",none
+drop,7,0,0,source_b+source_c,"{""BFMD"": 7}",none
+clear,2,0,0,source_b+source_c,"{""BFMD"": 2}",none
+drive,9,0,0,source_b+source_c,"{""BFMD"": 9}",none
+lift,19,0,0,source_b+source_c,"{""BFMD"": 19}",none
+net_shot,38,0,0,source_b+source_c,"{""BFMD"": 38}",BFMD
+high_serve,3,0,0,source_b+source_c,"{""ShuttleSet"": 3}",none
+flick_serve,28,0,0,source_b+source_c,"{""BFMD"": 28}",none
+low_serve,313,0,0,source_b+source_c,"{""ShuttleSet"": 313}",ShuttleSet

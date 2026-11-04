@@ -1,0 +1,10 @@
+stroke_class,total_any_source,with_constructible_window,direct_mapped_with_window,human_approved,training_eligible,distinct_matches,distinct_players,sources
+smash,6005,1354,1354,0,0,12,9,BFMD=1354;RoboflowPoseKeypoints=619;ShuttleSet22=4032
+drop,4847,905,905,0,0,12,9,BFMD=905;ShuttleSet22=3942
+clear,5606,606,606,0,0,12,9,BFMD=606;ShuttleSet22=5000
+drive,1662,868,868,0,0,12,9,BFMD=868;ShuttleSet22=794
+lift,11507,2098,2098,0,0,12,9,BFMD=2098;RoboflowPoseKeypoints=578;ShuttleSet22=8831
+net_shot,12696,2875,2875,0,0,12,9,BFMD=2875;RoboflowPoseKeypoints=559;ShuttleSet22=9262
+high_serve,1029,0,0,0,0,0,0,ShuttleSet22=1029
+flick_serve,85,85,85,0,0,12,9,BFMD=85
+low_serve,3054,0,0,0,0,0,0,ShuttleSet22=3054

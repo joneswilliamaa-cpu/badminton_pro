@@ -20,6 +20,10 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+from streamlit_app.services import video_eligibility_service as _VE       # noqa: E402
+# this file generates its clips in the temp folder; no footage is read
+_CLIPS = tempfile.mkdtemp(prefix="sync_clips_")         # this module's generated clips, and only them
+_VE.register_synthetic_dir(_CLIPS)
 from src.components.video_reader import VideoReader
 from _runner import main
 
@@ -33,7 +37,7 @@ def synth_video():
     """A video whose frame content encodes its own index, so drift is detectable."""
     if "path" in _TMP:
         return _TMP["path"]
-    d = tempfile.mkdtemp(prefix="unified_sync_")
+    d = tempfile.mkdtemp(prefix="unified_sync_", dir=_CLIPS)
     p = os.path.join(d, "synth.mp4")
     vw = cv2.VideoWriter(p, cv2.VideoWriter_fourcc(*"mp4v"), FPS, (W, H))
     for i in range(N):

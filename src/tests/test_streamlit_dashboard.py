@@ -214,7 +214,29 @@ def test_21_validation_never_claims_to_know_the_sport():
     assert "declared by the operator" in v["content_claim_note"]
 
 
-def test_22_a_real_video_yields_metadata():
+def test_22_a_video_yields_metadata_and_an_uncleared_one_is_refused_before_decoding():
+    """Metadata from a GENERATED clip, registered as generated. A real video from the stored
+    analyses is decoded only if the rights records clear it; otherwise it is refused before the
+    decoder. Until 2026-11-02 this test decoded that real video, whatever its records said."""
+    import shutil
+    import tempfile
+    import cv2
+    import numpy as np
+    from streamlit_app.services import video_eligibility_service as VE
+    d = tempfile.mkdtemp()
+    try:
+        path = os.path.join(d, "generated.mp4")
+        vw = cv2.VideoWriter(path, cv2.VideoWriter_fourcc(*"mp4v"), 25, (320, 180))
+        for i in range(30):
+            vw.write(np.full((180, 320, 3), (i * 8) % 256, np.uint8))
+        vw.release()
+        with VE.register_synthetic_scoped(path):
+            v = PS.validate_video(path)
+        assert v["valid"] is True, v
+        for f in ("fps", "resolution", "codec", "frame_count", "duration_seconds"):
+            assert f in v, f
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
     vids = glob.glob(os.path.join(PS.UPLOAD_DIR, "*.mp4"))
     src = os.path.join(ROOT, "outputs", "analysis")
     if not vids and os.path.isdir(src):
@@ -224,12 +246,15 @@ def test_22_a_real_video_yields_metadata():
             if p and os.path.isfile(p):
                 vids = [p]
                 break
-    if not vids:
+    if not vids or VE.check_path(vids[0])["state"] == VE.CLEARED:
         return
-    v = PS.validate_video(vids[0])
-    assert v["valid"] is True
-    for f in ("fps", "resolution", "codec", "frame_count", "duration_seconds"):
-        assert f in v, f
+    real, opened = cv2.VideoCapture, []
+    cv2.VideoCapture = lambda *a, **k: opened.append(a) or real(*a, **k)
+    try:
+        v = PS.validate_video(vids[0])
+    finally:
+        cv2.VideoCapture = real
+    assert v["valid"] is False and v["error_code"] == "VIDEO_NOT_ELIGIBLE" and not opened, v
 
 
 def test_23_the_container_frame_count_is_labelled_a_claim():

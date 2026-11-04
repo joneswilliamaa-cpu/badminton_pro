@@ -193,7 +193,9 @@ def answers(doc: dict, store: Optional[IC.ConfirmationStore] = None) -> List[dic
 def crops(video: Optional[str], frames: List[dict], margin: float = 0.15) -> List[Any]:
     """RGB crops of the given {frame, bbox} for display; a frame that cannot be read is
     None (shown as unavailable), never a substitute frame."""
-    if not video or not os.path.exists(video):
+    from streamlit_app.services import video_eligibility_service as VE
+    if not video or not os.path.exists(video) or \
+            VE.check_path(video)["state"] != VE.CLEARED:
         return [None] * len(frames)
     import cv2
     cap = cv2.VideoCapture(video)

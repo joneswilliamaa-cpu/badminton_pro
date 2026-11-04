@@ -1,0 +1,25 @@
+{
+ "manifest_version": "stroke_cleaning_manifest/1",
+ "generated_at": "2026-09-22T04:52:42.458216+00:00",
+ "transformations_applied": [
+  {
+   "step": "label_source_selection",
+   "action": "read dataset/BFMD_data/annotations/hit_inferred rather than shot_type",
+   "reason": "shot_type is a Label Studio export whose timelinelabels mix stroke names with interval markers (hit, Rally, replay, bounce, net_hit, point intervals). Counting those as strokes produced a label vocabulary of 1 and made every real class appear absent.",
+   "records_affected": "all",
+   "reversible": true
+  },
+  {
+   "step": "match_level_exclusion",
+   "action": "exclude matches with 0 extracted frames",
+   "reason": "labels without media cannot produce the 104-feature 31-frame window the model consumes",
+   "records_affected": 0,
+   "excluded": []
+  }
+ ],
+ "no_label_was_renamed": true,
+ "no_label_was_merged": true,
+ "no_label_was_mapped_into_a_production_class": true,
+ "records_silently_discarded": 0,
+ "note": "Every exclusion above is recorded with its reason, original match id and annotation count. Nothing was dropped without a record."
+}

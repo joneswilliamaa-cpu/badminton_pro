@@ -1,0 +1,111 @@
+{
+ "generated_at": "2026-09-14T15:25:59.795163+00:00",
+ "phase": 29,
+ "EXPERIMENTAL_ONLY": true,
+ "production_detector_changed": false,
+ "no_strategy_adopted": true,
+ "strategies": [
+  {
+   "strategy": "S0_CURRENT_THRESHOLD_0.08",
+   "newly_created_events": 0,
+   "recovered_annotations": 0,
+   "false_positives": "N/A (baseline)",
+   "verdict": "BASELINE",
+   "reason": "the production configuration, unchanged",
+   "duplicate_events": 0,
+   "cross_video_isolation_preserved": true,
+   "deterministic": true,
+   "uses_source_labels": false,
+   "creates_unsupported_events": false
+  },
+  {
+   "strategy": "S1_LOWER_PROXIMITY_THRESHOLD",
+   "newly_created_events": "UNKNOWN",
+   "recovered_annotations_at_0.3": 89,
+   "recovered_annotations_at_2.0": 171,
+   "false_positives": "UNMEASURABLE - no contact ground truth exists",
+   "verdict": "REJECTED",
+   "reason": "Even 25x looser recovers only 68%. A criterion that permissive stops being a proximity test, and the false-positive cost cannot be measured against any ground truth.",
+   "duplicate_events": 0,
+   "cross_video_isolation_preserved": true,
+   "deterministic": true,
+   "uses_source_labels": false,
+   "creates_unsupported_events": true
+  },
+  {
+   "strategy": "S2_MODIFIED_SHUTTLE_EVIDENCE_REQUIREMENT",
+   "newly_created_events": "UNKNOWN",
+   "recovered_annotations": "UNKNOWN",
+   "verdict": "NOT_EVALUABLE",
+   "reason": "The shuttle is already detected at 92% of missed contacts; relaxing the requirement does not address a gap of 0.5 racket diagonals.",
+   "duplicate_events": 0,
+   "cross_video_isolation_preserved": true,
+   "deterministic": true,
+   "uses_source_labels": false,
+   "creates_unsupported_events": false
+  },
+  {
+   "strategy": "S3_HIGHER_TEMPORAL_SAMPLING",
+   "newly_created_events": 0,
+   "recovered_annotations": 0,
+   "verdict": "REJECTED",
+   "reason": "Widening the scan to +-15 frames leaves the median gap at 0.239 - three times the threshold. More frames do not bring the shuttle nearer a racket.",
+   "duplicate_events": 0,
+   "cross_video_isolation_preserved": true,
+   "deterministic": true,
+   "uses_source_labels": false,
+   "creates_unsupported_events": false
+  },
+  {
+   "strategy": "S4_ALTERED_SMOOTHING",
+   "verdict": "NOT_APPLICABLE",
+   "reason": "no smoothing stage exists",
+   "duplicate_events": 0,
+   "cross_video_isolation_preserved": true,
+   "deterministic": true,
+   "uses_source_labels": false,
+   "creates_unsupported_events": false
+  },
+  {
+   "strategy": "S5_ALTERED_COOLDOWN",
+   "verdict": "NOT_APPLICABLE",
+   "reason": "no cooldown or suppression parameter exists",
+   "duplicate_events": 0,
+   "cross_video_isolation_preserved": true,
+   "deterministic": true,
+   "uses_source_labels": false,
+   "creates_unsupported_events": false
+  },
+  {
+   "strategy": "S6_EXPANDED_TEMPORAL_CONTEXT",
+   "verdict": "UNRESOLVED",
+   "reason": "temporal_support is PRESENT on 100% of observations in both groups, so context availability does not separate them",
+   "duplicate_events": 0,
+   "cross_video_isolation_preserved": true,
+   "deterministic": true,
+   "uses_source_labels": false,
+   "creates_unsupported_events": false
+  },
+  {
+   "strategy": "S7_CANDIDATE_RETENTION_BEFORE_PROMOTION",
+   "recovered_annotations": 3310,
+   "verdict": "REJECTED",
+   "reason": "Recovers 3,310 annotations only by accepting events the project graded AMBIGUOUS or not-a-candidate. That promotes refused evidence and detects nothing new.",
+   "duplicate_events": 0,
+   "cross_video_isolation_preserved": true,
+   "deterministic": true,
+   "uses_source_labels": false,
+   "creates_unsupported_events": false
+  },
+  {
+   "strategy": "S8_PLAYER_AWARE_EVENT_SEPARATION",
+   "verdict": "BLOCKED",
+   "reason": "player evidence is LAYER_DISABLED on 100% of observations and no project-track to BFMD-player mapping exists",
+   "duplicate_events": 0,
+   "cross_video_isolation_preserved": true,
+   "deterministic": true,
+   "uses_source_labels": false,
+   "creates_unsupported_events": false
+  }
+ ]
+}
