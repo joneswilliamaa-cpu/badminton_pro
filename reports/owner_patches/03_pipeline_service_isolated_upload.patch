@@ -1,0 +1,16 @@
+--- a/streamlit_app/services/pipeline_service.py
++++ b/streamlit_app/services/pipeline_service.py
+@@ -171,7 +171,12 @@
+         raise PipelineError("VIDEO_TYPE_REFUSED",
+                             f"{ext or 'no extension'} is not in {ALLOWED_EXTENSIONS}")
+     os.makedirs(UPLOAD_DIR, exist_ok=True)
+-    tmp = os.path.join(UPLOAD_DIR, f".incoming_{os.getpid()}{ext}")
++    # One staging file PER UPLOAD. The old name, `.incoming_<pid><ext>`, was shared by every
++    # session of the process, so two people uploading at once wrote into each other's file
++    # (defect O9). The multi-user entry replaces this whole function with the isolated
++    # upload_staging lifecycle; this keeps the single-user path safe as well.
++    import secrets as _secrets
++    tmp = os.path.join(UPLOAD_DIR, f".incoming_{os.getpid()}_{_secrets.token_hex(16)}{ext}")
+     h = hashlib.sha256()
+     total = 0
+     try:

@@ -1,0 +1,42 @@
+{
+ "id": "P02",
+ "decision_id": "1e",
+ "title": "N5: enforce the video container signature on the single-user upload path",
+ "files": [
+  {
+   "path": "streamlit_app/services/pipeline_service.py",
+   "sha256_before": "f3aa04b4c1022baeeb7e030d784bec71434c064868e490a494d88ee34dc04e84",
+   "sha256_after": "62f3ecc9dba734fed339f87020536588c660ba5f33a6e3c16ef54f7bec624667",
+   "line_endings": "CRLF",
+   "replacements": [
+    {
+     "old": "            content_check=False,\n",
+     "new": "            content_check=True,\n"
+    },
+    {
+     "old": "    # so two uploads at once wrote into each other's file. The content-signature check is\n    # not enforced on this single-user path: `validate_video` decodes the file afterwards.\n",
+     "new": "    # so two uploads at once wrote into each other's file. The content-signature check is\n    # enforced here too (owner decision 1e, N5), as on the multi-user path.\n"
+    }
+   ]
+  }
+ ],
+ "expected_behaviour": "A local (single-operator) upload whose bytes do not start like a video container is refused before it is stored, as the multi-user path already does. Real videos are unaffected.",
+ "tests": [
+  "tests/test_upload_single_user.py",
+  "tests/test_upload_isolation.py",
+  "src/tests/test_streamlit_dashboard.py",
+  "tests/test_security_round005.py"
+ ],
+ "owner_files": [
+  "streamlit_app/services/pipeline_service.py"
+ ],
+ "refreeze_required": false,
+ "reversible": true,
+ "risk_if_accepted": "a test that uploads non-video bytes through the single-user path fails until its payload carries a video header (see the validation record)",
+ "risk_if_rejected_or_delayed": "locally, a renamed non-video is stored and only refused when decoded",
+ "notes": "",
+ "schema": "owner_patch/1",
+ "status": "PREPARED_NOT_APPLIED",
+ "apply": "python -X utf8 scripts/owner_patch.py check reports/round005_owner_patches/P02.json, then apply ... --confirm --decision-ref REF",
+ "rollback": "python -X utf8 scripts/owner_patch.py revert reports/round005_owner_patches/P02.json --confirm"
+}

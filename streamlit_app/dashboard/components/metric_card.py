@@ -24,6 +24,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from streamlit_app.services import display_service as DS                  # noqa: E402
+from streamlit_app.services import output_safety as SAFE                # noqa: E402
 from streamlit_app.services import report_service as RS                   # noqa: E402
 from streamlit_app.dashboard.components import quality_badge as QB        # noqa: E402
 
@@ -35,10 +36,10 @@ def html(label: str, value: str, icon: str = "", available: bool = True,
     badge = QB.html(status) if status else ""
     return (
         "<div class='bd-card bd-metric'>"
-        f"<div class='k'>{icon} {label}</div>"
-        f"<div class='v{'' if available else ' na'}'>{value}</div>"
+        f"<div class='k'>{SAFE.text(icon)} {SAFE.text(label)}</div>"
+        f"<div class='v{'' if available else ' na'}'>{SAFE.text(value)}</div>"
         f"{badge}"
-        + (f"<div class='c' style='margin-top:6px'>{caption}</div>" if caption else "")
+        + (f"<div class='c' style='margin-top:6px'>{SAFE.text(caption)}</div>" if caption else "")
         + "</div>")
 
 
@@ -55,8 +56,12 @@ def cell(label: str, cell_value: Optional[Dict[str, Any]], icon: str = "",
 
 def metric(card_key: str, bundle: Dict[str, Any], icon: str = "", column=None) -> None:
     """A card addressed by metric name, using the public display name."""
+    # owner decision 1d (N4): distance and speed carry the experimental label on every tile
+    from streamlit_app.services import movement_reliability as MR
+    caption = ("\u26a0 " + MR.LABEL + ": tracking noise is known to inflate this value."
+               if MR.is_experimental(card_key) else "")
     cell(RS.display_name(card_key), (bundle.get("cells") or {}).get(card_key),
-         icon, column)
+         icon, column, caption)
 
 
 def fact(label: str, value: Optional[str], icon: str = "", column=None,

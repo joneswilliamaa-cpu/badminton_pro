@@ -1,0 +1,318 @@
+{
+ "schema": "round004_change_manifest/1",
+ "round": "BADMINTON-PRODUCTION-READINESS-004",
+ "generated_at": "2026-11-18T14:10:39",
+ "rollback_folder": "outputs/stroke_classification/rollback/production_readiness_004_20261117",
+ "modified": [
+  ".dockerignore",
+  "outputs/contact_stroke/regression_history/CURRENT_RUN",
+  "outputs/contact_stroke/regression_history/INDEX.json",
+  "outputs/contact_stroke/test_results.json",
+  "packaging/PACKAGING_MANIFEST.json",
+  "scripts/contact_stroke_tests.py",
+  "src/scoreboard/__init__.py",
+  "streamlit_app/dashboard/views/ai_coach.py",
+  "streamlit_app/dashboard/views/contact_stroke.py",
+  "streamlit_app/dashboard/views/identity_review.py",
+  "streamlit_app/dashboard/views/overview.py",
+  "streamlit_app/dashboard/views/performance.py",
+  "streamlit_app/dashboard/views/players.py",
+  "streamlit_app/dashboard/views/rallies.py",
+  "streamlit_app/security/guard.py",
+  "streamlit_app/services/__init__.py",
+  "streamlit_app/services/ai_coach/canonical_context.py",
+  "streamlit_app/services/ai_coach/event_facts.py",
+  "streamlit_app/services/ai_coach/insight_engine.py",
+  "streamlit_app/services/ai_coach/insight_rules.py",
+  "streamlit_app/services/ai_coach/insight_templates.py",
+  "streamlit_app/services/event_report_service.py"
+ ],
+ "created": [
+  "evaluation/benchmarks/coach_contract_004.py",
+  "evaluation/results/hostile_value_probe.json",
+  "evaluation/security/hostile_value_probe.py",
+  "reports/BADMINTON_PRODUCTION_READINESS_004_FINAL.md",
+  "reports/PRODUCTION_READINESS_004_EXECUTIVE_SUMMARY.md",
+  "reports/ROUND004_AUTHENTICATION_AUDIT.md",
+  "reports/ROUND004_AUTH_TEST_RESULTS.json",
+  "reports/ROUND004_CHANGE_MANIFEST.json",
+  "reports/ROUND004_COACH_BENCHMARK.json",
+  "reports/ROUND004_COACH_CONTRACT_AUDIT.md",
+  "reports/ROUND004_DEPLOYMENT_SECURITY_AUDIT.md",
+  "reports/ROUND004_DOCKER_BUILD_REPORT.md",
+  "reports/ROUND004_DOUBLES_IDENTITY_INTEGRATION.md",
+  "reports/ROUND004_FILE_HASH_AUDIT.json",
+  "reports/ROUND004_HITTER_ATTRIBUTION_INTEGRATION.md",
+  "reports/ROUND004_HITTER_ATTRIBUTION_TESTS.json",
+  "reports/ROUND004_IDENTITY_TEST_RESULTS.json",
+  "reports/ROUND004_O20_RESOLUTION.md",
+  "reports/ROUND004_OWNER_ACTION_REQUIRED.md",
+  "reports/ROUND004_OWNER_DECISION_REGISTER.md",
+  "reports/ROUND004_RELEASE_GATE_RESULTS.json",
+  "reports/ROUND004_REMEDIATION_REGISTER.md",
+  "reports/ROUND004_SECURITY_AUDIT.md",
+  "reports/ROUND004_SECURITY_TEST_RESULTS.json",
+  "reports/ROUND004_TENANT_ISOLATION_AUDIT.md",
+  "scripts/production_release_gate.py",
+  "streamlit_app/dashboard/components/identity_warnings.py",
+  "streamlit_app/security/boundary.py",
+  "streamlit_app/services/contact_attribution_service.py",
+  "streamlit_app/services/identity_warning_service.py",
+  "tests/test_coach_contract_004.py",
+  "tests/test_coach_o20.py",
+  "tests/test_contact_attribution.py",
+  "tests/test_identity_warnings.py",
+  "tests/test_production_release_gate.py",
+  "tests/test_service_boundary.py",
+  "tests/test_upload_round004.py"
+ ],
+ "deleted": [],
+ "owner_files_edited": [
+  "scripts/contact_stroke_tests.py",
+  "streamlit_app/dashboard/views/overview.py",
+  "streamlit_app/dashboard/views/players.py",
+  "streamlit_app/services/event_report_service.py"
+ ],
+ "changes": [
+  {
+   "file": "streamlit_app/security/boundary.py",
+   "reason": "service-boundary enforcement: attaches the guard in every process outside development mode",
+   "tests": "tests/test_service_boundary.py",
+   "at": "2026-11-17T23:11:47"
+  },
+  {
+   "file": "streamlit_app/security/guard.py",
+   "reason": "invalid principals are treated as absent; adopt_local_path refuses managed storage and, in production, anything outside the configured import folder (cross-tenant IDOR)",
+   "tests": "tests/test_service_boundary.py; tests/test_access_control.py; tests/test_authorization_final.py",
+   "at": "2026-11-17T23:11:47"
+  },
+  {
+   "file": "streamlit_app/services/__init__.py",
+   "reason": "service-boundary hook (was empty)",
+   "tests": "tests/test_service_boundary.py",
+   "at": "2026-11-17T23:11:47"
+  },
+  {
+   "file": "src/scoreboard/__init__.py",
+   "reason": "service-boundary hook: the scoreboard store settles the access mode on import",
+   "tests": "tests/test_service_boundary.py",
+   "at": "2026-11-17T23:11:47"
+  },
+  {
+   "file": "tests/test_service_boundary.py",
+   "reason": "round 004 B tests",
+   "tests": "itself",
+   "at": "2026-11-17T23:13:32"
+  },
+  {
+   "file": "streamlit_app/services/contact_attribution_service.py",
+   "reason": "canonical_contact/1 records and per-player split by hitter state (C1, C2)",
+   "tests": "tests/test_contact_attribution.py",
+   "at": "2026-11-17T23:15:08"
+  },
+  {
+   "file": "streamlit_app/services/event_report_service.py",
+   "reason": "N1: the report carries the hitter-attribution section; per-player legacy counts labelled",
+   "tests": "tests/test_contact_attribution.py; src/tests/test_contact_stroke_dashboard.py",
+   "at": "2026-11-17T23:16:33"
+  },
+  {
+   "file": "streamlit_app/dashboard/views/contact_stroke.py",
+   "reason": "per-player table by hitter state; export carries canonical_contact/1 records and the split",
+   "tests": "tests/test_contact_attribution.py",
+   "at": "2026-11-17T23:17:24"
+  },
+  {
+   "file": "streamlit_app/dashboard/views/contact_stroke.py",
+   "reason": "import",
+   "tests": "",
+   "at": "2026-11-17T23:17:24"
+  },
+  {
+   "file": "streamlit_app/dashboard/views/performance.py",
+   "reason": "player analytics: the attributed split beside the per-side totals",
+   "tests": "tests/test_contact_attribution.py",
+   "at": "2026-11-17T23:17:24"
+  },
+  {
+   "file": "streamlit_app/services/ai_coach/event_facts.py",
+   "reason": "Coach: per-player answers state the confirmed / inferred / not-attributed split",
+   "tests": "tests/test_contact_attribution.py; src/tests/test_coach_*",
+   "at": "2026-11-17T23:17:24"
+  },
+  {
+   "file": "streamlit_app/dashboard/views/rallies.py",
+   "reason": "rally summaries show each contact's hitter evidence; no player named unless committed",
+   "tests": "tests/test_contact_attribution.py",
+   "at": "2026-11-17T23:17:43"
+  },
+  {
+   "file": "tests/test_contact_attribution.py",
+   "reason": "round 004 C4 tests",
+   "tests": "itself",
+   "at": "2026-11-17T23:18:46"
+  },
+  {
+   "file": "streamlit_app/services/identity_warning_service.py",
+   "reason": "canonical slots + suspected-swap warnings (D1, D2)",
+   "tests": "tests/test_identity_warnings.py",
+   "at": "2026-11-17T23:21:02"
+  },
+  {
+   "file": "streamlit_app/dashboard/components/identity_warnings.py",
+   "reason": "shared suspected-swap warning component (D2)",
+   "tests": "tests/test_identity_warnings.py",
+   "at": "2026-11-17T23:21:33"
+  },
+  {
+   "file": "streamlit_app/dashboard/views/players.py",
+   "reason": "N2: suspected-swap warnings on the Players page; N3: a refused rename says so",
+   "tests": "tests/test_identity_warnings.py",
+   "at": "2026-11-17T23:21:33"
+  },
+  {
+   "file": "streamlit_app/dashboard/views/overview.py",
+   "reason": "D2: suspected-swap banner on the match overview",
+   "tests": "tests/test_identity_warnings.py",
+   "at": "2026-11-17T23:21:33"
+  },
+  {
+   "file": "streamlit_app/dashboard/views/rallies.py",
+   "reason": "D2: unresolved swaps in force during a rally are shown on its timeline",
+   "tests": "tests/test_identity_warnings.py",
+   "at": "2026-11-17T23:21:33"
+  },
+  {
+   "file": "streamlit_app/dashboard/views/identity_review.py",
+   "reason": "D2: the diagnostics page lists every suspected swap",
+   "tests": "tests/test_identity_warnings.py",
+   "at": "2026-11-17T23:21:33"
+  },
+  {
+   "file": "streamlit_app/services/ai_coach/canonical_context.py",
+   "reason": "D2: the Coach context carries the suspected-swap warnings and the slot-count state",
+   "tests": "tests/test_identity_warnings.py; tests/test_coach_contract.py",
+   "at": "2026-11-17T23:21:47"
+  },
+  {
+   "file": "streamlit_app/dashboard/views/ai_coach.py",
+   "reason": "O20 cause: court positions are looked up for every player in the answer, not only the first",
+   "tests": "tests/test_coach_o20.py",
+   "at": "2026-11-17T23:23:58"
+  },
+  {
+   "file": "streamlit_app/services/ai_coach/insight_templates.py",
+   "reason": "O20: a sentence for 'coverage measured, position breakdown missing'",
+   "tests": "tests/test_coach_o20.py",
+   "at": "2026-11-17T23:23:58"
+  },
+  {
+   "file": "streamlit_app/services/ai_coach/insight_rules.py",
+   "reason": "O20: 'not available' only when coverage is unmeasured too; PARTIAL stated otherwise",
+   "tests": "tests/test_coach_o20.py",
+   "at": "2026-11-17T23:23:59"
+  },
+  {
+   "file": "streamlit_app/services/ai_coach/insight_engine.py",
+   "reason": "O20: the court rule sees each player's own bundle",
+   "tests": "tests/test_coach_o20.py",
+   "at": "2026-11-17T23:23:59"
+  },
+  {
+   "file": "streamlit_app/services/ai_coach/event_facts.py",
+   "reason": "attribution fact values: counts only, not identifier digits",
+   "tests": "tests/test_contact_attribution.py 15",
+   "at": "2026-11-17T23:27:37"
+  },
+  {
+   "file": "streamlit_app/services/ai_coach/event_facts.py",
+   "reason": "rally fact: invalid durations are never quoted; the fact declares every value it states",
+   "tests": "tests/test_coach_contract_004.py",
+   "at": "2026-11-17T23:49:15"
+  },
+  {
+   "file": "scripts/contact_stroke_tests.py",
+   "reason": "seven new test modules appended to the regression runner list (additions only)",
+   "tests": "full regression",
+   "at": "2026-11-18T00:35:33"
+  },
+  {
+   "file": ".dockerignore",
+   "reason": "round 004: regenerated the runtime-source block (validate_docker_context --write-dockerignore); +4 new runtime files",
+   "tests": "test_asset_governance 16",
+   "at": "2026-11-18T02:48:19"
+  },
+  {
+   "file": "packaging/PACKAGING_MANIFEST.json",
+   "reason": "round 004: regenerated (--write-manifest) after runtime source changes",
+   "tests": "test_release_readiness 15",
+   "at": "2026-11-18T02:48:19"
+  },
+  {
+   "file": "outputs/contact_stroke/test_results.json",
+   "reason": "restored from readiness003c_RUN_20261116T212520 (sha256 matched its run_meta) before the rerun",
+   "tests": "",
+   "at": "2026-11-18T02:49:57"
+  },
+  {
+   "file": "outputs/contact_stroke/regression_history/INDEX.json",
+   "reason": "recorded failed run readiness004_RUN_20261118T005001 (not current)",
+   "tests": "",
+   "at": "2026-11-18T02:49:57"
+  },
+  {
+   "file": "streamlit_app/dashboard/views/rallies.py",
+   "reason": "round 004: hitter line uses str.format instead of % (test_stroke_rally_dashboard 52 forbids Mod operators in this view; found by run readiness004b)",
+   "tests": "src/tests/test_stroke_rally_dashboard.py 52",
+   "at": "2026-11-18T04:46:27"
+  },
+  {
+   "file": "outputs/contact_stroke/test_results.json",
+   "reason": "restored from readiness003c_RUN_20261116T212520 (sha256 matched its run_meta) before the third run",
+   "tests": "",
+   "at": "2026-11-18T04:52:20"
+  },
+  {
+   "file": "outputs/contact_stroke/regression_history/INDEX.json",
+   "reason": "recorded failed run readiness004b_RUN_20261118T025003 (not current); corrected run 1's cause",
+   "tests": "",
+   "at": "2026-11-18T04:52:20"
+  },
+  {
+   "file": "outputs/contact_stroke/regression_history/readiness004_RUN_20261118T005001/run_meta.json",
+   "reason": "added a correction: the missed existing-module failure",
+   "tests": "",
+   "at": "2026-11-18T04:52:20"
+  },
+  {
+   "file": "outputs/contact_stroke/regression_history/INDEX.json",
+   "reason": "recorded final run readiness004c_RUN_20261118T045228 (VALID_PASS)",
+   "tests": "",
+   "at": "2026-11-18T12:23:50"
+  },
+  {
+   "file": "outputs/contact_stroke/regression_history/CURRENT_RUN",
+   "reason": "set to readiness004c_RUN_20261118T045228",
+   "tests": "",
+   "at": "2026-11-18T12:23:50"
+  },
+  {
+   "file": "reports/BADMINTON_PRODUCTION_READINESS_004_FINAL.md",
+   "reason": "round 004 final report",
+   "tests": "",
+   "at": "2026-11-18T14:09:53"
+  },
+  {
+   "file": "reports/PRODUCTION_READINESS_004_EXECUTIVE_SUMMARY.md",
+   "reason": "round 004 executive summary (created; registered by hand: written with the Write tool)",
+   "tests": "",
+   "at": "2026-11-18T14:10:22"
+  }
+ ],
+ "regression_runs": [
+  "outputs/contact_stroke/regression_history/readiness004_RUN_20261118T005001",
+  "outputs/contact_stroke/regression_history/readiness004b_RUN_20261118T025003",
+  "outputs/contact_stroke/regression_history/readiness004c_RUN_20261118T045228"
+ ],
+ "commit_or_push": false
+}

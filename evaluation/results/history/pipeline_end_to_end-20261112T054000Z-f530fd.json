@@ -1,0 +1,117 @@
+{
+ "schema": "benchmark_result/1",
+ "benchmark_id": "pipeline_end_to_end-20261112T054000Z-f530fd",
+ "benchmark": "pipeline_end_to_end",
+ "timestamp_utc": "2026-11-12T05:40:00+00:00",
+ "git": {
+  "commit": "d516b481483891e650677688f77f74cbfb2548a5",
+  "tracked_files_modified": true,
+  "note": "uncommitted changes exist; the commit alone does not reproduce the tree"
+ },
+ "model_id": "production stack (7 core roles)",
+ "model_sha256": null,
+ "config_hash": "157a714e6729d425f585bcad07039a588c084f8934ee1a8dbdb711f96dbef084",
+ "config": {
+  "harness": "tests\\test_full_validation_pipeline.py"
+ },
+ "dataset_id": "synthetic:match_video",
+ "dataset_provenance": "SYNTHETIC_GENERATED (evaluation/synthetic/video.py)",
+ "data_kind": "SYNTHETIC",
+ "ground_truth_version": "match_video/1",
+ "environment": {
+  "python": "3.13.14",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+  "logical_cpus": 24,
+  "ram_gb": 63.7,
+  "torch": "2.13.0+cu126",
+  "cuda": "12.6",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "gpu_memory_gb": 12.0
+ },
+ "resolution": null,
+ "frame_count": null,
+ "processing_seconds": 94.3,
+ "metrics": {
+  "integration_matrix": [
+   {
+    "check": "test_01_one_record_per_frame_on_the_source_timeline",
+    "stage": "frame extraction -> every stage",
+    "input": "decoded frames",
+    "expected": "one record per frame, source index, timestamp",
+    "tested": true,
+    "result": "PASSED"
+   },
+   {
+    "check": "test_02_a_25_fps_source_is_timed_at_25_fps",
+    "stage": "frame extraction",
+    "input": "25 fps source",
+    "expected": "timestamps at the source rate",
+    "tested": true,
+    "result": "PASSED"
+   },
+   {
+    "check": "test_03_stage_contracts_hold_on_every_record",
+    "stage": "detection -> tracking -> pose -> court -> analytics",
+    "input": "per-frame detections and court fit",
+    "expected": "court positions only on valid courts; predictions carry no confidence or pose; no failure",
+    "tested": true,
+    "result": "PASSED"
+   },
+   {
+    "check": "test_04_records_persist_and_reload_identically",
+    "stage": "persistence (records file)",
+    "input": "frame records",
+    "expected": "reloaded records equal",
+    "tested": true,
+    "result": "PASSED"
+   },
+   {
+    "check": "test_05_annotated_video_has_one_frame_per_record",
+    "stage": "annotated rendering",
+    "input": "frames + records",
+    "expected": "one rendered frame per record, decodable",
+    "tested": true,
+    "result": "PASSED"
+   },
+   {
+    "check": "test_06_handles_and_gpu_memory_are_released",
+    "stage": "resource lifecycle",
+    "input": "a completed and a failed run",
+    "expected": "source deletable, GPU memory back to baseline",
+    "tested": true,
+    "result": "PASSED"
+   },
+   {
+    "check": "test_07_a_corrupt_input_fails_cleanly_and_the_next_run_succeeds",
+    "stage": "failure recovery",
+    "input": "truncated container",
+    "expected": "clean failure, next run complete",
+    "tested": true,
+    "result": "PASSED"
+   },
+   {
+    "check": "test_08_the_gate_follows_the_owner_policy_and_refuses_under_records",
+    "stage": "video validation gate",
+    "input": "unregistered file",
+    "expected": "policy answer; refused before open under RECORDS",
+    "tested": true,
+    "result": "PASSED"
+   }
+  ],
+  "passed": 8,
+  "failed": 0,
+  "pytest_exit": 0,
+  "pytest_tail": "PASSED tests/test_full_validation_pipeline.py::test_07_a_corrupt_input_fails_cleanly_and_the_next_run_succeeds\nPASSED tests/test_full_validation_pipeline.py::test_08_the_gate_follows_the_owner_policy_and_refuses_under_records\n8 passed, 12 warnings in 91.42s (0:01:31)"
+ },
+ "failure_count": 0,
+ "result": "SYNTHETIC_ONLY",
+ "acceptance": null,
+ "limitations": [
+  "generated video; the stage contracts are checked, not accuracy",
+  "the dashboard and AI coach stages are covered by their own records"
+ ],
+ "evidence": [
+  "tests\\test_full_validation_pipeline.py"
+ ]
+}

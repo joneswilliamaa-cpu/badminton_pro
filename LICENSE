@@ -1,0 +1,63 @@
+DRAFT - NOT APPROVED - THIS FILE GRANTS NO RIGHTS
+
+This is a PROPOSED licence for the original code of Badminton AI Coach. It has NOT been
+approved by the project owner, the copyright holder has NOT been verified, and it has not
+been reviewed by a lawyer. Until the owner approves a final version and the bracketed fields
+are completed, it must not be relied on, published or presented as the project's licence.
+
+Status record:    config/project_licensing.json (licence.license_file_status)
+Decision report:  reports/LICENSING_MODEL_DECISION.md
+Open questions:   reports/LICENSING_AUDIT.md (section 4, ownership)
+
+The model drafted below is the PROPRIETARY option the owner asked to evaluate. The
+open-core alternative is described in the decision report; no choice has been made.
+
+=============================================================================================
+
+PROPRIETARY SOFTWARE LICENCE (DRAFT)
+
+Copyright (c) [YEAR] [COPYRIGHT HOLDER - NOT VERIFIED]. All rights reserved.
+
+1. Scope. This licence covers only the original source code, documentation and other
+   material authored for Badminton AI Coach and owned by [COPYRIGHT HOLDER] (the
+   "Software"). It does not cover, and [COPYRIGHT HOLDER] claims no ownership of:
+     (a) third-party libraries and packages;
+     (b) open-source or third-party models, model weights and pretrained checkpoints;
+     (c) external datasets and the images, video and annotations in them;
+     (d) code adapted from external repositories, which remains under its original licence;
+   all of which are listed, with their own licences and notices, in the NOTICE file and in
+   config/third_party_components.json and config/dataset_attributions.json.
+
+2. No licence is granted except by a separate written agreement signed by [COPYRIGHT
+   HOLDER]. Without such an agreement you may not copy, modify, distribute, sublicense,
+   sell, host as a service, or create derivative works of the Software.
+
+3. Third-party components. Your use of each third-party component is governed by that
+   component's own licence. Nothing in this licence restricts rights those licences grant,
+   and nothing in it purports to relicense third-party material.
+
+4. Models trained by the project. Model weights trained in this project may be subject to
+   obligations from their training data and base models (see NOTICE). Some are not cleared
+   for distribution (status BLOCKED in config/third_party_components.json). This licence
+   does not grant any right to them beyond what those obligations permit.
+
+5. Analysis results. Analysis results are produced from footage the user supplies. This
+   licence grants no rights in that footage, and the licence status of the Software does
+   not determine the status of any analysis result.
+
+6. Disclaimer. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+   PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE
+   FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+   SOFTWARE OR ITS USE.
+
+7. Governing law. [JURISDICTION - TO BE DECIDED BY THE OWNER WITH LEGAL ADVICE].
+
+Contact for licensing: [LEGAL CONTACT - NOT PROVIDED].
+
+=============================================================================================
+Before this draft can be approved (see reports/LICENSING_MODEL_DECISION.md, section 6):
+  - the copyright holder of the original code is verified, including any employer,
+    institutional or client claim, and the contributor at techops@captainx.ai is resolved;
+  - the owner chooses PROPRIETARY or OPEN-CORE in writing;
+  - a lawyer reviews the final text for the chosen jurisdiction.

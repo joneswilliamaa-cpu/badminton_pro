@@ -122,7 +122,21 @@ def measurement(card_key: str, cell: Optional[Dict[str, Any]]) -> Dict[str, Any]
         "status": (cell or {}).get("evidence_status") or "NOT_MEASURED",
         "available": available,
         "absence": None if available else absence((cell or {}).get("evidence_status")),
+        # distance and speed are experimental estimates (movement_reliability); the screens
+        # that draw this measurement show the label beside the value
+        "reliability": _reliability(card_key),
+        "reliability_note": _reliability_note(card_key) if available else None,
     }
+
+
+def _reliability(card_key: str) -> str:
+    from streamlit_app.services import movement_reliability as MR
+    return MR.status_for(card_key)
+
+
+def _reliability_note(card_key: str) -> Optional[str]:
+    from streamlit_app.services import movement_reliability as MR
+    return MR.SHORT_NOTE if MR.is_experimental(card_key) else None
 
 
 def sentence(card_key: str, cell: Optional[Dict[str, Any]], label: str) -> str:

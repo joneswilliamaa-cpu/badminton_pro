@@ -1,0 +1,97 @@
+# Badminton AI Coach behind an authenticating reverse proxy.
+#
+# NOT TESTED WITH DOCKER: Docker was not available when this was written. It was checked
+# statically (tests/test_secure_deployment.py). Build and run it, then follow the checklist in
+# reports/SECURE_DEPLOYMENT_ARCHITECTURE.md before exposing it to anyone.
+#
+# What reaches the internet: the proxy on port 443, and nothing else.
+#   browser --TLS--> proxy (nginx) --auth_request--> oauth2-proxy --OIDC--> your identity provider
+#                      |
+#                      +--private network--> app:8502   (never published)
+#
+# Secrets come from files next to this one that are NOT in the repository:
+#   secrets/proxy_shared_secret      32+ random characters; nginx and the app both read it
+#   secrets/oauth2_proxy.env         client id, client secret, cookie secret, issuer URL
+#   secrets/access_roles.json        who may sign in, with which role and tenant
+#   certs/fullchain.pem, certs/privkey.pem
+
+services:
+  app:
+    image: badminton-ai-coach:${APP_TAG:?set APP_TAG to an audited image tag}
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp"]
+    environment:
+      BADMINTON_AUTH_MODE: proxy
+      BADMINTON_AUTH_PROXY_SECRET_FILE: /run/secrets/proxy_shared_secret
+      BADMINTON_ACCESS_ROLES_FILE: /run/secrets/access_roles
+      BADMINTON_OWNERSHIP_REGISTRY: /data/access/ownership.json
+      BADMINTON_ACCESS_AUDIT_LOG: /data/access/audit.jsonl
+      BADMINTON_UPLOAD_STAGING_DIR: /app/outputs/uploads/staging
+    secrets: [proxy_shared_secret, access_roles]
+    volumes:
+      - uploads:/data/uploads
+      - access:/data/access
+      # owner decision 19: the app writes uploads, analyses, names and scoreboards
+      # under /app/outputs; with read_only: true it needs a volume there
+      - appdata:/app/outputs
+    networks: [backend]
+    expose: ["8502"]          # private network only; this service has no published port
+    # owner decision 15: limits are REQUIRED values, chosen by the owner for the host
+    # (ROUND005_RESOURCE_LIMIT_PROPOSAL.md); compose refuses to start without them
+    deploy:
+      resources:
+        limits:
+          cpus: "${APP_CPU_LIMIT:?set APP_CPU_LIMIT (owner decision 15)}"
+          memory: "${APP_MEMORY_LIMIT:?set APP_MEMORY_LIMIT (owner decision 15)}"
+    stop_grace_period: ${APP_STOP_GRACE:-60s}
+
+  oauth2-proxy:
+    image: quay.io/oauth2-proxy/oauth2-proxy:${OAUTH2_PROXY_TAG:?pin an exact oauth2-proxy version and digest}
+    restart: unless-stopped
+    env_file: ./secrets/oauth2_proxy.env
+    environment:
+      OAUTH2_PROXY_HTTP_ADDRESS: 0.0.0.0:4180
+      OAUTH2_PROXY_REVERSE_PROXY: "true"
+      OAUTH2_PROXY_SET_XAUTHREQUEST: "true"
+      OAUTH2_PROXY_COOKIE_SECURE: "true"
+      OAUTH2_PROXY_COOKIE_HTTPONLY: "true"
+      OAUTH2_PROXY_COOKIE_SAMESITE: lax
+      OAUTH2_PROXY_COOKIE_EXPIRE: 8h
+      OAUTH2_PROXY_COOKIE_REFRESH: 30m
+      OAUTH2_PROXY_EMAIL_DOMAINS: ${ALLOWED_EMAIL_DOMAIN:?set the e-mail domain allowed to sign in}
+    networks: [backend, egress]
+    expose: ["4180"]
+
+  proxy:
+    image: nginx:${NGINX_TAG:?pin an exact nginx version and digest}
+    restart: unless-stopped
+    depends_on: [app, oauth2-proxy]
+    ports:
+      - "443:8443"
+    volumes:
+      - ./nginx.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./conf.d/proxy_secret.inc:/etc/nginx/conf.d/proxy_secret.inc:ro
+      - ./certs:/etc/nginx/certs:ro
+    environment:
+      SERVER_NAME: ${SERVER_NAME:?set the public host name}
+    networks: [backend, edge]
+
+networks:
+  backend:
+    internal: true            # no route to or from the internet
+  edge: {}
+  egress: {}                  # oauth2-proxy must reach the identity provider
+
+volumes:
+  uploads: {}
+  access: {}
+  appdata: {}
+
+secrets:
+  proxy_shared_secret:
+    file: ./secrets/proxy_shared_secret
+  access_roles:
+    file: ./secrets/access_roles.json

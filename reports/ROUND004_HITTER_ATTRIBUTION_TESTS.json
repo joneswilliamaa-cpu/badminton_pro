@@ -1,0 +1,37 @@
+{
+ "label": "HITTER_ATTRIBUTION_SYNTHETIC",
+ "source_run": "outputs/contact_stroke/regression_history/readiness004c_RUN_20261118T045228",
+ "run_started_at": "2026-11-18T04:52:28+05:30",
+ "run_verdict": "VALID_PASS",
+ "passed": 54,
+ "failed": 0,
+ "modules": {
+  "tests/test_contact_attribution.py": {
+   "passed": 19,
+   "failed": 0,
+   "failing_tests": [],
+   "exit": 0
+  },
+  "tests/test_hitter_pipeline_integration.py": {
+   "passed": 20,
+   "failed": 0,
+   "failing_tests": [],
+   "exit": 0
+  },
+  "tests/test_canonical_rally_contract.py": {
+   "passed": 15,
+   "failed": 0,
+   "failing_tests": [],
+   "exit": 0
+  }
+ },
+ "synthetic_counts": {
+  "CONFIRMED": 14,
+  "INFERRED": 2,
+  "UNCERTAIN": 4,
+  "HITTER_UNKNOWN": 0,
+  "source": "synthetic singles analysis (evaluation/benchmarks/ai_coach._setup); tests/test_contact_attribution.py 14 asserts these equal the layer's counts"
+ },
+ "real_world_accuracy": "NOT_EVALUATED_NO_ELIGIBLE_DATA",
+ "generated_at": "2026-11-18T12:36:21"
+}

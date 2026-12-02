@@ -1,0 +1,140 @@
+{
+ "schema": "full_test_results/1",
+ "round": "BADMINTON-PRODUCTION-READINESS-005",
+ "final_run": "readiness005_RUN_20261118T173756",
+ "started_at": "2026-11-18T17:37:56+05:30",
+ "ended_at": "2026-11-18T19:32:51+05:30",
+ "verdict": "VALID_PASS",
+ "expected_modules": 125,
+ "executed_modules": 125,
+ "tests_passed": 4086,
+ "tests_failed": 4,
+ "new_failures_vs_baseline": 0,
+ "new_suite_failures": {},
+ "pre_existing_baseline_failures": {
+  "src/tests/test_bfmd_contact_recall.py": [
+   "test_24_the_project_corpus_remains_isolated"
+  ],
+  "src/tests/test_rally_segmentation.py": [
+   "test_48_no_PROJECT_rally_ground_truth_exists_in_this_repository"
+  ],
+  "src/tests/test_stroke_inference.py": [
+   "test_the_online_checkpoint_is_causal_safe"
+  ],
+  "src/tests/test_stroke_model_training.py": [
+   "test_11_a_stale_manifest_would_block_training"
+  ]
+ },
+ "skips_reported_in_module_logs": {},
+ "stage_1_syntax_and_import": {
+  "checked_at": "2026-11-18T17:39:04",
+  "py_compile": {
+   "streamlit_app/security/guard.py": "COMPILES",
+   "streamlit_app/dashboard/views/shots.py": "COMPILES",
+   "scripts/production_release_gate.py": "COMPILES",
+   "scripts/owner_patch.py": "COMPILES",
+   "tests/test_security_round005.py": "COMPILES",
+   "tests/test_production_release_gate.py": "COMPILES",
+   "scripts/contact_stroke_tests.py": "COMPILES"
+  },
+  "imports": {
+   "streamlit_app.security.guard": "IMPORTS",
+   "streamlit_app.dashboard.views.shots": "IMPORTS"
+  }
+ },
+ "stages_from_the_final_run": {
+  "2 unit and module tests": {
+   "modules": 125,
+   "passed": 4086,
+   "failed": 4,
+   "failing": {
+    "src/tests/test_bfmd_contact_recall.py": [
+     "test_24_the_project_corpus_remains_isolated"
+    ],
+    "src/tests/test_rally_segmentation.py": [
+     "test_48_no_PROJECT_rally_ground_truth_exists_in_this_repository"
+    ],
+    "src/tests/test_stroke_inference.py": [
+     "test_the_online_checkpoint_is_causal_safe"
+    ],
+    "src/tests/test_stroke_model_training.py": [
+     "test_11_a_stale_manifest_would_block_training"
+    ]
+   }
+  },
+  "3 security": {
+   "modules": 7,
+   "passed": 112,
+   "failed": 0,
+   "failing": {}
+  },
+  "4 authentication": {
+   "modules": 3,
+   "passed": 47,
+   "failed": 0,
+   "failing": {}
+  },
+  "5 tenant isolation": {
+   "modules": 4,
+   "passed": 69,
+   "failed": 0,
+   "failing": {}
+  },
+  "6 upload concurrency": {
+   "modules": 3,
+   "passed": 38,
+   "failed": 0,
+   "failing": {}
+  },
+  "7 analytics": {
+   "modules": 74,
+   "passed": 2307,
+   "failed": 4,
+   "failing": {
+    "src/tests/test_bfmd_contact_recall.py": [
+     "test_24_the_project_corpus_remains_isolated"
+    ],
+    "src/tests/test_rally_segmentation.py": [
+     "test_48_no_PROJECT_rally_ground_truth_exists_in_this_repository"
+    ],
+    "src/tests/test_stroke_inference.py": [
+     "test_the_online_checkpoint_is_causal_safe"
+    ],
+    "src/tests/test_stroke_model_training.py": [
+     "test_11_a_stale_manifest_would_block_training"
+    ]
+   }
+  },
+  "8 coach": {
+   "modules": 4,
+   "passed": 47,
+   "failed": 0,
+   "failing": {}
+  },
+  "9 dashboard integration": {
+   "modules": 5,
+   "passed": 187,
+   "failed": 0,
+   "failing": {}
+  },
+  "10 PDF and export": {
+   "modules": 1,
+   "passed": 14,
+   "failed": 0,
+   "failing": {}
+  },
+  "13 release gate": {
+   "modules": 3,
+   "passed": 52,
+   "failed": 0,
+   "failing": {}
+  }
+ },
+ "stage_12_external_modules": {
+  "modules": 46,
+  "passed": 2185,
+  "failed": 29,
+  "new_failures_caused_by_round005_code": 0
+ },
+ "note": "Stages 2 to 11 and 13 are views of the ONE final full run (stage 11); a module can appear in several stages. No test was weakened, deleted or skipped to obtain a pass."
+}

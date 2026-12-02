@@ -14,6 +14,7 @@ state: never in the URL, never in a cache. Query parameters are ignored entirely
 from __future__ import annotations
 
 import hashlib
+import html as _html
 import json
 import os
 import sys
@@ -62,11 +63,12 @@ def timeline(segments, start: int, end: int) -> None:
     for s in segments:
         w = 100.0 * (s["frame_end"] - s["frame_start"] + 1) / span
         lab = s.get("semantic_identity") or "?"
-        cells.append(f'<div title="{lab} {s["frame_start"]}-{s["frame_end"]}" '
+        cells.append(f'<div title="{_html.escape(str(lab), quote=True)} '
+                     f'{int(s["frame_start"])}-{int(s["frame_end"])}" '
                      f'style="width:{w:.3f}%;background:{_colour(s.get("semantic_identity"))};'
                      f'height:22px;display:inline-block;color:#fff;font-size:11px;'
                      f'overflow:hidden;white-space:nowrap;text-align:center;'
-                     f'line-height:22px">{lab}</div>')
+                     f'line-height:22px">{_html.escape(str(lab), quote=True)}</div>')
     st.markdown('<div style="width:100%;border:1px solid #bbb;line-height:0">'
                 + "".join(cells) + "</div>", unsafe_allow_html=True)
     st.caption(f"frames {start}–{end}")

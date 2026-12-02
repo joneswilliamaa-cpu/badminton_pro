@@ -119,7 +119,10 @@ def _rally_counts(result: Dict[str, Any]) -> List[Dict[str, Any]]:
     facts = [_fact("%d rall%s %s segmented."
                    % (total, "y" if total == 1 else "ies",
                       "was" if total == 1 else "were"), [str(total)])]
-    measured = [r for r in rallies if isinstance(r.get("duration_seconds"), (int, float))]
+    # an invalid record (a duration that is not a positive finite number) is never quoted
+    measured = [r for r in rallies if isinstance(r.get("duration_seconds"), (int, float))
+                and not isinstance(r.get("duration_seconds"), bool)
+                and 0 < r["duration_seconds"] < float("inf")]
     if measured:
         longest = max(measured, key=lambda r: r["duration_seconds"])
         facts.append(_fact(
@@ -127,7 +130,10 @@ def _rally_counts(result: Dict[str, Any]) -> List[Dict[str, Any]]:
             % (longest["duration_seconds"], longest.get("start_clock"),
                longest.get("end_clock"), longest.get("stroke_count"),
                "" if longest.get("stroke_count") == 1 else "s"),
-            ["%.2f" % longest["duration_seconds"]]))
+            ["%.2f" % longest["duration_seconds"], str(longest.get("start_clock")),
+             str(longest.get("end_clock")), str(longest.get("stroke_count"))]))
+    elif rallies:
+        facts.append(_fact("No rally has a valid duration, so no rally length is given."))
     unmeasured = total - len(measured)
     if unmeasured:
         facts.append(_fact("%d rally duration%s could not be measured."
@@ -214,9 +220,29 @@ def _per_player(result: Dict[str, Any],
                 % (label, row["contacts"], "" if row["contacts"] == 1 else "s",
                    listed, row["unknown_strokes"]), [str(row["contacts"])]))
     facts.append(_fact(block["identity_note"]))
+    facts.extend(_attribution_facts(result, fmt))
     if not fmt["person_level_valid"]:
         facts.append(_fact(MF.DOUBLES_WARNING_BODY if fmt["format"] == MF.DOUBLES
                            else MF.UNKNOWN_WARNING_BODY))
+    return facts
+
+
+def _attribution_facts(result: Dict[str, Any], fmt: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """
+    The counts above are per side, as the side decoder assigned them. When some contacts
+    have an uncertain or unknown hitter, say so with the split, so an uncertain contact is
+    not presented as the player's confirmed shot. Every number is a count.
+    """
+    from streamlit_app.services import contact_attribution_service as CAS
+    split = CAS.player_split(result)
+    if not split["available"] or not split.get("unattributed") and not any(
+            p["INFERRED"]["contacts"] for p in split["players"]):
+        return []
+    facts = []
+    for text in CAS.summary_sentences(split, lambda pid: MF.label_for(pid, fmt)):
+        # the counts only: digits inside an identifier such as PLAYER_01 are not values
+        facts.append(_fact("Hitter evidence: " + text,
+                           re.findall(r"(?<![A-Za-z0-9_])\d+(?![A-Za-z0-9_])", text)))
     return facts
 
 

@@ -1,0 +1,95 @@
+[
+ {
+  "id": "P01",
+  "decision_id": "1d",
+  "title": "N4: experimental label on every distance and speed metric tile",
+  "files": [
+   "streamlit_app/dashboard/components/metric_card.py"
+  ],
+  "refreeze_required": false
+ },
+ {
+  "id": "P02",
+  "decision_id": "1e",
+  "title": "N5: enforce the video container signature on the single-user upload path",
+  "files": [
+   "streamlit_app/services/pipeline_service.py"
+  ],
+  "refreeze_required": false
+ },
+ {
+  "id": "P03",
+  "decision_id": "2",
+  "title": "Blank the legacy player_id for UNCERTAIN and HITTER_UNKNOWN contacts",
+  "files": [
+   "streamlit_app/services/hitter_evidence_service.py"
+  ],
+  "refreeze_required": false
+ },
+ {
+  "id": "P04",
+  "decision_id": "5",
+  "title": "Per-run stopwatch and failure counter in src/unified_pipeline.py (O7, O19)",
+  "files": [
+   "src/unified_pipeline.py"
+  ],
+  "refreeze_required": true
+ },
+ {
+  "id": "P05",
+  "decision_id": "15",
+  "title": "Resource limits for the app container as required, owner-set values",
+  "files": [
+   "deploy/secure/docker-compose.yml"
+  ],
+  "refreeze_required": false
+ },
+ {
+  "id": "P06",
+  "decision_id": "16",
+  "title": "Match report: per-player counts by hitter state beside the decoder table",
+  "files": [
+   "streamlit_app/services/match_report_service.py"
+  ],
+  "refreeze_required": false
+ },
+ {
+  "id": "P07",
+  "decision_id": "18",
+  "title": "Serialise display-name writes inside player_display_service (root fix)",
+  "files": [
+   "streamlit_app/services/player_display_service.py"
+  ],
+  "refreeze_required": false
+ },
+ {
+  "id": "P08",
+  "decision_id": "19",
+  "title": "Give the production container a writable, persistent data volume",
+  "files": [
+   "deploy/secure/docker-compose.yml",
+   "Dockerfile"
+  ],
+  "refreeze_required": false
+ },
+ {
+  "id": "P09",
+  "decision_id": "1a/1b/1c",
+  "title": "Reject the round-004 edits to your three files (restore their pre-round-004 bytes)",
+  "files": [
+   "streamlit_app/services/event_report_service.py",
+   "streamlit_app/dashboard/views/players.py",
+   "streamlit_app/dashboard/views/overview.py"
+  ],
+  "refreeze_required": false
+ },
+ {
+  "id": "P10",
+  "decision_id": "21",
+  "title": "Upgrade three runtime pins with published security fixes (certifi, pillow, urllib3)",
+  "files": [
+   "requirements/runtime.lock.txt"
+  ],
+  "refreeze_required": false
+ }
+]

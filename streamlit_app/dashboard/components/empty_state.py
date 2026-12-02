@@ -20,13 +20,14 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from streamlit_app.services import display_service as DS                  # noqa: E402
+from streamlit_app.services import output_safety as SAFE                # noqa: E402
 
 
 def block(icon: str, title: str, detail: str = "") -> None:
     st.markdown(
-        f"<div class='bd-empty'><div class='icon'>{icon}</div>"
-        f"<div class='t'>{title}</div>"
-        + (f"<div class='d'>{detail}</div>" if detail else "")
+        f"<div class='bd-empty'><div class='icon'>{SAFE.text(icon)}</div>"
+        f"<div class='t'>{SAFE.text(title)}</div>"
+        + (f"<div class='d'>{SAFE.text(detail)}</div>" if detail else "")
         + "</div>", unsafe_allow_html=True)
 
 

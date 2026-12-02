@@ -1,0 +1,102 @@
+--- a/streamlit_app/services/event_report_service.py
++++ b/streamlit_app/services/event_report_service.py
+@@ -100,11 +100,7 @@
+     stroke_counts = [r["stroke_count"] for r in (rally.get("rallies") or [])
+                      if r.get("stroke_count") is not None]
+ 
+-    from streamlit_app.services import contact_attribution_service as CAS
+-    hitter_section = CAS.report_section(result, analysis.get("session_id"))
+-
+     return {
+-        "hitter_attribution": hitter_section,
+         "service_version": SERVICE_VERSION,
+         "generated_at": _now(),
+         "title": "Badminton AI — Contact, Stroke and Rally Report",
+@@ -279,9 +275,6 @@
+         add("")
+         add("### Contacts per player")
+         add("")
+-        add("_Side decoder assignment, not hitter attribution: see \"Hitter attribution\" "
+-            "below for which contacts have a confirmed or inferred hitter._")
+-        add("")
+         add("| Player | Contacts |")
+         add("|---|---|")
+         for player, count in sorted(contact["contacts_per_player"].items()):
+@@ -362,36 +355,6 @@
+                     add(f"{step['order']}. {_fmt(step['player'])} — {step['stroke']} "
+                         f"({_fmt(step['confidence'])})")
+             add("")
+-
+-    # ---------------- hitter attribution
+-    hitter = report.get("hitter_attribution") or {}
+-    if hitter:
+-        add(f"## Hitter attribution ({hitter.get('provenance')})")
+-        add("")
+-        if not hitter.get("available"):
+-            add(f"**Not evaluated.** {_fmt(hitter.get('message'))}")
+-        else:
+-            counts = hitter.get("counts") or {}
+-            add("| Hitter state | Contacts |")
+-            add("|---|---|")
+-            for state in ("CONFIRMED", "INFERRED", "UNCERTAIN", "HITTER_UNKNOWN"):
+-                add(f"| {state} | {counts.get(state, 0)} |")
+-            add("")
+-            add("| Player | Confirmed contacts | Confirmed strokes | Inferred contacts | "
+-                "Inferred strokes |")
+-            add("|---|---|---|---|---|")
+-            for row in hitter.get("players") or []:
+-                add(f"| {row['player_id']} | {row['CONFIRMED']['contacts']} | "
+-                    + (", ".join(f"{k}: {v}" for k, v in row["CONFIRMED"]["by_stroke"].items())
+-                       or "none named")
+-                    + f" | {row['INFERRED']['contacts']} | "
+-                    + (", ".join(f"{k}: {v}" for k, v in row["INFERRED"]["by_stroke"].items())
+-                       or "none named") + " |")
+-            add("")
+-            add(f"_{hitter.get('rule')} Inferred contacts are never added to confirmed ones. "
+-                f"Attribution confidence is not calibrated. Real-world accuracy: "
+-                f"{hitter.get('real_world_accuracy')}._")
+-        add("")
+ 
+     # ---------------- players
+     players = report["player_analysis"]
+--- a/streamlit_app/dashboard/views/players.py
++++ b/streamlit_app/dashboard/views/players.py
+@@ -34,7 +34,6 @@
+ from streamlit_app.services import match_format_service as MF          # noqa: E402
+ from streamlit_app.services import output_safety as SAFE                # noqa: E402
+ from streamlit_app.dashboard.components import format_notice as FN     # noqa: E402
+-from streamlit_app.dashboard.components import identity_warnings as IW  # noqa: E402
+ 
+ 
+ def _format_notice(ctx) -> None:
+@@ -132,10 +131,7 @@
+         if row[1].button("Save name", key=f"pl_save_{track}", width="stretch",
+                          type="primary"):
+             result = PDS.assign_name(ctx["analysis"], track, typed)
+-            if not result["saved"] and result.get("refused") == "ACCESS_DENIED":
+-                st.error("Your role cannot rename players in this analysis, so the name "
+-                         "was not saved.")
+-            elif not result["saved"]:
++            if not result["saved"]:
+                 st.error("The name could not be written to disk, so it was not saved.")
+             else:
+                 st.rerun()
+@@ -277,7 +273,6 @@
+         return
+     _format_notice(ctx)
+     _identity_notice(ctx)
+-    IW.show(ctx, detail=True)
+     _doubles_slots(ctx)
+     _identity_debug(ctx)
+     track = ST.selected_track(ctx)
+--- a/streamlit_app/dashboard/views/overview.py
++++ b/streamlit_app/dashboard/views/overview.py
+@@ -413,8 +413,6 @@
+     _match_score(ctx)
+     st.divider()
+     _format_notice(ctx)
+-    from streamlit_app.dashboard.components import identity_warnings as IW
+-    IW.show(ctx)
+     _event_summary(ctx)
+     st.divider()
+ 

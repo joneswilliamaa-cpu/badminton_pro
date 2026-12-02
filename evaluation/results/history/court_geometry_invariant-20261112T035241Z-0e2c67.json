@@ -1,0 +1,490 @@
+{
+ "schema": "benchmark_result/1",
+ "benchmark_id": "court_geometry_invariant-20261112T035241Z-0e2c67",
+ "benchmark": "court_geometry_invariant",
+ "timestamp_utc": "2026-11-12T03:52:41+00:00",
+ "git": {
+  "commit": "d516b481483891e650677688f77f74cbfb2548a5",
+  "tracked_files_modified": true,
+  "note": "uncommitted changes exist; the commit alone does not reproduce the tree"
+ },
+ "model_id": null,
+ "model_sha256": null,
+ "config_hash": "00250c23d5bae9bef0e62be8cbd498a21186257de0c2274a6db494f277040748",
+ "config": {
+  "synthetic_keypoint_trials": 400,
+  "keypoint_noise_px": [
+   0.5,
+   1.5,
+   3.0
+  ],
+  "outlier_counts": [
+   0,
+   2,
+   4,
+   6,
+   8
+  ],
+  "outlier_shift_px": [
+   20,
+   80
+  ],
+  "rendered_frames": 60,
+  "rendered_resolutions": [
+   [
+    1280,
+    720
+   ],
+   [
+    1920,
+    1080
+   ]
+  ],
+  "part": "A",
+  "scenario": "validation_vs_published"
+ },
+ "dataset_id": "synthetic:court_keypoint_sets",
+ "dataset_provenance": "SYNTHETIC_GENERATED (evaluation/synthetic/court_scene.py)",
+ "data_kind": "SYNTHETIC",
+ "ground_truth_version": "court_scene/1",
+ "environment": {
+  "python": "3.13.14",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+  "logical_cpus": 24,
+  "ram_gb": 63.7,
+  "torch": "2.13.0+cu126",
+  "cuda": "12.6",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "gpu_memory_gb": 12.0
+ },
+ "resolution": null,
+ "frame_count": 390,
+ "processing_seconds": 3.11,
+ "metrics": {
+  "rows": [
+   {
+    "trials": 13,
+    "valid": 13,
+    "violations": 0,
+    "published_none": 0,
+    "rejected_but_publishable": 0,
+    "noise_px": 0.5,
+    "outliers": 0,
+    "shift_px": 20,
+    "valid_rate": 1.0,
+    "median_published_error_valid_m": 0.004448313255108078,
+    "max_published_error_valid_m": 0.006832653721476239
+   },
+   {
+    "trials": 13,
+    "valid": 13,
+    "violations": 0,
+    "published_none": 0,
+    "rejected_but_publishable": 0,
+    "noise_px": 0.5,
+    "outliers": 0,
+    "shift_px": 80,
+    "valid_rate": 1.0,
+    "median_published_error_valid_m": 0.0057711434445992865,
+    "max_published_error_valid_m": 0.010645252596052094
+   },
+   {
+    "trials": 13,
+    "valid": 13,
+    "violations": 0,
+    "published_none": 0,
+    "rejected_but_publishable": 0,
+    "noise_px": 0.5,
+    "outliers": 2,
+    "shift_px": 20,
+    "valid_rate": 1.0,
+    "median_published_error_valid_m": 0.0039192439814164605,
+    "max_published_error_valid_m": 0.006803146660139337
+   },
+   {
+    "trials": 13,
+    "valid": 13,
+    "violations": 0,
+    "published_none": 0,
+    "rejected_but_publishable": 0,
+    "noise_px": 0.5,
+    "outliers": 2,
+    "shift_px": 80,
+    "valid_rate": 1.0,
+    "median_published_error_valid_m": 0.004573768408448767,
+    "max_published_error_valid_m": 0.00821049430736953
+   },
+   {
+    "trials": 13,
+    "valid": 13,
+    "violations": 0,
+    "published_none": 0,
+    "rejected_but_publishable": 0,
+    "noise_px": 0.5,
+    "outliers": 4,
+    "shift_px": 20,
+    "valid_rate": 1.0,
+    "median_published_error_valid_m": 0.005529529475656449,
+    "max_published_error_valid_m": 0.008292328111624038
+   },
+   {
+    "trials": 13,
+    "valid": 13,
+    "violations": 0,
+    "published_none": 0,
+    "rejected_but_publishable": 0,
+    "noise_px": 0.5,
+    "outliers": 4,
+    "shift_px": 80,
+    "valid_rate": 1.0,
+    "median_published_error_valid_m": 0.004601347883143017,
+    "max_published_error_valid_m": 0.008356714246240037
+   },
+   {
+    "trials": 13,
+    "valid": 13,
+    "violations": 0,
+    "published_none": 0,
+    "rejected_but_publishable": 0,
+    "noise_px": 0.5,
+    "outliers": 6,
+    "shift_px": 20,
+    "valid_rate": 1.0,
+    "median_published_error_valid_m": 0.00525333219744133,
+    "max_published_error_valid_m": 0.009582121022964265
+   },
+   {
+    "trials": 13,
+    "valid": 13,
+    "violations": 0,
+    "published_none": 0,
+    "rejected_but_publishable": 0,
+    "noise_px": 0.5,
+    "outliers": 6,
+    "shift_px": 80,
+    "valid_rate": 1.0,
+    "median_published_error_valid_m": 0.005042668390627654,
+    "max_published_error_valid_m": 0.007257192012516124
+   },
+   {
+    "trials": 13,
+    "valid": 13,
+    "violations": 0,
+    "published_none": 0,
+    "rejected_but_publishable": 0,
+    "noise_px": 0.5,
+    "outliers": 8,
+    "shift_px": 20,
+    "valid_rate": 1.0,
+    "median_published_error_valid_m": 0.005303682162441709,
+    "max_published_error_valid_m": 0.011744554441813047
+   },
+   {
+    "trials": 13,
+    "valid": 13,
+    "violations": 0,
+    "published_none": 0,
+    "rejected_but_publishable": 0,
+    "noise_px": 0.5,
+    "outliers": 8,
+    "shift_px": 80,
+    "valid_rate": 1.0,
+    "median_published_error_valid_m": 0.004213584423753021,
+    "max_published_error_valid_m": 0.011000174052120724
+   },
+   {
+    "trials": 13,
+    "valid": 13,
+    "violations": 0,
+    "published_none": 0,
+    "rejected_but_publishable": 0,
+    "noise_px": 1.5,
+    "outliers": 0,
+    "shift_px": 20,
+    "valid_rate": 1.0,
+    "median_published_error_valid_m": 0.014190687879095039,
+    "max_published_error_valid_m": 0.04077567048609816
+   },
+   {
+    "trials": 13,
+    "valid": 13,
+    "violations": 0,
+    "published_none": 0,
+    "rejected_but_publishable": 0,
+    "noise_px": 1.5,
+    "outliers": 0,
+    "shift_px": 80,
+    "valid_rate": 1.0,
+    "median_published_error_valid_m": 0.015160781040843285,
+    "max_published_error_valid_m": 0.029149398755699687
+   },
+   {
+    "trials": 13,
+    "valid": 13,
+    "violations": 0,
+    "published_none": 0,
+    "rejected_but_publishable": 0,
+    "noise_px": 1.5,
+    "outliers": 2,
+    "shift_px": 20,
+    "valid_rate": 1.0,
+    "median_published_error_valid_m": 0.017787785882588353,
+    "max_published_error_valid_m": 0.0349065236575208
+   },
+   {
+    "trials": 13,
+    "valid": 13,
+    "violations": 0,
+    "published_none": 0,
+    "rejected_but_publishable": 0,
+    "noise_px": 1.5,
+    "outliers": 2,
+    "shift_px": 80,
+    "valid_rate": 1.0,
+    "median_published_error_valid_m": 0.021004026368353138,
+    "max_published_error_valid_m": 0.03149975947203806
+   },
+   {
+    "trials": 13,
+    "valid": 13,
+    "violations": 0,
+    "published_none": 0,
+    "rejected_but_publishable": 0,
+    "noise_px": 1.5,
+    "outliers": 4,
+    "shift_px": 20,
+    "valid_rate": 1.0,
+    "median_published_error_valid_m": 0.017177927955960716,
+    "max_published_error_valid_m": 0.04587676011689679
+   },
+   {
+    "trials": 13,
+    "valid": 13,
+    "violations": 0,
+    "published_none": 0,
+    "rejected_but_publishable": 0,
+    "noise_px": 1.5,
+    "outliers": 4,
+    "shift_px": 80,
+    "valid_rate": 1.0,
+    "median_published_error_valid_m": 0.022651429130510922,
+    "max_published_error_valid_m": 0.048267412774489135
+   },
+   {
+    "trials": 13,
+    "valid": 13,
+    "violations": 0,
+    "published_none": 0,
+    "rejected_but_publishable": 0,
+    "noise_px": 1.5,
+    "outliers": 6,
+    "shift_px": 20,
+    "valid_rate": 1.0,
+    "median_published_error_valid_m": 0.02958994640688138,
+    "max_published_error_valid_m": 0.06668521871516253
+   },
+   {
+    "trials": 13,
+    "valid": 13,
+    "violations": 0,
+    "published_none": 0,
+    "rejected_but_publishable": 0,
+    "noise_px": 1.5,
+    "outliers": 6,
+    "shift_px": 80,
+    "valid_rate": 1.0,
+    "median_published_error_valid_m": 0.0205912461559111,
+    "max_published_error_valid_m": 0.04075229564638848
+   },
+   {
+    "trials": 13,
+    "valid": 13,
+    "violations": 0,
+    "published_none": 0,
+    "rejected_but_publishable": 0,
+    "noise_px": 1.5,
+    "outliers": 8,
+    "shift_px": 20,
+    "valid_rate": 1.0,
+    "median_published_error_valid_m": 0.02245912788976039,
+    "max_published_error_valid_m": 0.047428870536917626
+   },
+   {
+    "trials": 13,
+    "valid": 13,
+    "violations": 0,
+    "published_none": 0,
+    "rejected_but_publishable": 0,
+    "noise_px": 1.5,
+    "outliers": 8,
+    "shift_px": 80,
+    "valid_rate": 1.0,
+    "median_published_error_valid_m": 0.027968269033228365,
+    "max_published_error_valid_m": 0.04311934984418477
+   },
+   {
+    "trials": 13,
+    "valid": 13,
+    "violations": 0,
+    "published_none": 0,
+    "rejected_but_publishable": 0,
+    "noise_px": 3.0,
+    "outliers": 0,
+    "shift_px": 20,
+    "valid_rate": 1.0,
+    "median_published_error_valid_m": 0.058929438192737355,
+    "max_published_error_valid_m": 0.07326535568030713
+   },
+   {
+    "trials": 13,
+    "valid": 13,
+    "violations": 0,
+    "published_none": 0,
+    "rejected_but_publishable": 0,
+    "noise_px": 3.0,
+    "outliers": 0,
+    "shift_px": 80,
+    "valid_rate": 1.0,
+    "median_published_error_valid_m": 0.0656588300552995,
+    "max_published_error_valid_m": 0.1529886199051358
+   },
+   {
+    "trials": 13,
+    "valid": 13,
+    "violations": 0,
+    "published_none": 0,
+    "rejected_but_publishable": 0,
+    "noise_px": 3.0,
+    "outliers": 2,
+    "shift_px": 20,
+    "valid_rate": 1.0,
+    "median_published_error_valid_m": 0.0530183577382097,
+    "max_published_error_valid_m": 0.11875007507130439
+   },
+   {
+    "trials": 13,
+    "valid": 13,
+    "violations": 0,
+    "published_none": 0,
+    "rejected_but_publishable": 0,
+    "noise_px": 3.0,
+    "outliers": 2,
+    "shift_px": 80,
+    "valid_rate": 1.0,
+    "median_published_error_valid_m": 0.0449165279894321,
+    "max_published_error_valid_m": 0.07985593751643
+   },
+   {
+    "trials": 13,
+    "valid": 13,
+    "violations": 0,
+    "published_none": 0,
+    "rejected_but_publishable": 0,
+    "noise_px": 3.0,
+    "outliers": 4,
+    "shift_px": 20,
+    "valid_rate": 1.0,
+    "median_published_error_valid_m": 0.05526985496721219,
+    "max_published_error_valid_m": 0.09731637884961576
+   },
+   {
+    "trials": 13,
+    "valid": 13,
+    "violations": 0,
+    "published_none": 0,
+    "rejected_but_publishable": 0,
+    "noise_px": 3.0,
+    "outliers": 4,
+    "shift_px": 80,
+    "valid_rate": 1.0,
+    "median_published_error_valid_m": 0.04666594023573999,
+    "max_published_error_valid_m": 0.11857357018899539
+   },
+   {
+    "trials": 13,
+    "valid": 13,
+    "violations": 0,
+    "published_none": 0,
+    "rejected_but_publishable": 0,
+    "noise_px": 3.0,
+    "outliers": 6,
+    "shift_px": 20,
+    "valid_rate": 1.0,
+    "median_published_error_valid_m": 0.06583582230596645,
+    "max_published_error_valid_m": 0.18814698185793835
+   },
+   {
+    "trials": 13,
+    "valid": 13,
+    "violations": 0,
+    "published_none": 0,
+    "rejected_but_publishable": 0,
+    "noise_px": 3.0,
+    "outliers": 6,
+    "shift_px": 80,
+    "valid_rate": 1.0,
+    "median_published_error_valid_m": 0.06860773658407944,
+    "max_published_error_valid_m": 0.12831130752778552
+   },
+   {
+    "trials": 13,
+    "valid": 13,
+    "violations": 0,
+    "published_none": 0,
+    "rejected_but_publishable": 0,
+    "noise_px": 3.0,
+    "outliers": 8,
+    "shift_px": 20,
+    "valid_rate": 1.0,
+    "median_published_error_valid_m": 0.06764614876268446,
+    "max_published_error_valid_m": 0.14347213965495492
+   },
+   {
+    "trials": 13,
+    "valid": 13,
+    "violations": 0,
+    "published_none": 0,
+    "rejected_but_publishable": 0,
+    "noise_px": 3.0,
+    "outliers": 8,
+    "shift_px": 80,
+    "valid_rate": 1.0,
+    "median_published_error_valid_m": 0.05700362179415963,
+    "max_published_error_valid_m": 0.1176139870815207
+   }
+  ],
+  "validation_bound_m": 0.5,
+  "valid_frames": 390,
+  "invariant_violations": 0,
+  "published_homography_error_on_valid_frames_m": 0.18814698185793835,
+  "trials": 390
+ },
+ "failure_count": 0,
+ "result": "SYNTHETIC_ONLY",
+ "acceptance": {
+  "component": "court_geometry",
+  "verdict": "TARGET_PENDING_OWNER_APPROVAL",
+  "rows": [
+   {
+    "metric": "published_homography_error_on_valid_frames_m",
+    "value": 0.18814698185793835,
+    "target": 0.5,
+    "status": "MET"
+   },
+   {
+    "metric": "mean_reprojection_error_m_real",
+    "value": null,
+    "target": "TARGET_PENDING_OWNER_APPROVAL",
+    "status": "TARGET_PENDING_OWNER_APPROVAL"
+   }
+  ]
+ },
+ "limitations": [
+  "code invariant on generated keypoint sets; says nothing about the court model's accuracy on real venues"
+ ],
+ "evidence": [
+  "player_tracking/court_mapper.py:CourtMapper.infer_batch",
+  "court_dataset_full.py:court_fit_residual"
+ ]
+}

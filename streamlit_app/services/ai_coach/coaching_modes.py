@@ -42,7 +42,10 @@ _UNSUPPORTED = (
      r"\bstronger player\b|\bsuperior\b",
      "the current analytics do not contain a validated measure of overall playing "
      "ability"),
-    (r"\bwho won\b|\bwinner\b|\bscore\b|\bshould have won\b",
+    # `who won` missed "Which player won?" and "Did Player 1 win?", which then defaulted to
+    # the movement mode and were answered with a distance.
+    (r"\bwho won\b|\bwinner\b|\bscore\b|\bshould have won\b|\bwon\b|"
+     r"\bwin(?:s|ning)?\b|\blost\b|\blos(?:e|es|ing)\b",
      "this pipeline observes no score, serve order or match outcome"),
     # `fit(?:ness)?` matched "fit" and "fitness" but not "fitter" or "fittest" - the
     # comparative forms, which are exactly how the question gets asked. An unsupported
@@ -99,9 +102,17 @@ _MODE_RULES = (
      r"\bcompare\b|\bcomparison\b|\bversus\b|\bvs\.?\b|\bdifference between\b|"
      r"\bwho (?:moved|covered|ran|was|is|has|had) (?:the )?"
      r"(?:most|more|further|furthest|faster|fastest|quicker|quickest|higher|highest|"
-     r"greater|greatest)\b"),
+     r"greater|greatest)\b|"
+     # "Which player covered more distance?" is the same question asked with "which
+     # player"; it used to fall through to the single-player movement mode and get a list
+     # of measurements with no comparison (BADMINTON-PRODUCTION-HARDENING-002, B6).
+     r"\bwhich (?:player|one|of (?:them|the (?:two|players)))\b[^.?]{0,40}?"
+     r"\b(?:most|more|further|furthest|faster|fastest|quicker|quickest|higher|highest|"
+     r"greater|greatest|longer|longest|farther|farthest)\b"),
     (COURT_MOVEMENT_COACH,
      r"\bwhere\b|\bcourt position\b|\bwhich (?:side|area|region)\b|\bspend most\b|"
+     # "Which court zones had the most activity?" asks for the measured court positions.
+     r"\bzones?\b|\bwhich (?:court )?(?:zones?|areas?|regions?|parts?)\b|"
      r"\bpositioned\b|\bback court\b|\bfront court\b|\bleft side\b|\bright side\b"),
     (MOVEMENT_COACH,
      r"\bmove(?:d|ment)?\b|\bdistance\b|\bspeed\b|\bcover(?:ed|age)?\b|\bperform\b|"

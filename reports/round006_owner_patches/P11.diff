@@ -1,0 +1,13 @@
+--- a/streamlit_app/security/policy.py
++++ b/streamlit_app/security/policy.py
+@@ -30,7 +30,9 @@
+ 
+ GRANTS = {
+     OWNER: frozenset(PERMISSIONS),
+-    ADMIN: frozenset(PERMISSIONS) - {MANAGE_USERS} | {MANAGE_USERS},
++    # owner decision 20 (round 006): ADMIN administers everything except users; only
++    # OWNER manages users (and so assigns ownership of unowned records)
++    ADMIN: frozenset(PERMISSIONS) - {MANAGE_USERS},
+     COACH: frozenset({UPLOAD_VIDEO, RUN_ANALYSIS, VIEW_OWN, VIEW_TENANT, DELETE_OWN_UPLOAD,
+                       EXPORT_REPORT, USE_COACH, EDIT_METADATA}),
+     ANALYST: frozenset({UPLOAD_VIDEO, RUN_ANALYSIS, VIEW_OWN, VIEW_TENANT,

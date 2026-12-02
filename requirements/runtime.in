@@ -1,0 +1,10 @@
+# Direct requirements of the runtime group (the lock pins their full closure).
+streamlit
+numpy
+opencv-python-headless
+plotly
+reportlab
+Markdown
+PyYAML
+scipy
+av

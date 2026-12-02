@@ -1,0 +1,95 @@
+{
+ "schema": "image_content_audit/1",
+ "round": "BADMINTON-PRODUCTION-READINESS-005",
+ "audited_at": "2026-11-18T17:38:17",
+ "image_built": false,
+ "status": "PENDING_DOCKER",
+ "scope": "the BUILD CONTEXT that would be sent to `docker build` (packaging/PACKAGING_MANIFEST.json, regenerated after this round's last code change) - not a built image. What the image finally contains (base OS packages, installed dependencies) can only be audited from the image (scripts/audit_docker_image.py on `docker save` output).",
+ "context_validator": {
+  "command": "python -X utf8 scripts/validate_docker_context.py --write-manifest",
+  "result": "ACCEPTED",
+  "summary_line": [
+   "build context: 442 files included, 1507 excluded, 0 symlinks seen",
+   "build context: ACCEPTED "
+  ]
+ },
+ "manifest_sha256": "3f0cf95aa1d370d88b037b85fb68d7467e33e35998d19486ef9ddf51e9297104",
+ "files_in_context": 441,
+ "by_top_level": {
+  "streamlit_app": 206,
+  "src": 167,
+  "config": 49,
+  "courtside_viz": 7,
+  "scripts": 4,
+  "schemas": 2,
+  ".streamlit": 1,
+  "LICENSE": 1,
+  "NOTICE": 1,
+  "docs": 1,
+  "packaging": 1,
+  "requirements": 1
+ },
+ "by_extension": {
+  ".py": 377,
+  ".json": 43,
+  ".yaml": 9,
+  ".txt": 3,
+  ".md": 3,
+  ".css": 3,
+  "(none)": 2,
+  ".toml": 1
+ },
+ "checks": {
+  "footage_or_video": {
+   "count": 0,
+   "examples": []
+  },
+  "model_weights_or_checkpoints": {
+   "count": 0,
+   "examples": []
+  },
+  "datasets_or_bfmd": {
+   "count": 0,
+   "examples": []
+  },
+  "outputs_or_uploads": {
+   "count": 0,
+   "examples": []
+  },
+  "archives": {
+   "count": 0,
+   "examples": []
+  },
+  "credentials": {
+   "count": 0,
+   "examples": []
+  },
+  "development_caches": {
+   "count": 0,
+   "examples": []
+  },
+  "test_fixtures_or_tests": {
+   "count": 0,
+   "examples": []
+  },
+  "images": {
+   "count": 0,
+   "examples": []
+  }
+ },
+ "verdict": {
+  "no_footage": true,
+  "no_model_weights_or_checkpoints": true,
+  "no_datasets_or_bfmd": true,
+  "no_outputs_or_uploads": true,
+  "no_archives": true,
+  "no_credentials": true,
+  "no_development_caches": true,
+  "test_files_present": 0,
+  "images_present": 0
+ },
+ "notes": [
+  "the validator also scans every included file for credential patterns and restricted hashes (config/restricted_asset_hashes.json); ACCEPTED means none was found",
+  "image checks still required on a Docker machine: ROUND005_CONTAINER_SECURITY_REPORT.md section 3"
+ ]
+}

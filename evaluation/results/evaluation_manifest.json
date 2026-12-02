@@ -1,0 +1,683 @@
+{
+ "schema": "evaluation_manifest/1",
+ "generated_utc": "2026-11-13T06:34:59+00:00",
+ "history_records": 63,
+ "superseded_records": 24,
+ "current": [
+  {
+   "benchmark_id": "ai_coach-20261112T182338Z-e180fd",
+   "benchmark": "ai_coach",
+   "scenario": null,
+   "timestamp_utc": "2026-11-12T18:23:38+00:00",
+   "result": "SYNTHETIC_ONLY",
+   "data_kind": "SYNTHETIC",
+   "dataset_id": "synthetic:analysis/fullval_synthetic_singles",
+   "dataset_provenance": "SYNTHETIC_GENERATED (evaluation/synthetic/analysis.py)",
+   "model_id": "cond.ai-coach-qwen2.5-1.5b-instruct-ollama",
+   "model_sha256": "65ec06548149b04c096a120e4a6da9d4",
+   "config_hash": "254bfba9a7cf8639847194296f7e913f6d31e19260e6445bb280d53ac6fb6e32",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": "TARGET_PENDING_OWNER_APPROVAL",
+   "history_file": "evaluation/results/history/ai_coach-20261112T182338Z-e180fd.json"
+  },
+  {
+   "benchmark_id": "contact_detection-20261112T040008Z-ad08e9",
+   "benchmark": "contact_detection",
+   "scenario": null,
+   "timestamp_utc": "2026-11-12T04:00:08+00:00",
+   "result": "SYNTHETIC_ONLY",
+   "data_kind": "SYNTHETIC",
+   "dataset_id": "synthetic:synthetic_rally",
+   "dataset_provenance": "SYNTHETIC_GENERATED (src/contact_events/synthetic_rally.py)",
+   "model_id": "rt.contact-detector",
+   "model_sha256": "568aca8c8398b281c075dbee90bb8d711dcc14793a1464abe9350eb86590f4d4",
+   "config_hash": "edb3e827cf1ec191622a26b24d79663856addb7524519557264a433f1955e6cf",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": null,
+   "history_file": "evaluation/results/history/contact_detection-20261112T040008Z-ad08e9.json"
+  },
+  {
+   "benchmark_id": "court_geometry_invariant-20261112T052652Z-3cb57a",
+   "benchmark": "court_geometry_invariant",
+   "scenario": "validation_vs_published",
+   "timestamp_utc": "2026-11-12T05:26:52+00:00",
+   "result": "SYNTHETIC_ONLY",
+   "data_kind": "SYNTHETIC",
+   "dataset_id": "synthetic:court_keypoint_sets",
+   "dataset_provenance": "SYNTHETIC_GENERATED (evaluation/synthetic/court_scene.py)",
+   "model_id": null,
+   "model_sha256": null,
+   "config_hash": "d71c8a4a51a59477c214e4ce10590c59b8395e97ab2b85f9e1dbe3747041a67c",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": "TARGET_PENDING_OWNER_APPROVAL",
+   "history_file": "evaluation/results/history/court_geometry_invariant-20261112T052652Z-3cb57a.json"
+  },
+  {
+   "benchmark_id": "court_keypoints-20261112T052723Z-18962b",
+   "benchmark": "court_keypoints",
+   "scenario": null,
+   "timestamp_utc": "2026-11-12T05:27:23+00:00",
+   "result": "SYNTHETIC_ONLY",
+   "data_kind": "SYNTHETIC",
+   "dataset_id": "synthetic:rendered_courts",
+   "dataset_provenance": "SYNTHETIC_GENERATED (evaluation/synthetic/court_scene.py)",
+   "model_id": "rt.court-keypoints",
+   "model_sha256": "13b1db3f245423f20001b1f2ab55e4ac26fc3a8e8979c91ddee19203e3718309",
+   "config_hash": "03d7bfc9ec45468c515f1cedeaf82276cedead858ee5551f6f3bf97d6d1a2c3f",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": null,
+   "history_file": "evaluation/results/history/court_keypoints-20261112T052723Z-18962b.json"
+  },
+  {
+   "benchmark_id": "dashboard_views-20261113T063448Z-8ac6a6",
+   "benchmark": "dashboard_views",
+   "scenario": null,
+   "timestamp_utc": "2026-11-13T06:34:48+00:00",
+   "result": "SYNTHETIC_ONLY",
+   "data_kind": "SYNTHETIC",
+   "dataset_id": "synthetic:analysis/fullval_synthetic_singles",
+   "dataset_provenance": "SYNTHETIC_GENERATED (evaluation/synthetic/analysis.py)",
+   "model_id": null,
+   "model_sha256": null,
+   "config_hash": "6ef3828ca998999f9b5e1965672229ce87685f47da09530be983f7602cf32d09",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": null,
+   "history_file": "evaluation/results/history/dashboard_views-20261113T063448Z-8ac6a6.json"
+  },
+  {
+   "benchmark_id": "movement_analytics-20261112T042151Z-d6b501",
+   "benchmark": "movement_analytics",
+   "scenario": null,
+   "timestamp_utc": "2026-11-12T04:21:51+00:00",
+   "result": "SYNTHETIC_ONLY",
+   "data_kind": "SYNTHETIC",
+   "dataset_id": "synthetic:movement_paths",
+   "dataset_provenance": "SYNTHETIC_GENERATED (evaluation/synthetic/players.py)",
+   "model_id": null,
+   "model_sha256": null,
+   "config_hash": "f73317c6d0941634d7f618014476989d2e5cdc578c6b765f291855b656b827b2",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": "TARGET_PENDING_OWNER_APPROVAL",
+   "history_file": "evaluation/results/history/movement_analytics-20261112T042151Z-d6b501.json"
+  },
+  {
+   "benchmark_id": "person_detection-20261112T052652Z-d638b5",
+   "benchmark": "person_detection",
+   "scenario": null,
+   "timestamp_utc": "2026-11-12T05:26:52+00:00",
+   "result": "PARTIAL",
+   "data_kind": "REAL_ELIGIBLE",
+   "dataset_id": "roboflow:badminton-pose-estimation-keypoints/v1",
+   "dataset_provenance": "LICENSED_DATASET: CC BY 4.0 (licence VERIFIED 2026-11-10); frame content rights NEEDS_REVIEW; evaluation-only use",
+   "model_id": "rt.person-detector",
+   "model_sha256": "3da646f94f979b8d10a4881f8c55fec6b0030c0ebce530cf6c9ddf43433740b4",
+   "config_hash": "0b850294ef510aa6d481b43f125b05dde6b49e6df2954c1f23c5995f7c6cb1e3",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": "TARGET_PENDING_OWNER_APPROVAL",
+   "history_file": "evaluation/results/history/person_detection-20261112T052652Z-d638b5.json"
+  },
+  {
+   "benchmark_id": "pipeline_end_to_end-20261112T054000Z-f530fd",
+   "benchmark": "pipeline_end_to_end",
+   "scenario": null,
+   "timestamp_utc": "2026-11-12T05:40:00+00:00",
+   "result": "SYNTHETIC_ONLY",
+   "data_kind": "SYNTHETIC",
+   "dataset_id": "synthetic:match_video",
+   "dataset_provenance": "SYNTHETIC_GENERATED (evaluation/synthetic/video.py)",
+   "model_id": "production stack (7 core roles)",
+   "model_sha256": null,
+   "config_hash": "157a714e6729d425f585bcad07039a588c084f8934ee1a8dbdb711f96dbef084",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": null,
+   "history_file": "evaluation/results/history/pipeline_end_to_end-20261112T054000Z-f530fd.json"
+  },
+  {
+   "benchmark_id": "pipeline_performance-20261112T050936Z-3f6398",
+   "benchmark": "pipeline_performance",
+   "scenario": "1280x720_20s",
+   "timestamp_utc": "2026-11-12T05:09:36+00:00",
+   "result": "SYNTHETIC_ONLY",
+   "data_kind": "SYNTHETIC",
+   "dataset_id": "synthetic:match_video",
+   "dataset_provenance": "SYNTHETIC_GENERATED (evaluation/synthetic/video.py)",
+   "model_id": "production stack (7 core roles)",
+   "model_sha256": null,
+   "config_hash": "3f44cc92d14fbd758c03d0b3910f33d0eee667e35f911d0cfbce3429340feb03",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": null,
+   "history_file": "evaluation/results/history/pipeline_performance-20261112T050936Z-3f6398.json"
+  },
+  {
+   "benchmark_id": "pipeline_performance-20261112T050009Z-48b095",
+   "benchmark": "pipeline_performance",
+   "scenario": "1280x720_4s",
+   "timestamp_utc": "2026-11-12T05:00:09+00:00",
+   "result": "SYNTHETIC_ONLY",
+   "data_kind": "SYNTHETIC",
+   "dataset_id": "synthetic:match_video",
+   "dataset_provenance": "SYNTHETIC_GENERATED (evaluation/synthetic/video.py)",
+   "model_id": "production stack (7 core roles)",
+   "model_sha256": null,
+   "config_hash": "616db0a75c7e51eb70f84a9ca48e55f26fe2877d088a01c79dd196f807352cba",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": null,
+   "history_file": "evaluation/results/history/pipeline_performance-20261112T050009Z-48b095.json"
+  },
+  {
+   "benchmark_id": "pipeline_performance-20261112T052518Z-5d754d",
+   "benchmark": "pipeline_performance",
+   "scenario": "1280x720_4s_annotated",
+   "timestamp_utc": "2026-11-12T05:25:18+00:00",
+   "result": "SYNTHETIC_ONLY",
+   "data_kind": "SYNTHETIC",
+   "dataset_id": "synthetic:match_video",
+   "dataset_provenance": "SYNTHETIC_GENERATED (evaluation/synthetic/video.py)",
+   "model_id": "production stack (7 core roles)",
+   "model_sha256": null,
+   "config_hash": "6a9214d0244691156bf8244647852c1a021b0213e2e22d72e8b086687bc1f5f5",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": null,
+   "history_file": "evaluation/results/history/pipeline_performance-20261112T052518Z-5d754d.json"
+  },
+  {
+   "benchmark_id": "pipeline_performance-20261112T052317Z-a0f708",
+   "benchmark": "pipeline_performance",
+   "scenario": "1280x720_4s_doubles",
+   "timestamp_utc": "2026-11-12T05:23:17+00:00",
+   "result": "SYNTHETIC_ONLY",
+   "data_kind": "SYNTHETIC",
+   "dataset_id": "synthetic:match_video",
+   "dataset_provenance": "SYNTHETIC_GENERATED (evaluation/synthetic/video.py)",
+   "model_id": "production stack (7 core roles)",
+   "model_sha256": null,
+   "config_hash": "ffcd699d9532613cb9443f20af7e116bd6b35d8f64b7d2d5624087ca112dcda1",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": null,
+   "history_file": "evaluation/results/history/pipeline_performance-20261112T052317Z-a0f708.json"
+  },
+  {
+   "benchmark_id": "pipeline_performance-20261112T052124Z-f88bc9",
+   "benchmark": "pipeline_performance",
+   "scenario": "1920x1080_20s",
+   "timestamp_utc": "2026-11-12T05:21:24+00:00",
+   "result": "SYNTHETIC_ONLY",
+   "data_kind": "SYNTHETIC",
+   "dataset_id": "synthetic:match_video",
+   "dataset_provenance": "SYNTHETIC_GENERATED (evaluation/synthetic/video.py)",
+   "model_id": "production stack (7 core roles)",
+   "model_sha256": null,
+   "config_hash": "5c26a4f857635ea7d85d89006b45642bbe8f3634cdddb737e0c2f74655966957",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": null,
+   "history_file": "evaluation/results/history/pipeline_performance-20261112T052124Z-f88bc9.json"
+  },
+  {
+   "benchmark_id": "pipeline_performance-20261112T051140Z-7adcda",
+   "benchmark": "pipeline_performance",
+   "scenario": "1920x1080_4s",
+   "timestamp_utc": "2026-11-12T05:11:40+00:00",
+   "result": "SYNTHETIC_ONLY",
+   "data_kind": "SYNTHETIC",
+   "dataset_id": "synthetic:match_video",
+   "dataset_provenance": "SYNTHETIC_GENERATED (evaluation/synthetic/video.py)",
+   "model_id": "production stack (7 core roles)",
+   "model_sha256": null,
+   "config_hash": "f4d3049dbd95f645fdcecfb525fb91b5e0ccfc9aa04f1f77832e412244c15ff4",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": null,
+   "history_file": "evaluation/results/history/pipeline_performance-20261112T051140Z-7adcda.json"
+  },
+  {
+   "benchmark_id": "player_tracking-20261112T035658Z-01b138",
+   "benchmark": "player_tracking",
+   "scenario": "doubles_clean",
+   "timestamp_utc": "2026-11-12T03:56:58+00:00",
+   "result": "SYNTHETIC_ONLY",
+   "data_kind": "SYNTHETIC",
+   "dataset_id": "synthetic:players/doubles_clean",
+   "dataset_provenance": "SYNTHETIC_GENERATED (evaluation/synthetic/players.py)",
+   "model_id": null,
+   "model_sha256": null,
+   "config_hash": "e15e35bd7909a1f5359988dc15eafed48c5a007159ca11b67606c5da1f197bbb",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": "TARGET_PENDING_OWNER_APPROVAL",
+   "history_file": "evaluation/results/history/player_tracking-20261112T035658Z-01b138.json"
+  },
+  {
+   "benchmark_id": "player_tracking-20261112T035658Z-c43c83",
+   "benchmark": "player_tracking",
+   "scenario": "doubles_crossing",
+   "timestamp_utc": "2026-11-12T03:56:58+00:00",
+   "result": "SYNTHETIC_ONLY",
+   "data_kind": "SYNTHETIC",
+   "dataset_id": "synthetic:players/doubles_crossing",
+   "dataset_provenance": "SYNTHETIC_GENERATED (evaluation/synthetic/players.py)",
+   "model_id": null,
+   "model_sha256": null,
+   "config_hash": "5fb66b7ae83cd0d40069cd7c1ce76aed0e139c7502a48462a5fe29da0915e007",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": "TARGET_PENDING_OWNER_APPROVAL",
+   "history_file": "evaluation/results/history/player_tracking-20261112T035658Z-c43c83.json"
+  },
+  {
+   "benchmark_id": "player_tracking-20261112T035658Z-873b2a",
+   "benchmark": "player_tracking",
+   "scenario": "doubles_occlusion",
+   "timestamp_utc": "2026-11-12T03:56:58+00:00",
+   "result": "SYNTHETIC_ONLY",
+   "data_kind": "SYNTHETIC",
+   "dataset_id": "synthetic:players/doubles_occlusion",
+   "dataset_provenance": "SYNTHETIC_GENERATED (evaluation/synthetic/players.py)",
+   "model_id": null,
+   "model_sha256": null,
+   "config_hash": "e42e1bee0b822b011256f6c27214f4f2837c7b80389238a97582f1132a155978",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": "TARGET_PENDING_OWNER_APPROVAL",
+   "history_file": "evaluation/results/history/player_tracking-20261112T035658Z-873b2a.json"
+  },
+  {
+   "benchmark_id": "player_tracking-20261112T035658Z-cb6f12",
+   "benchmark": "player_tracking",
+   "scenario": "doubles_overlap",
+   "timestamp_utc": "2026-11-12T03:56:58+00:00",
+   "result": "SYNTHETIC_ONLY",
+   "data_kind": "SYNTHETIC",
+   "dataset_id": "synthetic:players/doubles_overlap",
+   "dataset_provenance": "SYNTHETIC_GENERATED (evaluation/synthetic/players.py)",
+   "model_id": null,
+   "model_sha256": null,
+   "config_hash": "35af78a72ce0dd8f69178ab977394cf6ac7d34a53624a78a50d6e646e0332078",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": "TARGET_PENDING_OWNER_APPROVAL",
+   "history_file": "evaluation/results/history/player_tracking-20261112T035658Z-cb6f12.json"
+  },
+  {
+   "benchmark_id": "player_tracking-20261112T035659Z-66d72b",
+   "benchmark": "player_tracking",
+   "scenario": "doubles_passerby",
+   "timestamp_utc": "2026-11-12T03:56:59+00:00",
+   "result": "SYNTHETIC_ONLY",
+   "data_kind": "SYNTHETIC",
+   "dataset_id": "synthetic:players/doubles_passerby",
+   "dataset_provenance": "SYNTHETIC_GENERATED (evaluation/synthetic/players.py)",
+   "model_id": null,
+   "model_sha256": null,
+   "config_hash": "66c8f07da1ba3c2682bbedabce947e2878589d334e4754c9daec8eb2526fec42",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": "TARGET_PENDING_OWNER_APPROVAL",
+   "history_file": "evaluation/results/history/player_tracking-20261112T035659Z-66d72b.json"
+  },
+  {
+   "benchmark_id": "player_tracking-20261112T035659Z-8bb6ec",
+   "benchmark": "player_tracking",
+   "scenario": "doubles_spectators",
+   "timestamp_utc": "2026-11-12T03:56:59+00:00",
+   "result": "SYNTHETIC_ONLY",
+   "data_kind": "SYNTHETIC",
+   "dataset_id": "synthetic:players/doubles_spectators",
+   "dataset_provenance": "SYNTHETIC_GENERATED (evaluation/synthetic/players.py)",
+   "model_id": null,
+   "model_sha256": null,
+   "config_hash": "6d5e5890e28d2572455f8c2021d651d0603a770f5b35f8bb4e21063101b2a645",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": "TARGET_PENDING_OWNER_APPROVAL",
+   "history_file": "evaluation/results/history/player_tracking-20261112T035659Z-8bb6ec.json"
+  },
+  {
+   "benchmark_id": "player_tracking-20261112T035658Z-ad7056",
+   "benchmark": "player_tracking",
+   "scenario": "singles_camera_shake",
+   "timestamp_utc": "2026-11-12T03:56:58+00:00",
+   "result": "SYNTHETIC_ONLY",
+   "data_kind": "SYNTHETIC",
+   "dataset_id": "synthetic:players/singles_camera_shake",
+   "dataset_provenance": "SYNTHETIC_GENERATED (evaluation/synthetic/players.py)",
+   "model_id": null,
+   "model_sha256": null,
+   "config_hash": "5ee226de508762078a291a699f01b6434f799d07bbfaf5816412613607383ff9",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": "TARGET_PENDING_OWNER_APPROVAL",
+   "history_file": "evaluation/results/history/player_tracking-20261112T035658Z-ad7056.json"
+  },
+  {
+   "benchmark_id": "player_tracking-20261112T035657Z-fb7b1c",
+   "benchmark": "player_tracking",
+   "scenario": "singles_clean",
+   "timestamp_utc": "2026-11-12T03:56:57+00:00",
+   "result": "SYNTHETIC_ONLY",
+   "data_kind": "SYNTHETIC",
+   "dataset_id": "synthetic:players/singles_clean",
+   "dataset_provenance": "SYNTHETIC_GENERATED (evaluation/synthetic/players.py)",
+   "model_id": null,
+   "model_sha256": null,
+   "config_hash": "8018fb455d729a398de90cdd4c99d1f1e8087a339d9bb9d6a744e2ced3e5ab66",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": "TARGET_PENDING_OWNER_APPROVAL",
+   "history_file": "evaluation/results/history/player_tracking-20261112T035657Z-fb7b1c.json"
+  },
+  {
+   "benchmark_id": "player_tracking-20261112T035657Z-123391",
+   "benchmark": "player_tracking",
+   "scenario": "singles_crossing",
+   "timestamp_utc": "2026-11-12T03:56:57+00:00",
+   "result": "SYNTHETIC_ONLY",
+   "data_kind": "SYNTHETIC",
+   "dataset_id": "synthetic:players/singles_crossing",
+   "dataset_provenance": "SYNTHETIC_GENERATED (evaluation/synthetic/players.py)",
+   "model_id": null,
+   "model_sha256": null,
+   "config_hash": "bfd0ca1c50b310e06a8054cfd5daefac4abfb704e4d76c4d6c23ec1b81c9a454",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": "TARGET_PENDING_OWNER_APPROVAL",
+   "history_file": "evaluation/results/history/player_tracking-20261112T035657Z-123391.json"
+  },
+  {
+   "benchmark_id": "player_tracking-20261112T035657Z-f997f3",
+   "benchmark": "player_tracking",
+   "scenario": "singles_leave_reenter",
+   "timestamp_utc": "2026-11-12T03:56:57+00:00",
+   "result": "SYNTHETIC_ONLY",
+   "data_kind": "SYNTHETIC",
+   "dataset_id": "synthetic:players/singles_leave_reenter",
+   "dataset_provenance": "SYNTHETIC_GENERATED (evaluation/synthetic/players.py)",
+   "model_id": null,
+   "model_sha256": null,
+   "config_hash": "3ffa985ea75b36305ca3b861ab1ab58ee72b8b085b6a92da8f220724e92ecf4d",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": "TARGET_PENDING_OWNER_APPROVAL",
+   "history_file": "evaluation/results/history/player_tracking-20261112T035657Z-f997f3.json"
+  },
+  {
+   "benchmark_id": "player_tracking-20261112T035657Z-b7a9a8",
+   "benchmark": "player_tracking",
+   "scenario": "singles_occlusion",
+   "timestamp_utc": "2026-11-12T03:56:57+00:00",
+   "result": "SYNTHETIC_ONLY",
+   "data_kind": "SYNTHETIC",
+   "dataset_id": "synthetic:players/singles_occlusion",
+   "dataset_provenance": "SYNTHETIC_GENERATED (evaluation/synthetic/players.py)",
+   "model_id": null,
+   "model_sha256": null,
+   "config_hash": "12a77722b917f5c0a82924824c5b6204a3d4f242d15b31d64b0f327db24f947a",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": "TARGET_PENDING_OWNER_APPROVAL",
+   "history_file": "evaluation/results/history/player_tracking-20261112T035657Z-b7a9a8.json"
+  },
+  {
+   "benchmark_id": "player_tracking-20261112T035657Z-c9052c",
+   "benchmark": "player_tracking",
+   "scenario": "singles_spectators",
+   "timestamp_utc": "2026-11-12T03:56:57+00:00",
+   "result": "SYNTHETIC_ONLY",
+   "data_kind": "SYNTHETIC",
+   "dataset_id": "synthetic:players/singles_spectators",
+   "dataset_provenance": "SYNTHETIC_GENERATED (evaluation/synthetic/players.py)",
+   "model_id": null,
+   "model_sha256": null,
+   "config_hash": "e5e4af42a7a01b547c0e93065c67ffcb8757bdac23eda171d002295aa2b4f9c2",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": "TARGET_PENDING_OWNER_APPROVAL",
+   "history_file": "evaluation/results/history/player_tracking-20261112T035657Z-c9052c.json"
+  },
+  {
+   "benchmark_id": "pose_estimation-20261112T052652Z-17253e",
+   "benchmark": "pose_estimation",
+   "scenario": null,
+   "timestamp_utc": "2026-11-12T05:26:52+00:00",
+   "result": "PARTIAL",
+   "data_kind": "REAL_ELIGIBLE",
+   "dataset_id": "roboflow:badminton-pose-estimation-keypoints/v1",
+   "dataset_provenance": "LICENSED_DATASET: CC BY 4.0 (licence VERIFIED 2026-11-10); frame content rights NEEDS_REVIEW; evaluation-only use",
+   "model_id": "rt.pose-vitpose-b",
+   "model_sha256": "85375373893ddd3641f3912821073e53f5435f9e966e1dca59d004454bfe4fdf",
+   "config_hash": "24902145408da61f3c5ab2cfaf67ab445f9a6e40b7470381539926c2816825fd",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": "TARGET_PENDING_OWNER_APPROVAL",
+   "history_file": "evaluation/results/history/pose_estimation-20261112T052652Z-17253e.json"
+  },
+  {
+   "benchmark_id": "racket_detection-20261112T040058Z-e09bdb",
+   "benchmark": "racket_detection",
+   "scenario": null,
+   "timestamp_utc": "2026-11-12T04:00:58+00:00",
+   "result": "NOT_EVALUATED_NO_ELIGIBLE_DATA",
+   "data_kind": "NONE",
+   "dataset_id": null,
+   "dataset_provenance": "NONE ELIGIBLE (see metrics.inventory)",
+   "model_id": "rt.racket-detector",
+   "model_sha256": "94ce5838f36a5d5a5cef4e7332ff3f10eadec97671ca9616776b8a088bb52811",
+   "config_hash": "91ee908c9c7585ce19090de78154a1d95771fbe6da9193402b75e80d16a2ed9e",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": null,
+   "history_file": "evaluation/results/history/racket_detection-20261112T040058Z-e09bdb.json"
+  },
+  {
+   "benchmark_id": "rally_segmentation-20261112T040200Z-80315f",
+   "benchmark": "rally_segmentation",
+   "scenario": null,
+   "timestamp_utc": "2026-11-12T04:02:00+00:00",
+   "result": "SYNTHETIC_ONLY",
+   "data_kind": "SYNTHETIC",
+   "dataset_id": "synthetic:synthetic_rally_stream",
+   "dataset_provenance": "SYNTHETIC_GENERATED (src/contact_events/synthetic_rally.py)",
+   "model_id": "rt.contact-detector",
+   "model_sha256": "568aca8c8398b281c075dbee90bb8d711dcc14793a1464abe9350eb86590f4d4",
+   "config_hash": "64b11b49822f76703aea06b9bd67665abdf9b313140281947683e628249ddbac",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": null,
+   "history_file": "evaluation/results/history/rally_segmentation-20261112T040200Z-80315f.json"
+  },
+  {
+   "benchmark_id": "scoreboard_ocr-20261112T053216Z-38592a",
+   "benchmark": "scoreboard_ocr",
+   "scenario": null,
+   "timestamp_utc": "2026-11-12T05:32:16+00:00",
+   "result": "SYNTHETIC_ONLY",
+   "data_kind": "SYNTHETIC",
+   "dataset_id": "synthetic:scoreboard_matches",
+   "dataset_provenance": "SYNTHETIC_GENERATED (src/scoreboard/synthetic.py)",
+   "model_id": null,
+   "model_sha256": null,
+   "config_hash": "bce744e08ecbb34830f80b807ed4dd6a5bd04eabe0926219cdbae1b2978822ec",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": "MET",
+   "history_file": "evaluation/results/history/scoreboard_ocr-20261112T053216Z-38592a.json"
+  },
+  {
+   "benchmark_id": "shuttle_detection-20261112T040058Z-12e2e3",
+   "benchmark": "shuttle_detection",
+   "scenario": null,
+   "timestamp_utc": "2026-11-12T04:00:58+00:00",
+   "result": "NOT_EVALUATED_NO_ELIGIBLE_DATA",
+   "data_kind": "NONE",
+   "dataset_id": null,
+   "dataset_provenance": "NONE ELIGIBLE (see metrics.inventory)",
+   "model_id": "rt.shuttle-detector",
+   "model_sha256": "f26ba4eb87d5a1f44728396a0f324e3c351c8f7f06b58b0287ed7ce5484f92f2",
+   "config_hash": "91ee908c9c7585ce19090de78154a1d95771fbe6da9193402b75e80d16a2ed9e",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": null,
+   "history_file": "evaluation/results/history/shuttle_detection-20261112T040058Z-12e2e3.json"
+  },
+  {
+   "benchmark_id": "stroke_classification-20261112T040058Z-e003f0",
+   "benchmark": "stroke_classification",
+   "scenario": null,
+   "timestamp_utc": "2026-11-12T04:00:58+00:00",
+   "result": "NOT_EVALUATED_NO_ELIGIBLE_DATA",
+   "data_kind": "NONE",
+   "dataset_id": null,
+   "dataset_provenance": "NONE ELIGIBLE: labelled stroke data is broadcast-derived or research-only; first-party labels: 0",
+   "model_id": "rt.stroke-classifier",
+   "model_sha256": "cb4b12b225660c1cff0b21132426340717aaa1fbb189284d1db025317d5317d9",
+   "config_hash": "9c74abe61c8afc5a4fc4a86d14537269fd70076420ef0d38b4d185d2a7f4a08e",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": null,
+   "history_file": "evaluation/results/history/stroke_classification-20261112T040058Z-e003f0.json"
+  }
+ ],
+ "superseded": [
+  {
+   "benchmark_id": "ai_coach-20261112T042955Z-394e75",
+   "reason": "two correctness checks too strict (distance compared at a different rounding; zero-smash phrasing missed); the answers and unsupported-number counts are unaffected; superseded by the final coach record"
+  },
+  {
+   "benchmark_id": "ai_coach-20261112T180648Z-50ff8e",
+   "reason": "counted the comparison engine's stated difference (1.89 m) as unsupported; the tracer now traces a difference to its two stored values (ai_coach-20261112T182338Z-e180fd)"
+  },
+  {
+   "benchmark_id": "contact_detection-20261112T035817Z-3d637c",
+   "reason": "stroke labels read from the wrong field (all UNKNOWN) and no side-attribution split; superseded by contact_detection-20261112T040008Z-ad08e9"
+  },
+  {
+   "benchmark_id": "dashboard_views-20261112T053825Z-deab54",
+   "reason": "its empty-state check matched words in the injected CSS and the sidebar (every view counted as showing an empty state), and it did not record the cross-page rally check; superseded by dashboard_views-20261112T054509Z-a0014e"
+  },
+  {
+   "benchmark_id": "dashboard_views-20261112T142941Z-530aac",
+   "reason": "run while the canonical rally reader looked under the wrong result key, so Rallies and Shots fell back to the pipeline layer; re-run on the fixed code (dashboard_views-20261113T063448Z-8ac6a6)"
+  },
+  {
+   "benchmark_id": "movement_analytics-20261112T042126Z-64be4d",
+   "reason": "read the wrong metric keys (distance None) and matched doubles slots by distance; superseded by movement_analytics-20261112T042151Z-d6b501"
+  },
+  {
+   "benchmark_id": "pipeline_performance-20261112T043753Z-30a585",
+   "reason": "first matrix: warm stage figures were the pipeline's cumulative totals (defect O7) and two configurations overlapped CPU-heavy test runs; the whole matrix was re-run on an idle machine (pipeline_performance-20261112T050009Z..T052518Z)"
+  },
+  {
+   "benchmark_id": "pipeline_performance-20261112T044741Z-1678ea",
+   "reason": "first matrix: warm stage figures were the pipeline's cumulative totals (defect O7) and two configurations overlapped CPU-heavy test runs; the whole matrix was re-run on an idle machine (pipeline_performance-20261112T050009Z..T052518Z)"
+  },
+  {
+   "benchmark_id": "pipeline_performance-20261112T044951Z-4efc6c",
+   "reason": "first matrix: warm stage figures were the pipeline's cumulative totals (defect O7) and two configurations overlapped CPU-heavy test runs; the whole matrix was re-run on an idle machine (pipeline_performance-20261112T050009Z..T052518Z)"
+  },
+  {
+   "benchmark_id": "player_tracking-20261112T035642Z-3b9454",
+   "reason": "seeded with Python's per-process randomised hash(): not reproducible; re-run with stable CRC32 seeds (player_tracking-20261112T035657Z..T035659Z)"
+  },
+  {
+   "benchmark_id": "player_tracking-20261112T035642Z-4ac4a4",
+   "reason": "seeded with Python's per-process randomised hash(): not reproducible; re-run with stable CRC32 seeds (player_tracking-20261112T035657Z..T035659Z)"
+  },
+  {
+   "benchmark_id": "player_tracking-20261112T035642Z-92d3fe",
+   "reason": "seeded with Python's per-process randomised hash(): not reproducible; re-run with stable CRC32 seeds (player_tracking-20261112T035657Z..T035659Z)"
+  },
+  {
+   "benchmark_id": "player_tracking-20261112T035642Z-a6e7a3",
+   "reason": "seeded with Python's per-process randomised hash(): not reproducible; re-run with stable CRC32 seeds (player_tracking-20261112T035657Z..T035659Z)"
+  },
+  {
+   "benchmark_id": "player_tracking-20261112T035642Z-f09157",
+   "reason": "seeded with Python's per-process randomised hash(): not reproducible; re-run with stable CRC32 seeds (player_tracking-20261112T035657Z..T035659Z)"
+  },
+  {
+   "benchmark_id": "player_tracking-20261112T035643Z-01c284",
+   "reason": "seeded with Python's per-process randomised hash(): not reproducible; re-run with stable CRC32 seeds (player_tracking-20261112T035657Z..T035659Z)"
+  },
+  {
+   "benchmark_id": "player_tracking-20261112T035643Z-21a34b",
+   "reason": "seeded with Python's per-process randomised hash(): not reproducible; re-run with stable CRC32 seeds (player_tracking-20261112T035657Z..T035659Z)"
+  },
+  {
+   "benchmark_id": "player_tracking-20261112T035643Z-29b590",
+   "reason": "seeded with Python's per-process randomised hash(): not reproducible; re-run with stable CRC32 seeds (player_tracking-20261112T035657Z..T035659Z)"
+  },
+  {
+   "benchmark_id": "player_tracking-20261112T035643Z-31db7e",
+   "reason": "seeded with Python's per-process randomised hash(): not reproducible; re-run with stable CRC32 seeds (player_tracking-20261112T035657Z..T035659Z)"
+  },
+  {
+   "benchmark_id": "player_tracking-20261112T035643Z-87474e",
+   "reason": "seeded with Python's per-process randomised hash(): not reproducible; re-run with stable CRC32 seeds (player_tracking-20261112T035657Z..T035659Z)"
+  },
+  {
+   "benchmark_id": "player_tracking-20261112T035644Z-d7d804",
+   "reason": "seeded with Python's per-process randomised hash(): not reproducible; re-run with stable CRC32 seeds (player_tracking-20261112T035657Z..T035659Z)"
+  },
+  {
+   "benchmark_id": "player_tracking-20261112T035644Z-e89cae",
+   "reason": "seeded with Python's per-process randomised hash(): not reproducible; re-run with stable CRC32 seeds (player_tracking-20261112T035657Z..T035659Z)"
+  },
+  {
+   "benchmark_id": "scoreboard_ocr-20261112T040549Z-e91606",
+   "reason": "benchmark bugs: final board shown for one frame (match end could not confirm), greedy rally-winner alignment, one layout drawn off-frame; the pre-fix baseline is scoreboard_ocr-20261112T042024Z-536e24"
+  },
+  {
+   "benchmark_id": "scoreboard_ocr-20261112T041008Z-94104d",
+   "reason": "benchmark bugs: final board shown for one frame (match end could not confirm), greedy rally-winner alignment, one layout drawn off-frame; the pre-fix baseline is scoreboard_ocr-20261112T042024Z-536e24"
+  },
+  {
+   "benchmark_id": "scoreboard_ocr-20261112T041518Z-20511d",
+   "reason": "benchmark bugs: final board shown for one frame (match end could not confirm), greedy rally-winner alignment, one layout drawn off-frame; the pre-fix baseline is scoreboard_ocr-20261112T042024Z-536e24"
+  }
+ ],
+ "datasets": {
+  "schema": "evaluation_dataset_manifest/1",
+  "decided_utc": "2026-11-12",
+  "rule": "Only synthetic data generated by this framework, first-party footage with documented authorisation, and evaluation datasets whose use is permitted for the evaluation may be used. Status comes from config/dataset_provenance.json; nothing is inferred from a file name. The owner's video analysis policy (config/video_analysis_policy.json, UNRESTRICTED for analysis) is NOT an evaluation permission and was not relied on.",
+  "datasets": [
+   {
+    "dataset_id": "roboflow:badminton-pose-estimation-keypoints/v1",
+    "provenance_collection": "clean-pose",
+    "provenance_status": "LICENSED_DATASET",
+    "licence": "CC BY 4.0, VERIFIED 2026-11-10 (reports/RUNTIME_MODEL_PACKAGING_DECISIONS.md section 2.8)",
+    "content_rights": "NEEDS_REVIEW (frame sources not reviewed)",
+    "eligible_for": [
+     "pose estimation accuracy (evaluation only)",
+     "person detector recall on annotated persons (evaluation only)"
+    ],
+    "not_eligible_for": [
+     "training",
+     "commercial evidence",
+     "detector precision (persons are not exhaustively boxed)"
+    ],
+    "ground_truth": "COCO-17 keypoints and person boxes; leak-free test split excludes 12 pixel-duplicate images (outputs/pose_accuracy/leaked_eval_images.json); about 13.5% of persons are left/right mirrored",
+    "used_by": [
+     "pose_estimation",
+     "person_detection"
+    ]
+   },
+   {
+    "dataset_id": "synthetic:* (evaluation/synthetic, src/contact_events/synthetic_rally.py, src/scoreboard/synthetic.py)",
+    "provenance_status": "SYNTHETIC_GENERATED by code in this repository; no footage",
+    "eligible_for": [
+     "code-path behaviour, invariants, integration and compute cost"
+    ],
+    "not_eligible_for": [
+     "real-match accuracy: every result is SYNTHETIC_ONLY"
+    ],
+    "used_by": [
+     "court_geometry_invariant",
+     "court_keypoints",
+     "player_tracking",
+     "contact_detection",
+     "rally_segmentation",
+     "scoreboard_ocr",
+     "movement_analytics",
+     "ai_coach",
+     "pipeline_end_to_end",
+     "pipeline_performance"
+    ]
+   },
+   {
+    "dataset_id": "all other collections in config/dataset_provenance.json",
+    "provenance_status": "RESTRICTED_BROADCAST, RESEARCH_ONLY, NEEDS_LEGAL_REVIEW or UNKNOWN_PROVENANCE",
+    "eligible_for": [],
+    "reason": "no recorded permission for evaluation; broadcast and quarantined footage are excluded by the brief",
+    "opened_by_this_evaluation": false
+   },
+   {
+    "dataset_id": "first-party footage",
+    "provenance_status": "none exists (0 consent records, 0 first-party recordings)",
+    "eligible_for": [],
+    "needed_for": [
+     "every real-match accuracy figure: detection, tracking, shuttle, contact, stroke, rally, court, OCR, movement"
+    ]
+   }
+  ]
+ }
+}

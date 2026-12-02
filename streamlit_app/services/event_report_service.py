@@ -436,10 +436,14 @@ def _pdf_bytes(report: Dict[str, Any]) -> Optional[bytes]:
     except ImportError:
         return None
     try:
+        from streamlit_app.services import legal_attribution_service as LAS
+
+        legal = LAS.pdf_attribution()
         buffer = io.BytesIO()
         doc = SimpleDocTemplate(buffer, pagesize=A4, title=report["title"],
-                                leftMargin=18 * mm, rightMargin=18 * mm,
-                                topMargin=16 * mm, bottomMargin=16 * mm)
+                                leftMargin=18 * mm, rightMargin=18 * mm, topMargin=16 * mm,
+                                bottomMargin=max(16 * mm, LAS.footer_height(
+                                    legal["footer"], A4[0] - 36 * mm)))
         styles = getSampleStyleSheet()
         flow = []
         for line in markdown(report).split("\n"):
@@ -455,7 +459,17 @@ def _pdf_bytes(report: Dict[str, Any]) -> Optional[bytes]:
                 flow.append(Paragraph(html.escape(text[4:]), styles["Heading3"]))
             else:
                 flow.append(Paragraph(html.escape(text), styles["BodyText"]))
-        doc.build(flow)
+        # Ownership, licence, dataset and third-party attribution, read from the records,
+        # with the legal footer on every page.
+        for section in legal["sections"]:
+            flow.append(Paragraph(html.escape(section["title"]), styles["Heading2"]))
+            for text in section["paragraphs"]:
+                flow.append(Paragraph(html.escape(text), styles["BodyText"]))
+
+        def footer(canvas, document):
+            LAS.draw_footer(canvas, document, legal["footer"])
+
+        doc.build(flow, onFirstPage=footer, onLaterPages=footer)
         return buffer.getvalue()
     except Exception:                                                     # noqa: BLE001
         return None

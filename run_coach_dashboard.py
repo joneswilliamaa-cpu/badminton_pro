@@ -16,10 +16,11 @@ APP = os.path.join(HERE, "streamlit_app", "dashboard", "app.py")
 
 
 def main() -> int:
-    exe = os.path.join(HERE, ".venv313", "Scripts", "streamlit.exe")
-    if not os.path.exists(exe):
-        exe = None
-    cmd = ([exe] if exe else [sys.executable, "-m", "streamlit"]) + [
+    # Streamlit through scripts/streamlit_entry.py: the same CLI, plus the fix for the harmless
+    # WinError 10054 "_call_connection_lost" traceback a closed browser tab logs on Windows
+    py = os.path.join(HERE, ".venv313", "Scripts", "python.exe")
+    cmd = [py if os.path.exists(py) else sys.executable,
+           os.path.join(HERE, "scripts", "streamlit_entry.py")] + [
         "run", APP,
         "--server.address", "127.0.0.1",
         "--server.port", os.environ.get("COACH_DASHBOARD_PORT", "8502"),

@@ -1,0 +1,81 @@
+{
+ "schema": "benchmark_result/1",
+ "benchmark_id": "person_detection-20261112T052652Z-d638b5",
+ "benchmark": "person_detection",
+ "timestamp_utc": "2026-11-12T05:26:52+00:00",
+ "git": {
+  "commit": "d516b481483891e650677688f77f74cbfb2548a5",
+  "tracked_files_modified": true,
+  "note": "uncommitted changes exist; the commit alone does not reproduce the tree"
+ },
+ "model_id": "rt.person-detector",
+ "model_sha256": "3da646f94f979b8d10a4881f8c55fec6b0030c0ebce530cf6c9ddf43433740b4",
+ "config_hash": "0b850294ef510aa6d481b43f125b05dde6b49e6df2954c1f23c5995f7c6cb1e3",
+ "config": {
+  "threshold": "config/unified_pipeline.yaml detector_overrides.person_min_confidence",
+  "iou_min": 0.5,
+  "source": "outputs\\pose_accuracy\\eval_fullval_20261112.json"
+ },
+ "dataset_id": "roboflow:badminton-pose-estimation-keypoints/v1",
+ "dataset_provenance": "LICENSED_DATASET: CC BY 4.0 (licence VERIFIED 2026-11-10); frame content rights NEEDS_REVIEW; evaluation-only use",
+ "data_kind": "REAL_ELIGIBLE",
+ "ground_truth_version": "pose-keypoints-v1 test split, leak-free (outputs/pose_accuracy/leaked_eval_images.json)",
+ "environment": {
+  "python": "3.13.14",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+  "logical_cpus": 24,
+  "ram_gb": 63.7,
+  "torch": "2.13.0+cu126",
+  "cuda": "12.6",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "gpu_memory_gb": 12.0
+ },
+ "resolution": "mixed (dataset images)",
+ "frame_count": 577,
+ "processing_seconds": null,
+ "metrics": {
+  "annotated_persons": 706,
+  "matched_iou50": 645,
+  "missed": 61,
+  "recall_iou50": 0.9136,
+  "mean_iou_of_matches": 0.7948,
+  "images": 577,
+  "detections": 1084,
+  "detections_without_annotation": 439,
+  "precision_iou50": null,
+  "precision_note": "NOT MEASURABLE: the dataset does not box every person in a frame",
+  "registry_hash_matches_disk": true,
+  "pose_ap_on_detected_boxes": 0.6622,
+  "pose_ap_gt_boxes_same_persons": 0.6594
+ },
+ "failure_count": 0,
+ "result": "PARTIAL",
+ "acceptance": {
+  "component": "person_detection",
+  "verdict": "TARGET_PENDING_OWNER_APPROVAL",
+  "rows": [
+   {
+    "metric": "recall_iou50",
+    "value": 0.9136,
+    "target": "TARGET_PENDING_OWNER_APPROVAL",
+    "status": "TARGET_PENDING_OWNER_APPROVAL"
+   },
+   {
+    "metric": "precision_iou50",
+    "value": null,
+    "target": "TARGET_PENDING_OWNER_APPROVAL",
+    "status": "TARGET_PENDING_OWNER_APPROVAL"
+   }
+  ]
+ },
+ "limitations": [
+  "precision, mAP and duplicate counts are not measurable: persons are not exhaustively boxed",
+  "two-player / four-player, occlusion, crossing and camera-movement strata do not exist in this set (single-pose stills); those scenarios are NOT_EVALUATED_NO_ELIGIBLE_DATA",
+  "train/evaluation overlap with the detector's training set (badminton-crsqf) was not checked: the training set is not cleared for evaluation use, so it was not opened",
+  "frame content rights NEEDS_REVIEW; technical evaluation only"
+ ],
+ "evidence": [
+  "outputs\\pose_accuracy\\eval_fullval_20261112.json"
+ ]
+}

@@ -27,7 +27,7 @@ if ROOT not in sys.path:
 
 from streamlit_app.services import analysis_capability as CAP               # noqa: E402
 from streamlit_app.services import coach_intelligence as CINT               # noqa: E402
-from streamlit_app.services import rally_service as RLY                     # noqa: E402
+from streamlit_app.services import canonical_rally_service as RLY           # noqa: E402
 from streamlit_app.services import stroke_service as STK                    # noqa: E402
 
 SERVICE_VERSION = "player_journey/1"
@@ -116,7 +116,7 @@ def _position_events(records: Optional[Sequence[dict]] = None,
         `visual_descriptor` NAMES a region; when the samples support none, there is no
         row, because "moved around without settling" is not a position.
     """
-    from streamlit_app.services import rally_service as RLY
+    from streamlit_app.services import canonical_rally_service as RLY
     from streamlit_app.services import visual_descriptor as VD
 
     if not track_id:

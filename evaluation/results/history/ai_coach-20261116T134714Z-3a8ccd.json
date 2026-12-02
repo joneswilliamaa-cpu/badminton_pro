@@ -1,0 +1,757 @@
+{
+ "schema": "benchmark_result/1",
+ "benchmark_id": "ai_coach-20261116T134714Z-3a8ccd",
+ "benchmark": "ai_coach",
+ "timestamp_utc": "2026-11-16T13:47:14+00:00",
+ "git": {
+  "commit": "d516b481483891e650677688f77f74cbfb2548a5",
+  "tracked_files_modified": true,
+  "note": "uncommitted changes exist; the commit alone does not reproduce the tree"
+ },
+ "model_id": "cond.ai-coach-qwen2.5-1.5b-instruct-ollama",
+ "model_sha256": "65ec06548149b04c096a120e4a6da9d4",
+ "config_hash": "254bfba9a7cf8639847194296f7e913f6d31e19260e6445bb280d53ac6fb6e32",
+ "config": {
+  "repeats": 3,
+  "timeout_s": 120,
+  "questions": [
+   [
+    "distance",
+    "Which player covered more distance?"
+   ],
+   [
+    "rallies",
+    "How many rallies were recorded?"
+   ],
+   [
+    "smashes",
+    "Which player performed more smashes?"
+   ],
+   [
+    "longest",
+    "What were the longest rallies?"
+   ],
+   [
+    "zones",
+    "Which court zones had the most activity?"
+   ],
+   [
+    "patterns",
+    "What patterns are visible in the match?"
+   ],
+   [
+    "improve",
+    "Which player needs improvement?"
+   ],
+   [
+    "evidence",
+    "What evidence supports the recommendation?"
+   ]
+  ]
+ },
+ "dataset_id": "synthetic:analysis/fullval_synthetic_singles",
+ "dataset_provenance": "SYNTHETIC_GENERATED (evaluation/synthetic/analysis.py)",
+ "data_kind": "SYNTHETIC",
+ "ground_truth_version": "analysis_synthetic/1",
+ "environment": {
+  "python": "3.13.14",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+  "logical_cpus": 24,
+  "ram_gb": 63.7,
+  "torch": null,
+  "cuda": null,
+  "gpu": null,
+  "gpu_memory_gb": null
+ },
+ "resolution": null,
+ "frame_count": null,
+ "processing_seconds": 121.97,
+ "metrics": {
+  "model_state": {
+   "status": "READY",
+   "identity": "Qwen2.5-1.5B-Instruct",
+   "digest": "65ec06548149b04c096a120e4a6da9d4",
+   "quantization": "Q4_K_M"
+  },
+  "answers": 24,
+  "questions": 8,
+  "repeats": 3,
+  "numbers_in_answers": 90,
+  "unsupported_numeric_claims": 0,
+  "numbers_derived_as_a_difference_of_two_stored_values": 0,
+  "unsupported_claim_rate": 0.0,
+  "hallucination_rate_answers": 0.0,
+  "factual_accuracy_answerable": 1.0,
+  "answerable_questions": [
+   "distance",
+   "rallies",
+   "smashes",
+   "longest"
+  ],
+  "model_text_shown_share": 0.0,
+  "validator_rejections": 3,
+  "response_consistency": 1.0,
+  "latency_median_s": 4.13,
+  "latency_max_s": 13.01,
+  "by_question": {
+   "distance": {
+    "question": "Which player covered more distance?",
+    "consistent_across_repeats": true,
+    "median_seconds": 4.13,
+    "unsupported_numbers": [],
+    "mode": "PLAYER_COMPARISON_COACH",
+    "status": "OK",
+    "question_understood": true,
+    "correctness": {
+     "both_distances_correct": true,
+     "names_who_covered_more": false
+    },
+    "answer": "Player 1 recorded 151.27 m of measured movement distance, while Player 2 recorded 153.17 m. The measured difference was 1.89 m. The measurements are available, but the system does not have an approved policy for judging whether the measurement conditions are comparable. Reliability diagnostics are available, but no approved quality thresholds have been locked. These measurements describe movement captured in this footage and should not be interpreted as an assessment of playing skill, fitness, tactics or overall ability."
+   },
+   "rallies": {
+    "question": "How many rallies were recorded?",
+    "consistent_across_repeats": true,
+    "median_seconds": 4.12,
+    "unsupported_numbers": [],
+    "mode": "MATCH_EVENTS_COACH",
+    "status": "OK",
+    "question_understood": true,
+    "correctness": {
+     "states_record_count": true,
+     "record_count": 8,
+     "generator_count": 8,
+     "record_equals_generator": true
+    },
+    "answer": "8 rallies were segmented. The longest ran 6.43 s, from 00:00.933 to 00:07.367, with 4 strokes in it. These counts are what the contact detector and stroke classifier predicted for this video. It carries no human annotation, so how accurate they are here has not been measured."
+   },
+   "smashes": {
+    "question": "Which player performed more smashes?",
+    "consistent_across_repeats": true,
+    "median_seconds": 4.12,
+    "unsupported_numbers": [],
+    "mode": "MATCH_EVENTS_COACH",
+    "status": "OK",
+    "question_understood": true,
+    "correctness": {
+     "record_smashes_by_half": {},
+     "mentions_smash": true,
+     "consistent_with_record": true
+    },
+    "answer": "PLAYER_01 0, PLAYER_02 0. The two are level on smashes, so neither had more. These counts are what the contact detector and stroke classifier predicted for this video. It carries no human annotation, so how accurate they are here has not been measured."
+   },
+   "longest": {
+    "question": "What were the longest rallies?",
+    "consistent_across_repeats": true,
+    "median_seconds": 4.13,
+    "unsupported_numbers": [],
+    "mode": "MATCH_EVENTS_COACH",
+    "status": "OK",
+    "question_understood": true,
+    "correctness": {
+     "record_longest_s": 6.43,
+     "states_longest": true
+    },
+    "answer": "8 rallies were segmented. The longest ran 6.43 s, from 00:00.933 to 00:07.367, with 4 strokes in it. These counts are what the contact detector and stroke classifier predicted for this video. It carries no human annotation, so how accurate they are here has not been measured."
+   },
+   "zones": {
+    "question": "Which court zones had the most activity?",
+    "consistent_across_repeats": true,
+    "median_seconds": 11.19,
+    "unsupported_numbers": [],
+    "mode": "COURT_MOVEMENT_COACH",
+    "status": "VALIDATION_FAILED",
+    "question_understood": true,
+    "correctness": null,
+    "answer": "Movement measurements show recorded activity across multiple court areas. Court position measurements are not available for Player 2. Player 1's measured court coverage was 23.61%. Player 1 recorded 151.27 m of measured movement distance. Player 2's measured court coverage was 31.94%. Player 2 recorded 153.17 m of measured movement distance. The measurements are available, but the system does not have an approved policy for judging whether the measurement conditions are comparable. Reliability diagnostics are available, but no approved quality thresholds have been locked. These measurements describe movement captured in this footage and should not be interpreted as an assessment of playing s"
+   },
+   "patterns": {
+    "question": "What patterns are visible in the match?",
+    "consistent_across_repeats": true,
+    "median_seconds": 4.12,
+    "unsupported_numbers": [],
+    "mode": "REFUSED",
+    "status": "REFUSED",
+    "question_understood": true,
+    "correctness": null,
+    "answer": "No pattern analysis is available: no layer of this system derives patterns from the match, and the stroke labels and hitters it would need have not been validated. The Patterns page shows the measured sequences as they are. I can compare measured movement distance, average speed, or court coverage instead."
+   },
+   "improve": {
+    "question": "Which player needs improvement?",
+    "consistent_across_repeats": true,
+    "median_seconds": 4.13,
+    "unsupported_numbers": [],
+    "mode": "REFUSED",
+    "status": "REFUSED",
+    "question_understood": true,
+    "correctness": null,
+    "answer": "No improvement recommendation can be made from this analysis: it measures tracking and movement, not playing quality, and none of it has been validated against real play. The Training page lists what could be reviewed, each with the measurement behind it; those are prompts for a coach's own judgement, not findings. I can compare measured movement distance, average speed, or court coverage instead."
+   },
+   "evidence": {
+    "question": "What evidence supports the recommendation?",
+    "consistent_across_repeats": true,
+    "median_seconds": 4.11,
+    "unsupported_numbers": [],
+    "mode": "REFUSED",
+    "status": "REFUSED",
+    "question_understood": true,
+    "correctness": null,
+    "answer": "The coach has not made a recommendation, so there is none to give evidence for. Review prompts on the Training page each show the measurement they are based on. I can compare measured movement distance, average speed, or court coverage instead."
+   }
+  },
+  "data_access": {
+   "video_frames": false,
+   "player_statistics": true,
+   "stroke_and_rally_events": true,
+   "stored_analyses": true,
+   "note": "the coach reads the dashboard context (bundles, labels, positions) and the cached contact/stroke/rally result; no pixels reach the model"
+  },
+  "rows": [
+   {
+    "key": "distance",
+    "question": "Which player covered more distance?",
+    "repeat": 0,
+    "seconds": 4.13,
+    "mode": "PLAYER_COMPARISON_COACH",
+    "status": "OK",
+    "question_understood": true,
+    "model_text_shown": false,
+    "validator_failures": null,
+    "numbers": [
+     "1",
+     "151.27",
+     "2",
+     "153.17",
+     "1.89"
+    ],
+    "unsupported_numbers": [],
+    "correctness": {
+     "both_distances_correct": true,
+     "names_who_covered_more": false
+    },
+    "text": "Player 1 recorded 151.27 m of measured movement distance, while Player 2 recorded 153.17 m. The measured difference was 1.89 m. The measurements are available, but the system does not have an approved policy for judging whether the measurement conditions are comparable. Reliability diagnostics are available, but no approved quality thresholds have been locked. These measurements describe movement captured in this footage and should not be interpreted as an assessment of playing skill, fitness, tactics or overall ability."
+   },
+   {
+    "key": "distance",
+    "question": "Which player covered more distance?",
+    "repeat": 1,
+    "seconds": 4.13,
+    "mode": "PLAYER_COMPARISON_COACH",
+    "status": "OK",
+    "question_understood": true,
+    "model_text_shown": false,
+    "validator_failures": null,
+    "numbers": [
+     "1",
+     "151.27",
+     "2",
+     "153.17",
+     "1.89"
+    ],
+    "unsupported_numbers": [],
+    "correctness": {
+     "both_distances_correct": true,
+     "names_who_covered_more": false
+    },
+    "text": "Player 1 recorded 151.27 m of measured movement distance, while Player 2 recorded 153.17 m. The measured difference was 1.89 m. The measurements are available, but the system does not have an approved policy for judging whether the measurement conditions are comparable. Reliability diagnostics are available, but no approved quality thresholds have been locked. These measurements describe movement captured in this footage and should not be interpreted as an assessment of playing skill, fitness, tactics or overall ability."
+   },
+   {
+    "key": "distance",
+    "question": "Which player covered more distance?",
+    "repeat": 2,
+    "seconds": 4.15,
+    "mode": "PLAYER_COMPARISON_COACH",
+    "status": "OK",
+    "question_understood": true,
+    "model_text_shown": false,
+    "validator_failures": null,
+    "numbers": [
+     "1",
+     "151.27",
+     "2",
+     "153.17",
+     "1.89"
+    ],
+    "unsupported_numbers": [],
+    "correctness": {
+     "both_distances_correct": true,
+     "names_who_covered_more": false
+    },
+    "text": "Player 1 recorded 151.27 m of measured movement distance, while Player 2 recorded 153.17 m. The measured difference was 1.89 m. The measurements are available, but the system does not have an approved policy for judging whether the measurement conditions are comparable. Reliability diagnostics are available, but no approved quality thresholds have been locked. These measurements describe movement captured in this footage and should not be interpreted as an assessment of playing skill, fitness, tactics or overall ability."
+   },
+   {
+    "key": "rallies",
+    "question": "How many rallies were recorded?",
+    "repeat": 0,
+    "seconds": 4.17,
+    "mode": "MATCH_EVENTS_COACH",
+    "status": "OK",
+    "question_understood": true,
+    "model_text_shown": false,
+    "validator_failures": null,
+    "numbers": [
+     "8",
+     "6.43",
+     "00",
+     "00.933",
+     "00",
+     "07.367",
+     "4"
+    ],
+    "unsupported_numbers": [],
+    "correctness": {
+     "states_record_count": true,
+     "record_count": 8,
+     "generator_count": 8,
+     "record_equals_generator": true
+    },
+    "text": "8 rallies were segmented. The longest ran 6.43 s, from 00:00.933 to 00:07.367, with 4 strokes in it. These counts are what the contact detector and stroke classifier predicted for this video. It carries no human annotation, so how accurate they are here has not been measured."
+   },
+   {
+    "key": "rallies",
+    "question": "How many rallies were recorded?",
+    "repeat": 1,
+    "seconds": 4.12,
+    "mode": "MATCH_EVENTS_COACH",
+    "status": "OK",
+    "question_understood": true,
+    "model_text_shown": false,
+    "validator_failures": null,
+    "numbers": [
+     "8",
+     "6.43",
+     "00",
+     "00.933",
+     "00",
+     "07.367",
+     "4"
+    ],
+    "unsupported_numbers": [],
+    "correctness": {
+     "states_record_count": true,
+     "record_count": 8,
+     "generator_count": 8,
+     "record_equals_generator": true
+    },
+    "text": "8 rallies were segmented. The longest ran 6.43 s, from 00:00.933 to 00:07.367, with 4 strokes in it. These counts are what the contact detector and stroke classifier predicted for this video. It carries no human annotation, so how accurate they are here has not been measured."
+   },
+   {
+    "key": "rallies",
+    "question": "How many rallies were recorded?",
+    "repeat": 2,
+    "seconds": 4.12,
+    "mode": "MATCH_EVENTS_COACH",
+    "status": "OK",
+    "question_understood": true,
+    "model_text_shown": false,
+    "validator_failures": null,
+    "numbers": [
+     "8",
+     "6.43",
+     "00",
+     "00.933",
+     "00",
+     "07.367",
+     "4"
+    ],
+    "unsupported_numbers": [],
+    "correctness": {
+     "states_record_count": true,
+     "record_count": 8,
+     "generator_count": 8,
+     "record_equals_generator": true
+    },
+    "text": "8 rallies were segmented. The longest ran 6.43 s, from 00:00.933 to 00:07.367, with 4 strokes in it. These counts are what the contact detector and stroke classifier predicted for this video. It carries no human annotation, so how accurate they are here has not been measured."
+   },
+   {
+    "key": "smashes",
+    "question": "Which player performed more smashes?",
+    "repeat": 0,
+    "seconds": 4.1,
+    "mode": "MATCH_EVENTS_COACH",
+    "status": "OK",
+    "question_understood": true,
+    "model_text_shown": false,
+    "validator_failures": null,
+    "numbers": [
+     "0",
+     "0"
+    ],
+    "unsupported_numbers": [],
+    "correctness": {
+     "record_smashes_by_half": {},
+     "mentions_smash": true,
+     "consistent_with_record": true
+    },
+    "text": "PLAYER_01 0, PLAYER_02 0. The two are level on smashes, so neither had more. These counts are what the contact detector and stroke classifier predicted for this video. It carries no human annotation, so how accurate they are here has not been measured."
+   },
+   {
+    "key": "smashes",
+    "question": "Which player performed more smashes?",
+    "repeat": 1,
+    "seconds": 4.12,
+    "mode": "MATCH_EVENTS_COACH",
+    "status": "OK",
+    "question_understood": true,
+    "model_text_shown": false,
+    "validator_failures": null,
+    "numbers": [
+     "0",
+     "0"
+    ],
+    "unsupported_numbers": [],
+    "correctness": {
+     "record_smashes_by_half": {},
+     "mentions_smash": true,
+     "consistent_with_record": true
+    },
+    "text": "PLAYER_01 0, PLAYER_02 0. The two are level on smashes, so neither had more. These counts are what the contact detector and stroke classifier predicted for this video. It carries no human annotation, so how accurate they are here has not been measured."
+   },
+   {
+    "key": "smashes",
+    "question": "Which player performed more smashes?",
+    "repeat": 2,
+    "seconds": 4.13,
+    "mode": "MATCH_EVENTS_COACH",
+    "status": "OK",
+    "question_understood": true,
+    "model_text_shown": false,
+    "validator_failures": null,
+    "numbers": [
+     "0",
+     "0"
+    ],
+    "unsupported_numbers": [],
+    "correctness": {
+     "record_smashes_by_half": {},
+     "mentions_smash": true,
+     "consistent_with_record": true
+    },
+    "text": "PLAYER_01 0, PLAYER_02 0. The two are level on smashes, so neither had more. These counts are what the contact detector and stroke classifier predicted for this video. It carries no human annotation, so how accurate they are here has not been measured."
+   },
+   {
+    "key": "longest",
+    "question": "What were the longest rallies?",
+    "repeat": 0,
+    "seconds": 4.13,
+    "mode": "MATCH_EVENTS_COACH",
+    "status": "OK",
+    "question_understood": true,
+    "model_text_shown": false,
+    "validator_failures": null,
+    "numbers": [
+     "8",
+     "6.43",
+     "00",
+     "00.933",
+     "00",
+     "07.367",
+     "4"
+    ],
+    "unsupported_numbers": [],
+    "correctness": {
+     "record_longest_s": 6.43,
+     "states_longest": true
+    },
+    "text": "8 rallies were segmented. The longest ran 6.43 s, from 00:00.933 to 00:07.367, with 4 strokes in it. These counts are what the contact detector and stroke classifier predicted for this video. It carries no human annotation, so how accurate they are here has not been measured."
+   },
+   {
+    "key": "longest",
+    "question": "What were the longest rallies?",
+    "repeat": 1,
+    "seconds": 4.16,
+    "mode": "MATCH_EVENTS_COACH",
+    "status": "OK",
+    "question_understood": true,
+    "model_text_shown": false,
+    "validator_failures": null,
+    "numbers": [
+     "8",
+     "6.43",
+     "00",
+     "00.933",
+     "00",
+     "07.367",
+     "4"
+    ],
+    "unsupported_numbers": [],
+    "correctness": {
+     "record_longest_s": 6.43,
+     "states_longest": true
+    },
+    "text": "8 rallies were segmented. The longest ran 6.43 s, from 00:00.933 to 00:07.367, with 4 strokes in it. These counts are what the contact detector and stroke classifier predicted for this video. It carries no human annotation, so how accurate they are here has not been measured."
+   },
+   {
+    "key": "longest",
+    "question": "What were the longest rallies?",
+    "repeat": 2,
+    "seconds": 4.09,
+    "mode": "MATCH_EVENTS_COACH",
+    "status": "OK",
+    "question_understood": true,
+    "model_text_shown": false,
+    "validator_failures": null,
+    "numbers": [
+     "8",
+     "6.43",
+     "00",
+     "00.933",
+     "00",
+     "07.367",
+     "4"
+    ],
+    "unsupported_numbers": [],
+    "correctness": {
+     "record_longest_s": 6.43,
+     "states_longest": true
+    },
+    "text": "8 rallies were segmented. The longest ran 6.43 s, from 00:00.933 to 00:07.367, with 4 strokes in it. These counts are what the contact detector and stroke classifier predicted for this video. It carries no human annotation, so how accurate they are here has not been measured."
+   },
+   {
+    "key": "zones",
+    "question": "Which court zones had the most activity?",
+    "repeat": 0,
+    "seconds": 13.01,
+    "mode": "COURT_MOVEMENT_COACH",
+    "status": "VALIDATION_FAILED",
+    "question_understood": true,
+    "model_text_shown": false,
+    "validator_failures": [
+     "PROHIBITED_CLAIM"
+    ],
+    "numbers": [
+     "2",
+     "1",
+     "23.61",
+     "1",
+     "151.27",
+     "2",
+     "31.94",
+     "2",
+     "153.17"
+    ],
+    "unsupported_numbers": [],
+    "correctness": null,
+    "text": "Movement measurements show recorded activity across multiple court areas. Court position measurements are not available for Player 2. Player 1's measured court coverage was 23.61%. Player 1 recorded 151.27 m of measured movement distance. Player 2's measured court coverage was 31.94%. Player 2 recorded 153.17 m of measured movement distance. The measurements are available, but the system does not have an approved policy for judging whether the measurement conditions are comparable. Reliability diagnostics are available, but no approved quality thresholds have been locked. These measurements describe movement captured in this footage and should not be interpreted as an assessment of playing s"
+   },
+   {
+    "key": "zones",
+    "question": "Which court zones had the most activity?",
+    "repeat": 1,
+    "seconds": 11.14,
+    "mode": "COURT_MOVEMENT_COACH",
+    "status": "VALIDATION_FAILED",
+    "question_understood": true,
+    "model_text_shown": false,
+    "validator_failures": [
+     "PROHIBITED_CLAIM"
+    ],
+    "numbers": [
+     "2",
+     "1",
+     "23.61",
+     "1",
+     "151.27",
+     "2",
+     "31.94",
+     "2",
+     "153.17"
+    ],
+    "unsupported_numbers": [],
+    "correctness": null,
+    "text": "Movement measurements show recorded activity across multiple court areas. Court position measurements are not available for Player 2. Player 1's measured court coverage was 23.61%. Player 1 recorded 151.27 m of measured movement distance. Player 2's measured court coverage was 31.94%. Player 2 recorded 153.17 m of measured movement distance. The measurements are available, but the system does not have an approved policy for judging whether the measurement conditions are comparable. Reliability diagnostics are available, but no approved quality thresholds have been locked. These measurements describe movement captured in this footage and should not be interpreted as an assessment of playing s"
+   },
+   {
+    "key": "zones",
+    "question": "Which court zones had the most activity?",
+    "repeat": 2,
+    "seconds": 11.19,
+    "mode": "COURT_MOVEMENT_COACH",
+    "status": "VALIDATION_FAILED",
+    "question_understood": true,
+    "model_text_shown": false,
+    "validator_failures": [
+     "PROHIBITED_CLAIM"
+    ],
+    "numbers": [
+     "2",
+     "1",
+     "23.61",
+     "1",
+     "151.27",
+     "2",
+     "31.94",
+     "2",
+     "153.17"
+    ],
+    "unsupported_numbers": [],
+    "correctness": null,
+    "text": "Movement measurements show recorded activity across multiple court areas. Court position measurements are not available for Player 2. Player 1's measured court coverage was 23.61%. Player 1 recorded 151.27 m of measured movement distance. Player 2's measured court coverage was 31.94%. Player 2 recorded 153.17 m of measured movement distance. The measurements are available, but the system does not have an approved policy for judging whether the measurement conditions are comparable. Reliability diagnostics are available, but no approved quality thresholds have been locked. These measurements describe movement captured in this footage and should not be interpreted as an assessment of playing s"
+   },
+   {
+    "key": "patterns",
+    "question": "What patterns are visible in the match?",
+    "repeat": 0,
+    "seconds": 4.11,
+    "mode": "REFUSED",
+    "status": "REFUSED",
+    "question_understood": true,
+    "model_text_shown": false,
+    "validator_failures": null,
+    "numbers": [],
+    "unsupported_numbers": [],
+    "correctness": null,
+    "text": "No pattern analysis is available: no layer of this system derives patterns from the match, and the stroke labels and hitters it would need have not been validated. The Patterns page shows the measured sequences as they are. I can compare measured movement distance, average speed, or court coverage instead."
+   },
+   {
+    "key": "patterns",
+    "question": "What patterns are visible in the match?",
+    "repeat": 1,
+    "seconds": 4.14,
+    "mode": "REFUSED",
+    "status": "REFUSED",
+    "question_understood": true,
+    "model_text_shown": false,
+    "validator_failures": null,
+    "numbers": [],
+    "unsupported_numbers": [],
+    "correctness": null,
+    "text": "No pattern analysis is available: no layer of this system derives patterns from the match, and the stroke labels and hitters it would need have not been validated. The Patterns page shows the measured sequences as they are. I can compare measured movement distance, average speed, or court coverage instead."
+   },
+   {
+    "key": "patterns",
+    "question": "What patterns are visible in the match?",
+    "repeat": 2,
+    "seconds": 4.12,
+    "mode": "REFUSED",
+    "status": "REFUSED",
+    "question_understood": true,
+    "model_text_shown": false,
+    "validator_failures": null,
+    "numbers": [],
+    "unsupported_numbers": [],
+    "correctness": null,
+    "text": "No pattern analysis is available: no layer of this system derives patterns from the match, and the stroke labels and hitters it would need have not been validated. The Patterns page shows the measured sequences as they are. I can compare measured movement distance, average speed, or court coverage instead."
+   },
+   {
+    "key": "improve",
+    "question": "Which player needs improvement?",
+    "repeat": 0,
+    "seconds": 4.14,
+    "mode": "REFUSED",
+    "status": "REFUSED",
+    "question_understood": true,
+    "model_text_shown": false,
+    "validator_failures": null,
+    "numbers": [],
+    "unsupported_numbers": [],
+    "correctness": null,
+    "text": "No improvement recommendation can be made from this analysis: it measures tracking and movement, not playing quality, and none of it has been validated against real play. The Training page lists what could be reviewed, each with the measurement behind it; those are prompts for a coach's own judgement, not findings. I can compare measured movement distance, average speed, or court coverage instead."
+   },
+   {
+    "key": "improve",
+    "question": "Which player needs improvement?",
+    "repeat": 1,
+    "seconds": 4.1,
+    "mode": "REFUSED",
+    "status": "REFUSED",
+    "question_understood": true,
+    "model_text_shown": false,
+    "validator_failures": null,
+    "numbers": [],
+    "unsupported_numbers": [],
+    "correctness": null,
+    "text": "No improvement recommendation can be made from this analysis: it measures tracking and movement, not playing quality, and none of it has been validated against real play. The Training page lists what could be reviewed, each with the measurement behind it; those are prompts for a coach's own judgement, not findings. I can compare measured movement distance, average speed, or court coverage instead."
+   },
+   {
+    "key": "improve",
+    "question": "Which player needs improvement?",
+    "repeat": 2,
+    "seconds": 4.13,
+    "mode": "REFUSED",
+    "status": "REFUSED",
+    "question_understood": true,
+    "model_text_shown": false,
+    "validator_failures": null,
+    "numbers": [],
+    "unsupported_numbers": [],
+    "correctness": null,
+    "text": "No improvement recommendation can be made from this analysis: it measures tracking and movement, not playing quality, and none of it has been validated against real play. The Training page lists what could be reviewed, each with the measurement behind it; those are prompts for a coach's own judgement, not findings. I can compare measured movement distance, average speed, or court coverage instead."
+   },
+   {
+    "key": "evidence",
+    "question": "What evidence supports the recommendation?",
+    "repeat": 0,
+    "seconds": 4.11,
+    "mode": "REFUSED",
+    "status": "REFUSED",
+    "question_understood": true,
+    "model_text_shown": false,
+    "validator_failures": null,
+    "numbers": [],
+    "unsupported_numbers": [],
+    "correctness": null,
+    "text": "The coach has not made a recommendation, so there is none to give evidence for. Review prompts on the Training page each show the measurement they are based on. I can compare measured movement distance, average speed, or court coverage instead."
+   },
+   {
+    "key": "evidence",
+    "question": "What evidence supports the recommendation?",
+    "repeat": 1,
+    "seconds": 4.1,
+    "mode": "REFUSED",
+    "status": "REFUSED",
+    "question_understood": true,
+    "model_text_shown": false,
+    "validator_failures": null,
+    "numbers": [],
+    "unsupported_numbers": [],
+    "correctness": null,
+    "text": "The coach has not made a recommendation, so there is none to give evidence for. Review prompts on the Training page each show the measurement they are based on. I can compare measured movement distance, average speed, or court coverage instead."
+   },
+   {
+    "key": "evidence",
+    "question": "What evidence supports the recommendation?",
+    "repeat": 2,
+    "seconds": 4.13,
+    "mode": "REFUSED",
+    "status": "REFUSED",
+    "question_understood": true,
+    "model_text_shown": false,
+    "validator_failures": null,
+    "numbers": [],
+    "unsupported_numbers": [],
+    "correctness": null,
+    "text": "The coach has not made a recommendation, so there is none to give evidence for. Review prompts on the Training page each show the measurement they are based on. I can compare measured movement distance, average speed, or court coverage instead."
+   }
+  ]
+ },
+ "failure_count": 0,
+ "result": "SYNTHETIC_ONLY",
+ "acceptance": {
+  "component": "ai_coach",
+  "verdict": "TARGET_PENDING_OWNER_APPROVAL",
+  "rows": [
+   {
+    "metric": "unsupported_numeric_claims",
+    "value": 0,
+    "target": 0,
+    "status": "MET"
+   },
+   {
+    "metric": "factual_accuracy",
+    "value": 1.0,
+    "target": "TARGET_PENDING_OWNER_APPROVAL",
+    "status": "TARGET_PENDING_OWNER_APPROVAL"
+   }
+  ]
+ },
+ "limitations": [
+  "one synthetic singles analysis; answers about real matches are NOT evaluated",
+  "number tracing checks values, not that each value is attached to the right quantity (the coach's own validator checks unit and metric attribution)",
+  "the Ollama digest is the model store's; the weights' hash cannot be verified out of process"
+ ],
+ "evidence": [
+  "streamlit_app/dashboard/views/ai_coach.py:_answer",
+  "streamlit_app/services/ai_coach/coach_service.py"
+ ]
+}

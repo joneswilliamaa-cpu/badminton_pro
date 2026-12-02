@@ -27,6 +27,7 @@ if ROOT not in sys.path:
 from streamlit_app.services import analysis_capability as CAP               # noqa: E402
 from streamlit_app.services import coach_intelligence as CINT               # noqa: E402
 from streamlit_app.services import rally_service as RLY                     # noqa: E402
+from streamlit_app.services import canonical_rally_service as CRS  # noqa: E402
 from streamlit_app.services import stroke_service as STK                    # noqa: E402
 
 SERVICE_VERSION = "match_story/1"
@@ -54,7 +55,7 @@ def _sentence(count: Optional[int], one: str, many: str, none: str) -> str:
 
 
 def rally_story(records: Optional[Sequence[dict]] = None) -> List[str]:
-    summary = RLY.summary(records)
+    summary = CRS.summary(records)
     if not summary["available"]:
         return ["Rally detection did not produce a rally for this analysis."]
     lines = [_sentence(summary["total"],
@@ -180,7 +181,9 @@ def _movement_events(frames: Sequence[dict],
     A window whose samples do not support a named region produces NO event. Silence is
     the honest output when the player moved across the court without settling.
     """
-    from streamlit_app.services import rally_service as RLY
+    # The rally OWNER is the canonical rally service: the windows are the ones every page
+    # shows. It returns the shape the pipeline-layer reader returned.
+    from streamlit_app.services import canonical_rally_service as RLY
     from streamlit_app.services import visual_descriptor as VD
 
     by_track = VD.points_by_track(frames, list(bundles or []))
@@ -277,8 +280,9 @@ def events(records: Optional[Sequence[dict]] = None,
     # measurement became available. Placing it at the start would put a duration on the
     # timeline before the evidence for it existed.
     from streamlit_app.services import rally_service as RLY
+    from streamlit_app.services import canonical_rally_service as CRS  # noqa: E402
 
-    summary = RLY.summary(frames)
+    summary = CRS.summary(frames)
     if summary["available"] and summary["longest"]:
         longest = summary["longest"]
         if longest.get("end_seconds") is not None:
@@ -339,7 +343,7 @@ def build(analysis: Optional[Dict[str, Any]] = None,
 
 def headline(records: Optional[Sequence[dict]] = None) -> str:
     """One line for the Overview card. Counts only."""
-    rally = RLY.summary(records)
+    rally = CRS.summary(records)
     stroke = STK.summary(records)
     rallies = rally["total"] if rally["available"] else None
     strokes = stroke["total"] if stroke["available"] else None

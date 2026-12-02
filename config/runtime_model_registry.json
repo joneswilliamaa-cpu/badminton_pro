@@ -1,0 +1,1327 @@
+{
+ "schema": "runtime_model_registry/1",
+ "generated": "2026-11-11",
+ "purpose": "Every model the production code paths can load, with its evidence-backed packaging decision. Read by src/asset_governance/model_policy.py (ModelPackagingPolicy) and the runtime guard. A decision is changed only with documented evidence and the named approvals; this file never grants a licence.",
+ "statuses": {
+  "PACKAGE_APPROVED": "all evidence supports distribution and commercial use; owner and legal approvals recorded",
+  "RESEARCH_ONLY": "usable only within its research scope; never in a commercial image",
+  "REPLACEMENT_REQUIRED": "the role is needed but these weights' provenance prevents commercial deployment",
+  "BLOCKED": "a known unresolved restriction prevents packaging",
+  "PENDING_EVIDENCE": "evidence insufficient for a reliable decision"
+ },
+ "deployment_modes": {
+  "development": "local work; research models within their existing scope; the guard is not installed",
+  "evaluation": "only models whose permitted_modes include evaluation, matched by sha256; never implies commercial clearance",
+  "commercial_production": "only PACKAGE_APPROVED models with recorded approvals and a matching sha256; everything else refused, no fallback"
+ },
+ "role_count_note": "The default production configuration uses SEVEN model roles (tier CORE_DEFAULT_ON). Eight further roles are reachable from runtime code but are off, absent, untrained or out of process by default (tiers CONDITIONAL_*). They are listed so the policy covers every loader; the count is not forced to seven.",
+ "approval_record_rule": "PACKAGE_APPROVED requires approvals.owner_approval and approvals.legal_approval, each an object with approved_by, approved_on, statement and evidence; approvals.approved_checkpoint_sha256 must equal checkpoint.sha256. No such record exists today.",
+ "upstream_components_not_loaded_at_runtime": [
+  {
+   "id": "model:rf-detr-medium-base",
+   "note": "base weights for the three detectors; the fine-tuned checkpoints carry the full weights",
+   "licence": "Apache-2.0 (VERIFIED)"
+  },
+  {
+   "id": "torchvision:resnet18-imagenet",
+   "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+   "note": "court model backbone initialisation; ImageNet terms are research/non-commercial"
+  }
+ ],
+ "models": [
+  {
+   "model_id": "rt.person-detector",
+   "tier": "CORE_DEFAULT_ON",
+   "role": "player (person) detection",
+   "consumers": [
+    "scripts/analyse_video.py -> src/unified_pipeline.py -> src/components/rfdetr_backend.py",
+    "player_tracking/person_detector.py"
+   ],
+   "architecture": "RF-DETR Medium (DINOv2 backbone, DETR decoder), 1 class",
+   "framework": "PyTorch via rfdetr 1.9.1",
+   "model_version": "runs/person_medium_768 best-total checkpoint (fine-tune of RF-DETR Medium)",
+   "checkpoint": {
+    "location": "REPOSITORY",
+    "path": "runs/person_medium_768/checkpoint_best_total.pth",
+    "sha256": "3da646f94f979b8d10a4881f8c55fec6b0030c0ebce530cf6c9ddf43433740b4",
+    "size_bytes": 131611795,
+    "registry_asset_id": "asset_5fda5b668ba1eaf7",
+    "registry_rights_status": "NEEDS_LEGAL_REVIEW"
+   },
+   "loader": {
+    "module": "player_tracking/person_detector.py",
+    "entry": "PersonDetector -> RFDETRMedium(pretrain_weights=...), wrapped by src/components/detectors.py:PersonComponent",
+    "path_source": "configs/tracking.yaml detector.weights (the base_config of config/unified_pipeline.yaml); pipeline.py DETECTORS['person'] is the legacy entry point's copy"
+   },
+   "runtime_dependencies": [
+    "torch 2.13.0+cu126",
+    "torchvision 0.28.0+cu126",
+    "rfdetr 1.9.1",
+    "supervision 0.30.0",
+    "numpy",
+    "opencv-python-headless"
+   ],
+   "io_schema": {
+    "input": "BGR video frame (H x W x 3, uint8), resized to 768",
+    "output": "boxes xyxy in frame pixels, score in [0,1], class 'person'; 30 queries, score floor 0.50"
+   },
+   "device": "CUDA preferred (device: auto), CPU possible but far below real time",
+   "precision": "fp16 on CUDA (fp16: true), fp32 on CPU",
+   "configuration": {
+    "resolution": 768,
+    "num_queries": 30,
+    "score_threshold": 0.5
+   },
+   "training": {
+    "collections": [
+     "rfdetr-person-only",
+     "clean-badminton-crsqf",
+     "roboflow-badminton-crsqf"
+    ],
+    "datasets": [
+     "roboflow:badminton-crsqf"
+    ],
+    "base_weights": "model:rf-detr-medium-base (Apache-2.0, COCO-pretrained)",
+    "training_config": "runs/person_medium_768/training_config.json",
+    "logs": [
+     "runs/person_medium_768/metrics.csv",
+     "runs_person.log"
+    ],
+    "lineage": "checkpoint -> runs/person_medium_768 -> train_person.py (DATA = rfdetr_data/person_only) -> prepare_training.py (SRC = dataset_clean/badminton.v1i.coco) -> Roboflow badminton-crsqf v1 -> source footage NOT RECORDED"
+   },
+   "dataset_licence_evidence": {
+    "roboflow:badminton-crsqf": "export README and COCO licenses block say CC BY 4.0 (uploader's label); 2026-11-11: the Roboflow Universe image API still serves the project publicly; the API returns no licence field and the Universe search does not list it, so the current licence is NOT confirmed"
+   },
+   "source_footage_provenance": "UNKNOWN: the uploader does not say which videos the 9,900 frames came from",
+   "third_party_code": [
+    "rfdetr (Apache-2.0)",
+    "torch/torchvision (BSD-3-Clause)",
+    "supervision (MIT)"
+   ],
+   "redistribution_permission": "NOT_ESTABLISHED",
+   "commercial_use_permission": "NOT_ESTABLISHED",
+   "current_release_status": "NOT_APPROVED (config/model_training_dependencies.json packaging NOT_APPROVED; commercial NEEDS_LEGAL_REVIEW)",
+   "packaging_decision": "PENDING_EVIDENCE",
+   "commercial_status": "COMMERCIAL_USE_PENDING_REVIEW",
+   "permitted_modes": [
+    "development",
+    "evaluation"
+   ],
+   "decision": {
+    "evidence": [
+     "weights trained by this project (training config and logs present)",
+     "base weights Apache-2.0 (VERIFIED in config/third_party_components.json)",
+     "dataset carries a CC BY 4.0 label in its export"
+    ],
+    "missing_evidence": [
+     "the live Roboflow licence of badminton-crsqf v1",
+     "where the 9,900 frames came from and whether the uploader could license them",
+     "people shown in the frames (players are identifiable)"
+    ],
+    "risk": "frames may be cut from broadcast or other third-party video the uploader had no right to license; CC BY covers only what the uploader owned",
+    "required_action": "confirm the licence on the live page and the frame sources; if either fails, retrain on cleared data (MODEL_REPLACEMENT_READINESS.md)",
+    "approval_role": "project owner + legal reviewer"
+   },
+   "approvals": {
+    "owner_approval": null,
+    "legal_approval": null,
+    "approved_checkpoint_sha256": null
+   },
+   "evidence_refs": [
+    "config/model_training_dependencies.json",
+    "config/third_party_components.json",
+    "config/dataset_attributions.json",
+    "config/dataset_provenance.json",
+    "reports/MODEL_DATA_PROVENANCE.md"
+   ]
+  },
+  {
+   "model_id": "rt.racket-detector",
+   "tier": "CORE_DEFAULT_ON",
+   "role": "racket detection",
+   "consumers": [
+    "scripts/analyse_video.py -> src/unified_pipeline.py -> src/components/rfdetr_backend.py"
+   ],
+   "architecture": "RF-DETR Medium, 1 class",
+   "framework": "PyTorch via rfdetr 1.9.1",
+   "model_version": "runs/racket_medium_1152 best-total checkpoint",
+   "checkpoint": {
+    "location": "REPOSITORY",
+    "path": "runs/racket_medium_1152/checkpoint_best_total.pth",
+    "sha256": "94ce5838f36a5d5a5cef4e7332ff3f10eadec97671ca9616776b8a088bb52811",
+    "size_bytes": 135866643,
+    "registry_asset_id": "asset_caab66e8c595c5f8",
+    "registry_rights_status": "NEEDS_LEGAL_REVIEW"
+   },
+   "loader": {
+    "module": "src/components/rfdetr_backend.py",
+    "entry": "RFDETRMedium(pretrain_weights=...)",
+    "path_source": "config/unified_pipeline.yaml racket.weights"
+   },
+   "runtime_dependencies": [
+    "torch 2.13.0+cu126",
+    "rfdetr 1.9.1",
+    "numpy",
+    "opencv-python-headless"
+   ],
+   "io_schema": {
+    "input": "BGR frame resized to 1152",
+    "output": "boxes xyxy in frame pixels, score, class 'racket'; 20 queries, score floor 0.45"
+   },
+   "device": "CUDA preferred",
+   "precision": "fp16 on CUDA",
+   "configuration": {
+    "resolution": 1152,
+    "num_queries": 20,
+    "score_threshold": 0.45
+   },
+   "training": {
+    "collections": [
+     "rfdetr-person-only",
+     "clean-badminton-crsqf",
+     "roboflow-badminton-crsqf"
+    ],
+    "datasets": [
+     "roboflow:badminton-crsqf"
+    ],
+    "base_weights": "model:rf-detr-medium-base",
+    "training_config": "runs/racket_medium_1152/training_config.json",
+    "logs": [
+     "runs/racket_medium_1152/metrics.csv",
+     "runs_racket.log"
+    ],
+    "lineage": "checkpoint -> runs/racket_medium_1152 -> train_racket.py (DATA = rfdetr_data/racket_clean) -> build_racket.py -> dataset_clean/badminton.v1i.coco -> Roboflow badminton-crsqf v1 -> source footage NOT RECORDED"
+   },
+   "dataset_licence_evidence": {
+    "roboflow:badminton-crsqf": "CC BY 4.0 label in the export; 2026-11-11: the Roboflow Universe image API still serves the project publicly; the API returns no licence field and the Universe search does not list it, so the current licence is NOT confirmed"
+   },
+   "source_footage_provenance": "UNKNOWN",
+   "third_party_code": [
+    "rfdetr (Apache-2.0)",
+    "torch (BSD-3-Clause)"
+   ],
+   "redistribution_permission": "NOT_ESTABLISHED",
+   "commercial_use_permission": "NOT_ESTABLISHED",
+   "current_release_status": "NOT_APPROVED",
+   "packaging_decision": "PENDING_EVIDENCE",
+   "commercial_status": "COMMERCIAL_USE_PENDING_REVIEW",
+   "permitted_modes": [
+    "development",
+    "evaluation"
+   ],
+   "decision": {
+    "evidence": [
+     "same data lineage as rt.person-detector"
+    ],
+    "missing_evidence": [
+     "live licence of badminton-crsqf v1",
+     "frame sources"
+    ],
+    "risk": "as rt.person-detector",
+    "required_action": "as rt.person-detector",
+    "approval_role": "project owner + legal reviewer"
+   },
+   "approvals": {
+    "owner_approval": null,
+    "legal_approval": null,
+    "approved_checkpoint_sha256": null
+   },
+   "evidence_refs": [
+    "config/model_training_dependencies.json",
+    "config/third_party_components.json",
+    "config/dataset_attributions.json",
+    "config/dataset_provenance.json"
+   ]
+  },
+  {
+   "model_id": "rt.shuttle-detector",
+   "tier": "CORE_DEFAULT_ON",
+   "role": "shuttlecock detection",
+   "consumers": [
+    "scripts/analyse_video.py -> src/unified_pipeline.py -> src/components/rfdetr_backend.py"
+   ],
+   "architecture": "RF-DETR Medium on 256 px tiles, 1 class",
+   "framework": "PyTorch via rfdetr 1.9.1",
+   "model_version": "runs/shuttle_medium_1024 best-total checkpoint",
+   "checkpoint": {
+    "location": "REPOSITORY",
+    "path": "runs/shuttle_medium_1024/checkpoint_best_total.pth",
+    "sha256": "f26ba4eb87d5a1f44728396a0f324e3c351c8f7f06b58b0287ed7ce5484f92f2",
+    "size_bytes": 134093907,
+    "registry_asset_id": "asset_448d79f0bb6bd210",
+    "registry_rights_status": "NEEDS_LEGAL_REVIEW"
+   },
+   "loader": {
+    "module": "src/components/rfdetr_backend.py",
+    "entry": "RFDETRMedium(pretrain_weights=...)",
+    "path_source": "config/unified_pipeline.yaml shuttle.weights"
+   },
+   "runtime_dependencies": [
+    "torch 2.13.0+cu126",
+    "rfdetr 1.9.1",
+    "numpy",
+    "opencv-python-headless"
+   ],
+   "io_schema": {
+    "input": "BGR frame tiled (640 / 256 / 64 tile origins)",
+    "output": "boxes xyxy in frame pixels, score, class 'shuttle'; 10 queries, score floor 0.35"
+   },
+   "device": "CUDA preferred",
+   "precision": "fp16 on CUDA",
+   "configuration": {
+    "resolution": 1024,
+    "num_queries": 10,
+    "score_threshold": 0.35,
+    "tiling": "tile_origins(640, 256, 64)"
+   },
+   "training": {
+    "collections": [
+     "rfdetr-shuttle",
+     "roboflow-shuttle-4sodm",
+     "clean-badminton-crsqf"
+    ],
+    "datasets": [
+     "roboflow:shuttle-4sodm",
+     "roboflow:badminton-crsqf"
+    ],
+    "base_weights": "model:rf-detr-medium-base",
+    "training_config": "runs/shuttle_medium_1024/hparams.yaml",
+    "logs": [
+     "runs/shuttle_medium_1024/metrics.csv",
+     "runs_shuttle.log"
+    ],
+    "lineage": "checkpoint -> runs/shuttle_medium_1024 -> train_shuttle.py (DATA = rfdetr_data/shuttle_tiled) -> build_shuttle.py (SRC_SHUTTLE = dataset/Shuttle.v2i.coco, SRC_BADMINTON = dataset_clean/badminton.v1i.coco) -> Roboflow shuttle-4sodm v2 + badminton-crsqf v1 -> source footage NOT RECORDED"
+   },
+   "dataset_licence_evidence": {
+    "roboflow:shuttle-4sodm": "CC BY 4.0 label in the export; 2026-11-11: the Roboflow Universe image API still serves the project publicly; the API returns no licence field and the Universe search does not list it, so the current licence is NOT confirmed",
+    "roboflow:badminton-crsqf": "CC BY 4.0 label in the export; 2026-11-11: the Roboflow Universe image API still serves the project publicly; the API returns no licence field and the Universe search does not list it, so the current licence is NOT confirmed"
+   },
+   "source_footage_provenance": "UNKNOWN for both sets",
+   "third_party_code": [
+    "rfdetr (Apache-2.0)",
+    "torch (BSD-3-Clause)"
+   ],
+   "redistribution_permission": "NOT_ESTABLISHED",
+   "commercial_use_permission": "NOT_ESTABLISHED",
+   "current_release_status": "NOT_APPROVED",
+   "packaging_decision": "PENDING_EVIDENCE",
+   "commercial_status": "COMMERCIAL_USE_PENDING_REVIEW",
+   "permitted_modes": [
+    "development",
+    "evaluation"
+   ],
+   "decision": {
+    "evidence": [
+     "weights trained by this project",
+     "both sets carry CC BY 4.0 labels"
+    ],
+    "missing_evidence": [
+     "live licences of shuttle-4sodm v2 and badminton-crsqf v1",
+     "frame sources of both sets"
+    ],
+    "risk": "two uploaders' rights unverified",
+    "required_action": "as rt.person-detector, for both sets",
+    "approval_role": "project owner + legal reviewer"
+   },
+   "approvals": {
+    "owner_approval": null,
+    "legal_approval": null,
+    "approved_checkpoint_sha256": null
+   },
+   "evidence_refs": [
+    "config/model_training_dependencies.json",
+    "config/third_party_components.json",
+    "config/dataset_attributions.json",
+    "config/dataset_provenance.json"
+   ]
+  },
+  {
+   "model_id": "rt.court-keypoints",
+   "tier": "CORE_DEFAULT_ON",
+   "role": "court line keypoints (24 points) -> image-to-court homography",
+   "consumers": [
+    "scripts/analyse_video.py -> src/unified_pipeline.py -> player_tracking/court_mapper.py"
+   ],
+   "architecture": "ResNet-18 keypoint heatmap regressor (court_model.CourtHeatmapNet), ImageNet-initialised backbone",
+   "framework": "PyTorch",
+   "model_version": "outputs/court_full/production_all_clips (70 epochs, best epoch 20)",
+   "checkpoint": {
+    "location": "REPOSITORY",
+    "path": "outputs/court_full/production_all_clips/model/best.pt",
+    "sha256": "13b1db3f245423f20001b1f2ab55e4ac26fc3a8e8979c91ddee19203e3718309",
+    "size_bytes": 56948651,
+    "registry_asset_id": "asset_6fd1c04494c9cec6",
+    "registry_rights_status": "RESEARCH_ONLY"
+   },
+   "loader": {
+    "module": "player_tracking/court_mapper.py",
+    "entry": "CourtMapper.__init__ -> torch.load(weights_only=True)",
+    "path_source": "config/unified_pipeline.yaml court section"
+   },
+   "runtime_dependencies": [
+    "torch 2.13.0+cu126",
+    "numpy",
+    "opencv-python-headless"
+   ],
+   "io_schema": {
+    "input": "BGR frame resized to 640",
+    "output": "24 court keypoints with confidence; homography image<->court metres with a fit residual that marks the court valid or not per frame"
+   },
+   "device": "CUDA preferred",
+   "precision": "fp32",
+   "configuration": {
+    "input_size": 640,
+    "keypoints": 24
+   },
+   "training": {
+    "collections": [
+     "roboflow-shuttle-a3n01"
+    ],
+    "datasets": [
+     "roboflow:shuttle-a3n01"
+    ],
+    "base_weights": "torchvision resnet18-f37072fd.pth (ImageNet-1k; sha256 f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec)",
+    "training_config": "outputs/court_full/production_all_clips/result.json",
+    "logs": [
+     "runs_court_full_production.log"
+    ],
+    "lineage": "checkpoint -> outputs/court_full/production_all_clips -> result.json args.data = dataset/shuttle.v1i.coco -> Roboflow shuttle-a3n01 v1 (2,362 images) -> four source clips, one named as BWF TV broadcast, others tournament and highlight video"
+   },
+   "dataset_licence_evidence": {
+    "roboflow:shuttle-a3n01": "CC BY 4.0 label in the export; third-party content recorded as BLOCKED in config/dataset_attributions.json; 2026-11-11: the Roboflow Universe image API still serves the project publicly; the API returns no licence field and the Universe search does not list it, so the current licence is NOT confirmed"
+   },
+   "source_footage_provenance": "BROADCAST: frames from a BWF TV broadcast and other tournament/highlight video the uploader did not own",
+   "third_party_code": [
+    "torch/torchvision (BSD-3-Clause)",
+    "ImageNet-pretrained ResNet-18 weights (ImageNet terms are research/non-commercial)"
+   ],
+   "redistribution_permission": "NOT_PERMITTED (third-party broadcast content)",
+   "commercial_use_permission": "NOT_PERMITTED",
+   "current_release_status": "COMMERCIAL_USE_BLOCKED",
+   "packaging_decision": "REPLACEMENT_REQUIRED",
+   "commercial_status": "COMMERCIAL_USE_BLOCKED",
+   "permitted_modes": [
+    "development",
+    "evaluation"
+   ],
+   "decision": {
+    "evidence": [
+     "training record names the broadcast clip",
+     "config/dataset_attributions.json third-party content BLOCKED",
+     "scripts/check_asset_dependencies.py marks the dependency restricted"
+    ],
+    "missing_evidence": [
+     "a written rights decision covering the source clips (would be needed to keep these weights)"
+    ],
+    "risk": "distributing weights fitted on broadcast frames; the CC BY label does not cover the broadcaster's content",
+    "required_action": "replace: re-annotate court keypoints on first-party or licensed footage, or use calibration that needs no learned model",
+    "approval_role": "project owner (replacement plan); legal reviewer (any decision to keep the weights)"
+   },
+   "approvals": {
+    "owner_approval": null,
+    "legal_approval": null,
+    "approved_checkpoint_sha256": null
+   },
+   "evidence_refs": [
+    "config/model_training_dependencies.json",
+    "config/third_party_components.json",
+    "config/dataset_attributions.json",
+    "config/dataset_provenance.json",
+    "reports/MODEL_DATA_PROVENANCE.md"
+   ]
+  },
+  {
+   "model_id": "rt.pose-vitpose-b",
+   "tier": "CORE_DEFAULT_ON",
+   "role": "2-D human pose (17 COCO keypoints) per detected player",
+   "consumers": [
+    "scripts/analyse_video.py -> src/unified_pipeline.py -> src/components/pose_estimator.py"
+   ],
+   "architecture": "ViTPose-B, simple decoder",
+   "framework": "PyTorch via transformers 5.14.1 (VitPoseForPoseEstimation)",
+   "model_version": "usyd-community/vitpose-base-simple @ a93ac0c67e0b7e2c55287d21d4c460c8f3c54d45",
+   "checkpoint": {
+    "location": "UPSTREAM_CACHE",
+    "path": "Hugging Face cache: models--usyd-community--vitpose-base-simple/snapshots/a93ac0c6.../model.safetensors",
+    "sha256": "85375373893ddd3641f3912821073e53f5435f9e966e1dca59d004454bfe4fdf",
+    "size_bytes": 343673076,
+    "pinned_in": "config/unified_pipeline.yaml pose.revision (sha256 in its comment)"
+   },
+   "loader": {
+    "module": "src/components/pose_estimator.py",
+    "entry": "VitPoseForPoseEstimation.from_pretrained(repo, revision, dtype)",
+    "path_source": "config/unified_pipeline.yaml pose.model"
+   },
+   "runtime_dependencies": [
+    "torch 2.13.0+cu126",
+    "transformers 5.14.1",
+    "safetensors 0.8.0",
+    "huggingface-hub 1.26.1"
+   ],
+   "io_schema": {
+    "input": "frame + person boxes (xyxy pixels)",
+    "output": "17 COCO-order keypoints (x, y in frame pixels, score) per box; quality gate status"
+   },
+   "device": "CUDA preferred",
+   "precision": "fp16 on CUDA, fp32 on CPU",
+   "configuration": {
+    "batch_size": 4,
+    "num_experts": 1,
+    "quality_gate": true
+   },
+   "training": {
+    "collections": [],
+    "datasets": [
+     "upstream: see the model card (COCO-family keypoint data)"
+    ],
+    "base_weights": null,
+    "training_config": null,
+    "logs": [],
+    "lineage": "pretrained upstream; not trained by this project; training-data terms not reviewed"
+   },
+   "dataset_licence_evidence": {
+    "weights": "Apache-2.0 (VERIFIED in config/third_party_components.json)",
+    "training_data": "NOT_REVIEWED: COCO images carry mixed Flickr licences; the model card's data terms were not assessed"
+   },
+   "source_footage_provenance": "NOT_APPLICABLE (no project footage); upstream image provenance not reviewed",
+   "third_party_code": [
+    "transformers (Apache-2.0)",
+    "torch (BSD-3-Clause)"
+   ],
+   "redistribution_permission": "WEIGHTS_LICENCE_PERMITS (Apache-2.0); training-data review pending",
+   "commercial_use_permission": "NOT_ESTABLISHED",
+   "current_release_status": "NOT_APPROVED",
+   "packaging_decision": "PENDING_EVIDENCE",
+   "commercial_status": "COMMERCIAL_USE_PENDING_REVIEW",
+   "permitted_modes": [
+    "development",
+    "evaluation"
+   ],
+   "decision": {
+    "evidence": [
+     "weights licence Apache-2.0 verified",
+     "revision and sha256 pinned"
+    ],
+    "missing_evidence": [
+     "review of the upstream training-data terms",
+     "an owner packaging decision (image or external mount)"
+    ],
+    "risk": "lowest of the seven: the weights licence permits redistribution; the open question is the upstream data",
+    "required_action": "legal review of the model card's data terms, then an owner decision PACKAGE_APPROVED or external mount",
+    "approval_role": "project owner + legal reviewer"
+   },
+   "approvals": {
+    "owner_approval": null,
+    "legal_approval": null,
+    "approved_checkpoint_sha256": null
+   },
+   "evidence_refs": [
+    "config/model_training_dependencies.json",
+    "config/third_party_components.json",
+    "config/unified_pipeline.yaml"
+   ]
+  },
+  {
+   "model_id": "rt.contact-detector",
+   "tier": "CORE_DEFAULT_ON",
+   "role": "racket-shuttle contact (hit) events from stored perception",
+   "consumers": [
+    "streamlit_app/services/contact_stroke_service.py (display time)",
+    "streamlit_app/services/contact_identity_service.py"
+   ],
+   "architecture": "temporal convolutional network over 31-frame offline windows, 96 features per frame (contact_temporal_features/1)",
+   "framework": "PyTorch",
+   "model_version": "contact_offline_h15_tcn_E_full (trainer contact_trainer/1, 2026-09-18)",
+   "checkpoint": {
+    "location": "REPOSITORY",
+    "path": "outputs/contact_models/contact_offline_h15_tcn_E_full.pt",
+    "sha256": "568aca8c8398b281c075dbee90bb8d711dcc14793a1464abe9350eb86590f4d4",
+    "size_bytes": 704469,
+    "registry_asset_id": "asset_688bef12b8e06abe",
+    "registry_rights_status": "RESEARCH_ONLY"
+   },
+   "loader": {
+    "module": "src/contact/detect.py",
+    "entry": "ContactDetector.load(checkpoint, expect_mode='offline')",
+    "path_source": "streamlit_app/services/contact_stroke_service.py CONTACT_CHECKPOINT"
+   },
+   "runtime_dependencies": [
+    "torch 2.13.0+cu126",
+    "numpy"
+   ],
+   "io_schema": {
+    "input": "31 x 96 window of per-frame features from stored perception",
+    "output": "contact events (frame, score, associated player) with status"
+   },
+   "device": "CUDA if available else CPU",
+   "precision": "fp32",
+   "configuration": {
+    "window_frames": 31,
+    "mode": "offline",
+    "half_window": 15,
+    "threshold": "declared by the checkpoint"
+   },
+   "training": {
+    "collections": [
+     "bfmd-videos",
+     "bfmd-feature-caches"
+    ],
+    "datasets": [
+     "dataset:bfmd"
+    ],
+    "training_config": "outputs/contact_models/contact_offline_h15_E_full_training_report.json",
+    "logs": [
+     "outputs/contact_models/contact_offline_h15_E_full_training_report.json"
+    ],
+    "lineage": "checkpoint -> training report (12 BFMD videos split by video) -> outputs/contact_windows/ -> dataset/BFMD_data (19 videos) -> BWF TV broadcasts"
+   },
+   "dataset_licence_evidence": {
+    "dataset:bfmd": "no licence declared; README: 'Video copyright belongs to BWF TV; do not redistribute' (reports/bfmd_rights_assessment.json)"
+   },
+   "source_footage_provenance": "BROADCAST: 19 BWF TV match videos (RESTRICTED_BROADCAST in config/dataset_provenance.json)",
+   "third_party_code": [
+    "torch (BSD-3-Clause)"
+   ],
+   "redistribution_permission": "NOT_PERMITTED",
+   "commercial_use_permission": "NOT_PERMITTED",
+   "current_release_status": "COMMERCIAL_USE_BLOCKED",
+   "packaging_decision": "REPLACEMENT_REQUIRED",
+   "commercial_status": "COMMERCIAL_USE_BLOCKED",
+   "permitted_modes": [
+    "development",
+    "evaluation"
+   ],
+   "decision": {
+    "evidence": [
+     "training report names BFMD",
+     "BFMD videos RESTRICTED_BROADCAST",
+     "BFMD README forbids redistribution"
+    ],
+    "missing_evidence": [
+     "a written licence from BWF and the BFMD authors (would be needed to keep these weights)"
+    ],
+    "risk": "weights fitted on broadcast footage; quarantining the footage does not change that",
+    "required_action": "retrain on first-party consented footage with the same feature schema, or obtain a written licence",
+    "approval_role": "project owner (replacement); legal reviewer (any licence)"
+   },
+   "approvals": {
+    "owner_approval": null,
+    "legal_approval": null,
+    "approved_checkpoint_sha256": null
+   },
+   "evidence_refs": [
+    "config/model_training_dependencies.json",
+    "config/third_party_components.json",
+    "config/dataset_provenance.json",
+    "reports/bfmd_rights_assessment.json"
+   ]
+  },
+  {
+   "model_id": "rt.stroke-classifier",
+   "tier": "CORE_DEFAULT_ON",
+   "role": "stroke type per contact (12 BFMD source classes, displayed through the coach taxonomy)",
+   "consumers": [
+    "streamlit_app/services/contact_stroke_service.py (display time)"
+   ],
+   "architecture": "temporal convolutional network over 31-frame offline windows, 104 features per frame (stroke_temporal_features/1)",
+   "framework": "PyTorch",
+   "model_version": "BFMD_offline_tcn (trainer stroke_trainer/1, 2026-09-18)",
+   "checkpoint": {
+    "location": "REPOSITORY",
+    "path": "outputs/stroke_models/BFMD_offline_tcn.pt",
+    "sha256": "cb4b12b225660c1cff0b21132426340717aaa1fbb189284d1db025317d5317d9",
+    "size_bytes": 1248203,
+    "registry_asset_id": "asset_6552116b82be1ec7",
+    "registry_rights_status": "RESEARCH_ONLY"
+   },
+   "loader": {
+    "module": "src/stroke/stroke_inference.py",
+    "entry": "StrokeClassifier.load(checkpoint, expect_mode='offline', expect_dataset='BFMD', confidence_threshold=0.5)",
+    "path_source": "streamlit_app/services/contact_stroke_service.py STROKE_CHECKPOINT"
+   },
+   "runtime_dependencies": [
+    "torch 2.13.0+cu126",
+    "numpy"
+   ],
+   "io_schema": {
+    "input": "31 x 104 window around a contact",
+    "output": "one of 12 BFMD labels with probability, or UNKNOWN below the 0.5 threshold"
+   },
+   "device": "CUDA if available else CPU",
+   "precision": "fp32",
+   "configuration": {
+    "window_frames": 31,
+    "mode": "offline",
+    "confidence_threshold": 0.5
+   },
+   "training": {
+    "collections": [
+     "bfmd-videos",
+     "bfmd-feature-caches"
+    ],
+    "datasets": [
+     "dataset:bfmd"
+    ],
+    "training_config": "outputs/stroke_models/BFMD_offline_training_report.json",
+    "logs": [
+     "outputs/stroke_models/BFMD_offline_training_report.json"
+    ],
+    "lineage": "checkpoint -> training report (source_dataset BFMD, 12 videos) -> outputs/stroke_windows/ -> dataset/BFMD_data -> BWF TV broadcasts"
+   },
+   "dataset_licence_evidence": {
+    "dataset:bfmd": "no licence declared; README forbids redistribution"
+   },
+   "source_footage_provenance": "BROADCAST: BWF TV",
+   "third_party_code": [
+    "torch (BSD-3-Clause)"
+   ],
+   "redistribution_permission": "NOT_PERMITTED",
+   "commercial_use_permission": "NOT_PERMITTED",
+   "current_release_status": "COMMERCIAL_USE_BLOCKED",
+   "packaging_decision": "REPLACEMENT_REQUIRED",
+   "commercial_status": "COMMERCIAL_USE_BLOCKED",
+   "permitted_modes": [
+    "development",
+    "evaluation"
+   ],
+   "decision": {
+    "evidence": [
+     "as rt.contact-detector"
+    ],
+    "missing_evidence": [
+     "as rt.contact-detector"
+    ],
+    "risk": "as rt.contact-detector; the needed serve subtypes also exist in no cleared source",
+    "required_action": "as rt.contact-detector",
+    "approval_role": "project owner (replacement); legal reviewer (any licence)"
+   },
+   "approvals": {
+    "owner_approval": null,
+    "legal_approval": null,
+    "approved_checkpoint_sha256": null
+   },
+   "evidence_refs": [
+    "config/model_training_dependencies.json",
+    "config/third_party_components.json",
+    "config/dataset_provenance.json"
+   ]
+  },
+  {
+   "model_id": "cond.llm-narration-qwen2.5-1.5b",
+   "tier": "CONDITIONAL_PRESENT_IF_CACHED",
+   "role": "grounded narration of computed evidence (AI performance analysis)",
+   "consumers": [
+    "streamlit_app/services/llm_service.py",
+    "src/llm_performance_analysis/model_runtime.py",
+    "src/eval/qwen_registry.py"
+   ],
+   "architecture": "Qwen2.5 1.5B causal LM (Qwen2ForCausalLM), base model",
+   "framework": "PyTorch via transformers 5.14.1",
+   "model_version": "Qwen/Qwen2.5-1.5B @ 8faed761d45a263340a0528343f099c05c9a4323",
+   "checkpoint": {
+    "location": "UPSTREAM_CACHE",
+    "path": "Hugging Face cache: models--Qwen--Qwen2.5-1.5B/snapshots/8faed761.../model.safetensors",
+    "sha256": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796",
+    "size_bytes": 3087467144
+   },
+   "loader": {
+    "module": "src/llm_performance_analysis/model_runtime.py",
+    "entry": "AutoModelForCausalLM.from_pretrained (local cache only; MODEL_ABSENT otherwise)",
+    "path_source": "declared name Qwen2.5-1.5B"
+   },
+   "runtime_dependencies": [
+    "torch",
+    "transformers",
+    "accelerate 1.14.0",
+    "safetensors"
+   ],
+   "io_schema": {
+    "input": "evidence bundle as text",
+    "output": "text validated by grounding/numeric/claim validators; MODEL_ABSENT when the model is not cached"
+   },
+   "device": "CUDA or CPU",
+   "precision": "model default",
+   "configuration": {
+    "generation": "locked by src/eval/qwen_registry.py"
+   },
+   "training": {
+    "collections": [],
+    "datasets": [
+     "upstream (undisclosed pretraining corpus)"
+    ],
+    "lineage": "pretrained upstream"
+   },
+   "dataset_licence_evidence": {
+    "weights": "Apache-2.0 (VERIFIED in config/third_party_components.json)",
+    "training_data": "undisclosed by the publisher"
+   },
+   "source_footage_provenance": "NOT_APPLICABLE",
+   "third_party_code": [
+    "transformers (Apache-2.0)"
+   ],
+   "redistribution_permission": "WEIGHTS_LICENCE_PERMITS (Apache-2.0)",
+   "commercial_use_permission": "NOT_ESTABLISHED",
+   "current_release_status": "NOT_APPROVED",
+   "packaging_decision": "PENDING_EVIDENCE",
+   "commercial_status": "COMMERCIAL_USE_PENDING_REVIEW",
+   "permitted_modes": [
+    "development",
+    "evaluation"
+   ],
+   "decision": {
+    "evidence": [
+     "weights licence Apache-2.0 verified"
+    ],
+    "missing_evidence": [
+     "owner decision that narration ships",
+     "review of the publisher's acceptable-use terms"
+    ],
+    "risk": "low licence risk; product risk is generated text (handled by the validators)",
+    "required_action": "owner decision; if approved, ship on an external mount (3 GB)",
+    "approval_role": "project owner"
+   },
+   "approvals": {
+    "owner_approval": null,
+    "legal_approval": null,
+    "approved_checkpoint_sha256": null
+   },
+   "evidence_refs": [
+    "config/model_training_dependencies.json",
+    "config/third_party_components.json"
+   ]
+  },
+  {
+   "model_id": "cond.ai-coach-qwen2.5-1.5b-instruct-ollama",
+   "tier": "CONDITIONAL_OUT_OF_PROCESS",
+   "role": "AI coach answers (Ollama backend, user-selectable)",
+   "consumers": [
+    "streamlit_app/services/ai_coach/coach_service.py",
+    "streamlit_app/services/llm_service.py BACKEND OLLAMA_INSTRUCT"
+   ],
+   "architecture": "Qwen2.5 1.5B Instruct, Q4_K_M GGUF",
+   "framework": "Ollama server (separate process, HTTP on localhost:11434)",
+   "model_version": "ollama library qwen2.5:1.5b, model layer sha256:183715c435899236...",
+   "checkpoint": {
+    "location": "OUT_OF_PROCESS",
+    "path": "Ollama model store (qwen2.5:1.5b)",
+    "sha256": null,
+    "size_bytes": 986048512,
+    "ollama_layer_digest": "sha256:183715c435899236 (prefix; full digest in the Ollama manifest)"
+   },
+   "loader": {
+    "module": "streamlit_app/services/ai_coach/coach_service.py",
+    "entry": "HTTP to the local Ollama server",
+    "path_source": "declared name Qwen2.5-1.5B-Instruct"
+   },
+   "runtime_dependencies": [
+    "an Ollama server (not in the image)"
+   ],
+   "io_schema": {
+    "input": "evidence bundle",
+    "output": "text; MODEL_ABSENT when Ollama or the model is missing"
+   },
+   "device": "Ollama-managed",
+   "precision": "Q4_K_M quantised",
+   "configuration": {},
+   "training": {
+    "collections": [],
+    "datasets": [
+     "upstream"
+    ],
+    "lineage": "pretrained upstream, quantised by Ollama"
+   },
+   "dataset_licence_evidence": {
+    "weights": "Apache-2.0 for Qwen2.5-1.5B-Instruct (VERIFIED in config/third_party_components.json); the Ollama build carries its own licence layer"
+   },
+   "source_footage_provenance": "NOT_APPLICABLE",
+   "third_party_code": [
+    "Ollama (MIT), not packaged"
+   ],
+   "redistribution_permission": "WEIGHTS_LICENCE_PERMITS (Apache-2.0)",
+   "commercial_use_permission": "NOT_ESTABLISHED",
+   "current_release_status": "NOT_APPROVED",
+   "packaging_decision": "PENDING_EVIDENCE",
+   "commercial_status": "COMMERCIAL_USE_PENDING_REVIEW",
+   "permitted_modes": [
+    "development",
+    "evaluation"
+   ],
+   "decision": {
+    "evidence": [
+     "licence verified for the instruct weights"
+    ],
+    "missing_evidence": [
+     "owner decision",
+     "a hash-pinned deployment of the quantised build"
+    ],
+    "risk": "out-of-process model: the image cannot verify what the Ollama server serves",
+    "required_action": "owner decision; pin the model digest; the runtime guard refuses Ollama connections in commercial_production until then",
+    "approval_role": "project owner"
+   },
+   "approvals": {
+    "owner_approval": null,
+    "legal_approval": null,
+    "approved_checkpoint_sha256": null
+   },
+   "evidence_refs": [
+    "config/third_party_components.json"
+   ]
+  },
+  {
+   "model_id": "cond.jersey-vlm-qwen3-vl-8b-ollama",
+   "tier": "CONDITIONAL_OFF",
+   "role": "jersey name/number reading for identity (V6)",
+   "consumers": [
+    "src/identity/player_identity_v6_evidence.py (provider qwen3_vl_8b_ollama)"
+   ],
+   "architecture": "Qwen3-VL-8B-Thinking, Q4_K_M GGUF",
+   "framework": "Ollama server",
+   "model_version": "ollama library qwen3-vl:8b, model layer sha256:ed12a4674d727a74...",
+   "checkpoint": {
+    "location": "OUT_OF_PROCESS",
+    "path": "Ollama model store (qwen3-vl:8b)",
+    "sha256": null,
+    "size_bytes": 6140392576
+   },
+   "loader": {
+    "module": "src/identity/player_identity_v6_evidence.py",
+    "entry": "HTTP to the local Ollama server",
+    "path_source": "config/player_identity_jersey.yaml"
+   },
+   "runtime_dependencies": [
+    "an Ollama server"
+   ],
+   "io_schema": {
+    "input": "player crop",
+    "output": "jersey text read, or UNAVAILABLE"
+   },
+   "device": "Ollama-managed",
+   "precision": "Q4_K_M",
+   "configuration": {
+    "enabled_by_default": false,
+    "gate": "config/player_identity.yaml v6.jersey enabled false, provider none; registry status LICENCE_VERIFIED_NOT_APPROVED (benchmark purpose only)"
+   },
+   "training": {
+    "collections": [],
+    "datasets": [
+     "upstream"
+    ],
+    "lineage": "pretrained upstream"
+   },
+   "dataset_licence_evidence": {
+    "weights": "Apache-2.0 recorded for Qwen3-VL-8B-Instruct; the installed build is the Thinking variant, whose licence record is not separately reviewed"
+   },
+   "source_footage_provenance": "NOT_APPLICABLE",
+   "third_party_code": [],
+   "redistribution_permission": "NOT_ESTABLISHED (variant mismatch)",
+   "commercial_use_permission": "NOT_ESTABLISHED",
+   "current_release_status": "LICENCE_VERIFIED_NOT_APPROVED (benchmark only)",
+   "packaging_decision": "RESEARCH_ONLY",
+   "commercial_status": "COMMERCIAL_USE_BLOCKED",
+   "permitted_modes": [
+    "development"
+   ],
+   "decision": {
+    "evidence": [
+     "config/player_identity_jersey.yaml: benchmark purpose only",
+     "identity gate off in every mode"
+    ],
+    "missing_evidence": [
+     "licence record for the Thinking variant",
+     "an identity accuracy result that justifies enabling it"
+    ],
+    "risk": "personal data (names) read from players",
+    "required_action": "none for release: stays off",
+    "approval_role": "project owner"
+   },
+   "approvals": {
+    "owner_approval": null,
+    "legal_approval": null,
+    "approved_checkpoint_sha256": null
+   },
+   "evidence_refs": [
+    "config/player_identity_jersey.yaml",
+    "config/player_identity.yaml",
+    "config/third_party_components.json"
+   ]
+  },
+  {
+   "model_id": "cond.jersey-ocr-easyocr",
+   "tier": "CONDITIONAL_OFF",
+   "role": "jersey number OCR for identity",
+   "consumers": [
+    "src/components/jersey_number_detector.py",
+    "src/identity/player_identity_v6_evidence.py (provider easyocr_en)"
+   ],
+   "architecture": "EasyOCR: CRAFT text detector + CRNN english_g2 recogniser",
+   "framework": "PyTorch via easyocr 1.7.2",
+   "model_version": "craft_mlt_25k.pth + english_g2.pth",
+   "checkpoint": {
+    "location": "UPSTREAM_CACHE",
+    "path": "~/.EasyOCR/model/",
+    "files": {
+     "craft_mlt_25k.pth": {
+      "sha256": "4a5efbfb48b4081100544e75e1e2b57f8de3d84f213004b14b85fd4b3748db17",
+      "size_bytes": 83152330
+     },
+     "english_g2.pth": {
+      "sha256": "e2272681d9d67a04e2dff396b6e95077bc19001f8f6d3593c307b9852e1c29e8",
+      "size_bytes": 15143997
+     }
+    },
+    "sha256": "4a5efbfb48b4081100544e75e1e2b57f8de3d84f213004b14b85fd4b3748db17",
+    "size_bytes": 98296327
+   },
+   "loader": {
+    "module": "src/components/jersey_number_detector.py",
+    "entry": "easyocr.Reader(download_enabled=False)",
+    "path_source": "EasyOCR default model folder"
+   },
+   "runtime_dependencies": [
+    "easyocr 1.7.2",
+    "torch"
+   ],
+   "io_schema": {
+    "input": "torso crop",
+    "output": "digit string with confidence, aggregated over frames; UNAVAILABLE when absent"
+   },
+   "device": "CUDA or CPU",
+   "precision": "fp32",
+   "configuration": {
+    "enabled_by_default": false,
+    "gate": "config/player_identity.yaml ocr false; registry status LICENCE_VERIFIED_NOT_APPROVED"
+   },
+   "training": {
+    "collections": [],
+    "datasets": [
+     "upstream (CRAFT: SynthText/ICDAR; recogniser: upstream synthetic and public text data)"
+    ],
+    "lineage": "pretrained upstream"
+   },
+   "dataset_licence_evidence": {
+    "package": "EasyOCR Apache-2.0 (VERIFIED)",
+    "weights": "model:easyocr-weights NEEDS_REVIEW in config/third_party_components.json"
+   },
+   "source_footage_provenance": "NOT_APPLICABLE",
+   "third_party_code": [
+    "easyocr (Apache-2.0)"
+   ],
+   "redistribution_permission": "NOT_ESTABLISHED",
+   "commercial_use_permission": "NOT_ESTABLISHED",
+   "current_release_status": "LICENCE_VERIFIED_NOT_APPROVED (benchmark only)",
+   "packaging_decision": "RESEARCH_ONLY",
+   "commercial_status": "COMMERCIAL_USE_BLOCKED",
+   "permitted_modes": [
+    "development"
+   ],
+   "decision": {
+    "evidence": [
+     "gate off",
+     "weights licence NEEDS_REVIEW"
+    ],
+    "missing_evidence": [
+     "weights licence and training-data terms"
+    ],
+    "risk": "unreviewed weights",
+    "required_action": "none for release: stays off",
+    "approval_role": "project owner"
+   },
+   "approvals": {
+    "owner_approval": null,
+    "legal_approval": null,
+    "approved_checkpoint_sha256": null
+   },
+   "evidence_refs": [
+    "config/player_identity_jersey.yaml",
+    "config/third_party_components.json"
+   ]
+  },
+  {
+   "model_id": "cond.person-reid",
+   "tier": "CONDITIONAL_OFF",
+   "role": "learned person re-identification across camera cuts",
+   "consumers": [
+    "src/identity/person_reid.py",
+    "src/identity/player_identity_v6_evidence.py"
+   ],
+   "architecture": "none approved (config/reid_models.json models: []); benchmark candidate reuses the person detector's backbone",
+   "framework": "TorchScript (person_reid) / rfdetr (V6 candidate)",
+   "model_version": null,
+   "checkpoint": {
+    "location": "NONE",
+    "path": null,
+    "sha256": null,
+    "size_bytes": null
+   },
+   "loader": {
+    "module": "src/identity/person_reid.py",
+    "entry": "make_person_reid(name) -> available() False unless an APPROVED, hash-matched entry exists",
+    "path_source": "config/reid_models.json"
+   },
+   "runtime_dependencies": [
+    "torch"
+   ],
+   "io_schema": {
+    "input": "player crop",
+    "output": "unit embedding or None"
+   },
+   "device": "CUDA or CPU",
+   "precision": "fp32",
+   "configuration": {
+    "enabled_by_default": false,
+    "gate": "config/player_identity.yaml reid false, cross_cut_reid enabled false"
+   },
+   "training": {
+    "collections": [],
+    "datasets": [],
+    "lineage": "no model"
+   },
+   "dataset_licence_evidence": {
+    "note": "public person-ReID weights are almost all trained on Market-1501 / MSMT17 / DukeMTMC (non-commercial research; DukeMTMC withdrawn)"
+   },
+   "source_footage_provenance": "NOT_APPLICABLE",
+   "third_party_code": [],
+   "redistribution_permission": "NOT_APPLICABLE",
+   "commercial_use_permission": "NOT_APPLICABLE",
+   "current_release_status": "NO_MODEL",
+   "packaging_decision": "BLOCKED",
+   "commercial_status": "COMMERCIAL_USE_BLOCKED",
+   "permitted_modes": [],
+   "decision": {
+    "evidence": [
+     "no approved model",
+     "the available public ReID weights are non-commercial"
+    ],
+    "missing_evidence": [
+     "a ReID model with commercially usable training data"
+    ],
+    "risk": "none while off",
+    "required_action": "none for release: stays off",
+    "approval_role": "project owner"
+   },
+   "approvals": {
+    "owner_approval": null,
+    "legal_approval": null,
+    "approved_checkpoint_sha256": null
+   },
+   "evidence_refs": [
+    "config/reid_models.json",
+    "config/player_identity_reid.yaml"
+   ]
+  },
+  {
+   "model_id": "cond.shuttleset22-tabular-stroke",
+   "tier": "CONDITIONAL_REFUSES_OUT_OF_DOMAIN",
+   "role": "ShuttleSet22 tabular stroke classifier (dashboard door; refuses this pipeline's feature domain)",
+   "consumers": [
+    "streamlit_app/services/stroke_classification_service.py"
+   ],
+   "architecture": "scikit-learn logistic regression / histogram gradient boosting / random forest",
+   "framework": "scikit-learn 1.9.0 + joblib",
+   "model_version": "artifacts/shuttleset22/<run>/baseline/checkpoints/*.joblib (13 files)",
+   "checkpoint": {
+    "location": "REPOSITORY",
+    "path": "artifacts/shuttleset22/",
+    "sha256": null,
+    "size_bytes": null,
+    "note": "13 files, hashed per file in config/dataset_provenance.json (model checkpoint:shuttleset22-tabular-baselines)"
+   },
+   "loader": {
+    "module": "streamlit_app/services/stroke_classification_service.py",
+    "entry": "joblib.load(run_dir/baseline/checkpoints/<name>.joblib)",
+    "path_source": "latest ShuttleSet22 run directory"
+   },
+   "runtime_dependencies": [
+    "scikit-learn",
+    "joblib"
+   ],
+   "io_schema": {
+    "input": "10 tabular shot features",
+    "output": "stroke label, or REFUSED when the vector lies outside the training domain (nearly always for this pipeline)"
+   },
+   "device": "CPU",
+   "precision": "fp64",
+   "configuration": {},
+   "training": {
+    "collections": [],
+    "datasets": [
+     "dataset:shuttleset (ShuttleSet22 stroke tables; annotations of BWF broadcast matches)"
+    ],
+    "lineage": "artifacts/shuttleset22 -> data/shuttleset22 tables"
+   },
+   "dataset_licence_evidence": {
+    "dataset:shuttleset": "upstream licence not restated (NEEDS_REVIEW)"
+   },
+   "source_footage_provenance": "annotations describe BWF broadcast matches (no video)",
+   "third_party_code": [
+    "scikit-learn (BSD-3-Clause)"
+   ],
+   "redistribution_permission": "NOT_ESTABLISHED",
+   "commercial_use_permission": "NOT_ESTABLISHED",
+   "current_release_status": "NEEDS_LEGAL_REVIEW",
+   "packaging_decision": "RESEARCH_ONLY",
+   "commercial_status": "COMMERCIAL_USE_BLOCKED",
+   "permitted_modes": [
+    "development",
+    "evaluation"
+   ],
+   "decision": {
+    "evidence": [
+     "research tabular baselines",
+     "feature domain mismatch: the service refuses nearly every vector"
+    ],
+    "missing_evidence": [
+     "ShuttleSet22 licence terms"
+    ],
+    "risk": "none for release while excluded",
+    "required_action": "none: research only",
+    "approval_role": "project owner"
+   },
+   "approvals": {
+    "owner_approval": null,
+    "legal_approval": null,
+    "approved_checkpoint_sha256": null
+   },
+   "evidence_refs": [
+    "config/model_training_dependencies.json",
+    "config/third_party_components.json"
+   ]
+  },
+  {
+   "model_id": "cond.nine-class-temporal-stroke",
+   "tier": "CONDITIONAL_UNTRAINED",
+   "role": "nine-class stroke classifier (approved taxonomy)",
+   "consumers": [
+    "src/stroke_temporal/inference.py"
+   ],
+   "architecture": "temporal classifier reusing src/stroke/model.py",
+   "framework": "PyTorch",
+   "model_version": null,
+   "checkpoint": {
+    "location": "NONE",
+    "path": null,
+    "sha256": null,
+    "size_bytes": null
+   },
+   "loader": {
+    "module": "src/stroke_temporal/inference.py",
+    "entry": "verified load (weights_only=True); MODEL_UNTRAINED_NO_NINE_CLASS_CHECKPOINT when absent",
+    "path_source": "config/temporal_stroke_classifier.json"
+   },
+   "runtime_dependencies": [
+    "torch"
+   ],
+   "io_schema": {
+    "input": "31 x 104 window",
+    "output": "CLASSIFIED / ABSTAINED / REJECTED_INPUT / ERROR with nine-class probabilities"
+   },
+   "device": "CPU or CUDA",
+   "precision": "fp32",
+   "configuration": {},
+   "training": {
+    "collections": [],
+    "datasets": [],
+    "lineage": "untrained: no cleared training data exists (TRAINING_BLOCKED)"
+   },
+   "dataset_licence_evidence": {},
+   "source_footage_provenance": "NOT_APPLICABLE",
+   "third_party_code": [],
+   "redistribution_permission": "NOT_APPLICABLE",
+   "commercial_use_permission": "NOT_APPLICABLE",
+   "current_release_status": "UNTRAINED",
+   "packaging_decision": "PENDING_EVIDENCE",
+   "commercial_status": "NOT_APPLICABLE_NO_MODEL",
+   "permitted_modes": [
+    "development",
+    "evaluation"
+   ],
+   "decision": {
+    "evidence": [
+     "no checkpoint exists"
+    ],
+    "missing_evidence": [
+     "a trained checkpoint on cleared data"
+    ],
+    "risk": "none (abstains)",
+    "required_action": "this is the replacement slot for rt.stroke-classifier (MODEL_REPLACEMENT_READINESS.md)",
+    "approval_role": "project owner"
+   },
+   "approvals": {
+    "owner_approval": null,
+    "legal_approval": null,
+    "approved_checkpoint_sha256": null
+   },
+   "evidence_refs": [
+    "config/temporal_stroke_classifier.json"
+   ]
+  },
+  {
+   "model_id": "cond.doubles-hitter-stroke",
+   "tier": "CONDITIONAL_UNTRAINED",
+   "role": "stroke of the attributed hitter in doubles",
+   "consumers": [
+    "src/doubles_stroke/inference.py"
+   ],
+   "architecture": "temporal classifier over 31 x 122 doubles windows",
+   "framework": "PyTorch",
+   "model_version": null,
+   "checkpoint": {
+    "location": "NONE",
+    "path": null,
+    "sha256": null,
+    "size_bytes": null
+   },
+   "loader": {
+    "module": "src/doubles_stroke/inference.py",
+    "entry": "only a checkpoint named in config/doubles_stroke_model.json (absent) with its approved sha256; MODEL_UNAVAILABLE otherwise",
+    "path_source": "config/doubles_stroke_model.json (absent)"
+   },
+   "runtime_dependencies": [
+    "torch"
+   ],
+   "io_schema": {
+    "input": "31 x 122 window",
+    "output": "stroke or UNKNOWN / abstain"
+   },
+   "device": "CPU or CUDA",
+   "precision": "fp32",
+   "configuration": {},
+   "training": {
+    "collections": [],
+    "datasets": [],
+    "lineage": "untrained"
+   },
+   "dataset_licence_evidence": {},
+   "source_footage_provenance": "NOT_APPLICABLE",
+   "third_party_code": [],
+   "redistribution_permission": "NOT_APPLICABLE",
+   "commercial_use_permission": "NOT_APPLICABLE",
+   "current_release_status": "UNTRAINED",
+   "packaging_decision": "PENDING_EVIDENCE",
+   "commercial_status": "NOT_APPLICABLE_NO_MODEL",
+   "permitted_modes": [
+    "development",
+    "evaluation"
+   ],
+   "decision": {
+    "evidence": [
+     "config/doubles_stroke_model.json absent"
+    ],
+    "missing_evidence": [
+     "a trained checkpoint and an owner-approved taxonomy"
+    ],
+    "risk": "none (abstains)",
+    "required_action": "none for release",
+    "approval_role": "project owner"
+   },
+   "approvals": {
+    "owner_approval": null,
+    "legal_approval": null,
+    "approved_checkpoint_sha256": null
+   },
+   "evidence_refs": [
+    "src/doubles_stroke/inference.py docstring"
+   ]
+  }
+ ]
+}

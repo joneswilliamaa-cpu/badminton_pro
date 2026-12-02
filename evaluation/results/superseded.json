@@ -1,0 +1,102 @@
+{
+ "schema": "superseded_records/1",
+ "rule": "records listed here must not be used; they stay in history for audit",
+ "superseded": [
+  {
+   "benchmark_id": "player_tracking-20261112T035642Z-3b9454",
+   "reason": "seeded with Python's per-process randomised hash(): not reproducible; re-run with stable CRC32 seeds (player_tracking-20261112T035657Z..T035659Z)"
+  },
+  {
+   "benchmark_id": "player_tracking-20261112T035642Z-4ac4a4",
+   "reason": "seeded with Python's per-process randomised hash(): not reproducible; re-run with stable CRC32 seeds (player_tracking-20261112T035657Z..T035659Z)"
+  },
+  {
+   "benchmark_id": "player_tracking-20261112T035642Z-92d3fe",
+   "reason": "seeded with Python's per-process randomised hash(): not reproducible; re-run with stable CRC32 seeds (player_tracking-20261112T035657Z..T035659Z)"
+  },
+  {
+   "benchmark_id": "player_tracking-20261112T035642Z-a6e7a3",
+   "reason": "seeded with Python's per-process randomised hash(): not reproducible; re-run with stable CRC32 seeds (player_tracking-20261112T035657Z..T035659Z)"
+  },
+  {
+   "benchmark_id": "player_tracking-20261112T035642Z-f09157",
+   "reason": "seeded with Python's per-process randomised hash(): not reproducible; re-run with stable CRC32 seeds (player_tracking-20261112T035657Z..T035659Z)"
+  },
+  {
+   "benchmark_id": "player_tracking-20261112T035643Z-01c284",
+   "reason": "seeded with Python's per-process randomised hash(): not reproducible; re-run with stable CRC32 seeds (player_tracking-20261112T035657Z..T035659Z)"
+  },
+  {
+   "benchmark_id": "player_tracking-20261112T035643Z-21a34b",
+   "reason": "seeded with Python's per-process randomised hash(): not reproducible; re-run with stable CRC32 seeds (player_tracking-20261112T035657Z..T035659Z)"
+  },
+  {
+   "benchmark_id": "player_tracking-20261112T035643Z-29b590",
+   "reason": "seeded with Python's per-process randomised hash(): not reproducible; re-run with stable CRC32 seeds (player_tracking-20261112T035657Z..T035659Z)"
+  },
+  {
+   "benchmark_id": "player_tracking-20261112T035643Z-31db7e",
+   "reason": "seeded with Python's per-process randomised hash(): not reproducible; re-run with stable CRC32 seeds (player_tracking-20261112T035657Z..T035659Z)"
+  },
+  {
+   "benchmark_id": "player_tracking-20261112T035643Z-87474e",
+   "reason": "seeded with Python's per-process randomised hash(): not reproducible; re-run with stable CRC32 seeds (player_tracking-20261112T035657Z..T035659Z)"
+  },
+  {
+   "benchmark_id": "player_tracking-20261112T035644Z-d7d804",
+   "reason": "seeded with Python's per-process randomised hash(): not reproducible; re-run with stable CRC32 seeds (player_tracking-20261112T035657Z..T035659Z)"
+  },
+  {
+   "benchmark_id": "player_tracking-20261112T035644Z-e89cae",
+   "reason": "seeded with Python's per-process randomised hash(): not reproducible; re-run with stable CRC32 seeds (player_tracking-20261112T035657Z..T035659Z)"
+  },
+  {
+   "benchmark_id": "contact_detection-20261112T035817Z-3d637c",
+   "reason": "stroke labels read from the wrong field (all UNKNOWN) and no side-attribution split; superseded by contact_detection-20261112T040008Z-ad08e9"
+  },
+  {
+   "benchmark_id": "scoreboard_ocr-20261112T040549Z-e91606",
+   "reason": "benchmark bugs: final board shown for one frame (match end could not confirm), greedy rally-winner alignment, one layout drawn off-frame; the pre-fix baseline is scoreboard_ocr-20261112T042024Z-536e24"
+  },
+  {
+   "benchmark_id": "scoreboard_ocr-20261112T041008Z-94104d",
+   "reason": "benchmark bugs: final board shown for one frame (match end could not confirm), greedy rally-winner alignment, one layout drawn off-frame; the pre-fix baseline is scoreboard_ocr-20261112T042024Z-536e24"
+  },
+  {
+   "benchmark_id": "scoreboard_ocr-20261112T041518Z-20511d",
+   "reason": "benchmark bugs: final board shown for one frame (match end could not confirm), greedy rally-winner alignment, one layout drawn off-frame; the pre-fix baseline is scoreboard_ocr-20261112T042024Z-536e24"
+  },
+  {
+   "benchmark_id": "movement_analytics-20261112T042126Z-64be4d",
+   "reason": "read the wrong metric keys (distance None) and matched doubles slots by distance; superseded by movement_analytics-20261112T042151Z-d6b501"
+  },
+  {
+   "benchmark_id": "ai_coach-20261112T042955Z-394e75",
+   "reason": "two correctness checks too strict (distance compared at a different rounding; zero-smash phrasing missed); the answers and unsupported-number counts are unaffected; superseded by the final coach record"
+  },
+  {
+   "benchmark_id": "pipeline_performance-20261112T043753Z-30a585",
+   "reason": "first matrix: warm stage figures were the pipeline's cumulative totals (defect O7) and two configurations overlapped CPU-heavy test runs; the whole matrix was re-run on an idle machine (pipeline_performance-20261112T050009Z..T052518Z)"
+  },
+  {
+   "benchmark_id": "pipeline_performance-20261112T044741Z-1678ea",
+   "reason": "first matrix: warm stage figures were the pipeline's cumulative totals (defect O7) and two configurations overlapped CPU-heavy test runs; the whole matrix was re-run on an idle machine (pipeline_performance-20261112T050009Z..T052518Z)"
+  },
+  {
+   "benchmark_id": "pipeline_performance-20261112T044951Z-4efc6c",
+   "reason": "first matrix: warm stage figures were the pipeline's cumulative totals (defect O7) and two configurations overlapped CPU-heavy test runs; the whole matrix was re-run on an idle machine (pipeline_performance-20261112T050009Z..T052518Z)"
+  },
+  {
+   "benchmark_id": "dashboard_views-20261112T053825Z-deab54",
+   "reason": "its empty-state check matched words in the injected CSS and the sidebar (every view counted as showing an empty state), and it did not record the cross-page rally check; superseded by dashboard_views-20261112T054509Z-a0014e"
+  },
+  {
+   "benchmark_id": "ai_coach-20261112T180648Z-50ff8e",
+   "reason": "counted the comparison engine's stated difference (1.89 m) as unsupported; the tracer now traces a difference to its two stored values (ai_coach-20261112T182338Z-e180fd)"
+  },
+  {
+   "benchmark_id": "dashboard_views-20261112T142941Z-530aac",
+   "reason": "run while the canonical rally reader looked under the wrong result key, so Rallies and Shots fell back to the pipeline layer; re-run on the fixed code (dashboard_views-20261113T063448Z-8ac6a6)"
+  }
+ ]
+}

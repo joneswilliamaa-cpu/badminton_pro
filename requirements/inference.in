@@ -1,0 +1,19 @@
+# Direct requirements of the inference group (the lock pins their full closure).
+streamlit
+numpy
+opencv-python-headless
+plotly
+reportlab
+Markdown
+PyYAML
+scipy
+av
+torch
+torchvision
+transformers
+safetensors
+huggingface-hub
+accelerate
+rfdetr
+supervision
+easyocr

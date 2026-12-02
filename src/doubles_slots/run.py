@@ -1,10 +1,11 @@
 """
-The doubles slot layer over a stored analysis's frame records (`doubles_slots/1`).
+The canonical-slot layer over a stored analysis's frame records (`doubles_slots/1`): FOUR slots
+for doubles (D1-D4), TWO for singles (S1 near, S2 far).
 
-    resolve(jsonl, analytics_cfg) -> document     two passes over the records, no model run
-    load_or_resolve(analysis, analytics_cfg, out_dir) -> document   cached by the records' identity
+    resolve(jsonl, analytics_cfg, mode=) -> document     two passes over the records, no model run
+    load_or_resolve(analysis, analytics_cfg, out_dir, mode=) -> document   cached by the records
 
-Pass 1 assigns detections to the four slots (assign), debounces roles (roles) and measures the
+Pass 1 assigns detections to the slots (assign), debounces roles (roles) and measures the
 tracking (validate); every rejected detection is counted by reason and by tracker id, with
 samples. Pass 2 aggregates movement, speed, coverage and duration per SLOT with the project's own
 PlayerPerformanceAnalytics, kinematic validation on (as the persistent-player records are): the
@@ -12,7 +13,8 @@ resolver maps (frame, tracker id) to the slot that held that id on that frame, s
 rejected, a third player in a half or a passer-by contributes to nobody, and a slot handover is
 an identity transition the validator never turns into a step.
 
-The document is persisted beside the analyses, never inside them: outputs/doubles_slots/<id>.json.
+The document is persisted beside the analyses, never inside them: outputs/doubles_slots/<id>.json
+(doubles) or <id>.singles.json. Roles (front/back) exist only in doubles.
 """
 from __future__ import annotations
 
@@ -23,20 +25,29 @@ import os
 import time
 from typing import Any, Dict, Optional
 
-from src.doubles_slots.assign import ALL_SLOTS, COURT_INVALID, HELD_BLIND, SlotAssigner
+from src.doubles_slots.assign import (COURT_INVALID, HELD_BLIND, LAYOUTS, SlotAssigner,
+                                       slots_of)
 from src.doubles_slots.roles import RoleTracker
 from src.doubles_slots.validate import SlotValidator
 
 SCHEMA = "doubles_slots/1"
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT_DIR = os.path.join(ROOT, "outputs", "doubles_slots")
-LABELS = {"near": "Near 1", "near2": "Near 2", "far": "Far 1", "far2": "Far 2"}
+# The dashboard's default "Player N" (an ordering, never a claim about a person): near pair
+# first, then the far pair. The side is a separate column wherever the slots are listed.
+LABELS = {"near": "Player 1", "near2": "Player 2", "far": "Player 3", "far2": "Player 4"}
 SIDE = {"near": "NEAR", "near2": "NEAR", "far": "FAR", "far2": "FAR"}
 # The analytics player key of each slot. NOT "P<n>": the persistent identity layer numbers its
 # players P1, P2, ... in the same analysis, and a slot is not one of them (a name typed for P2,
 # or a P-number quoted by the coach, must never land on a slot).
 PLAYER_KEYS = {"near": "D1", "near2": "D2", "far": "D3", "far2": "D4"}
 SLOT_OF_KEY = {v: k for k, v in PLAYER_KEYS.items()}
+SINGLES_KEYS = {"near": "S1", "far": "S2"}
+SINGLES_LABELS = {"near": "Player 1", "far": "Player 2"}
+MODES = {
+    "doubles": {"keys": PLAYER_KEYS, "labels": LABELS, "expected": 4},
+    "singles": {"keys": SINGLES_KEYS, "labels": SINGLES_LABELS, "expected": 2},
+}
 REJECTION_SAMPLES = 200
 
 
@@ -121,13 +132,20 @@ def _certainty(rows: list, segs: list, cuts: list, quality: dict) -> dict:
 
 
 def resolve(jsonl: str, analytics_cfg: dict, video_id: Optional[str] = None,
-            fps: Optional[float] = None) -> Dict[str, Any]:
+            fps: Optional[float] = None, mode: str = "doubles") -> Dict[str, Any]:
     from src.components.player_performance import PlayerPerformanceAnalytics
     from src.schemas import perception_schema as S
+    if mode not in MODES:
+        raise ValueError(f"mode must be one of {tuple(MODES)}, got {mode!r}")
     t0 = time.perf_counter()
-    A, R, V = SlotAssigner(), RoleTracker(), SlotValidator()
+    layout = LAYOUTS[mode]
+    slots = slots_of(layout)
+    keys, labels = MODES[mode]["keys"], MODES[mode]["labels"]
+    slot_of_key = {v: k for k, v in keys.items()}
+    A, V = SlotAssigner(layout=layout), SlotValidator(slots)
+    R = RoleTracker() if mode == "doubles" else None
     slot_of: Dict[tuple, str] = {}
-    timeline: Dict[str, list] = {s: [] for s in ALL_SLOTS}
+    timeline: Dict[str, list] = {s: [] for s in slots}
     track_runs: Dict[int, list] = collections.defaultdict(list)   # tid -> [slot|None, start, end]
     first = second = None
     cuts, prev_shot = [], None
@@ -149,7 +167,7 @@ def resolve(jsonl: str, analytics_cfg: dict, video_id: Optional[str] = None,
                   for p in rec.get("players") or []}
         positions = {}
         for s, (tid, method) in assigned.items():
-            slot_of[(f, tid)] = PLAYER_KEYS[s]
+            slot_of[(f, tid)] = keys[s]
             timeline[s].append((f, tid))
             if method != HELD_BLIND:
                 cp = pos_of.get(tid) or {}
@@ -163,7 +181,8 @@ def resolve(jsonl: str, analytics_cfg: dict, video_id: Optional[str] = None,
                 runs[-1][2] = f
             else:
                 runs.append([k, f, f])
-        R.update(positions)
+        if R is not None:
+            R.update(positions)
         V.update(f, blind, assigned, positions)
     if first is None:
         raise ValueError(f"no frame records in {jsonl!r}")
@@ -178,7 +197,10 @@ def resolve(jsonl: str, analytics_cfg: dict, video_id: Optional[str] = None,
                 fps = (second["frame_index"] - first["frame_index"]) / dt
 
     quality = V.summary(A.events)
-    roles = R.summary()
+    roles = R.summary() if R is not None else {
+        "sides": {}, "slots": {s: {"front_share": None, "back_share": None, "usual_role": None}
+                               for s in slots},
+        "note": "front/back roles exist only in doubles"}
     segs = _segments(timeline)
 
     # ---- pass 2: the project's analytics, per slot
@@ -190,15 +212,15 @@ def resolve(jsonl: str, analytics_cfg: dict, video_id: Optional[str] = None,
     for rec in _iter(jsonl):
         ppa.observe(rec)
     recs = [S.validate_player_performance_record(r) for r in ppa.finalize()]
-    order = {PLAYER_KEYS[s]: i for i, s in enumerate(ALL_SLOTS)}
+    order = {keys[s]: i for i, s in enumerate(slots)}
     recs.sort(key=lambda r: order.get(r["identity"].get("player_id"), 99))
     for r in recs:
-        s = SLOT_OF_KEY[r["identity"]["player_id"]]
+        s = slot_of_key[r["identity"]["player_id"]]
         q = quality["slots"][s]
-        r["identity"]["display_label"] = LABELS[s]
+        r["identity"]["display_label"] = labels[s]
         r["identity"]["identity_certainty"] = _certainty(timeline[s], segs[s], cuts, q)
         r["identity"]["doubles_slot"] = {
-            "slot": s, "side": SIDE[s], "track_ids": sorted({g["tid"] for g in segs[s]}),
+            "slot": s, "side": SIDE[s], "mode": mode, "track_ids": sorted({g["tid"] for g in segs[s]}),
             "usual_role": roles["slots"][s]["usual_role"],
             "front_share": roles["slots"][s]["front_share"],
             "back_share": roles["slots"][s]["back_share"],
@@ -221,15 +243,17 @@ def resolve(jsonl: str, analytics_cfg: dict, video_id: Optional[str] = None,
         key=lambda m: (m["track_id"], m["start_frame"]))
     return {
         "schema": SCHEMA,
+        "mode": mode,
+        "expected_players": MODES[mode]["expected"],
         "code_digest": CODE_DIGEST,
         "video_id": video_id,
         "fps": round(float(fps), 4),
         "records": records_key(jsonl),
         "frames": quality["frames"],
         "camera_cuts": cuts,
-        "slots": list(ALL_SLOTS),
-        "labels": LABELS,
-        "player_keys": PLAYER_KEYS,
+        "slots": list(slots),
+        "labels": labels,
+        "player_keys": keys,
         "player_records": recs,
         "segments": segs,
         "track_segments": track_segments,
@@ -255,29 +279,30 @@ def resolve(jsonl: str, analytics_cfg: dict, video_id: Optional[str] = None,
     }
 
 
-def cache_path(session_id: str, out_dir: Optional[str] = None) -> str:
-    return os.path.join(out_dir or OUT_DIR, f"{session_id}.json")
+def cache_path(session_id: str, out_dir: Optional[str] = None, mode: str = "doubles") -> str:
+    name = f"{session_id}.json" if mode == "doubles" else f"{session_id}.{mode}.json"
+    return os.path.join(out_dir or OUT_DIR, name)
 
 
-def load_or_resolve(analysis: dict, analytics_cfg_fn, out_dir: Optional[str] = None
-                    ) -> Dict[str, Any]:
+def load_or_resolve(analysis: dict, analytics_cfg_fn, out_dir: Optional[str] = None,
+                    mode: str = "doubles") -> Dict[str, Any]:
     """The cached document when it was made from these exact frame records by this exact code;
     otherwise resolve and persist. `analytics_cfg_fn()` is only called when resolving."""
     jsonl = analysis.get("jsonl")
     if not jsonl or not os.path.exists(jsonl):
         raise FileNotFoundError(f"frame records not found: {jsonl!r}")
-    p = cache_path(str(analysis.get("session_id") or os.path.basename(jsonl)), out_dir)
+    p = cache_path(str(analysis.get("session_id") or os.path.basename(jsonl)), out_dir, mode)
     key = records_key(jsonl)
     if os.path.exists(p):
         try:
             with open(p, encoding="utf-8") as fh:
                 doc = json.load(fh)
             if doc.get("schema") == SCHEMA and doc.get("records") == key \
-                    and doc.get("code_digest") == CODE_DIGEST:
+                    and doc.get("code_digest") == CODE_DIGEST and doc.get("mode") == mode:
                 return doc
         except (OSError, ValueError):
             pass
-    doc = resolve(jsonl, analytics_cfg_fn())
+    doc = resolve(jsonl, analytics_cfg_fn(), mode=mode)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     # one temp name per process: two dashboards (or a test run) may list the same analysis
     tmp = f"{p}.{os.getpid()}.part"

@@ -33,12 +33,14 @@ if ROOT not in sys.path:
 
 from streamlit_app.services import ai_coach as AC                         # noqa: E402
 from streamlit_app.services import dashboard_state as DSTATE              # noqa: E402
+from streamlit_app.services import doubles_slot_service as DSS            # noqa: E402
 from streamlit_app.services import pipeline_service as PS                 # noqa: E402
 from streamlit_app.services import session_service as SS                  # noqa: E402
 from streamlit_app.dashboard import state as ST                          # noqa: E402
 from streamlit_app.dashboard import styles                                # noqa: E402
 from streamlit_app.dashboard.components import navigation as NAV          # noqa: E402
 from streamlit_app.services import video_eligibility_service as VE          # noqa: E402
+from streamlit_app.services import output_safety as SAFE                # noqa: E402
 from streamlit_app.dashboard.views import ai_coach as V_COACH             # noqa: E402
 from streamlit_app.dashboard.views import analytics as V_ANALYTICS        # noqa: E402
 from streamlit_app.dashboard.views import comparison as V_COMPARE         # noqa: E402
@@ -64,6 +66,7 @@ from streamlit_app.dashboard.views import court_map as V_COURT          # noqa: 
 from streamlit_app.dashboard.views import patterns as V_PATTERNS        # noqa: E402
 from streamlit_app.dashboard.views import film_room as V_FILM           # noqa: E402
 from streamlit_app.dashboard.views import ai_lab as V_LAB               # noqa: E402
+from streamlit_app.dashboard.views import about as V_ABOUT              # noqa: E402
 
 VIEWS = {
     "overview": V_OVERVIEW.render,
@@ -92,6 +95,8 @@ VIEWS = {
     "patterns": V_PATTERNS.render,
     "film": V_FILM.render,
     "lab": V_LAB.render,
+    # About & Legal Information, reached from the footer link on every page.
+    "about": V_ABOUT.render,
 }
 
 st.set_page_config(page_title="Badminton AI Coach", page_icon="🏸", layout="wide",
@@ -100,6 +105,12 @@ styles.inject()
 SS.init(st.session_state)
 
 analysis = st.session_state.get("analysis")
+# The canonical players, whatever put the analysis in the session (a fresh run's result, a
+# load, a session from before the slot view existed): written back, so a page that reads the
+# session directly sees the same four doubles / two singles players as every other page.
+_canonical = DSS.view(analysis)
+if _canonical is not analysis:
+    st.session_state["analysis"] = analysis = _canonical
 
 # Scoping happens before any view runs, so a video change cannot leave a selection from
 # other footage alive on whichever section the reader happens to be on.
@@ -128,8 +139,8 @@ def _sidebar_status() -> str:
         name = ST.short_name(analysis.get("video")) or "Loaded"
         loaded = (f"<div class='bd-pill'>🟢 Analysis ready</div>"
                   f"<div class='bd-dim' style='margin-top:6px' "
-                  f"title='{os.path.basename(str(analysis.get('video') or ''))}'>"
-                  f"{name}</div>")
+                  f"title='{SAFE.attr(os.path.basename(str(analysis.get('video') or '')))}'>"
+                  f"{SAFE.text(name)}</div>")
     else:
         loaded = "<div class='bd-pill mute'>⚪ No analysis loaded</div>"
     return (loaded + f"<div class='bd-pill {'' if ready else 'mute'}' "
@@ -181,6 +192,9 @@ VIEWS[active](_view_context)
 # The hitter and landing panel under the Contact & Stroke page (nothing on the default route).
 if active == "events":
     V_LAYERS.render(_view_context)
+
+# The legal footer link (About & Legal Information) under every page.
+NAV.footer_link(active)
 
 # Rendered on every screen; revealed by the stylesheet below 861px.
 NAV.bottom(active)

@@ -343,28 +343,22 @@ def stroke_event_rows(frames: Sequence[dict],
 
 
 def rally_rows(frames: Sequence[dict]) -> Dict[str, Any]:
-    """Rallies, read from the rally service. Nothing is segmented here."""
-    from streamlit_app.services import rally_service as RLY
-    summary = RLY.summary(list(frames or []))
-    if not summary.get("available"):
-        return {"available": False, "message": summary.get("message"),
-                "rallies": [], "total": summary.get("total") or 0,
-                "service_version": SERVICE_VERSION}
-    rows = []
-    for rally in summary["rallies"]:
-        rows.append({
-            "rally_ref": "R%03d" % int(rally.get("number") or 0),
-            "start_seconds": rally.get("start_seconds"),
-            "end_seconds": rally.get("end_seconds"),
-            "duration_seconds": rally.get("duration_seconds"),
-            "duration_display": rally.get("duration_display"),
-            "event_count": rally.get("contact_count"),
-            "players": rally.get("players"),
-            "event_sequence": rally.get("sequence"),
-            "classification_state": STROKE_CLASSIFICATION_UNAVAILABLE,
-            "status": rally.get("status"),
-        })
-    return {"available": True, "rallies": rows, "total": summary.get("total"),
+    """
+    Rallies, read from the canonical rally set. Nothing is segmented here.
+
+    `total` is None, never 0, when no rally information exists: an unmeasured count and a
+    measured zero must not render alike (defect O18).
+    """
+    from streamlit_app.services import canonical_rally_service as CRS
+    table = CRS.table(list(frames or []))
+    if not table.get("available"):
+        return {"available": False, "message": table.get("message"),
+                "rallies": [], "total": table.get("total"), "status": table.get("status"),
+                "source": table.get("source"), "service_version": SERVICE_VERSION}
+    rows = [{**row, "classification_state": STROKE_CLASSIFICATION_UNAVAILABLE}
+            for row in table["rallies"]]
+    return {"available": True, "rallies": rows, "total": table.get("total"),
+            "status": table.get("status"), "source": table.get("source"),
             "message": None, "service_version": SERVICE_VERSION}
 
 

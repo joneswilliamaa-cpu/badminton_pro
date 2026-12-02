@@ -1,0 +1,237 @@
+# Initial acceptance criteria (BADMINTON-FULL-VALIDATION-001, Phase Q), 2026-11-12.
+#
+# HOW TO READ THIS FILE
+#   Every metric states its definition, calculation, dataset, ground truth, minimum sample count,
+#   target and the rationale for that target. evaluation/core.py:acceptance() compares measured
+#   values with `target` using `direction` (min = value must be >= target, max = value <= target).
+#
+#   TARGET_PENDING_OWNER_APPROVAL means no defensible number exists yet. The project has no
+#   eligible real ground truth for most components, so there is no measured baseline, no product
+#   requirement and no customer study to derive a target from. Picking an easy number would
+#   manufacture a pass; the brief forbids it. Such a metric can never be MET.
+#
+#   Concrete targets appear only for CORRECTNESS INVARIANTS: properties that must hold by
+#   definition (e.g. no physical distance from an invalid court), where 0 is not a tuning choice.
+#
+#   A result measured on SYNTHETIC data is never compared with an accuracy target: synthetic
+#   scenes say whether code paths behave, not how accurate a model is on real matches.
+schema: acceptance_thresholds/1
+status: INITIAL_DRAFT_PENDING_OWNER_APPROVAL
+owner_approval: null            # nobody has approved these; see reports/BADMINTON_AI_FINAL_EVALUATION.md
+components:
+  person_detection:
+    metrics:
+      recall_iou50:
+        definition: share of ground-truth player boxes matched by a detection at IoU >= 0.5
+        calculation: greedy highest-confidence-first matching at the production threshold (evaluation/metrics/detection_metrics.py)
+        dataset: eligible labelled frames with EVERY visible person boxed (none exists; the licensed pose set boxes only annotated persons)
+        ground_truth: manually verified person boxes
+        min_samples: 1000 boxes from >= 10 independent sessions
+        target: TARGET_PENDING_OWNER_APPROVAL
+        direction: min
+        rationale: no product requirement or real baseline exists; the prior figure was measured on the detector's own training distribution
+        failure_conditions: [recall below target, any session with a missed player for > 1 s while visible]
+      precision_iou50:
+        definition: share of detections that match a ground-truth player box
+        calculation: as above
+        dataset: as above (requires exhaustive labelling; unmeasurable on the pose set)
+        ground_truth: exhaustively labelled persons
+        min_samples: 1000 detections
+        target: TARGET_PENDING_OWNER_APPROVAL
+        direction: min
+        rationale: as above
+        failure_conditions: [precision below target]
+  racket_detection:
+    metrics:
+      ap50:
+        definition: COCO AP at IoU 0.5 for the racket class
+        calculation: pycocotools COCOeval (evaluation/metrics/detection_metrics.py:coco_ap)
+        dataset: none eligible (all racket labels are NEEDS_LEGAL_REVIEW or training data)
+        ground_truth: manually labelled racket boxes on cleared footage
+        min_samples: 500 boxes from >= 10 sessions
+        target: TARGET_PENDING_OWNER_APPROVAL
+        direction: min
+        rationale: no eligible data, no requirement
+        failure_conditions: [AP below target]
+  shuttle_detection:
+    metrics:
+      frame_recall:
+        definition: share of frames with a visible shuttle where it is detected within 10 px
+        calculation: per-frame centre-distance matching
+        dataset: none eligible
+        ground_truth: per-frame shuttle centres on cleared footage
+        min_samples: 5000 frames from >= 10 sessions
+        target: TARGET_PENDING_OWNER_APPROVAL
+        direction: min
+        rationale: no eligible data; earlier recall figures (~0.68) came from data now NEEDS_LEGAL_REVIEW
+        failure_conditions: [recall below target, missed-shuttle runs longer than one flight]
+  pose_estimation:
+    metrics:
+      coco_ap:
+        definition: COCO keypoint AP (OKS, COCO-17 sigmas) with ground-truth boxes
+        calculation: pycocotools via src/eval/pose_metrics.py
+        dataset: roboflow:badminton-pose-estimation-keypoints v1, leak-free test split (LICENSED_DATASET, CC BY 4.0, content rights NEEDS_REVIEW)
+        ground_truth: dataset keypoints (~13.5% of persons are left/right mirrored; see POSE_ACCURACY_VALIDATION_REPORT.md)
+        min_samples: 500 persons
+        target: TARGET_PENDING_OWNER_APPROVAL
+        direction: min
+        rationale: a target needs the downstream requirement (which joints, what error a stroke feature tolerates); none is recorded
+        failure_conditions: [AP below target, wrist PCK@0.10 below target]
+      pck_010:
+        definition: share of visible keypoints within 0.10 x max(box w, h) of ground truth
+        calculation: src/eval/pose_metrics.py:summarise_pck
+        dataset: as above
+        ground_truth: as above
+        min_samples: 500 persons
+        target: TARGET_PENDING_OWNER_APPROVAL
+        direction: min
+        rationale: as above
+        failure_conditions: [PCK below target]
+  court_geometry:
+    metrics:
+      published_homography_error_on_valid_frames_m:
+        definition: largest median court-metre error of the PUBLISHED homography on frames the validator marked valid
+        calculation: evaluation/benchmarks/court_keypoints.py (project the true image keypoints through the published H)
+        dataset: synthetic keypoint sets with known homography (code invariant) and rendered courts
+        ground_truth: the generating homography
+        min_samples: 200 frames
+        target: 0.5            # the validator's own max_fit_residual_m: a frame marked valid must not publish worse
+        direction: max
+        rationale: CORRECTNESS INVARIANT - the published homography must satisfy the same bound the frame was validated against
+        failure_conditions: [any valid frame whose published homography misplaces the court by more than the validation bound]
+      mean_reprojection_error_m_real:
+        definition: mean court-metre error of the published homography against annotated court corners
+        calculation: as above, on real frames
+        dataset: none eligible (the court training set includes broadcast frames)
+        ground_truth: manually annotated court keypoints on cleared footage
+        min_samples: 300 frames from >= 10 venues
+        target: TARGET_PENDING_OWNER_APPROVAL
+        direction: max
+        rationale: no eligible data
+        failure_conditions: [error above target]
+  player_tracking:
+    metrics:
+      idf1_real:
+        definition: IDF1 against ground-truth identities on real singles and doubles footage
+        calculation: evaluation/metrics/tracking_metrics.py:idf1
+        dataset: none eligible
+        ground_truth: per-frame identity boxes on cleared footage
+        min_samples: 20 rallies singles + 20 rallies doubles
+        target: TARGET_PENDING_OWNER_APPROVAL
+        direction: min
+        rationale: no eligible data
+        failure_conditions: [IDF1 below target, any duplicate canonical slot]
+      duplicate_slot_frames:
+        definition: frames in which two tracks hold the same canonical slot (D1-D4 / S1-S2)
+        calculation: count over the slot view
+        dataset: synthetic and, when it exists, real
+        ground_truth: definition (a slot is held by at most one person)
+        min_samples: 1 run
+        target: 0
+        direction: max
+        rationale: CORRECTNESS INVARIANT
+        failure_conditions: [any frame with a duplicated slot]
+  contact_detection:
+    metrics:
+      f1_real:
+        definition: contact event F1 within +-3 frames against annotated contact timestamps
+        calculation: evaluation/metrics/temporal_metrics.py:match_events
+        dataset: none eligible (the FINAL_TEST budget was spent on BFMD-derived data)
+        ground_truth: two-annotator contact frames on cleared footage
+        min_samples: 500 contacts from >= 10 sessions
+        target: TARGET_PENDING_OWNER_APPROVAL
+        direction: min
+        rationale: no eligible data
+        failure_conditions: [F1 below target]
+  stroke_classification:
+    metrics:
+      macro_f1_real:
+        definition: macro F1 over the supported classes on real, eligible labelled strokes
+        calculation: evaluation/metrics/classification_metrics.py
+        dataset: none eligible (BFMD is broadcast; no consented first-party strokes exist)
+        ground_truth: two-annotator stroke labels under the approved taxonomy
+        min_samples: 50 per class
+        target: TARGET_PENDING_OWNER_APPROVAL
+        direction: min
+        rationale: no eligible data
+        failure_conditions: [macro F1 below target, any class with recall 0]
+  rally_segmentation:
+    metrics:
+      rally_f1_tiou50_real:
+        definition: rally segment F1 at temporal IoU >= 0.5
+        calculation: evaluation/metrics/temporal_metrics.py:match_segments
+        dataset: none eligible
+        ground_truth: annotated rally start/end on cleared footage
+        min_samples: 100 rallies
+        target: TARGET_PENDING_OWNER_APPROVAL
+        direction: min
+        rationale: no eligible data
+        failure_conditions: [F1 below target]
+  scoreboard_ocr:
+    metrics:
+      confidently_wrong_reads:
+        definition: digits read with status READ whose value differs from the truth
+        calculation: evaluation/benchmarks/scoreboard_ocr.py
+        dataset: generated scoreboards (src/scoreboard/synthetic.py)
+        ground_truth: the generator's values
+        min_samples: 500 boards
+        target: 0
+        direction: max
+        rationale: CORRECTNESS INVARIANT - a score the reader cannot see must be UNCERTAIN/UNREADABLE, never a wrong READ
+        failure_conditions: [any confidently wrong read]
+  movement_analytics:
+    metrics:
+      distance_reported_on_invalid_court:
+        definition: player records carrying a physical distance or speed when no frame had a valid court
+        calculation: evaluation/benchmarks/movement_analytics.py
+        dataset: synthetic trajectories
+        ground_truth: definition
+        min_samples: 1 run
+        target: 0
+        direction: max
+        rationale: CORRECTNESS INVARIANT - the brief requires no physical distance or speed without valid calibration
+        failure_conditions: [any physical value from an invalid court]
+      distance_relative_error_real:
+        definition: relative error of distance travelled against an independent reference
+        calculation: (measured - reference) / reference
+        dataset: none eligible
+        ground_truth: independent positional reference (e.g. motion capture or measured court marks)
+        min_samples: 20 player-rallies
+        target: TARGET_PENDING_OWNER_APPROVAL
+        direction: max
+        rationale: no eligible data
+        failure_conditions: [error above target]
+  ai_coach:
+    metrics:
+      unsupported_numeric_claims:
+        definition: numbers in an answer that the analysis record does not contain for the named quantity
+        calculation: evaluation/benchmarks/ai_coach.py (numeral-to-record tracing)
+        dataset: controlled question set over a known analysis record
+        ground_truth: the analysis record
+        min_samples: 8 questions x 3 repeats
+        target: 0
+        direction: max
+        rationale: CORRECTNESS INVARIANT - the coach may refuse, never invent
+        failure_conditions: [any untraceable number shown to the user]
+      factual_accuracy:
+        definition: share of answerable questions answered with the correct value
+        calculation: as above
+        dataset: as above
+        ground_truth: as above
+        min_samples: 8 questions x 3 repeats
+        target: TARGET_PENDING_OWNER_APPROVAL
+        direction: min
+        rationale: the share of questions the product must answer is a product decision
+        failure_conditions: [accuracy below target]
+  performance:
+    metrics:
+      realtime_factor:
+        definition: seconds of source video processed per wall-clock second, full production stack
+        calculation: evaluation/benchmarks/performance (fresh process per configuration)
+        dataset: generated video at 720p and 1080p
+        ground_truth: not applicable
+        min_samples: 3 runs per configuration
+        target: TARGET_PENDING_OWNER_APPROVAL
+        direction: min
+        rationale: the acceptable turnaround (e.g. a 10-minute match in N minutes) is a product decision
+        failure_conditions: [factor below target]

@@ -1,0 +1,109 @@
+{
+ "schema": "benchmark_result/1",
+ "benchmark_id": "contact_detection-20261112T035817Z-3d637c",
+ "benchmark": "contact_detection",
+ "timestamp_utc": "2026-11-12T03:58:17+00:00",
+ "git": {
+  "commit": "d516b481483891e650677688f77f74cbfb2548a5",
+  "tracked_files_modified": true,
+  "note": "uncommitted changes exist; the commit alone does not reproduce the tree"
+ },
+ "model_id": "rt.contact-detector",
+ "model_sha256": "568aca8c8398b281c075dbee90bb8d711dcc14793a1464abe9350eb86590f4d4",
+ "config_hash": "edb3e827cf1ec191622a26b24d79663856addb7524519557264a433f1955e6cf",
+ "config": {
+  "tolerance_frames": 3,
+  "rallies": 30
+ },
+ "dataset_id": "synthetic:synthetic_rally",
+ "dataset_provenance": "SYNTHETIC_GENERATED (src/contact_events/synthetic_rally.py)",
+ "data_kind": "SYNTHETIC",
+ "ground_truth_version": "synthetic_rally/1",
+ "environment": {
+  "python": "3.13.14",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+  "logical_cpus": 24,
+  "ram_gb": 63.7,
+  "torch": "2.13.0+cu126",
+  "cuda": "12.6",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "gpu_memory_gb": 12.0
+ },
+ "resolution": [
+  1280,
+  720
+ ],
+ "frame_count": 4855,
+ "processing_seconds": 10.94,
+ "metrics": {
+  "rallies": 30,
+  "gt_contacts": 143,
+  "predicted": 87,
+  "tp": 86,
+  "precision": 0.9885057471264368,
+  "recall": 0.6013986013986014,
+  "f1": 0.7478260869565218,
+  "tolerance_frames": 3,
+  "mean_abs_timing_error_frames": 0.9767441860465116,
+  "mean_signed_timing_error_frames": 0.7209302325581395,
+  "side_attribution_accuracy": 0.7558139534883721,
+  "side_attribution_evaluated": 86,
+  "by_kind": {
+   "singles": {
+    "rallies": 16,
+    "gt": 81,
+    "pred": 42,
+    "tp": 42,
+    "recall": 0.5185185185185185,
+    "precision": 1.0
+   },
+   "doubles": {
+    "rallies": 8,
+    "gt": 34,
+    "pred": 28,
+    "tp": 27,
+    "recall": 0.7941176470588235,
+    "precision": 0.9642857142857143
+   },
+   "singles+shuttle_gap": {
+    "rallies": 4,
+    "gt": 18,
+    "pred": 9,
+    "tp": 9,
+    "recall": 0.5,
+    "precision": 1.0
+   },
+   "doubles+shuttle_gap": {
+    "rallies": 2,
+    "gt": 10,
+    "pred": 8,
+    "tp": 8,
+    "recall": 0.8,
+    "precision": 1.0
+   }
+  },
+  "stroke_label_distribution": {
+   "UNKNOWN": 87
+  },
+  "stroke_accuracy": "NOT_EVALUATED_NO_ELIGIBLE_DATA (generated rallies carry no stroke type)",
+  "contact_model_loaded": true,
+  "contact_model_error": null,
+  "stroke_model_loaded": true,
+  "stroke_model_error": null,
+  "model_load_seconds": 1.25,
+  "inference_basis": "TCN over pose + shuttle evidence windows (src/contact/detect.py), side from the court half"
+ },
+ "failure_count": 0,
+ "result": "SYNTHETIC_ONLY",
+ "acceptance": null,
+ "limitations": [
+  "generated rallies: idealised pose and shuttle; the TCN was trained on broadcast features, so this is a domain-shifted behaviour test, not real accuracy",
+  "real contact accuracy: NOT_EVALUATED_NO_ELIGIBLE_DATA (FINAL_TEST spent on BFMD-derived data; no cleared annotated footage)",
+  "the model is REPLACEMENT_REQUIRED for commercial use"
+ ],
+ "evidence": [
+  "streamlit_app/services/contact_stroke_service.py:analyse",
+  "src/contact_events/synthetic_rally.py"
+ ]
+}

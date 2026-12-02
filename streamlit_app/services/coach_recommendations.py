@@ -271,7 +271,9 @@ def available_evidence(bundle: Optional[Dict[str, Any]] = None,
     Read from the services that own each one — the report formatter for metrics, the
     rally and contact services for events — so this never decides what "available" means.
     """
-    from streamlit_app.services import rally_service as RLY
+    # The rally OWNER is the canonical rally service (one record set for every page and
+    # every coach service). It returns the shape the pipeline-layer reader returned.
+    from streamlit_app.services import canonical_rally_service as RLY
     from streamlit_app.services import stroke_service as STK
     from streamlit_app.services.report_service import formatters as F
 

@@ -24,6 +24,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from streamlit_app.services import comparability as CP                    # noqa: E402
+from streamlit_app.services import output_safety as SAFE                # noqa: E402
 from streamlit_app.services import display_service as DS                  # noqa: E402
 from streamlit_app.services import measurement_quality as MQ              # noqa: E402
 from streamlit_app.services import player_reference_resolver as PRR       # noqa: E402
@@ -40,8 +41,8 @@ SPLIT = (7, 5)
 def header(title: str, subtitle: str, icon: str = "") -> None:
     st.markdown(
         f"<div class='bd-pillar-head'>"
-        f"<h2 class='bd-pillar-title'>{icon} {title}</h2>"
-        f"<p class='bd-pillar-sub'>{subtitle}</p></div>",
+        f"<h2 class='bd-pillar-title'>{SAFE.text(icon)} {SAFE.text(title)}</h2>"
+        f"<p class='bd-pillar-sub'>{SAFE.text(subtitle)}</p></div>",
         unsafe_allow_html=True)
 
 
@@ -54,15 +55,15 @@ def columns():
 
 
 def visual_heading(text: str) -> None:
-    st.markdown(f"<div class='bd-section'>{text}</div>", unsafe_allow_html=True)
+    st.markdown(f"<div class='bd-section'>{SAFE.text(text)}</div>", unsafe_allow_html=True)
 
 
 def insight_heading(text: str = "What the AI Coach Observed") -> None:
-    st.markdown(f"<div class='bd-insight-head'>🤖 {text}</div>", unsafe_allow_html=True)
+    st.markdown(f"<div class='bd-insight-head'>🤖 {SAFE.text(text)}</div>", unsafe_allow_html=True)
 
 
 def note(text: str) -> None:
-    st.markdown(f"<span class='bd-note'>{text}</span>", unsafe_allow_html=True)
+    st.markdown(f"<span class='bd-note'>{SAFE.text(text)}</span>", unsafe_allow_html=True)
 
 
 def court_names(ctx, bundles) -> dict:

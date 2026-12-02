@@ -1,0 +1,284 @@
+{
+ "schema": "benchmark_result/1",
+ "benchmark_id": "pose_estimation-20261112T052652Z-17253e",
+ "benchmark": "pose_estimation",
+ "timestamp_utc": "2026-11-12T05:26:52+00:00",
+ "git": {
+  "commit": "d516b481483891e650677688f77f74cbfb2548a5",
+  "tracked_files_modified": true,
+  "note": "uncommitted changes exist; the commit alone does not reproduce the tree"
+ },
+ "model_id": "rt.pose-vitpose-b",
+ "model_sha256": "85375373893ddd3641f3912821073e53f5435f9e966e1dca59d004454bfe4fdf",
+ "config_hash": "24902145408da61f3c5ab2cfaf67ab445f9a6e40b7470381539926c2816825fd",
+ "config": {
+  "dataset_id": "roboflow:badminton-pose-estimation-keypoints",
+  "split": "test",
+  "leak_policy": "exclude cross-split pixel duplicates (outputs/pose_accuracy/leaked_eval_images.json)",
+  "end_to_end": true,
+  "tag": "fullval_20261112"
+ },
+ "dataset_id": "roboflow:badminton-pose-estimation-keypoints/v1",
+ "dataset_provenance": "LICENSED_DATASET: CC BY 4.0 (licence VERIFIED 2026-11-10); frame content rights NEEDS_REVIEW; evaluation-only use",
+ "data_kind": "REAL_ELIGIBLE",
+ "ground_truth_version": "pose-keypoints-v1 test split, leak-free (outputs/pose_accuracy/leaked_eval_images.json)",
+ "environment": {
+  "python": "3.13.14",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+  "logical_cpus": 24,
+  "ram_gb": 63.7,
+  "torch": "2.13.0+cu126",
+  "cuda": "12.6",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "gpu_memory_gb": 12.0
+ },
+ "resolution": "mixed (dataset images)",
+ "frame_count": 577,
+ "processing_seconds": 9.45,
+ "metrics": {
+  "persons": 706,
+  "poses": 705,
+  "coco_ap": 0.6446,
+  "coco_ap50": 0.7786,
+  "coco_ap75": 0.6823,
+  "pck_005": 0.7174,
+  "pck_010": 0.8547,
+  "pck_020": 0.9272,
+  "median_pixel_error": 5.9831,
+  "median_normalised_error": 0.0269,
+  "pose_missing_rate": 0.0014,
+  "left_right_swap_rate": 0.1451,
+  "side_agnostic_pck_010": {
+   "definition": "per PERSON, the better of {ground truth as given, ground truth with left/right exchanged}",
+   "not_a_headline_metric": true,
+   "persons": 705,
+   "persons_scored_against_the_mirrored_labels": 95,
+   "share_mirrored": 0.1348,
+   "median_pixel_error": 5.4348,
+   "PCK@0.05": 0.7789,
+   "PCK@0.10": 0.9208,
+   "PCK@0.20": 0.9636
+  },
+  "per_keypoint": {
+   "nose": {
+    "PCK@0.10": 0.9518,
+    "median_px": 3.5652,
+    "p90_px": 14.5642
+   },
+   "left-eye": {
+    "PCK@0.10": 0.9433,
+    "median_px": 3.2705,
+    "p90_px": 15.0693
+   },
+   "right-eye": {
+    "PCK@0.10": 0.9546,
+    "median_px": 2.8625,
+    "p90_px": 13.0947
+   },
+   "left-ear": {
+    "PCK@0.10": 0.9418,
+    "median_px": 4.073,
+    "p90_px": 19.5134
+   },
+   "right-ear": {
+    "PCK@0.10": 0.9418,
+    "median_px": 3.461,
+    "p90_px": 17.6918
+   },
+   "left-shoulder": {
+    "PCK@0.10": 0.8525,
+    "median_px": 6.4196,
+    "p90_px": 27.7493
+   },
+   "right-shoulder": {
+    "PCK@0.10": 0.861,
+    "median_px": 6.2676,
+    "p90_px": 28.2741
+   },
+   "left-elbow": {
+    "PCK@0.10": 0.7844,
+    "median_px": 5.3292,
+    "p90_px": 50.381
+   },
+   "right-elbow": {
+    "PCK@0.10": 0.8043,
+    "median_px": 5.3781,
+    "p90_px": 46.5073
+   },
+   "left-wrist": {
+    "PCK@0.10": 0.7362,
+    "median_px": 8.9924,
+    "p90_px": 71.2191
+   },
+   "right-wrist": {
+    "PCK@0.10": 0.783,
+    "median_px": 8.251,
+    "p90_px": 64.0578
+   },
+   "left-hip": {
+    "PCK@0.10": 0.8355,
+    "median_px": 10.4119,
+    "p90_px": 29.373
+   },
+   "right-hip": {
+    "PCK@0.10": 0.8326,
+    "median_px": 10.4766,
+    "p90_px": 28.6317
+   },
+   "left-knee": {
+    "PCK@0.10": 0.8383,
+    "median_px": 5.0329,
+    "p90_px": 42.5858
+   },
+   "right-knee": {
+    "PCK@0.10": 0.8397,
+    "median_px": 4.9776,
+    "p90_px": 43.4371
+   },
+   "left-ankle": {
+    "PCK@0.10": 0.817,
+    "median_px": 6.3834,
+    "p90_px": 53.0066
+   },
+   "right-ankle": {
+    "PCK@0.10": 0.8128,
+    "median_px": 6.264,
+    "p90_px": 57.372
+   }
+  },
+  "by_posture": {
+   "BackHand": {
+    "brief_action": "backhand (not in the brief's list)",
+    "persons": 57,
+    "low_support": false,
+    "AP": 0.6596,
+    "AP50": 0.7614,
+    "PCK@0.05": 0.7967,
+    "PCK@0.10": 0.8813,
+    "median_pixel_error": 4.6686,
+    "left_right_swap_rate": 0.0906,
+    "wrist_PCK@0.10": 0.8508
+   },
+   "ForeHand": {
+    "brief_action": "forehand (not in the brief's list)",
+    "persons": 40,
+    "low_support": true,
+    "AP": 0.3021,
+    "AP50": 0.3404,
+    "PCK@0.05": 0.4529,
+    "PCK@0.10": 0.5632,
+    "median_pixel_error": 13.3803,
+    "left_right_swap_rate": 0.0701,
+    "wrist_PCK@0.10": 0.55
+   },
+   "Lift": {
+    "brief_action": "lift (not in the brief's list)",
+    "persons": 135,
+    "low_support": false,
+    "AP": 0.7366,
+    "AP50": 0.9051,
+    "PCK@0.05": 0.7107,
+    "PCK@0.10": 0.8658,
+    "median_pixel_error": 5.5218,
+    "left_right_swap_rate": 0.1562,
+    "wrist_PCK@0.10": 0.7111
+   },
+   "NetShot": {
+    "brief_action": "net shot",
+    "persons": 145,
+    "low_support": false,
+    "AP": 0.5743,
+    "AP50": 0.796,
+    "PCK@0.05": 0.665,
+    "PCK@0.10": 0.8276,
+    "median_pixel_error": 6.6253,
+    "left_right_swap_rate": 0.1949,
+    "wrist_PCK@0.10": 0.6598
+   },
+   "ReadyPosition": {
+    "brief_action": "defensive/ready stance",
+    "persons": 260,
+    "low_support": false,
+    "AP": 0.6895,
+    "AP50": 0.8035,
+    "PCK@0.05": 0.7355,
+    "PCK@0.10": 0.8738,
+    "median_pixel_error": 5.4805,
+    "left_right_swap_rate": 0.166,
+    "wrist_PCK@0.10": 0.7943
+   },
+   "Service": {
+    "brief_action": "serve",
+    "persons": 48,
+    "low_support": true,
+    "AP": 0.9273,
+    "AP50": 1.0,
+    "PCK@0.05": 0.8566,
+    "PCK@0.10": 0.9755,
+    "median_pixel_error": 6.9366,
+    "left_right_swap_rate": 0.0226,
+    "wrist_PCK@0.10": 0.9896
+   },
+   "Smash": {
+    "brief_action": "smash",
+    "persons": 21,
+    "low_support": true,
+    "AP": 0.8395,
+    "AP50": 1.0,
+    "PCK@0.05": 0.8655,
+    "PCK@0.10": 0.9412,
+    "median_pixel_error": 6.5147,
+    "left_right_swap_rate": 0.0342,
+    "wrist_PCK@0.10": 0.9524
+   }
+  },
+  "actions_not_labelled_in_dataset": [
+   "clear",
+   "drop",
+   "lunging",
+   "jumping",
+   "recovery movement"
+  ],
+  "temporal_jitter": "NOT_EVALUATED_NO_ELIGIBLE_DATA (still images, no sequences)",
+  "pose_seconds": 9.45,
+  "model_load_seconds": 7.06,
+  "ms_per_person": 13.41,
+  "status_counts": {
+   "ok": 705,
+   "skipped_degenerate_box": 1
+  }
+ },
+ "failure_count": 1,
+ "result": "PARTIAL",
+ "acceptance": {
+  "component": "pose_estimation",
+  "verdict": "TARGET_PENDING_OWNER_APPROVAL",
+  "rows": [
+   {
+    "metric": "coco_ap",
+    "value": 0.6446,
+    "target": "TARGET_PENDING_OWNER_APPROVAL",
+    "status": "TARGET_PENDING_OWNER_APPROVAL"
+   },
+   {
+    "metric": "pck_010",
+    "value": 0.8547,
+    "target": "TARGET_PENDING_OWNER_APPROVAL",
+    "status": "TARGET_PENDING_OWNER_APPROVAL"
+   }
+  ]
+ },
+ "limitations": [
+  "ground-truth boxes (controlled arm): pose accuracy only; detection is reported separately",
+  "about 13.5% of persons are whole-body left/right mirrored relative to the model; attribution of that mirroring is unresolved (POSE_ACCURACY_VALIDATION_REPORT.md)",
+  "still images: temporal jitter and stability during fast movement cannot be measured",
+  "clear, drop, lunge, jump and recovery are not labelled in this dataset",
+  "frame content rights NEEDS_REVIEW; technical evaluation only, no commercial evidence",
+  "checkpoint unchanged during the run: True"
+ ],
+ "evidence": [
+  "outputs/pose_accuracy/eval_fullval_20261112.json",
+  "evaluation/results/logs/pose_eval_fullval_20261112.log"
+ ]
+}

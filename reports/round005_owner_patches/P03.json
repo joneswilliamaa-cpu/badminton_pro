@@ -1,0 +1,40 @@
+{
+ "id": "P03",
+ "decision_id": "2",
+ "title": "Blank the legacy player_id for UNCERTAIN and HITTER_UNKNOWN contacts",
+ "files": [
+  {
+   "path": "streamlit_app/services/hitter_evidence_service.py",
+   "sha256_before": "3ff13ae05d95ff8ac772bb11ff28675cdd41c48da2cdd3413470ef4534a0b493",
+   "sha256_after": "aa7cf00f0026c554e6054639895533a4fa616ed9678f5173b872acbc5975c8f5",
+   "line_endings": "LF",
+   "replacements": [
+    {
+     "old": "    counts = outcome[\"counts\"]\n    total = sum(counts.values())\n",
+     "new": "    # owner decision 2 (round 005 patch P03): where no hitter is committed the legacy\n    # player_id is blanked; the decoder's answer stays in decoder_player_id for audit\n    for rows in ((out.get(\"contact\") or {}).get(\"events\") or [],\n                 (out.get(\"stroke\") or {}).get(\"events\") or [], out.get(\"events\") or []):\n        for row in rows:\n            if row.get(\"hitter_state\") in (UNCERTAIN, HITTER_UNKNOWN):\n                row[\"player_id\"] = None\n    for rally in (out.get(\"rally\") or {}).get(\"rallies\") or []:\n        for step in rally.get(\"sequence\") or []:\n            if step.get(\"hitter_state\") in (UNCERTAIN, HITTER_UNKNOWN):\n                step[\"player_id\"] = None\n    counts = outcome[\"counts\"]\n    total = sum(counts.values())\n"
+    },
+    {
+     "old": "        \"player_id_field\": \"unchanged: the decoder's answer. Read hitter_player_id for the \"\n                           \"hitter this layer commits to.\",\n",
+     "new": "        \"player_id_field\": \"blank where no hitter is committed (owner decision 2); the \"\n                           \"decoder's answer is in decoder_player_id.\",\n"
+    }
+   ]
+  }
+ ],
+ "expected_behaviour": "After the hitter layer runs, a contact, stroke, event or rally step whose hitter is UNCERTAIN or HITTER_UNKNOWN has player_id None. Older surfaces that read player_id (match report, CSV, per-side tables built from result_for) then show 'Unattributed' instead of the decoder's guess. decoder_player_id keeps the guess for audit. The pinned contact service and its own per-side table are not touched.",
+ "tests": [
+  "tests/test_contact_attribution.py",
+  "tests/test_hitter_pipeline_integration.py",
+  "tests/test_canonical_rally_contract.py",
+  "tests/test_dashboard_flagged_integration.py"
+ ],
+ "owner_files": [],
+ "refreeze_required": false,
+ "reversible": true,
+ "risk_if_accepted": "per-side contact totals on older surfaces fall (uncertain contacts move to 'Unattributed'); tests that assert the legacy value need review",
+ "risk_if_rejected_or_delayed": "older surfaces keep showing the decoder's guess for uncertain contacts",
+ "notes": "",
+ "schema": "owner_patch/1",
+ "status": "PREPARED_NOT_APPLIED",
+ "apply": "python -X utf8 scripts/owner_patch.py check reports/round005_owner_patches/P03.json, then apply ... --confirm --decision-ref REF",
+ "rollback": "python -X utf8 scripts/owner_patch.py revert reports/round005_owner_patches/P03.json --confirm"
+}

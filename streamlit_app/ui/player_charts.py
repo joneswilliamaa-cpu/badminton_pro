@@ -26,6 +26,7 @@ if ROOT not in sys.path:
 from streamlit_app.services import evidence_service as EV                 # noqa: E402
 from streamlit_app.ui import status_badges as SB                          # noqa: E402
 from streamlit_app.ui import tables as TB                                 # noqa: E402
+from streamlit_app.services import output_safety as SAFE                # noqa: E402
 
 MEASURED_COLOUR = EV.STATUS_VOCABULARY["MEASURED"][1]
 
@@ -41,7 +42,7 @@ def _px():
 def bar(series: Dict[str, Any], height: int = 280) -> None:
     """One comparison bar chart, drawn only from MEASURED points."""
     if not series.get("renderable"):
-        st.markdown(f"**{series.get('title')}** {SB.badge('DATA_UNAVAILABLE')}",
+        st.markdown(f"**{SAFE.text(SAFE.md(series.get('title')))}** {SB.badge('DATA_UNAVAILABLE')}",
                     unsafe_allow_html=True)
         st.caption("No player has a MEASURED value for this metric, so there is nothing "
                    "to plot. Plotting zeros would draw bars that read as measurements.")

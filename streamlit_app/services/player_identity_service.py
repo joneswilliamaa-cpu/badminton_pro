@@ -24,9 +24,9 @@ from typing import Any, Dict, List, Optional, Sequence
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ANALYSIS_DIR = os.path.join(ROOT, "outputs", "analysis")
-# P<n>: a persistent player of the identity layer. D<n>: a doubles player slot
+# P<n>: a persistent player of the identity layer. D<n> / S<n>: a doubles / singles player slot
 # (doubles_slot_service) - a different numbering on purpose, so the two are never confused.
-_PLAYER_KEY = re.compile(r"P\d+|D\d+")
+_PLAYER_KEY = re.compile(r"P\d+|D\d+|S\d+")
 
 _CACHE: Dict[str, Any] = {}
 

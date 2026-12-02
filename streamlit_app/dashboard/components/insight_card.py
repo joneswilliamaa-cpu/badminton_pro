@@ -25,6 +25,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from streamlit_app.services import ai_coach as AC                         # noqa: E402
+from streamlit_app.services import output_safety as SAFE                # noqa: E402
 from streamlit_app.services import report_service as RS                   # noqa: E402
 
 # Strings that describe the machinery rather than the match. None of them may appear in
@@ -36,13 +37,13 @@ NEVER_SHOWN = ("UNSUPPORTED_CLAIM", "UNGROUNDED_NUMERIC_CLAIM", "UNCITED_CLAIM",
 
 def card(title: str, kicker: str, sentences: Sequence[str],
          footnote: str = "", icon: str = "🤖") -> str:
-    body = "".join(f"<p>{s}</p>" for s in sentences if s)
+    body = "".join(f"<p>{SAFE.text(s)}</p>" for s in sentences if s)
     return (
         "<div class='bd-insight'>"
-        f"<div class='hdr'>{icon} {title}</div>"
-        f"<div class='kicker'>{kicker}</div>"
+        f"<div class='hdr'>{SAFE.text(icon)} {SAFE.text(title)}</div>"
+        f"<div class='kicker'>{SAFE.text(kicker)}</div>"
         f"{body}"
-        + (f"<div class='src'>{footnote}</div>" if footnote else "")
+        + (f"<div class='src'>{SAFE.text(footnote)}</div>" if footnote else "")
         + "</div>")
 
 
@@ -95,7 +96,10 @@ def limitations(lines: Sequence[str], heading: str = "Data limitations") -> None
 
 
 def standard_limitations() -> Sequence[str]:
-    return (AC.NOT_VALIDATED, AC.NOT_ZERO, AC.NOT_ABILITY)
+    # distance and speed are experimental (movement_reliability): stated first, because they
+    # are the numbers the coach quotes most
+    from streamlit_app.services import movement_reliability as MR
+    return (MR.LIMITATION, AC.NOT_VALIDATED, AC.NOT_ZERO, AC.NOT_ABILITY)
 
 
 def metrics_used(response: Dict[str, Any]) -> None:

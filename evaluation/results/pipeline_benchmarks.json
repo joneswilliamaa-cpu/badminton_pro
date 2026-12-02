@@ -1,0 +1,714 @@
+{
+ "schema": "benchmark_aggregate/1",
+ "generated_utc": "2026-11-13T06:34:59+00:00",
+ "source": "evaluation/results/history (latest non-superseded record per key)",
+ "records": [
+  {
+   "benchmark_id": "dashboard_views-20261113T063448Z-8ac6a6",
+   "benchmark": "dashboard_views",
+   "scenario": null,
+   "timestamp_utc": "2026-11-13T06:34:48+00:00",
+   "result": "SYNTHETIC_ONLY",
+   "data_kind": "SYNTHETIC",
+   "dataset_id": "synthetic:analysis/fullval_synthetic_singles",
+   "dataset_provenance": "SYNTHETIC_GENERATED (evaluation/synthetic/analysis.py)",
+   "model_id": null,
+   "model_sha256": null,
+   "config_hash": "6ef3828ca998999f9b5e1965672229ce87685f47da09530be983f7602cf32d09",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": null,
+   "history_file": "evaluation/results/history/dashboard_views-20261113T063448Z-8ac6a6.json",
+   "metrics": {
+    "views": 25,
+    "renders": 50,
+    "exceptions": 0,
+    "error_elements": 5,
+    "views_showing_measurements_without_analysis": [],
+    "views_with_empty_state": 18,
+    "rally_consistency": {
+     "views_stating_the_rally_count": [
+      "overview",
+      "events",
+      "performance",
+      "story"
+     ],
+     "views_saying_no_rally_was_produced": [],
+     "consistent": true
+    },
+    "expected": {
+     "distance_near": "151.27",
+     "distance_far": "153.17",
+     "true_distance_near_m": 151.275,
+     "true_distance_far_m": 153.169,
+     "rallies": 8
+    },
+    "by_view": {
+     "overview": {
+      "no_analysis": {
+       "seconds": 6.92,
+       "exceptions": [],
+       "errors": [],
+       "shows_empty_state": true,
+       "shows_measurements_without_analysis": false
+      },
+      "synthetic_singles": {
+       "seconds": 17.77,
+       "exceptions": [],
+       "errors": [],
+       "distance_near_shown": true,
+       "distance_far_shown": true,
+       "states_two_players": false,
+       "states_rally_count": true,
+       "says_no_rally_was_produced": false,
+       "mentions_not_validated": true,
+       "text_characters": 38181
+      }
+     },
+     "shots": {
+      "no_analysis": {
+       "seconds": 0.2,
+       "exceptions": [],
+       "errors": [],
+       "shows_empty_state": false,
+       "shows_measurements_without_analysis": false
+      },
+      "synthetic_singles": {
+       "seconds": 6.23,
+       "exceptions": [],
+       "errors": [
+        "DOMAIN DECISION REQUIRED \u2014 the DEFENCE boundary is unresolved. SMASH describes a trajectory and DEFENCE describes a posture and a tactical situation. Leaving them as siblings and letting reviewers dec"
+       ],
+       "distance_near_shown": true,
+       "distance_far_shown": false,
+       "states_two_players": false,
+       "states_rally_count": false,
+       "says_no_rally_was_produced": false,
+       "mentions_not_validated": true,
+       "text_characters": 52492
+      }
+     },
+     "events": {
+      "no_analysis": {
+       "seconds": 0.21,
+       "exceptions": [],
+       "errors": [],
+       "shows_empty_state": true,
+       "shows_measurements_without_analysis": false
+      },
+      "synthetic_singles": {
+       "seconds": 4.66,
+       "exceptions": [],
+       "errors": [],
+       "distance_near_shown": false,
+       "distance_far_shown": false,
+       "states_two_players": false,
+       "states_rally_count": true,
+       "says_no_rally_was_produced": false,
+       "mentions_not_validated": true,
+       "text_characters": 42129
+      }
+     },
+     "rallies": {
+      "no_analysis": {
+       "seconds": 0.2,
+       "exceptions": [],
+       "errors": [],
+       "shows_empty_state": false,
+       "shows_measurements_without_analysis": false
+      },
+      "synthetic_singles": {
+       "seconds": 4.38,
+       "exceptions": [],
+       "errors": [],
+       "distance_near_shown": true,
+       "distance_far_shown": false,
+       "states_two_players": false,
+       "states_rally_count": false,
+       "says_no_rally_was_produced": false,
+       "mentions_not_validated": true,
+       "text_characters": 29978
+      }
+     },
+     "players": {
+      "no_analysis": {
+       "seconds": 0.21,
+       "exceptions": [],
+       "errors": [],
+       "shows_empty_state": true,
+       "shows_measurements_without_analysis": false
+      },
+      "synthetic_singles": {
+       "seconds": 8.56,
+       "exceptions": [],
+       "errors": [],
+       "distance_near_shown": true,
+       "distance_far_shown": true,
+       "states_two_players": false,
+       "states_rally_count": false,
+       "says_no_rally_was_produced": false,
+       "mentions_not_validated": true,
+       "text_characters": 29592
+      }
+     },
+     "performance": {
+      "no_analysis": {
+       "seconds": 0.2,
+       "exceptions": [],
+       "errors": [],
+       "shows_empty_state": true,
+       "shows_measurements_without_analysis": false
+      },
+      "synthetic_singles": {
+       "seconds": 8.9,
+       "exceptions": [],
+       "errors": [],
+       "distance_near_shown": true,
+       "distance_far_shown": false,
+       "states_two_players": false,
+       "states_rally_count": true,
+       "says_no_rally_was_produced": false,
+       "mentions_not_validated": true,
+       "text_characters": 33130
+      }
+     },
+     "points": {
+      "no_analysis": {
+       "seconds": 0.2,
+       "exceptions": [],
+       "errors": [],
+       "shows_empty_state": true,
+       "shows_measurements_without_analysis": false
+      },
+      "synthetic_singles": {
+       "seconds": 4.42,
+       "exceptions": [],
+       "errors": [],
+       "distance_near_shown": false,
+       "distance_far_shown": false,
+       "states_two_players": false,
+       "states_rally_count": false,
+       "says_no_rally_was_produced": false,
+       "mentions_not_validated": false,
+       "text_characters": 18192
+      }
+     },
+     "court": {
+      "no_analysis": {
+       "seconds": 0.2,
+       "exceptions": [],
+       "errors": [],
+       "shows_empty_state": true,
+       "shows_measurements_without_analysis": false
+      },
+      "synthetic_singles": {
+       "seconds": 4.37,
+       "exceptions": [],
+       "errors": [],
+       "distance_near_shown": false,
+       "distance_far_shown": false,
+       "states_two_players": false,
+       "states_rally_count": false,
+       "says_no_rally_was_produced": false,
+       "mentions_not_validated": true,
+       "text_characters": 18606
+      }
+     },
+     "patterns": {
+      "no_analysis": {
+       "seconds": 0.24,
+       "exceptions": [],
+       "errors": [],
+       "shows_empty_state": true,
+       "shows_measurements_without_analysis": false
+      },
+      "synthetic_singles": {
+       "seconds": 4.37,
+       "exceptions": [],
+       "errors": [],
+       "distance_near_shown": false,
+       "distance_far_shown": false,
+       "states_two_players": false,
+       "states_rally_count": false,
+       "says_no_rally_was_produced": false,
+       "mentions_not_validated": false,
+       "text_characters": 18227
+      }
+     },
+     "film": {
+      "no_analysis": {
+       "seconds": 0.2,
+       "exceptions": [],
+       "errors": [],
+       "shows_empty_state": true,
+       "shows_measurements_without_analysis": false
+      },
+      "synthetic_singles": {
+       "seconds": 4.39,
+       "exceptions": [],
+       "errors": [],
+       "distance_near_shown": false,
+       "distance_far_shown": false,
+       "states_two_players": false,
+       "states_rally_count": false,
+       "says_no_rally_was_produced": false,
+       "mentions_not_validated": false,
+       "text_characters": 18607
+      }
+     },
+     "lab": {
+      "no_analysis": {
+       "seconds": 0.25,
+       "exceptions": [],
+       "errors": [],
+       "shows_empty_state": true,
+       "shows_measurements_without_analysis": false
+      },
+      "synthetic_singles": {
+       "seconds": 4.4,
+       "exceptions": [],
+       "errors": [],
+       "distance_near_shown": false,
+       "distance_far_shown": false,
+       "states_two_players": false,
+       "states_rally_count": false,
+       "says_no_rally_was_produced": false,
+       "mentions_not_validated": false,
+       "text_characters": 18551
+      }
+     },
+     "reports": {
+      "no_analysis": {
+       "seconds": 0.2,
+       "exceptions": [],
+       "errors": [],
+       "shows_empty_state": true,
+       "shows_measurements_without_analysis": false
+      },
+      "synthetic_singles": {
+       "seconds": 5.01,
+       "exceptions": [],
+       "errors": [],
+       "distance_near_shown": false,
+       "distance_far_shown": false,
+       "states_two_players": false,
+       "states_rally_count": false,
+       "says_no_rally_was_produced": false,
+       "mentions_not_validated": false,
+       "text_characters": 20406
+      }
+     },
+     "coach": {
+      "no_analysis": {
+       "seconds": 0.2,
+       "exceptions": [],
+       "errors": [],
+       "shows_empty_state": true,
+       "shows_measurements_without_analysis": false
+      },
+      "synthetic_singles": {
+       "seconds": 8.49,
+       "exceptions": [],
+       "errors": [],
+       "distance_near_shown": false,
+       "distance_far_shown": false,
+       "states_two_players": false,
+       "states_rally_count": false,
+       "says_no_rally_was_produced": false,
+       "mentions_not_validated": true,
+       "text_characters": 18759
+      }
+     },
+     "compare": {
+      "no_analysis": {
+       "seconds": 0.21,
+       "exceptions": [],
+       "errors": [],
+       "shows_empty_state": true,
+       "shows_measurements_without_analysis": false
+      },
+      "synthetic_singles": {
+       "seconds": 4.36,
+       "exceptions": [],
+       "errors": [],
+       "distance_near_shown": false,
+       "distance_far_shown": false,
+       "states_two_players": false,
+       "states_rally_count": false,
+       "says_no_rally_was_produced": false,
+       "mentions_not_validated": false,
+       "text_characters": 18324
+      }
+     },
+     "strokes": {
+      "no_analysis": {
+       "seconds": 0.2,
+       "exceptions": [],
+       "errors": [],
+       "shows_empty_state": true,
+       "shows_measurements_without_analysis": false
+      },
+      "synthetic_singles": {
+       "seconds": 4.66,
+       "exceptions": [],
+       "errors": [],
+       "distance_near_shown": false,
+       "distance_far_shown": false,
+       "states_two_players": false,
+       "states_rally_count": false,
+       "says_no_rally_was_produced": false,
+       "mentions_not_validated": false,
+       "text_characters": 23355
+      }
+     },
+     "story": {
+      "no_analysis": {
+       "seconds": 0.2,
+       "exceptions": [],
+       "errors": [],
+       "shows_empty_state": true,
+       "shows_measurements_without_analysis": false
+      },
+      "synthetic_singles": {
+       "seconds": 4.39,
+       "exceptions": [],
+       "errors": [],
+       "distance_near_shown": true,
+       "distance_far_shown": true,
+       "states_two_players": true,
+       "states_rally_count": true,
+       "says_no_rally_was_produced": false,
+       "mentions_not_validated": true,
+       "text_characters": 27415
+      }
+     },
+     "journey": {
+      "no_analysis": {
+       "seconds": 0.2,
+       "exceptions": [],
+       "errors": [],
+       "shows_empty_state": true,
+       "shows_measurements_without_analysis": false
+      },
+      "synthetic_singles": {
+       "seconds": 4.4,
+       "exceptions": [],
+       "errors": [],
+       "distance_near_shown": true,
+       "distance_far_shown": false,
+       "states_two_players": false,
+       "states_rally_count": false,
+       "says_no_rally_was_produced": false,
+       "mentions_not_validated": true,
+       "text_characters": 24357
+      }
+     },
+     "training": {
+      "no_analysis": {
+       "seconds": 0.2,
+       "exceptions": [],
+       "errors": [],
+       "shows_empty_state": true,
+       "shows_measurements_without_analysis": false
+      },
+      "synthetic_singles": {
+       "seconds": 4.43,
+       "exceptions": [],
+       "errors": [],
+       "distance_near_shown": true,
+       "distance_far_shown": false,
+       "states_two_players": false,
+       "states_rally_count": false,
+       "says_no_rally_was_produced": false,
+       "mentions_not_validated": true,
+       "text_characters": 27199
+      }
+     },
+     "stroke_classification": {
+      "no_analysis": {
+       "seconds": 0.25,
+       "exceptions": [],
+       "errors": [
+        "**RESEARCH ONLY \u2014 NOT FOR PRODUCTION USE**\n\n- Research status: `RESEARCH_ONLY`\n- Shippability: `DO_NOT_SHIP`\n- Production ready: `False`"
+       ],
+       "shows_empty_state": false,
+       "shows_measurements_without_analysis": false
+      },
+      "synthetic_singles": {
+       "seconds": 4.44,
+       "exceptions": [],
+       "errors": [
+        "**RESEARCH ONLY \u2014 NOT FOR PRODUCTION USE**\n\n- Research status: `RESEARCH_ONLY`\n- Shippability: `DO_NOT_SHIP`\n- Production ready: `False`"
+       ],
+       "distance_near_shown": false,
+       "distance_far_shown": false,
+       "states_two_players": false,
+       "states_rally_count": false,
+       "says_no_rally_was_produced": false,
+       "mentions_not_validated": false,
+       "text_characters": 19861
+      }
+     },
+     "stroke_analyst": {
+      "no_analysis": {
+       "seconds": 0.2,
+       "exceptions": [],
+       "errors": [
+        "**RESEARCH ONLY \u2014 NOT FOR PRODUCTION USE**\n\n- Research status: `RESEARCH_ONLY`\n- Shippability: `DO_NOT_SHIP`\n- Production ready: `False`"
+       ],
+       "shows_empty_state": false,
+       "shows_measurements_without_analysis": false
+      },
+      "synthetic_singles": {
+       "seconds": 4.4,
+       "exceptions": [],
+       "errors": [
+        "**RESEARCH ONLY \u2014 NOT FOR PRODUCTION USE**\n\n- Research status: `RESEARCH_ONLY`\n- Shippability: `DO_NOT_SHIP`\n- Production ready: `False`"
+       ],
+       "distance_near_shown": false,
+       "distance_far_shown": false,
+       "states_two_players": false,
+       "states_rally_count": false,
+       "says_no_rally_was_produced": false,
+       "mentions_not_validated": false,
+       "text_characters": 18293
+      }
+     },
+     "analytics": {
+      "no_analysis": {
+       "seconds": 0.2,
+       "exceptions": [],
+       "errors": [],
+       "shows_empty_state": true,
+       "shows_measurements_without_analysis": false
+      },
+      "synthetic_singles": {
+       "seconds": 8.5,
+       "exceptions": [],
+       "errors": [],
+       "distance_near_shown": true,
+       "distance_far_shown": false,
+       "states_two_players": false,
+       "states_rally_count": false,
+       "says_no_rally_was_produced": false,
+       "mentions_not_validated": true,
+       "text_characters": 23819
+      }
+     },
+     "identity": {
+      "no_analysis": {
+       "seconds": 0.2,
+       "exceptions": [],
+       "errors": [],
+       "shows_empty_state": true,
+       "shows_measurements_without_analysis": false
+      },
+      "synthetic_singles": {
+       "seconds": 4.45,
+       "exceptions": [],
+       "errors": [],
+       "distance_near_shown": false,
+       "distance_far_shown": false,
+       "states_two_players": false,
+       "states_rally_count": false,
+       "says_no_rally_was_produced": false,
+       "mentions_not_validated": false,
+       "text_characters": 18465
+      }
+     },
+     "whoami": {
+      "no_analysis": {
+       "seconds": 0.21,
+       "exceptions": [],
+       "errors": [],
+       "shows_empty_state": false,
+       "shows_measurements_without_analysis": false
+      },
+      "synthetic_singles": {
+       "seconds": 4.36,
+       "exceptions": [],
+       "errors": [],
+       "distance_near_shown": false,
+       "distance_far_shown": false,
+       "states_two_players": false,
+       "states_rally_count": false,
+       "says_no_rally_was_produced": false,
+       "mentions_not_validated": false,
+       "text_characters": 18129
+      }
+     },
+     "identity_diagnostics": {
+      "no_analysis": {
+       "seconds": 0.26,
+       "exceptions": [],
+       "errors": [],
+       "shows_empty_state": false,
+       "shows_measurements_without_analysis": false
+      },
+      "synthetic_singles": {
+       "seconds": 4.39,
+       "exceptions": [],
+       "errors": [],
+       "distance_near_shown": false,
+       "distance_far_shown": false,
+       "states_two_players": false,
+       "states_rally_count": false,
+       "says_no_rally_was_produced": false,
+       "mentions_not_validated": false,
+       "text_characters": 138810
+      }
+     },
+     "about": {
+      "no_analysis": {
+       "seconds": 0.21,
+       "exceptions": [],
+       "errors": [],
+       "shows_empty_state": false,
+       "shows_measurements_without_analysis": false
+      },
+      "synthetic_singles": {
+       "seconds": 4.37,
+       "exceptions": [],
+       "errors": [],
+       "distance_near_shown": false,
+       "distance_far_shown": false,
+       "states_two_players": false,
+       "states_rally_count": false,
+       "says_no_rally_was_produced": false,
+       "mentions_not_validated": false,
+       "text_characters": 44400
+      }
+     }
+    }
+   },
+   "limitations": [
+    "AppTest renders the script server-side; browser rendering, layout and video playback are not exercised",
+    "one synthetic singles analysis (no video): doubles layout and video pages are checked for exceptions only",
+    "a value absent from a page is recorded, not judged: not every page shows every metric"
+   ],
+   "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+    "logical_cpus": 24,
+    "ram_gb": 63.7,
+    "torch": "2.13.0+cu126",
+    "cuda": "12.6",
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "gpu_memory_gb": 12.0
+   },
+   "resolution": null,
+   "frame_count": null,
+   "processing_seconds": 155.29,
+   "failure_count": 0,
+   "acceptance": null
+  },
+  {
+   "benchmark_id": "pipeline_end_to_end-20261112T054000Z-f530fd",
+   "benchmark": "pipeline_end_to_end",
+   "scenario": null,
+   "timestamp_utc": "2026-11-12T05:40:00+00:00",
+   "result": "SYNTHETIC_ONLY",
+   "data_kind": "SYNTHETIC",
+   "dataset_id": "synthetic:match_video",
+   "dataset_provenance": "SYNTHETIC_GENERATED (evaluation/synthetic/video.py)",
+   "model_id": "production stack (7 core roles)",
+   "model_sha256": null,
+   "config_hash": "157a714e6729d425f585bcad07039a588c084f8934ee1a8dbdb711f96dbef084",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": null,
+   "history_file": "evaluation/results/history/pipeline_end_to_end-20261112T054000Z-f530fd.json",
+   "metrics": {
+    "integration_matrix": [
+     {
+      "check": "test_01_one_record_per_frame_on_the_source_timeline",
+      "stage": "frame extraction -> every stage",
+      "input": "decoded frames",
+      "expected": "one record per frame, source index, timestamp",
+      "tested": true,
+      "result": "PASSED"
+     },
+     {
+      "check": "test_02_a_25_fps_source_is_timed_at_25_fps",
+      "stage": "frame extraction",
+      "input": "25 fps source",
+      "expected": "timestamps at the source rate",
+      "tested": true,
+      "result": "PASSED"
+     },
+     {
+      "check": "test_03_stage_contracts_hold_on_every_record",
+      "stage": "detection -> tracking -> pose -> court -> analytics",
+      "input": "per-frame detections and court fit",
+      "expected": "court positions only on valid courts; predictions carry no confidence or pose; no failure",
+      "tested": true,
+      "result": "PASSED"
+     },
+     {
+      "check": "test_04_records_persist_and_reload_identically",
+      "stage": "persistence (records file)",
+      "input": "frame records",
+      "expected": "reloaded records equal",
+      "tested": true,
+      "result": "PASSED"
+     },
+     {
+      "check": "test_05_annotated_video_has_one_frame_per_record",
+      "stage": "annotated rendering",
+      "input": "frames + records",
+      "expected": "one rendered frame per record, decodable",
+      "tested": true,
+      "result": "PASSED"
+     },
+     {
+      "check": "test_06_handles_and_gpu_memory_are_released",
+      "stage": "resource lifecycle",
+      "input": "a completed and a failed run",
+      "expected": "source deletable, GPU memory back to baseline",
+      "tested": true,
+      "result": "PASSED"
+     },
+     {
+      "check": "test_07_a_corrupt_input_fails_cleanly_and_the_next_run_succeeds",
+      "stage": "failure recovery",
+      "input": "truncated container",
+      "expected": "clean failure, next run complete",
+      "tested": true,
+      "result": "PASSED"
+     },
+     {
+      "check": "test_08_the_gate_follows_the_owner_policy_and_refuses_under_records",
+      "stage": "video validation gate",
+      "input": "unregistered file",
+      "expected": "policy answer; refused before open under RECORDS",
+      "tested": true,
+      "result": "PASSED"
+     }
+    ],
+    "passed": 8,
+    "failed": 0,
+    "pytest_exit": 0,
+    "pytest_tail": "PASSED tests/test_full_validation_pipeline.py::test_07_a_corrupt_input_fails_cleanly_and_the_next_run_succeeds\nPASSED tests/test_full_validation_pipeline.py::test_08_the_gate_follows_the_owner_policy_and_refuses_under_records\n8 passed, 12 warnings in 91.42s (0:01:31)"
+   },
+   "limitations": [
+    "generated video; the stage contracts are checked, not accuracy",
+    "the dashboard and AI coach stages are covered by their own records"
+   ],
+   "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+    "logical_cpus": 24,
+    "ram_gb": 63.7,
+    "torch": "2.13.0+cu126",
+    "cuda": "12.6",
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "gpu_memory_gb": 12.0
+   },
+   "resolution": null,
+   "frame_count": null,
+   "processing_seconds": 94.3,
+   "failure_count": 0,
+   "acceptance": null
+  }
+ ]
+}

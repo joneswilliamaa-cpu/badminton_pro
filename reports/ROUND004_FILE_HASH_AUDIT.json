@@ -1,0 +1,574 @@
+{
+ "schema": "round004_file_hash_audit/1",
+ "generated_at": "2026-11-18T14:10:39",
+ "head": "d516b481483891e650677688f77f74cbfb2548a5",
+ "head_unchanged": true,
+ "staged_files": [],
+ "files": [
+  {
+   "path": ".dockerignore",
+   "change": "MODIFIED",
+   "sha256_before": "5f11bc2aaa8a0ef0e04791158137eeafbcf23846cd888fc72e13fa7b963c5d52",
+   "sha256_after": "a30d0cf1a6dafaf6d9c850ccd9c5f9064e83eadc416eb6712b672dfa15c51438",
+   "line_endings_before": "LF",
+   "line_endings_after": "LF",
+   "bytes_before": 18373,
+   "bytes_after": 18573,
+   "was_uncommitted_before": true
+  },
+  {
+   "path": "outputs/contact_stroke/regression_history/CURRENT_RUN",
+   "change": "MODIFIED",
+   "sha256_before": "4e1e8c02093632d8d1f330f6f38156c44b039fa7cc79c68328b1884db6cc7b11",
+   "sha256_after": "d338ffb7b6837cd49f4a953f7b5080525c8d3e025d5fa680a99999d7f3e7eaa9",
+   "line_endings_before": "NONE",
+   "line_endings_after": "NONE",
+   "bytes_before": 33,
+   "bytes_after": 33,
+   "was_uncommitted_before": false
+  },
+  {
+   "path": "outputs/contact_stroke/regression_history/INDEX.json",
+   "change": "MODIFIED",
+   "sha256_before": "c2e9dff8a5562f629e5d64b6c941858fcf3611a7c3a9d834e064a4a9aa7fbfb1",
+   "sha256_after": "2ce2fdc7c7a442ce8da821940c2ca114a18851ce6dc7d9eb74f9925dafb3e09c",
+   "line_endings_before": "CRLF",
+   "line_endings_after": "CRLF",
+   "bytes_before": 58159,
+   "bytes_after": 60994,
+   "was_uncommitted_before": false
+  },
+  {
+   "path": "outputs/contact_stroke/test_results.json",
+   "change": "MODIFIED",
+   "sha256_before": "6c3fe169ed45a7dd3aa47a592629a85a5fa6a736dd96f1fc417f4ca56bd393bb",
+   "sha256_after": "0ffff4161437aa5ca3d70052975d7b8cebfb2662191e0b04c648beef5224207e",
+   "line_endings_before": "LF",
+   "line_endings_after": "LF",
+   "bytes_before": 201537,
+   "bytes_after": 208452,
+   "was_uncommitted_before": false
+  },
+  {
+   "path": "packaging/PACKAGING_MANIFEST.json",
+   "change": "MODIFIED",
+   "sha256_before": "4d5b8c411d526d98f3728197f76ec654e371f2e59b710bfa559776251d15d39b",
+   "sha256_after": "cbcf0beb6662e24594cd30b594d9150cdb71992f259666bcce4265af1729ddfb",
+   "line_endings_before": "LF",
+   "line_endings_after": "LF",
+   "bytes_before": 75182,
+   "bytes_after": 75886,
+   "was_uncommitted_before": true
+  },
+  {
+   "path": "scripts/contact_stroke_tests.py",
+   "change": "MODIFIED",
+   "sha256_before": "931bb3d9e8e5e0040f8d0e7ae4a72ac42a51b9dcc99e13252269201d1ce5d7c3",
+   "sha256_after": "050af2c7d3b07fc426e60dc4a694c39cc040fd449e153c4c2774a64577427b4e",
+   "line_endings_before": "LF",
+   "line_endings_after": "LF",
+   "bytes_before": 15259,
+   "bytes_after": 15719,
+   "was_uncommitted_before": true
+  },
+  {
+   "path": "src/scoreboard/__init__.py",
+   "change": "MODIFIED",
+   "sha256_before": "6a08423a7f4d9ade99391865dde1fa43e84a07e5ed63d146b3f4904778b4409b",
+   "sha256_after": "8a6ba20525bd5eaa6463a533a0e41765a937ba24d3c1dd8b10b3f57e7eb78678",
+   "line_endings_before": "LF",
+   "line_endings_after": "LF",
+   "bytes_before": 1599,
+   "bytes_after": 1762,
+   "was_uncommitted_before": false
+  },
+  {
+   "path": "streamlit_app/dashboard/views/ai_coach.py",
+   "change": "MODIFIED",
+   "sha256_before": "7e4a279d5f2b319c219bb5ac09620dbfcba3bacbe59a3259b722c8070f350670",
+   "sha256_after": "0f5aaa2e2ac070f533e80cffd3f9b736d740ab35c937ec101f1362577445c2ea",
+   "line_endings_before": "LF",
+   "line_endings_after": "LF",
+   "bytes_before": 9526,
+   "bytes_after": 9825,
+   "was_uncommitted_before": true
+  },
+  {
+   "path": "streamlit_app/dashboard/views/contact_stroke.py",
+   "change": "MODIFIED",
+   "sha256_before": "c182524d5c6956278af968aacd0bbf7e75d9d739009e192bbbd7af87b7ca3d62",
+   "sha256_after": "884420501b4eec80637d5a1bd792778843e4c5d0dcbaa5bc9409d5ad745705f4",
+   "line_endings_before": "LF",
+   "line_endings_after": "LF",
+   "bytes_before": 41643,
+   "bytes_after": 42611,
+   "was_uncommitted_before": true
+  },
+  {
+   "path": "streamlit_app/dashboard/views/identity_review.py",
+   "change": "MODIFIED",
+   "sha256_before": "05dfbaf841ede0d4e665a2516eac4825089a5678cb0641bdbea411b79de6d390",
+   "sha256_after": "b6f15675407ca59e4db2cb4f47362b8a81762f31f7d693ca81f405de43a3fa00",
+   "line_endings_before": "LF",
+   "line_endings_after": "LF",
+   "bytes_before": 7677,
+   "bytes_after": 7782,
+   "was_uncommitted_before": true
+  },
+  {
+   "path": "streamlit_app/dashboard/views/overview.py",
+   "change": "MODIFIED",
+   "sha256_before": "d7e5551c86cc73f730cfda521870435dbdf1cb08aa2af1102b8470ee1a4dd07d",
+   "sha256_after": "dc41a0c8d55f8cf7cb3bbffcd5871c5df08549d8d055d9fc0e88eb922b2b5011",
+   "line_endings_before": "LF",
+   "line_endings_after": "LF",
+   "bytes_before": 19709,
+   "bytes_after": 19801,
+   "was_uncommitted_before": true
+  },
+  {
+   "path": "streamlit_app/dashboard/views/performance.py",
+   "change": "MODIFIED",
+   "sha256_before": "ff86e816951cdba5608d4b9de155c19fcc2d297449b9f419ee2224015f6b7549",
+   "sha256_after": "2049290169f5d0ed1401f277c8260d146d541df33b739ca5e7ea6f843a4d9e3e",
+   "line_endings_before": "LF",
+   "line_endings_after": "LF",
+   "bytes_before": 13597,
+   "bytes_after": 14079,
+   "was_uncommitted_before": true
+  },
+  {
+   "path": "streamlit_app/dashboard/views/players.py",
+   "change": "MODIFIED",
+   "sha256_before": "381ab2f637ff0e34a386ed6e45fa7a50a2e3c09c666cc5a929e474a03e565138",
+   "sha256_after": "898afab51834532d37be9a4e251d653a647f1967c105e00cf60317f7dd52b465",
+   "line_endings_before": "LF",
+   "line_endings_after": "LF",
+   "bytes_before": 12432,
+   "bytes_after": 12763,
+   "was_uncommitted_before": true
+  },
+  {
+   "path": "streamlit_app/dashboard/views/rallies.py",
+   "change": "MODIFIED",
+   "sha256_before": "965c34b39323c0e5a052b0b68e081e721b6165e06f1d9320be2e316483edcd0e",
+   "sha256_after": "f8d499a2c39950efc7a27a320a39ffbf8ddac6bfaad1425f44f3f7b44ce06a4c",
+   "line_endings_before": "LF",
+   "line_endings_after": "LF",
+   "bytes_before": 8596,
+   "bytes_after": 9740,
+   "was_uncommitted_before": true
+  },
+  {
+   "path": "streamlit_app/security/guard.py",
+   "change": "MODIFIED",
+   "sha256_before": "2443ff33d36b8bba0e3d21abaf2c4bcc516983f2a06541d13edee683fc95ea99",
+   "sha256_after": "9f8f618ed0e947be61a0c824c91658ccc63bc05c8f676915b4a9af590876cb13",
+   "line_endings_before": "LF",
+   "line_endings_after": "LF",
+   "bytes_before": 18080,
+   "bytes_after": 20803,
+   "was_uncommitted_before": true
+  },
+  {
+   "path": "streamlit_app/services/__init__.py",
+   "change": "MODIFIED",
+   "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "sha256_after": "0a801c2bfb8f958fd36ff7786c5e28c8b792a8ace8dfb8bc412b6342c9e31d55",
+   "line_endings_before": "NONE",
+   "line_endings_after": "LF",
+   "bytes_before": 0,
+   "bytes_after": 338,
+   "was_uncommitted_before": false
+  },
+  {
+   "path": "streamlit_app/services/ai_coach/canonical_context.py",
+   "change": "MODIFIED",
+   "sha256_before": "5d50fd8b83d028198bfaae5fe96507d7eea8c4234004a50618ec374b4b63f18c",
+   "sha256_after": "2a7c934277849af5fe54b75b1bbfa03f0aa06265983235e181a01c5609c56efc",
+   "line_endings_before": "LF",
+   "line_endings_after": "LF",
+   "bytes_before": 16162,
+   "bytes_after": 16651,
+   "was_uncommitted_before": true
+  },
+  {
+   "path": "streamlit_app/services/ai_coach/event_facts.py",
+   "change": "MODIFIED",
+   "sha256_before": "8681339261e4b9d15bf607cf054912b895d27743cd405321fc56ec657f5c578d",
+   "sha256_after": "49aecf795ccaaccbd1fb93ac268dd52a358ea07f49071f7f12e307457d5fb1ad",
+   "line_endings_before": "LF",
+   "line_endings_after": "LF",
+   "bytes_before": 19399,
+   "bytes_after": 20869,
+   "was_uncommitted_before": false
+  },
+  {
+   "path": "streamlit_app/services/ai_coach/insight_engine.py",
+   "change": "MODIFIED",
+   "sha256_before": "9b5bdd96aa8c2cd5062124a6a15131dd3760242a09f4d7a14d97eb3751c5be67",
+   "sha256_after": "1c9bd13c2e51f243e73471ca788744cb1e9fbb50253dfe93a02a9293be1027c5",
+   "line_endings_before": "LF",
+   "line_endings_after": "LF",
+   "bytes_before": 4938,
+   "bytes_after": 5084,
+   "was_uncommitted_before": false
+  },
+  {
+   "path": "streamlit_app/services/ai_coach/insight_rules.py",
+   "change": "MODIFIED",
+   "sha256_before": "e663a3c8d816523ab2d9f3524c5f1083b06e80cafd8746059fd24a126762c489",
+   "sha256_after": "a7a645ed1a1eea15ec245d6223ae7a10cb38caa3750bb07944b5397dc6d970d9",
+   "line_endings_before": "LF",
+   "line_endings_after": "LF",
+   "bytes_before": 9452,
+   "bytes_after": 11088,
+   "was_uncommitted_before": false
+  },
+  {
+   "path": "streamlit_app/services/ai_coach/insight_templates.py",
+   "change": "MODIFIED",
+   "sha256_before": "886b43a0fe8bfd61b9ddb9af0f312b3eaefcd8d8c41dba879d152dded8930f36",
+   "sha256_after": "0a1d608ffdef7960ec66282eae716358f161ced8898fd8f7a23f6c1a797629f3",
+   "line_endings_before": "LF",
+   "line_endings_after": "LF",
+   "bytes_before": 4798,
+   "bytes_after": 5220,
+   "was_uncommitted_before": false
+  },
+  {
+   "path": "streamlit_app/services/event_report_service.py",
+   "change": "MODIFIED",
+   "sha256_before": "8e3b179a9a5a9268e454d15eb1479e1538a4ec543fb722fd68730385f34ff004",
+   "sha256_after": "fab6cdc6a0bbb8f56817826b3386a76b874028a49ef791878466a0c3da1e5cd5",
+   "line_endings_before": "LF",
+   "line_endings_after": "LF",
+   "bytes_before": 22968,
+   "bytes_after": 24869,
+   "was_uncommitted_before": true
+  },
+  {
+   "path": "evaluation/benchmarks/coach_contract_004.py",
+   "change": "CREATED",
+   "sha256_after": "8bb68bd94d8fe561585747610137542f5e76d87c5ec3b8016c94d69900acda72",
+   "line_endings_after": "CRLF",
+   "bytes_after": 12090
+  },
+  {
+   "path": "evaluation/results/hostile_value_probe.json",
+   "change": "CREATED",
+   "sha256_after": "74df06f3d8b10c31fcd84c7f2ef8a559d8bcaaf0052900c1e27571f24d059eaa",
+   "line_endings_after": "CRLF",
+   "bytes_after": 33194
+  },
+  {
+   "path": "evaluation/security/hostile_value_probe.py",
+   "change": "CREATED",
+   "sha256_after": "6154f8ddac3d354b12517664122579c387a197765185e1ae8ce4c61f30b25aef",
+   "line_endings_after": "CRLF",
+   "bytes_after": 6752
+  },
+  {
+   "path": "reports/BADMINTON_PRODUCTION_READINESS_004_FINAL.md",
+   "change": "CREATED",
+   "sha256_after": "a5a12795c92d154f24bb2facedb9a718a0f8418fdcaf7282becea83f5b6bdba2",
+   "line_endings_after": "LF",
+   "bytes_after": 18332
+  },
+  {
+   "path": "reports/PRODUCTION_READINESS_004_EXECUTIVE_SUMMARY.md",
+   "change": "CREATED",
+   "sha256_after": "4e90e6e6584699f994c0efd3f013949f730246f8b98f68e86f2dc6c36d83fc0d",
+   "line_endings_after": "LF",
+   "bytes_after": 3479
+  },
+  {
+   "path": "reports/ROUND004_AUTHENTICATION_AUDIT.md",
+   "change": "CREATED",
+   "sha256_after": "7b734f12ff0efa70fc93d18e0ff30aadb20022e3973dddec7e5366486bfca67e",
+   "line_endings_after": "LF",
+   "bytes_after": 4726
+  },
+  {
+   "path": "reports/ROUND004_AUTH_TEST_RESULTS.json",
+   "change": "CREATED",
+   "sha256_after": "96c901205348732db620d1560e4881eb830a370307832cc3c3ab85f7d6739d29",
+   "line_endings_after": "LF",
+   "bytes_after": 2236
+  },
+  {
+   "path": "reports/ROUND004_COACH_BENCHMARK.json",
+   "change": "CREATED",
+   "sha256_after": "b75e8acaa177700f5dd4410ca5cf0ede66bf2cd30cbb59402965739db9874ea4",
+   "line_endings_after": "CRLF",
+   "bytes_after": 88600
+  },
+  {
+   "path": "reports/ROUND004_COACH_CONTRACT_AUDIT.md",
+   "change": "CREATED",
+   "sha256_after": "c5914222cb5e7c8f07db3b67b19d78ccbd8861915f70d2ef30472f67059648c8",
+   "line_endings_after": "LF",
+   "bytes_after": 10896
+  },
+  {
+   "path": "reports/ROUND004_DEPLOYMENT_SECURITY_AUDIT.md",
+   "change": "CREATED",
+   "sha256_after": "bed0fdd57681fa40676e781cb6f0d96941dbd32db5005d07d78d9b6f33eb2c18",
+   "line_endings_after": "LF",
+   "bytes_after": 2744
+  },
+  {
+   "path": "reports/ROUND004_DOCKER_BUILD_REPORT.md",
+   "change": "CREATED",
+   "sha256_after": "16f054c8d9fa1e466a0f1fd22aadf4abada886712898664fadb8bcc6196daafd",
+   "line_endings_after": "LF",
+   "bytes_after": 3612
+  },
+  {
+   "path": "reports/ROUND004_DOUBLES_IDENTITY_INTEGRATION.md",
+   "change": "CREATED",
+   "sha256_after": "dfb0e52e35abd43135876ba86148529d493fabf11a51703119d75ea79cb3f6bc",
+   "line_endings_after": "LF",
+   "bytes_after": 4755
+  },
+  {
+   "path": "reports/ROUND004_HITTER_ATTRIBUTION_INTEGRATION.md",
+   "change": "CREATED",
+   "sha256_after": "ddd70bcf57d3b504b609f7e69504f64bd2327d72217dc71f71a645c7b8ab4d9f",
+   "line_endings_after": "LF",
+   "bytes_after": 5055
+  },
+  {
+   "path": "reports/ROUND004_HITTER_ATTRIBUTION_TESTS.json",
+   "change": "CREATED",
+   "sha256_after": "240fe68d7cc49205236ae378c8fd4edcb8ec6c553f4093c63254f65c03e79967",
+   "line_endings_after": "LF",
+   "bytes_after": 983
+  },
+  {
+   "path": "reports/ROUND004_IDENTITY_TEST_RESULTS.json",
+   "change": "CREATED",
+   "sha256_after": "42a4e0366b7fb9a1184317d5cc6b996df8fd71cda153996e3a6c5a2649f9a320",
+   "line_endings_after": "LF",
+   "bytes_after": 742
+  },
+  {
+   "path": "reports/ROUND004_O20_RESOLUTION.md",
+   "change": "CREATED",
+   "sha256_after": "60835fb65f53b638a360a84cf6eb2e5e2189340abfa4ce2e6dd72cb8dbd4cca6",
+   "line_endings_after": "LF",
+   "bytes_after": 3294
+  },
+  {
+   "path": "reports/ROUND004_OWNER_ACTION_REQUIRED.md",
+   "change": "CREATED",
+   "sha256_after": "d5fe827eb78a898cb45a8c0d54e6736b9e7defdb9b243343b7d4498c5434f8e1",
+   "line_endings_after": "LF",
+   "bytes_after": 2096
+  },
+  {
+   "path": "reports/ROUND004_OWNER_DECISION_REGISTER.md",
+   "change": "CREATED",
+   "sha256_after": "87773b826e555af8d78f0306e493901e31174149f1cef0a87d485a36c0c73fc3",
+   "line_endings_after": "LF",
+   "bytes_after": 4833
+  },
+  {
+   "path": "reports/ROUND004_RELEASE_GATE_RESULTS.json",
+   "change": "CREATED",
+   "sha256_after": "3811fbfa72347406aec0740a722318356de0a68975624d182e1bc2e4194d767e",
+   "line_endings_after": "LF",
+   "bytes_after": 3506
+  },
+  {
+   "path": "reports/ROUND004_REMEDIATION_REGISTER.md",
+   "change": "CREATED",
+   "sha256_after": "7cbd95eac5cbdf4cc599c2c42dc16fe54cfe91d9f87a3dda59d72addbb493923",
+   "line_endings_after": "LF",
+   "bytes_after": 2908
+  },
+  {
+   "path": "reports/ROUND004_SECURITY_AUDIT.md",
+   "change": "CREATED",
+   "sha256_after": "f314e136291a74acf04f1c840e1892c6ffd7cb61700783558eae6c2ed627a778",
+   "line_endings_after": "LF",
+   "bytes_after": 4946
+  },
+  {
+   "path": "reports/ROUND004_SECURITY_TEST_RESULTS.json",
+   "change": "CREATED",
+   "sha256_after": "f238c887dc93f85709fbd4a7f6f8ad4b2951dbe8c7e9526b214735dfed4ee4c0",
+   "line_endings_after": "LF",
+   "bytes_after": 2106
+  },
+  {
+   "path": "reports/ROUND004_TENANT_ISOLATION_AUDIT.md",
+   "change": "CREATED",
+   "sha256_after": "98dbc093b288959c9e88739b662a6f7e829e8b64727b61cfd9fecc567b57ec0c",
+   "line_endings_after": "LF",
+   "bytes_after": 6110
+  },
+  {
+   "path": "scripts/production_release_gate.py",
+   "change": "CREATED",
+   "sha256_after": "86b8eaa83148905a613d5b423d1a9eca89bdbb9fedfdaf904a014530d86aae26",
+   "line_endings_after": "LF",
+   "bytes_after": 11173
+  },
+  {
+   "path": "streamlit_app/dashboard/components/identity_warnings.py",
+   "change": "CREATED",
+   "sha256_after": "62f755dca1359fc99b43f78430413274208e2d0a449960d7ba06ed7e8791a527",
+   "line_endings_after": "LF",
+   "bytes_after": 1561
+  },
+  {
+   "path": "streamlit_app/security/boundary.py",
+   "change": "CREATED",
+   "sha256_after": "0aa36037cd6be6a9529aaac1ab038f3dd07d1b67e4b526f40869af2d1ce991ec",
+   "line_endings_after": "LF",
+   "bytes_after": 5043
+  },
+  {
+   "path": "streamlit_app/services/contact_attribution_service.py",
+   "change": "CREATED",
+   "sha256_after": "781a76b1f6c25b414aa696cf00c98c69eeddc37c934151f95ea99102ac542c6c",
+   "line_endings_after": "LF",
+   "bytes_after": 11747
+  },
+  {
+   "path": "streamlit_app/services/identity_warning_service.py",
+   "change": "CREATED",
+   "sha256_after": "3fe17afb97bea28becdc8c44768adc7843ffe8ded5383479f03aa41b598c0064",
+   "line_endings_after": "LF",
+   "bytes_after": 8492
+  },
+  {
+   "path": "tests/test_coach_contract_004.py",
+   "change": "CREATED",
+   "sha256_after": "1da3a65596de6ea65c2e7e3d69cb0081e7db715ab7a0cb3bc08a02cb478731f7",
+   "line_endings_after": "LF",
+   "bytes_after": 3190
+  },
+  {
+   "path": "tests/test_coach_o20.py",
+   "change": "CREATED",
+   "sha256_after": "dbc94a656662d234dde93c46de570695581e8696a31011daa4a5afc2791c95d6",
+   "line_endings_after": "CRLF",
+   "bytes_after": 5796
+  },
+  {
+   "path": "tests/test_contact_attribution.py",
+   "change": "CREATED",
+   "sha256_after": "40e197cac9a57ddc2e2362afb09a8c9bb545b5d78536e7dd61433c7c563fb298",
+   "line_endings_after": "LF",
+   "bytes_after": 11919
+  },
+  {
+   "path": "tests/test_identity_warnings.py",
+   "change": "CREATED",
+   "sha256_after": "3e69eacbf88d9fded3561f884303548a6a41ddf520b6bcf863f456b5a1f630ff",
+   "line_endings_after": "LF",
+   "bytes_after": 10969
+  },
+  {
+   "path": "tests/test_production_release_gate.py",
+   "change": "CREATED",
+   "sha256_after": "3a7d28fe0615c6e31d4763d1b64fcd1c728b059b1b9b24c350577a25d0a35b32",
+   "line_endings_after": "LF",
+   "bytes_after": 3840
+  },
+  {
+   "path": "tests/test_service_boundary.py",
+   "change": "CREATED",
+   "sha256_after": "0c773d25735cd4cfa78160b590b6ba72b7b938aee9418bd3e1cb127822d220be",
+   "line_endings_after": "LF",
+   "bytes_after": 17350
+  },
+  {
+   "path": "tests/test_upload_round004.py",
+   "change": "CREATED",
+   "sha256_after": "8c17396540ccfd595a9a66a6533c117d08130b28eb668f615713baba4e7ddae2",
+   "line_endings_after": "LF",
+   "bytes_after": 9341
+  }
+ ],
+ "modified": 22,
+ "created": 35,
+ "deleted": 0,
+ "uncommitted_files_at_start": 408,
+ "uncommitted_files_changed_without_backup": [],
+ "hash_pinned": {
+  "src/unified_pipeline.py": {
+   "unchanged": true,
+   "basis": "git object equals HEAD"
+  },
+  "streamlit_app/services/contact_stroke_service.py": {
+   "unchanged": true,
+   "basis": "git object equals HEAD"
+  },
+  "src/contact/association.py": {
+   "unchanged": true,
+   "basis": "git object equals HEAD"
+  },
+  "src/contact/detect.py": {
+   "unchanged": true,
+   "basis": "git object equals HEAD"
+  },
+  "src/stroke/feature_builder.py": {
+   "unchanged": true,
+   "basis": "git object equals HEAD"
+  },
+  "src/stroke/stroke_inference.py": {
+   "unchanged": true,
+   "basis": "git object equals HEAD"
+  },
+  "SHOT_LABEL_TAXONOMY.json": {
+   "unchanged": true,
+   "basis": "git object equals HEAD"
+  }
+ },
+ "registries_and_records": {
+  "config/runtime_model_registry.json": {
+   "unchanged": true,
+   "basis": "round baseline"
+  },
+  "config/dataset_provenance.json": {
+   "unchanged": true,
+   "basis": "round baseline"
+  },
+  "config/first_party_recording_consent.json": {
+   "unchanged": true,
+   "basis": "git object equals HEAD"
+  },
+  "config/footage_rights_declaration.json": {
+   "unchanged": true,
+   "basis": "git object equals HEAD"
+  },
+  "config/video_source_licenses.json": {
+   "unchanged": true,
+   "basis": "git object equals HEAD"
+  },
+  "config/stroke_video_rights_registry.json": {
+   "unchanged": true,
+   "basis": "git object equals HEAD"
+  },
+  "config/project_licensing.json": {
+   "unchanged": true,
+   "basis": "round baseline"
+  },
+  "config/dataset_attributions.json": {
+   "unchanged": true,
+   "basis": "round baseline"
+  },
+  "packaging/production_flags_baseline.json": {
+   "unchanged": true,
+   "basis": "round baseline"
+  },
+  "outputs/contact_stroke/production_change_authorisations.json": {
+   "unchanged": true,
+   "basis": "git-ignored; last modified before the round began (modification time, weaker than a hash)",
+   "sha256_now": "fb9e3a26ada6e951accbf4e63aefbfe867b4e4a13110da70e7b43c303ad2d3e1"
+  }
+ }
+}

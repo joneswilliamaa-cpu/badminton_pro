@@ -24,6 +24,7 @@ from src.scoreboard import ocr as OCR                                      # noq
 from src.scoreboard import store as SB                                     # noqa: E402
 from streamlit_app.services import match_visuals_service as MV              # noqa: E402
 from streamlit_app.dashboard.components import empty_state as ES           # noqa: E402
+from streamlit_app.services import output_safety as SAFE                # noqa: E402
 
 
 def default_calibration(width: int, height: int) -> dict:
@@ -197,8 +198,8 @@ def _inspection(doc) -> None:
                 "score)" % len(unsure))
     for item in unsure[:24]:
         cols = st.columns([1, 3])
-        cols[0].markdown("`%.1f s` %s<br>%s" % (item["timestamp"], item["state"],
-                                                ", ".join(item["reasons"] or [])),
+        cols[0].markdown("`%.1f s` %s<br>%s" % (item["timestamp"], SAFE.text(item["state"]),
+                                                SAFE.text(", ".join(item["reasons"] or []))),
                          unsafe_allow_html=True)
         for path in (item.get("crops") or {}).values():
             if os.path.exists(path):

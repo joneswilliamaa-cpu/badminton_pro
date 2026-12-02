@@ -1,0 +1,36 @@
+{
+ "id": "P04",
+ "decision_id": "5",
+ "title": "Per-run stopwatch and failure counter in src/unified_pipeline.py (O7, O19)",
+ "files": [
+  {
+   "path": "src/unified_pipeline.py",
+   "sha256_before": "a1c03f4ebc21de884ea53efa6ce85f4d7337fb358a6c36c6318c093fc7ea34d1",
+   "sha256_after": "f3f6eff0c305987157a1db168c05665c3408246b74158dc35bc14ec2db6ac7b2",
+   "line_endings": "CRLF",
+   "replacements": [
+    {
+     "old": "        Stream the video. Yields nothing; calls on_record(record) per frame so the\n        caller can serialise and release. The whole video is never held in memory.\n        \"\"\"\n",
+     "new": "        Stream the video. Yields nothing; calls on_record(record) per frame so the\n        caller can serialise and release. The whole video is never held in memory.\n        \"\"\"\n        # per-run telemetry (defects O7 / O19): a reused instance no longer accumulates\n        # stage timing and failure counts across videos\n        self.watch = Stopwatch(self.watch._sync, self.device)\n        self.failures = ComponentFailure()\n"
+    }
+   ]
+  }
+ ],
+ "expected_behaviour": "Each run() starts with fresh stage timing and failure counts, so a warm instance reports its own run (about 295 ms per stage) rather than an accumulated 593 / 889 ms. Detection, tracking and every output record are unchanged.",
+ "tests": [
+  "src/tests/test_unified_pipeline.py",
+  "tests/test_full_validation_pipeline.py"
+ ],
+ "owner_files": [
+  "src/unified_pipeline.py"
+ ],
+ "refreeze_required": true,
+ "reversible": true,
+ "risk_if_accepted": "the file is hash-pinned: applying it fails the pins listed in the validation record until the owner re-freezes them",
+ "risk_if_rejected_or_delayed": "stage timing and failure counts stay wrong on reused instances; the benchmark keeps working around it with per-run deltas",
+ "notes": "",
+ "schema": "owner_patch/1",
+ "status": "PREPARED_NOT_APPLIED",
+ "apply": "python -X utf8 scripts/owner_patch.py check reports/round005_owner_patches/P04.json, then apply ... --confirm --decision-ref REF",
+ "rollback": "python -X utf8 scripts/owner_patch.py revert reports/round005_owner_patches/P04.json --confirm"
+}

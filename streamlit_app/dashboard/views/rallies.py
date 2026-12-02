@@ -24,6 +24,8 @@ if ROOT not in sys.path:
 
 from streamlit_app.services import analysis_capability as CAP              # noqa: E402
 from streamlit_app.services import rally_service as RLY                    # noqa: E402
+from streamlit_app.services import canonical_rally_service as CRS         # noqa: E402
+from streamlit_app.dashboard.views import contact_stroke as CS            # noqa: E402
 from streamlit_app.services import video_analysis_service as VA           # noqa: E402
 from streamlit_app.dashboard.components import capability_panel as CP      # noqa: E402
 from streamlit_app.dashboard.components import metric_card as MC           # noqa: E402
@@ -67,6 +69,23 @@ def _timeline(summary) -> None:
             line[2].caption(rally["status"])
 
 
+HITTER_TEXT = {"CONFIRMED": "hitter confirmed: {}", "INFERRED": "hitter inferred: {}",
+               "UNCERTAIN": "hitter uncertain (counted for no player)",
+               "HITTER_UNKNOWN": "hitter unknown (counted for no player)"}
+
+
+def _hitter_text(event) -> str:
+    """The contact's hitter evidence; a player is named only for confirmed or inferred."""
+    state = event.get("hitter_state")
+    if state in ("CONFIRMED", "INFERRED") and event.get("hitter_player_id"):
+        # str.format, not "%": this view is held to "calculates nothing" (no Mult/Pow/Mod
+        # operator at all, src/tests/test_stroke_rally_dashboard.py 52)
+        return HITTER_TEXT[state].format(event["hitter_player_id"])
+    if state in ("UNCERTAIN", "HITTER_UNKNOWN"):
+        return HITTER_TEXT[state]
+    return "hitter not evaluated"
+
+
 def _details(ctx, summary) -> None:
     """
     One rally in full: its duration, the contacts inside its own window, and the stroke
@@ -82,7 +101,7 @@ def _details(ctx, summary) -> None:
         return
     chosen = st.selectbox("Select rally", numbers, key="rl_pick",
                           format_func=lambda n: f"Rally {n}")
-    detail = RLY.rally_details(ctx["frames"], chosen)
+    detail = CRS.details(ctx["frames"], chosen)
     if not detail["available"]:
         st.info(detail["message"])
         return
@@ -110,10 +129,16 @@ def _details(ctx, summary) -> None:
             line = st.columns([1, 2, 5])
             line[0].markdown(event["glyph"])
             line[1].caption(f"{event['timestamp_seconds']:.1f}s"
-                            if event["timestamp_seconds"] is not None else "—")
+                            if event["timestamp_seconds"] is not None
+                            else (event.get("clock") or "—"))
             # "Contact candidate", never a stroke name. No stroke label is active.
-            line[2].markdown(f"Contact {event['status'].lower()}")
+            line[2].markdown(f"Contact {event['status'].lower()} · " + _hitter_text(event))
     st.caption(detail["never_named"])
+    from streamlit_app.services import identity_warning_service as IWS
+    swaps = IWS.in_window(IWS.warnings(ctx.get("analysis"), ctx.get("frames")),
+                          rally.get("start_frame"), rally.get("end_frame"))
+    for warning in swaps:
+        st.warning(IWS.sentence(warning))
 
 
 def _from_shots(ctx) -> None:
@@ -123,6 +148,7 @@ def _from_shots(ctx) -> None:
     This page runs no pipeline of its own. It reads the same `ctx` every other screen
     reads, so a rally shown here and a rally shown on Shots cannot disagree.
     """
+    CS.canonical_rallies(ctx)       # publish the one rally set before anything reads it
     rallies = VA.rally_rows(ctx["frames"])
     st.markdown("<div class='bd-sub-head'>Rallies in this analysis</div>",
                 unsafe_allow_html=True)
@@ -164,7 +190,10 @@ def render(ctx) -> None:
     CP.engine_vs_data("Rally detection", capability["engine"], capability["state"])
     CP.panel(ctx["frames"], key="rally_cap")
 
-    summary = RLY.summary(ctx["frames"])
+    # The same rally records every other page shows (canonical_rally_service).
+    summary = CRS.summary(ctx["frames"])
+    if summary.get("source_note"):
+        st.caption("Rally source: " + summary["source_note"] + ".")
     if not summary["available"]:
         st.info(summary["message"])
         return
@@ -182,7 +211,7 @@ def render(ctx) -> None:
     _details(ctx, summary)
 
     st.divider()
-    winner = RLY.winner(ctx["frames"])
+    winner = CRS.winner(ctx["frames"])
     st.markdown("<div class='bd-sub-head'>🏆 Rally winner</div>",
                 unsafe_allow_html=True)
     st.markdown(f"{winner['glyph']} **Not measured**")

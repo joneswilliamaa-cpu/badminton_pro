@@ -1,0 +1,40 @@
+--- a/streamlit_app/services/player_display_service.py
++++ b/streamlit_app/services/player_display_service.py
+@@ -46,6 +46,7 @@
+ from __future__ import annotations
+ 
+ import io
++import threading
+ import json
+ import os
+ import re
+@@ -201,6 +202,9 @@
+     return out
+ 
+ 
++_STORE_LOCK = threading.Lock()     # owner decision 18: one writer at a time
++
++
+ def assign_name(analysis: Optional[Dict[str, Any]], track_id: str,
+                 name: Optional[str]) -> Dict[str, Any]:
+     """
+@@ -211,12 +215,13 @@
+     video, session = video_id(analysis), analysis_id(analysis)
+     key = scope_key(video, session, str(track_id))
+     text = clean_name(name)
+-    store = _load_store()
+-    if text:
+-        store[key] = text
+-    else:
+-        store.pop(key, None)
+-    saved = _write_store(store)
++    with _STORE_LOCK:                # read, change, replace: never interleaved
++        store = _load_store()
++        if text:
++            store[key] = text
++        else:
++            store.pop(key, None)
++        saved = _write_store(store)
+     return {"service_version": SERVICE_VERSION, "key": key, "name": text or None,
+             "saved": saved, "video_id": video, "analysis_id": session,
+             "track_id": str(track_id),

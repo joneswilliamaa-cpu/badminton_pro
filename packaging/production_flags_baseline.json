@@ -1,0 +1,23 @@
+{
+ "schema": "production_flags_baseline/1",
+ "rule": "The production flag files must stay byte-identical to these hashes. Changing a flag needs the owner's explicit authorisation; then re-record this baseline in the same change.",
+ "recorded_on": "2026-11-11",
+ "recorded_against_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+ "files": {
+  "config/contact_production_flags.json": "dafb06ae5ba3f91694fd2dc56856b89f68a751e9d2def17156d48e06ec327bc7",
+  "config/stroke_classification.json": "89a33923a271e4fadcf0859d583fe11230ac7a43881cc56d073733027fae9ba7",
+  "config/doubles_stroke_classification.json": "f3141663f68655f801788a63b26ac9335e3e28a99f0d06d46c9a686133265ec1",
+  "config/four_player_stroke_adapter.json": "42b8998b998222a8d395a8e02394054ad6ccbf9b3f53d02334ff4d0eed355f28",
+  "config/bst_stroke_classifier.json": "0a3cdddf1d5e3811222cc8e3dc39beaf09691ab8effdc3e838ef64339d8a4e8e",
+  "config/temporal_stroke_classifier.json": "fbcff31ab794a9d8f58501287d2cfd6c87a9a9900c8bdb7ddca10729b2408fa5",
+  "config/player_identity.yaml": "6109858ecd2bd18df3dbf013e4be801841a8d1ed07ab1a0cac05873e42fd77e1",
+  "config/hybrid_identity.yaml": "071f282c6861f88b3a8927b99aaf3f1e2f5bad7dc8c66f4c74261071f7aeb6bc",
+  "config/unified_pipeline.yaml": "26c3bd09a88c1bf1b43b13a2ac6148b93859cf4cbc72f22de6006bce58ce4c9c"
+ },
+ "research_configs": {
+  "glob": "config/*research*.json",
+  "content_sha256": [
+   "c7921f6844b7d9df381d0cc3f6cd4b6cf508a4615d7c8a685c2d1de71af8cf44"
+  ]
+ }
+}

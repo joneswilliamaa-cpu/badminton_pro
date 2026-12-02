@@ -1,0 +1,35 @@
+{
+ "schema": "real_signin_test_results/1",
+ "round": "BADMINTON-PRODUCTION-READINESS-006",
+ "recorded_at": "2026-11-20T00:46:35",
+ "status": "PENDING_CONFIGURATION",
+ "real_provider": "NOT_VALIDATED_WITH_REAL_IDENTITY_PROVIDER",
+ "real_sign_in_performed": false,
+ "reason": "no identity provider is configured; the owner has not chosen one (decision 7)",
+ "configuration_check": {
+  "status": "PENDING_CONFIGURATION",
+  "missing": [
+   "sign-in mode",
+   "proxy shared secret",
+   "role mapping file",
+   "oauth2-proxy provider settings",
+   "TLS certificate"
+  ],
+  "real_sign_in_tested": false
+ },
+ "checks": {
+  "interactive_sign_in": "NOT_RUN",
+  "principal_matches_account": "NOT_RUN",
+  "role_from_mapping": "NOT_RUN",
+  "sign_out_closes_dashboard": "NOT_RUN",
+  "idle_session_ends": "NOT_RUN",
+  "unmapped_account_refused": "NOT_RUN",
+  "tenants_cannot_see_each_other": "NOT_RUN",
+  "expired_session": "NOT_RUN",
+  "invalid_claims": "NOT_RUN",
+  "unauthorized_role": "NOT_RUN",
+  "cross_tenant_access": "NOT_RUN"
+ },
+ "redacted_evidence": null,
+ "note": "Nothing here comes from a real provider. App-side identity tests (stand-ins) are listed in ROUND006_AUTHENTICATION_AUDIT.md."
+}

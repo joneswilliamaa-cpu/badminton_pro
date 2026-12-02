@@ -1,0 +1,45 @@
+{
+ "id": "P07",
+ "decision_id": "18",
+ "title": "Serialise display-name writes inside player_display_service (root fix)",
+ "files": [
+  {
+   "path": "streamlit_app/services/player_display_service.py",
+   "sha256_before": "ab579086c6e5cfafd134b7db471690e22f4dba65681ed8624e29d0eefd738cae",
+   "sha256_after": "dfc8bda64705d70a1cd1ce08c0085935b7ddfabb3521bbc42ae21e8cf0f8eaff",
+   "line_endings": "LF",
+   "replacements": [
+    {
+     "old": "def assign_name(analysis: Optional[Dict[str, Any]], track_id: str,\n                name: Optional[str]) -> Dict[str, Any]:\n",
+     "new": "_STORE_LOCK = threading.Lock()     # owner decision 18: one writer at a time\n\n\ndef assign_name(analysis: Optional[Dict[str, Any]], track_id: str,\n                name: Optional[str]) -> Dict[str, Any]:\n"
+    },
+    {
+     "old": "    text = clean_name(name)\n    store = _load_store()\n    if text:\n        store[key] = text\n    else:\n        store.pop(key, None)\n    saved = _write_store(store)\n",
+     "new": "    text = clean_name(name)\n    with _STORE_LOCK:                # read, change, replace: never interleaved\n        store = _load_store()\n        if text:\n            store[key] = text\n        else:\n            store.pop(key, None)\n        saved = _write_store(store)\n"
+    },
+    {
+     "old": "import io\n",
+     "new": "import io\nimport threading\n"
+    }
+   ]
+  }
+ ],
+ "expected_behaviour": "Renames in one process can no longer overwrite each other. Round 005 measured 20 of 20 trials losing a name with 2 simultaneous writers. The guard already serialises writes in every enforced (multi-user) process; this patch covers the single-operator path and any caller that bypasses the guard. Several processes sharing one store would still need a file lock.",
+ "tests": [
+  "tests/test_security_round005.py",
+  "src/tests/test_player_display_names.py",
+  "tests/test_player_naming.py"
+ ],
+ "owner_files": [
+  "streamlit_app/services/player_display_service.py"
+ ],
+ "refreeze_required": false,
+ "reversible": true,
+ "risk_if_accepted": "none known; writes wait for one another (milliseconds)",
+ "risk_if_rejected_or_delayed": "outside an enforced process, simultaneous renames can still be lost",
+ "notes": "",
+ "schema": "owner_patch/1",
+ "status": "PREPARED_NOT_APPLIED",
+ "apply": "python -X utf8 scripts/owner_patch.py check reports/round005_owner_patches/P07.json, then apply ... --confirm --decision-ref REF",
+ "rollback": "python -X utf8 scripts/owner_patch.py revert reports/round005_owner_patches/P07.json --confirm"
+}

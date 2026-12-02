@@ -1,0 +1,13 @@
+--- a/src/unified_pipeline.py
++++ b/src/unified_pipeline.py
+@@ -317,6 +317,10 @@
+         Stream the video. Yields nothing; calls on_record(record) per frame so the
+         caller can serialise and release. The whole video is never held in memory.
+         """
++        # per-run telemetry (defects O7 / O19): a reused instance no longer accumulates
++        # stage timing and failure counts across videos
++        self.watch = Stopwatch(self.watch._sync, self.device)
++        self.failures = ComponentFailure()
+         vcfg = self.cfg["video"]
+         rt = self.cfg["runtime"]
+         reader = VideoReader(video, float(vcfg["start_sec"]), float(vcfg["seconds"]),

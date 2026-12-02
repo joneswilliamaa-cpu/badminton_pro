@@ -1,0 +1,136 @@
+{
+ "benchmark": "shuttle_profile",
+ "label": "SYNTHETIC_ONLY (content); timing is real",
+ "checkpoint": "runs/shuttle_medium_1024/checkpoint_best_total.pth",
+ "checkpoint_sha256": "f26ba4eb87d5a1f44728396a0f324e3c351c8f7f06b58b0287ed7ce5484f92f2",
+ "production_config": {
+  "resolution": 1024,
+  "num_queries": 10,
+  "tile": 256,
+  "overlap": 64,
+  "threshold": 0.55,
+  "frames_per_batch": 1
+ },
+ "frames": 120,
+ "warmup_frames": 10,
+ "device": "NVIDIA GeForce RTX 3060",
+ "torch": "2.13.0+cu126",
+ "candidates": {
+  "configured (fp16, 9 tiles, 1 frame per call)": {
+   "load_seconds": 16.2,
+   "latency_per_frame": {
+    "n": 110,
+    "mean_ms": 202.585,
+    "median_ms": 203.673,
+    "p95_ms": 206.951,
+    "p99_ms": 209.552,
+    "min_ms": 196.866,
+    "max_ms": 210.054
+   },
+   "fps_stage_only": 4.936,
+   "peak_gpu_memory_mb": 1076.4,
+   "tiles_per_predict_call": 9,
+   "agreement_with_configured": "is the reference"
+  },
+  "frames_per_batch 2": {
+   "load_seconds": 0.37,
+   "latency_per_frame": {
+    "n": 110,
+    "mean_ms": 192.338,
+    "median_ms": 192.254,
+    "p95_ms": 193.369,
+    "p99_ms": 194.065,
+    "min_ms": 191.138,
+    "max_ms": 194.065
+   },
+   "fps_stage_only": 5.199,
+   "peak_gpu_memory_mb": 1998.1,
+   "tiles_per_predict_call": 18,
+   "agreement_with_configured": {
+    "frames_compared": 110,
+    "frames_with_same_detection_count": 110,
+    "detections_compared": 71,
+    "max_score_difference": 0.00098,
+    "max_box_coordinate_difference_px": 0.25
+   }
+  },
+  "traced (optimize_for_inference compile=True)": {
+   "load_seconds": 2.69,
+   "latency_per_frame": {
+    "n": 110,
+    "mean_ms": 195.175,
+    "median_ms": 194.459,
+    "p95_ms": 198.384,
+    "p99_ms": 199.366,
+    "min_ms": 192.974,
+    "max_ms": 213.258
+   },
+   "fps_stage_only": 5.124,
+   "peak_gpu_memory_mb": 7404.4,
+   "tiles_per_predict_call": 9,
+   "agreement_with_configured": {
+    "frames_compared": 110,
+    "frames_with_same_detection_count": 110,
+    "detections_compared": 71,
+    "max_score_difference": 0.00244,
+    "max_box_coordinate_difference_px": 0.281
+   }
+  },
+  "fp32 (reference)": {
+   "load_seconds": 0.33,
+   "latency_per_frame": {
+    "n": 110,
+    "mean_ms": 633.72,
+    "median_ms": 633.037,
+    "p95_ms": 635.971,
+    "p99_ms": 650.125,
+    "min_ms": 630.552,
+    "max_ms": 656.654
+   },
+   "fps_stage_only": 1.578,
+   "peak_gpu_memory_mb": 1959.5,
+   "tiles_per_predict_call": 9,
+   "agreement_with_configured": {
+    "frames_compared": 110,
+    "frames_with_same_detection_count": 110,
+    "detections_compared": 71,
+    "max_score_difference": 0.00342,
+    "max_box_coordinate_difference_px": 0.228
+   }
+  },
+  "cudnn_benchmark": {
+   "load_seconds": 0.41,
+   "latency_per_frame": {
+    "n": 110,
+    "mean_ms": 204.912,
+    "median_ms": 204.601,
+    "p95_ms": 208.814,
+    "p99_ms": 209.697,
+    "min_ms": 200.556,
+    "max_ms": 210.451
+   },
+   "fps_stage_only": 4.88,
+   "peak_gpu_memory_mb": 1286.3,
+   "tiles_per_predict_call": 9,
+   "agreement_with_configured": {
+    "frames_compared": 110,
+    "frames_with_same_detection_count": 110,
+    "detections_compared": 71,
+    "max_score_difference": 0.0,
+    "max_box_coordinate_difference_px": 0.0
+   }
+  }
+ },
+ "errors": {},
+ "breakdown_configured": {
+  "frames": 55,
+  "tile_crop_ms": 0.006,
+  "predict_call_ms": 203.153,
+  "network_forward_ms": 189.036,
+  "library_pre_and_post_processing_ms": 14.117,
+  "unpack_and_cross_tile_nms_ms": 0.044,
+  "forward_hook_attached": true
+ },
+ "detections_on_generated_frames": 71,
+ "measured_at": "2026-11-12T23:42:29"
+}

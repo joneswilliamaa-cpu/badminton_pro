@@ -1,0 +1,73 @@
+{
+ "schema": "benchmark_result/1",
+ "benchmark_id": "rally_segmentation-20261112T040200Z-80315f",
+ "benchmark": "rally_segmentation",
+ "timestamp_utc": "2026-11-12T04:02:00+00:00",
+ "git": {
+  "commit": "d516b481483891e650677688f77f74cbfb2548a5",
+  "tracked_files_modified": true,
+  "note": "uncommitted changes exist; the commit alone does not reproduce the tree"
+ },
+ "model_id": "rt.contact-detector",
+ "model_sha256": "568aca8c8398b281c075dbee90bb8d711dcc14793a1464abe9350eb86590f4d4",
+ "config_hash": "64b11b49822f76703aea06b9bd67665abdf9b313140281947683e628249ddbac",
+ "config": {
+  "rallies": 20,
+  "tiou_min": 0.5,
+  "gap_frames": 180
+ },
+ "dataset_id": "synthetic:synthetic_rally_stream",
+ "dataset_provenance": "SYNTHETIC_GENERATED (src/contact_events/synthetic_rally.py)",
+ "data_kind": "SYNTHETIC",
+ "ground_truth_version": "synthetic_rally/1",
+ "environment": {
+  "python": "3.13.14",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+  "logical_cpus": 24,
+  "ram_gb": 63.7,
+  "torch": "2.13.0+cu126",
+  "cuda": "12.6",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "gpu_memory_gb": 12.0
+ },
+ "resolution": [
+  1280,
+  720
+ ],
+ "frame_count": 7027,
+ "processing_seconds": 7.0,
+ "metrics": {
+  "gt_rallies": 20,
+  "predicted_rallies": 20,
+  "rally_source": "rally_segmenter_over_detected_contacts",
+  "rally_message": null,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "tiou_min": 0.5,
+  "mean_tiou": 0.9112026583982253,
+  "mean_start_error_frames": 1.05,
+  "mean_end_error_frames": 10.0,
+  "shot_count_error_mean": -1.8,
+  "shot_count_exact_rallies": 0,
+  "events_in_time_order": true,
+  "overlapping_predicted_rallies": 0,
+  "rally_winner": "NOT_IMPLEMENTED: no layer observes a point outcome (winner_predicted is always None)",
+  "gt_contacts": 92,
+  "detected_contacts": 56,
+  "seconds": 7.0
+ },
+ "failure_count": 0,
+ "result": "SYNTHETIC_ONLY",
+ "acceptance": null,
+ "limitations": [
+  "generated rallies with clean dead time; real between-rally footage (walking, replays, crowd) is NOT represented",
+  "rally boundaries depend on contacts, so contact recall caps rally recall",
+  "real rally accuracy: NOT_EVALUATED_NO_ELIGIBLE_DATA"
+ ],
+ "evidence": [
+  "streamlit_app/services/contact_stroke_service.py:_rally_block",
+  "src/rally/segmenter.py"
+ ]
+}

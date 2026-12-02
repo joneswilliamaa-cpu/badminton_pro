@@ -1,0 +1,2269 @@
+{
+ "schema": "packaging_manifest/1",
+ "generated_at": "2026-11-20T17:19:28+00:00",
+ "build": {
+  "build_id": "local",
+  "commit": "d516b481483891e650677688f77f74cbfb2548a5"
+ },
+ "validation_ok": true,
+ "file_count": 441,
+ "total_bytes": 6135240,
+ "files": [
+  {
+   "path": ".streamlit/config.toml",
+   "sha256": "a86c7b5079b2ac716b5f9ce2f09b5f57a9f8f84bff7796170872739652a0a76a",
+   "size_bytes": 787
+  },
+  {
+   "path": "LICENSE",
+   "sha256": "df9e53700be72b08492bed3f93bc5b0f3a83d499b32daa39a939835e97c539e9",
+   "size_bytes": 3777
+  },
+  {
+   "path": "NOTICE",
+   "sha256": "62cfd910f4f20b5defda5c4c3ca0b5315dfe1b43e808f64bdfa35627828de511",
+   "size_bytes": 23423
+  },
+  {
+   "path": "config/bst_stroke_classifier.json",
+   "sha256": "0a3cdddf1d5e3811222cc8e3dc39beaf09691ab8effdc3e838ef64339d8a4e8e",
+   "size_bytes": 1654
+  },
+  {
+   "path": "config/coach_capability_registry.json",
+   "sha256": "114803d053a39083edd7ac82068d193eccd0bc17cb6e330ce916df230675430a",
+   "size_bytes": 17459
+  },
+  {
+   "path": "config/contact_candidates.experimental.json",
+   "sha256": "c2a9e17df1c25f34b15b8d5b344cb099ab0ce7aa462861a429833be1c027ca9c",
+   "size_bytes": 643
+  },
+  {
+   "path": "config/contact_dashboard_integration.json",
+   "sha256": "cc0592d21983efa89887950016dbf91f25a513ced840c5469438b60d92b53aa3",
+   "size_bytes": 504
+  },
+  {
+   "path": "config/contact_production_flags.json",
+   "sha256": "dafb06ae5ba3f91694fd2dc56856b89f68a751e9d2def17156d48e06ec327bc7",
+   "size_bytes": 488
+  },
+  {
+   "path": "config/court_identity_alignment.json",
+   "sha256": "9c4054ec6ce7bbd000d9434148e40e33de07d89f8f0c5816ff8515bcf91e47b8",
+   "size_bytes": 426
+  },
+  {
+   "path": "config/courtside_taxonomy_mapping.proposed.json",
+   "sha256": "31ea9b62d3e96d055de6f580f91dd9a5e7ff3d35050667a0d1c39fa689adab9f",
+   "size_bytes": 5410
+  },
+  {
+   "path": "config/dataset_attributions.json",
+   "sha256": "c6d39ba6157ad9c7ea73e800f5a38c2f2b49579f0078f60ad97435087cbc85a9",
+   "size_bytes": 9728
+  },
+  {
+   "path": "config/docker_packaging_allowlist.json",
+   "sha256": "cb4299b6dc4a8ae8670abb4b8d262215a57269007d719185898f242b51d97c2e",
+   "size_bytes": 7312
+  },
+  {
+   "path": "config/doubles_stroke_acceptance_criteria.json",
+   "sha256": "ff45b551f2c0f51428c7d3466cbd86b6b200ecc29ebc2c3b4b2544f500416970",
+   "size_bytes": 2692
+  },
+  {
+   "path": "config/doubles_stroke_class_definitions.proposed.json",
+   "sha256": "5ccd5b3490bac9c0302970e13e2e17b4480e740ecd0f9c4332fab30892856100",
+   "size_bytes": 2565
+  },
+  {
+   "path": "config/doubles_stroke_classification.json",
+   "sha256": "f3141663f68655f801788a63b26ac9335e3e28a99f0d06d46c9a686133265ec1",
+   "size_bytes": 873
+  },
+  {
+   "path": "config/doubles_stroke_evaluation_manifest.template.json",
+   "sha256": "0955e9e46548b45a5be1f05a39007417c313658a6087eb5cd45aec71c7d96382",
+   "size_bytes": 2469
+  },
+  {
+   "path": "config/doubles_stroke_model.proposed.json",
+   "sha256": "c7f990e820fc9717ed4559382fbc146383f7d2757d109503d10c031685738ad1",
+   "size_bytes": 4001
+  },
+  {
+   "path": "config/doubles_stroke_taxonomy.draft.json",
+   "sha256": "cc8bb896db03bffa09a0cdc48498925dd41c0fd55d5c8dd7d4b0599ebbb1c201",
+   "size_bytes": 725
+  },
+  {
+   "path": "config/first_party_recording_consent.json",
+   "sha256": "aea343365fd837bf1d399008fc6b229edbe93b6ec1cf99be071f7e7d54976215",
+   "size_bytes": 5614
+  },
+  {
+   "path": "config/four_player_stroke_adapter.json",
+   "sha256": "42b8998b998222a8d395a8e02394054ad6ccbf9b3f53d02334ff4d0eed355f28",
+   "size_bytes": 1227
+  },
+  {
+   "path": "config/hybrid_identity.trial.yaml",
+   "sha256": "a0a3c5d42a02fa1125e0fdd86e98e89f62cb9f108de28fe4ef7ac7d94bfadd1e",
+   "size_bytes": 1326
+  },
+  {
+   "path": "config/hybrid_identity.yaml",
+   "sha256": "071f282c6861f88b3a8927b99aaf3f1e2f5bad7dc8c66f4c74261071f7aeb6bc",
+   "size_bytes": 6217
+  },
+  {
+   "path": "config/hybrid_identity_owner_decisions.json",
+   "sha256": "5bfb2ef633f0aa96690b50c2092ea9f0bc1e378bc4b50a33f2ade673901b18eb",
+   "size_bytes": 2116
+  },
+  {
+   "path": "config/model_training_dependencies.json",
+   "sha256": "d35616d98c28af8a41a261c2896cf96e8249a73aef33c4b950e887971423df42",
+   "size_bytes": 13028
+  },
+  {
+   "path": "config/player_identity.yaml",
+   "sha256": "6109858ecd2bd18df3dbf013e4be801841a8d1ed07ab1a0cac05873e42fd77e1",
+   "size_bytes": 22877
+  },
+  {
+   "path": "config/player_identity_appearance_config.yaml",
+   "sha256": "62013cc96b5f53ebeee6532b62c7e0abb9ea667c28453ba5082410b488adf0f9",
+   "size_bytes": 4784
+  },
+  {
+   "path": "config/player_identity_jersey.yaml",
+   "sha256": "a9235917a272ad0f07b534fde282abacf35982d9e188b87c5a5c27c13ebfd102",
+   "size_bytes": 3227
+  },
+  {
+   "path": "config/player_identity_reid.yaml",
+   "sha256": "9dc3786d72acacab1b1cbf9607e61fd305647d5944de18396c8dc4a527163f71",
+   "size_bytes": 2147
+  },
+  {
+   "path": "config/project_licensing.json",
+   "sha256": "eab3c1773479e99be7f78f934425f5d70dea13b293665e6cef3fe3a0bc2d3c52",
+   "size_bytes": 9713
+  },
+  {
+   "path": "config/reid_models.json",
+   "sha256": "642faba3d8eb1b65b8c0af46c884aa401a8b6c3c926a678f2bac1bba49006fa0",
+   "size_bytes": 1247
+  },
+  {
+   "path": "config/reviewer_registry.json",
+   "sha256": "07ca8dfd819edacc534949e9fe85d817618d9e1e214c26bc3d3096e934fd2136",
+   "size_bytes": 2148
+  },
+  {
+   "path": "config/roboflow_annotation_project.json",
+   "sha256": "3effe71462666e379a8a9f1313258763ebfbf7a6404989f2e2b2b297f15407aa",
+   "size_bytes": 10894
+  },
+  {
+   "path": "config/runtime_model_registry.json",
+   "sha256": "18c575319e5efd76e6d249e73d2a2ee0fa02ded164656d120076facc347e42ab",
+   "size_bytes": 49228
+  },
+  {
+   "path": "config/s2_label_mapping.proposed.json",
+   "sha256": "85254f54bda40bd6111a910c67f1c5c11c047116215f706604d89616c638c03c",
+   "size_bytes": 4413
+  },
+  {
+   "path": "config/serve_collection_protocol.json",
+   "sha256": "442fa3b658dc7e92dc13bb94dd7a87ffce85f606c4559d28f866c2540373e1ad",
+   "size_bytes": 6137
+  },
+  {
+   "path": "config/serve_source_registry.json",
+   "sha256": "36c7b0f4924f3b450c2a39c9afc3dcf10f93b052efe1fe615d9b43b4c980a0a5",
+   "size_bytes": 37473
+  },
+  {
+   "path": "config/stroke_acceptance_criteria.proposed.json",
+   "sha256": "4942243463386c941462a7303b22c26535b2989743cffc8aa7f27cafbd742ebf",
+   "size_bytes": 4297
+  },
+  {
+   "path": "config/stroke_annotation_contract.proposed.json",
+   "sha256": "2df5f6e124dff8386c1e6b2ed4a5237a9e22aaef0f9b2f85ee9a6fd70c4dc10a",
+   "size_bytes": 18271
+  },
+  {
+   "path": "config/stroke_annotation_policy.json",
+   "sha256": "66f076a15bf32af6ea40429ec1fc815fe2751fcba4b6ba00e0177b89e4be3fe6",
+   "size_bytes": 1804
+  },
+  {
+   "path": "config/stroke_attribute_schema.json",
+   "sha256": "418077a0b06b8c4c00f561ff2ba4366dc6ac9c89ee8abea1fa2ac86452f170fe",
+   "size_bytes": 19132
+  },
+  {
+   "path": "config/stroke_classification.json",
+   "sha256": "89a33923a271e4fadcf0859d583fe11230ac7a43881cc56d073733027fae9ba7",
+   "size_bytes": 150
+  },
+  {
+   "path": "config/stroke_decision_rules.json",
+   "sha256": "48e64d2df867ce94252a5533030cfa8dc32e186ce8b1cbba42fad037186083fd",
+   "size_bytes": 9568
+  },
+  {
+   "path": "config/stroke_taxonomy.dataset.json",
+   "sha256": "ae2c39560a8256bef979ac9ab8738a99549946562e3e2b3d8835b63352059ca5",
+   "size_bytes": 2323
+  },
+  {
+   "path": "config/stroke_taxonomy.production.json",
+   "sha256": "ed07e497c8a9df8b87b2145a6ba663bd83fa22643f920b7ea8ddd5d14a727eda",
+   "size_bytes": 1858
+  },
+  {
+   "path": "config/stroke_taxonomy_mapping.json",
+   "sha256": "f40f94700fec31a7ad9746b55326d27219c76f0eb5935f1c7d97e8d27c3d2167",
+   "size_bytes": 8121
+  },
+  {
+   "path": "config/stroke_training.production.yaml",
+   "sha256": "4e8d99c5416ec0f4534c010247b52cd4ac7a3bcd9726aad39caec9139db7c6c0",
+   "size_bytes": 3437
+  },
+  {
+   "path": "config/stroke_training_requirements.proposed.json",
+   "sha256": "d77fc42b037ca735f919fe4a580053b6b7709c487112703a8ae446276607d4b7",
+   "size_bytes": 3877
+  },
+  {
+   "path": "config/temporal_stroke_classifier.json",
+   "sha256": "fbcff31ab794a9d8f58501287d2cfd6c87a9a9900c8bdb7ddca10729b2408fa5",
+   "size_bytes": 6324
+  },
+  {
+   "path": "config/third_party_components.json",
+   "sha256": "2a5dbd4d950f388287a0194f30b64daa8efe7fac6944f6aba3e63c1242a2bb57",
+   "size_bytes": 113375
+  },
+  {
+   "path": "config/unified_pipeline.yaml",
+   "sha256": "26c3bd09a88c1bf1b43b13a2ac6148b93859cf4cbc72f22de6006bce58ce4c9c",
+   "size_bytes": 59588
+  },
+  {
+   "path": "config/video_analysis_policy.json",
+   "sha256": "92add2ad5b0997f9d06e29508cabd6944e95cfa2c467cbea601730a258ab7d5f",
+   "size_bytes": 1352
+  },
+  {
+   "path": "config/video_source_licenses.json",
+   "sha256": "4c4be8bec8fd1530cb90143449a278acf55edd7ccbbb2201696d053a2557ff3c",
+   "size_bytes": 69662
+  },
+  {
+   "path": "courtside_viz/LICENSE_COURTSIDE.txt",
+   "sha256": "decd5e6f1bf52d942ed25ceff41e11808d1e69953dd4196c3c9e1b43c2b622b8",
+   "size_bytes": 1514
+  },
+  {
+   "path": "courtside_viz/README.md",
+   "sha256": "70d37915aec0d34101691b86498a93ba4b0befc47c9719f6c39509c72352cb86",
+   "size_bytes": 6213
+  },
+  {
+   "path": "courtside_viz/__init__.py",
+   "sha256": "4aa2fb351123572ccb821240aba9fb3878145016ae6bdbc2b4e0484cea5afe39",
+   "size_bytes": 1097
+  },
+  {
+   "path": "courtside_viz/adapter.py",
+   "sha256": "5b8f759b421cf5e1f03b57d91e84d739b36a87e7b7eb12dbabf904d76b8552e5",
+   "size_bytes": 9555
+  },
+  {
+   "path": "courtside_viz/court.py",
+   "sha256": "f75f072bb4b464b4ad802eda403c29589f04b6b29e30bf44544e36c151836982",
+   "size_bytes": 6771
+  },
+  {
+   "path": "courtside_viz/render.py",
+   "sha256": "9960cb9c48d52c4d273c7c1a3c53c2afd3e7dd8b94d27bdaf7e6136feb2671b5",
+   "size_bytes": 16977
+  },
+  {
+   "path": "courtside_viz/reports/COURTSIDE_INTEGRATION_AUDIT.md",
+   "sha256": "eecafcee12fac6b86889980fb241ad9383d3581cc9d9d65be2d0e03c95a47976",
+   "size_bytes": 20379
+  },
+  {
+   "path": "docs/legal/DATASET_ATTRIBUTION.md",
+   "sha256": "86a09af6badd0e1a9217217372a3c04dc9e7ad71bdd67ab74b7bc19969562f80",
+   "size_bytes": 6377
+  },
+  {
+   "path": "packaging/runtime_guard/sitecustomize.py",
+   "sha256": "2844d60d0c11da4ac9031d3ee7d32deb4811d2853b8acc8ed95f516a879cb667",
+   "size_bytes": 1059
+  },
+  {
+   "path": "requirements/runtime.lock.txt",
+   "sha256": "b12df87ccb1c3d37aeeb8220309042dd949d039eb346650cb337cc02d7109814",
+   "size_bytes": 1305
+  },
+  {
+   "path": "schemas/LLM_PERFORMANCE_ANALYSIS_SCHEMA.json",
+   "sha256": "c4d82cdf476a599f7b8b14e246202bab096dc8617a32f1b7b04e483ee967bcb4",
+   "size_bytes": 6655
+  },
+  {
+   "path": "schemas/player_identity_schema.json",
+   "sha256": "20e9d9150ac1ae056c4e5be7aae42860535fbca5befa35a5263ce6176d45380f",
+   "size_bytes": 10563
+  },
+  {
+   "path": "scripts/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size_bytes": 0
+  },
+  {
+   "path": "scripts/resolve_player_identity.py",
+   "sha256": "b07c458d3e6204b414ba03246f09ae4d19469df52b7f8dc5034d0273d8c6f078",
+   "size_bytes": 3867
+  },
+  {
+   "path": "scripts/streamlit_entry.py",
+   "sha256": "547f46f566b47163591d5bc30c290ad669e617f98a9d254430975d4d565e3d90",
+   "size_bytes": 3889
+  },
+  {
+   "path": "scripts/validate_docker_context.py",
+   "sha256": "a42891a8aa20ca797bb4fe6e3d4c8a934d6d9b2348279fedb8e7f05b5537c4af",
+   "size_bytes": 9339
+  },
+  {
+   "path": "src/__init__.py",
+   "sha256": "d99d751bcd0c13faedd5a4e2113f5751c4d768e112d1d741d1862eeef35d7f41",
+   "size_bytes": 89
+  },
+  {
+   "path": "src/asset_governance/__init__.py",
+   "sha256": "345f0af315e437c5718174fd3bd44613116fafb73e5dbd8f0e6dd12a50049dab",
+   "size_bytes": 276
+  },
+  {
+   "path": "src/asset_governance/common.py",
+   "sha256": "3de0b7626c0e93827f254bc4217b50d2e7bade996fd55d1601f5d1f54cc32470",
+   "size_bytes": 8835
+  },
+  {
+   "path": "src/asset_governance/docker_context.py",
+   "sha256": "3bf6ea148f8cc4bace79860559bb5b7a4723c8b855ffacf709a8e6eeb5e85e05",
+   "size_bytes": 20632
+  },
+  {
+   "path": "src/asset_governance/model_guard.py",
+   "sha256": "54da987616d26dca787a88af311bcb197ade5db965a2828e46b78a7d5f0b46ca",
+   "size_bytes": 8487
+  },
+  {
+   "path": "src/asset_governance/model_policy.py",
+   "sha256": "22eb5c6f0bc2aa1610cb8b20f63facdb4c9d26cb90567d2950c7383cf6298116",
+   "size_bytes": 16644
+  },
+  {
+   "path": "src/asset_governance/source_closure.py",
+   "sha256": "29ab4ed669084dcd1772d7602252342fdf2917e5bd4c53dc956e24b4b4900127",
+   "size_bytes": 5006
+  },
+  {
+   "path": "src/components/__init__.py",
+   "sha256": "417899d7f9f65bf6701a28315a26086ff3b7fed2c5069a1401be47274dc46098",
+   "size_bytes": 57
+  },
+  {
+   "path": "src/components/jersey_color_detector.py",
+   "sha256": "ad84465623225afe4dca7e8af78f924344d114bd44e406530a31433ef371d78b",
+   "size_bytes": 10960
+  },
+  {
+   "path": "src/components/jersey_number_detector.py",
+   "sha256": "53540bd914e8143b76a5ee480816f7b70dc14609aeb9fdca825df949d2450b4f",
+   "size_bytes": 10098
+  },
+  {
+   "path": "src/components/kinematic_validity.py",
+   "sha256": "9c726b7ebad3b84d285fedf6798d2e8d8275dae0f553762fed2e8fd197099aa3",
+   "size_bytes": 13376
+  },
+  {
+   "path": "src/components/match_analytics.py",
+   "sha256": "0174e0047f1d7282c2d02c016b22d6772e491817cf971d5297be158fd87d12d1",
+   "size_bytes": 81333
+  },
+  {
+   "path": "src/components/player_appearance_embedding.py",
+   "sha256": "e64991bd2ebf5ad46756d86afc4b5471e9f06538cb2f7ac48d941a1429e4b45c",
+   "size_bytes": 8026
+  },
+  {
+   "path": "src/components/player_crop_service.py",
+   "sha256": "a3ae2b6882c84c1cabae84b99bf069a52fa52fb83b7f58c6d3761e4885a7e09a",
+   "size_bytes": 12644
+  },
+  {
+   "path": "src/components/player_identity.py",
+   "sha256": "0a79f22c52087f499579bf0c6c22fe008c21a7a86d2319d4c634ad35af6ec305",
+   "size_bytes": 11148
+  },
+  {
+   "path": "src/components/player_identity_appearance.py",
+   "sha256": "4fec2d4d09cce5b80d55360e785482ec438cc146e2a05f49784f70a6201e425c",
+   "size_bytes": 15771
+  },
+  {
+   "path": "src/components/player_identity_evidence.py",
+   "sha256": "8994da6910780be677c11bb72ad12b1e0f50b1f4ba87e1ba524bf8ebd17508f4",
+   "size_bytes": 13789
+  },
+  {
+   "path": "src/components/player_identity_llm.py",
+   "sha256": "72d96bafafb03d4ac4c7a8d556d3042347cdf41e580f1367a278d87e396c7413",
+   "size_bytes": 14331
+  },
+  {
+   "path": "src/components/player_identity_registry.py",
+   "sha256": "faa77e7e2015c0de793eeb0d2ce5d28e5e7450b5c6c058050778010f7fc99471",
+   "size_bytes": 11285
+  },
+  {
+   "path": "src/components/player_performance.py",
+   "sha256": "322e907b3dcf1412b8eb407094dd1cfe024dbdf5fe83fe48a4a1eb2fe4ed7b87",
+   "size_bytes": 107390
+  },
+  {
+   "path": "src/components/renderer.py",
+   "sha256": "c0e3e12a16491d42fa6ed0acdf2dde7039f2c1c6fd5ff96de92c986f9276acf9",
+   "size_bytes": 3479
+  },
+  {
+   "path": "src/components/shoe_color_detector.py",
+   "sha256": "9b074003191ff56f8bdd64d450fb196faeaae56212d17f940282e921b1503f5c",
+   "size_bytes": 2703
+  },
+  {
+   "path": "src/components/shorts_color_detector.py",
+   "sha256": "498bd002e1f41a7ac7781a1a282510ade3aadf961010d86a28f031a4498e6842",
+   "size_bytes": 2028
+  },
+  {
+   "path": "src/components/shot_classification.py",
+   "sha256": "f68a1dca759ebb2cea4bb824c1ee1752e22f186616e85bbbb0a93b08e1ab2d2e",
+   "size_bytes": 57491
+  },
+  {
+   "path": "src/components/shot_features.py",
+   "sha256": "a14e5adcc1af1a79431b1b5a2b484a53188ca341ed932ee4c6d22546e5087925",
+   "size_bytes": 58263
+  },
+  {
+   "path": "src/components/video_reader.py",
+   "sha256": "0c2b404ad0ff69ce6db471da0d023a8d46ed7f706b81e906dd12568e0aea0154",
+   "size_bytes": 3918
+  },
+  {
+   "path": "src/config_validation.py",
+   "sha256": "5440190b2736258129a7ef9218c38a578c7455a62fb1b08823f5e4a652773745",
+   "size_bytes": 162238
+  },
+  {
+   "path": "src/contact/__init__.py",
+   "sha256": "7e48c4c2ee9ddbced6ecc55c0f5fe84fae4b3ea01849c0c858a8d3a445e30b0d",
+   "size_bytes": 2059
+  },
+  {
+   "path": "src/contact/association.py",
+   "sha256": "c1f2a56c29615a30949eb6797bb1d7a34164966a4fc052f3a206dd60c50c0b53",
+   "size_bytes": 36183
+  },
+  {
+   "path": "src/contact/dataset.py",
+   "sha256": "dd18fe8d5cf4aade5304030cdb55285d7c5c1e761b800649b8c544488e8e4c80",
+   "size_bytes": 19179
+  },
+  {
+   "path": "src/contact/detect.py",
+   "sha256": "061e4645ebdff50b03618a6b212871d892181859ee4eca73073201f2ef8703ef",
+   "size_bytes": 31792
+  },
+  {
+   "path": "src/contact/evaluate.py",
+   "sha256": "8c10f8b4736ce670722733ac2edba1ca1068ca2d47b7dd19b490885f3814ae93",
+   "size_bytes": 21632
+  },
+  {
+   "path": "src/contact/features.py",
+   "sha256": "af52772b9421352aecbab4a6f54a6cf230d606af3641dfb6be1ccd15e22c27da",
+   "size_bytes": 27003
+  },
+  {
+   "path": "src/contact/labels.py",
+   "sha256": "97e8bb215f3f701540d1e08fee5de6dd4345950206615d0eba8c3b7b5aba3d89",
+   "size_bytes": 14507
+  },
+  {
+   "path": "src/contact/model.py",
+   "sha256": "5a4ae0152a4fede4179c420467cdd6ed06ae7d850478d84f19e64c045abb9a9f",
+   "size_bytes": 14998
+  },
+  {
+   "path": "src/contact/side_evidence.py",
+   "sha256": "a81193b3e60bca8e9123ee37fbbe61667339ed302bd83da19b4a763507a47d76",
+   "size_bytes": 7348
+  },
+  {
+   "path": "src/contact_events/__init__.py",
+   "sha256": "aa78798a54278712e655f5a38b4586bdac253691ed6b74640c0ac3ddd6d24242",
+   "size_bytes": 550
+  },
+  {
+   "path": "src/contact_events/candidates.py",
+   "sha256": "9d1749668a2315fe9ddcabe0f51fcd6f2b286eba329c456193ce5e55b22558b2",
+   "size_bytes": 16122
+  },
+  {
+   "path": "src/contact_events/court_alignment.py",
+   "sha256": "5b6a112dd974048ce4ebff165a8d94ea9ed261fea2f634a9f6c5adf2420c4d4e",
+   "size_bytes": 17994
+  },
+  {
+   "path": "src/contact_events/court_policy.py",
+   "sha256": "bb3e7f840f67d82465cc2789400e68d9c1c20b806c80e26de29a39d019fe73fb",
+   "size_bytes": 24455
+  },
+  {
+   "path": "src/contact_events/doubles_attribution.py",
+   "sha256": "cead2b09f195f43aa84d9a3e771b641aff9a1a281eda76fb8590a88fdaa53af7",
+   "size_bytes": 14690
+  },
+  {
+   "path": "src/contact_events/evaluation.py",
+   "sha256": "3031fdbb0479320fa3a4bcd88bf45d72bb47386fc896752385cc52ce86e7fb8d",
+   "size_bytes": 10165
+  },
+  {
+   "path": "src/contact_events/event_detector.py",
+   "sha256": "415bd5e854a5b9976f0f5926d8205633aa645029de4f7ecbef4f733958cdb791",
+   "size_bytes": 12642
+  },
+  {
+   "path": "src/contact_events/feature_contract_v2.py",
+   "sha256": "81ac024497d8146fd8a118e08e51d4a66d5a342ef378c2da9ce65574996be499",
+   "size_bytes": 7632
+  },
+  {
+   "path": "src/contact_events/flagged_analysis.py",
+   "sha256": "c62cf2c0bb4076246193e82de6c9341070e45f1756e5a14f976069984b227869",
+   "size_bytes": 4150
+  },
+  {
+   "path": "src/contact_events/hitter_attribution.py",
+   "sha256": "901fff81cf76d478fe1d0cbaeba789f3a242f770ed707a6e7f997d6db07e99d1",
+   "size_bytes": 24395
+  },
+  {
+   "path": "src/contact_events/identity_alignment.py",
+   "sha256": "3dbac9f94b64b27d73881c756e83a705e7d62eec402f27cb2d75dc9b54052bc4",
+   "size_bytes": 5499
+  },
+  {
+   "path": "src/contact_events/landing_estimate.py",
+   "sha256": "4ec6431dc85a2eb31253ad4f572d37abdc2ac7c84632159c24a5d3121b64e1c9",
+   "size_bytes": 23442
+  },
+  {
+   "path": "src/contact_events/monitoring.py",
+   "sha256": "349c95e5a36af1678d05b69c3f40293de6af226ce302f08354a6d7211561f661",
+   "size_bytes": 6481
+  },
+  {
+   "path": "src/contact_events/player_evidence.py",
+   "sha256": "ba998c98c1b51b9122a14919ef9932134bb1d3ff189a241e311bf65e9c7dbac6",
+   "size_bytes": 12189
+  },
+  {
+   "path": "src/contact_events/production_flags.py",
+   "sha256": "af8bc739252097bf7f769886444c9b68fd5beb1e8946db64eaa453f519c2c28a",
+   "size_bytes": 8018
+  },
+  {
+   "path": "src/contact_events/production_layers.py",
+   "sha256": "8e4e009e4443d2634f8a7bee435e08e716e0b6cea2d4d32e72ca1d1ff1573e8e",
+   "size_bytes": 18398
+  },
+  {
+   "path": "src/contact_events/shot_court_analysis.py",
+   "sha256": "353225248303125e241c9115ad414eee95c622c676923aeff2eab6f932f5a655",
+   "size_bytes": 16400
+  },
+  {
+   "path": "src/contact_events/shuttle_trajectory.py",
+   "sha256": "616f539b2e7ac74979cc9d1c111cb12ce3bc937e87ee2306e5f7c833325767b7",
+   "size_bytes": 24435
+  },
+  {
+   "path": "src/contact_events/stroke_gate.py",
+   "sha256": "ec491c69aa37c593a5f4d1d799615499c4a37e1d67c90c070cb809b0724021ae",
+   "size_bytes": 6417
+  },
+  {
+   "path": "src/contact_events/temporal_contact.py",
+   "sha256": "f846386530c95eb6fccdaacd72a11bf32220e86e1bd4c432ab12a4bdeb45816b",
+   "size_bytes": 9726
+  },
+  {
+   "path": "src/contact_events/timebase.py",
+   "sha256": "7014cacea477f251fd1c364ba942fb2a64120d8d1cb6d9a5decb16561e37bf1d",
+   "size_bytes": 15205
+  },
+  {
+   "path": "src/contact_events/timeline.py",
+   "sha256": "5b38c2ad7b30dcc21e2527e5317ce40bc28c313c1be475a79d4b6c97f52cb163",
+   "size_bytes": 10057
+  },
+  {
+   "path": "src/contact_events/trajectory_layers.py",
+   "sha256": "a5f7566c53845adbc8f59b12bd3cbcad9174c349afdc0a712a33dee265bb26c5",
+   "size_bytes": 15857
+  },
+  {
+   "path": "src/doubles_slots/__init__.py",
+   "sha256": "453aab73de7bfc268460e91214a7d686d5303bf34951874b98308e3d1f8a06af",
+   "size_bytes": 2095
+  },
+  {
+   "path": "src/doubles_slots/assign.py",
+   "sha256": "1aaf62c5c23e4a9b1602cad92e03473338c657652fd4e576b387da3108e6cee4",
+   "size_bytes": 14404
+  },
+  {
+   "path": "src/doubles_slots/certainty.py",
+   "sha256": "aaeebdfde6436747db7f5b1410bb5393bb4728deacd980c13a008a8a674efa37",
+   "size_bytes": 8011
+  },
+  {
+   "path": "src/doubles_slots/roles.py",
+   "sha256": "cdd268b7f5211a4db45d4e3ef9d58c6b4895f03089af42e77d852d5fd03e54be",
+   "size_bytes": 4682
+  },
+  {
+   "path": "src/doubles_slots/run.py",
+   "sha256": "b91b00b0d8c9f6e022adaffc6bee48c0c454f886d1a942240a69abcaa9749ac3",
+   "size_bytes": 14267
+  },
+  {
+   "path": "src/doubles_slots/validate.py",
+   "sha256": "e912cbe0de101ce77717a99a0ed3584c1632376c310da3250535a8f5bd941dbd",
+   "size_bytes": 6435
+  },
+  {
+   "path": "src/doubles_stroke/__init__.py",
+   "sha256": "092e9c8e109fa9cfe42adb417ebde36d96af7ab88ce573d774387e0a5ca1de50",
+   "size_bytes": 1052
+  },
+  {
+   "path": "src/doubles_stroke/dataset.py",
+   "sha256": "aed4d14c116aff156fec8b20e59c50a5e3c47a9978f7bf51901a7377d803e9a9",
+   "size_bytes": 9487
+  },
+  {
+   "path": "src/doubles_stroke/features.py",
+   "sha256": "ee35feea886c5586fd96c5a278c8dec8d115bec72bbca7b719a0a4ea213860ff",
+   "size_bytes": 9515
+  },
+  {
+   "path": "src/doubles_stroke/inference.py",
+   "sha256": "c93c313034f0c8617bfd1c2646c74e25d95388c61646f29e71bc53c0e770c3a8",
+   "size_bytes": 15140
+  },
+  {
+   "path": "src/doubles_stroke/rule_features.py",
+   "sha256": "e285d5c23449ee540dd82fa3102495485e1c6681ffcaf798358bd5d633046886",
+   "size_bytes": 24285
+  },
+  {
+   "path": "src/doubles_stroke/rules.py",
+   "sha256": "80718a7e92a4d07e4b955f9bfd38b6b8b36bb7b722b0b7b722598b984400166b",
+   "size_bytes": 32210
+  },
+  {
+   "path": "src/doubles_stroke/training.py",
+   "sha256": "8c034cec74613140b445d6e0bdfb989590b0c179dade3218c3f0b11b318cdddd",
+   "size_bytes": 18921
+  },
+  {
+   "path": "src/eval/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size_bytes": 0
+  },
+  {
+   "path": "src/eval/ground_truth_workflow.py",
+   "sha256": "f2b071ce03486c2513eedfe35f1ca04b12207f5a8bb3d228393f137aabb30aee",
+   "size_bytes": 58025
+  },
+  {
+   "path": "src/eval/qwen_registry.py",
+   "sha256": "ccec3596f729633316bc8749a4e423c620435a23d324f1e13fd43a6783f42e28",
+   "size_bytes": 16621
+  },
+  {
+   "path": "src/eval/threshold_authority.py",
+   "sha256": "19259fda21a416006087de3aebc66db6393962cfc8fef6ed68944729432a4b19",
+   "size_bytes": 13527
+  },
+  {
+   "path": "src/eval/trajectory_scoring.py",
+   "sha256": "4faee8ce2533e65d8f985a4aaec5c2e33458bac861bd142cef9dfd5cfb720282",
+   "size_bytes": 10307
+  },
+  {
+   "path": "src/experimental_full_stack.py",
+   "sha256": "7c94357a58274809c22017f2e0a51e86b57cd080b71bd8c7aafb56f7de38de8b",
+   "size_bytes": 38591
+  },
+  {
+   "path": "src/governance/__init__.py",
+   "sha256": "da1b74d0dc28cc413e46e643eec01dc05f5d8cb1e87638f26b78addbc3f8ae27",
+   "size_bytes": 285
+  },
+  {
+   "path": "src/governance/model_release_status.py",
+   "sha256": "f71a2951d26429bdd775a5ca7500fab5b5b4b8ca1148f64fdfed81973f921572",
+   "size_bytes": 7159
+  },
+  {
+   "path": "src/identity/__init__.py",
+   "sha256": "03ce3cda65ec8a066332c2cd2fd795ab22a204d463a5c501620ff88ca1b4c124",
+   "size_bytes": 85
+  },
+  {
+   "path": "src/identity/appearance.py",
+   "sha256": "e1937f2894202718d568e5dfa5d9df16243d0fa1964bffd27994eb5c9ed98242",
+   "size_bytes": 10977
+  },
+  {
+   "path": "src/identity/hybrid/__init__.py",
+   "sha256": "cb75c644d7ef0378275ba0bcc8cac10600546f8b4082b527d355900e462f04e6",
+   "size_bytes": 428
+  },
+  {
+   "path": "src/identity/hybrid/config.py",
+   "sha256": "7bb5218fc0511051db0cf0e0dcf0d4993cffe686517634d55031d71b07e0c49d",
+   "size_bytes": 20634
+  },
+  {
+   "path": "src/identity/hybrid/crossing_evidence.py",
+   "sha256": "b583194139c5d96db8767e0d4759538ce6682f8f35fbb5489ba33dc399744236",
+   "size_bytes": 20236
+  },
+  {
+   "path": "src/identity/hybrid/crossings.py",
+   "sha256": "db497ff8f8bf365a0ee6ee3d6e0301329ca3d03053b7eb6ad7e581d1365bb663",
+   "size_bytes": 11001
+  },
+  {
+   "path": "src/identity/hybrid/cues/__init__.py",
+   "sha256": "0b00f965577868fb1305a361d7ff9ed3d86d0da97a81df6da9bc8f91d326f9d3",
+   "size_bytes": 1667
+  },
+  {
+   "path": "src/identity/hybrid/cues/common.py",
+   "sha256": "16c21f6977fd12703215a22dc3d6fb94583a226a3e5f1207017785b7463a297a",
+   "size_bytes": 2276
+  },
+  {
+   "path": "src/identity/hybrid/cues/diagnostics.py",
+   "sha256": "8c899e81bdaa0fa707ddc28123b3ac5a36b521b201865eae9ddd4ed04052f63d",
+   "size_bytes": 5831
+  },
+  {
+   "path": "src/identity/hybrid/cues/extract.py",
+   "sha256": "06aee42eb61fa54d0ab64d99f84c91dc795a27eb32c53d6c297e7692d1aa9d67",
+   "size_bytes": 15628
+  },
+  {
+   "path": "src/identity/hybrid/cues/fusion.py",
+   "sha256": "b65ebd91490e69fc241af4ffb7284b1db0c1668ff9852ec86a74efe863ab0a37",
+   "size_bytes": 13549
+  },
+  {
+   "path": "src/identity/hybrid/cues/roster.py",
+   "sha256": "d7fe282b66880b152a1b82b4beba7232a1c61f1af5bf49c38a47e9376922fd94",
+   "size_bytes": 7508
+  },
+  {
+   "path": "src/identity/hybrid/cues/shoes.py",
+   "sha256": "870108c8598a3cf13bc41eefe36b7e9f23aa7e51428060f256f632f9a925fcdd",
+   "size_bytes": 9430
+  },
+  {
+   "path": "src/identity/hybrid/cues/text.py",
+   "sha256": "f6c9eb1ed61ae37671c730fce31c09929a9805afd87a09bd0a2a49cd0e8be934",
+   "size_bytes": 9527
+  },
+  {
+   "path": "src/identity/hybrid/evidence.py",
+   "sha256": "de338562a05a8d0db0c33f0454347accae970a5ba6c3c817a7c9561c452401a8",
+   "size_bytes": 6583
+  },
+  {
+   "path": "src/identity/hybrid/gallery.py",
+   "sha256": "f829045584cbba43905e1ffead8ce57a60bdfa4903ed6b919dc36c2efecad05b",
+   "size_bytes": 6288
+  },
+  {
+   "path": "src/identity/hybrid/policy.py",
+   "sha256": "5314d00d24f9573a88a7a01b567a4e88dbf5dc0ab3f3035460f1228f15840c57",
+   "size_bytes": 11104
+  },
+  {
+   "path": "src/identity/hybrid/questions.py",
+   "sha256": "6fdbfb9c624f84bfd8b1fc6a845cb8a334d33e5d3fabaa29d45e108a88689496",
+   "size_bytes": 17962
+  },
+  {
+   "path": "src/identity/hybrid/resolver.py",
+   "sha256": "6d3fb9b476cc655285e8c8699e461c4491fb2cbb5a518645f38a34c65c828806",
+   "size_bytes": 64170
+  },
+  {
+   "path": "src/identity/hybrid/service.py",
+   "sha256": "4d7e041de30b67d7c4b93a8df39ec7b306434acfa52f99a9a64bd83f376c1ac1",
+   "size_bytes": 40908
+  },
+  {
+   "path": "src/identity/hybrid/shadow.py",
+   "sha256": "939e48934dff559e9232ea0950ca7727d608a93df64a92fd5bee6c48fd723895",
+   "size_bytes": 9272
+  },
+  {
+   "path": "src/identity/hybrid/store.py",
+   "sha256": "63cf4b34291727192306eb6bdd45e5b21df16caf59fb1a4ea97eaa8dc4b6b766",
+   "size_bytes": 9257
+  },
+  {
+   "path": "src/identity/hybrid/telemetry.py",
+   "sha256": "b156bcc3f1e263486eb30a473c22e2685cd6fa3c545108b8a0ce2b3db3614989",
+   "size_bytes": 2969
+  },
+  {
+   "path": "src/identity/hybrid/trial.py",
+   "sha256": "d819f88b6d1184f88b6aef67f3769a5b2b70cb036ffc22accff24aed16501aa8",
+   "size_bytes": 23123
+  },
+  {
+   "path": "src/identity/identity_confirmations.py",
+   "sha256": "8d0aed7ccc7f30da19ea58dac3048458b9ebd816e79987f4d27355cabb49f0c3",
+   "size_bytes": 20936
+  },
+  {
+   "path": "src/identity/persistent_identity_manager.py",
+   "sha256": "d46567c26d0a83d3e9efe04b096af0ae3d49c4ef2148ba2e3a0c5ec92fcf6881",
+   "size_bytes": 56249
+  },
+  {
+   "path": "src/identity/person_reid.py",
+   "sha256": "c73633947e128b4f6f3280807e0eedcfdda782f4f0d1b5f5ea7c00bc61f22489",
+   "size_bytes": 9864
+  },
+  {
+   "path": "src/identity/player_identity.py",
+   "sha256": "b97ea21e73b4c39bcde2f6703c0617986d9727eb183d9d72a939b7d794654aee",
+   "size_bytes": 192979
+  },
+  {
+   "path": "src/identity/player_identity_io.py",
+   "sha256": "09b6061889b342f51a4cbd40d1d06c3df8f14c0e3e9c34276854ee51115c8576",
+   "size_bytes": 37751
+  },
+  {
+   "path": "src/identity/player_identity_production.py",
+   "sha256": "d130457a587033409beaa30a3af7535534a4a7659152518920c292a3c85bd9d6",
+   "size_bytes": 21447
+  },
+  {
+   "path": "src/identity/player_identity_v5.py",
+   "sha256": "490f36a4a4b2d42ebac74a3ba102e287c9d63065518477f6d97bd47500020b66",
+   "size_bytes": 45004
+  },
+  {
+   "path": "src/identity/player_identity_v5_1.py",
+   "sha256": "2fd7d962e658ea0bcb0b894a9ecefa28a8e327756aa3bf912ba46eda18ff3af3",
+   "size_bytes": 37212
+  },
+  {
+   "path": "src/identity/player_identity_v6.py",
+   "sha256": "2b20e78b6a3b5613f98b30b1fb84e37d69522a30b4414be4a6f353f5522266f1",
+   "size_bytes": 20448
+  },
+  {
+   "path": "src/identity/player_identity_v6_crops.py",
+   "sha256": "24352e44be9ffc06e2a867495359b7c0ffd95fd497528f5dd54246eb543ef1d4",
+   "size_bytes": 5370
+  },
+  {
+   "path": "src/identity/player_identity_v6_evidence.py",
+   "sha256": "e0a1d77357615882a2ebeea761b0141af8e1dbc7b3c869d1b91d8cc926ffb853",
+   "size_bytes": 29718
+  },
+  {
+   "path": "src/identity/track_purity.py",
+   "sha256": "d58c8d6d892cc18888e702b01de923cc26d8a1bf790ff26c0b975f251f54f528",
+   "size_bytes": 22449
+  },
+  {
+   "path": "src/llm_performance_analysis/__init__.py",
+   "sha256": "f0ef807da05503bda0bc62aedcb23a92af21177736debd34d452630da968b286",
+   "size_bytes": 685
+  },
+  {
+   "path": "src/llm_performance_analysis/analytics_query.py",
+   "sha256": "f5c3da588bb57c3dcd550c4e208d13d9939384f5ef8af80d474c6e307abdfdb4",
+   "size_bytes": 8458
+  },
+  {
+   "path": "src/llm_performance_analysis/cache.py",
+   "sha256": "e3650ecb37f928145be471c30255305de57e4300372a53b812e938d156172479",
+   "size_bytes": 3003
+  },
+  {
+   "path": "src/llm_performance_analysis/claim_validator.py",
+   "sha256": "44860a809ead31717951b08663564f81374e7376119b9d593bee96bba69d113f",
+   "size_bytes": 11307
+  },
+  {
+   "path": "src/llm_performance_analysis/config.py",
+   "sha256": "a0fdf52f456080b85aa5b8d9b3a272f3cbe1496535948aaafc1251c0f9752420",
+   "size_bytes": 12567
+  },
+  {
+   "path": "src/llm_performance_analysis/evidence_builder.py",
+   "sha256": "201b37c0d9482b98a7dc0793861a70b191074705b922f592467b2a12b7ba662f",
+   "size_bytes": 10574
+  },
+  {
+   "path": "src/llm_performance_analysis/model_runtime.py",
+   "sha256": "676ff0320b7e9a78796066c7ea53219c1f7d39ca8dbb743a1ceddaa35100c7dc",
+   "size_bytes": 12927
+  },
+  {
+   "path": "src/llm_performance_analysis/numeric_validator.py",
+   "sha256": "65ecf19479a79f245fa8c3a839c59568c57ca88c2d37e9cbfe5bb2447d0f253a",
+   "size_bytes": 6588
+  },
+  {
+   "path": "src/llm_performance_analysis/ollama_runtime.py",
+   "sha256": "0f3fcc42a9c3d58df7d86bb9d6f4fd186f94620dda2724705a8a6dd511d390f9",
+   "size_bytes": 8144
+  },
+  {
+   "path": "src/llm_performance_analysis/prompt_builder.py",
+   "sha256": "66ae3cedb7e075c2832dd3aab9d8df16791eb5a79e02b711be16b90b09a441ac",
+   "size_bytes": 6093
+  },
+  {
+   "path": "src/llm_performance_analysis/question_parser.py",
+   "sha256": "a2bff979f051144cddcb97c26f1f83232ff4361fe6a2dffdcaf825437e014acc",
+   "size_bytes": 14519
+  },
+  {
+   "path": "src/llm_performance_analysis/response_generator.py",
+   "sha256": "ffa1a5c2d32c0edc8bf105bfd4303cd755d394602cca883e5362ea7d4bfbc2e1",
+   "size_bytes": 16540
+  },
+  {
+   "path": "src/llm_performance_analysis/schema.py",
+   "sha256": "7a7f7dd2797f574eabff567c949169cca0ed8e7a6daf22964ac25a63e07e93a1",
+   "size_bytes": 25527
+  },
+  {
+   "path": "src/rally/__init__.py",
+   "sha256": "99315fd35fa50d67c583b7358a49af5d1ff0e063d29bf7964884999436320162",
+   "size_bytes": 2021
+  },
+  {
+   "path": "src/rally/calibrate.py",
+   "sha256": "52e333615a3adefead10ea9036b4a8fa4d5e9fd051d9ab2a034c7ebcb9bb27b8",
+   "size_bytes": 13705
+  },
+  {
+   "path": "src/rally/evaluate.py",
+   "sha256": "060017e5f5bc8e4807af60ee9515e7505e2e6759ccbe34795ff80973d2cadeea",
+   "size_bytes": 12878
+  },
+  {
+   "path": "src/rally/rally_corpus_loader.py",
+   "sha256": "764ba3f730100a780626084c7ce640f6da94ddd6d063064b373891ab131b5a18",
+   "size_bytes": 15891
+  },
+  {
+   "path": "src/rally/segmenter.py",
+   "sha256": "4ca1b052d83f7d20d528ae0e4434328b64c944555dd6dbfe349981b6c00fcc5d",
+   "size_bytes": 15471
+  },
+  {
+   "path": "src/rally/state_machine.py",
+   "sha256": "ed23ecb0098fb3aa5ae5c62b54a1568e6f231dd7088298cc4e7ed6e56dc78c52",
+   "size_bytes": 25518
+  },
+  {
+   "path": "src/schemas/__init__.py",
+   "sha256": "cc5b88403a13b5c630423df59fd3fc4a40268465e07b76a142c8603ab765c7a0",
+   "size_bytes": 35
+  },
+  {
+   "path": "src/schemas/perception_schema.py",
+   "sha256": "58d710b2fb3ca9a2cb51965293139b5bb9096b37a48d7529d1663f96a90f86c4",
+   "size_bytes": 162113
+  },
+  {
+   "path": "src/scoreboard/__init__.py",
+   "sha256": "8a6ba20525bd5eaa6463a533a0e41765a937ba24d3c1dd8b10b3f57e7eb78678",
+   "size_bytes": 1762
+  },
+  {
+   "path": "src/scoreboard/ocr.py",
+   "sha256": "7ee6b5d5a77901d413812eb29d037cfad8f658263c1ca2a58d97bed89b2a4b20",
+   "size_bytes": 18245
+  },
+  {
+   "path": "src/scoreboard/score_state.py",
+   "sha256": "0f855d15b534fedcefc2b60f6c5b000be826bc3784d3d2204858eb69f2a08d88",
+   "size_bytes": 14383
+  },
+  {
+   "path": "src/scoreboard/store.py",
+   "sha256": "d5909d33ae3f3a9685f2bb5b8deac3cca0f8f1c0ced98f5a17053130b003b20f",
+   "size_bytes": 13774
+  },
+  {
+   "path": "src/stroke/__init__.py",
+   "sha256": "35f4834ac0e532fd7ddbf85f263ea1a1f620f8639ba4bb8845e8ac196eaa881d",
+   "size_bytes": 1050
+  },
+  {
+   "path": "src/stroke/court_frame.py",
+   "sha256": "832bc83b542142a7d67fbe805a2897553bc2cc9b1638c21ce6e988628951d146",
+   "size_bytes": 16054
+  },
+  {
+   "path": "src/stroke/feature_builder.py",
+   "sha256": "40d74cc7dcc88ea7b9f7fe0bdae4e786d79ec32ca8fd42411e84b6597d4d0491",
+   "size_bytes": 25743
+  },
+  {
+   "path": "src/stroke/labels.py",
+   "sha256": "0d7db96e1ac268a65b74024ead334c7a2d04f9a2968c471cdac36a431f99ddb5",
+   "size_bytes": 15163
+  },
+  {
+   "path": "src/stroke/model.py",
+   "sha256": "fca68cafd2ce8a259378b970cb2b4e03d43bedfdbabc5680b1b18070973246c3",
+   "size_bytes": 13023
+  },
+  {
+   "path": "src/stroke/stroke_inference.py",
+   "sha256": "2ae233b7d6f59e3601cd8c97618af403a1dda2ce37cf276589b12028219c129c",
+   "size_bytes": 23178
+  },
+  {
+   "path": "src/stroke/temporal_dataset.py",
+   "sha256": "c2ebbecfc81a445989327985e628c5db0fb12ecba308e96a78abc32a46471a11",
+   "size_bytes": 18499
+  },
+  {
+   "path": "src/stroke/train.py",
+   "sha256": "28c4d78c32b8dafd6be912a5edc9db20d34903d3707f9eeb8266a4d0a221307c",
+   "size_bytes": 16322
+  },
+  {
+   "path": "src/stroke_bst/LICENSE_BST.txt",
+   "sha256": "c47b98e5f0fad042f9c9bfed4370857ce7fe235f65a494140ac16608f2ae3d62",
+   "size_bytes": 1093
+  },
+  {
+   "path": "src/stroke_temporal/__init__.py",
+   "sha256": "e3c212b003009d43e8cf2758abc499b16b5c53a838b5af7fee4061e31848775e",
+   "size_bytes": 1201
+  },
+  {
+   "path": "src/stroke_temporal/acceptance_criteria.py",
+   "sha256": "64cb5bf09ed1e7c07b4f3e65bd9a45fea71673eaf297120de7a341cbd3d262ae",
+   "size_bytes": 9848
+  },
+  {
+   "path": "src/stroke_temporal/annotation_contract.py",
+   "sha256": "6543ef2d2550c14e6eddd67590d0f22677e250ee2fdf2eeedbc97f10f82620f8",
+   "size_bytes": 12675
+  },
+  {
+   "path": "src/stroke_temporal/annotation_store.py",
+   "sha256": "c81a70edfceb6d66c85101bb96aa0a06a1f4413476c340f16c3068feedfddb5e",
+   "size_bytes": 16167
+  },
+  {
+   "path": "src/stroke_temporal/audit_anchor.py",
+   "sha256": "94def37cdeb15d140f7b2b61cec0adfe828c804441f3c20a02843dcb4e8c56fc",
+   "size_bytes": 9046
+  },
+  {
+   "path": "src/stroke_temporal/classifier.py",
+   "sha256": "54da80ffe24246732995396e7a0a3a69cbbd650affced153b9599ab85acb6767",
+   "size_bytes": 11866
+  },
+  {
+   "path": "src/stroke_temporal/contact_adapter.py",
+   "sha256": "ae182345dbd52f5fed783d33ba0f9c8593077f51195041466f82749b582eb3df",
+   "size_bytes": 16449
+  },
+  {
+   "path": "src/stroke_temporal/data_readiness.py",
+   "sha256": "a24d950210f59645141c3b7bc273c90f8088ac7ba788351c621a098072d64b2a",
+   "size_bytes": 26325
+  },
+  {
+   "path": "src/stroke_temporal/governance.py",
+   "sha256": "b7f34589b17de8a6fe59d28e0bb04c6f587f27fcfbe87d2e6425c83fc4ae3d35",
+   "size_bytes": 24091
+  },
+  {
+   "path": "src/stroke_temporal/heldout_freeze.py",
+   "sha256": "cfc233c3bb35df2c8e28cc38ce73d0eb9585c07e08078dc000f3d03f76677d0e",
+   "size_bytes": 8660
+  },
+  {
+   "path": "src/stroke_temporal/inference.py",
+   "sha256": "833562bf2dfb5272520ddf5171e99bbb6dfbca69b1c82bf26609b8a83c23fec4",
+   "size_bytes": 11964
+  },
+  {
+   "path": "src/stroke_temporal/labels.py",
+   "sha256": "46b706ef2b6477464ca117ad4708763ae234c2f4add9f3a930676b0984666418",
+   "size_bytes": 5934
+  },
+  {
+   "path": "src/stroke_temporal/modalities.py",
+   "sha256": "e4dbcfcff65ce616a4a762d5dd034602bee37418947c82f7e008c8639d5848d2",
+   "size_bytes": 9762
+  },
+  {
+   "path": "src/stroke_temporal/rights_review.py",
+   "sha256": "a2f41d1df33210407225e7954295540099d60ff3dd459c195351643931c28141",
+   "size_bytes": 10712
+  },
+  {
+   "path": "src/stroke_temporal/runtime_config.py",
+   "sha256": "2032bfc1ab4d028e22d3b07ede16ef1217b9ac48ce92719e356d5390b7a5d2a5",
+   "size_bytes": 7030
+  },
+  {
+   "path": "src/stroke_temporal/training_gate.py",
+   "sha256": "0a59175fb252635a5287c3355e46637d9eac48ab6e4409511729155eac9b5225",
+   "size_bytes": 23482
+  },
+  {
+   "path": "src/stroke_temporal/window_evidence.py",
+   "sha256": "1555a32b04fce5e83ab3ee3a25dbefce8c8128b24f9f12fb530bc02ebb3921b7",
+   "size_bytes": 15616
+  },
+  {
+   "path": "streamlit_app/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size_bytes": 0
+  },
+  {
+   "path": "streamlit_app/config/dashboard_config.yaml",
+   "sha256": "23f085867ff3d27d6396e00fd4630b5803c8532d96458b4036acf5bb8d9e1d6c",
+   "size_bytes": 3635
+  },
+  {
+   "path": "streamlit_app/dashboard/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size_bytes": 0
+  },
+  {
+   "path": "streamlit_app/dashboard/app.py",
+   "sha256": "75ad6cac40292343e90a3b8db318c8b3cff85090dd8fa21ba3a73bc151e3fbe9",
+   "size_bytes": 9406
+  },
+  {
+   "path": "streamlit_app/dashboard/charts/__init__.py",
+   "sha256": "770b830aeb55f91c27fe2a997a9b33a13138e44565d6d45e87ad55745ed59cbb",
+   "size_bytes": 3930
+  },
+  {
+   "path": "streamlit_app/dashboard/charts/comparison_chart.py",
+   "sha256": "c7c1e8dd1ab2ce82cd75d5e8f0610cc9abeb06f06d024647133345b5e0e869cb",
+   "size_bytes": 4604
+  },
+  {
+   "path": "streamlit_app/dashboard/charts/court_heatmap.py",
+   "sha256": "f918b5c9bc5b4682b9d83f18e3c6699b6b883fcda2f5d1504bad303915d6f887",
+   "size_bytes": 2843
+  },
+  {
+   "path": "streamlit_app/dashboard/charts/movement_chart.py",
+   "sha256": "08a2efae216a79726f8e5e38ea9db85deb62c08fde37c2dbbd4f94035b4e908e",
+   "size_bytes": 4201
+  },
+  {
+   "path": "streamlit_app/dashboard/charts/speed_chart.py",
+   "sha256": "659103c1f4b7c0898a95c53b6b7a06eb261ea8887a1b925aff05e5bc74ebed6c",
+   "size_bytes": 5090
+  },
+  {
+   "path": "streamlit_app/dashboard/components/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size_bytes": 0
+  },
+  {
+   "path": "streamlit_app/dashboard/components/capability_panel.py",
+   "sha256": "4d3408e93c9f03ee6d27e33d77debc3d12793927836f622f4903405e4624ae1c",
+   "size_bytes": 4080
+  },
+  {
+   "path": "streamlit_app/dashboard/components/comparison_card.py",
+   "sha256": "1da34c4475917d34c098a52dae6441f6598f9dd62ab10583f587cf7c55cceee8",
+   "size_bytes": 5221
+  },
+  {
+   "path": "streamlit_app/dashboard/components/empty_state.py",
+   "sha256": "e4eaac07068fc7fc7363d1b9f75b9fc34bf5a8375fa2b7dede0f597db965d53e",
+   "size_bytes": 2211
+  },
+  {
+   "path": "streamlit_app/dashboard/components/format_notice.py",
+   "sha256": "f0451a381f67d2e82d484643cb0d8ffc4e26627a0aa5e1bfe1a87a3ab6209cbd",
+   "size_bytes": 1709
+  },
+  {
+   "path": "streamlit_app/dashboard/components/identity_warnings.py",
+   "sha256": "62f755dca1359fc99b43f78430413274208e2d0a449960d7ba06ed7e8791a527",
+   "size_bytes": 1561
+  },
+  {
+   "path": "streamlit_app/dashboard/components/insight_card.py",
+   "sha256": "5a7c18d7ee5abfd9f6c91931c5ad8d826f0a964865b7d2602dbac2f10b34fcfd",
+   "size_bytes": 5473
+  },
+  {
+   "path": "streamlit_app/dashboard/components/metric_card.py",
+   "sha256": "3ee4d925b6769de0e07d9f17884355c2d01c6e55153cfeee19b6d66ac3dc19bf",
+   "size_bytes": 3977
+  },
+  {
+   "path": "streamlit_app/dashboard/components/navigation.py",
+   "sha256": "871fc3e4b76bb6fa7378e7f15c1cd790fba04ce9c98c03263c8c3ca78e302189",
+   "size_bytes": 12284
+  },
+  {
+   "path": "streamlit_app/dashboard/components/player_card.py",
+   "sha256": "5ae682462c7e23ab48de862645bc645c67755c5c2e07b4edcdd36e3ff4bf8aad",
+   "size_bytes": 7201
+  },
+  {
+   "path": "streamlit_app/dashboard/components/quality_badge.py",
+   "sha256": "bebe70cfbf1ac6e38efd6850d3072d5d50ca57684c48e1ffd05fec6c469651fb",
+   "size_bytes": 4319
+  },
+  {
+   "path": "streamlit_app/dashboard/pillars/__init__.py",
+   "sha256": "a276a2759e8508439bf6f6bfef95ef9d5eb937943d065af1eea112963a19ea48",
+   "size_bytes": 305
+  },
+  {
+   "path": "streamlit_app/dashboard/pillars/coach_dashboard.py",
+   "sha256": "933a33bd297184ab8ccea5a67f903f9119295fe9d061b859d475302196adfa5e",
+   "size_bytes": 44616
+  },
+  {
+   "path": "streamlit_app/dashboard/pillars/coach_insights.py",
+   "sha256": "aba425e7a4c32e65a5d47d2dec2e9e3914453537b9cb56c7249706b1c2f2f76f",
+   "size_bytes": 9722
+  },
+  {
+   "path": "streamlit_app/dashboard/pillars/match_analytics.py",
+   "sha256": "f55283bded165ba6c3fc208c686158d06cb497e88673d6b94316f447e99461c3",
+   "size_bytes": 5360
+  },
+  {
+   "path": "streamlit_app/dashboard/pillars/movement_analysis.py",
+   "sha256": "6e8299e0f9a86bfbaa39290833391019bd58227ead61101d6e946f14ab3f9ec3",
+   "size_bytes": 4825
+  },
+  {
+   "path": "streamlit_app/dashboard/pillars/pillar_layout.py",
+   "sha256": "7a7f54b311d0bdfdefd51ebe4c428b26e92512532f1341a89ef36ee1fd045df1",
+   "size_bytes": 7522
+  },
+  {
+   "path": "streamlit_app/dashboard/pillars/plain_language.py",
+   "sha256": "e708703582a7d35723881293d9854295caeca4c2b898cee9ff2ca764dfcf9e92",
+   "size_bytes": 9285
+  },
+  {
+   "path": "streamlit_app/dashboard/pillars/player_analytics.py",
+   "sha256": "ba2ba0b0557b4a6c6c2181efa9308d55839aa0c638fc369641c7218b2ada1c2a",
+   "size_bytes": 5192
+  },
+  {
+   "path": "streamlit_app/dashboard/pillars/player_comparison.py",
+   "sha256": "3cd959694f8faab7ce9a290eee1f757e2a2c9515ba2f78cbefa506d63672fe73",
+   "size_bytes": 4378
+  },
+  {
+   "path": "streamlit_app/dashboard/secure_app.py",
+   "sha256": "249d172fc335a5eff7e62d90c13214d220481821a52cd0c74e56c55c841cc48e",
+   "size_bytes": 4966
+  },
+  {
+   "path": "streamlit_app/dashboard/state.py",
+   "sha256": "ee8c7ec93929cbe5308aac39f841809521beb6f510b2a7f3e95553f3e0614213",
+   "size_bytes": 6266
+  },
+  {
+   "path": "streamlit_app/dashboard/styles/__init__.py",
+   "sha256": "8baa51b145e8475f6db3aa8bdad9fe0c5a021caefe881f6bb6d3c747e2dd96ed",
+   "size_bytes": 892
+  },
+  {
+   "path": "streamlit_app/dashboard/styles/cards.css",
+   "sha256": "1a5b03c0b292fa9ac56a8d2c2e99f62e5e0cbc579bac37b16e2371f3b899c873",
+   "size_bytes": 9189
+  },
+  {
+   "path": "streamlit_app/dashboard/styles/dashboard.css",
+   "sha256": "185b038c7daff4ce8a3a42e3f3bdebab9544cc73c00233d5440e119a158bdc27",
+   "size_bytes": 4396
+  },
+  {
+   "path": "streamlit_app/dashboard/styles/responsive.css",
+   "sha256": "2fbbdd302fb7849004cc9a8c98b2d799ab55911406bbeabba5a72f5ebc378891",
+   "size_bytes": 3577
+  },
+  {
+   "path": "streamlit_app/dashboard/views/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size_bytes": 0
+  },
+  {
+   "path": "streamlit_app/dashboard/views/about.py",
+   "sha256": "108e9f276df2327cd18b24836030c4b3de2317b3b32cfc68d9a698744a3926b4",
+   "size_bytes": 7548
+  },
+  {
+   "path": "streamlit_app/dashboard/views/ai_coach.py",
+   "sha256": "0f5aaa2e2ac070f533e80cffd3f9b736d740ab35c937ec101f1362577445c2ea",
+   "size_bytes": 9825
+  },
+  {
+   "path": "streamlit_app/dashboard/views/ai_lab.py",
+   "sha256": "46fb57114b3c7021022707a4361a45d9469eab900fda3fab102c25f4d30b9aaf",
+   "size_bytes": 10630
+  },
+  {
+   "path": "streamlit_app/dashboard/views/analytics.py",
+   "sha256": "7fe2bf444ba1c10630e3c3dab035cc4706a5f3837455874f97c6d4be46231292",
+   "size_bytes": 1278
+  },
+  {
+   "path": "streamlit_app/dashboard/views/comparison.py",
+   "sha256": "5099f0d82fce8853ec0c9a107e85072022f7d6cd90b0cc79c8da3ebcb20e7fa8",
+   "size_bytes": 2915
+  },
+  {
+   "path": "streamlit_app/dashboard/views/contact_stroke.py",
+   "sha256": "884420501b4eec80637d5a1bd792778843e4c5d0dcbaa5bc9409d5ad745705f4",
+   "size_bytes": 42611
+  },
+  {
+   "path": "streamlit_app/dashboard/views/court_map.py",
+   "sha256": "05c7672a099f3fa53ae4a6c218232fd2375df42e8006d173deded2be62291176",
+   "size_bytes": 2946
+  },
+  {
+   "path": "streamlit_app/dashboard/views/film_room.py",
+   "sha256": "a96846c85b509f56a903c939da6fc91cd637976a9628b57074f28bdacf763ba5",
+   "size_bytes": 7326
+  },
+  {
+   "path": "streamlit_app/dashboard/views/hybrid_identity.py",
+   "sha256": "9e6ccb330d4472e6b6e5b6a88af1f5a2cb540964de98ff87db673432a30e3335",
+   "size_bytes": 9323
+  },
+  {
+   "path": "streamlit_app/dashboard/views/hybrid_trial.py",
+   "sha256": "2629b4ef066f280d4c0e53dec6a73022579b9dce57b10241eea798b12835e630",
+   "size_bytes": 8371
+  },
+  {
+   "path": "streamlit_app/dashboard/views/identity_diagnostics.py",
+   "sha256": "a60ad6b7f35cee1cc018e0ce574bb1e79d8b7560c7a09a78837681706737de57",
+   "size_bytes": 7362
+  },
+  {
+   "path": "streamlit_app/dashboard/views/identity_review.py",
+   "sha256": "b6f15675407ca59e4db2cb4f47362b8a81762f31f7d693ca81f405de43a3fa00",
+   "size_bytes": 7782
+  },
+  {
+   "path": "streamlit_app/dashboard/views/journey.py",
+   "sha256": "c7533c7151075c8561179ea30db594b65c3d504a4e9d0a9fcdad77b31b5f76bd",
+   "size_bytes": 5280
+  },
+  {
+   "path": "streamlit_app/dashboard/views/overview.py",
+   "sha256": "d7e5551c86cc73f730cfda521870435dbdf1cb08aa2af1102b8470ee1a4dd07d",
+   "size_bytes": 19709
+  },
+  {
+   "path": "streamlit_app/dashboard/views/patterns.py",
+   "sha256": "6ae11520a13ff3a064c04274d9b62dd4e03be64569df5a9518f06f8b7b168113",
+   "size_bytes": 3390
+  },
+  {
+   "path": "streamlit_app/dashboard/views/performance.py",
+   "sha256": "2049290169f5d0ed1401f277c8260d146d541df33b739ca5e7ea6f843a4d9e3e",
+   "size_bytes": 14079
+  },
+  {
+   "path": "streamlit_app/dashboard/views/players.py",
+   "sha256": "381ab2f637ff0e34a386ed6e45fa7a50a2e3c09c666cc5a929e474a03e565138",
+   "size_bytes": 12432
+  },
+  {
+   "path": "streamlit_app/dashboard/views/points.py",
+   "sha256": "093cdc3690d3ffbce17b886ce5e986982151bba8ce77e967c03f2463e8855a04",
+   "size_bytes": 7522
+  },
+  {
+   "path": "streamlit_app/dashboard/views/rallies.py",
+   "sha256": "f8d499a2c39950efc7a27a320a39ffbf8ddac6bfaad1425f44f3f7b44ce06a4c",
+   "size_bytes": 9740
+  },
+  {
+   "path": "streamlit_app/dashboard/views/reports.py",
+   "sha256": "bf6f4e88fa7cec05beb96304378307444829c623beb895ede9c6dea30eb41152",
+   "size_bytes": 9620
+  },
+  {
+   "path": "streamlit_app/dashboard/views/shots.py",
+   "sha256": "ea7e768971d1d92f29cb9b66f69327da42cc8c4ca7be1f9168013663bf91c468",
+   "size_bytes": 72210
+  },
+  {
+   "path": "streamlit_app/dashboard/views/story.py",
+   "sha256": "5bd944632112c9e8e4afe05cb94856f983cd49b2f6d63a7a3d57ffed3e5e4632",
+   "size_bytes": 2453
+  },
+  {
+   "path": "streamlit_app/dashboard/views/stroke_analyst.py",
+   "sha256": "84f475a2b0a15038d87d876d77b00e92bae4ac38c1b78bb0de06dabf2e0c7b5f",
+   "size_bytes": 20508
+  },
+  {
+   "path": "streamlit_app/dashboard/views/stroke_classification.py",
+   "sha256": "ce1fe0e1bc0d972853ff6397fd782b51bef29628f37b228e13e34d7bd43aec3e",
+   "size_bytes": 8481
+  },
+  {
+   "path": "streamlit_app/dashboard/views/strokes.py",
+   "sha256": "edbde146d036cd5847a718474288e31e27cc44f62a6a6b71f38a6c716ec23169",
+   "size_bytes": 8599
+  },
+  {
+   "path": "streamlit_app/dashboard/views/training.py",
+   "sha256": "9d9fca9bd9eb23fc0dfcee229870eed923ab68d42a8ca07b4f62b6b3daf0a75c",
+   "size_bytes": 4275
+  },
+  {
+   "path": "streamlit_app/dashboard/views/trajectory_evidence.py",
+   "sha256": "1e635799a3d144b9b09d25917e51b7303a56f7b6a06d78ced3c087f25a5206a4",
+   "size_bytes": 11489
+  },
+  {
+   "path": "streamlit_app/security/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size_bytes": 0
+  },
+  {
+   "path": "streamlit_app/security/boundary.py",
+   "sha256": "0aa36037cd6be6a9529aaac1ab038f3dd07d1b67e4b526f40869af2d1ce991ec",
+   "size_bytes": 5043
+  },
+  {
+   "path": "streamlit_app/security/guard.py",
+   "sha256": "f1e8d9298622c531eae437ac93905299f909a1ff551d8ad06939945209341bb1",
+   "size_bytes": 21232
+  },
+  {
+   "path": "streamlit_app/security/identity.py",
+   "sha256": "993d779bd51fa6cdec74bcfe172026a50e3c87c5c1bd8f80c5cc35a0d4e5d595",
+   "size_bytes": 13364
+  },
+  {
+   "path": "streamlit_app/security/ownership.py",
+   "sha256": "c743278729b0aa6e1538263dee61bc2b8a4b222a11fed7bfedea8feb2170b965",
+   "size_bytes": 7264
+  },
+  {
+   "path": "streamlit_app/security/policy.py",
+   "sha256": "9be78e08a649e5e594ff649786ef6ffe3a2459ed4993a07e506bdb2b9ce614b6",
+   "size_bytes": 1898
+  },
+  {
+   "path": "streamlit_app/security/upload_staging.py",
+   "sha256": "2f6e1dd0cdf4ccfdc3017b78f61b9d42597707dd3e458c87b98247c5a958720d",
+   "size_bytes": 17355
+  },
+  {
+   "path": "streamlit_app/services/__init__.py",
+   "sha256": "0a801c2bfb8f958fd36ff7786c5e28c8b792a8ace8dfb8bc412b6342c9e31d55",
+   "size_bytes": 338
+  },
+  {
+   "path": "streamlit_app/services/ai_coach/__init__.py",
+   "sha256": "be4e022d26c6559e5bea56e239fbf111505c91a46474232b6182d54c7d4252bc",
+   "size_bytes": 5358
+  },
+  {
+   "path": "streamlit_app/services/ai_coach/capabilities.py",
+   "sha256": "d6145c4d1d1eb2c91e74a788be59960ae1f15bd7f2bcb9e4540c5a7eab32ed84",
+   "size_bytes": 4690
+  },
+  {
+   "path": "streamlit_app/services/ai_coach/chart_context.py",
+   "sha256": "3f70e8f0b2c8ff015e17bf4593160ee9eac2c17d8ddf8cfba1b9511832920ea3",
+   "size_bytes": 3271
+  },
+  {
+   "path": "streamlit_app/services/ai_coach/coach_context.py",
+   "sha256": "bc43cfeb2c206762899906c04a159dfe940ffae09bc56bedc33a91a567f26504",
+   "size_bytes": 11394
+  },
+  {
+   "path": "streamlit_app/services/ai_coach/coach_fallback.py",
+   "sha256": "6fb1eeb763c06498e25d197672c2fd76cde11e35394e7a873c492fa06ad6448b",
+   "size_bytes": 3033
+  },
+  {
+   "path": "streamlit_app/services/ai_coach/coach_prompt.py",
+   "sha256": "ba55a9270229b247e40f97de2bcf6a13cfc2e3cf9c7ab9e4da5bf6f9d5f3be7d",
+   "size_bytes": 5742
+  },
+  {
+   "path": "streamlit_app/services/ai_coach/coach_questions.py",
+   "sha256": "dd9660601acf8e0ac067dfafb186ff92c3da9ea1d519cf92a6898284163e5cf5",
+   "size_bytes": 3506
+  },
+  {
+   "path": "streamlit_app/services/ai_coach/coach_response.py",
+   "sha256": "a773f7258c6f6a47f7faf7fe07f7090f980ef5460f7b5ae31e897c4e5edf1ade",
+   "size_bytes": 4959
+  },
+  {
+   "path": "streamlit_app/services/ai_coach/coach_service.py",
+   "sha256": "4e41dea8fe84314b8f903507e71b943e23a9807bf0702bb43ac0a4e62035f70a",
+   "size_bytes": 19667
+  },
+  {
+   "path": "streamlit_app/services/ai_coach/coaching_modes.py",
+   "sha256": "ee6f76f3cd75f690b81b11f8595cebce2d0c7e943edfa841d52d905de1f62881",
+   "size_bytes": 8447
+  },
+  {
+   "path": "streamlit_app/services/ai_coach/coaching_validator.py",
+   "sha256": "b8b0d34b573320c3fa6a6a5712b72721fa35f9688def06fad1ddada07e1ac822",
+   "size_bytes": 9266
+  },
+  {
+   "path": "streamlit_app/services/ai_coach/event_facts.py",
+   "sha256": "49aecf795ccaaccbd1fb93ac268dd52a358ea07f49071f7f12e307457d5fb1ad",
+   "size_bytes": 20869
+  },
+  {
+   "path": "streamlit_app/services/ai_coach/insight_engine.py",
+   "sha256": "1c9bd13c2e51f243e73471ca788744cb1e9fbb50253dfe93a02a9293be1027c5",
+   "size_bytes": 5084
+  },
+  {
+   "path": "streamlit_app/services/ai_coach/insight_rules.py",
+   "sha256": "a7a645ed1a1eea15ec245d6223ae7a10cb38caa3750bb07944b5397dc6d970d9",
+   "size_bytes": 11088
+  },
+  {
+   "path": "streamlit_app/services/ai_coach/insight_templates.py",
+   "sha256": "0a1d608ffdef7960ec66282eae716358f161ced8898fd8f7a23f6c1a797629f3",
+   "size_bytes": 5220
+  },
+  {
+   "path": "streamlit_app/services/ai_coach/limitations.py",
+   "sha256": "03d65b691954780b81f4fe8f68cbd90c19694bc816e4b031799a773192f722e2",
+   "size_bytes": 4363
+  },
+  {
+   "path": "streamlit_app/services/ai_coach/metric_interpreter.py",
+   "sha256": "0e503d620ac31ec3152e791795df5a0ca776c9803bc458366db0ead245968e1f",
+   "size_bytes": 6129
+  },
+  {
+   "path": "streamlit_app/services/ai_coach/recommendation_guard.py",
+   "sha256": "90d25b977e8d350637156d4def0cf082709f6dedc112a75848c205af79f2705d",
+   "size_bytes": 5380
+  },
+  {
+   "path": "streamlit_app/services/ai_coach/response_validator.py",
+   "sha256": "09be0e1f4823bbd80b03c7fc84789dfc112daca2a8780f80af04f32a26919480",
+   "size_bytes": 7879
+  },
+  {
+   "path": "streamlit_app/services/analysis_capability.py",
+   "sha256": "727bc04bcaf0b1aa0463d728d90a95a7e0ee857029f9dc91d5417a0b0cc04e32",
+   "size_bytes": 15159
+  },
+  {
+   "path": "streamlit_app/services/analytics_service.py",
+   "sha256": "d55615b8d3f0d3a5ca3523c7c63c7e25d205a09de4e6e7e0e1da578fe90e808e",
+   "size_bytes": 17687
+  },
+  {
+   "path": "streamlit_app/services/appearance_search/__init__.py",
+   "sha256": "cf7b5ee0b971ed9941897b09c5ada05b6bfd168c8dba808a4bcca10cbfd6dbe4",
+   "size_bytes": 1209
+  },
+  {
+   "path": "streamlit_app/services/appearance_search/appearance_query_parser.py",
+   "sha256": "b33f908ec6de3d349866b960e651df3508f04794c182f04d7bf545cce26f846b",
+   "size_bytes": 1699
+  },
+  {
+   "path": "streamlit_app/services/appearance_search/appearance_search_service.py",
+   "sha256": "a3ca38b286910474d5c25e2ef4c41d666ba5526903b88f83e6de5e5093f79a57",
+   "size_bytes": 7270
+  },
+  {
+   "path": "streamlit_app/services/appearance_search/color_resolver.py",
+   "sha256": "c7121af2ddd43e77a2c0cd1fabdfc79cca7cf434c9490defa16dc0a300d5765d",
+   "size_bytes": 4159
+  },
+  {
+   "path": "streamlit_app/services/appearance_search/search_models.py",
+   "sha256": "10067f3932b07cf3e1106f18059a5f471856e2a7f065ba12fa27ad3aaa07d2eb",
+   "size_bytes": 607
+  },
+  {
+   "path": "streamlit_app/services/cache_service.py",
+   "sha256": "026016b7e407d8345b26b836e9eb54b89ac8f0c89a7c50a01ddcc04780881e09",
+   "size_bytes": 6153
+  },
+  {
+   "path": "streamlit_app/services/canonical_rally_service.py",
+   "sha256": "e61d3997628b5b9b830b77697238516b2ce14ae0f209993f0547198d7649d145",
+   "size_bytes": 21153
+  },
+  {
+   "path": "streamlit_app/services/coach_conversation_service.py",
+   "sha256": "b4fd6ede7d1175cb7e0dfb55424b3e1828ee0e82d8f18df30936668f59566828",
+   "size_bytes": 9654
+  },
+  {
+   "path": "streamlit_app/services/coach_intelligence.py",
+   "sha256": "8145ea15d7401ba9cfabff08c38f919e880c759e6009444315beae76c041fc9d",
+   "size_bytes": 27760
+  },
+  {
+   "path": "streamlit_app/services/coach_question_router.py",
+   "sha256": "6ec625d539fe92f5de8d064256f695f802fc1ca288184bd912d67eadfdf01fad",
+   "size_bytes": 28691
+  },
+  {
+   "path": "streamlit_app/services/coach_recommendations.py",
+   "sha256": "3208ad88f47354a50660a4141e699f9d655d4240d803a7bab397244804c8bee5",
+   "size_bytes": 17843
+  },
+  {
+   "path": "streamlit_app/services/coach_suggestions.py",
+   "sha256": "f486b7ed222aa719765d0499ec283a48d4d2b871e9652833c5537367f5b4c839",
+   "size_bytes": 10001
+  },
+  {
+   "path": "streamlit_app/services/comparability/__init__.py",
+   "sha256": "b8c23c690bc7cb7c8cc3dbd1a5ad69c9f189e2a15740ee9f347733ad78c1b9dd",
+   "size_bytes": 891
+  },
+  {
+   "path": "streamlit_app/services/comparability/comparability_models.py",
+   "sha256": "cb79c592f1f7dec8eac0566e5388812501b6327b22f18fb1a547fdc9171ab255",
+   "size_bytes": 1590
+  },
+  {
+   "path": "streamlit_app/services/comparability/comparability_rules.py",
+   "sha256": "a25937f506b6f8317d82054b5b38ef2db11c96fcab1fab1c9aa934d9c38121a6",
+   "size_bytes": 5196
+  },
+  {
+   "path": "streamlit_app/services/comparability/comparability_service.py",
+   "sha256": "e2ef5a294420229276236357de4f06543849d8dbed8363b445aa7917de1dd4d4",
+   "size_bytes": 10872
+  },
+  {
+   "path": "streamlit_app/services/contact_analysis_router.py",
+   "sha256": "902b2961846186a8e14440a3db2dea98863448154d975eb2e457f7bd986dad36",
+   "size_bytes": 29592
+  },
+  {
+   "path": "streamlit_app/services/contact_attribution_service.py",
+   "sha256": "77c0fceb59fb764663f297955db983aaa2a76c3420aa79b32e1f37d853e063f3",
+   "size_bytes": 11994
+  },
+  {
+   "path": "streamlit_app/services/contact_identity_service.py",
+   "sha256": "04a96aa20a3f539209491f6d996193ee4128eaf71c89e2c5b9e413e09e7b6981",
+   "size_bytes": 6122
+  },
+  {
+   "path": "streamlit_app/services/contact_stroke_service.py",
+   "sha256": "6aa2a68c0745b745e0a37bb43c6aa18f8335fe5647f17c466185c9a11da90575",
+   "size_bytes": 70289
+  },
+  {
+   "path": "streamlit_app/services/conversation_service.py",
+   "sha256": "12b235184bbf0e4f05016faa17cd6544bca2da0e466c7d6a04eb1828e1386239",
+   "size_bytes": 5438
+  },
+  {
+   "path": "streamlit_app/services/courtside_overlay_service.py",
+   "sha256": "1f8bd9aa4cfadac5f69347bc72b71563aab9e04fd42450ed62827f3435ec4ab6",
+   "size_bytes": 6995
+  },
+  {
+   "path": "streamlit_app/services/dashboard_state.py",
+   "sha256": "77b946a37a6009ebfa7202861f69e2d4ac7847f28df251cd34d98f1c5de47e7d",
+   "size_bytes": 8222
+  },
+  {
+   "path": "streamlit_app/services/display_service.py",
+   "sha256": "319fb9055907469436c8b330f5e9d3636093fa7fe97ea25ce98adcd2b4968e80",
+   "size_bytes": 12997
+  },
+  {
+   "path": "streamlit_app/services/domain_review_service.py",
+   "sha256": "a6f3cf8187ba08b7efa309b319a2679ed5a4e14a8a1b6a941cd7847caabd374c",
+   "size_bytes": 45362
+  },
+  {
+   "path": "streamlit_app/services/doubles_identity_evidence_service.py",
+   "sha256": "ba82cfea398651e95d2c7ba432554c7d32db6d111535569174acee4511379269",
+   "size_bytes": 11036
+  },
+  {
+   "path": "streamlit_app/services/doubles_slot_service.py",
+   "sha256": "5ac5630e0e3833c501822a5cef455e815382a28787a8df7e3b44250db771a734",
+   "size_bytes": 17793
+  },
+  {
+   "path": "streamlit_app/services/evaluation_attestation_service.py",
+   "sha256": "fbe7517eeadaa6a45b32f7efd7b15be7d466f04cea9897159e00de49cc51251b",
+   "size_bytes": 3445
+  },
+  {
+   "path": "streamlit_app/services/event_overlay_service.py",
+   "sha256": "eaa29d692e3a7c121f605238d66a12bef3cf7811895f96425bcaaefd58ef16d9",
+   "size_bytes": 12129
+  },
+  {
+   "path": "streamlit_app/services/event_report_service.py",
+   "sha256": "8e3b179a9a5a9268e454d15eb1479e1538a4ec543fb722fd68730385f34ff004",
+   "size_bytes": 22968
+  },
+  {
+   "path": "streamlit_app/services/evidence_service.py",
+   "sha256": "dbe03df3fd7d7c337cc6e9d5b672028f7e064804559d2e49fe794f8b963ccc43",
+   "size_bytes": 10156
+  },
+  {
+   "path": "streamlit_app/services/hitter_evidence_service.py",
+   "sha256": "aa7cf00f0026c554e6054639895533a4fa616ed9678f5173b872acbc5975c8f5",
+   "size_bytes": 12088
+  },
+  {
+   "path": "streamlit_app/services/hybrid_identity_service.py",
+   "sha256": "f9c77450b378df2442bafcbaac13d30291e03ba5c15707c8900be6b33b9cee96",
+   "size_bytes": 4580
+  },
+  {
+   "path": "streamlit_app/services/identity_mapping/__init__.py",
+   "sha256": "76d2f38f3f6e95747358224f97009370c330004fe13a7b04260a62a7e9721d1b",
+   "size_bytes": 2068
+  },
+  {
+   "path": "streamlit_app/services/identity_mapping/appearance_matcher.py",
+   "sha256": "7a97b6436523875376e698c14e74de566fa1a453fdbbf8b9c8620de4ded0b447",
+   "size_bytes": 4268
+  },
+  {
+   "path": "streamlit_app/services/identity_mapping/identity_evidence.py",
+   "sha256": "362fc08aa398e118cf13c46c28aec7692e776b8cf7ca437b065f5c438cec2221",
+   "size_bytes": 6180
+  },
+  {
+   "path": "streamlit_app/services/identity_mapping/identity_mapping_service.py",
+   "sha256": "ccc1d24fdcd8d32f20a218967b18d48db5266d51f00f48be8201cad7b1e545cf",
+   "size_bytes": 6741
+  },
+  {
+   "path": "streamlit_app/services/identity_mapping/identity_scope.py",
+   "sha256": "f89d2541bd13bf0c006e21434424d2795f8e3532514ac1b08399e35e85f79341",
+   "size_bytes": 4418
+  },
+  {
+   "path": "streamlit_app/services/identity_mapping/track_identity_models.py",
+   "sha256": "ab89e1594de1ba0030ea66fcd25259dbc39f8a813af40614501723155f046d5c",
+   "size_bytes": 3261
+  },
+  {
+   "path": "streamlit_app/services/identity_review_service.py",
+   "sha256": "e00d71c7ed42143b10de648c1fca1fba79f093d1679500e801813464cf271101",
+   "size_bytes": 9917
+  },
+  {
+   "path": "streamlit_app/services/identity_service.py",
+   "sha256": "d00ab55e0155b8e45b484e58d72f363b2346051eaceea1e1d2cbfa010233a0ab",
+   "size_bytes": 4425
+  },
+  {
+   "path": "streamlit_app/services/identity_warning_service.py",
+   "sha256": "3fe17afb97bea28becdc8c44768adc7843ffe8ded5383479f03aa41b598c0064",
+   "size_bytes": 8492
+  },
+  {
+   "path": "streamlit_app/services/intent_specificity.py",
+   "sha256": "8a890690039b2e6c948918be25612a04e438d14e035a6666bf5d9cef57920c78",
+   "size_bytes": 16157
+  },
+  {
+   "path": "streamlit_app/services/jersey_search/__init__.py",
+   "sha256": "bb523341a7c5365c02d46225e5ffe1761a65adb91f2d17e4c3c041c7cf9eaae0",
+   "size_bytes": 1276
+  },
+  {
+   "path": "streamlit_app/services/jersey_search/jersey_number_resolver.py",
+   "sha256": "95c6141ea7dc58458c2773ed6b149f20e97366a447be6d4a84770bd5ecf64a72",
+   "size_bytes": 2594
+  },
+  {
+   "path": "streamlit_app/services/jersey_search/jersey_search_service.py",
+   "sha256": "c66debf4df5cb1eacb5552acb8e060d61fa4f9b3fd6c5b6b887980e93db2fb46",
+   "size_bytes": 6746
+  },
+  {
+   "path": "streamlit_app/services/jersey_search/number_conflict.py",
+   "sha256": "dd83a16bde7240c2d2b4cb8c549b7f4a810aa2ccb69e7bd565bf2d6c324654a8",
+   "size_bytes": 1788
+  },
+  {
+   "path": "streamlit_app/services/jersey_search/number_evidence.py",
+   "sha256": "7c518e48e62701d958b6d4bbcbd9994e6aa4f2443e38df45fe74a7e30230c3a2",
+   "size_bytes": 5003
+  },
+  {
+   "path": "streamlit_app/services/legal_attribution_service.py",
+   "sha256": "3b49af87e1d1b1235fb2b388bd7b10ed35a5d7426cc1a74b9ab01915eab94e20",
+   "size_bytes": 13781
+  },
+  {
+   "path": "streamlit_app/services/llm_service.py",
+   "sha256": "cf29b27ed64f49ba4ac39b0a4266e9d0737f95b691086288da2d189a8b0b7fa5",
+   "size_bytes": 51001
+  },
+  {
+   "path": "streamlit_app/services/match_analytics_service.py",
+   "sha256": "0d59a2d716b659f2f4a80ec41ce8e25fd33107195d039917d146e236c9739706",
+   "size_bytes": 10881
+  },
+  {
+   "path": "streamlit_app/services/match_format_service.py",
+   "sha256": "6fcf2901b01cf90336c76900bf75b2839a8cbee4bdd00913d8ed53944b678710",
+   "size_bytes": 9455
+  },
+  {
+   "path": "streamlit_app/services/match_report_service.py",
+   "sha256": "f62036babf5de37876f1c63e36efc55e9efb0a6f36796549bc31eb6cbfb55ccd",
+   "size_bytes": 22237
+  },
+  {
+   "path": "streamlit_app/services/match_story.py",
+   "sha256": "5f96124fb6d019cea36bb94cf974c9b4d905ce962f237c89929264d8e642ec04",
+   "size_bytes": 16660
+  },
+  {
+   "path": "streamlit_app/services/match_visuals_service.py",
+   "sha256": "b851de59cd579be86c716b2ccc351d65c0ba85c8d5cdbb1d63faaf1c7f6eaffb",
+   "size_bytes": 16615
+  },
+  {
+   "path": "streamlit_app/services/measurement_plausibility.py",
+   "sha256": "474d1685f2a5600e2a1ddb6e5b6d83e36f89a0adb66a38e06716b951ecf6ee60",
+   "size_bytes": 6014
+  },
+  {
+   "path": "streamlit_app/services/measurement_quality/__init__.py",
+   "sha256": "baf4cc4cac393464f87fec59d01ecc26e095887c43323329a5c766e4d6288e6c",
+   "size_bytes": 1479
+  },
+  {
+   "path": "streamlit_app/services/measurement_quality/quality_models.py",
+   "sha256": "318db3bc4fa87c8e9d11d8da2bef038b00470e21102494a4a55a213bc8e64300",
+   "size_bytes": 3549
+  },
+  {
+   "path": "streamlit_app/services/measurement_quality/quality_report.py",
+   "sha256": "8d674e86fe4957c527905aa541b44e5084222cc02356bc09e61dc82c720d83d7",
+   "size_bytes": 3266
+  },
+  {
+   "path": "streamlit_app/services/measurement_quality/quality_rules.py",
+   "sha256": "91f5a9ff04e5fe9377aed96ddc347c84a357ba2594ed497846b49e10fcd03d01",
+   "size_bytes": 8783
+  },
+  {
+   "path": "streamlit_app/services/measurement_quality/quality_service.py",
+   "sha256": "2f0af530d65033ecba71a2d736a54765143a8d9ea94f09e97561bb4eeb494485",
+   "size_bytes": 9638
+  },
+  {
+   "path": "streamlit_app/services/movement_reliability.py",
+   "sha256": "a6d6bb2d5232f89eaf566a31ae9e45249280b0ce3764ef7c6036eb2757af449e",
+   "size_bytes": 2289
+  },
+  {
+   "path": "streamlit_app/services/output_safety.py",
+   "sha256": "876a120bb42cfc9a1aef8ac8740170eff4316790d5cb529eb8bd1698ebf744f8",
+   "size_bytes": 6751
+  },
+  {
+   "path": "streamlit_app/services/performance_summary_service.py",
+   "sha256": "b407e196ffa97ae1e21d702e0ed4b94e01d52be5b42bd2b2a7f422fe40803d2b",
+   "size_bytes": 18364
+  },
+  {
+   "path": "streamlit_app/services/pipeline_service.py",
+   "sha256": "62f3ecc9dba734fed339f87020536588c660ba5f33a6e3c16ef54f7bec624667",
+   "size_bytes": 30215
+  },
+  {
+   "path": "streamlit_app/services/player_display_service.py",
+   "sha256": "dfc8bda64705d70a1cd1ce08c0085935b7ddfabb3521bbc42ae21e8cf0f8eaff",
+   "size_bytes": 22949
+  },
+  {
+   "path": "streamlit_app/services/player_identity_service.py",
+   "sha256": "2f944c8b82afb70ccd7897a41f72f7139c005d3e4829d48803a30e07786f47db",
+   "size_bytes": 13358
+  },
+  {
+   "path": "streamlit_app/services/player_journey.py",
+   "sha256": "6b6279beb1765d3a7c97215f8da3df62e21260c323b6caed18354d13a0d7fe8b",
+   "size_bytes": 10436
+  },
+  {
+   "path": "streamlit_app/services/player_performance_service.py",
+   "sha256": "c30be04661470a8864deeb53ed823a391c4ff1cc32e7158164a78ee9113baeb3",
+   "size_bytes": 20175
+  },
+  {
+   "path": "streamlit_app/services/player_reference/__init__.py",
+   "sha256": "dd6d56703c8aea7f765a80cd774f6eeab8309a97fcdb42d9ab5d3d5a457b0d78",
+   "size_bytes": 1424
+  },
+  {
+   "path": "streamlit_app/services/player_reference/appearance_label.py",
+   "sha256": "fc010a8a0e7a0df4440ddd0e5ea7c19fd783950fcae41937d9bd63e2a7ff8984",
+   "size_bytes": 8374
+  },
+  {
+   "path": "streamlit_app/services/player_reference/appearance_report.py",
+   "sha256": "3d1f8df2c1507293ca4aab8747e1d1473085d524551d0a51f3cf6b629c2db1d7",
+   "size_bytes": 6246
+  },
+  {
+   "path": "streamlit_app/services/player_reference/reference_models.py",
+   "sha256": "416c8b7cc2366896b2687382680c6527a5f827c8463158f46e8b987f8212c4b4",
+   "size_bytes": 2859
+  },
+  {
+   "path": "streamlit_app/services/player_reference/reference_resolver.py",
+   "sha256": "3953cd24c8e11c145d8fcdbaf9fdf9e69ffe54b374fd816f543faaebeafe118d",
+   "size_bytes": 14119
+  },
+  {
+   "path": "streamlit_app/services/player_reference_resolver.py",
+   "sha256": "40b6b2fac4818470679fed15f9a65643f9677cdfc3ae3aa9f559f18dc34d4eeb",
+   "size_bytes": 27372
+  },
+  {
+   "path": "streamlit_app/services/project_annotation_service.py",
+   "sha256": "be1b3476ea57d9a09ab4cee8c14949860e564ce4f4f5a331630513d0ae4b3384",
+   "size_bytes": 78439
+  },
+  {
+   "path": "streamlit_app/services/rally_service.py",
+   "sha256": "4e1ced3b9304c8207d45fa50b28767496e146ac0fe01d1360f5f09d3d4c20b8d",
+   "size_bytes": 12935
+  },
+  {
+   "path": "streamlit_app/services/report_service/__init__.py",
+   "sha256": "67d111462b49d350361eaaebf0d2c39db82bc93c03e3353deb8a60c0c06b31fe",
+   "size_bytes": 4085
+  },
+  {
+   "path": "streamlit_app/services/report_service/availability_report.py",
+   "sha256": "5f4e2e98cc82d4b55ddced6f086c63f7bcb5d655dea483bd1ed257b9618ee5c8",
+   "size_bytes": 2108
+  },
+  {
+   "path": "streamlit_app/services/report_service/comparison_report.py",
+   "sha256": "d463878e93514afd3db9ff692706590458445a34b466d30efc003ca48e098470",
+   "size_bytes": 12527
+  },
+  {
+   "path": "streamlit_app/services/report_service/formatters.py",
+   "sha256": "5b175915919eb0740e08522cbd4bf4aca1d07c4224aa53a9c2aea052332103ec",
+   "size_bytes": 8603
+  },
+  {
+   "path": "streamlit_app/services/report_service/legacy.py",
+   "sha256": "5a25cfe3ee5b8c1fa496e5c793ca31db7301fbe10ceed1a39092726bf1e393ae",
+   "size_bytes": 20284
+  },
+  {
+   "path": "streamlit_app/services/report_service/missing_data.py",
+   "sha256": "f4eed0ad32104441a31c24b091a267f746be9061f49b00922d92d6e6ec9af5df",
+   "size_bytes": 5026
+  },
+  {
+   "path": "streamlit_app/services/report_service/movement_report.py",
+   "sha256": "3b6f255016d08cfac35b95355a491b38edbdb09137a5ab823a45fc48233360cc",
+   "size_bytes": 3616
+  },
+  {
+   "path": "streamlit_app/services/report_service/player_report.py",
+   "sha256": "b28dbccd9d73d07a13e8c3a273aa88c7a718bb19245446163a536f2d05f03361",
+   "size_bytes": 2497
+  },
+  {
+   "path": "streamlit_app/services/report_service/quality_report_service.py",
+   "sha256": "5cfc804a72a1160b5ad505ff6ea170cb970d8d37f12d301b9ec46df0ac8017bf",
+   "size_bytes": 9443
+  },
+  {
+   "path": "streamlit_app/services/report_service/report_service.py",
+   "sha256": "450a847c67a973bb7633fbe81b71bcd7c3a2c0c7bb3e6e3e599c34fdc6ede1a2",
+   "size_bytes": 6177
+  },
+  {
+   "path": "streamlit_app/services/session_service.py",
+   "sha256": "df3882e70ab15c1b95d6d049d017442e2c721aa057b7ad384ef781bb4d7ac20e",
+   "size_bytes": 5119
+  },
+  {
+   "path": "streamlit_app/services/shot_audit_service.py",
+   "sha256": "08a4a4b019c680f0a9518419ae52adc333f7bf31c932b62ef08f2870d53f7617",
+   "size_bytes": 16763
+  },
+  {
+   "path": "streamlit_app/services/shot_event_service.py",
+   "sha256": "77ab3298ffa5b375f3c1bf2300dfaf41e9940a3b610e1914a79acfc6700a1137",
+   "size_bytes": 26417
+  },
+  {
+   "path": "streamlit_app/services/shuttleset_service.py",
+   "sha256": "bc9c99c90daac886d19e87d5179a22a3a29457a3c8cf70e1344f4436c3b06533",
+   "size_bytes": 26255
+  },
+  {
+   "path": "streamlit_app/services/source_video_service.py",
+   "sha256": "0c0cd04fecb9e4191a0aee11bbc8085fb8c8817f7d4d9f176315ca8dd32f7b69",
+   "size_bytes": 19027
+  },
+  {
+   "path": "streamlit_app/services/stroke_annotation_service.py",
+   "sha256": "9f9560fae4c59340207d136d9a65705a1d86041d016ceda3faab2c97b25130da",
+   "size_bytes": 18250
+  },
+  {
+   "path": "streamlit_app/services/stroke_classification_service.py",
+   "sha256": "d0e3fe2f38d0619edb545de960837fc0a8924cd30ed09354033f698ca4103b89",
+   "size_bytes": 14410
+  },
+  {
+   "path": "streamlit_app/services/stroke_dataset_service.py",
+   "sha256": "abaa6159a86b891e8b398292374c686dd1ef10deab383e85ad580ea40ea642d2",
+   "size_bytes": 24266
+  },
+  {
+   "path": "streamlit_app/services/stroke_display_taxonomy.py",
+   "sha256": "95af827f5430b2a28863800740e378e80ec6b461a3284e5d5c1a95a0f315c934",
+   "size_bytes": 14204
+  },
+  {
+   "path": "streamlit_app/services/stroke_model_training_service.py",
+   "sha256": "82fd431d844785220e2cb18f941fb1dd087eb4ec5ca8c1241158333eb371026b",
+   "size_bytes": 60752
+  },
+  {
+   "path": "streamlit_app/services/stroke_report_diagnostics.py",
+   "sha256": "033cfad65d4a320b5add037a7984ae6bb92d67c36db9e2705308c0c388ec010f",
+   "size_bytes": 20599
+  },
+  {
+   "path": "streamlit_app/services/stroke_review_service.py",
+   "sha256": "5a71d360c2a6a2ab7e3cf7a87b26ccbb709785395a3b9cba3f6329ac4e58b175",
+   "size_bytes": 36526
+  },
+  {
+   "path": "streamlit_app/services/stroke_service.py",
+   "sha256": "7f99e585352d0cebd55f1c4ebaec59fc4ed58fce1a6d5fbe66699a24e91521d8",
+   "size_bytes": 48691
+  },
+  {
+   "path": "streamlit_app/services/stroke_training_set_service.py",
+   "sha256": "520f0d09a0d471ee4bd8c9319e2e24c9192e825171c702f7aac22d1727721c40",
+   "size_bytes": 74507
+  },
+  {
+   "path": "streamlit_app/services/trajectory_evidence_service.py",
+   "sha256": "a72b08131058f3712a776c445e477b974c32fa2ee9d8cf8e1dd8bca12e32468f",
+   "size_bytes": 11514
+  },
+  {
+   "path": "streamlit_app/services/trajectory_quality_service.py",
+   "sha256": "2e7dcf97d3efd18a43ade7a07d5c56c0ba1f447fa5a29573bc7c852e796175bd",
+   "size_bytes": 7756
+  },
+  {
+   "path": "streamlit_app/services/video_analysis_service.py",
+   "sha256": "253ba813af7b772381579c74d7a9568c13f6a0ad4325147535f17adfdc6f07e6",
+   "size_bytes": 27105
+  },
+  {
+   "path": "streamlit_app/services/video_eligibility_service.py",
+   "sha256": "5753cb309360558baf5a522b7e9442d01a3b9c46d70d27112ded81f8ae52019d",
+   "size_bytes": 42230
+  },
+  {
+   "path": "streamlit_app/services/visual_descriptor/__init__.py",
+   "sha256": "2615f2c68ce8c1fb10bf7c553bea67e8868d7633c82874e10d7de249389b5946",
+   "size_bytes": 2059
+  },
+  {
+   "path": "streamlit_app/services/visual_descriptor/composite_resolver.py",
+   "sha256": "a0f499abe501859b0fb637b17197ae1f850bc10869d2ccbdb3e77a003298977b",
+   "size_bytes": 8370
+  },
+  {
+   "path": "streamlit_app/services/visual_descriptor/court_position_descriptor.py",
+   "sha256": "51422e417c22db8fa3576a8955ff300d1ebb1057e6dbea6d3973b4ad6f2c63d2",
+   "size_bytes": 7163
+  },
+  {
+   "path": "streamlit_app/services/visual_descriptor/descriptor_service.py",
+   "sha256": "b4a589e194bf8e4371f60bd17d9ffbfc644010b2d15a0972a1e0741a5e95c3ee",
+   "size_bytes": 10751
+  },
+  {
+   "path": "streamlit_app/services/visual_descriptor/selection_context.py",
+   "sha256": "ffc3048ebb1c682a8db215d0499f2053c1228b711b3ea52f92101b13aac0aa08",
+   "size_bytes": 4748
+  },
+  {
+   "path": "streamlit_app/ui/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size_bytes": 0
+  },
+  {
+   "path": "streamlit_app/ui/badminton_court.py",
+   "sha256": "e4f41b0017e5b4a398331c659461da603c5492e1bdc9b6fab128796c3e713188",
+   "size_bytes": 14634
+  },
+  {
+   "path": "streamlit_app/ui/interactive_charts.py",
+   "sha256": "015511efb43b7236cf6840bb24940f39d16f552ee1cb55faebfe6ff5c74d8e06",
+   "size_bytes": 15795
+  },
+  {
+   "path": "streamlit_app/ui/status_badges.py",
+   "sha256": "7bec4906b98606898e982da7513268865c80bbe168cf65f302848c76b2dfaedd",
+   "size_bytes": 3478
+  }
+ ],
+ "included_model_hashes": [],
+ "excluded_file_count": 1507,
+ "restricted_hashes_checked": 29161,
+ "runtime_model_dependencies": [
+  {
+   "model_id": "checkpoint:contact-detector",
+   "commercial_use": "COMMERCIAL_USE_BLOCKED",
+   "packaging": "NOT_APPROVED",
+   "in_image": false
+  },
+  {
+   "model_id": "checkpoint:stroke-classifier",
+   "commercial_use": "COMMERCIAL_USE_BLOCKED",
+   "packaging": "NOT_APPROVED",
+   "in_image": false
+  },
+  {
+   "model_id": "checkpoint:court-keypoints",
+   "commercial_use": "COMMERCIAL_USE_BLOCKED",
+   "packaging": "NOT_APPROVED",
+   "in_image": false
+  },
+  {
+   "model_id": "checkpoint:person-detector",
+   "commercial_use": "NEEDS_LEGAL_REVIEW",
+   "packaging": "NOT_APPROVED",
+   "in_image": false
+  },
+  {
+   "model_id": "checkpoint:racket-detector",
+   "commercial_use": "NEEDS_LEGAL_REVIEW",
+   "packaging": "NOT_APPROVED",
+   "in_image": false
+  },
+  {
+   "model_id": "checkpoint:shuttle-detector",
+   "commercial_use": "NEEDS_LEGAL_REVIEW",
+   "packaging": "NOT_APPROVED",
+   "in_image": false
+  },
+  {
+   "model_id": "model:vitpose-base-simple",
+   "commercial_use": "NOT_APPROVED",
+   "packaging": "NOT_APPROVED",
+   "in_image": false
+  }
+ ],
+ "warnings": [
+  "7 core runtime model role(s) are not PACKAGE_APPROVED in the runtime model registry: rt.person-detector, rt.racket-detector, rt.shuttle-detector, rt.court-keypoints, rt.pose-vitpose-b, rt.contact-detector, rt.stroke-classifier",
+  "7 runtime model(s) have no approved packaging decision: checkpoint:contact-detector, checkpoint:stroke-classifier, checkpoint:court-keypoints, checkpoint:person-detector, checkpoint:racket-detector, checkpoint:shuttle-detector, model:vitpose-base-simple"
+ ]
+}

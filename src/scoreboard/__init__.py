@@ -21,3 +21,6 @@ UNCERTAIN READINGS ARE NEVER ACCEPTED SILENTLY. Every digit carries its correlat
 over the next-best digit; a reading below either bound is UNCERTAIN and takes no part in the score
 history, and every uncertain or unreadable sample is counted and kept for inspection.
 """
+from streamlit_app.security import boundary as _boundary  # noqa: E402
+
+_boundary.activate()      # the scoreboard store is keyed by analysis id: same access mode

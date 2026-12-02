@@ -1,0 +1,10 @@
+# Development environment: everything in training.in plus test, experiment-tracking and data tools.
+# The pinned set is development.lock.txt (a full freeze of .venv313). Never installed in an image.
+-r training.in
+pytest
+mlflow
+wandb
+clearml
+tensorboard
+roboflow
+yt-dlp

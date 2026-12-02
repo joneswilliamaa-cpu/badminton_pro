@@ -25,13 +25,14 @@ from streamlit_app.dashboard import state as ST                           # noqa
 from streamlit_app.dashboard.components import empty_state as ES          # noqa: E402
 from streamlit_app.dashboard.components import player_card as PC          # noqa: E402
 from streamlit_app.dashboard.pillars import player_comparison as PC2      # noqa: E402
+from streamlit_app.services import output_safety as SAFE                # noqa: E402
 
 CHOOSE = "Choose a player…"
 
 
 def _picker(ctx, side: str, heading: str, key: str):
     """A labelled chooser with a preview card. It never pre-selects a player."""
-    st.markdown(f"<div class='bd-section'>{heading}</div>", unsafe_allow_html=True)
+    st.markdown(f"<div class='bd-section'>{SAFE.text(heading)}</div>", unsafe_allow_html=True)
     options = [CHOOSE] + list(ctx["tracks"])
     stored = ST.get(side, ctx["analysis"])
     label = ctx["labels"].get(stored)

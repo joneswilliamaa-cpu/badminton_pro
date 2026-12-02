@@ -1,0 +1,142 @@
+{
+ "gate": "production_release_gate/1",
+ "evaluated_at": "2026-11-18T12:36:22",
+ "overall": "RELEASE_BLOCKED",
+ "fails_closed": true,
+ "passed": [
+  "tenant_enforcement",
+  "security_tests"
+ ],
+ "not_passed": [
+  "authentication",
+  "models",
+  "datasets",
+  "rights_and_consent",
+  "dependencies",
+  "deployment"
+ ],
+ "commercial_release": "BLOCKED",
+ "note": "Passing this gate is an engineering condition only; it is not legal, rights, model or dataset approval.",
+ "checks": [
+  {
+   "condition": "authentication",
+   "status": "PENDING_CONFIGURATION",
+   "evidence": {
+    "missing": [
+     "sign-in mode",
+     "proxy shared secret",
+     "role mapping file",
+     "oauth2-proxy provider settings",
+     "TLS certificate"
+    ],
+    "real_sign_in_tested": false
+   },
+   "reasons": [
+    "provider configuration is incomplete: sign-in mode, proxy shared secret, role mapping file, oauth2-proxy provider settings, TLS certificate"
+   ]
+  },
+  {
+   "condition": "tenant_enforcement",
+   "status": "PASS",
+   "evidence": {
+    "production_mode": "ENFORCED",
+    "image_runs_gated_entry": true,
+    "image_sets_production_mode": true,
+    "service_boundary_hooks": true
+   },
+   "reasons": []
+  },
+  {
+   "condition": "models",
+   "status": "PENDING_OWNER_ACTION",
+   "evidence": {
+    "models": 15,
+    "approved": 0,
+    "not_approved": [
+     "rt.person-detector",
+     "rt.racket-detector",
+     "rt.shuttle-detector",
+     "rt.court-keypoints",
+     "rt.pose-vitpose-b",
+     "rt.contact-detector",
+     "rt.stroke-classifier",
+     "cond.llm-narration-qwen2.5-1.5b",
+     "cond.ai-coach-qwen2.5-1.5b-instruct-ollama",
+     "cond.jersey-vlm-qwen3-vl-8b-ollama",
+     "cond.jersey-ocr-easyocr",
+     "cond.person-reid",
+     "cond.shuttleset22-tabular-stroke",
+     "cond.nine-class-temporal-stroke",
+     "cond.doubles-hitter-stroke"
+    ]
+   },
+   "reasons": [
+    "15 of 15 runtime models carry no owner + legal approval bound to their checkpoint"
+   ]
+  },
+  {
+   "condition": "datasets",
+   "status": "PENDING_OWNER_ACTION",
+   "evidence": {
+    "files_by_status": {
+     "NEEDS_LEGAL_REVIEW": 131753,
+     "UNKNOWN_PROVENANCE": 3125,
+     "RESTRICTED_BROADCAST": 11435,
+     "RESEARCH_ONLY": 14663,
+     "LICENSED_DATASET": 8314
+    },
+    "unrecognised_statuses": []
+   },
+   "reasons": [
+    "NEEDS_LEGAL_REVIEW: 131753 files",
+    "RESEARCH_ONLY: 14663 files",
+    "RESTRICTED_BROADCAST: 11435 files",
+    "UNKNOWN_PROVENANCE: 3125 files",
+    "LICENSED_DATASET assets still need a dataset approval record; none exists"
+   ]
+  },
+  {
+   "condition": "rights_and_consent",
+   "status": "PENDING_OWNER_ACTION",
+   "evidence": {
+    "consent_declarations": 0,
+    "declaration_status": "EMPTY"
+   },
+   "reasons": [
+    "no participant consent declaration exists; no first-party footage is cleared"
+   ]
+  },
+  {
+   "condition": "dependencies",
+   "status": "PENDING_DOCKER",
+   "evidence": {
+    "runtime_lock_present": true,
+    "in_image_check_record": false
+   },
+   "reasons": [
+    "no dependency check has been run inside a built image"
+   ]
+  },
+  {
+   "condition": "security_tests",
+   "status": "PASS",
+   "evidence": {
+    "record": "reports/ROUND004_SECURITY_TEST_RESULTS.json",
+    "passed": 159,
+    "failed": 0
+   },
+   "reasons": []
+  },
+  {
+   "condition": "deployment",
+   "status": "PENDING_DOCKER",
+   "evidence": {
+    "docker_on_this_machine": false,
+    "validated_image_record": false
+   },
+   "reasons": [
+    "no real container build has been validated"
+   ]
+  }
+ ]
+}

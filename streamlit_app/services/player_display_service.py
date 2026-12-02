@@ -46,6 +46,7 @@ WHAT THIS SERVICE DOES NOT DO
 from __future__ import annotations
 
 import io
+import threading
 import json
 import os
 import re
@@ -146,8 +147,8 @@ def track_order(track_id: Optional[str]):
     if match:
         return (0, int(bare), "")
     # Persistent player ids ("P1", "P12") order numerically too: P12 is not before P5.
-    # Doubles slots ("D1".."D4") likewise.
-    player = re.fullmatch(r"[PD](\d+)", bare)
+    # Doubles and singles slots ("D1".."D4", "S1", "S2") likewise.
+    player = re.fullmatch(r"[PDS](\d+)", bare)
     return (0, int(player.group(1)), "") if player else (1, 0, bare)
 
 
@@ -201,6 +202,9 @@ def assigned_names(analysis: Optional[Dict[str, Any]]) -> Dict[str, str]:
     return out
 
 
+_STORE_LOCK = threading.Lock()     # owner decision 18: one writer at a time
+
+
 def assign_name(analysis: Optional[Dict[str, Any]], track_id: str,
                 name: Optional[str]) -> Dict[str, Any]:
     """
@@ -211,12 +215,13 @@ def assign_name(analysis: Optional[Dict[str, Any]], track_id: str,
     video, session = video_id(analysis), analysis_id(analysis)
     key = scope_key(video, session, str(track_id))
     text = clean_name(name)
-    store = _load_store()
-    if text:
-        store[key] = text
-    else:
-        store.pop(key, None)
-    saved = _write_store(store)
+    with _STORE_LOCK:                # read, change, replace: never interleaved
+        store = _load_store()
+        if text:
+            store[key] = text
+        else:
+            store.pop(key, None)
+        saved = _write_store(store)
     return {"service_version": SERVICE_VERSION, "key": key, "name": text or None,
             "saved": saved, "video_id": video, "analysis_id": session,
             "track_id": str(track_id),
@@ -256,7 +261,7 @@ def _verified_identity(records: Optional[Sequence[dict]], analysis, track_id):
 
 
 def _slot_label(analysis: Optional[Dict[str, Any]], track_id: str) -> Optional[str]:
-    """A doubles slot's own default ("Near 1" .. "Far 2"): a court position, not a person."""
+    """A player slot's own default label ("Player 1".."Player 4"): an ordering, not a person."""
     ds = (analysis or {}).get("doubles_slots") or {}
     for slot, key in (ds.get("player_keys") or {}).items():
         if key == str(track_id):

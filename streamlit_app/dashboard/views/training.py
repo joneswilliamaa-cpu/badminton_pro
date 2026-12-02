@@ -28,6 +28,7 @@ from streamlit_app.services import coach_recommendations as REC            # noq
 from streamlit_app.dashboard.components import capability_panel as CP      # noqa: E402
 from streamlit_app.dashboard.components import empty_state as ES           # noqa: E402
 from streamlit_app.dashboard.pillars import pillar_layout as PLR           # noqa: E402
+from streamlit_app.services import output_safety as SAFE                # noqa: E402
 
 PARTS = (("What was measured", "measured"),
          ("What this may suggest", "suggests"),
@@ -36,7 +37,7 @@ PARTS = (("What was measured", "measured"),
 
 
 def card(entry) -> None:
-    st.markdown(f"<div class='bd-sub-head'>👤 {entry['player']}</div>",
+    st.markdown(f"<div class='bd-sub-head'>👤 {SAFE.text(entry['player'])}</div>",
                 unsafe_allow_html=True)
     if not entry["available"]:
         st.info(entry["message"])
@@ -72,7 +73,7 @@ def render(ctx) -> None:
     for row in result["reviews"]:
         if not row["reviews"]:
             continue
-        st.markdown(f"<div class='bd-sub-head'>👤 {row['player']}</div>",
+        st.markdown(f"<div class='bd-sub-head'>👤 {SAFE.text(row['player'])}</div>",
                     unsafe_allow_html=True)
         for review in row["reviews"]:
             st.markdown(f"- {review['recommendation']}")

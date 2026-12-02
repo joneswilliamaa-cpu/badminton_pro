@@ -1,0 +1,35 @@
+{
+ "id": "P05b",
+ "decision_id": "15",
+ "title": "Resource limits for the app container as required, owner-set values",
+ "files": [
+  {
+   "path": "deploy/secure/docker-compose.yml",
+   "sha256_before": "d3f6951394a100300ee24f73765f9a4d17ae2da42a4dbf0ddc1420159456aa6c",
+   "sha256_after": "3d2a585d8f883e6146fa8aadac3848a86572e0834a5d4af049b9d9254b82cd3f",
+   "line_endings": "LF",
+   "replacements": [
+    {
+     "old": "    networks: [backend]\n    expose: [\"8502\"]          # private network only; this service has no published port\n",
+     "new": "    networks: [backend]\n    expose: [\"8502\"]          # private network only; this service has no published port\n    # owner decision 15: limits are REQUIRED values, chosen by the owner for the host\n    # (ROUND005_RESOURCE_LIMIT_PROPOSAL.md); compose refuses to start without them\n    deploy:\n      resources:\n        limits:\n          cpus: \"${APP_CPU_LIMIT:?set APP_CPU_LIMIT (owner decision 15)}\"\n          memory: \"${APP_MEMORY_LIMIT:?set APP_MEMORY_LIMIT (owner decision 15)}\"\n    stop_grace_period: ${APP_STOP_GRACE:-60s}\n"
+    }
+   ]
+  }
+ ],
+ "expected_behaviour": "docker compose refuses to start the app until APP_CPU_LIMIT and APP_MEMORY_LIMIT are set; the values are the owner's (no value is chosen by this patch). Stop grace period defaults to 60 s so a running request can finish.",
+ "tests": [
+  "tests/test_secure_deployment.py",
+  "tests/test_production_release_gate.py"
+ ],
+ "owner_files": [],
+ "refreeze_required": false,
+ "reversible": true,
+ "risk_if_accepted": "the deployment needs two more settings; a GPU reservation is separate",
+ "risk_if_rejected_or_delayed": "one runaway analysis can starve the host; the release gate condition resource_limits stays PENDING_OWNER_ACTION",
+ "notes": "P05 rebuilt on docker-compose.yml as it stands after P08 (same replacement; new base hash). The original P05 is refused by its own hash guard after P08, by design.",
+ "schema": "owner_patch/1",
+ "status": "PREPARED_NOT_APPLIED",
+ "apply": "python -X utf8 scripts/owner_patch.py check reports/round005_owner_patches/P05.json, then apply ... --confirm --decision-ref REF",
+ "rollback": "python -X utf8 scripts/owner_patch.py revert reports/round005_owner_patches/P05.json --confirm",
+ "rebuilt_from": "reports/round005_owner_patches/P05.json"
+}

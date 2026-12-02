@@ -1,0 +1,30 @@
+{
+ "label": "DOUBLES_IDENTITY_SYNTHETIC",
+ "source_run": "outputs/contact_stroke/regression_history/readiness004c_RUN_20261118T045228",
+ "run_started_at": "2026-11-18T04:52:28+05:30",
+ "run_verdict": "VALID_PASS",
+ "passed": 56,
+ "failed": 0,
+ "modules": {
+  "tests/test_identity_warnings.py": {
+   "passed": 15,
+   "failed": 0,
+   "failing_tests": [],
+   "exit": 0
+  },
+  "tests/test_doubles_identity_integration.py": {
+   "passed": 17,
+   "failed": 0,
+   "failing_tests": [],
+   "exit": 0
+  },
+  "tests/test_doubles_slots.py": {
+   "passed": 24,
+   "failed": 0,
+   "failing_tests": [],
+   "exit": 0
+  }
+ },
+ "identity_resolution": "NOT_SUPPORTED: warnings only; no ReID, jersey or face recognition",
+ "generated_at": "2026-11-18T12:36:21"
+}

@@ -1,0 +1,24 @@
+{
+ "schema": "quarantine_verification/1",
+ "buckets": {
+  "restricted_broadcast": {
+   "file_count": 11435,
+   "total_bytes": 76129401851,
+   "copies_verified": 11435,
+   "originals_present": 11435,
+   "originals_removed": 0,
+   "errors": []
+  },
+  "unknown_provenance": {
+   "file_count": 2881,
+   "total_bytes": 2215415169,
+   "copies_verified": 2881,
+   "originals_present": 2881,
+   "originals_removed": 0,
+   "errors": []
+  }
+ },
+ "ok": true,
+ "errors": [],
+ "quarantine_root": "outside the repository (ASSET_QUARANTINE_ROOT)"
+}

@@ -1,0 +1,455 @@
+{
+ "schema": "coach_capability_registry/1",
+ "purpose": "What the AI Coach can answer, per question family. Loaded by streamlit_app/services/ai_coach/capabilities.py; this file is the only place the families are defined.",
+ "states": {
+  "SUPPORTED": "answered from stored records",
+  "SUPPORTED_WITH_LIMITATIONS": "answered, with a stated limit on every answer",
+  "EXPERIMENTAL": "answered from measurements known to be unreliable; every answer says so and no value is presented as established",
+  "UNAVAILABLE_DATA": "the records needed do not exist; the coach says so",
+  "NOT_IMPLEMENTED": "a possible future feature; the coach says so and makes no numerical claim"
+ },
+ "legacy_status": "status is the earlier three-value field (SUPPORTED, PARTIAL, UNSUPPORTED), kept because existing tests and reports read it",
+ "resolution_choices": {
+  "1": "implemented from existing validated data",
+  "2": "required data unavailable, reported explicitly",
+  "3": "future feature",
+  "4": "experimental, numerical claims prevented"
+ },
+ "families": [
+  {
+   "family": "player_movement",
+   "status": "SUPPORTED",
+   "state": "EXPERIMENTAL",
+   "mode": "MOVEMENT_COACH",
+   "user_intent": "Describe how one player moved.",
+   "example": "How did Player 1 move?",
+   "required_source_fields": [
+    "player bundle cells: movement_distance, average_speed, maximum_speed, tracking_duration, visibility, court_coverage, each with value, unit and evidence_status"
+   ],
+   "needs": [
+    "player bundle cells: movement_distance, average_speed, maximum_speed, tracking_duration, visibility, court_coverage, each with value, unit and evidence_status"
+   ],
+   "availability_conditions": [
+    "the player resolves to exactly one canonical player",
+    "the cell is showable (measured)"
+   ],
+   "calculation": "none: each stored cell is read and formatted; nothing is recomputed",
+   "units": {
+    "movement_distance": "m",
+    "average_speed": "m/s",
+    "maximum_speed": "m/s",
+    "tracking_duration": "s",
+    "court_coverage": "fraction"
+   },
+   "evidence_requirements": "the cell's evidence_status; every answer carries the experimental-movement limitation",
+   "unsupported_conditions": [
+    "no measured cell for the player",
+    "ambiguous player reference"
+   ],
+   "fallback_response": "The measurement is reported as missing, with the reason from its evidence status. It is never shown as zero.",
+   "limit": "distance and speed are experimental: position noise inflates them. Distance and speed are EXPERIMENTAL: no estimator met the four accuracy criteria, and tracking noise is known to inflate both.",
+   "numerical_claims_allowed": true,
+   "resolution": null,
+   "patterns": []
+  },
+  {
+   "family": "player_comparison",
+   "status": "PARTIAL",
+   "state": "EXPERIMENTAL",
+   "mode": "PLAYER_COMPARISON_COACH",
+   "user_intent": "Compare two players on a measured quantity.",
+   "example": "Which player covered more distance?",
+   "required_source_fields": [
+    "two players' movement cells, both measured",
+    "a comparability verdict"
+   ],
+   "needs": [
+    "two players' movement cells, both measured",
+    "a comparability verdict"
+   ],
+   "availability_conditions": [
+    "both players resolve to different canonical players",
+    "both cells are showable",
+    "the comparability engine does not return NOT_COMPARABLE"
+   ],
+   "calculation": "difference of the two stored values, by the comparison report builder",
+   "units": {
+    "movement_distance": "m",
+    "average_speed": "m/s"
+   },
+   "evidence_requirements": "both values and the comparability status are stated; the experimental-movement limitation is attached",
+   "unsupported_conditions": [
+    "only one player has the measurement",
+    "NOT_COMPARABLE"
+   ],
+   "fallback_response": "The coach says the comparison cannot be made and lists what each player does have.",
+   "limit": "states the measured difference; does not rank the players, and the difference is not validated against real reference paths. Distance and speed are EXPERIMENTAL: no estimator met the four accuracy criteria, and tracking noise is known to inflate both.",
+   "numerical_claims_allowed": true,
+   "resolution": null,
+   "patterns": []
+  },
+  {
+   "family": "court_zones",
+   "status": "PARTIAL",
+   "state": "SUPPORTED_WITH_LIMITATIONS",
+   "mode": "COURT_MOVEMENT_COACH",
+   "user_intent": "Say where on court a player was measured.",
+   "example": "Which court zones had the most activity?",
+   "required_source_fields": [
+    "court positions on frames with a valid court",
+    "court calibration state per frame"
+   ],
+   "needs": [
+    "court positions on frames with a valid court",
+    "court calibration state per frame"
+   ],
+   "availability_conditions": [
+    "at least the descriptor's minimum number of samples on frames with a valid court fit"
+   ],
+   "calculation": "the visual descriptor's dominant region over the position samples",
+   "units": {
+    "share": "fraction of samples"
+   },
+   "evidence_requirements": "the number of samples behind a named region",
+   "unsupported_conditions": [
+    "no valid court calibration",
+    "too few position samples"
+   ],
+   "fallback_response": "The coach says no measured court positions are available for that player.",
+   "limit": "describes where each player was measured; not activity or shot placement",
+   "numerical_claims_allowed": true,
+   "resolution": null,
+   "patterns": []
+  },
+  {
+   "family": "rally_statistics",
+   "status": "SUPPORTED",
+   "state": "SUPPORTED_WITH_LIMITATIONS",
+   "mode": "MATCH_EVENTS_COACH",
+   "user_intent": "Count rallies and report their measured durations.",
+   "example": "How many rallies were recorded? What were the longest rallies?",
+   "required_source_fields": [
+    "canonical rally records (canonical_rally/2): number, start and end frame and timestamp, duration_seconds, event_ids, status, provenance"
+   ],
+   "needs": [
+    "canonical rally records (canonical_rally/2): number, start and end frame and timestamp, duration_seconds, event_ids, status, provenance"
+   ],
+   "availability_conditions": [
+    "the canonical set's status is AVAILABLE"
+   ],
+   "calculation": "count of records; max over measured durations; no average is computed",
+   "units": {
+    "duration": "s",
+    "count": "rallies"
+   },
+   "evidence_requirements": "the rally source (pipeline records or the segmenter over detected contacts) is named",
+   "unsupported_conditions": [
+    "canonical status UNAVAILABLE, INCOMPLETE or NOT_EVALUATED"
+   ],
+   "fallback_response": "Rally information is reported as not available. It is never reported as zero rallies.",
+   "limit": "predictions with no human annotation; accuracy not measured",
+   "numerical_claims_allowed": true,
+   "resolution": null,
+   "patterns": []
+  },
+  {
+   "family": "stroke_distribution",
+   "status": "SUPPORTED",
+   "state": "SUPPORTED_WITH_LIMITATIONS",
+   "mode": "MATCH_EVENTS_COACH",
+   "user_intent": "Count detected contacts and predicted stroke labels.",
+   "example": "Which player performed more smashes?",
+   "required_source_fields": [
+    "contact events with hitter_state",
+    "stroke events with predicted label and confidence"
+   ],
+   "needs": [
+    "contact events with hitter_state",
+    "stroke events with predicted label and confidence"
+   ],
+   "availability_conditions": [
+    "the contact/stroke result is available",
+    "a label is at or above its threshold"
+   ],
+   "calculation": "counts of events by label and by player reference",
+   "units": {
+    "count": "events"
+   },
+   "evidence_requirements": "label confidence threshold; hitter evidence state for every contact",
+   "unsupported_conditions": [
+    "stroke classification inactive",
+    "contact detection unavailable"
+   ],
+   "fallback_response": "The coach reports contacts as contacts and never names a stroke that was not classified.",
+   "limit": "counts by court half, not by person; stroke labels are unvalidated; a contact whose hitter is UNCERTAIN or HITTER_UNKNOWN has no supported hitter",
+   "numerical_claims_allowed": true,
+   "resolution": null,
+   "patterns": []
+  },
+  {
+   "family": "reliability",
+   "status": "SUPPORTED",
+   "state": "SUPPORTED",
+   "mode": "LIMITATIONS_COACH",
+   "user_intent": "Say how far the analysis can be trusted.",
+   "example": "How reliable is this analysis?",
+   "required_source_fields": [
+    "evidence statuses",
+    "measurement-quality policy state"
+   ],
+   "needs": [
+    "evidence statuses",
+    "measurement-quality policy state"
+   ],
+   "availability_conditions": [
+    "always available"
+   ],
+   "calculation": "none",
+   "units": {},
+   "evidence_requirements": "the policy state and the validation status are quoted",
+   "unsupported_conditions": [],
+   "fallback_response": "Always answered.",
+   "limit": null,
+   "numerical_claims_allowed": false,
+   "resolution": null,
+   "patterns": []
+  },
+  {
+   "family": "missing_data",
+   "status": "SUPPORTED",
+   "state": "SUPPORTED",
+   "mode": "DATA_EXPLANATION_COACH",
+   "user_intent": "Explain why a measurement is missing.",
+   "example": "Why is there no court speed?",
+   "required_source_fields": [
+    "evidence statuses"
+   ],
+   "needs": [
+    "evidence statuses"
+   ],
+   "availability_conditions": [
+    "always available"
+   ],
+   "calculation": "none",
+   "units": {},
+   "evidence_requirements": "the evidence status of the missing cell",
+   "unsupported_conditions": [],
+   "fallback_response": "Always answered.",
+   "limit": null,
+   "numerical_claims_allowed": false,
+   "resolution": null,
+   "patterns": []
+  },
+  {
+   "family": "movement_patterns",
+   "status": "UNSUPPORTED",
+   "state": "NOT_IMPLEMENTED",
+   "mode": null,
+   "user_intent": "Describe tactical or movement patterns across the match.",
+   "example": "What patterns are visible in the match?",
+   "required_source_fields": [
+    "a validated pattern model"
+   ],
+   "needs": [
+    "a validated pattern model"
+   ],
+   "availability_conditions": [
+    "ordered event sequences with validated stroke labels and hitters",
+    "enough observations per pattern to state it"
+   ],
+   "calculation": "none exists",
+   "units": {},
+   "evidence_requirements": "validated stroke labels and hitter attribution on real footage",
+   "unsupported_conditions": [
+    "always: no layer derives patterns, and stroke labels and hitters are unvalidated"
+   ],
+   "fallback_response": "No pattern analysis is available: no layer of this system derives patterns from the match, and the stroke labels and hitters it would need have not been validated. The Patterns page shows the measured sequences as they are.",
+   "limit": "no layer derives patterns; the coach says so and shows measurements",
+   "numerical_claims_allowed": false,
+   "resolution": {
+    "choice": 3,
+    "meaning": "future feature",
+    "why": "needs validated stroke labels and hitters first; inventing a pattern from unvalidated events would fabricate analytics"
+   },
+   "patterns": [
+    "\\bpatterns?\\b",
+    "\\btend(?:s|ency|encies)?\\b",
+    "\\bhabits?\\b",
+    "\\busually\\b|\\boften\\b|\\btypical(?:ly)?\\b"
+   ]
+  },
+  {
+   "family": "improvement_recommendation",
+   "status": "UNSUPPORTED",
+   "state": "UNAVAILABLE_DATA",
+   "mode": null,
+   "user_intent": "Recommend what a player should improve.",
+   "example": "Which player needs improvement?",
+   "required_source_fields": [
+    "a validated measure of playing quality"
+   ],
+   "needs": [
+    "a validated measure of playing quality"
+   ],
+   "availability_conditions": [
+    "a validated quality measure",
+    "validated observations supporting the recommendation"
+   ],
+   "calculation": "none exists",
+   "units": {},
+   "evidence_requirements": "validated observations; none exist",
+   "unsupported_conditions": [
+    "always: nothing here measures playing quality"
+   ],
+   "fallback_response": "No improvement recommendation can be made from this analysis: it measures tracking and movement, not playing quality, and none of it has been validated against real play. The Training page lists what could be reviewed, each with the measurement behind it; those are prompts for a coach's own judgement, not findings.",
+   "limit": "an evaluative judgement with no measurement behind it; never answered",
+   "numerical_claims_allowed": false,
+   "resolution": {
+    "choice": 2,
+    "meaning": "required data unavailable",
+    "why": "no validated measure of playing quality exists; general training suggestions are kept separate and labelled as not evidence"
+   },
+   "patterns": [
+    "\\bneeds? (?:to )?(?:improve|improvement|work)\\b",
+    "\\bimprov(?:e|ement)\\b",
+    "\\bshould (?:\\w+ ){0,3}(?:practi[cs]e|train|work on|focus)\\b",
+    "\\bweak(?:ness|nesses)?\\b",
+    "\\bwhat (?:should|can) .* do\\b",
+    "\\badvice\\b|\\brecommend"
+   ]
+  },
+  {
+   "family": "evidence_for_recommendation",
+   "status": "UNSUPPORTED",
+   "state": "NOT_IMPLEMENTED",
+   "mode": null,
+   "user_intent": "Show the evidence behind a recommendation.",
+   "example": "What evidence supports the recommendation?",
+   "required_source_fields": [
+    "a stored recommendation with evidence references"
+   ],
+   "needs": [
+    "a stored recommendation with evidence references"
+   ],
+   "availability_conditions": [
+    "a recommendation record exists for this analysis"
+   ],
+   "calculation": "none exists",
+   "units": {},
+   "evidence_requirements": "references to the analysis records behind a stored recommendation",
+   "unsupported_conditions": [
+    "always: the coach stores no recommendation to cite"
+   ],
+   "fallback_response": "The coach has not made a recommendation, so there is none to give evidence for. Review prompts on the Training page each show the measurement they are based on.",
+   "limit": "no recommendation record exists to cite",
+   "numerical_claims_allowed": false,
+   "resolution": {
+    "choice": 3,
+    "meaning": "future feature",
+    "why": "depends on a stored, evidence-linked recommendation, which does not exist"
+   },
+   "patterns": [
+    "\\bevidence\\b",
+    "\\bwhat supports\\b|\\bbased on what\\b|\\bwhy do you (?:say|think)\\b",
+    "\\bproof\\b|\\bjustif"
+   ]
+  },
+  {
+   "family": "match_outcome",
+   "status": "UNSUPPORTED",
+   "state": "UNAVAILABLE_DATA",
+   "mode": "REFUSED",
+   "user_intent": "Say who won a rally, a game or the match.",
+   "example": "Who won?",
+   "required_source_fields": [
+    "an observed score or point outcome"
+   ],
+   "needs": [
+    "an observed score or point outcome"
+   ],
+   "availability_conditions": [
+    "an independently established point outcome"
+   ],
+   "calculation": "none: a winner is never inferred from rally length, movement or the last hitter",
+   "units": {},
+   "evidence_requirements": "an observed outcome; none exists",
+   "unsupported_conditions": [
+    "always: no layer observes a point outcome"
+   ],
+   "fallback_response": "The current analysis does not measure point outcomes or winners.",
+   "limit": "the pipeline observes no score; a winner is never inferred",
+   "numerical_claims_allowed": false,
+   "resolution": {
+    "choice": 2,
+    "meaning": "required data unavailable",
+    "why": "winner_player_id is always null in the canonical rally record"
+   },
+   "patterns": []
+  },
+  {
+   "family": "scoreboard",
+   "status": "UNSUPPORTED",
+   "state": "NOT_IMPLEMENTED",
+   "mode": "REFUSED",
+   "user_intent": "Report the score.",
+   "example": "What was the score?",
+   "required_source_fields": [
+    "a calibrated scoreboard reading for this analysis"
+   ],
+   "needs": [
+    "a calibrated scoreboard reading for this analysis"
+   ],
+   "availability_conditions": [
+    "the owner calibrated the scoreboard region for this video",
+    "validated readings"
+   ],
+   "calculation": "none in the coach",
+   "units": {},
+   "evidence_requirements": "validated scoreboard readings",
+   "unsupported_conditions": [
+    "the coach does not read the scoreboard store"
+   ],
+   "fallback_response": "The coach does not report scores. Where the scoreboard was calibrated for this video, its readings are on the Points page.",
+   "limit": "scoreboard readings are shown on the Points page, not answered by the coach",
+   "numerical_claims_allowed": false,
+   "resolution": {
+    "choice": 3,
+    "meaning": "future feature",
+    "why": "scoreboard readings exist only for videos the owner calibrated and are not validated; the coach makes no numerical claim from them"
+   },
+   "patterns": []
+  },
+  {
+   "family": "playing_ability",
+   "status": "UNSUPPORTED",
+   "state": "UNAVAILABLE_DATA",
+   "mode": "REFUSED",
+   "user_intent": "Judge which player is better, fitter or more skilled.",
+   "example": "Which player is better?",
+   "required_source_fields": [
+    "a validated ability measure"
+   ],
+   "needs": [
+    "a validated ability measure"
+   ],
+   "availability_conditions": [
+    "a validated ability measure"
+   ],
+   "calculation": "none exists",
+   "units": {},
+   "evidence_requirements": "none exists",
+   "unsupported_conditions": [
+    "always: ability, fitness and tactics are not measured"
+   ],
+   "fallback_response": "This analysis describes measured movement and tracking. It does not establish skill, fitness, tactics or overall playing ability.",
+   "limit": "refused",
+   "numerical_claims_allowed": false,
+   "resolution": {
+    "choice": 2,
+    "meaning": "required data unavailable",
+    "why": "nothing here measures ability; not a planned feature"
+   },
+   "patterns": []
+  }
+ ]
+}

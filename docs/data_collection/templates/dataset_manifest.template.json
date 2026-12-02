@@ -1,0 +1,63 @@
+{
+ "is_template": true,
+ "record_status": "TEMPLATE_NOT_A_RECORD",
+ "template_version": "dataset_manifest_template/1",
+ "how_to_use": "One manifest per dataset version. evaluation/data_readiness/readiness_gates.evaluate() reads a filled copy and returns every gate that fails. A dataset is not approved by filling this in: approval is the existing rights and review process.",
+ "dataset_version": null,
+ "intended_use": null,
+ "intended_use_options": [
+  "annotation",
+  "evaluation",
+  "training",
+  "commercial"
+ ],
+ "videos": [
+  {
+   "recording_id": null,
+   "sha256": null,
+   "session_id": null,
+   "match_id": null,
+   "recording_owner": null,
+   "provenance_record": null,
+   "participants": [
+    {
+     "participant_id": null,
+     "consent_document_reference": null
+    }
+   ],
+   "statuses": [],
+   "allowed_uses": [],
+   "reviewer_decision": null,
+   "derived_from": null,
+   "near_duplicate_groups": [],
+   "label_set_id": null,
+   "used_for": [],
+   "used_for_tuning": false
+  }
+ ],
+ "annotation": {
+  "annotators": [],
+  "independent": null,
+  "adjudicator": null,
+  "open_disagreements": null,
+  "ground_truth_version": null,
+  "agreement": {
+   "label_agreement": null,
+   "event_timing": null,
+   "box_iou": null,
+   "identity_agreement": null,
+   "rally_boundary": null
+  },
+  "annotation_block_source": "annotation_workflow.Task.annotation_block()"
+ },
+ "split": {
+  "<session_id>": "train | validation | test"
+ },
+ "split_note": "produced by readiness_gates.split(); whole sessions only",
+ "evaluation": {
+  "ground_truth_sha256": null,
+  "evaluator_version": null,
+  "test_partition_opened_on": null,
+  "results_reference": null
+ }
+}

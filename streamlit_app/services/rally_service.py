@@ -229,14 +229,17 @@ def winner(records: Optional[Sequence[dict]] = None,
 
 
 def participation(records: Optional[Sequence[dict]] = None,
-                  track_id: Optional[str] = None) -> Dict[str, Any]:
+                  track_id: Optional[str] = None,
+                  found: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
     """
     Which rallies a player was tracked during.
 
     Presence during a rally is a tracking fact and is reported as one. It is not
     participation in a point, and it says nothing about who was rallying with whom.
     """
-    found = segments(records)
+    # `found` lets the canonical rally service supply ITS rally windows, so presence is
+    # counted against the same rallies every page shows. Without it: the pipeline layer.
+    found = segments(records) if found is None else found
     frames = list(records or [])
     seen: List[int] = []
     from streamlit_app.services import player_identity_service as PIDS

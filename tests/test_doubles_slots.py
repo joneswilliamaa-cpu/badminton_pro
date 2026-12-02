@@ -4,8 +4,8 @@ Doubles: four canonical player slots (src/doubles_slots) and the dashboard's slo
 
     python tests/test_doubles_slots.py      (or pytest)
 
-Synthetic frame records with known positions, plus one read-only check on the stored doubles
-analysis (upload_7c6a4df767, the five-card video) when it is present. No model is run, no
+Synthetic frame records with known positions, plus read-only checks on the stored doubles and
+singles analyses when they are present (upload_fbc41c248c is the Overview five-player screenshot). No model is run, no
 stored analysis is written; slot documents go to a temporary folder.
 """
 from __future__ import annotations
@@ -28,8 +28,6 @@ from streamlit_app.services import doubles_slot_service as DSS             # noq
 _PASSED, _FAILED = [], []
 FPS = 30.0
 PX = 50.0                       # image pixels per court metre in the synthetic camera
-REAL = "upload_7c6a4df767"
-REAL_JSON = os.path.join(ROOT, "outputs", "analysis", f"{REAL}.json")
 
 
 # ============================================================ synthetic records
@@ -293,13 +291,15 @@ def test_14_the_view_gives_four_cards_and_keeps_the_identity_layer_as_diagnostic
         keys = [b["name"]["track_id"] for b in bundles]
         assert keys == ["D1", "D2", "D3", "D4"]
         labels = {k: e["label"] for k, e in PDS.resolve_all(v, keys).items()}
-        assert labels == {"D1": "Near 1", "D2": "Near 2", "D3": "Far 1", "D4": "Far 2"}
+        # the dashboard's default "Player N", near pair first; the side is its own column
+        assert labels == {"D1": "Player 1", "D2": "Player 2", "D3": "Player 3", "D4": "Player 4"}
+        assert [r["side"] for r in DSS.slot_rows(v)] == ["near", "near", "far", "far"]
         assert PIDS.banner(v) is None
         assert len(v["persistent_players"]) == 5                    # kept, not deleted
         assert v["player_identity_summary_persistent"]["player_count_status"] == \
             "PLAYER_IDENTITY_ANOMALY"
         note = DSS.notice(v)
-        assert "5 identities" in note["text"] and len(note["rows"]) == 4
+        assert "reported 5 participant identities" in note["text"] and len(note["rows"]) == 4
         assert a["players"][0]["analytics_player_id"].endswith("P1")   # input untouched
         assert os.path.exists(os.path.join(d, "synthetic_doubles.json"))
 
@@ -311,10 +311,13 @@ def test_15_a_slot_never_shares_a_number_with_a_persistent_player():
     assert PIDS.player_key_of("clip:player_P3") == "P3"
 
 
-def test_16_singles_and_failed_views_are_never_silent():
+def test_16_unknown_format_is_left_as_stored_and_failed_views_are_never_silent():
+    # 2026-11-05: singles now gets two slots (test_21); an analysis with no match mode (made
+    # before the identity layer) is the one left exactly as stored
     with tempfile.TemporaryDirectory() as d:
-        a = _analysis(d, [_record(f, _four(f)) for f in range(10)], mode="singles")
+        a = _analysis(d, [_record(f, _four(f)) for f in range(10)], mode=None)
         assert _view(a, d) is a
+        assert DSS.player_counts(a)["source"] == "STORED_PLAYERS"
         b = _analysis(d, [_record(f, _four(f)) for f in range(10)])
         b["jsonl"] = os.path.join(d, "missing.jsonl")
         v = _view(b, d)
@@ -341,48 +344,194 @@ def test_17_the_slot_document_is_reused_only_for_the_same_records():
         assert DR.load_or_resolve(a, _cfg, d)["frames"] == 20
 
 
-# ============================================================ the five-card video
-def test_18_the_stored_doubles_video_now_has_exactly_four_players():
-    if not os.path.exists(REAL_JSON):
-        print("    (skipped: the stored doubles analysis is not on this machine)")
+# ============================================================ the stored analyses
+STORED = os.path.join(ROOT, "outputs", "analysis")
+SHOT_JSON = os.path.join(STORED, "upload_fbc41c248c.json")     # the screenshot's analysis
+
+
+def _stored_canonical():
+    import glob
+    for p in sorted(glob.glob(os.path.join(STORED, "*.json"))):
+        try:
+            doc = json.load(open(p, encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if DSS.canonical_mode(doc) and os.path.exists(doc.get("jsonl") or ""):
+            yield p, doc
+
+
+def test_18_every_stored_doubles_and_singles_analysis_shows_its_canonical_count():
+    """Existing stored analyses stay compatible: each doubles one shows 4 players and each
+    singles one 2 (or fewer, reported, when a slot never filled), never more per frame or per
+    half, and no stored file is written."""
+    from streamlit_app.services import player_identity_service as PIDS
+    seen = 0
+    with tempfile.TemporaryDirectory() as d:
+        for path, raw in _stored_canonical():
+            before = os.path.getmtime(path)
+            DSS._CACHE.clear()
+            v = DSS.view(raw, out_dir=d)
+            sid = raw.get("session_id")
+            assert "doubles_slots_error" not in v, (sid, v.get("doubles_slots_error"))
+            mode = DSS.canonical_mode(raw)
+            expected = DSS.EXPECTED_BY_MODE[mode]
+            assert 1 <= len(v["players"]) <= expected, (sid, len(v["players"]))
+            assert v["player_identity"]["player_count"]["expected"] == expected
+            # raw diagnostics stay reachable beside the canonical players
+            c = DSS.player_counts(v)
+            assert c["source"] == "CANONICAL_SLOTS" and c["players"] == len(v["players"])
+            assert v["persistent_players"] == raw["players"]
+            res = PIDS.resolution(v)
+            capacity = 2 if mode == "doubles" else 1
+            with open(raw["jsonl"], encoding="utf-8") as fh:
+                for line in fh:
+                    rec = json.loads(line)
+                    for p in rec.get("players") or []:
+                        p.pop("player_id", None)
+                    PIDS.annotate_frames([rec], res)
+                    ids = [p["player_id"] for p in rec["players"] if p.get("player_id")]
+                    assert len(ids) == len(set(ids)) and len(ids) <= expected, (sid, rec["frame_index"])
+                    near = [k for k in ids if k in ("D1", "D2", "S1")]
+                    assert len(near) <= capacity and len(ids) - len(near) <= capacity
+            assert os.path.getmtime(path) == before, sid
+            seen += 1
+    print("    (%d stored doubles/singles analyses checked)" % seen)
+
+
+def test_19_the_screenshot_analysis_shows_four_players_on_every_page():
+    """upload_fbc41c248c (1,281 frames): Overview said 5. Five identity-layer participants -
+    the fifth (P6, trackers 13 + 17) a person standing at the far-right corner outside the
+    court - from 11 raw tracker ids."""
+    if not os.path.exists(SHOT_JSON):
+        print("    (skipped: the screenshot's analysis is not on this machine)")
         return
-    from streamlit_app.services import pipeline_service as PS
+    from streamlit_app.services import match_visuals_service as MV
+    from streamlit_app.services import player_identity_service as PIDS
     from streamlit_app.services import player_performance_service as PPS
-    before = os.path.getmtime(REAL_JSON)
-    orig = json.load(open(REAL_JSON, encoding="utf-8"))
-    assert len(orig["players"]) == 5                               # the bug, as stored
+    raw = json.load(open(SHOT_JSON, encoding="utf-8"))
+    if raw.get("frames") != 1281:
+        print("    (skipped: upload_fbc41c248c was re-analysed; the pinned facts no longer apply)")
+        return
+    assert len(raw["players"]) == 5                                # what the Overview counted
     with tempfile.TemporaryDirectory() as d:
         DSS._CACHE.clear()
-        v = DSS.view(orig, out_dir=d)
+        v = DSS.view(raw, out_dir=d)
+        c = DSS.player_counts(v)
+        assert (c["players"], c["expected"], c["raw_tracker_ids"], c["identity_participants"]) \
+            == (4, 4, 11, 5)
+        assert c["rejected"] == sum(c["rejected_by_reason"].values()) > 0
+        keys = [b["name"]["track_id"] for b in PPS.all_bundles(v)]
+        assert keys == ["D1", "D2", "D3", "D4"]
+        held = {t for segs in v["doubles_slots"]["segments"].values() for g in segs
+                for t in [g["tid"]]}
+        assert not held & {6, 9, 13, 17}                           # the corner person
+        res = PIDS.resolution(v)
+        frames = [json.loads(line) for line in open(raw["jsonl"], encoding="utf-8")]
+        PIDS.annotate_frames(frames, res)
+        court = MV.court(frames)
+        assert set(court["players"]) <= {"D1", "D2", "D3", "D4"}, set(court["players"])
+
+
+# ============================================================ the dashboard's entry points
+def test_20_a_finished_runs_result_gets_the_canonical_view():
+    """The bug: a fresh run's result went into the session straight from the analysis script,
+    so Overview counted the identity layer's participants until the analysis was reloaded."""
+    from streamlit_app.services import pipeline_service as PS
+    with tempfile.TemporaryDirectory() as d:
+        a = _analysis(d, [_record(f, _four(f)) for f in range(40)])
+        run = object.__new__(PS.AnalysisRun)
+        run.result, run.error, run.log = a, None, []
+        run.analysis_id, run.video_id, run.started = "synthetic_doubles", "v", 0.0
+        DSS._CACHE.clear()
+        orig = DSS._analytics_cfg
+        DSS._analytics_cfg = _cfg
+        orig_dir = DR.OUT_DIR
+        DR.OUT_DIR = d
+        try:
+            out = run._finish()
+        finally:
+            DSS._analytics_cfg, DR.OUT_DIR = orig, orig_dir
+        assert out["ok"] and DSS.is_view(out["result"])
+        assert [p["identity"]["player_id"] for p in out["result"]["players"]] == \
+            ["D1", "D2", "D3", "D4"]
+        assert len(out["result"]["persistent_players"]) == 5
+
+
+def test_21_singles_with_extra_false_positive_identities_shows_two_players():
+    with tempfile.TemporaryDirectory() as d:
+        recs = []
+        for f in range(60):
+            ps = [_player(1, 3.0, 2.5), _player(2, 3.0, 10.5)]
+            ps.append(_player(7, 0.3, 6.0, h=80.0))                # an umpire by the net post
+            if f >= 20:
+                ps.append(_player(8, 5.5, 12.8, h=70.0))           # a coach in the near half
+            recs.append(_record(f, ps))
+        a = _analysis(d, recs, mode="singles")
+        a["player_identity_summary"]["participants"] = 4
+        v = _view(a, d)
         assert "doubles_slots_error" not in v, v.get("doubles_slots_error")
-        assert len(PPS.all_bundles(v)) == 4
-        segs = v["doubles_slots"]["segments"]
-        held = {s: {g["tid"] for g in segs[s]} for s in segs}
-        # tracks 8 and 10 run straight through the frame-801..804 split into ONE slot each
-        assert sum(1 for s in held if 8 in held[s]) == 1
-        assert sum(1 for s in held if 10 in held[s]) == 1
-        # the passer-by (track 20) holds no slot; the far player's 12 / 17 / 21 share one
-        assert not any(20 in t for t in held.values())
-        assert any({12, 17, 21} <= t for t in held.values())
-        rec = json.load(open(DR.cache_path(REAL, d), encoding="utf-8"))
-        q = rec["quality"]
-        assert q["all_four_coverage"] >= 0.9
-        assert rec["analytics"]["failed_frames"] == 0
-        # the slot that only ever held track 16 reports exactly the identity layer's P4
-        by_key = {r["identity"]["player_id"]: r for r in v["players"]}
-        p4 = next(p for p in orig["players"] if p["identity"]["player_id"] == "P4")
-        d16 = next(r for r in by_key.values()
-                   if r["identity"]["doubles_slot"]["track_ids"] == [16])
-        assert d16["movement"]["cumulative_court_distance_m"]["value"] == \
-            p4["movement"]["cumulative_court_distance_m"]["value"]
-        fr = PS.frame_records(REAL)
-        for r in fr:
-            ids = [p.get("player_id") for p in r["players"] if p.get("player_id")]
-            assert len(ids) == len(set(ids)) and len(ids) <= 4
-    assert os.path.getmtime(REAL_JSON) == before
+        assert [p["identity"]["player_id"] for p in v["players"]] == ["S1", "S2"]
+        assert v["player_identity"]["player_count"]["status"] == "PLAYER_COUNT_CONSISTENT"
+        det = v["doubles_slots"]["detections"]
+        assert det["rejected_by_reason"].get(AS.SECOND_IN_HALF, 0) > 0
+        held = {g["tid"] for segs in v["doubles_slots"]["segments"].values() for g in segs}
+        assert held == {1, 2}
+        c = DSS.player_counts(v)
+        assert (c["players"], c["expected"], c["mode"]) == (2, 2, "singles")
+        from streamlit_app.services import player_display_service as PDS
+        labels = {k: e["label"] for k, e in PDS.resolve_all(v, ["S1", "S2"]).items()}
+        assert labels == {"S1": "Player 1", "S2": "Player 2"}
+        assert [r["side"] for r in DSS.slot_rows(v)] == ["near", "far"]
 
 
-def test_19_nothing_here_writes_a_stored_analysis_or_names_a_switch():
+def test_22_every_page_reads_the_same_canonical_players():
+    """Overview, Players, Court, Reports and the performance summary from ONE analysis."""
+    from streamlit_app.services import match_report_service as MR
+    from streamlit_app.services import match_visuals_service as MV
+    from streamlit_app.services import performance_summary_service as PF
+    from streamlit_app.services import player_identity_service as PIDS
+    from streamlit_app.services import player_performance_service as PPS
+    with tempfile.TemporaryDirectory() as d:
+        recs = [_record(f, _four(f) + [_player(9, 6.5, 0.1, h=60.0)]) for f in range(60)]
+        a = _analysis(d, recs)
+        v = _view(a, d)
+        DSS._CACHE.clear()
+        orig = DSS._analytics_cfg
+        DSS._analytics_cfg = _cfg
+        orig_dir = DR.OUT_DIR
+        DR.OUT_DIR = d
+        try:
+            canon = ["D1", "D2", "D3", "D4"]
+            assert [b["name"]["track_id"] for b in PPS.all_bundles(a)] == canon   # raw in
+            assert [b["name"]["track_id"] for b in PPS.all_bundles(v)] == canon   # view in
+            assert DSS.player_counts(a)["players"] == DSS.player_counts(v)["players"] == 4
+            frames = json.loads(json.dumps(recs))
+            PIDS.annotate_frames(frames, PIDS.resolution(v))
+            assert set(MV.court(frames)["players"]) == set(canon)   # rejected #9 not a player
+            result = {"events": [{"player_id": "PLAYER_01", "timestamp_seconds": 1.0,
+                                  "stroke": "Unknown"}], "rallies": []}
+            rep = MR.build(result, a)
+            assert rep["overview"]["players_detected"] == 4
+            assert rep["overview"]["players_with_attributed_contacts"] == 1
+            summ = PF.match_summary(result, a)
+            assert summ["players_detected"] == 4 and summ["players_with_attributed_contacts"] == 1
+        finally:
+            DSS._analytics_cfg, DR.OUT_DIR = orig, orig_dir
+
+
+def test_23_an_analysis_without_canonical_slots_keeps_its_old_counts():
+    from streamlit_app.services import match_report_service as MR
+    with tempfile.TemporaryDirectory() as d:
+        a = _analysis(d, [_record(f, _four(f)) for f in range(10)], mode=None)
+        result = {"events": [{"player_id": "PLAYER_01", "timestamp_seconds": 1.0,
+                              "stroke": "Unknown"}], "rallies": []}
+        rep = MR.build(result, a)
+        assert rep["overview"]["players_detected"] == 1            # unchanged meaning
+        assert rep["overview"]["players_source"] == "ATTRIBUTED_CONTACTS"
+        assert DSS.player_counts(a)["players"] == 5
+
+
+def test_24_nothing_here_writes_a_stored_analysis_or_names_a_switch():
     srcs = [os.path.join(ROOT, "src", "doubles_slots", f)
             for f in os.listdir(os.path.join(ROOT, "src", "doubles_slots")) if f.endswith(".py")]
     srcs.append(os.path.join(ROOT, "streamlit_app", "services", "doubles_slot_service.py"))

@@ -23,6 +23,7 @@ from __future__ import annotations
 import collections
 import csv
 import datetime
+import html
 import io
 import json
 import os
@@ -36,6 +37,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from streamlit_app.services import match_format_service as MF            # noqa: E402
+from streamlit_app.services import contact_attribution_service as CAS    # noqa: E402
 from streamlit_app.services import stroke_report_diagnostics as SRD      # noqa: E402
 
 
@@ -166,6 +168,13 @@ def build(result: Optional[Dict[str, Any]], analysis: Optional[Dict[str, Any]] =
     labels = list(model.get("stroke_labels") or model.get("labels")
                   or model.get("source_labels") or [])
     stroke_status = SRD.model_status(result, diagnostics)
+    # "Players" is the canonical player count every page shows (four doubles / two singles
+    # slots). The number of distinct attributed hitters is a different quantity - in doubles a
+    # hitter is a court HALF - and is kept under its own name.
+    from streamlit_app.services import doubles_slot_service as DSS
+    hitters = len([p for p in players if p["player"] != "Unattributed"])
+    counts = DSS.player_counts(analysis) if isinstance(analysis, dict) else {}
+    canonical = counts.get("players") if counts.get("source") == "CANONICAL_SLOTS" else None
 
     return {
         "available": True,
@@ -179,8 +188,10 @@ def build(result: Optional[Dict[str, Any]], analysis: Optional[Dict[str, Any]] =
             "resolution": video.get("resolution"),
             "fps": video.get("fps"),
             "frames_analysed": video.get("frames") or (analysis or {}).get("frames"),
-            "players_detected": len([p for p in players
-                                     if p["player"] != "Unattributed"]),
+            "players_detected": canonical if canonical is not None else hitters,
+            "players_with_attributed_contacts": hitters,
+            "players_source": "CANONICAL_SLOTS" if canonical is not None
+            else "ATTRIBUTED_CONTACTS",
             "contacts": len(events),
             "strokes_named": len(named),
             "strokes_unknown": len(unknown),
@@ -196,6 +207,11 @@ def build(result: Optional[Dict[str, Any]], analysis: Optional[Dict[str, Any]] =
         "pipeline_stages": (diagnostics or {}).get("stages"),
         "court_check": (diagnostics or {}).get("court"),
         "players": players,
+        # owner decision 16: the per-player table above counts the side decoder's
+        # assignment; this block counts only committed hitters (canonical_contact/1)
+        "players_counted_by": "side decoder assignment, not hitter attribution",
+        "hitter_attribution": CAS.report_section(
+            result, (analysis or {}).get("session_id")),
         # THE FORMAT HEADER. A file read on its own must say what a row is a total over,
         # because "player_01: 6 contacts" in a doubles export is two people's work and
         # nothing else in the file would reveal it.
@@ -321,10 +337,15 @@ def pdf_bytes(report: Dict[str, Any]) -> Optional[bytes]:
     from reportlab.platypus import (SimpleDocTemplate, Paragraph, Spacer, Table,
                                     TableStyle)
 
+    from streamlit_app.services import legal_attribution_service as LAS
+
+    legal = LAS.pdf_attribution()
+    frame_width = A4[0] - 36 * mm
     buffer = io.BytesIO()
     doc = SimpleDocTemplate(buffer, pagesize=A4, title="Badminton match report",
-                            leftMargin=18 * mm, rightMargin=18 * mm,
-                            topMargin=16 * mm, bottomMargin=16 * mm)
+                            leftMargin=18 * mm, rightMargin=18 * mm, topMargin=16 * mm,
+                            bottomMargin=max(16 * mm, LAS.footer_height(legal["footer"],
+                                                                        frame_width)))
     styles = getSampleStyleSheet()
     h1 = ParagraphStyle("h1", parent=styles["Heading1"], fontSize=18, spaceAfter=4)
     h2 = ParagraphStyle("h2", parent=styles["Heading2"], fontSize=12, spaceBefore=10,
@@ -445,5 +466,15 @@ def pdf_bytes(report: Dict[str, Any]) -> Optional[bytes]:
     story.append(Paragraph(meta["player_identity_note"], dim))
     story.append(Paragraph(meta["accuracy_note"], dim))
 
-    doc.build(story)
+    # Ownership, licence, dataset and third-party attribution, read from the records
+    # (legal_attribution_service), with the legal footer on every page.
+    for number, section in enumerate(legal["sections"], start=8):
+        story.append(Paragraph("%d. %s" % (number, section["title"]), h2))
+        for text in section["paragraphs"]:
+            story.append(Paragraph(html.escape(text), dim))
+
+    def footer(canvas, document):
+        LAS.draw_footer(canvas, document, legal["footer"])
+
+    doc.build(story, onFirstPage=footer, onLaterPages=footer)
     return buffer.getvalue()

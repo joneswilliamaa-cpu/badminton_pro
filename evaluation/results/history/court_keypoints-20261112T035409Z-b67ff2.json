@@ -1,0 +1,153 @@
+{
+ "schema": "benchmark_result/1",
+ "benchmark_id": "court_keypoints-20261112T035409Z-b67ff2",
+ "benchmark": "court_keypoints",
+ "timestamp_utc": "2026-11-12T03:54:09+00:00",
+ "git": {
+  "commit": "d516b481483891e650677688f77f74cbfb2548a5",
+  "tracked_files_modified": true,
+  "note": "uncommitted changes exist; the commit alone does not reproduce the tree"
+ },
+ "model_id": "rt.court-keypoints",
+ "model_sha256": "13b1db3f245423f20001b1f2ab55e4ac26fc3a8e8979c91ddee19203e3718309",
+ "config_hash": "03d7bfc9ec45468c515f1cedeaf82276cedead858ee5551f6f3bf97d6d1a2c3f",
+ "config": {
+  "synthetic_keypoint_trials": 840,
+  "keypoint_noise_px": [
+   0.5,
+   1.5,
+   3.0
+  ],
+  "outlier_counts": [
+   0,
+   2,
+   4,
+   6,
+   8,
+   10,
+   12
+  ],
+  "outlier_shift_px": [
+   20,
+   80
+  ],
+  "rendered_frames": 60,
+  "rendered_resolutions": [
+   [
+    1280,
+    720
+   ],
+   [
+    1920,
+    1080
+   ]
+  ],
+  "part": "B"
+ },
+ "dataset_id": "synthetic:rendered_courts",
+ "dataset_provenance": "SYNTHETIC_GENERATED (evaluation/synthetic/court_scene.py)",
+ "data_kind": "SYNTHETIC",
+ "ground_truth_version": "court_scene/1",
+ "environment": {
+  "python": "3.13.14",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+  "logical_cpus": 24,
+  "ram_gb": 63.7,
+  "torch": "2.13.0+cu126",
+  "cuda": "12.6",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "gpu_memory_gb": 12.0
+ },
+ "resolution": [
+  [
+   1280,
+   720
+  ],
+  [
+   1920,
+   1080
+  ]
+ ],
+ "frame_count": 270,
+ "processing_seconds": 31.09,
+ "metrics": {
+  "conditions": {
+   "static_720p": {
+    "frames": 60,
+    "valid_rate": 1.0,
+    "median_keypoint_error_px": 1.8759573911183036,
+    "median_reprojection_error_m_valid": 0.03807779588476096,
+    "max_reprojection_error_m_valid": 0.04098900101089493,
+    "prediction_jitter_px": 0.11826969217148234,
+    "error_jitter_px": 0.11826969217148234,
+    "ms_per_frame_two_passes": 39.98960000171792
+   },
+   "static_1080p": {
+    "frames": 60,
+    "valid_rate": 1.0,
+    "median_keypoint_error_px": 2.688549827547985,
+    "median_reprojection_error_m_valid": 0.040053365410427574,
+    "max_reprojection_error_m_valid": 0.040692523795177044,
+    "prediction_jitter_px": 0.23429607180098147,
+    "error_jitter_px": 0.23429607180098147,
+    "ms_per_frame_two_passes": 40.60850000678329
+   },
+   "pan_tilt_720p": {
+    "frames": 60,
+    "valid_rate": 1.0,
+    "median_keypoint_error_px": 1.9569432645204081,
+    "median_reprojection_error_m_valid": 0.03690547604983205,
+    "max_reprojection_error_m_valid": 0.04362063714796542,
+    "prediction_jitter_px": 3.1139583520220375,
+    "error_jitter_px": 0.8661863381539999,
+    "ms_per_frame_two_passes": 39.91610000230139
+   },
+   "noise_blur_jpeg40_720p": {
+    "frames": 30,
+    "valid_rate": 1.0,
+    "median_keypoint_error_px": 1.9187897299750887,
+    "median_reprojection_error_m_valid": 0.03977677202059346,
+    "max_reprojection_error_m_valid": 0.045585055164507324,
+    "prediction_jitter_px": 0.37707412715777583,
+    "error_jitter_px": 0.37707412715777583,
+    "ms_per_frame_two_passes": 39.94165000040084
+   },
+   "near_half_hidden_720p": {
+    "frames": 30,
+    "valid_rate": 1.0,
+    "median_keypoint_error_px": 11.843857971907514,
+    "median_reprojection_error_m_valid": 0.42432359628860905,
+    "max_reprojection_error_m_valid": 0.4338708005115798,
+    "prediction_jitter_px": 5.496501079318289,
+    "error_jitter_px": 5.496501079318289,
+    "ms_per_frame_two_passes": 44.1814500009059
+   },
+   "no_court_lines_720p": {
+    "frames": 30,
+    "valid_rate": 0.0,
+    "median_keypoint_error_px": 867.1804004142653,
+    "median_reprojection_error_m_valid": null,
+    "max_reprojection_error_m_valid": null,
+    "prediction_jitter_px": 102.94010593582529,
+    "error_jitter_px": 102.94010593582529,
+    "ms_per_frame_two_passes": 39.55895000399323
+   }
+  },
+  "model_load_seconds": 0.18,
+  "keypoint_confidence_floor": 0.15,
+  "registry_hash_matches_disk": true
+ },
+ "failure_count": 0,
+ "result": "SYNTHETIC_ONLY",
+ "acceptance": null,
+ "limitations": [
+  "rendered courts (flat colours, no players, no crowd): not real venues",
+  "the model is REPLACEMENT_REQUIRED for commercial use (trained partly on broadcast frames); this is a technical measurement only",
+  "real-venue accuracy: NOT_EVALUATED_NO_ELIGIBLE_DATA (no cleared annotated court frames)"
+ ],
+ "evidence": [
+  "player_tracking/court_mapper.py",
+  "evaluation/synthetic/court_scene.py"
+ ]
+}

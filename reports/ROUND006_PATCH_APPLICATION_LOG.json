@@ -1,0 +1,277 @@
+{
+ "schema": "patch_application_log/1",
+ "round": "BADMINTON-PRODUCTION-READINESS-006",
+ "approvals_record": "outputs/stroke_classification/rollback/production_readiness_006_20261119/OWNER_APPROVALS.json",
+ "approvals_record_sha256": "80482bdbdd62a691ea82e280a1f468e7723c336f4a54fe3223b522162dbbf0cc",
+ "entries": [
+  {
+   "patch": "P09",
+   "decision_id": "1a/1b/1c/1f",
+   "title": "Reject the round-004 edits to your three files (restore their pre-round-004 bytes)",
+   "patch_file_sha256": "c096bca9b711d2154ae54315a4ed477d7def155ef4a5e22f3b9a14862f0852ed",
+   "applied_at": "2026-11-20T00:05:53",
+   "files": [
+    {
+     "path": "streamlit_app/services/event_report_service.py",
+     "sha256_before": "fab6cdc6a0bbb8f56817826b3386a76b874028a49ef791878466a0c3da1e5cd5",
+     "sha256_after": "8e3b179a9a5a9268e454d15eb1479e1538a4ec543fb722fd68730385f34ff004"
+    },
+    {
+     "path": "streamlit_app/dashboard/views/players.py",
+     "sha256_before": "898afab51834532d37be9a4e251d653a647f1967c105e00cf60317f7dd52b465",
+     "sha256_after": "381ab2f637ff0e34a386ed6e45fa7a50a2e3c09c666cc5a929e474a03e565138"
+    },
+    {
+     "path": "streamlit_app/dashboard/views/overview.py",
+     "sha256_before": "dc41a0c8d55f8cf7cb3bbffcd5871c5df08549d8d055d9fc0e88eb922b2b5011",
+     "sha256_after": "d7e5551c86cc73f730cfda521870435dbdf1cb08aa2af1102b8470ee1a4dd07d"
+    }
+   ],
+   "tool_output": "apply P09 (decision 1a/1b/1c): DONE (3 file(s)); decision reference: owner approval recorded in outputs/stroke_classification/rollback/production_readiness_006_20261119/OWNER_APPROVALS.json (decision 1a/1b/1c/1f)",
+   "rollback": "python -X utf8 scripts/owner_patch.py revert reports/round005_owner_patches/P09.json --confirm"
+  },
+  {
+   "patch": "P01",
+   "decision_id": "1d",
+   "title": "N4: experimental label on every distance and speed metric tile",
+   "patch_file_sha256": "5227fe483f2cdce38e64ca104806d95ef2aafc09fac38a2e9a76b918bebb1803",
+   "applied_at": "2026-11-20T00:05:54",
+   "files": [
+    {
+     "path": "streamlit_app/dashboard/components/metric_card.py",
+     "sha256_before": "3c3405eded3d91da8788d8cff7826454af612d68c044048fce8871e8a67adb64",
+     "sha256_after": "3ee4d925b6769de0e07d9f17884355c2d01c6e55153cfeee19b6d66ac3dc19bf"
+    }
+   ],
+   "tool_output": "apply P01 (decision 1d): DONE (1 file(s)); decision reference: owner approval recorded in outputs/stroke_classification/rollback/production_readiness_006_20261119/OWNER_APPROVALS.json (decision 1d)",
+   "rollback": "python -X utf8 scripts/owner_patch.py revert reports/round005_owner_patches/P01.json --confirm"
+  },
+  {
+   "patch": "P02",
+   "decision_id": "1e",
+   "title": "N5: enforce the video container signature on the single-user upload path",
+   "patch_file_sha256": "9e1a584dcf0ec6b4f5f154ae29c89403ec8d778a5e7fb8a056242c8e2d786f3f",
+   "applied_at": "2026-11-20T00:05:54",
+   "files": [
+    {
+     "path": "streamlit_app/services/pipeline_service.py",
+     "sha256_before": "f3aa04b4c1022baeeb7e030d784bec71434c064868e490a494d88ee34dc04e84",
+     "sha256_after": "62f3ecc9dba734fed339f87020536588c660ba5f33a6e3c16ef54f7bec624667"
+    }
+   ],
+   "tool_output": "apply P02 (decision 1e): DONE (1 file(s)); decision reference: owner approval recorded in outputs/stroke_classification/rollback/production_readiness_006_20261119/OWNER_APPROVALS.json (decision 1e)",
+   "rollback": "python -X utf8 scripts/owner_patch.py revert reports/round005_owner_patches/P02.json --confirm"
+  },
+  {
+   "patch": "P03",
+   "decision_id": "2",
+   "title": "Blank the legacy player_id for UNCERTAIN and HITTER_UNKNOWN contacts",
+   "patch_file_sha256": "9742a0b60b7bd1abfb73f14f67dce62b962e07cdd3e618d1ce4300e7f95abb6c",
+   "applied_at": "2026-11-20T00:05:54",
+   "files": [
+    {
+     "path": "streamlit_app/services/hitter_evidence_service.py",
+     "sha256_before": "3ff13ae05d95ff8ac772bb11ff28675cdd41c48da2cdd3413470ef4534a0b493",
+     "sha256_after": "aa7cf00f0026c554e6054639895533a4fa616ed9678f5173b872acbc5975c8f5"
+    }
+   ],
+   "tool_output": "apply P03 (decision 2): DONE (1 file(s)); decision reference: owner approval recorded in outputs/stroke_classification/rollback/production_readiness_006_20261119/OWNER_APPROVALS.json (decision 2)",
+   "rollback": "python -X utf8 scripts/owner_patch.py revert reports/round005_owner_patches/P03.json --confirm"
+  },
+  {
+   "patch": "P04",
+   "decision_id": "5",
+   "title": "Per-run stopwatch and failure counter in src/unified_pipeline.py (O7, O19)",
+   "patch_file_sha256": "f1cd43d4c587fc24edb444ffa1ffe1025b2976486586521b9f6b98a6d5970b9b",
+   "applied_at": "2026-11-20T00:05:54",
+   "files": [
+    {
+     "path": "src/unified_pipeline.py",
+     "sha256_before": "a1c03f4ebc21de884ea53efa6ce85f4d7337fb358a6c36c6318c093fc7ea34d1",
+     "sha256_after": "f3f6eff0c305987157a1db168c05665c3408246b74158dc35bc14ec2db6ac7b2"
+    }
+   ],
+   "tool_output": "apply P04 (decision 5): DONE (1 file(s)); decision reference: owner approval recorded in outputs/stroke_classification/rollback/production_readiness_006_20261119/OWNER_APPROVALS.json (decision 5)",
+   "rollback": "python -X utf8 scripts/owner_patch.py revert reports/round005_owner_patches/P04.json --confirm"
+  },
+  {
+   "patch": "P06",
+   "decision_id": "16",
+   "title": "Match report: per-player counts by hitter state beside the decoder table",
+   "patch_file_sha256": "aff04d97d8bd7e2b244601510bae087c27f3a2b58d236e585da79be77303c243",
+   "applied_at": "2026-11-20T00:05:55",
+   "files": [
+    {
+     "path": "streamlit_app/services/match_report_service.py",
+     "sha256_before": "71a23fc8697e0bdb54bf7dc8dad7faf02f07e6208266993306b8ff5049051c03",
+     "sha256_after": "f62036babf5de37876f1c63e36efc55e9efb0a6f36796549bc31eb6cbfb55ccd"
+    }
+   ],
+   "tool_output": "apply P06 (decision 16): DONE (1 file(s)); decision reference: owner approval recorded in outputs/stroke_classification/rollback/production_readiness_006_20261119/OWNER_APPROVALS.json (decision 16)",
+   "rollback": "python -X utf8 scripts/owner_patch.py revert reports/round005_owner_patches/P06.json --confirm"
+  },
+  {
+   "patch": "P07",
+   "decision_id": "18",
+   "title": "Serialise display-name writes inside player_display_service (root fix)",
+   "patch_file_sha256": "ceb7285d4f9e12eecb55a8f25855d27a19ad5f97146ba515746d6060a14e4647",
+   "applied_at": "2026-11-20T00:05:55",
+   "files": [
+    {
+     "path": "streamlit_app/services/player_display_service.py",
+     "sha256_before": "ab579086c6e5cfafd134b7db471690e22f4dba65681ed8624e29d0eefd738cae",
+     "sha256_after": "dfc8bda64705d70a1cd1ce08c0085935b7ddfabb3521bbc42ae21e8cf0f8eaff"
+    }
+   ],
+   "tool_output": "apply P07 (decision 18): DONE (1 file(s)); decision reference: owner approval recorded in outputs/stroke_classification/rollback/production_readiness_006_20261119/OWNER_APPROVALS.json (decision 18)",
+   "rollback": "python -X utf8 scripts/owner_patch.py revert reports/round005_owner_patches/P07.json --confirm"
+  },
+  {
+   "patch": "P08",
+   "decision_id": "19",
+   "title": "Give the production container a writable, persistent data volume",
+   "patch_file_sha256": "60f077ef4c2d2413f927ff8d993dead6df04f53fd8e4f5e0eb0edd347b5620b2",
+   "applied_at": "2026-11-20T00:05:55",
+   "files": [
+    {
+     "path": "deploy/secure/docker-compose.yml",
+     "sha256_before": "673fdf15f08fb5216c798537cc991fff2f596a880b019ee1cd61ae305833ec1b",
+     "sha256_after": "d3f6951394a100300ee24f73765f9a4d17ae2da42a4dbf0ddc1420159456aa6c"
+    },
+    {
+     "path": "Dockerfile",
+     "sha256_before": "b698a28c51382121d6e505c3690f74f87703e1993a74be6d12619290563b60ef",
+     "sha256_after": "dd6e34c3c1fdbd88ec03f5c09e2d18efbb64dcbc6e192c7f29527d80bb749b1a"
+    }
+   ],
+   "tool_output": "apply P08 (decision 19): DONE (2 file(s)); decision reference: owner approval recorded in outputs/stroke_classification/rollback/production_readiness_006_20261119/OWNER_APPROVALS.json (decision 19)",
+   "rollback": "python -X utf8 scripts/owner_patch.py revert reports/round005_owner_patches/P08.json --confirm"
+  },
+  {
+   "patch": "P05b",
+   "decision_id": "15a",
+   "title": "Resource limits for the app container as required, owner-set values",
+   "patch_file_sha256": "bdd20cbaea2e8bccfa3c7fdb70a2d00fba3400bdf989ce772bb249c68890e7ec",
+   "applied_at": "2026-11-20T00:07:00",
+   "files": [
+    {
+     "path": "deploy/secure/docker-compose.yml",
+     "sha256_before": "d3f6951394a100300ee24f73765f9a4d17ae2da42a4dbf0ddc1420159456aa6c",
+     "sha256_after": "3d2a585d8f883e6146fa8aadac3848a86572e0834a5d4af049b9d9254b82cd3f"
+    }
+   ],
+   "tool_output": "apply P05b (decision 15): DONE (1 file(s)); decision reference: owner approval recorded in outputs/stroke_classification/rollback/production_readiness_006_20261119/OWNER_APPROVALS.json (decision 15a)",
+   "rollback": "python -X utf8 scripts/owner_patch.py revert reports/round006_owner_patches/P05b.json --confirm"
+  },
+  {
+   "patch": "P11",
+   "decision_id": "20",
+   "title": "ADMIN without manage_users (least privilege)",
+   "patch_file_sha256": "b56329dd9df163632db1cd8228a7d16a8b3e9002ce6863b84337b353dee805dd",
+   "applied_at": "2026-11-20T00:07:00",
+   "files": [
+    {
+     "path": "streamlit_app/security/policy.py",
+     "sha256_before": "7dfdbda74206a74c447694447c4172b3a1c8f8322066578a3aa2e20811a15ce5",
+     "sha256_after": "9be78e08a649e5e594ff649786ef6ffe3a2459ed4993a07e506bdb2b9ce614b6"
+    }
+   ],
+   "tool_output": "apply P11 (decision 20): DONE (1 file(s)); decision reference: owner approval recorded in outputs/stroke_classification/rollback/production_readiness_006_20261119/OWNER_APPROVALS.json (decision 20)",
+   "rollback": "python -X utf8 scripts/owner_patch.py revert reports/round006_owner_patches/P11.json --confirm"
+  },
+  {
+   "patch": "P04",
+   "action": "REVERTED",
+   "reason": "fingerprint cascade (see change log)"
+  },
+  {
+   "patch": "P10b",
+   "decision_id": "21",
+   "title": "Runtime security pins within Streamlit 1.62's constraints: certifi 2026.10.18, urllib3 2.8.0, pillow 12.3.0",
+   "patch_file_sha256": "39edc4ce38dd5b6c4605550d193076be51971b325d57dea5af883fd3c1fc3ee2",
+   "applied_at": "2026-11-20T22:26:58",
+   "files": [
+    {
+     "path": "requirements/runtime.lock.txt",
+     "sha256_before": "88b5a3ba8f6cab0c3e6270b2f579a9d9d40b05c41277f3cccdc0a3468dfd5f3d",
+     "sha256_after": "b12df87ccb1c3d37aeeb8220309042dd949d039eb346650cb337cc02d7109814"
+    }
+   ],
+   "tool_output": "apply P10b (decision 21): DONE (1 file(s)); decision reference: owner approval recorded in outputs/stroke_classification/rollback/production_readiness_006_20261119/OWNER_APPROVALS.json (decision 21)",
+   "rollback": "python -X utf8 scripts/owner_patch.py revert reports/round006_owner_patches/P10b.json --confirm"
+  }
+ ],
+ "final_state": {
+  "P01": "APPLIED",
+  "P02": "APPLIED",
+  "P03": "APPLIED",
+  "P04": "APPLIED THEN REVERTED (owner withdrew it after the fingerprint finding)",
+  "P05": "NOT APPLIED: superseded by P05b (its hash guard refused it after P08, by design)",
+  "P05b": "APPLIED",
+  "P06": "APPLIED",
+  "P07": "APPLIED",
+  "P08": "APPLIED",
+  "P09": "APPLIED",
+  "P10": "NOT APPLIED: failed its compatibility condition (streamlit 1.62.0 requires pillow<13)",
+  "P10b": "APPLIED",
+  "P11": "APPLIED"
+ },
+ "verified_now": {
+  "P01": {
+   "files_equal_patched_state": true,
+   "files_equal_unpatched_state": false
+  },
+  "P02": {
+   "files_equal_patched_state": true,
+   "files_equal_unpatched_state": false
+  },
+  "P03": {
+   "files_equal_patched_state": true,
+   "files_equal_unpatched_state": false
+  },
+  "P04": {
+   "files_equal_patched_state": false,
+   "files_equal_unpatched_state": true
+  },
+  "P05": {
+   "files_equal_patched_state": false,
+   "files_equal_unpatched_state": false,
+   "note": "superseded: P05b carries the same change rebuilt on the post-P08 compose file"
+  },
+  "P05b": {
+   "files_equal_patched_state": true,
+   "files_equal_unpatched_state": false
+  },
+  "P06": {
+   "files_equal_patched_state": true,
+   "files_equal_unpatched_state": false
+  },
+  "P07": {
+   "files_equal_patched_state": true,
+   "files_equal_unpatched_state": false
+  },
+  "P08": {
+   "files_equal_patched_state": false,
+   "files_equal_unpatched_state": false,
+   "note": "Dockerfile equals its P08 state; docker-compose.yml was changed afterwards by P05b (applied on top of P08 by design), so the file matches P05b's after-hash instead",
+   "dockerfile_equals_p08_state": true
+  },
+  "P09": {
+   "files_equal_patched_state": true,
+   "files_equal_unpatched_state": false
+  },
+  "P10": {
+   "files_equal_patched_state": false,
+   "files_equal_unpatched_state": false,
+   "note": "superseded: the lock carries P10b"
+  },
+  "P10b": {
+   "files_equal_patched_state": true,
+   "files_equal_unpatched_state": false
+  },
+  "P11": {
+   "files_equal_patched_state": true,
+   "files_equal_unpatched_state": false
+  }
+ }
+}

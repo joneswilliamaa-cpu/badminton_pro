@@ -18,6 +18,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from streamlit_app.services import evidence_service as EV                # noqa: E402
+from streamlit_app.services import output_safety as SAFE                # noqa: E402
 
 CSS = """
 <style>
@@ -43,7 +44,8 @@ def badge(status: Optional[str], with_glyph: bool = True) -> str:
     glyph, colour, _meaning = EV.status_meta(status)
     text = (status or "NOT_MEASURED").upper()
     inner = f"{glyph} {text}" if with_glyph else text
-    return f'<span class="sbadge" style="background:{colour}">{inner}</span>'
+    return (f'<span class="sbadge" style="background:{SAFE.attr(colour)}">'
+            f'{SAFE.text(inner)}</span>')
 
 
 def runtime_evidence(runtime: Optional[str], evidence: Optional[str]) -> str:
@@ -74,4 +76,4 @@ def dot(state: str) -> str:
     c = colours.get(str(state).upper(), "#57606a")
     return (f'<span style="display:inline-flex;align-items:center;gap:6px">'
             f'<span style="width:9px;height:9px;border-radius:50%;background:{c};'
-            f'display:inline-block"></span><b>{state}</b></span>')
+            f'display:inline-block"></span><b>{SAFE.text(state)}</b></span>')

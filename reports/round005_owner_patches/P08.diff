@@ -1,0 +1,48 @@
+--- a/deploy/secure/docker-compose.yml
++++ b/deploy/secure/docker-compose.yml
+@@ -29,11 +29,14 @@
+       BADMINTON_ACCESS_ROLES_FILE: /run/secrets/access_roles
+       BADMINTON_OWNERSHIP_REGISTRY: /data/access/ownership.json
+       BADMINTON_ACCESS_AUDIT_LOG: /data/access/audit.jsonl
+-      BADMINTON_UPLOAD_STAGING_DIR: /data/uploads/staging
++      BADMINTON_UPLOAD_STAGING_DIR: /app/outputs/uploads/staging
+     secrets: [proxy_shared_secret, access_roles]
+     volumes:
+       - uploads:/data/uploads
+       - access:/data/access
++      # owner decision 19: the app writes uploads, analyses, names and scoreboards
++      # under /app/outputs; with read_only: true it needs a volume there
++      - appdata:/app/outputs
+     networks: [backend]
+     expose: ["8502"]          # private network only; this service has no published port
+ 
+@@ -77,6 +80,7 @@
+ volumes:
+   uploads: {}
+   access: {}
++  appdata: {}
+ 
+ secrets:
+   proxy_shared_secret:
+--- a/Dockerfile
++++ b/Dockerfile
+@@ -51,8 +51,8 @@
+       org.opencontainers.image.description="Coach dashboard without model weights; inference unavailable until models are PACKAGE_APPROVED" \
+       org.opencontainers.image.licenses="NOASSERTION"
+ RUN useradd --create-home --uid 10001 --shell /usr/sbin/nologin coach \
+- && mkdir -p /data/uploads \
+- && chown coach:coach /data/uploads
++ && mkdir -p /data/uploads /app/outputs \
++ && chown coach:coach /data/uploads /app/outputs
+ COPY --from=deps /opt/venv /opt/venv
+ COPY --from=verify --chown=coach:coach /stage /app
+ ENV PATH=/opt/venv/bin:$PATH \
+@@ -67,7 +67,7 @@
+ WORKDIR /app
+ USER coach
+ EXPOSE 8502
+-VOLUME ["/data/uploads"]
++VOLUME ["/data/uploads", "/app/outputs"]
+ HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
+     CMD ["python", "-c", "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8502/_stcore/health', timeout=4).status == 200 else 1)"]
+ # The container starts the MULTI-USER entry (secure_app.py), which shows nothing until the caller

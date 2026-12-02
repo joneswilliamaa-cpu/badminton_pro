@@ -26,6 +26,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from streamlit_app.ui import status_badges as SB                          # noqa: E402
+from streamlit_app.services import output_safety as SAFE                # noqa: E402
 
 # tier -> (glyph, label, css class, what it means to a reader)
 TIERS = {
@@ -91,8 +92,8 @@ def html(status, show_label: bool = True) -> str:
     shown = describe(status)
     title = f"{shown['status']} — {shown['internal_meaning'] or shown['meaning']}"
     text = shown["label"] if show_label else ""
-    return (f"<span class='bd-badge {shown['css']}' title='{title}'>"
-            f"{shown['glyph']}{(' ' + text) if text else ''}</span>")
+    return (f"<span class='bd-badge {SAFE.css(shown['css'])}' title='{SAFE.attr(title)}'>"
+            f"{SAFE.text(shown['glyph'])}{(' ' + SAFE.text(text)) if text else ''}</span>")
 
 
 def render(status, show_label: bool = True) -> None:
@@ -105,5 +106,5 @@ def legend() -> None:
         glyph, label, _css, meaning = TIERS[name]
         row = st.columns([1, 4])
         row[0].markdown(f"{glyph} **{label}**")
-        row[1].markdown(f"<span class='bd-note'>{meaning}</span>",
+        row[1].markdown(f"<span class='bd-note'>{SAFE.text(meaning)}</span>",
                         unsafe_allow_html=True)

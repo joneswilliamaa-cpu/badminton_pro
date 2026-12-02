@@ -54,6 +54,7 @@ from streamlit_app.dashboard.components import capability_panel as CP      # noq
 from streamlit_app.dashboard.components import empty_state as ES           # noqa: E402
 from streamlit_app.dashboard.components import metric_card as MC           # noqa: E402
 from streamlit_app.dashboard.pillars import pillar_layout as PLR           # noqa: E402
+from streamlit_app.services import output_safety as SAFE                # noqa: E402
 
 def _state_meanings():
     """
@@ -77,7 +78,7 @@ def _table(title: str, rows, key: str) -> None:
     Rendered as a table rather than a chart because every count is absent. A bar chart of
     absences is an empty chart, and an empty chart reads as "none happened".
     """
-    st.markdown(f"<div class='bd-sub-head'>{title}</div>", unsafe_allow_html=True)
+    st.markdown(f"<div class='bd-sub-head'>{SAFE.text(title)}</div>", unsafe_allow_html=True)
     header = st.columns([3, 1, 2, 4])
     for column, label in zip(header, ("Shot Type", "Count", "State", "Why")):
         column.markdown(f"**{label}**")
@@ -1248,6 +1249,8 @@ def _upload(ctx) -> None:
         if not out.get("ok"):
             error = out.get("error") or {}
             code = error.get("code", "PIPELINE_FAILED")
+            if failure_shown_to_server_only(code, error, out):
+                return
             st.error(f"{code}: {error.get('detail')}")
             if out.get("log_tail"):
                 with st.expander("Last lines the analysis printed"):
@@ -1255,6 +1258,31 @@ def _upload(ctx) -> None:
             return
         st.session_state["analysis"] = out["result"]
         st.rerun()
+
+
+def failure_shown_to_server_only(code, error, out) -> bool:
+    """
+    In an enforced (production or multi-user) process, a failed analysis shows the user its
+    code, the plain sentence for it and a reference, and writes the detail and the last log
+    lines to the server's own log instead. Those lines can carry stack traces, server paths
+    and library versions (round 005, information disclosure, LOW). In local development
+    nothing changes: the operator still sees the detail and the log on the page.
+    """
+    from streamlit_app.security import boundary as _boundary
+    if _boundary.status().get("mode") != _boundary.ENFORCED:
+        return False
+    import hashlib
+    import time as _time
+    reference = hashlib.sha256(("%r|%r" % (_time.time(), code)).encode("utf-8")).hexdigest()[:12]
+    sys.stderr.write(json.dumps({"event": "ANALYSIS_FAILED", "reference": reference,
+                                 "code": code, "detail": error.get("detail"),
+                                 "log_tail": list(out.get("log_tail") or [])[-25:]},
+                                default=str) + "\n")
+    sentence = PS.ERROR_MESSAGES.get(code, "The analysis did not complete.")
+    sentence = sentence.replace(" Technical details are below.", "")
+    st.error(f"{code}: {sentence} Reference {reference}: give it to your administrator, "
+             f"who can find the details in the server log.")
+    return True
 
 
 def _preview(ctx) -> None:
@@ -1274,6 +1302,7 @@ def _preview(ctx) -> None:
         if row.get("timestamp_seconds") is not None:
             stamp = row["timestamp_seconds"]
             options[f"Event {row['event_id']} \u00b7 {stamp}s"] = stamp
+    _canonical_rallies(ctx)
     for row in VA.rally_rows(ctx["frames"])["rallies"]:
         if row.get("start_seconds") is not None:
             begin = row["start_seconds"]
@@ -1308,6 +1337,7 @@ def _events_table(ctx) -> None:
 def _rally_table(ctx) -> None:
     st.markdown("<div class='bd-section'>5 \u00b7 Rally analysis</div>",
                 unsafe_allow_html=True)
+    _canonical_rallies(ctx)
     rallies = VA.rally_rows(ctx["frames"])
     if not rallies["available"]:
         st.info(rallies["message"])
@@ -1317,10 +1347,17 @@ def _rally_table(ctx) -> None:
                f"and is never replaced with a guessed label.")
 
 
+def _canonical_rallies(ctx) -> None:
+    """Publish the one rally record set for this analysis before a section reads it."""
+    from streamlit_app.dashboard.views import contact_stroke as CS
+    CS.canonical_rallies(ctx)
+
+
 def _analytics_panel(ctx) -> None:
     st.markdown("<div class='bd-section'>6 \u00b7 Match analytics</div>",
                 unsafe_allow_html=True)
     st.warning("**RESEARCH ANALYTICS \u2014 not production-certified performance.**")
+    _canonical_rallies(ctx)
     report = VA.match_analytics(ctx["frames"], ctx.get("labels"))
     cards = st.columns(4)
     for column, (title, key) in zip(cards, (("Total rallies", "total_rallies"),
@@ -1455,7 +1492,7 @@ def _research(ctx) -> None:
     labels = list(ctx["tracks"])
     chosen = st.selectbox("Player", labels, key="sh_player")
     st.markdown(f"<div class='bd-section'>\U0001f3f8 Shot classification "
-                f"\u2014 {chosen}</div>", unsafe_allow_html=True)
+                f"\u2014 {SAFE.text(chosen)}</div>", unsafe_allow_html=True)
 
     rows = STK.shot_rows(ctx["frames"], per_player=True)
     if all(row["count"] is None for row in rows):
