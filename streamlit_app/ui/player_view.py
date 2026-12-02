@@ -25,6 +25,7 @@ if ROOT not in sys.path:
 from streamlit_app.services import display_service as DS                  # noqa: E402
 from streamlit_app.services import evidence_service as EV                 # noqa: E402
 from streamlit_app.ui import status_badges as SB                          # noqa: E402
+from streamlit_app.services import output_safety as SAFE                # noqa: E402
 
 CARD_CSS = """
 <style>
@@ -69,12 +70,12 @@ def summary_card(summary: Dict[str, Any]) -> None:
     """
     st.markdown(
         f"<div class='hero'><div class='cap'>Player Performance</div>"
-        f"<div class='big'>{summary.get('tracks', 0)} players tracked</div></div>",
+        f"<div class='big'>{SAFE.text(summary.get('tracks', 0))} players tracked</div></div>",
         unsafe_allow_html=True)
     cols = st.columns(max(1, len(summary.get("leaders") or [])))
     for col, lead in zip(cols, summary.get("leaders") or []):
         col.markdown(f"<div class='cap' style='color:#57606a;font-size:.72rem;"
-                     f"text-transform:uppercase'>{lead['label']}</div>",
+                     f"text-transform:uppercase'>{SAFE.text(lead['label'])}</div>",
                      unsafe_allow_html=True)
         if lead.get("player") is None:
             col.markdown(SB.badge(lead.get("status")), unsafe_allow_html=True)
@@ -104,12 +105,12 @@ def player_card(bundle: Dict[str, Any], key_prefix: str = "",
         glyph = EV.status_meta((c or {}).get("evidence_status"))[0]
         status = (c or {}).get("evidence_status") or "NOT_MEASURED"
         tiles.append(
-            f"<div class='pm'><div class='k'>{label}</div>"
-            f"<div class='v{'' if showable else ' na'}'>{value}</div>"
-            f"<div class='k'>{glyph} {status}</div></div>")
+            f"<div class='pm'><div class='k'>{SAFE.text(label)}</div>"
+            f"<div class='v{'' if showable else ' na'}'>{SAFE.text(value)}</div>"
+            f"<div class='k'>{SAFE.text(glyph)} {SAFE.text(status)}</div></div>")
     st.markdown(
-        f"<div class='pcard'><h4>{name.get('display')}</h4>"
-        f"<div class='trk'>{name.get('track_id')}</div>"
+        f"<div class='pcard'><h4>{SAFE.text(name.get('display'))}</h4>"
+        f"<div class='trk'>{SAFE.text(name.get('track_id'))}</div>"
         f"<div class='pgrid'>{''.join(tiles)}</div></div>",
         unsafe_allow_html=True)
     if on_details:
@@ -141,8 +142,8 @@ def detail_view(bundle: Dict[str, Any],
     appearance. Each metric with its human value, unit, status and an evidence drawer.
     """
     name = bundle.get("name") or {}
-    st.markdown(f"### {name.get('display')} "
-                f"<span class='muted'>{name.get('track_id')}</span>",
+    st.markdown(f"### {SAFE.text(SAFE.md(name.get('display')))} "
+                f"<span class='muted'>{SAFE.text(name.get('track_id'))}</span>",
                 unsafe_allow_html=True)
     if name.get("source") == "TRACK_ID":
         st.caption(name.get("why_not_a_player_number")
@@ -171,7 +172,7 @@ def metric_row(cell: Dict[str, Any], key_prefix: str = "") -> None:
     """One metric: name, human value, status badge, and an evidence drawer beside it."""
     c1, c2, c3 = st.columns([3, 2, 3])
     c1.markdown(f"**{cell.get('label') or cell.get('metric_name')}**")
-    c2.markdown(f"<span class='cell'>{DS.display_value(cell)}</span>",
+    c2.markdown(f"<span class='cell'>{SAFE.text(DS.display_value(cell))}</span>",
                 unsafe_allow_html=True)
     c3.markdown(SB.badge(cell.get("evidence_status")), unsafe_allow_html=True)
     if not DS.is_showable(cell):
@@ -263,9 +264,9 @@ def _appearance_section(record: Optional[Dict[str, Any]]) -> None:
         status = a.get("status") or "UNAVAILABLE"
         value = (EV.render_value(a.get("value"), status)
                  if a else "UNAVAILABLE")
-        col.markdown(f"<div class='pm'><div class='k'>{label}</div>"
+        col.markdown(f"<div class='pm'><div class='k'>{SAFE.text(label)}</div>"
                      f"<div class='v{'' if status in EV.VALUE_BEARING else ' na'}'>"
-                     f"{value}</div></div>", unsafe_allow_html=True)
+                     f"{SAFE.text(value)}</div></div>", unsafe_allow_html=True)
         col.markdown(SB.badge(status), unsafe_allow_html=True)
         if a.get("candidates"):
             col.caption(f"candidates: {a['candidates']}")

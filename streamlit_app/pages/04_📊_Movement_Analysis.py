@@ -39,6 +39,7 @@ from streamlit_app.ui import interactive_charts as IC                       # no
 from streamlit_app.ui import player_selector as SELECT                      # noqa: E402
 from streamlit_app.ui import report_view as RV                              # noqa: E402
 from streamlit_app.ui import status_badges as SB                            # noqa: E402
+from streamlit_app.services import output_safety as SAFE                # noqa: E402
 
 analysis = SHELL.setup("Movement Analysis", "📊")
 if analysis is None:
@@ -173,7 +174,7 @@ with st.expander("🔎 Advanced Evidence", expanded=False):
         for cell in (bundle.get("cells") or {}).values():
             audit = st.columns([3, 2, 3])
             audit[0].markdown(cell.get("label") or cell.get("metric_name"))
-            audit[1].markdown(f"<span class='cell'>{DS.exact_value(cell)}</span>",
+            audit[1].markdown(f"<span class='cell'>{SAFE.text(DS.exact_value(cell))}</span>",
                               unsafe_allow_html=True)
             audit[2].markdown(SB.badge(cell.get("evidence_status")),
                               unsafe_allow_html=True)

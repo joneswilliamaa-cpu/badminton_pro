@@ -37,6 +37,7 @@ from streamlit_app.ui import dashboard_shell as SHELL                       # no
 from streamlit_app.ui import interactive_charts as IC                       # noqa: E402
 from streamlit_app.ui import report_view as RV                              # noqa: E402
 from streamlit_app.ui import status_badges as SB                            # noqa: E402
+from streamlit_app.services import output_safety as SAFE                # noqa: E402
 
 analysis = SHELL.setup("Players", "👥")
 if analysis is None:
@@ -196,7 +197,7 @@ with card:
                 row[1].markdown(str(attribute["value"]))
             else:
                 row[1].markdown(
-                    f"<span style='color:#8b949e'>{attribute.get('status')}</span>",
+                    f"<span style='color:#8b949e'>{SAFE.text(attribute.get('status'))}</span>",
                     unsafe_allow_html=True)
         st.markdown(f"**Identity status** — {detail_mapping['identity_status']}")
         st.caption(IM.STATUS_MEANING.get(detail_mapping["identity_status"], ""))

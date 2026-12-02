@@ -1,0 +1,2712 @@
+{
+ "per_file": {
+  "streamlit_app/app.py": {
+   "BUILDER": 6
+  },
+  "streamlit_app/dashboard/charts/comparison_chart.py": {
+   "BUILDER": 1
+  },
+  "streamlit_app/dashboard/components/capability_panel.py": {
+   "SAFE": 4,
+   "BUILDER": 1
+  },
+  "streamlit_app/dashboard/components/comparison_card.py": {
+   "SAFE": 12,
+   "STATIC": 2,
+   "BUILDER": 2
+  },
+  "streamlit_app/dashboard/components/empty_state.py": {
+   "SAFE": 3
+  },
+  "streamlit_app/dashboard/components/insight_card.py": {
+   "BUILDER": 1,
+   "STATIC": 4
+  },
+  "streamlit_app/dashboard/components/metric_card.py": {
+   "BUILDER": 2,
+   "REVIEWED": 1
+  },
+  "streamlit_app/dashboard/components/navigation.py": {
+   "OWNER_HELD": 8,
+   "STATIC": 2
+  },
+  "streamlit_app/dashboard/components/player_card.py": {
+   "BUILDER": 1
+  },
+  "streamlit_app/dashboard/components/quality_badge.py": {
+   "BUILDER": 1,
+   "SAFE": 1
+  },
+  "streamlit_app/dashboard/pillars/coach_dashboard.py": {
+   "LITERAL": 1,
+   "SAFE": 7,
+   "STATIC": 20,
+   "REVIEWED": 3,
+   "BUILDER": 5
+  },
+  "streamlit_app/dashboard/pillars/coach_insights.py": {
+   "SAFE": 4,
+   "REVIEWED": 1
+  },
+  "streamlit_app/dashboard/pillars/match_analytics.py": {
+   "REVIEWED": 2
+  },
+  "streamlit_app/dashboard/pillars/pillar_layout.py": {
+   "SAFE": 6,
+   "BUILDER": 1
+  },
+  "streamlit_app/dashboard/pillars/player_analytics.py": {
+   "SAFE": 3,
+   "BUILDER": 1
+  },
+  "streamlit_app/dashboard/styles/__init__.py": {
+   "REVIEWED": 1
+  },
+  "streamlit_app/dashboard/views/ai_coach.py": {
+   "SAFE": 2,
+   "REVIEWED": 1,
+   "STATIC": 3
+  },
+  "streamlit_app/dashboard/views/ai_lab.py": {
+   "STATIC": 3,
+   "REVIEWED": 1,
+   "SAFE": 2
+  },
+  "streamlit_app/dashboard/views/comparison.py": {
+   "SAFE": 1,
+   "BUILDER": 1
+  },
+  "streamlit_app/dashboard/views/contact_stroke.py": {
+   "STATIC": 11,
+   "BUILDER": 6
+  },
+  "streamlit_app/dashboard/views/film_room.py": {
+   "STATIC": 1
+  },
+  "streamlit_app/dashboard/views/journey.py": {
+   "SAFE": 4,
+   "STATIC": 1,
+   "BUILDER": 1
+  },
+  "streamlit_app/dashboard/views/overview.py": {
+   "STATIC": 3,
+   "BUILDER": 2
+  },
+  "streamlit_app/dashboard/views/patterns.py": {
+   "STATIC": 2
+  },
+  "streamlit_app/dashboard/views/performance.py": {
+   "BUILDER": 4,
+   "STATIC": 6,
+   "SAFE": 1
+  },
+  "streamlit_app/dashboard/views/players.py": {
+   "OWNER_HELD": 2
+  },
+  "streamlit_app/dashboard/views/points.py": {
+   "BUILDER": 4,
+   "STATIC": 3
+  },
+  "streamlit_app/dashboard/views/rallies.py": {
+   "STATIC": 4,
+   "BUILDER": 4
+  },
+  "streamlit_app/dashboard/views/reports.py": {
+   "STATIC": 4,
+   "BUILDER": 1
+  },
+  "streamlit_app/dashboard/views/shots.py": {
+   "SAFE": 2,
+   "STATIC": 22,
+   "BUILDER": 2
+  },
+  "streamlit_app/dashboard/views/story.py": {
+   "STATIC": 1,
+   "SAFE": 2
+  },
+  "streamlit_app/dashboard/views/strokes.py": {
+   "STATIC": 7,
+   "BUILDER": 1
+  },
+  "streamlit_app/dashboard/views/training.py": {
+   "SAFE": 2,
+   "STATIC": 2
+  },
+  "streamlit_app/dashboard/views/trajectory_evidence.py": {
+   "STATIC": 5
+  },
+  "streamlit_app/manual_stroke_annotation_app.py": {
+   "STATIC": 1
+  },
+  "streamlit_app/pages/03_\ud83d\udc65_Players.py": {
+   "BUILDER": 1,
+   "SAFE": 1
+  },
+  "streamlit_app/pages/04_\ud83d\udcca_Movement_Analysis.py": {
+   "SAFE": 1,
+   "BUILDER": 1
+  },
+  "streamlit_app/pages/06_\u2696\ufe0f_Player_Comparison.py": {
+   "STATIC": 1
+  },
+  "streamlit_app/pages/07_\ud83e\udd16_AI_Coach.py": {
+   "SAFE": 2,
+   "BUILDER": 4
+  },
+  "streamlit_app/pages/08_\ud83d\udc64_Player_Identity.py": {
+   "SAFE": 3,
+   "BUILDER": 2
+  },
+  "streamlit_app/pages/09_\ud83d\udcc8_Match_Insights.py": {
+   "STATIC": 1
+  },
+  "streamlit_app/pages/10_\ud83d\udd2c_Advanced_Evidence.py": {
+   "REVIEWED": 1
+  },
+  "streamlit_app/pages/11_\u2699\ufe0f_System_Status.py": {
+   "BUILDER": 6
+  },
+  "streamlit_app/pages/12_\ud83e\uddea_Validation.py": {
+   "BUILDER": 7
+  },
+  "streamlit_app/ui/components.py": {
+   "REVIEWED": 4,
+   "SAFE": 8,
+   "BUILDER": 3
+  },
+  "streamlit_app/ui/dashboard_shell.py": {
+   "STATIC": 1,
+   "SAFE": 8,
+   "BUILDER": 2
+  },
+  "streamlit_app/ui/evidence_panel.py": {
+   "BUILDER": 3,
+   "LITERAL": 1,
+   "SAFE": 1
+  },
+  "streamlit_app/ui/match_cards.py": {
+   "STATIC": 3,
+   "BUILDER": 1
+  },
+  "streamlit_app/ui/match_charts.py": {
+   "BUILDER": 3
+  },
+  "streamlit_app/ui/player_cards.py": {
+   "SAFE": 2,
+   "BUILDER": 3
+  },
+  "streamlit_app/ui/player_charts.py": {
+   "SAFE": 1,
+   "BUILDER": 2
+  },
+  "streamlit_app/ui/player_view.py": {
+   "REVIEWED": 3,
+   "SAFE": 9,
+   "BUILDER": 6
+  },
+  "streamlit_app/ui/report_view.py": {
+   "STATIC": 2,
+   "SAFE": 14,
+   "REVIEWED": 2
+  },
+  "streamlit_app/ui/tables.py": {
+   "REVIEWED": 2,
+   "BUILDER": 1
+  },
+  "streamlit_app/ui/video_viewer.py": {
+   "STATIC": 2,
+   "BUILDER": 3,
+   "LITERAL": 1
+  },
+  "identity_gt_app/app.py": {
+   "REVIEWED": 1
+  }
+ },
+ "rows": [
+  {
+   "file": "streamlit_app/app.py",
+   "line": 124,
+   "expression": "SB.dot('ONLINE')",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/app.py",
+   "line": 125,
+   "expression": "SB.dot('ENABLED' if enabled else 'DISABLED')",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/app.py",
+   "line": 127,
+   "expression": "SB.badge(prod.get('evidence_status', 'NOT_VALIDATED'))",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/app.py",
+   "line": 130,
+   "expression": "SB.badge('READY' if LS.generation_available(model) else 'MODEL_ABSENT')",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/app.py",
+   "line": 74,
+   "expression": "SB.dot('ONLINE')",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/app.py",
+   "line": 78,
+   "expression": "SB.badge('READY' if LS.generation_available(model) else 'MODEL_ABSENT')",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/charts/comparison_chart.py",
+   "line": 104,
+   "expression": "QB.html((cell or {}).get('evidence_status'))",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/components/capability_panel.py",
+   "line": 38,
+   "expression": "SAFE.text(engine_label)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/components/capability_panel.py",
+   "line": 38,
+   "expression": "SAFE.text(engine_state.title())",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/components/capability_panel.py",
+   "line": 44,
+   "expression": "SAFE.text(glyph)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/components/capability_panel.py",
+   "line": 44,
+   "expression": "SAFE.text(data_state.replace('_', ' ').title())",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/components/capability_panel.py",
+   "line": 91,
+   "expression": "MC.html(title, str(value) if value is not None else 'Not available', icon, available=value is not None, status=capability.get('state'), caption=caption)",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/components/comparison_card.py",
+   "line": 36,
+   "expression": "SAFE.text(avatar_a)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/components/comparison_card.py",
+   "line": 36,
+   "expression": "SAFE.text(label_a)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/components/comparison_card.py",
+   "line": 36,
+   "expression": "SAFE.text(desc_a)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/components/comparison_card.py",
+   "line": 40,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/components/comparison_card.py",
+   "line": 41,
+   "expression": "SAFE.text(avatar_b)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/components/comparison_card.py",
+   "line": 41,
+   "expression": "SAFE.text(label_b)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/components/comparison_card.py",
+   "line": 41,
+   "expression": "SAFE.text(desc_b)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/components/comparison_card.py",
+   "line": 75,
+   "expression": "SAFE.text(row.get('metric'))",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/components/comparison_card.py",
+   "line": 77,
+   "expression": "_bar(label_a, a, scale, '')",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/components/comparison_card.py",
+   "line": 77,
+   "expression": "_bar(label_b, b, scale, 'b')",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/components/comparison_card.py",
+   "line": 85,
+   "expression": "SAFE.text(row['difference_display'])",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/components/comparison_card.py",
+   "line": 89,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/components/comparison_card.py",
+   "line": 94,
+   "expression": "SAFE.attr(shown['meaning'])",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/components/comparison_card.py",
+   "line": 94,
+   "expression": "SAFE.text(shown['glyph'])",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/components/comparison_card.py",
+   "line": 94,
+   "expression": "SAFE.text(shown['label'])",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/components/comparison_card.py",
+   "line": 113,
+   "expression": "SAFE.text(note)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/components/empty_state.py",
+   "line": 27,
+   "expression": "SAFE.text(icon)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/components/empty_state.py",
+   "line": 27,
+   "expression": "SAFE.text(title)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/components/empty_state.py",
+   "line": 27,
+   "expression": "SAFE.text(detail)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/components/insight_card.py",
+   "line": 52,
+   "expression": "card(title, kicker, sentences, footnote, icon)",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/components/insight_card.py",
+   "line": 110,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/components/insight_card.py",
+   "line": 118,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/components/insight_card.py",
+   "line": 115,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/components/insight_card.py",
+   "line": 124,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/components/metric_card.py",
+   "line": 53,
+   "expression": "html(label, value, icon, available, status, caption)",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/components/metric_card.py",
+   "line": 73,
+   "expression": "html(label, str(value) if available else NOT_AVAILABLE, icon, available, None, caption)",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/components/metric_card.py",
+   "line": 91,
+   "expression": "item",
+   "verdict": "REVIEWED",
+   "reason": "row() receives fragments built by this module's own html(), which encodes every argument"
+  },
+  {
+   "file": "streamlit_app/dashboard/components/navigation.py",
+   "line": 253,
+   "expression": "section['icon']",
+   "verdict": "OWNER_HELD",
+   "reason": "SECTIONS is a module constant: not exploitable"
+  },
+  {
+   "file": "streamlit_app/dashboard/components/navigation.py",
+   "line": 253,
+   "expression": "section['title']",
+   "verdict": "OWNER_HELD",
+   "reason": "SECTIONS is a module constant: not exploitable"
+  },
+  {
+   "file": "streamlit_app/dashboard/components/navigation.py",
+   "line": 253,
+   "expression": "section['sub']",
+   "verdict": "OWNER_HELD",
+   "reason": "SECTIONS is a module constant: not exploitable"
+  },
+  {
+   "file": "streamlit_app/dashboard/components/navigation.py",
+   "line": 253,
+   "expression": "right_html",
+   "verdict": "OWNER_HELD",
+   "reason": "caller-built fragment; app.py passes constant pills: not exploitable today"
+  },
+  {
+   "file": "streamlit_app/dashboard/components/navigation.py",
+   "line": 179,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/components/navigation.py",
+   "line": 247,
+   "expression": "section['icon']",
+   "verdict": "OWNER_HELD",
+   "reason": "SECTIONS is a module constant: not exploitable"
+  },
+  {
+   "file": "streamlit_app/dashboard/components/navigation.py",
+   "line": 247,
+   "expression": "section['label']",
+   "verdict": "OWNER_HELD",
+   "reason": "SECTIONS is a module constant: not exploitable"
+  },
+  {
+   "file": "streamlit_app/dashboard/components/navigation.py",
+   "line": 247,
+   "expression": "right_html",
+   "verdict": "OWNER_HELD",
+   "reason": "caller-built fragment; app.py passes constant pills: not exploitable today"
+  },
+  {
+   "file": "streamlit_app/dashboard/components/navigation.py",
+   "line": 192,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/components/navigation.py",
+   "line": 193,
+   "expression": "status",
+   "verdict": "OWNER_HELD",
+   "reason": "EXPLOITABLE through its caller: app.py:_sidebar_status() puts the loaded video's file name into a single-quoted title attribute and into element content unencoded. See OWNER_PATCH_REQUIRED.md"
+  },
+  {
+   "file": "streamlit_app/dashboard/components/player_card.py",
+   "line": 136,
+   "expression": "html(bundle, index, position, name)",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/components/quality_badge.py",
+   "line": 100,
+   "expression": "html(status, show_label)",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/components/quality_badge.py",
+   "line": 109,
+   "expression": "SAFE.text(meaning)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_dashboard.py",
+   "line": 107,
+   "expression": "len(bundles)",
+   "verdict": "LITERAL",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_dashboard.py",
+   "line": 107,
+   "expression": "SAFE.text(' \u00b7 '.join(metrics))",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_dashboard.py",
+   "line": 107,
+   "expression": "SAFE.text(AC.DECLARED_MODEL)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_dashboard.py",
+   "line": 133,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_dashboard.py",
+   "line": 172,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_dashboard.py",
+   "line": 191,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_dashboard.py",
+   "line": 222,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_dashboard.py",
+   "line": 259,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_dashboard.py",
+   "line": 275,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_dashboard.py",
+   "line": 302,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_dashboard.py",
+   "line": 319,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_dashboard.py",
+   "line": 336,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_dashboard.py",
+   "line": 375,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_dashboard.py",
+   "line": 400,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_dashboard.py",
+   "line": 409,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_dashboard.py",
+   "line": 438,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_dashboard.py",
+   "line": 519,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_dashboard.py",
+   "line": 549,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_dashboard.py",
+   "line": 591,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_dashboard.py",
+   "line": 609,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_dashboard.py",
+   "line": 636,
+   "expression": "SAFE.text(question)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_dashboard.py",
+   "line": 877,
+   "expression": "rule",
+   "verdict": "REVIEWED",
+   "reason": "assigned from SAFE.attr(policy['rule']) two lines above"
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_dashboard.py",
+   "line": 877,
+   "expression": "mode",
+   "verdict": "REVIEWED",
+   "reason": "assigned from SAFE.text(...) two lines above"
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_dashboard.py",
+   "line": 232,
+   "expression": "SAFE.text(label)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_dashboard.py",
+   "line": 524,
+   "expression": "html.escape(str(entry['question']))",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_dashboard.py",
+   "line": 530,
+   "expression": "body",
+   "verdict": "REVIEWED",
+   "reason": "joined from <p> elements whose content is html.escape()d (D3)"
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_dashboard.py",
+   "line": 765,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_dashboard.py",
+   "line": 783,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_dashboard.py",
+   "line": 804,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_dashboard.py",
+   "line": 236,
+   "expression": "MC.html(card['title'], card['value'], available=card['value_bearing'], status=card['status'])",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_dashboard.py",
+   "line": 270,
+   "expression": "MC.html(title, str(value) if value is not None else 'Not available', available=value is not None)",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_dashboard.py",
+   "line": 287,
+   "expression": "MC.html(title, str(value) if value is not None else 'Not available', available=value is not None)",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_dashboard.py",
+   "line": 383,
+   "expression": "MC.html(f'\ud83d\udc64 {label}', card['value'], available=card['value_bearing'], status=card['status'])",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_dashboard.py",
+   "line": 489,
+   "expression": "SAFE.text(match.get('label') or track)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_dashboard.py",
+   "line": 489,
+   "expression": "SAFE.text(PC.descriptor(track, ctx['index'], ST_position(ctx, track)))",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_dashboard.py",
+   "line": 769,
+   "expression": "MC.html(card['title'], card['value'], available=card['value_bearing'], status=card['status'])",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_insights.py",
+   "line": 66,
+   "expression": "SAFE.text(icon)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_insights.py",
+   "line": 66,
+   "expression": "SAFE.text(title)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_insights.py",
+   "line": 66,
+   "expression": "body",
+   "verdict": "REVIEWED",
+   "reason": "joined from <p> elements whose content is SAFE.text()"
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_insights.py",
+   "line": 66,
+   "expression": "SAFE.text(footnote)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/coach_insights.py",
+   "line": 192,
+   "expression": "SAFE.text(AC.DECLARED_MODEL)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/match_analytics.py",
+   "line": 56,
+   "expression": "ZONE_TITLE[axis]",
+   "verdict": "REVIEWED",
+   "reason": "module constant indexed by the literals 'side' and 'depth'"
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/match_analytics.py",
+   "line": 69,
+   "expression": "''.join(rows)",
+   "verdict": "REVIEWED",
+   "reason": "rows are built in the loop above from SAFE.text(zone) and numeric formats"
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/pillar_layout.py",
+   "line": 42,
+   "expression": "SAFE.text(icon)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/pillar_layout.py",
+   "line": 42,
+   "expression": "SAFE.text(title)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/pillar_layout.py",
+   "line": 42,
+   "expression": "SAFE.text(subtitle)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/pillar_layout.py",
+   "line": 58,
+   "expression": "SAFE.text(text)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/pillar_layout.py",
+   "line": 62,
+   "expression": "SAFE.text(text)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/pillar_layout.py",
+   "line": 66,
+   "expression": "SAFE.text(text)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/pillar_layout.py",
+   "line": 131,
+   "expression": "QB.html(cell.get('evidence_status'))",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/player_analytics.py",
+   "line": 67,
+   "expression": "SAFE.text(PC.avatar(track, ctx['index']))",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/player_analytics.py",
+   "line": 67,
+   "expression": "SAFE.text(label)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/player_analytics.py",
+   "line": 67,
+   "expression": "SAFE.text(PC.descriptor(track, ctx['index'], position))",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/pillars/player_analytics.py",
+   "line": 67,
+   "expression": "stat_row(bundle)",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/styles/__init__.py",
+   "line": 29,
+   "expression": "read_all()",
+   "verdict": "REVIEWED",
+   "reason": "the repository's own stylesheet files; no stored or typed value"
+  },
+  {
+   "file": "streamlit_app/dashboard/views/ai_coach.py",
+   "line": 113,
+   "expression": "html.escape(str(turn['question']))",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/ai_coach.py",
+   "line": 119,
+   "expression": "body",
+   "verdict": "REVIEWED",
+   "reason": "joined from <p> elements whose content is html.escape()d (D3)"
+  },
+  {
+   "file": "streamlit_app/dashboard/views/ai_coach.py",
+   "line": 147,
+   "expression": "SAFE.text(AC.DECLARED_MODEL)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/ai_coach.py",
+   "line": 164,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/ai_coach.py",
+   "line": 180,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/ai_coach.py",
+   "line": 183,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/ai_lab.py",
+   "line": 141,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/ai_lab.py",
+   "line": 161,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/ai_lab.py",
+   "line": 185,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/ai_lab.py",
+   "line": 201,
+   "expression": "item['timestamp']",
+   "verdict": "REVIEWED",
+   "reason": "formatted with %.1f, which raises on a non-number"
+  },
+  {
+   "file": "streamlit_app/dashboard/views/ai_lab.py",
+   "line": 201,
+   "expression": "SAFE.text(item['state'])",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/ai_lab.py",
+   "line": 201,
+   "expression": "SAFE.text(', '.join(item['reasons'] or []))",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/comparison.py",
+   "line": 35,
+   "expression": "SAFE.text(heading)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/comparison.py",
+   "line": 46,
+   "expression": "PC.select_card(ST.bundle_for(ctx, track), ctx['index'], ST.position_for(ctx, track), name=ctx['labels'].get(track))",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/contact_stroke.py",
+   "line": 168,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/contact_stroke.py",
+   "line": 208,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/contact_stroke.py",
+   "line": 231,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/contact_stroke.py",
+   "line": 320,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/contact_stroke.py",
+   "line": 370,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/contact_stroke.py",
+   "line": 406,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/contact_stroke.py",
+   "line": 477,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/contact_stroke.py",
+   "line": 517,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/contact_stroke.py",
+   "line": 556,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/contact_stroke.py",
+   "line": 592,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/contact_stroke.py",
+   "line": 616,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/contact_stroke.py",
+   "line": 217,
+   "expression": "MC.html(title, str(value) if value is not None else 'Not available', icon, available=value is not None)",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/contact_stroke.py",
+   "line": 535,
+   "expression": "MC.html(title, str(value) if value is not None else 'Not available', '', available=value is not None)",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/contact_stroke.py",
+   "line": 565,
+   "expression": "MC.html('Total strokes', str(player['total_strokes']), '\ud83c\udff8')",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/contact_stroke.py",
+   "line": 567,
+   "expression": "MC.html('Contacts', str(player['contacts']), '\ud83c\udfaf')",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/contact_stroke.py",
+   "line": 570,
+   "expression": "MC.html('Rallies', str(rallies) if rallies is not None else 'Not available', '\ud83d\udd04', available=rallies is not None)",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/contact_stroke.py",
+   "line": 362,
+   "expression": "MC.html(title, str(value), '', available=value is not None)",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/film_room.py",
+   "line": 102,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/journey.py",
+   "line": 49,
+   "expression": "SAFE.text(chosen)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/journey.py",
+   "line": 71,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/journey.py",
+   "line": 101,
+   "expression": "SAFE.text(chosen)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/journey.py",
+   "line": 55,
+   "expression": "SAFE.text(entry['icon'])",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/journey.py",
+   "line": 55,
+   "expression": "SAFE.text(entry['title'])",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/journey.py",
+   "line": 65,
+   "expression": "MC.html(card['title'], card['value'], available=card['value_bearing'], status=card['status'])",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/overview.py",
+   "line": 88,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/overview.py",
+   "line": 177,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/overview.py",
+   "line": 348,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/overview.py",
+   "line": 325,
+   "expression": "MC.html(title, str(value) if value is not None else 'Not available', icon, available=value is not None)",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/overview.py",
+   "line": 378,
+   "expression": "MC.html(title, str(value), icon, available=True)",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/patterns.py",
+   "line": 62,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/patterns.py",
+   "line": 69,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/performance.py",
+   "line": 60,
+   "expression": "MC.html(title, str(value) if value is not None else 'Not available', icon, available=value is not None, caption=caption)",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/performance.py",
+   "line": 76,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/performance.py",
+   "line": 109,
+   "expression": "SAFE.text(fmt['section_title'])",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/performance.py",
+   "line": 149,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/performance.py",
+   "line": 179,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/performance.py",
+   "line": 213,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/performance.py",
+   "line": 228,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/performance.py",
+   "line": 244,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/performance.py",
+   "line": 119,
+   "expression": "MC.html('Contacts', str(player['contacts']), '\u25c9', available=True)",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/performance.py",
+   "line": 122,
+   "expression": "MC.html('Strokes', str(player['strokes_named']), '\ud83c\udff8', available=True, caption='%s unknown' % player['strokes_unknown'])",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/performance.py",
+   "line": 126,
+   "expression": "MC.html('Rallies', str(player['rallies']), '\ud83d\udd04', available=True)",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/players.py",
+   "line": 163,
+   "expression": "label",
+   "verdict": "OWNER_HELD",
+   "reason": "EXPLOITABLE: the display name the owner types reaches <h1> unencoded. See OWNER_PATCH_REQUIRED.md"
+  },
+  {
+   "file": "streamlit_app/dashboard/views/players.py",
+   "line": 163,
+   "expression": "PC.descriptor(track, ctx['index'], ST.position_for(ctx, track))",
+   "verdict": "OWNER_HELD",
+   "reason": "built from stored appearance colour (.title()) and position constants; a stored colour value could carry markup. See OWNER_PATCH_REQUIRED.md"
+  },
+  {
+   "file": "streamlit_app/dashboard/views/points.py",
+   "line": 76,
+   "expression": "MC.html('Match winner', names.get(g['match_winner']) if g['match_winner'] else 'Not decided on the board', '\ud83c\udfc6', available=bool(g['match_winner']))",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/points.py",
+   "line": 102,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/points.py",
+   "line": 119,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/points.py",
+   "line": 81,
+   "expression": "MC.html('Game %d' % game['game_no'], '%d-%d' % tuple(game['score']), '\ud83c\udfaf', available=True, caption=(names.get(game['winner']) or '') + flag)",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/points.py",
+   "line": 86,
+   "expression": "MC.html('Game %d (in play)' % g['current']['game_no'], '%d-%d' % tuple(g['current']['score']), '\u23f1', available=True)",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/points.py",
+   "line": 95,
+   "expression": "MC.html(title, ' \u00b7 '.join(('%s %s' % (names[r], data[key][r]) for r in rows)), '\ud83d\udcca', available=True)",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/points.py",
+   "line": 128,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/rallies.py",
+   "line": 52,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/rallies.py",
+   "line": 79,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/rallies.py",
+   "line": 92,
+   "expression": "MC.html('Rally Duration', rally['duration_display'], '\u23f1', available=rally['duration_seconds'] is not None)",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/rallies.py",
+   "line": 96,
+   "expression": "MC.html('Detected Contact Events', str(count) if count is not None else 'Not available', '\u25c9', available=count is not None)",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/rallies.py",
+   "line": 100,
+   "expression": "MC.html('Stroke Classification', detail['stroke_status'], '\ud83c\udff8', available=False)",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/rallies.py",
+   "line": 127,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/rallies.py",
+   "line": 186,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/rallies.py",
+   "line": 45,
+   "expression": "MC.html(title, str(value) if value is not None else 'Not available', icon, available=value is not None, caption=caption)",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/reports.py",
+   "line": 126,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/reports.py",
+   "line": 151,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/reports.py",
+   "line": 186,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/reports.py",
+   "line": 135,
+   "expression": "MC.html(title, str(value) if value is not None else 'Not available', icon, available=value is not None)",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/reports.py",
+   "line": 144,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/shots.py",
+   "line": 81,
+   "expression": "SAFE.text(title)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/shots.py",
+   "line": 104,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/shots.py",
+   "line": 144,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/shots.py",
+   "line": 205,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/shots.py",
+   "line": 230,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/shots.py",
+   "line": 265,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/shots.py",
+   "line": 956,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/shots.py",
+   "line": 979,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/shots.py",
+   "line": 1016,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/shots.py",
+   "line": 1033,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/shots.py",
+   "line": 1053,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/shots.py",
+   "line": 1091,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/shots.py",
+   "line": 1152,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/shots.py",
+   "line": 1211,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/shots.py",
+   "line": 1263,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/shots.py",
+   "line": 1296,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/shots.py",
+   "line": 1310,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/shots.py",
+   "line": 1322,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/shots.py",
+   "line": 1354,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/shots.py",
+   "line": 1359,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/shots.py",
+   "line": 1372,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/shots.py",
+   "line": 1458,
+   "expression": "SAFE.text(chosen)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/shots.py",
+   "line": 1467,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/shots.py",
+   "line": 1490,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/shots.py",
+   "line": 1111,
+   "expression": "MC.html(fact['label'], str(value) if value is not None else 'Not available', fact['icon'], available=value is not None)",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/shots.py",
+   "line": 1333,
+   "expression": "MC.html(title, str(value) if value is not None else 'Not available', '\ud83d\udcca', available=value is not None)",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/story.py",
+   "line": 38,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/story.py",
+   "line": 52,
+   "expression": "SAFE.text(section['icon'])",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/story.py",
+   "line": 52,
+   "expression": "SAFE.text(section['title'])",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/strokes.py",
+   "line": 41,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/strokes.py",
+   "line": 57,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/strokes.py",
+   "line": 76,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/strokes.py",
+   "line": 94,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/strokes.py",
+   "line": 114,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/strokes.py",
+   "line": 127,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/strokes.py",
+   "line": 188,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/strokes.py",
+   "line": 49,
+   "expression": "MC.html(title, str(value) if value is not None else 'Not available', icon, available=value is not None)",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/training.py",
+   "line": 40,
+   "expression": "SAFE.text(entry['player'])",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/training.py",
+   "line": 71,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/training.py",
+   "line": 93,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/training.py",
+   "line": 76,
+   "expression": "SAFE.text(row['player'])",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/trajectory_evidence.py",
+   "line": 96,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/trajectory_evidence.py",
+   "line": 119,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/trajectory_evidence.py",
+   "line": 143,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/trajectory_evidence.py",
+   "line": 179,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/dashboard/views/trajectory_evidence.py",
+   "line": 210,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/manual_stroke_annotation_app.py",
+   "line": 367,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/pages/03_\ud83d\udc65_Players.py",
+   "line": 215,
+   "expression": "SB.badge((cell or {}).get('evidence_status'))",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/pages/03_\ud83d\udc65_Players.py",
+   "line": 199,
+   "expression": "SAFE.text(attribute.get('status'))",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/pages/04_\ud83d\udcca_Movement_Analysis.py",
+   "line": 177,
+   "expression": "SAFE.text(DS.exact_value(cell))",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/pages/04_\ud83d\udcca_Movement_Analysis.py",
+   "line": 179,
+   "expression": "SB.badge(cell.get('evidence_status'))",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/pages/06_\u2696\ufe0f_Player_Comparison.py",
+   "line": 97,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/pages/07_\ud83e\udd16_AI_Coach.py",
+   "line": 67,
+   "expression": "SAFE.text(AC.DECLARED_MODEL)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/pages/07_\ud83e\udd16_AI_Coach.py",
+   "line": 68,
+   "expression": "SB.badge('READY' if coach_model['ready'] else coach_model['status'])",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/pages/07_\ud83e\udd16_AI_Coach.py",
+   "line": 284,
+   "expression": "SB.badge(card['status'])",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/pages/07_\ud83e\udd16_AI_Coach.py",
+   "line": 422,
+   "expression": "SAFE.text(DS.exact_value(cell))",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/pages/07_\ud83e\udd16_AI_Coach.py",
+   "line": 425,
+   "expression": "SB.badge(cell.get('evidence_status'))",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/pages/07_\ud83e\udd16_AI_Coach.py",
+   "line": 403,
+   "expression": "SB.badge(cell.get('evidence_status'))",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/pages/08_\ud83d\udc64_Player_Identity.py",
+   "line": 208,
+   "expression": "SAFE.text(track['status'])",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/pages/08_\ud83d\udc64_Player_Identity.py",
+   "line": 231,
+   "expression": "SB.badge(attribute['status'])",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/pages/08_\ud83d\udc64_Player_Identity.py",
+   "line": 233,
+   "expression": "SAFE.text(attribute.get('status'))",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/pages/08_\ud83d\udc64_Player_Identity.py",
+   "line": 110,
+   "expression": "SB.badge(attribute.get('status'))",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/pages/08_\ud83d\udc64_Player_Identity.py",
+   "line": 107,
+   "expression": "SAFE.text(attribute.get('status'))",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/pages/09_\ud83d\udcc8_Match_Insights.py",
+   "line": 82,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/pages/10_\ud83d\udd2c_Advanced_Evidence.py",
+   "line": 95,
+   "expression": "badge",
+   "verdict": "REVIEWED",
+   "reason": "SB.legend_rows() output, built by SB.badge() which encodes"
+  },
+  {
+   "file": "streamlit_app/pages/11_\u2699\ufe0f_System_Status.py",
+   "line": 60,
+   "expression": "SB.dot('ONLINE')",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/pages/11_\u2699\ufe0f_System_Status.py",
+   "line": 61,
+   "expression": "SB.badge('READY' if LS.generation_available(model) else 'MODEL_ABSENT')",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/pages/11_\u2699\ufe0f_System_Status.py",
+   "line": 111,
+   "expression": "SB.badge(det.get('verdict', 'NOT_MEASURED'))",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/pages/11_\u2699\ufe0f_System_Status.py",
+   "line": 113,
+   "expression": "SB.badge(ctl.get('verdict', 'NOT_MEASURED'))",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/pages/11_\u2699\ufe0f_System_Status.py",
+   "line": 115,
+   "expression": "SB.badge('REFUSED')",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/pages/11_\u2699\ufe0f_System_Status.py",
+   "line": 141,
+   "expression": "SB.badge('MEASURED' if audit['clean'] else 'REJECTED')",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/pages/12_\ud83e\uddea_Validation.py",
+   "line": 130,
+   "expression": "SB.badge(split.get('status', 'NOT_MEASURED'))",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/pages/12_\ud83e\uddea_Validation.py",
+   "line": 132,
+   "expression": "SB.badge('VALIDATED' if policy.get('approved') else 'BLOCKED')",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/pages/12_\ud83e\uddea_Validation.py",
+   "line": 135,
+   "expression": "SB.badge('VALIDATED' if lock.get('locked') else 'BLOCKED')",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/pages/12_\ud83e\uddea_Validation.py",
+   "line": 155,
+   "expression": "SB.badge('BLOCKED' if not promoted else 'VALIDATED')",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/pages/12_\ud83e\uddea_Validation.py",
+   "line": 80,
+   "expression": "SB.badge(corpus.get('state', 'MISSING'))",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/pages/12_\ud83e\uddea_Validation.py",
+   "line": 89,
+   "expression": "SB.badge(adjud.get('state', 'NOT_MEASURED'))",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/pages/12_\ud83e\uddea_Validation.py",
+   "line": 121,
+   "expression": "SB.badge('VALIDATED' if leakage.get('independent') else 'BLOCKED')",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/components.py",
+   "line": 61,
+   "expression": "SB.CSS",
+   "verdict": "REVIEWED",
+   "reason": "module constant stylesheet"
+  },
+  {
+   "file": "streamlit_app/ui/components.py",
+   "line": 61,
+   "expression": "TB.CSS",
+   "verdict": "REVIEWED",
+   "reason": "module constant stylesheet"
+  },
+  {
+   "file": "streamlit_app/ui/components.py",
+   "line": 61,
+   "expression": "CSS",
+   "verdict": "REVIEWED",
+   "reason": "module constant stylesheet"
+  },
+  {
+   "file": "streamlit_app/ui/components.py",
+   "line": 65,
+   "expression": "SAFE.css(kind)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/components.py",
+   "line": 65,
+   "expression": "SAFE.fragment(text)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/components.py",
+   "line": 80,
+   "expression": "SB.badge(code)",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/components.py",
+   "line": 80,
+   "expression": "SAFE.text(message)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/components.py",
+   "line": 139,
+   "expression": "SAFE.attr(colour)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/components.py",
+   "line": 139,
+   "expression": "SAFE.text(glyph)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/components.py",
+   "line": 139,
+   "expression": "i",
+   "verdict": "REVIEWED",
+   "reason": "enumerate() index"
+  },
+  {
+   "file": "streamlit_app/ui/components.py",
+   "line": 139,
+   "expression": "SAFE.text(label)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/components.py",
+   "line": 139,
+   "expression": "SB.badge(evidence)",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/components.py",
+   "line": 139,
+   "expression": "SAFE.fragment(detail)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/components.py",
+   "line": 159,
+   "expression": "SB.badge(status)",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/components.py",
+   "line": 159,
+   "expression": "SAFE.text(SB.meaning(status))",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/dashboard_shell.py",
+   "line": 59,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/dashboard_shell.py",
+   "line": 157,
+   "expression": "SAFE.text(icon)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/dashboard_shell.py",
+   "line": 157,
+   "expression": "SAFE.text(label)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/dashboard_shell.py",
+   "line": 157,
+   "expression": "SAFE.text(value)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/dashboard_shell.py",
+   "line": 161,
+   "expression": "SB.badge(status)",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/dashboard_shell.py",
+   "line": 168,
+   "expression": "SAFE.text(icon)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/dashboard_shell.py",
+   "line": 168,
+   "expression": "SAFE.text(label)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/dashboard_shell.py",
+   "line": 168,
+   "expression": "SAFE.text(value)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/dashboard_shell.py",
+   "line": 177,
+   "expression": "SAFE.text(prefix)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/dashboard_shell.py",
+   "line": 177,
+   "expression": "SAFE.text(i)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/dashboard_shell.py",
+   "line": 97,
+   "expression": "SB.badge('READY' if model['ready'] else model['status'])",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/evidence_panel.py",
+   "line": 96,
+   "expression": "SB.badge('MEASURED' if ok else 'REJECTED')",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/evidence_panel.py",
+   "line": 96,
+   "expression": "len(numeric.get('numerals_found') or [])",
+   "verdict": "LITERAL",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/evidence_panel.py",
+   "line": 116,
+   "expression": "SB.badge(result.get('status'))",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/evidence_panel.py",
+   "line": 43,
+   "expression": "SB.badge(status)",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/evidence_panel.py",
+   "line": 43,
+   "expression": "SAFE.text(SB.meaning(status))",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/match_cards.py",
+   "line": 50,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/match_cards.py",
+   "line": 54,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/match_cards.py",
+   "line": 58,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/match_cards.py",
+   "line": 45,
+   "expression": "SB.badge(c.get('evidence_status'))",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/match_charts.py",
+   "line": 38,
+   "expression": "SB.badge('DATA_UNAVAILABLE')",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/match_charts.py",
+   "line": 58,
+   "expression": "SB.badge('DATA_UNAVAILABLE')",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/match_charts.py",
+   "line": 83,
+   "expression": "SB.badge('DATA_UNAVAILABLE')",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/player_cards.py",
+   "line": 29,
+   "expression": "SAFE.text(SAFE.md(name.get('display')))",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/player_cards.py",
+   "line": 29,
+   "expression": "SAFE.text(name.get('track_id'))",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/player_cards.py",
+   "line": 89,
+   "expression": "SB.badge(identity_record.get('identity_status'))",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/player_cards.py",
+   "line": 98,
+   "expression": "SB.badge(a.get('status'))",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/player_cards.py",
+   "line": 63,
+   "expression": "SB.badge(c.get('evidence_status'))",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/player_charts.py",
+   "line": 45,
+   "expression": "SAFE.text(SAFE.md(series.get('title')))",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/player_charts.py",
+   "line": 45,
+   "expression": "SB.badge('DATA_UNAVAILABLE')",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/player_charts.py",
+   "line": 99,
+   "expression": "SB.badge('DATA_UNAVAILABLE')",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/player_view.py",
+   "line": 60,
+   "expression": "SB.CSS",
+   "verdict": "REVIEWED",
+   "reason": "module constant stylesheet"
+  },
+  {
+   "file": "streamlit_app/ui/player_view.py",
+   "line": 60,
+   "expression": "CARD_CSS",
+   "verdict": "REVIEWED",
+   "reason": "module constant stylesheet"
+  },
+  {
+   "file": "streamlit_app/ui/player_view.py",
+   "line": 71,
+   "expression": "SAFE.text(summary.get('tracks', 0))",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/player_view.py",
+   "line": 111,
+   "expression": "SAFE.text(name.get('display'))",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/player_view.py",
+   "line": 111,
+   "expression": "SAFE.text(name.get('track_id'))",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/player_view.py",
+   "line": 111,
+   "expression": "''.join(tiles)",
+   "verdict": "REVIEWED",
+   "reason": "tiles are built above from SAFE.text() values"
+  },
+  {
+   "file": "streamlit_app/ui/player_view.py",
+   "line": 145,
+   "expression": "SAFE.text(SAFE.md(name.get('display')))",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/player_view.py",
+   "line": 145,
+   "expression": "SAFE.text(name.get('track_id'))",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/player_view.py",
+   "line": 175,
+   "expression": "SAFE.text(DS.display_value(cell))",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/player_view.py",
+   "line": 177,
+   "expression": "SB.badge(cell.get('evidence_status'))",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/player_view.py",
+   "line": 240,
+   "expression": "SB.badge(status)",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/player_view.py",
+   "line": 77,
+   "expression": "SAFE.text(lead['label'])",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/player_view.py",
+   "line": 267,
+   "expression": "SAFE.text(label)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/player_view.py",
+   "line": 267,
+   "expression": "SAFE.text(value)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/player_view.py",
+   "line": 270,
+   "expression": "SB.badge(status)",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/player_view.py",
+   "line": 81,
+   "expression": "SB.badge(lead.get('status'))",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/player_view.py",
+   "line": 85,
+   "expression": "SB.badge(lead.get('status'))",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/player_view.py",
+   "line": 291,
+   "expression": "SB.badge(r['comparison'])",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/report_view.py",
+   "line": 51,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/report_view.py",
+   "line": 68,
+   "expression": "SAFE.text(card['name'])",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/report_view.py",
+   "line": 68,
+   "expression": "SAFE.text(card['track_id'])",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/report_view.py",
+   "line": 68,
+   "expression": "SAFE.attr(colour)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/report_view.py",
+   "line": 68,
+   "expression": "SAFE.text(q.get('label'))",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/report_view.py",
+   "line": 68,
+   "expression": "''.join(rows)",
+   "verdict": "REVIEWED",
+   "reason": "rows are built above from SAFE.text() values"
+  },
+  {
+   "file": "streamlit_app/ui/report_view.py",
+   "line": 68,
+   "expression": "SAFE.text(card['measured_count'])",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/report_view.py",
+   "line": 68,
+   "expression": "SAFE.text(card['total_count'])",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/report_view.py",
+   "line": 129,
+   "expression": "SAFE.text(heading)",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/report_view.py",
+   "line": 129,
+   "expression": "items",
+   "verdict": "REVIEWED",
+   "reason": "joined from <li> elements whose content is SAFE.text()"
+  },
+  {
+   "file": "streamlit_app/ui/report_view.py",
+   "line": 119,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/report_view.py",
+   "line": 111,
+   "expression": "SAFE.text(side['text'])",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/report_view.py",
+   "line": 114,
+   "expression": "SAFE.text(side['text'])",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/report_view.py",
+   "line": 154,
+   "expression": "SAFE.text(t['label'])",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/report_view.py",
+   "line": 154,
+   "expression": "SAFE.text(t['text'])",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/report_view.py",
+   "line": 159,
+   "expression": "SAFE.text(t['label'])",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/report_view.py",
+   "line": 159,
+   "expression": "SAFE.text(t['text'])",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/report_view.py",
+   "line": 159,
+   "expression": "SAFE.text(t.get('why') or '')",
+   "verdict": "SAFE",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/tables.py",
+   "line": 41,
+   "expression": "h",
+   "verdict": "REVIEWED",
+   "reason": "joined from <th> cells passed through SAFE.fragment()"
+  },
+  {
+   "file": "streamlit_app/ui/tables.py",
+   "line": 41,
+   "expression": "b",
+   "verdict": "REVIEWED",
+   "reason": "joined from <td> cells passed through SAFE.fragment()"
+  },
+  {
+   "file": "streamlit_app/ui/tables.py",
+   "line": 91,
+   "expression": "SB.badge(c.get('evidence_status'))",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/video_viewer.py",
+   "line": 50,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/video_viewer.py",
+   "line": 57,
+   "expression": "",
+   "verdict": "STATIC",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/video_viewer.py",
+   "line": 124,
+   "expression": "SB.badge('MEASURED' if court_valid else 'UNAVAILABLE')",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/video_viewer.py",
+   "line": 161,
+   "expression": "SB.badge('MEASURED')",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/video_viewer.py",
+   "line": 161,
+   "expression": "len(rackets)",
+   "verdict": "LITERAL",
+   "reason": ""
+  },
+  {
+   "file": "streamlit_app/ui/video_viewer.py",
+   "line": 167,
+   "expression": "SB.badge('MEASURED' if sh else 'UNAVAILABLE')",
+   "verdict": "BUILDER",
+   "reason": ""
+  },
+  {
+   "file": "identity_gt_app/app.py",
+   "line": 72,
+   "expression": "''.join(cells)",
+   "verdict": "REVIEWED",
+   "reason": "cells are built above from html.escape()d labels, int() frame numbers and a computed hex colour"
+  }
+ ]
+}

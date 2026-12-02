@@ -1,0 +1,59 @@
+{
+ "benchmark": "upload_collision",
+ "data_kind": "SYNTHETIC",
+ "paths": {
+  "BEFORE": "single-user entry (direct call)",
+  "AFTER": "multi-user entry (guard installed)"
+ },
+ "measured_at": "2026-11-15T10:17:12",
+ "rows": [
+  {
+   "users": 2,
+   "path": "BEFORE",
+   "correct": 2,
+   "outcomes": {
+    "CORRECT": 2
+   }
+  },
+  {
+   "users": 2,
+   "path": "AFTER",
+   "correct": 2,
+   "outcomes": {
+    "CORRECT": 2
+   }
+  },
+  {
+   "users": 4,
+   "path": "BEFORE",
+   "correct": 4,
+   "outcomes": {
+    "CORRECT": 4
+   }
+  },
+  {
+   "users": 4,
+   "path": "AFTER",
+   "correct": 4,
+   "outcomes": {
+    "CORRECT": 4
+   }
+  },
+  {
+   "users": 8,
+   "path": "BEFORE",
+   "correct": 8,
+   "outcomes": {
+    "CORRECT": 8
+   }
+  },
+  {
+   "users": 8,
+   "path": "AFTER",
+   "correct": 8,
+   "outcomes": {
+    "CORRECT": 8
+   }
+  }
+ ]
+}

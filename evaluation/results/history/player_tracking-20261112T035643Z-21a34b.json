@@ -1,0 +1,158 @@
+{
+ "schema": "benchmark_result/1",
+ "benchmark_id": "player_tracking-20261112T035643Z-21a34b",
+ "benchmark": "player_tracking",
+ "timestamp_utc": "2026-11-12T03:56:43+00:00",
+ "git": {
+  "commit": "d516b481483891e650677688f77f74cbfb2548a5",
+  "tracked_files_modified": true,
+  "note": "uncommitted changes exist; the commit alone does not reproduce the tree"
+ },
+ "model_id": null,
+ "model_sha256": null,
+ "config_hash": "5ee226de508762078a291a699f01b6434f799d07bbfaf5816412613607383ff9",
+ "config": {
+  "fps": 30,
+  "frames_per_scenario": 240,
+  "detector_box_noise_px": 2.0,
+  "scenarios": [
+   "singles_clean",
+   "singles_crossing",
+   "singles_occlusion",
+   "singles_leave_reenter",
+   "singles_spectators",
+   "singles_camera_shake",
+   "doubles_clean",
+   "doubles_crossing",
+   "doubles_overlap",
+   "doubles_occlusion",
+   "doubles_spectators",
+   "doubles_passerby"
+  ],
+  "scenario": "singles_camera_shake"
+ },
+ "dataset_id": "synthetic:players/singles_camera_shake",
+ "dataset_provenance": "SYNTHETIC_GENERATED (evaluation/synthetic/players.py)",
+ "data_kind": "SYNTHETIC",
+ "ground_truth_version": "players/1",
+ "environment": {
+  "python": "3.13.14",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+  "logical_cpus": 24,
+  "ram_gb": 63.7,
+  "torch": null,
+  "cuda": null,
+  "gpu": null,
+  "gpu_memory_gb": null
+ },
+ "resolution": [
+  1280,
+  720
+ ],
+ "frame_count": 240,
+ "processing_seconds": 0.06,
+ "metrics": {
+  "scenario": "singles_camera_shake",
+  "mode": "singles",
+  "frames": 240,
+  "seconds": 0.06,
+  "ms_per_frame": 0.249,
+  "people": {
+   "player": 2
+  },
+  "detector": {
+   "recall_visible_players": 0.9791666666666666,
+   "missed_boxes": 10
+  },
+  "raw_tracker_observed": {
+   "MOTA": 0.9708,
+   "IDF1": 0.9852,
+   "HOTA": 0.9132,
+   "DetA": 0.9115,
+   "AssA": 0.9151,
+   "id_switches": 0,
+   "fragmentations": 8,
+   "fp": 0,
+   "fn": 14,
+   "coverage": 0.9708,
+   "gt_identities": 2,
+   "pred_identities": 2
+  },
+  "raw_tracker_reported_incl_predictions": {
+   "MOTA": 0.9896,
+   "IDF1": 0.9948,
+   "HOTA": 0.9232,
+   "DetA": 0.9215,
+   "AssA": 0.925,
+   "id_switches": 0,
+   "fragmentations": 0,
+   "fp": 0,
+   "fn": 5,
+   "coverage": 0.9896,
+   "gt_identities": 2,
+   "pred_identities": 2
+  },
+  "kalman_predicted_records": 9,
+  "observed_records": 466,
+  "canonical_slots": {
+   "MOTA": 0.9896,
+   "IDF1": 0.9948,
+   "HOTA": 0.9232,
+   "DetA": 0.9215,
+   "AssA": 0.925,
+   "id_switches": 0,
+   "fragmentations": 0,
+   "fp": 0,
+   "fn": 5,
+   "coverage": 0.9896,
+   "gt_identities": 2,
+   "pred_identities": 2,
+   "slots_held_per_player": {
+    "1": {
+     "S2": 238
+    },
+    "2": {
+     "S1": 237
+    }
+   },
+   "players_with_more_than_one_slot": 0,
+   "players_never_slotted": 0,
+   "duplicate_slot_frames": 0,
+   "nonplayer_slot_frames": 0
+  },
+  "team_half_accuracy_slots": 1.0,
+  "tracker_court_half_accuracy": 1.0,
+  "slot_rejections": {}
+ },
+ "failure_count": 0,
+ "result": "SYNTHETIC_ONLY",
+ "acceptance": {
+  "component": "player_tracking",
+  "verdict": "TARGET_PENDING_OWNER_APPROVAL",
+  "rows": [
+   {
+    "metric": "idf1_real",
+    "value": null,
+    "target": "TARGET_PENDING_OWNER_APPROVAL",
+    "status": "TARGET_PENDING_OWNER_APPROVAL"
+   },
+   {
+    "metric": "duplicate_slot_frames",
+    "value": 0,
+    "target": 0,
+    "status": "MET"
+   }
+  ]
+ },
+ "limitations": [
+  "synthetic detector output (no appearance, no real detector errors); measures the tracker, player filter and slot logic, not the person detector",
+  "court calibration is supplied exact (court model not in the loop)",
+  "real singles/doubles footage: NOT_EVALUATED_NO_ELIGIBLE_DATA",
+  "identity-mode layers (V4-V6, persistent, jersey) are not in this chain; the slot layer is what every dashboard page uses"
+ ],
+ "evidence": [
+  "src/components/player_tracker.py",
+  "src/doubles_slots/assign.py"
+ ]
+}

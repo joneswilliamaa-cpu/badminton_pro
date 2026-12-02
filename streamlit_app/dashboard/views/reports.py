@@ -81,6 +81,8 @@ def _scoreboard_downloads(ctx) -> None:
     doc = SB.load(sid)
     if not doc:
         return
+    from streamlit_app.dashboard.views import contact_stroke as _CS
+    _CS.canonical_rallies(ctx)      # one rally record set for every page (O18)
     data = MV.points(doc, MV.rally_inputs(VA.rally_rows(ctx.get("frames") or [])))
     cols = st.columns(2)
     cols[0].download_button("Scoreboard OCR record (JSON)", json.dumps(doc, indent=1,

@@ -29,6 +29,7 @@ from streamlit_app.services import session_service as SS                    # no
 from streamlit_app.ui import player_view as PV                              # noqa: E402
 from streamlit_app.ui import report_view as RV                              # noqa: E402
 from streamlit_app.ui import status_badges as SB                            # noqa: E402
+from streamlit_app.services import output_safety as SAFE                # noqa: E402
 
 SHELL_CSS = """
 <style>
@@ -154,8 +155,8 @@ def metric_card(label: str, cell: Optional[Dict[str, Any]],
     value = DS.display_value(cell)
     status = (cell or {}).get("evidence_status") or "NOT_MEASURED"
     target.markdown(
-        f"<div class='kpi'><div class='k'>{icon} {label}</div>"
-        f"<div class='v{'' if available else ' na'}'>{value}</div></div>",
+        f"<div class='kpi'><div class='k'>{SAFE.text(icon)} {SAFE.text(label)}</div>"
+        f"<div class='v{'' if available else ' na'}'>{SAFE.text(value)}</div></div>",
         unsafe_allow_html=True)
     target.markdown(SB.badge(status), unsafe_allow_html=True)
 
@@ -165,15 +166,15 @@ def kpi(label: str, value: str, icon: str = "", available: bool = True,
     """A headline figure that is not itself an evidence cell (counts, names)."""
     target = column or st
     target.markdown(
-        f"<div class='kpi'><div class='k'>{icon} {label}</div>"
-        f"<div class='v{'' if available else ' na'}'>{value}</div></div>",
+        f"<div class='kpi'><div class='k'>{SAFE.text(icon)} {SAFE.text(label)}</div>"
+        f"<div class='v{'' if available else ' na'}'>{SAFE.text(value)}</div></div>",
         unsafe_allow_html=True)
 
 
 def chips(items: Sequence[str], prefix: str = "✓") -> None:
     if not items:
         return
-    st.markdown(" ".join(f"<span class='chip'>{prefix} {i}</span>" for i in items),
+    st.markdown(" ".join(f"<span class='chip'>{SAFE.text(prefix)} {SAFE.text(i)}</span>" for i in items),
                 unsafe_allow_html=True)
 
 

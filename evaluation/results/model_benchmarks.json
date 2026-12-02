@@ -1,0 +1,3284 @@
+{
+ "schema": "benchmark_aggregate/1",
+ "generated_utc": "2026-11-13T06:34:59+00:00",
+ "source": "evaluation/results/history (latest non-superseded record per key)",
+ "records": [
+  {
+   "benchmark_id": "contact_detection-20261112T040008Z-ad08e9",
+   "benchmark": "contact_detection",
+   "scenario": null,
+   "timestamp_utc": "2026-11-12T04:00:08+00:00",
+   "result": "SYNTHETIC_ONLY",
+   "data_kind": "SYNTHETIC",
+   "dataset_id": "synthetic:synthetic_rally",
+   "dataset_provenance": "SYNTHETIC_GENERATED (src/contact_events/synthetic_rally.py)",
+   "model_id": "rt.contact-detector",
+   "model_sha256": "568aca8c8398b281c075dbee90bb8d711dcc14793a1464abe9350eb86590f4d4",
+   "config_hash": "edb3e827cf1ec191622a26b24d79663856addb7524519557264a433f1955e6cf",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": null,
+   "history_file": "evaluation/results/history/contact_detection-20261112T040008Z-ad08e9.json",
+   "metrics": {
+    "rallies": 30,
+    "gt_contacts": 143,
+    "predicted": 87,
+    "tp": 86,
+    "precision": 0.9885057471264368,
+    "recall": 0.6013986013986014,
+    "f1": 0.7478260869565218,
+    "tolerance_frames": 3,
+    "mean_abs_timing_error_frames": 0.9767441860465116,
+    "mean_signed_timing_error_frames": 0.7209302325581395,
+    "side_attribution_accuracy": 0.7558139534883721,
+    "side_attribution_evaluated": 86,
+    "by_kind": {
+     "singles": {
+      "rallies": 16,
+      "gt": 81,
+      "pred": 42,
+      "tp": 42,
+      "recall": 0.5185185185185185,
+      "precision": 1.0
+     },
+     "doubles": {
+      "rallies": 8,
+      "gt": 34,
+      "pred": 28,
+      "tp": 27,
+      "recall": 0.7941176470588235,
+      "precision": 0.9642857142857143
+     },
+     "singles+shuttle_gap": {
+      "rallies": 4,
+      "gt": 18,
+      "pred": 9,
+      "tp": 9,
+      "recall": 0.5,
+      "precision": 1.0
+     },
+     "doubles+shuttle_gap": {
+      "rallies": 2,
+      "gt": 10,
+      "pred": 8,
+      "tp": 8,
+      "recall": 0.8,
+      "precision": 1.0
+     }
+    },
+    "side_geometric_pass": {
+     "ok": 75,
+     "wrong": 8,
+     "none": 3
+    },
+    "side_geometric_accuracy": 0.872093023255814,
+    "side_final_accuracy_after_missed_contact": 0.6122448979591837,
+    "side_final_accuracy_after_detected_contact": 0.9459459459459459,
+    "side_final_counts": {
+     "after_missed/ok": 30,
+     "after_missed/wrong": 19,
+     "after_detected/ok": 35,
+     "after_detected/wrong": 2
+    },
+    "first_contact_of_rally_missed": 28,
+    "first_contact_note": "the offline window needs context on both sides; a contact within the first ~15 frames of the analysed range is structurally undetectable",
+    "stroke_label_distribution": {
+     "UNKNOWN_LOW_CONFIDENCE": 55,
+     "flick_serve": 23,
+     "block": 3,
+     "drop": 6
+    },
+    "stroke_accuracy": "NOT_EVALUATED_NO_ELIGIBLE_DATA (generated rallies carry no stroke type)",
+    "contact_model_loaded": true,
+    "contact_model_error": null,
+    "stroke_model_loaded": true,
+    "stroke_model_error": null,
+    "model_load_seconds": 1.26,
+    "inference_basis": "TCN over pose + shuttle evidence windows (src/contact/detect.py), side from the court half"
+   },
+   "limitations": [
+    "generated rallies: idealised pose and shuttle; the TCN was trained on broadcast features, so this is a domain-shifted behaviour test, not real accuracy",
+    "real contact accuracy: NOT_EVALUATED_NO_ELIGIBLE_DATA (FINAL_TEST spent on BFMD-derived data; no cleared annotated footage)",
+    "the model is REPLACEMENT_REQUIRED for commercial use"
+   ],
+   "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+    "logical_cpus": 24,
+    "ram_gb": 63.7,
+    "torch": "2.13.0+cu126",
+    "cuda": "12.6",
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "gpu_memory_gb": 12.0
+   },
+   "resolution": [
+    1280,
+    720
+   ],
+   "frame_count": 4855,
+   "processing_seconds": 10.94,
+   "failure_count": 0,
+   "acceptance": null
+  },
+  {
+   "benchmark_id": "court_geometry_invariant-20261112T052652Z-3cb57a",
+   "benchmark": "court_geometry_invariant",
+   "scenario": "validation_vs_published",
+   "timestamp_utc": "2026-11-12T05:26:52+00:00",
+   "result": "SYNTHETIC_ONLY",
+   "data_kind": "SYNTHETIC",
+   "dataset_id": "synthetic:court_keypoint_sets",
+   "dataset_provenance": "SYNTHETIC_GENERATED (evaluation/synthetic/court_scene.py)",
+   "model_id": null,
+   "model_sha256": null,
+   "config_hash": "d71c8a4a51a59477c214e4ce10590c59b8395e97ab2b85f9e1dbe3747041a67c",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": "TARGET_PENDING_OWNER_APPROVAL",
+   "history_file": "evaluation/results/history/court_geometry_invariant-20261112T052652Z-3cb57a.json",
+   "metrics": {
+    "rows": [
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 0.5,
+      "outliers": 0,
+      "shift_px": 20,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.005083560657514254,
+      "max_published_error_valid_m": 0.007794748318456212
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 0.5,
+      "outliers": 0,
+      "shift_px": 80,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.0045191231648086146,
+      "max_published_error_valid_m": 0.01382583595296745
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 0.5,
+      "outliers": 2,
+      "shift_px": 20,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.009481640261774765,
+      "max_published_error_valid_m": 0.018743277713472367
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 0.5,
+      "outliers": 2,
+      "shift_px": 80,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.005759726187432009,
+      "max_published_error_valid_m": 0.012539000039311911
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 0.5,
+      "outliers": 4,
+      "shift_px": 20,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.011155990921353075,
+      "max_published_error_valid_m": 0.024926443960407194
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 0.5,
+      "outliers": 4,
+      "shift_px": 80,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.005076508741537682,
+      "max_published_error_valid_m": 0.009429811498407051
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 0.5,
+      "outliers": 6,
+      "shift_px": 20,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.020200825185011803,
+      "max_published_error_valid_m": 0.04318797953395155
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 0.5,
+      "outliers": 6,
+      "shift_px": 80,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.006431962938309272,
+      "max_published_error_valid_m": 0.016167335648089944
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 0.5,
+      "outliers": 8,
+      "shift_px": 20,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.02099171372337509,
+      "max_published_error_valid_m": 0.045263805478882486
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 0.5,
+      "outliers": 8,
+      "shift_px": 80,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.004283465786086321,
+      "max_published_error_valid_m": 0.011017084251280687
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 0.5,
+      "outliers": 10,
+      "shift_px": 20,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.027416193429122243,
+      "max_published_error_valid_m": 0.38404568733486416
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 0.5,
+      "outliers": 10,
+      "shift_px": 80,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.00620092530312585,
+      "max_published_error_valid_m": 0.055268456894043354
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 0.5,
+      "outliers": 12,
+      "shift_px": 20,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.034899078772551315,
+      "max_published_error_valid_m": 0.21996983803347198
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 0.5,
+      "outliers": 12,
+      "shift_px": 80,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.007234045046321429,
+      "max_published_error_valid_m": 0.04739757967362397
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 1.5,
+      "outliers": 0,
+      "shift_px": 20,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.017754294834318597,
+      "max_published_error_valid_m": 0.03066095117765361
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 1.5,
+      "outliers": 0,
+      "shift_px": 80,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.01612933401805429,
+      "max_published_error_valid_m": 0.024974003077639157
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 1.5,
+      "outliers": 2,
+      "shift_px": 20,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.018610699871610802,
+      "max_published_error_valid_m": 0.033076863163989584
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 1.5,
+      "outliers": 2,
+      "shift_px": 80,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.013402752737929947,
+      "max_published_error_valid_m": 0.02687292337745509
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 1.5,
+      "outliers": 4,
+      "shift_px": 20,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.02500993651298962,
+      "max_published_error_valid_m": 0.05392963998279049
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 1.5,
+      "outliers": 4,
+      "shift_px": 80,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.01484511784404028,
+      "max_published_error_valid_m": 0.033138147783997526
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 1.5,
+      "outliers": 6,
+      "shift_px": 20,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.027544234343891118,
+      "max_published_error_valid_m": 0.0694793411909606
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 1.5,
+      "outliers": 6,
+      "shift_px": 80,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.014944604342793351,
+      "max_published_error_valid_m": 0.03917903699909177
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 1.5,
+      "outliers": 8,
+      "shift_px": 20,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.02894747422711308,
+      "max_published_error_valid_m": 0.06592466943864629
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 1.5,
+      "outliers": 8,
+      "shift_px": 80,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.020430037179118222,
+      "max_published_error_valid_m": 0.03152118908330429
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 1.5,
+      "outliers": 10,
+      "shift_px": 20,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.03735426420793604,
+      "max_published_error_valid_m": 0.23358059602513317
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 1.5,
+      "outliers": 10,
+      "shift_px": 80,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.020615894330159784,
+      "max_published_error_valid_m": 0.03509442359560624
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 1.5,
+      "outliers": 12,
+      "shift_px": 20,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.047282951210505866,
+      "max_published_error_valid_m": 0.16645561639454962
+     },
+     {
+      "trials": 20,
+      "valid": 19,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 1,
+      "noise_px": 1.5,
+      "outliers": 12,
+      "shift_px": 80,
+      "valid_rate": 0.95,
+      "median_published_error_valid_m": 0.017905342382333104,
+      "max_published_error_valid_m": 0.03873735438448029
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 3.0,
+      "outliers": 0,
+      "shift_px": 20,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.03388253381946947,
+      "max_published_error_valid_m": 0.06774672579092762
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 3.0,
+      "outliers": 0,
+      "shift_px": 80,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.03840791193276706,
+      "max_published_error_valid_m": 0.06822452977837383
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 3.0,
+      "outliers": 2,
+      "shift_px": 20,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.040686063922918264,
+      "max_published_error_valid_m": 0.070146046207594
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 3.0,
+      "outliers": 2,
+      "shift_px": 80,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.03738517132690376,
+      "max_published_error_valid_m": 0.071404105852922
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 3.0,
+      "outliers": 4,
+      "shift_px": 20,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.04183922700859585,
+      "max_published_error_valid_m": 0.07023853427736461
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 3.0,
+      "outliers": 4,
+      "shift_px": 80,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.03671589686545501,
+      "max_published_error_valid_m": 0.06561045159464142
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 3.0,
+      "outliers": 6,
+      "shift_px": 20,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.05192380141653903,
+      "max_published_error_valid_m": 0.13900270779025828
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 3.0,
+      "outliers": 6,
+      "shift_px": 80,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.038633070271960446,
+      "max_published_error_valid_m": 0.12188055310065612
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 3.0,
+      "outliers": 8,
+      "shift_px": 20,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.06231139743419423,
+      "max_published_error_valid_m": 0.10521471575030678
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 3.0,
+      "outliers": 8,
+      "shift_px": 80,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.03752237421531469,
+      "max_published_error_valid_m": 0.0862363707947683
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 3.0,
+      "outliers": 10,
+      "shift_px": 20,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.05305636319827946,
+      "max_published_error_valid_m": 0.1765201429339978
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 3.0,
+      "outliers": 10,
+      "shift_px": 80,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.04577604816905385,
+      "max_published_error_valid_m": 0.12983282373818525
+     },
+     {
+      "trials": 20,
+      "valid": 20,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 0,
+      "noise_px": 3.0,
+      "outliers": 12,
+      "shift_px": 20,
+      "valid_rate": 1.0,
+      "median_published_error_valid_m": 0.08746406630134887,
+      "max_published_error_valid_m": 0.40840909678825266
+     },
+     {
+      "trials": 20,
+      "valid": 14,
+      "violations": 0,
+      "published_none": 0,
+      "rejected_but_publishable": 6,
+      "noise_px": 3.0,
+      "outliers": 12,
+      "shift_px": 80,
+      "valid_rate": 0.7,
+      "median_published_error_valid_m": 0.06083367071348508,
+      "max_published_error_valid_m": 0.3577835493121667
+     }
+    ],
+    "validation_bound_m": 0.5,
+    "valid_frames": 833,
+    "invariant_violations": 0,
+    "published_homography_error_on_valid_frames_m": 0.40840909678825266,
+    "trials": 840
+   },
+   "limitations": [
+    "code invariant on generated keypoint sets; says nothing about the court model's accuracy on real venues"
+   ],
+   "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+    "logical_cpus": 24,
+    "ram_gb": 63.7,
+    "torch": "2.13.0+cu126",
+    "cuda": "12.6",
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "gpu_memory_gb": 12.0
+   },
+   "resolution": null,
+   "frame_count": 840,
+   "processing_seconds": 0.63,
+   "failure_count": 0,
+   "acceptance": {
+    "component": "court_geometry",
+    "verdict": "TARGET_PENDING_OWNER_APPROVAL",
+    "rows": [
+     {
+      "metric": "published_homography_error_on_valid_frames_m",
+      "value": 0.40840909678825266,
+      "target": 0.5,
+      "status": "MET"
+     },
+     {
+      "metric": "mean_reprojection_error_m_real",
+      "value": null,
+      "target": "TARGET_PENDING_OWNER_APPROVAL",
+      "status": "TARGET_PENDING_OWNER_APPROVAL"
+     }
+    ]
+   }
+  },
+  {
+   "benchmark_id": "court_keypoints-20261112T052723Z-18962b",
+   "benchmark": "court_keypoints",
+   "scenario": null,
+   "timestamp_utc": "2026-11-12T05:27:23+00:00",
+   "result": "SYNTHETIC_ONLY",
+   "data_kind": "SYNTHETIC",
+   "dataset_id": "synthetic:rendered_courts",
+   "dataset_provenance": "SYNTHETIC_GENERATED (evaluation/synthetic/court_scene.py)",
+   "model_id": "rt.court-keypoints",
+   "model_sha256": "13b1db3f245423f20001b1f2ab55e4ac26fc3a8e8979c91ddee19203e3718309",
+   "config_hash": "03d7bfc9ec45468c515f1cedeaf82276cedead858ee5551f6f3bf97d6d1a2c3f",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": null,
+   "history_file": "evaluation/results/history/court_keypoints-20261112T052723Z-18962b.json",
+   "metrics": {
+    "conditions": {
+     "static_720p": {
+      "frames": 60,
+      "valid_rate": 1.0,
+      "median_keypoint_error_px": 1.8759573911183036,
+      "median_reprojection_error_m_valid": 0.04163330695570575,
+      "max_reprojection_error_m_valid": 0.04206364348816406,
+      "prediction_jitter_px": 0.11826969217148234,
+      "error_jitter_px": 0.11826969217148234,
+      "ms_per_frame_two_passes": 38.63669999554986
+     },
+     "static_1080p": {
+      "frames": 60,
+      "valid_rate": 1.0,
+      "median_keypoint_error_px": 2.688549827547985,
+      "median_reprojection_error_m_valid": 0.0422866631460153,
+      "max_reprojection_error_m_valid": 0.05202447720014456,
+      "prediction_jitter_px": 0.23429607180098147,
+      "error_jitter_px": 0.23429607180098147,
+      "ms_per_frame_two_passes": 39.31264999846462
+     },
+     "pan_tilt_720p": {
+      "frames": 60,
+      "valid_rate": 1.0,
+      "median_keypoint_error_px": 1.9569432645204081,
+      "median_reprojection_error_m_valid": 0.04324167177982639,
+      "max_reprojection_error_m_valid": 0.0564105155093804,
+      "prediction_jitter_px": 3.1139583520220375,
+      "error_jitter_px": 0.8661863381539999,
+      "ms_per_frame_two_passes": 38.58704999584006
+     },
+     "noise_blur_jpeg40_720p": {
+      "frames": 30,
+      "valid_rate": 1.0,
+      "median_keypoint_error_px": 1.9187897299750887,
+      "median_reprojection_error_m_valid": 0.04721723124074766,
+      "max_reprojection_error_m_valid": 0.0510910531850723,
+      "prediction_jitter_px": 0.37707412715777583,
+      "error_jitter_px": 0.37707412715777583,
+      "ms_per_frame_two_passes": 38.70730000198819
+     },
+     "near_half_hidden_720p": {
+      "frames": 30,
+      "valid_rate": 1.0,
+      "median_keypoint_error_px": 11.843857971907514,
+      "median_reprojection_error_m_valid": 0.243466322670024,
+      "max_reprojection_error_m_valid": 0.3850227742485449,
+      "prediction_jitter_px": 5.496501079318289,
+      "error_jitter_px": 5.496501079318289,
+      "ms_per_frame_two_passes": 40.06065000430681
+     },
+     "no_court_lines_720p": {
+      "frames": 30,
+      "valid_rate": 0.0,
+      "median_keypoint_error_px": 867.1804004142653,
+      "median_reprojection_error_m_valid": null,
+      "max_reprojection_error_m_valid": null,
+      "prediction_jitter_px": 102.94010593582529,
+      "error_jitter_px": 102.94010593582529,
+      "ms_per_frame_two_passes": 38.15969999413937
+     }
+    },
+    "model_load_seconds": 0.15,
+    "keypoint_confidence_floor": 0.15,
+    "registry_hash_matches_disk": true
+   },
+   "limitations": [
+    "rendered courts (flat colours, no players, no crowd): not real venues",
+    "the model is REPLACEMENT_REQUIRED for commercial use (trained partly on broadcast frames); this is a technical measurement only",
+    "real-venue accuracy: NOT_EVALUATED_NO_ELIGIBLE_DATA (no cleared annotated court frames)"
+   ],
+   "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+    "logical_cpus": 24,
+    "ram_gb": 63.7,
+    "torch": "2.13.0+cu126",
+    "cuda": "12.6",
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "gpu_memory_gb": 12.0
+   },
+   "resolution": [
+    [
+     1280,
+     720
+    ],
+    [
+     1920,
+     1080
+    ]
+   ],
+   "frame_count": 270,
+   "processing_seconds": 30.77,
+   "failure_count": 0,
+   "acceptance": null
+  },
+  {
+   "benchmark_id": "movement_analytics-20261112T042151Z-d6b501",
+   "benchmark": "movement_analytics",
+   "scenario": null,
+   "timestamp_utc": "2026-11-12T04:21:51+00:00",
+   "result": "SYNTHETIC_ONLY",
+   "data_kind": "SYNTHETIC",
+   "dataset_id": "synthetic:movement_paths",
+   "dataset_provenance": "SYNTHETIC_GENERATED (evaluation/synthetic/players.py)",
+   "model_id": null,
+   "model_sha256": null,
+   "config_hash": "f73317c6d0941634d7f618014476989d2e5cdc578c6b765f291855b656b827b2",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": "TARGET_PENDING_OWNER_APPROVAL",
+   "history_file": "evaluation/results/history/movement_analytics-20261112T042151Z-d6b501.json",
+   "metrics": {
+    "scenarios": {
+     "singles_exact": {
+      "fps": 30.0,
+      "mode": "singles",
+      "players": [
+       {
+        "slot": "near",
+        "true_distance_m": 28.922,
+        "reported_distance_m": 28.9233,
+        "distance_relative_error": 0.0,
+        "true_mean_speed": 1.449,
+        "reported_mean_speed": 1.4258,
+        "true_peak_speed": 3.18,
+        "reported_median_speed": 1.25,
+        "samples_above_sprint_record": 0,
+        "reported_peak_speed": 3.1774,
+        "true_zone_shares": {
+         "front": 0.01,
+         "mid": 0.902,
+         "back": 0.088
+        },
+        "statuses": {
+         "cumulative_pixel_distance": "MEASURED",
+         "mean_pixel_speed": "MEASURED",
+         "median_pixel_speed": "MEASURED",
+         "p95_pixel_speed": "MEASURED",
+         "peak_pixel_speed": "MEASURED",
+         "movement_duration_seconds": "MEASURED",
+         "displacement_samples": "MEASURED",
+         "segments_excluded_long_gap": "MEASURED",
+         "segments_excluded_camera_cut": "MEASURED",
+         "speed_histogram_overflow": "MEASURED",
+         "cumulative_court_distance_m": "MEASURED",
+         "mean_court_speed_mps": "MEASURED",
+         "median_court_speed_mps": "MEASURED",
+         "p95_court_speed_mps": "MEASURED",
+         "peak_court_speed_mps": "MEASURED",
+         "court_speed_samples_above_human_sprint_record": "MEASURED",
+         "court_movement_duration_seconds": "MEASURED",
+         "court_displacement_samples": "MEASURED",
+         "court_steps_valid": "MEASURED",
+         "court_steps_invalid": "MEASURED",
+         "court_steps_uncertain": "MEASURED",
+         "court_steps_fit_dominated": "MEASURED",
+         "court_speed_samples_sustained": "MEASURED"
+        },
+        "movement_keys": [
+         "court_displacement_samples",
+         "court_movement_duration_seconds",
+         "court_speed_samples_above_human_sprint_record",
+         "court_speed_samples_sustained",
+         "court_steps_fit_dominated",
+         "court_steps_invalid",
+         "court_steps_uncertain",
+         "court_steps_valid",
+         "cumulative_court_distance_m",
+         "cumulative_pixel_distance",
+         "displacement_samples",
+         "mean_court_speed_mps",
+         "mean_pixel_speed",
+         "median_court_speed_mps",
+         "median_pixel_speed",
+         "movement_duration_seconds",
+         "p95_court_speed_mps",
+         "p95_pixel_speed",
+         "peak_court_speed_mps",
+         "peak_pixel_speed",
+         "segments_excluded_camera_cut",
+         "segments_excluded_long_gap",
+         "speed_histogram_overflow"
+        ]
+       },
+       {
+        "slot": "far",
+        "true_distance_m": 36.221,
+        "reported_distance_m": 36.2205,
+        "distance_relative_error": -0.0,
+        "true_mean_speed": 1.814,
+        "reported_mean_speed": 1.7546,
+        "true_peak_speed": 3.587,
+        "reported_median_speed": 1.5,
+        "samples_above_sprint_record": 0,
+        "reported_peak_speed": 3.5846,
+        "true_zone_shares": {
+         "front": 0.0,
+         "mid": 1.0,
+         "back": 0.0
+        },
+        "statuses": {
+         "cumulative_pixel_distance": "MEASURED",
+         "mean_pixel_speed": "MEASURED",
+         "median_pixel_speed": "MEASURED",
+         "p95_pixel_speed": "MEASURED",
+         "peak_pixel_speed": "MEASURED",
+         "movement_duration_seconds": "MEASURED",
+         "displacement_samples": "MEASURED",
+         "segments_excluded_long_gap": "MEASURED",
+         "segments_excluded_camera_cut": "MEASURED",
+         "speed_histogram_overflow": "MEASURED",
+         "cumulative_court_distance_m": "MEASURED",
+         "mean_court_speed_mps": "MEASURED",
+         "median_court_speed_mps": "MEASURED",
+         "p95_court_speed_mps": "MEASURED",
+         "peak_court_speed_mps": "MEASURED",
+         "court_speed_samples_above_human_sprint_record": "MEASURED",
+         "court_movement_duration_seconds": "MEASURED",
+         "court_displacement_samples": "MEASURED",
+         "court_steps_valid": "MEASURED",
+         "court_steps_invalid": "MEASURED",
+         "court_steps_uncertain": "MEASURED",
+         "court_steps_fit_dominated": "MEASURED",
+         "court_speed_samples_sustained": "MEASURED"
+        },
+        "movement_keys": [
+         "court_displacement_samples",
+         "court_movement_duration_seconds",
+         "court_speed_samples_above_human_sprint_record",
+         "court_speed_samples_sustained",
+         "court_steps_fit_dominated",
+         "court_steps_invalid",
+         "court_steps_uncertain",
+         "court_steps_valid",
+         "cumulative_court_distance_m",
+         "cumulative_pixel_distance",
+         "displacement_samples",
+         "mean_court_speed_mps",
+         "mean_pixel_speed",
+         "median_court_speed_mps",
+         "median_pixel_speed",
+         "movement_duration_seconds",
+         "p95_court_speed_mps",
+         "p95_pixel_speed",
+         "peak_court_speed_mps",
+         "peak_pixel_speed",
+         "segments_excluded_camera_cut",
+         "segments_excluded_long_gap",
+         "speed_histogram_overflow"
+        ]
+       }
+      ],
+      "fps_detected_by_resolver": 30.0,
+      "analytics_failed_frames": 0,
+      "slot_identity_status": {
+       "near": "CONTINUOUS",
+       "far": "CONTINUOUS"
+      }
+     },
+     "singles_jitter_5cm": {
+      "fps": 30.0,
+      "mode": "singles",
+      "players": [
+       {
+        "slot": "near",
+        "true_distance_m": 43.095,
+        "reported_distance_m": 67.1158,
+        "distance_relative_error": 0.5574,
+        "true_mean_speed": 2.158,
+        "reported_mean_speed": 2.3676,
+        "true_peak_speed": 4.0,
+        "reported_median_speed": 2.0,
+        "samples_above_sprint_record": 0,
+        "reported_peak_speed": 5.9989,
+        "true_zone_shares": {
+         "front": 0.083,
+         "mid": 0.785,
+         "back": 0.132
+        },
+        "statuses": {
+         "cumulative_pixel_distance": "MEASURED",
+         "mean_pixel_speed": "MEASURED",
+         "median_pixel_speed": "MEASURED",
+         "p95_pixel_speed": "MEASURED",
+         "peak_pixel_speed": "MEASURED",
+         "movement_duration_seconds": "MEASURED",
+         "displacement_samples": "MEASURED",
+         "segments_excluded_long_gap": "MEASURED",
+         "segments_excluded_camera_cut": "MEASURED",
+         "speed_histogram_overflow": "MEASURED",
+         "cumulative_court_distance_m": "MEASURED",
+         "mean_court_speed_mps": "MEASURED",
+         "median_court_speed_mps": "MEASURED",
+         "p95_court_speed_mps": "MEASURED",
+         "peak_court_speed_mps": "MEASURED",
+         "court_speed_samples_above_human_sprint_record": "MEASURED",
+         "court_movement_duration_seconds": "MEASURED",
+         "court_displacement_samples": "MEASURED",
+         "court_steps_valid": "MEASURED",
+         "court_steps_invalid": "MEASURED",
+         "court_steps_uncertain": "MEASURED",
+         "court_steps_fit_dominated": "MEASURED",
+         "court_speed_samples_sustained": "MEASURED"
+        },
+        "movement_keys": [
+         "court_displacement_samples",
+         "court_movement_duration_seconds",
+         "court_speed_samples_above_human_sprint_record",
+         "court_speed_samples_sustained",
+         "court_steps_fit_dominated",
+         "court_steps_invalid",
+         "court_steps_uncertain",
+         "court_steps_valid",
+         "cumulative_court_distance_m",
+         "cumulative_pixel_distance",
+         "displacement_samples",
+         "mean_court_speed_mps",
+         "mean_pixel_speed",
+         "median_court_speed_mps",
+         "median_pixel_speed",
+         "movement_duration_seconds",
+         "p95_court_speed_mps",
+         "p95_pixel_speed",
+         "peak_court_speed_mps",
+         "peak_pixel_speed",
+         "segments_excluded_camera_cut",
+         "segments_excluded_long_gap",
+         "speed_histogram_overflow"
+        ]
+       },
+       {
+        "slot": "far",
+        "true_distance_m": 25.819,
+        "reported_distance_m": 62.2912,
+        "distance_relative_error": 1.4126,
+        "true_mean_speed": 1.293,
+        "reported_mean_speed": 2.203,
+        "true_peak_speed": 2.675,
+        "reported_median_speed": 2.0,
+        "samples_above_sprint_record": 0,
+        "reported_peak_speed": 5.6535,
+        "true_zone_shares": {
+         "front": 0.083,
+         "mid": 0.755,
+         "back": 0.162
+        },
+        "statuses": {
+         "cumulative_pixel_distance": "MEASURED",
+         "mean_pixel_speed": "MEASURED",
+         "median_pixel_speed": "MEASURED",
+         "p95_pixel_speed": "MEASURED",
+         "peak_pixel_speed": "MEASURED",
+         "movement_duration_seconds": "MEASURED",
+         "displacement_samples": "MEASURED",
+         "segments_excluded_long_gap": "MEASURED",
+         "segments_excluded_camera_cut": "MEASURED",
+         "speed_histogram_overflow": "MEASURED",
+         "cumulative_court_distance_m": "MEASURED",
+         "mean_court_speed_mps": "MEASURED",
+         "median_court_speed_mps": "MEASURED",
+         "p95_court_speed_mps": "MEASURED",
+         "peak_court_speed_mps": "MEASURED",
+         "court_speed_samples_above_human_sprint_record": "MEASURED",
+         "court_movement_duration_seconds": "MEASURED",
+         "court_displacement_samples": "MEASURED",
+         "court_steps_valid": "MEASURED",
+         "court_steps_invalid": "MEASURED",
+         "court_steps_uncertain": "MEASURED",
+         "court_steps_fit_dominated": "MEASURED",
+         "court_speed_samples_sustained": "MEASURED"
+        },
+        "movement_keys": [
+         "court_displacement_samples",
+         "court_movement_duration_seconds",
+         "court_speed_samples_above_human_sprint_record",
+         "court_speed_samples_sustained",
+         "court_steps_fit_dominated",
+         "court_steps_invalid",
+         "court_steps_uncertain",
+         "court_steps_valid",
+         "cumulative_court_distance_m",
+         "cumulative_pixel_distance",
+         "displacement_samples",
+         "mean_court_speed_mps",
+         "mean_pixel_speed",
+         "median_court_speed_mps",
+         "median_pixel_speed",
+         "movement_duration_seconds",
+         "p95_court_speed_mps",
+         "p95_pixel_speed",
+         "peak_court_speed_mps",
+         "peak_pixel_speed",
+         "segments_excluded_camera_cut",
+         "segments_excluded_long_gap",
+         "speed_histogram_overflow"
+        ]
+       }
+      ],
+      "fps_detected_by_resolver": 30.0,
+      "analytics_failed_frames": 0,
+      "slot_identity_status": {
+       "near": "CONTINUOUS",
+       "far": "CONTINUOUS"
+      }
+     },
+     "singles_jitter_15cm": {
+      "fps": 30.0,
+      "mode": "singles",
+      "players": [
+       {
+        "slot": "near",
+        "true_distance_m": 42.885,
+        "reported_distance_m": 134.0135,
+        "distance_relative_error": 2.1249,
+        "true_mean_speed": 2.148,
+        "reported_mean_speed": 5.3964,
+        "true_peak_speed": 3.996,
+        "reported_median_speed": 5.25,
+        "samples_above_sprint_record": 71,
+        "reported_peak_speed": 11.7893,
+        "true_zone_shares": {
+         "front": 0.033,
+         "mid": 0.883,
+         "back": 0.083
+        },
+        "statuses": {
+         "cumulative_pixel_distance": "MEASURED",
+         "mean_pixel_speed": "MEASURED",
+         "median_pixel_speed": "MEASURED",
+         "p95_pixel_speed": "MEASURED",
+         "peak_pixel_speed": "MEASURED",
+         "movement_duration_seconds": "MEASURED",
+         "displacement_samples": "MEASURED",
+         "segments_excluded_long_gap": "MEASURED",
+         "segments_excluded_camera_cut": "MEASURED",
+         "speed_histogram_overflow": "MEASURED",
+         "cumulative_court_distance_m": "MEASURED",
+         "mean_court_speed_mps": "MEASURED",
+         "median_court_speed_mps": "MEASURED",
+         "p95_court_speed_mps": "MEASURED",
+         "peak_court_speed_mps": "MEASURED",
+         "court_speed_samples_above_human_sprint_record": "MEASURED",
+         "court_movement_duration_seconds": "MEASURED",
+         "court_displacement_samples": "MEASURED",
+         "court_steps_valid": "MEASURED",
+         "court_steps_invalid": "MEASURED",
+         "court_steps_uncertain": "MEASURED",
+         "court_steps_fit_dominated": "MEASURED",
+         "court_speed_samples_sustained": "MEASURED"
+        },
+        "movement_keys": [
+         "court_displacement_samples",
+         "court_movement_duration_seconds",
+         "court_speed_samples_above_human_sprint_record",
+         "court_speed_samples_sustained",
+         "court_steps_fit_dominated",
+         "court_steps_invalid",
+         "court_steps_uncertain",
+         "court_steps_valid",
+         "cumulative_court_distance_m",
+         "cumulative_pixel_distance",
+         "displacement_samples",
+         "mean_court_speed_mps",
+         "mean_pixel_speed",
+         "median_court_speed_mps",
+         "median_pixel_speed",
+         "movement_duration_seconds",
+         "p95_court_speed_mps",
+         "p95_pixel_speed",
+         "peak_court_speed_mps",
+         "peak_pixel_speed",
+         "segments_excluded_camera_cut",
+         "segments_excluded_long_gap",
+         "speed_histogram_overflow"
+        ]
+       },
+       {
+        "slot": "far",
+        "true_distance_m": 30.609,
+        "reported_distance_m": 123.2708,
+        "distance_relative_error": 3.0273,
+        "true_mean_speed": 1.533,
+        "reported_mean_speed": 4.8357,
+        "true_peak_speed": 3.197,
+        "reported_median_speed": 4.25,
+        "samples_above_sprint_record": 80,
+        "reported_peak_speed": 11.7382,
+        "true_zone_shares": {
+         "front": 0.047,
+         "mid": 0.905,
+         "back": 0.048
+        },
+        "statuses": {
+         "cumulative_pixel_distance": "MEASURED",
+         "mean_pixel_speed": "MEASURED",
+         "median_pixel_speed": "MEASURED",
+         "p95_pixel_speed": "MEASURED",
+         "peak_pixel_speed": "MEASURED",
+         "movement_duration_seconds": "MEASURED",
+         "displacement_samples": "MEASURED",
+         "segments_excluded_long_gap": "MEASURED",
+         "segments_excluded_camera_cut": "MEASURED",
+         "speed_histogram_overflow": "MEASURED",
+         "cumulative_court_distance_m": "MEASURED",
+         "mean_court_speed_mps": "MEASURED",
+         "median_court_speed_mps": "MEASURED",
+         "p95_court_speed_mps": "MEASURED",
+         "peak_court_speed_mps": "MEASURED",
+         "court_speed_samples_above_human_sprint_record": "MEASURED",
+         "court_movement_duration_seconds": "MEASURED",
+         "court_displacement_samples": "MEASURED",
+         "court_steps_valid": "MEASURED",
+         "court_steps_invalid": "MEASURED",
+         "court_steps_uncertain": "MEASURED",
+         "court_steps_fit_dominated": "MEASURED",
+         "court_speed_samples_sustained": "MEASURED"
+        },
+        "movement_keys": [
+         "court_displacement_samples",
+         "court_movement_duration_seconds",
+         "court_speed_samples_above_human_sprint_record",
+         "court_speed_samples_sustained",
+         "court_steps_fit_dominated",
+         "court_steps_invalid",
+         "court_steps_uncertain",
+         "court_steps_valid",
+         "cumulative_court_distance_m",
+         "cumulative_pixel_distance",
+         "displacement_samples",
+         "mean_court_speed_mps",
+         "mean_pixel_speed",
+         "median_court_speed_mps",
+         "median_pixel_speed",
+         "movement_duration_seconds",
+         "p95_court_speed_mps",
+         "p95_pixel_speed",
+         "peak_court_speed_mps",
+         "peak_pixel_speed",
+         "segments_excluded_camera_cut",
+         "segments_excluded_long_gap",
+         "speed_histogram_overflow"
+        ]
+       }
+      ],
+      "fps_detected_by_resolver": 30.0,
+      "analytics_failed_frames": 0,
+      "slot_identity_status": {
+       "near": "CONTINUOUS",
+       "far": "CONTINUOUS"
+      }
+     },
+     "singles_missing_10pct": {
+      "fps": 30.0,
+      "mode": "singles",
+      "players": [
+       {
+        "slot": "near",
+        "true_distance_m": 37.846,
+        "reported_distance_m": 37.8387,
+        "distance_relative_error": -0.0002,
+        "true_mean_speed": 1.895,
+        "reported_mean_speed": 1.8427,
+        "true_peak_speed": 4.0,
+        "reported_median_speed": 1.75,
+        "samples_above_sprint_record": 0,
+        "reported_peak_speed": 3.9944,
+        "true_zone_shares": {
+         "front": 0.0,
+         "mid": 1.0,
+         "back": 0.0
+        },
+        "statuses": {
+         "cumulative_pixel_distance": "MEASURED",
+         "mean_pixel_speed": "MEASURED",
+         "median_pixel_speed": "MEASURED",
+         "p95_pixel_speed": "MEASURED",
+         "peak_pixel_speed": "MEASURED",
+         "movement_duration_seconds": "MEASURED",
+         "displacement_samples": "MEASURED",
+         "segments_excluded_long_gap": "MEASURED",
+         "segments_excluded_camera_cut": "MEASURED",
+         "speed_histogram_overflow": "MEASURED",
+         "cumulative_court_distance_m": "MEASURED",
+         "mean_court_speed_mps": "MEASURED",
+         "median_court_speed_mps": "MEASURED",
+         "p95_court_speed_mps": "MEASURED",
+         "peak_court_speed_mps": "MEASURED",
+         "court_speed_samples_above_human_sprint_record": "MEASURED",
+         "court_movement_duration_seconds": "MEASURED",
+         "court_displacement_samples": "MEASURED",
+         "court_steps_valid": "MEASURED",
+         "court_steps_invalid": "MEASURED",
+         "court_steps_uncertain": "MEASURED",
+         "court_steps_fit_dominated": "MEASURED",
+         "court_speed_samples_sustained": "MEASURED"
+        },
+        "movement_keys": [
+         "court_displacement_samples",
+         "court_movement_duration_seconds",
+         "court_speed_samples_above_human_sprint_record",
+         "court_speed_samples_sustained",
+         "court_steps_fit_dominated",
+         "court_steps_invalid",
+         "court_steps_uncertain",
+         "court_steps_valid",
+         "cumulative_court_distance_m",
+         "cumulative_pixel_distance",
+         "displacement_samples",
+         "mean_court_speed_mps",
+         "mean_pixel_speed",
+         "median_court_speed_mps",
+         "median_pixel_speed",
+         "movement_duration_seconds",
+         "p95_court_speed_mps",
+         "p95_pixel_speed",
+         "peak_court_speed_mps",
+         "peak_pixel_speed",
+         "segments_excluded_camera_cut",
+         "segments_excluded_long_gap",
+         "speed_histogram_overflow"
+        ]
+       },
+       {
+        "slot": "far",
+        "true_distance_m": 40.044,
+        "reported_distance_m": 40.0404,
+        "distance_relative_error": -0.0001,
+        "true_mean_speed": 2.006,
+        "reported_mean_speed": 1.9604,
+        "true_peak_speed": 4.0,
+        "reported_median_speed": 2.0,
+        "samples_above_sprint_record": 0,
+        "reported_peak_speed": 3.9995,
+        "true_zone_shares": {
+         "front": 0.078,
+         "mid": 0.812,
+         "back": 0.11
+        },
+        "statuses": {
+         "cumulative_pixel_distance": "MEASURED",
+         "mean_pixel_speed": "MEASURED",
+         "median_pixel_speed": "MEASURED",
+         "p95_pixel_speed": "MEASURED",
+         "peak_pixel_speed": "MEASURED",
+         "movement_duration_seconds": "MEASURED",
+         "displacement_samples": "MEASURED",
+         "segments_excluded_long_gap": "MEASURED",
+         "segments_excluded_camera_cut": "MEASURED",
+         "speed_histogram_overflow": "MEASURED",
+         "cumulative_court_distance_m": "MEASURED",
+         "mean_court_speed_mps": "MEASURED",
+         "median_court_speed_mps": "MEASURED",
+         "p95_court_speed_mps": "MEASURED",
+         "peak_court_speed_mps": "MEASURED",
+         "court_speed_samples_above_human_sprint_record": "MEASURED",
+         "court_movement_duration_seconds": "MEASURED",
+         "court_displacement_samples": "MEASURED",
+         "court_steps_valid": "MEASURED",
+         "court_steps_invalid": "MEASURED",
+         "court_steps_uncertain": "MEASURED",
+         "court_steps_fit_dominated": "MEASURED",
+         "court_speed_samples_sustained": "MEASURED"
+        },
+        "movement_keys": [
+         "court_displacement_samples",
+         "court_movement_duration_seconds",
+         "court_speed_samples_above_human_sprint_record",
+         "court_speed_samples_sustained",
+         "court_steps_fit_dominated",
+         "court_steps_invalid",
+         "court_steps_uncertain",
+         "court_steps_valid",
+         "cumulative_court_distance_m",
+         "cumulative_pixel_distance",
+         "displacement_samples",
+         "mean_court_speed_mps",
+         "mean_pixel_speed",
+         "median_court_speed_mps",
+         "median_pixel_speed",
+         "movement_duration_seconds",
+         "p95_court_speed_mps",
+         "p95_pixel_speed",
+         "peak_court_speed_mps",
+         "peak_pixel_speed",
+         "segments_excluded_camera_cut",
+         "segments_excluded_long_gap",
+         "speed_histogram_overflow"
+        ]
+       }
+      ],
+      "fps_detected_by_resolver": 30.0,
+      "analytics_failed_frames": 0,
+      "slot_identity_status": {
+       "near": "CONTINUOUS",
+       "far": "CONTINUOUS"
+      }
+     },
+     "singles_25fps": {
+      "fps": 25.0,
+      "mode": "singles",
+      "players": [
+       {
+        "slot": "near",
+        "true_distance_m": 35.214,
+        "reported_distance_m": 35.214,
+        "distance_relative_error": 0.0,
+        "true_mean_speed": 1.764,
+        "reported_mean_speed": 1.7202,
+        "true_peak_speed": 3.453,
+        "reported_median_speed": 1.75,
+        "samples_above_sprint_record": 0,
+        "reported_peak_speed": 3.4515,
+        "true_zone_shares": {
+         "front": 0.0,
+         "mid": 1.0,
+         "back": 0.0
+        },
+        "statuses": {
+         "cumulative_pixel_distance": "MEASURED",
+         "mean_pixel_speed": "MEASURED",
+         "median_pixel_speed": "MEASURED",
+         "p95_pixel_speed": "MEASURED",
+         "peak_pixel_speed": "MEASURED",
+         "movement_duration_seconds": "MEASURED",
+         "displacement_samples": "MEASURED",
+         "segments_excluded_long_gap": "MEASURED",
+         "segments_excluded_camera_cut": "MEASURED",
+         "speed_histogram_overflow": "MEASURED",
+         "cumulative_court_distance_m": "MEASURED",
+         "mean_court_speed_mps": "MEASURED",
+         "median_court_speed_mps": "MEASURED",
+         "p95_court_speed_mps": "MEASURED",
+         "peak_court_speed_mps": "MEASURED",
+         "court_speed_samples_above_human_sprint_record": "MEASURED",
+         "court_movement_duration_seconds": "MEASURED",
+         "court_displacement_samples": "MEASURED",
+         "court_steps_valid": "MEASURED",
+         "court_steps_invalid": "MEASURED",
+         "court_steps_uncertain": "MEASURED",
+         "court_steps_fit_dominated": "MEASURED",
+         "court_speed_samples_sustained": "MEASURED"
+        },
+        "movement_keys": [
+         "court_displacement_samples",
+         "court_movement_duration_seconds",
+         "court_speed_samples_above_human_sprint_record",
+         "court_speed_samples_sustained",
+         "court_steps_fit_dominated",
+         "court_steps_invalid",
+         "court_steps_uncertain",
+         "court_steps_valid",
+         "cumulative_court_distance_m",
+         "cumulative_pixel_distance",
+         "displacement_samples",
+         "mean_court_speed_mps",
+         "mean_pixel_speed",
+         "median_court_speed_mps",
+         "median_pixel_speed",
+         "movement_duration_seconds",
+         "p95_court_speed_mps",
+         "p95_pixel_speed",
+         "peak_court_speed_mps",
+         "peak_pixel_speed",
+         "segments_excluded_camera_cut",
+         "segments_excluded_long_gap",
+         "speed_histogram_overflow"
+        ]
+       },
+       {
+        "slot": "far",
+        "true_distance_m": 40.27,
+        "reported_distance_m": 40.268,
+        "distance_relative_error": -0.0,
+        "true_mean_speed": 2.018,
+        "reported_mean_speed": 1.952,
+        "true_peak_speed": 4.0,
+        "reported_median_speed": 1.75,
+        "samples_above_sprint_record": 0,
+        "reported_peak_speed": 3.9918,
+        "true_zone_shares": {
+         "front": 0.062,
+         "mid": 0.882,
+         "back": 0.056
+        },
+        "statuses": {
+         "cumulative_pixel_distance": "MEASURED",
+         "mean_pixel_speed": "MEASURED",
+         "median_pixel_speed": "MEASURED",
+         "p95_pixel_speed": "MEASURED",
+         "peak_pixel_speed": "MEASURED",
+         "movement_duration_seconds": "MEASURED",
+         "displacement_samples": "MEASURED",
+         "segments_excluded_long_gap": "MEASURED",
+         "segments_excluded_camera_cut": "MEASURED",
+         "speed_histogram_overflow": "MEASURED",
+         "cumulative_court_distance_m": "MEASURED",
+         "mean_court_speed_mps": "MEASURED",
+         "median_court_speed_mps": "MEASURED",
+         "p95_court_speed_mps": "MEASURED",
+         "peak_court_speed_mps": "MEASURED",
+         "court_speed_samples_above_human_sprint_record": "MEASURED",
+         "court_movement_duration_seconds": "MEASURED",
+         "court_displacement_samples": "MEASURED",
+         "court_steps_valid": "MEASURED",
+         "court_steps_invalid": "MEASURED",
+         "court_steps_uncertain": "MEASURED",
+         "court_steps_fit_dominated": "MEASURED",
+         "court_speed_samples_sustained": "MEASURED"
+        },
+        "movement_keys": [
+         "court_displacement_samples",
+         "court_movement_duration_seconds",
+         "court_speed_samples_above_human_sprint_record",
+         "court_speed_samples_sustained",
+         "court_steps_fit_dominated",
+         "court_steps_invalid",
+         "court_steps_uncertain",
+         "court_steps_valid",
+         "cumulative_court_distance_m",
+         "cumulative_pixel_distance",
+         "displacement_samples",
+         "mean_court_speed_mps",
+         "mean_pixel_speed",
+         "median_court_speed_mps",
+         "median_pixel_speed",
+         "movement_duration_seconds",
+         "p95_court_speed_mps",
+         "p95_pixel_speed",
+         "peak_court_speed_mps",
+         "peak_pixel_speed",
+         "segments_excluded_camera_cut",
+         "segments_excluded_long_gap",
+         "speed_histogram_overflow"
+        ]
+       }
+      ],
+      "fps_detected_by_resolver": 25.0,
+      "analytics_failed_frames": 0,
+      "slot_identity_status": {
+       "near": "CONTINUOUS",
+       "far": "CONTINUOUS"
+      }
+     },
+     "doubles_exact": {
+      "fps": 30.0,
+      "mode": "doubles",
+      "players": [
+       {
+        "slot": "near",
+        "true_distance_m": 31.34,
+        "reported_distance_m": 31.3402,
+        "distance_relative_error": 0.0,
+        "true_mean_speed": 1.57,
+        "reported_mean_speed": 1.5282,
+        "true_peak_speed": 3.602,
+        "reported_median_speed": 1.25,
+        "samples_above_sprint_record": 0,
+        "reported_peak_speed": 3.5982,
+        "true_zone_shares": {
+         "front": 0.008,
+         "mid": 0.962,
+         "back": 0.03
+        },
+        "statuses": {
+         "cumulative_pixel_distance": "MEASURED",
+         "mean_pixel_speed": "MEASURED",
+         "median_pixel_speed": "MEASURED",
+         "p95_pixel_speed": "MEASURED",
+         "peak_pixel_speed": "MEASURED",
+         "movement_duration_seconds": "MEASURED",
+         "displacement_samples": "MEASURED",
+         "segments_excluded_long_gap": "MEASURED",
+         "segments_excluded_camera_cut": "MEASURED",
+         "speed_histogram_overflow": "MEASURED",
+         "cumulative_court_distance_m": "MEASURED",
+         "mean_court_speed_mps": "MEASURED",
+         "median_court_speed_mps": "MEASURED",
+         "p95_court_speed_mps": "MEASURED",
+         "peak_court_speed_mps": "MEASURED",
+         "court_speed_samples_above_human_sprint_record": "MEASURED",
+         "court_movement_duration_seconds": "MEASURED",
+         "court_displacement_samples": "MEASURED",
+         "court_steps_valid": "MEASURED",
+         "court_steps_invalid": "MEASURED",
+         "court_steps_uncertain": "MEASURED",
+         "court_steps_fit_dominated": "MEASURED",
+         "court_speed_samples_sustained": "MEASURED"
+        },
+        "movement_keys": [
+         "court_displacement_samples",
+         "court_movement_duration_seconds",
+         "court_speed_samples_above_human_sprint_record",
+         "court_speed_samples_sustained",
+         "court_steps_fit_dominated",
+         "court_steps_invalid",
+         "court_steps_uncertain",
+         "court_steps_valid",
+         "cumulative_court_distance_m",
+         "cumulative_pixel_distance",
+         "displacement_samples",
+         "mean_court_speed_mps",
+         "mean_pixel_speed",
+         "median_court_speed_mps",
+         "median_pixel_speed",
+         "movement_duration_seconds",
+         "p95_court_speed_mps",
+         "p95_pixel_speed",
+         "peak_court_speed_mps",
+         "peak_pixel_speed",
+         "segments_excluded_camera_cut",
+         "segments_excluded_long_gap",
+         "speed_histogram_overflow"
+        ]
+       },
+       {
+        "slot": "near2",
+        "true_distance_m": 32.913,
+        "reported_distance_m": 32.9131,
+        "distance_relative_error": -0.0,
+        "true_mean_speed": 1.648,
+        "reported_mean_speed": 1.6159,
+        "true_peak_speed": 2.964,
+        "reported_median_speed": 1.5,
+        "samples_above_sprint_record": 0,
+        "reported_peak_speed": 2.963,
+        "true_zone_shares": {
+         "front": 0.025,
+         "mid": 0.873,
+         "back": 0.102
+        },
+        "statuses": {
+         "cumulative_pixel_distance": "MEASURED",
+         "mean_pixel_speed": "MEASURED",
+         "median_pixel_speed": "MEASURED",
+         "p95_pixel_speed": "MEASURED",
+         "peak_pixel_speed": "MEASURED",
+         "movement_duration_seconds": "MEASURED",
+         "displacement_samples": "MEASURED",
+         "segments_excluded_long_gap": "MEASURED",
+         "segments_excluded_camera_cut": "MEASURED",
+         "speed_histogram_overflow": "MEASURED",
+         "cumulative_court_distance_m": "MEASURED",
+         "mean_court_speed_mps": "MEASURED",
+         "median_court_speed_mps": "MEASURED",
+         "p95_court_speed_mps": "MEASURED",
+         "peak_court_speed_mps": "MEASURED",
+         "court_speed_samples_above_human_sprint_record": "MEASURED",
+         "court_movement_duration_seconds": "MEASURED",
+         "court_displacement_samples": "MEASURED",
+         "court_steps_valid": "MEASURED",
+         "court_steps_invalid": "MEASURED",
+         "court_steps_uncertain": "MEASURED",
+         "court_steps_fit_dominated": "MEASURED",
+         "court_speed_samples_sustained": "MEASURED"
+        },
+        "movement_keys": [
+         "court_displacement_samples",
+         "court_movement_duration_seconds",
+         "court_speed_samples_above_human_sprint_record",
+         "court_speed_samples_sustained",
+         "court_steps_fit_dominated",
+         "court_steps_invalid",
+         "court_steps_uncertain",
+         "court_steps_valid",
+         "cumulative_court_distance_m",
+         "cumulative_pixel_distance",
+         "displacement_samples",
+         "mean_court_speed_mps",
+         "mean_pixel_speed",
+         "median_court_speed_mps",
+         "median_pixel_speed",
+         "movement_duration_seconds",
+         "p95_court_speed_mps",
+         "p95_pixel_speed",
+         "peak_court_speed_mps",
+         "peak_pixel_speed",
+         "segments_excluded_camera_cut",
+         "segments_excluded_long_gap",
+         "speed_histogram_overflow"
+        ]
+       },
+       {
+        "slot": "far",
+        "true_distance_m": 29.267,
+        "reported_distance_m": 29.2668,
+        "distance_relative_error": -0.0,
+        "true_mean_speed": 1.466,
+        "reported_mean_speed": 1.4321,
+        "true_peak_speed": 3.004,
+        "reported_median_speed": 1.25,
+        "samples_above_sprint_record": 0,
+        "reported_peak_speed": 2.9978,
+        "true_zone_shares": {
+         "front": 0.0,
+         "mid": 0.917,
+         "back": 0.083
+        },
+        "statuses": {
+         "cumulative_pixel_distance": "MEASURED",
+         "mean_pixel_speed": "MEASURED",
+         "median_pixel_speed": "MEASURED",
+         "p95_pixel_speed": "MEASURED",
+         "peak_pixel_speed": "MEASURED",
+         "movement_duration_seconds": "MEASURED",
+         "displacement_samples": "MEASURED",
+         "segments_excluded_long_gap": "MEASURED",
+         "segments_excluded_camera_cut": "MEASURED",
+         "speed_histogram_overflow": "MEASURED",
+         "cumulative_court_distance_m": "MEASURED",
+         "mean_court_speed_mps": "MEASURED",
+         "median_court_speed_mps": "MEASURED",
+         "p95_court_speed_mps": "MEASURED",
+         "peak_court_speed_mps": "MEASURED",
+         "court_speed_samples_above_human_sprint_record": "MEASURED",
+         "court_movement_duration_seconds": "MEASURED",
+         "court_displacement_samples": "MEASURED",
+         "court_steps_valid": "MEASURED",
+         "court_steps_invalid": "MEASURED",
+         "court_steps_uncertain": "MEASURED",
+         "court_steps_fit_dominated": "MEASURED",
+         "court_speed_samples_sustained": "MEASURED"
+        },
+        "movement_keys": [
+         "court_displacement_samples",
+         "court_movement_duration_seconds",
+         "court_speed_samples_above_human_sprint_record",
+         "court_speed_samples_sustained",
+         "court_steps_fit_dominated",
+         "court_steps_invalid",
+         "court_steps_uncertain",
+         "court_steps_valid",
+         "cumulative_court_distance_m",
+         "cumulative_pixel_distance",
+         "displacement_samples",
+         "mean_court_speed_mps",
+         "mean_pixel_speed",
+         "median_court_speed_mps",
+         "median_pixel_speed",
+         "movement_duration_seconds",
+         "p95_court_speed_mps",
+         "p95_pixel_speed",
+         "peak_court_speed_mps",
+         "peak_pixel_speed",
+         "segments_excluded_camera_cut",
+         "segments_excluded_long_gap",
+         "speed_histogram_overflow"
+        ]
+       },
+       {
+        "slot": "far2",
+        "true_distance_m": 34.563,
+        "reported_distance_m": 34.5623,
+        "distance_relative_error": -0.0,
+        "true_mean_speed": 1.731,
+        "reported_mean_speed": 1.6891,
+        "true_peak_speed": 3.845,
+        "reported_median_speed": 1.5,
+        "samples_above_sprint_record": 0,
+        "reported_peak_speed": 3.8445,
+        "true_zone_shares": {
+         "front": 0.123,
+         "mid": 0.83,
+         "back": 0.047
+        },
+        "statuses": {
+         "cumulative_pixel_distance": "MEASURED",
+         "mean_pixel_speed": "MEASURED",
+         "median_pixel_speed": "MEASURED",
+         "p95_pixel_speed": "MEASURED",
+         "peak_pixel_speed": "MEASURED",
+         "movement_duration_seconds": "MEASURED",
+         "displacement_samples": "MEASURED",
+         "segments_excluded_long_gap": "MEASURED",
+         "segments_excluded_camera_cut": "MEASURED",
+         "speed_histogram_overflow": "MEASURED",
+         "cumulative_court_distance_m": "MEASURED",
+         "mean_court_speed_mps": "MEASURED",
+         "median_court_speed_mps": "MEASURED",
+         "p95_court_speed_mps": "MEASURED",
+         "peak_court_speed_mps": "MEASURED",
+         "court_speed_samples_above_human_sprint_record": "MEASURED",
+         "court_movement_duration_seconds": "MEASURED",
+         "court_displacement_samples": "MEASURED",
+         "court_steps_valid": "MEASURED",
+         "court_steps_invalid": "MEASURED",
+         "court_steps_uncertain": "MEASURED",
+         "court_steps_fit_dominated": "MEASURED",
+         "court_speed_samples_sustained": "MEASURED"
+        },
+        "movement_keys": [
+         "court_displacement_samples",
+         "court_movement_duration_seconds",
+         "court_speed_samples_above_human_sprint_record",
+         "court_speed_samples_sustained",
+         "court_steps_fit_dominated",
+         "court_steps_invalid",
+         "court_steps_uncertain",
+         "court_steps_valid",
+         "cumulative_court_distance_m",
+         "cumulative_pixel_distance",
+         "displacement_samples",
+         "mean_court_speed_mps",
+         "mean_pixel_speed",
+         "median_court_speed_mps",
+         "median_pixel_speed",
+         "movement_duration_seconds",
+         "p95_court_speed_mps",
+         "p95_pixel_speed",
+         "peak_court_speed_mps",
+         "peak_pixel_speed",
+         "segments_excluded_camera_cut",
+         "segments_excluded_long_gap",
+         "speed_histogram_overflow"
+        ]
+       }
+      ],
+      "fps_detected_by_resolver": 30.0,
+      "analytics_failed_frames": 0,
+      "slot_identity_status": {
+       "near": "CONTINUOUS",
+       "near2": "CONTINUOUS",
+       "far": "CONTINUOUS",
+       "far2": "CONTINUOUS"
+      }
+     },
+     "singles_invalid_court": {
+      "fps": 30.0,
+      "mode": "singles",
+      "players": [],
+      "fps_detected_by_resolver": 30.0,
+      "analytics_failed_frames": 0,
+      "slot_identity_status": {
+       "near": "CONTINUOUS",
+       "far": "CONTINUOUS"
+      }
+     }
+    },
+    "distance_reported_on_invalid_court": 0
+   },
+   "limitations": [
+    "court positions are given directly: homography error is modelled only as jitter",
+    "real movement accuracy (against motion capture or measured marks): NOT_EVALUATED_NO_ELIGIBLE_DATA"
+   ],
+   "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+    "logical_cpus": 24,
+    "ram_gb": 63.7,
+    "torch": null,
+    "cuda": null,
+    "gpu": null,
+    "gpu_memory_gb": null
+   },
+   "resolution": null,
+   "frame_count": 4100,
+   "processing_seconds": 1.33,
+   "failure_count": 0,
+   "acceptance": {
+    "component": "movement_analytics",
+    "verdict": "TARGET_PENDING_OWNER_APPROVAL",
+    "rows": [
+     {
+      "metric": "distance_reported_on_invalid_court",
+      "value": 0,
+      "target": 0,
+      "status": "MET"
+     },
+     {
+      "metric": "distance_relative_error_real",
+      "value": null,
+      "target": "TARGET_PENDING_OWNER_APPROVAL",
+      "status": "TARGET_PENDING_OWNER_APPROVAL"
+     }
+    ]
+   }
+  },
+  {
+   "benchmark_id": "person_detection-20261112T052652Z-d638b5",
+   "benchmark": "person_detection",
+   "scenario": null,
+   "timestamp_utc": "2026-11-12T05:26:52+00:00",
+   "result": "PARTIAL",
+   "data_kind": "REAL_ELIGIBLE",
+   "dataset_id": "roboflow:badminton-pose-estimation-keypoints/v1",
+   "dataset_provenance": "LICENSED_DATASET: CC BY 4.0 (licence VERIFIED 2026-11-10); frame content rights NEEDS_REVIEW; evaluation-only use",
+   "model_id": "rt.person-detector",
+   "model_sha256": "3da646f94f979b8d10a4881f8c55fec6b0030c0ebce530cf6c9ddf43433740b4",
+   "config_hash": "0b850294ef510aa6d481b43f125b05dde6b49e6df2954c1f23c5995f7c6cb1e3",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": "TARGET_PENDING_OWNER_APPROVAL",
+   "history_file": "evaluation/results/history/person_detection-20261112T052652Z-d638b5.json",
+   "metrics": {
+    "annotated_persons": 706,
+    "matched_iou50": 645,
+    "missed": 61,
+    "recall_iou50": 0.9136,
+    "mean_iou_of_matches": 0.7948,
+    "images": 577,
+    "detections": 1084,
+    "detections_without_annotation": 439,
+    "precision_iou50": null,
+    "precision_note": "NOT MEASURABLE: the dataset does not box every person in a frame",
+    "registry_hash_matches_disk": true,
+    "pose_ap_on_detected_boxes": 0.6622,
+    "pose_ap_gt_boxes_same_persons": 0.6594
+   },
+   "limitations": [
+    "precision, mAP and duplicate counts are not measurable: persons are not exhaustively boxed",
+    "two-player / four-player, occlusion, crossing and camera-movement strata do not exist in this set (single-pose stills); those scenarios are NOT_EVALUATED_NO_ELIGIBLE_DATA",
+    "train/evaluation overlap with the detector's training set (badminton-crsqf) was not checked: the training set is not cleared for evaluation use, so it was not opened",
+    "frame content rights NEEDS_REVIEW; technical evaluation only"
+   ],
+   "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+    "logical_cpus": 24,
+    "ram_gb": 63.7,
+    "torch": "2.13.0+cu126",
+    "cuda": "12.6",
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "gpu_memory_gb": 12.0
+   },
+   "resolution": "mixed (dataset images)",
+   "frame_count": 577,
+   "processing_seconds": null,
+   "failure_count": 0,
+   "acceptance": {
+    "component": "person_detection",
+    "verdict": "TARGET_PENDING_OWNER_APPROVAL",
+    "rows": [
+     {
+      "metric": "recall_iou50",
+      "value": 0.9136,
+      "target": "TARGET_PENDING_OWNER_APPROVAL",
+      "status": "TARGET_PENDING_OWNER_APPROVAL"
+     },
+     {
+      "metric": "precision_iou50",
+      "value": null,
+      "target": "TARGET_PENDING_OWNER_APPROVAL",
+      "status": "TARGET_PENDING_OWNER_APPROVAL"
+     }
+    ]
+   }
+  },
+  {
+   "benchmark_id": "pose_estimation-20261112T052652Z-17253e",
+   "benchmark": "pose_estimation",
+   "scenario": null,
+   "timestamp_utc": "2026-11-12T05:26:52+00:00",
+   "result": "PARTIAL",
+   "data_kind": "REAL_ELIGIBLE",
+   "dataset_id": "roboflow:badminton-pose-estimation-keypoints/v1",
+   "dataset_provenance": "LICENSED_DATASET: CC BY 4.0 (licence VERIFIED 2026-11-10); frame content rights NEEDS_REVIEW; evaluation-only use",
+   "model_id": "rt.pose-vitpose-b",
+   "model_sha256": "85375373893ddd3641f3912821073e53f5435f9e966e1dca59d004454bfe4fdf",
+   "config_hash": "24902145408da61f3c5ab2cfaf67ab445f9a6e40b7470381539926c2816825fd",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": "TARGET_PENDING_OWNER_APPROVAL",
+   "history_file": "evaluation/results/history/pose_estimation-20261112T052652Z-17253e.json",
+   "metrics": {
+    "persons": 706,
+    "poses": 705,
+    "coco_ap": 0.6446,
+    "coco_ap50": 0.7786,
+    "coco_ap75": 0.6823,
+    "pck_005": 0.7174,
+    "pck_010": 0.8547,
+    "pck_020": 0.9272,
+    "median_pixel_error": 5.9831,
+    "median_normalised_error": 0.0269,
+    "pose_missing_rate": 0.0014,
+    "left_right_swap_rate": 0.1451,
+    "side_agnostic_pck_010": {
+     "definition": "per PERSON, the better of {ground truth as given, ground truth with left/right exchanged}",
+     "not_a_headline_metric": true,
+     "persons": 705,
+     "persons_scored_against_the_mirrored_labels": 95,
+     "share_mirrored": 0.1348,
+     "median_pixel_error": 5.4348,
+     "PCK@0.05": 0.7789,
+     "PCK@0.10": 0.9208,
+     "PCK@0.20": 0.9636
+    },
+    "per_keypoint": {
+     "nose": {
+      "PCK@0.10": 0.9518,
+      "median_px": 3.5652,
+      "p90_px": 14.5642
+     },
+     "left-eye": {
+      "PCK@0.10": 0.9433,
+      "median_px": 3.2705,
+      "p90_px": 15.0693
+     },
+     "right-eye": {
+      "PCK@0.10": 0.9546,
+      "median_px": 2.8625,
+      "p90_px": 13.0947
+     },
+     "left-ear": {
+      "PCK@0.10": 0.9418,
+      "median_px": 4.073,
+      "p90_px": 19.5134
+     },
+     "right-ear": {
+      "PCK@0.10": 0.9418,
+      "median_px": 3.461,
+      "p90_px": 17.6918
+     },
+     "left-shoulder": {
+      "PCK@0.10": 0.8525,
+      "median_px": 6.4196,
+      "p90_px": 27.7493
+     },
+     "right-shoulder": {
+      "PCK@0.10": 0.861,
+      "median_px": 6.2676,
+      "p90_px": 28.2741
+     },
+     "left-elbow": {
+      "PCK@0.10": 0.7844,
+      "median_px": 5.3292,
+      "p90_px": 50.381
+     },
+     "right-elbow": {
+      "PCK@0.10": 0.8043,
+      "median_px": 5.3781,
+      "p90_px": 46.5073
+     },
+     "left-wrist": {
+      "PCK@0.10": 0.7362,
+      "median_px": 8.9924,
+      "p90_px": 71.2191
+     },
+     "right-wrist": {
+      "PCK@0.10": 0.783,
+      "median_px": 8.251,
+      "p90_px": 64.0578
+     },
+     "left-hip": {
+      "PCK@0.10": 0.8355,
+      "median_px": 10.4119,
+      "p90_px": 29.373
+     },
+     "right-hip": {
+      "PCK@0.10": 0.8326,
+      "median_px": 10.4766,
+      "p90_px": 28.6317
+     },
+     "left-knee": {
+      "PCK@0.10": 0.8383,
+      "median_px": 5.0329,
+      "p90_px": 42.5858
+     },
+     "right-knee": {
+      "PCK@0.10": 0.8397,
+      "median_px": 4.9776,
+      "p90_px": 43.4371
+     },
+     "left-ankle": {
+      "PCK@0.10": 0.817,
+      "median_px": 6.3834,
+      "p90_px": 53.0066
+     },
+     "right-ankle": {
+      "PCK@0.10": 0.8128,
+      "median_px": 6.264,
+      "p90_px": 57.372
+     }
+    },
+    "by_posture": {
+     "BackHand": {
+      "brief_action": "backhand (not in the brief's list)",
+      "persons": 57,
+      "low_support": false,
+      "AP": 0.6596,
+      "AP50": 0.7614,
+      "PCK@0.05": 0.7967,
+      "PCK@0.10": 0.8813,
+      "median_pixel_error": 4.6686,
+      "left_right_swap_rate": 0.0906,
+      "wrist_PCK@0.10": 0.8508
+     },
+     "ForeHand": {
+      "brief_action": "forehand (not in the brief's list)",
+      "persons": 40,
+      "low_support": true,
+      "AP": 0.3021,
+      "AP50": 0.3404,
+      "PCK@0.05": 0.4529,
+      "PCK@0.10": 0.5632,
+      "median_pixel_error": 13.3803,
+      "left_right_swap_rate": 0.0701,
+      "wrist_PCK@0.10": 0.55
+     },
+     "Lift": {
+      "brief_action": "lift (not in the brief's list)",
+      "persons": 135,
+      "low_support": false,
+      "AP": 0.7366,
+      "AP50": 0.9051,
+      "PCK@0.05": 0.7107,
+      "PCK@0.10": 0.8658,
+      "median_pixel_error": 5.5218,
+      "left_right_swap_rate": 0.1562,
+      "wrist_PCK@0.10": 0.7111
+     },
+     "NetShot": {
+      "brief_action": "net shot",
+      "persons": 145,
+      "low_support": false,
+      "AP": 0.5743,
+      "AP50": 0.796,
+      "PCK@0.05": 0.665,
+      "PCK@0.10": 0.8276,
+      "median_pixel_error": 6.6253,
+      "left_right_swap_rate": 0.1949,
+      "wrist_PCK@0.10": 0.6598
+     },
+     "ReadyPosition": {
+      "brief_action": "defensive/ready stance",
+      "persons": 260,
+      "low_support": false,
+      "AP": 0.6895,
+      "AP50": 0.8035,
+      "PCK@0.05": 0.7355,
+      "PCK@0.10": 0.8738,
+      "median_pixel_error": 5.4805,
+      "left_right_swap_rate": 0.166,
+      "wrist_PCK@0.10": 0.7943
+     },
+     "Service": {
+      "brief_action": "serve",
+      "persons": 48,
+      "low_support": true,
+      "AP": 0.9273,
+      "AP50": 1.0,
+      "PCK@0.05": 0.8566,
+      "PCK@0.10": 0.9755,
+      "median_pixel_error": 6.9366,
+      "left_right_swap_rate": 0.0226,
+      "wrist_PCK@0.10": 0.9896
+     },
+     "Smash": {
+      "brief_action": "smash",
+      "persons": 21,
+      "low_support": true,
+      "AP": 0.8395,
+      "AP50": 1.0,
+      "PCK@0.05": 0.8655,
+      "PCK@0.10": 0.9412,
+      "median_pixel_error": 6.5147,
+      "left_right_swap_rate": 0.0342,
+      "wrist_PCK@0.10": 0.9524
+     }
+    },
+    "actions_not_labelled_in_dataset": [
+     "clear",
+     "drop",
+     "lunging",
+     "jumping",
+     "recovery movement"
+    ],
+    "temporal_jitter": "NOT_EVALUATED_NO_ELIGIBLE_DATA (still images, no sequences)",
+    "pose_seconds": 9.45,
+    "model_load_seconds": 7.06,
+    "ms_per_person": 13.41,
+    "status_counts": {
+     "ok": 705,
+     "skipped_degenerate_box": 1
+    }
+   },
+   "limitations": [
+    "ground-truth boxes (controlled arm): pose accuracy only; detection is reported separately",
+    "about 13.5% of persons are whole-body left/right mirrored relative to the model; attribution of that mirroring is unresolved (POSE_ACCURACY_VALIDATION_REPORT.md)",
+    "still images: temporal jitter and stability during fast movement cannot be measured",
+    "clear, drop, lunge, jump and recovery are not labelled in this dataset",
+    "frame content rights NEEDS_REVIEW; technical evaluation only, no commercial evidence",
+    "checkpoint unchanged during the run: True"
+   ],
+   "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+    "logical_cpus": 24,
+    "ram_gb": 63.7,
+    "torch": "2.13.0+cu126",
+    "cuda": "12.6",
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "gpu_memory_gb": 12.0
+   },
+   "resolution": "mixed (dataset images)",
+   "frame_count": 577,
+   "processing_seconds": 9.45,
+   "failure_count": 1,
+   "acceptance": {
+    "component": "pose_estimation",
+    "verdict": "TARGET_PENDING_OWNER_APPROVAL",
+    "rows": [
+     {
+      "metric": "coco_ap",
+      "value": 0.6446,
+      "target": "TARGET_PENDING_OWNER_APPROVAL",
+      "status": "TARGET_PENDING_OWNER_APPROVAL"
+     },
+     {
+      "metric": "pck_010",
+      "value": 0.8547,
+      "target": "TARGET_PENDING_OWNER_APPROVAL",
+      "status": "TARGET_PENDING_OWNER_APPROVAL"
+     }
+    ]
+   }
+  },
+  {
+   "benchmark_id": "racket_detection-20261112T040058Z-e09bdb",
+   "benchmark": "racket_detection",
+   "scenario": null,
+   "timestamp_utc": "2026-11-12T04:00:58+00:00",
+   "result": "NOT_EVALUATED_NO_ELIGIBLE_DATA",
+   "data_kind": "NONE",
+   "dataset_id": null,
+   "dataset_provenance": "NONE ELIGIBLE (see metrics.inventory)",
+   "model_id": "rt.racket-detector",
+   "model_sha256": "94ce5838f36a5d5a5cef4e7332ff3f10eadec97671ca9616776b8a088bb52811",
+   "config_hash": "91ee908c9c7585ce19090de78154a1d95771fbe6da9193402b75e80d16a2ed9e",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": null,
+   "history_file": "evaluation/results/history/racket_detection-20261112T040058Z-e09bdb.json",
+   "metrics": {
+    "inventory": [
+     {
+      "collection": "clean-badminton-crsqf",
+      "labels": "person, racket, shuttle boxes",
+      "statuses": [
+       "NEEDS_LEGAL_REVIEW"
+      ],
+      "eligible_for_racket_or_shuttle_evaluation": false
+     },
+     {
+      "collection": "clean-pose",
+      "labels": "person keypoints only (no racket/shuttle labels)",
+      "statuses": [
+       "LICENSED_DATASET"
+      ],
+      "eligible_for_racket_or_shuttle_evaluation": false
+     },
+     {
+      "collection": "rfdetr-person-only",
+      "labels": "person, racket, shuttle boxes",
+      "statuses": [
+       "NEEDS_LEGAL_REVIEW"
+      ],
+      "eligible_for_racket_or_shuttle_evaluation": false
+     },
+     {
+      "collection": "rfdetr-shuttle",
+      "labels": "shuttle boxes",
+      "statuses": [
+       "NEEDS_LEGAL_REVIEW"
+      ],
+      "eligible_for_racket_or_shuttle_evaluation": false
+     },
+     {
+      "collection": "roboflow-badminton-crsqf",
+      "labels": "person, racket, shuttle boxes",
+      "statuses": [
+       "NEEDS_LEGAL_REVIEW"
+      ],
+      "eligible_for_racket_or_shuttle_evaluation": false
+     },
+     {
+      "collection": "roboflow-pose",
+      "labels": "person keypoints only (no racket/shuttle labels)",
+      "statuses": [
+       "LICENSED_DATASET"
+      ],
+      "eligible_for_racket_or_shuttle_evaluation": false
+     },
+     {
+      "collection": "roboflow-shuttle-4sodm",
+      "labels": "shuttle boxes",
+      "statuses": [
+       "NEEDS_LEGAL_REVIEW"
+      ],
+      "eligible_for_racket_or_shuttle_evaluation": false
+     }
+    ],
+    "eligible_collections": [],
+    "registry_hash_matches_disk": true,
+    "earlier_figures_not_reused": "player-racket association: CONDITIONALLY_READY and off; racket recall measured 0.55 on non-eligible data earlier"
+   },
+   "limitations": [
+    "precision, recall, F1, mAP@50, mAP@50:95, small-object, blur, occlusion and trajectory-continuity strata all require labelled eligible frames; none exist",
+    "data requirement: >= 5,000 cleared frames from >= 10 sessions with per-frame racket boxes and shuttle centres, two annotators, adjudicated"
+   ],
+   "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+    "logical_cpus": 24,
+    "ram_gb": 63.7,
+    "torch": null,
+    "cuda": null,
+    "gpu": null,
+    "gpu_memory_gb": null
+   },
+   "resolution": null,
+   "frame_count": null,
+   "processing_seconds": null,
+   "failure_count": 0,
+   "acceptance": null
+  },
+  {
+   "benchmark_id": "rally_segmentation-20261112T040200Z-80315f",
+   "benchmark": "rally_segmentation",
+   "scenario": null,
+   "timestamp_utc": "2026-11-12T04:02:00+00:00",
+   "result": "SYNTHETIC_ONLY",
+   "data_kind": "SYNTHETIC",
+   "dataset_id": "synthetic:synthetic_rally_stream",
+   "dataset_provenance": "SYNTHETIC_GENERATED (src/contact_events/synthetic_rally.py)",
+   "model_id": "rt.contact-detector",
+   "model_sha256": "568aca8c8398b281c075dbee90bb8d711dcc14793a1464abe9350eb86590f4d4",
+   "config_hash": "64b11b49822f76703aea06b9bd67665abdf9b313140281947683e628249ddbac",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": null,
+   "history_file": "evaluation/results/history/rally_segmentation-20261112T040200Z-80315f.json",
+   "metrics": {
+    "gt_rallies": 20,
+    "predicted_rallies": 20,
+    "rally_source": "rally_segmenter_over_detected_contacts",
+    "rally_message": null,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tiou_min": 0.5,
+    "mean_tiou": 0.9112026583982253,
+    "mean_start_error_frames": 1.05,
+    "mean_end_error_frames": 10.0,
+    "shot_count_error_mean": -1.8,
+    "shot_count_exact_rallies": 0,
+    "events_in_time_order": true,
+    "overlapping_predicted_rallies": 0,
+    "rally_winner": "NOT_IMPLEMENTED: no layer observes a point outcome (winner_predicted is always None)",
+    "gt_contacts": 92,
+    "detected_contacts": 56,
+    "seconds": 7.0
+   },
+   "limitations": [
+    "generated rallies with clean dead time; real between-rally footage (walking, replays, crowd) is NOT represented",
+    "rally boundaries depend on contacts, so contact recall caps rally recall",
+    "real rally accuracy: NOT_EVALUATED_NO_ELIGIBLE_DATA"
+   ],
+   "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+    "logical_cpus": 24,
+    "ram_gb": 63.7,
+    "torch": "2.13.0+cu126",
+    "cuda": "12.6",
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "gpu_memory_gb": 12.0
+   },
+   "resolution": [
+    1280,
+    720
+   ],
+   "frame_count": 7027,
+   "processing_seconds": 7.0,
+   "failure_count": 0,
+   "acceptance": null
+  },
+  {
+   "benchmark_id": "scoreboard_ocr-20261112T053216Z-38592a",
+   "benchmark": "scoreboard_ocr",
+   "scenario": null,
+   "timestamp_utc": "2026-11-12T05:32:16+00:00",
+   "result": "SYNTHETIC_ONLY",
+   "data_kind": "SYNTHETIC",
+   "dataset_id": "synthetic:scoreboard_matches",
+   "dataset_provenance": "SYNTHETIC_GENERATED (src/scoreboard/synthetic.py)",
+   "model_id": null,
+   "model_sha256": null,
+   "config_hash": "bce744e08ecbb34830f80b807ed4dd6a5bd04eabe0926219cdbae1b2978822ec",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": "MET",
+   "history_file": "evaluation/results/history/scoreboard_ocr-20261112T053216Z-38592a.json",
+   "metrics": {
+    "conditions": {
+     "clear": {
+      "font_templates": {
+       "frames": 594,
+       "read": 564,
+       "uncertain": 10,
+       "unreadable": 20,
+       "read_rate": 0.9494949494949495,
+       "confidently_wrong_reads": 0,
+       "correct_reads": 564,
+       "reads_of_absent_board": 0,
+       "rally_winners_true": 73,
+       "rally_winners_reported": 73,
+       "rally_winners_correct": 73,
+       "rally_winners_wrong_or_unmatched": 0,
+       "rally_winner_recall": 1.0,
+       "flagged_events": 0,
+       "games_true": [
+        [
+         21,
+         23
+        ],
+        [
+         8,
+         21
+        ]
+       ],
+       "games_reported": [
+        [
+         21,
+         23
+        ],
+        [
+         8,
+         21
+        ]
+       ],
+       "match_winner_reported": "bot",
+       "match_end_correct": true
+      },
+      "harvested_5_labelled_frames": {
+       "frames": 594,
+       "read": 557,
+       "uncertain": 17,
+       "unreadable": 20,
+       "read_rate": 0.9377104377104377,
+       "confidently_wrong_reads": 0,
+       "correct_reads": 557,
+       "reads_of_absent_board": 0,
+       "rally_winners_true": 73,
+       "rally_winners_reported": 73,
+       "rally_winners_correct": 73,
+       "rally_winners_wrong_or_unmatched": 0,
+       "rally_winner_recall": 1.0,
+       "flagged_events": 0,
+       "games_true": [
+        [
+         21,
+         23
+        ],
+        [
+         8,
+         21
+        ]
+       ],
+       "games_reported": [
+        [
+         21,
+         23
+        ],
+        [
+         8,
+         21
+        ]
+       ],
+       "match_winner_reported": "bot",
+       "match_end_correct": true
+      }
+     },
+     "low_resolution": {
+      "font_templates": {
+       "frames": 586,
+       "read": 490,
+       "uncertain": 6,
+       "unreadable": 90,
+       "read_rate": 0.8361774744027304,
+       "confidently_wrong_reads": 0,
+       "correct_reads": 490,
+       "reads_of_absent_board": 0,
+       "rally_winners_true": 72,
+       "rally_winners_reported": 59,
+       "rally_winners_correct": 59,
+       "rally_winners_wrong_or_unmatched": 0,
+       "rally_winner_recall": 0.8194444444444444,
+       "flagged_events": 4,
+       "games_true": [
+        [
+         21,
+         12
+        ],
+        [
+         21,
+         18
+        ]
+       ],
+       "games_reported": [
+        [
+         21,
+         12
+        ],
+        [
+         21,
+         18
+        ]
+       ],
+       "match_winner_reported": "top",
+       "match_end_correct": true
+      },
+      "harvested_5_labelled_frames": {
+       "frames": 586,
+       "read": 490,
+       "uncertain": 6,
+       "unreadable": 90,
+       "read_rate": 0.8361774744027304,
+       "confidently_wrong_reads": 0,
+       "correct_reads": 490,
+       "reads_of_absent_board": 0,
+       "rally_winners_true": 72,
+       "rally_winners_reported": 59,
+       "rally_winners_correct": 59,
+       "rally_winners_wrong_or_unmatched": 0,
+       "rally_winner_recall": 0.8194444444444444,
+       "flagged_events": 4,
+       "games_true": [
+        [
+         21,
+         12
+        ],
+        [
+         21,
+         18
+        ]
+       ],
+       "games_reported": [
+        [
+         21,
+         12
+        ],
+        [
+         21,
+         18
+        ]
+       ],
+       "match_winner_reported": "top",
+       "match_end_correct": true
+      }
+     },
+     "small_glyphs": {
+      "font_templates": {
+       "frames": 530,
+       "read": 481,
+       "uncertain": 7,
+       "unreadable": 42,
+       "read_rate": 0.9075471698113208,
+       "confidently_wrong_reads": 0,
+       "correct_reads": 481,
+       "reads_of_absent_board": 0,
+       "rally_winners_true": 65,
+       "rally_winners_reported": 59,
+       "rally_winners_correct": 59,
+       "rally_winners_wrong_or_unmatched": 0,
+       "rally_winner_recall": 0.9076923076923077,
+       "flagged_events": 3,
+       "games_true": [
+        [
+         13,
+         21
+        ],
+        [
+         10,
+         21
+        ]
+       ],
+       "games_reported": [
+        [
+         13,
+         21
+        ],
+        [
+         10,
+         21
+        ]
+       ],
+       "match_winner_reported": "bot",
+       "match_end_correct": true
+      },
+      "harvested_5_labelled_frames": {
+       "frames": 530,
+       "read": 481,
+       "uncertain": 7,
+       "unreadable": 42,
+       "read_rate": 0.9075471698113208,
+       "confidently_wrong_reads": 0,
+       "correct_reads": 481,
+       "reads_of_absent_board": 0,
+       "rally_winners_true": 65,
+       "rally_winners_reported": 59,
+       "rally_winners_correct": 59,
+       "rally_winners_wrong_or_unmatched": 0,
+       "rally_winner_recall": 0.9076923076923077,
+       "flagged_events": 3,
+       "games_true": [
+        [
+         13,
+         21
+        ],
+        [
+         10,
+         21
+        ]
+       ],
+       "games_reported": [
+        [
+         13,
+         21
+        ],
+        [
+         10,
+         21
+        ]
+       ],
+       "match_winner_reported": "bot",
+       "match_end_correct": true
+      }
+     },
+     "alternative_layout_font": {
+      "font_templates": {
+       "frames": 906,
+       "read": 801,
+       "uncertain": 9,
+       "unreadable": 96,
+       "read_rate": 0.8841059602649006,
+       "confidently_wrong_reads": 0,
+       "correct_reads": 801,
+       "reads_of_absent_board": 0,
+       "rally_winners_true": 112,
+       "rally_winners_reported": 98,
+       "rally_winners_correct": 98,
+       "rally_winners_wrong_or_unmatched": 0,
+       "rally_winner_recall": 0.875,
+       "flagged_events": 6,
+       "games_true": [
+        [
+         21,
+         16
+        ],
+        [
+         15,
+         21
+        ],
+        [
+         18,
+         21
+        ]
+       ],
+       "games_reported": [
+        [
+         21,
+         16
+        ],
+        [
+         15,
+         21
+        ],
+        [
+         18,
+         21
+        ]
+       ],
+       "match_winner_reported": "bot",
+       "match_end_correct": true
+      },
+      "harvested_5_labelled_frames": {
+       "frames": 906,
+       "read": 801,
+       "uncertain": 9,
+       "unreadable": 96,
+       "read_rate": 0.8841059602649006,
+       "confidently_wrong_reads": 0,
+       "correct_reads": 801,
+       "reads_of_absent_board": 0,
+       "rally_winners_true": 112,
+       "rally_winners_reported": 98,
+       "rally_winners_correct": 98,
+       "rally_winners_wrong_or_unmatched": 0,
+       "rally_winner_recall": 0.875,
+       "flagged_events": 6,
+       "games_true": [
+        [
+         21,
+         16
+        ],
+        [
+         15,
+         21
+        ],
+        [
+         18,
+         21
+        ]
+       ],
+       "games_reported": [
+        [
+         21,
+         16
+        ],
+        [
+         15,
+         21
+        ],
+        [
+         18,
+         21
+        ]
+       ],
+       "match_winner_reported": "bot",
+       "match_end_correct": true
+      }
+     },
+     "noisy_blurred_jpeg": {
+      "font_templates": {
+       "frames": 578,
+       "read": 232,
+       "uncertain": 326,
+       "unreadable": 20,
+       "read_rate": 0.4013840830449827,
+       "confidently_wrong_reads": 0,
+       "correct_reads": 232,
+       "reads_of_absent_board": 0,
+       "rally_winners_true": 71,
+       "rally_winners_reported": 29,
+       "rally_winners_correct": 29,
+       "rally_winners_wrong_or_unmatched": 0,
+       "rally_winner_recall": 0.4084507042253521,
+       "flagged_events": 3,
+       "games_true": [
+        [
+         18,
+         21
+        ],
+        [
+         11,
+         21
+        ]
+       ],
+       "games_reported": [],
+       "match_winner_reported": null,
+       "match_end_correct": false
+      },
+      "harvested_5_labelled_frames": {
+       "frames": 578,
+       "read": 211,
+       "uncertain": 347,
+       "unreadable": 20,
+       "read_rate": 0.36505190311418684,
+       "confidently_wrong_reads": 0,
+       "correct_reads": 211,
+       "reads_of_absent_board": 0,
+       "rally_winners_true": 71,
+       "rally_winners_reported": 29,
+       "rally_winners_correct": 29,
+       "rally_winners_wrong_or_unmatched": 0,
+       "rally_winner_recall": 0.4084507042253521,
+       "flagged_events": 3,
+       "games_true": [
+        [
+         18,
+         21
+        ],
+        [
+         11,
+         21
+        ]
+       ],
+       "games_reported": [],
+       "match_winner_reported": null,
+       "match_end_correct": false
+      }
+     },
+     "partially_hidden": {
+      "font_templates": {
+       "frames": 562,
+       "read": 358,
+       "uncertain": 4,
+       "unreadable": 200,
+       "read_rate": 0.6370106761565836,
+       "confidently_wrong_reads": 0,
+       "correct_reads": 358,
+       "reads_of_absent_board": 0,
+       "rally_winners_true": 69,
+       "rally_winners_reported": 69,
+       "rally_winners_correct": 69,
+       "rally_winners_wrong_or_unmatched": 0,
+       "rally_winner_recall": 1.0,
+       "flagged_events": 0,
+       "games_true": [
+        [
+         14,
+         21
+        ],
+        [
+         13,
+         21
+        ]
+       ],
+       "games_reported": [
+        [
+         14,
+         21
+        ],
+        [
+         13,
+         21
+        ]
+       ],
+       "match_winner_reported": "bot",
+       "match_end_correct": true
+      },
+      "harvested_5_labelled_frames": {
+       "frames": 562,
+       "read": 356,
+       "uncertain": 6,
+       "unreadable": 200,
+       "read_rate": 0.6334519572953736,
+       "confidently_wrong_reads": 0,
+       "correct_reads": 356,
+       "reads_of_absent_board": 0,
+       "rally_winners_true": 69,
+       "rally_winners_reported": 69,
+       "rally_winners_correct": 69,
+       "rally_winners_wrong_or_unmatched": 0,
+       "rally_winner_recall": 1.0,
+       "flagged_events": 0,
+       "games_true": [
+        [
+         14,
+         21
+        ],
+        [
+         13,
+         21
+        ]
+       ],
+       "games_reported": [
+        [
+         14,
+         21
+        ],
+        [
+         13,
+         21
+        ]
+       ],
+       "match_winner_reported": "bot",
+       "match_end_correct": true
+      }
+     },
+     "camera_shift": {
+      "font_templates": {
+       "frames": 898,
+       "read": 535,
+       "uncertain": 333,
+       "unreadable": 30,
+       "read_rate": 0.5957683741648107,
+       "confidently_wrong_reads": 0,
+       "correct_reads": 535,
+       "reads_of_absent_board": 0,
+       "rally_winners_true": 111,
+       "rally_winners_reported": 109,
+       "rally_winners_correct": 109,
+       "rally_winners_wrong_or_unmatched": 0,
+       "rally_winner_recall": 0.9819819819819819,
+       "flagged_events": 1,
+       "games_true": [
+        [
+         21,
+         15
+        ],
+        [
+         17,
+         21
+        ],
+        [
+         21,
+         16
+        ]
+       ],
+       "games_reported": [
+        [
+         21,
+         15
+        ],
+        [
+         17,
+         21
+        ],
+        [
+         21,
+         16
+        ]
+       ],
+       "match_winner_reported": "top",
+       "match_end_correct": true
+      },
+      "harvested_5_labelled_frames": {
+       "frames": 898,
+       "read": 535,
+       "uncertain": 333,
+       "unreadable": 30,
+       "read_rate": 0.5957683741648107,
+       "confidently_wrong_reads": 0,
+       "correct_reads": 535,
+       "reads_of_absent_board": 0,
+       "rally_winners_true": 111,
+       "rally_winners_reported": 109,
+       "rally_winners_correct": 109,
+       "rally_winners_wrong_or_unmatched": 0,
+       "rally_winner_recall": 0.9819819819819819,
+       "flagged_events": 1,
+       "games_true": [
+        [
+         21,
+         15
+        ],
+        [
+         17,
+         21
+        ],
+        [
+         21,
+         16
+        ]
+       ],
+       "games_reported": [
+        [
+         21,
+         15
+        ],
+        [
+         17,
+         21
+        ],
+        [
+         21,
+         16
+        ]
+       ],
+       "match_winner_reported": "top",
+       "match_end_correct": true
+      }
+     },
+     "absent": {
+      "font_templates": {
+       "frames": 800,
+       "read": 0,
+       "uncertain": 0,
+       "unreadable": 800,
+       "read_rate": 0.0,
+       "confidently_wrong_reads": 0,
+       "correct_reads": 0,
+       "reads_of_absent_board": 0,
+       "rally_winners_true": 100,
+       "rally_winners_reported": 0,
+       "rally_winners_correct": 0,
+       "rally_winners_wrong_or_unmatched": 0,
+       "rally_winner_recall": null,
+       "flagged_events": 0,
+       "games_true": [
+        [
+         21,
+         13
+        ],
+        [
+         7,
+         21
+        ],
+        [
+         17,
+         21
+        ]
+       ],
+       "games_reported": [],
+       "match_winner_reported": null,
+       "match_end_correct": true
+      },
+      "harvested_5_labelled_frames": {
+       "frames": 800,
+       "read": 0,
+       "uncertain": 0,
+       "unreadable": 800,
+       "read_rate": 0.0,
+       "confidently_wrong_reads": 0,
+       "correct_reads": 0,
+       "reads_of_absent_board": 0,
+       "rally_winners_true": 100,
+       "rally_winners_reported": 0,
+       "rally_winners_correct": 0,
+       "rally_winners_wrong_or_unmatched": 0,
+       "rally_winner_recall": null,
+       "flagged_events": 0,
+       "games_true": [
+        [
+         21,
+         13
+        ],
+        [
+         7,
+         21
+        ],
+        [
+         17,
+         21
+        ]
+       ],
+       "games_reported": [],
+       "match_winner_reported": null,
+       "match_end_correct": true
+      }
+     }
+    },
+    "confidently_wrong_reads_total": 0,
+    "scoreboard_localisation": "NOT_IMPLEMENTED: manual per-video calibration (AI Lab page)",
+    "engine": "template matching (src/scoreboard/ocr.py); no OCR model"
+   },
+   "limitations": [
+    "generated boards: real broadcast graphics, fonts, transparency and transitions differ",
+    "scoreboard localisation is manual; an uncalibrated video has no OCR at all",
+    "real scoreboard accuracy: NOT_EVALUATED_NO_ELIGIBLE_DATA",
+    "a rally winner from a score change is the board's attribution; it is not checked against play (no layer observes the point outcome)"
+   ],
+   "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+    "logical_cpus": 24,
+    "ram_gb": 63.7,
+    "torch": null,
+    "cuda": null,
+    "gpu": null,
+    "gpu_memory_gb": null
+   },
+   "resolution": "1280x720 except low_resolution 640x360",
+   "frame_count": 5454,
+   "processing_seconds": 292.92,
+   "failure_count": 0,
+   "acceptance": {
+    "component": "scoreboard_ocr",
+    "verdict": "MET",
+    "rows": [
+     {
+      "metric": "confidently_wrong_reads",
+      "value": 0,
+      "target": 0,
+      "status": "MET"
+     }
+    ]
+   }
+  },
+  {
+   "benchmark_id": "shuttle_detection-20261112T040058Z-12e2e3",
+   "benchmark": "shuttle_detection",
+   "scenario": null,
+   "timestamp_utc": "2026-11-12T04:00:58+00:00",
+   "result": "NOT_EVALUATED_NO_ELIGIBLE_DATA",
+   "data_kind": "NONE",
+   "dataset_id": null,
+   "dataset_provenance": "NONE ELIGIBLE (see metrics.inventory)",
+   "model_id": "rt.shuttle-detector",
+   "model_sha256": "f26ba4eb87d5a1f44728396a0f324e3c351c8f7f06b58b0287ed7ce5484f92f2",
+   "config_hash": "91ee908c9c7585ce19090de78154a1d95771fbe6da9193402b75e80d16a2ed9e",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": null,
+   "history_file": "evaluation/results/history/shuttle_detection-20261112T040058Z-12e2e3.json",
+   "metrics": {
+    "inventory": [
+     {
+      "collection": "clean-badminton-crsqf",
+      "labels": "person, racket, shuttle boxes",
+      "statuses": [
+       "NEEDS_LEGAL_REVIEW"
+      ],
+      "eligible_for_racket_or_shuttle_evaluation": false
+     },
+     {
+      "collection": "clean-pose",
+      "labels": "person keypoints only (no racket/shuttle labels)",
+      "statuses": [
+       "LICENSED_DATASET"
+      ],
+      "eligible_for_racket_or_shuttle_evaluation": false
+     },
+     {
+      "collection": "rfdetr-person-only",
+      "labels": "person, racket, shuttle boxes",
+      "statuses": [
+       "NEEDS_LEGAL_REVIEW"
+      ],
+      "eligible_for_racket_or_shuttle_evaluation": false
+     },
+     {
+      "collection": "rfdetr-shuttle",
+      "labels": "shuttle boxes",
+      "statuses": [
+       "NEEDS_LEGAL_REVIEW"
+      ],
+      "eligible_for_racket_or_shuttle_evaluation": false
+     },
+     {
+      "collection": "roboflow-badminton-crsqf",
+      "labels": "person, racket, shuttle boxes",
+      "statuses": [
+       "NEEDS_LEGAL_REVIEW"
+      ],
+      "eligible_for_racket_or_shuttle_evaluation": false
+     },
+     {
+      "collection": "roboflow-pose",
+      "labels": "person keypoints only (no racket/shuttle labels)",
+      "statuses": [
+       "LICENSED_DATASET"
+      ],
+      "eligible_for_racket_or_shuttle_evaluation": false
+     },
+     {
+      "collection": "roboflow-shuttle-4sodm",
+      "labels": "shuttle boxes",
+      "statuses": [
+       "NEEDS_LEGAL_REVIEW"
+      ],
+      "eligible_for_racket_or_shuttle_evaluation": false
+     }
+    ],
+    "eligible_collections": [],
+    "registry_hash_matches_disk": true,
+    "earlier_figures_not_reused": "earlier recall ~0.68 was measured on data now NEEDS_LEGAL_REVIEW"
+   },
+   "limitations": [
+    "precision, recall, F1, mAP@50, mAP@50:95, small-object, blur, occlusion and trajectory-continuity strata all require labelled eligible frames; none exist",
+    "data requirement: >= 5,000 cleared frames from >= 10 sessions with per-frame racket boxes and shuttle centres, two annotators, adjudicated"
+   ],
+   "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+    "logical_cpus": 24,
+    "ram_gb": 63.7,
+    "torch": null,
+    "cuda": null,
+    "gpu": null,
+    "gpu_memory_gb": null
+   },
+   "resolution": null,
+   "frame_count": null,
+   "processing_seconds": null,
+   "failure_count": 0,
+   "acceptance": null
+  },
+  {
+   "benchmark_id": "stroke_classification-20261112T040058Z-e003f0",
+   "benchmark": "stroke_classification",
+   "scenario": null,
+   "timestamp_utc": "2026-11-12T04:00:58+00:00",
+   "result": "NOT_EVALUATED_NO_ELIGIBLE_DATA",
+   "data_kind": "NONE",
+   "dataset_id": null,
+   "dataset_provenance": "NONE ELIGIBLE: labelled stroke data is broadcast-derived or research-only; first-party labels: 0",
+   "model_id": "rt.stroke-classifier",
+   "model_sha256": "cb4b12b225660c1cff0b21132426340717aaa1fbb189284d1db025317d5317d9",
+   "config_hash": "9c74abe61c8afc5a4fc4a86d14537269fd70076420ef0d38b4d185d2a7f4a08e",
+   "git_commit": "d516b481483891e650677688f77f74cbfb2548a5",
+   "acceptance_verdict": null,
+   "history_file": "evaluation/results/history/stroke_classification-20261112T040058Z-e003f0.json",
+   "metrics": {
+    "taxonomy_source_labels": [
+     "block",
+     "clear",
+     "drive",
+     "drop",
+     "flick_serve",
+     "lift",
+     "net_kill",
+     "net_shot",
+     "press",
+     "push",
+     "serve",
+     "smash"
+    ],
+    "classes": 12,
+    "confidence_threshold": 0.5,
+    "confidence_calibrated": false,
+    "window_mode": "offline",
+    "window_frames": 31,
+    "causal_safe": false,
+    "online_causal_checkpoint": "StrokeInferenceError: outputs/stroke_models/BFMD_online_tcn.pt was fitted with pre_frames=30 but this build uses 15. The temporal window is part of the feature domain.",
+    "uses_future_frames": true,
+    "emits_unified_label": false,
+    "attribution_supported": {
+     "singles_hitter": "court half of the contact (PLAYER_01 far/top, PLAYER_02 near/bottom)",
+     "doubles_hitter": "NOT SUPPORTED: a half, never which partner",
+     "player_specific_classification": "NOT SUPPORTED"
+    },
+    "per_class_precision_recall_f1": "NOT_EVALUATED_NO_ELIGIBLE_DATA",
+    "macro_f1": null,
+    "weighted_f1": null,
+    "balanced_accuracy": null,
+    "calibration": null,
+    "registry_hash_matches_disk": true,
+    "registry_packaging_decision": "REPLACEMENT_REQUIRED"
+   },
+   "limitations": [
+    "no accuracy figure: no eligible labelled stroke data exists",
+    "the online (causal) checkpoint is incompatible with this build (pre_frames 30 vs 15), so only offline inference exists: it reads ~15 frames after each contact; fine for post-match analysis, unusable for live use",
+    "confidence is uncalibrated; the 0.5 display threshold is a dashboard constant",
+    "on generated rallies the model labels mid-rally contacts 'flick_serve' (see the contact_detection record): no rally-position constraint exists",
+    "REPLACEMENT_REQUIRED for commercial use (BFMD provenance)"
+   ],
+   "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+    "logical_cpus": 24,
+    "ram_gb": 63.7,
+    "torch": "2.13.0+cu126",
+    "cuda": "12.6",
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "gpu_memory_gb": 12.0
+   },
+   "resolution": null,
+   "frame_count": null,
+   "processing_seconds": null,
+   "failure_count": 0,
+   "acceptance": null
+  }
+ ]
+}

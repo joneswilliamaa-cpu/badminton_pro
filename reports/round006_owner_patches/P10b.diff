@@ -1,0 +1,29 @@
+--- a/requirements/runtime.lock.txt
++++ b/requirements/runtime.lock.txt
+@@ -7,7 +7,7 @@
+ attrs==26.1.0
+ av==18.0.0
+ blinker==1.9.0
+-certifi==2026.7.22
++certifi==2026.10.18
+ charset-normalizer==3.4.9
+ click==8.4.2
+ h11==0.16.0
+@@ -24,7 +24,7 @@
+ opencv-python-headless==4.10.0.84
+ packaging==26.3
+ pandas==2.3.3
+-pillow==12.2.0
++pillow==12.3.0
+ plotly==7.0.0
+ protobuf==7.35.1
+ pyarrow==25.0.1
+@@ -44,7 +44,7 @@
+ toml==0.10.2
+ typing_extensions==4.15.0
+ tzdata==2026.3
+-urllib3==2.7.0
++urllib3==2.8.0
+ uvicorn==0.52.1
+ watchdog==6.0.0
+ websockets==16.1.1

@@ -1,0 +1,42 @@
+{
+ "id": "P06",
+ "decision_id": "16",
+ "title": "Match report: per-player counts by hitter state beside the decoder table",
+ "files": [
+  {
+   "path": "streamlit_app/services/match_report_service.py",
+   "sha256_before": "71a23fc8697e0bdb54bf7dc8dad7faf02f07e6208266993306b8ff5049051c03",
+   "sha256_after": "f62036babf5de37876f1c63e36efc55e9efb0a6f36796549bc31eb6cbfb55ccd",
+   "line_endings": "LF",
+   "replacements": [
+    {
+     "old": "from streamlit_app.services import match_format_service as MF            # noqa: E402\n",
+     "new": "from streamlit_app.services import match_format_service as MF            # noqa: E402\nfrom streamlit_app.services import contact_attribution_service as CAS    # noqa: E402\n"
+    },
+    {
+     "old": "        \"players\": players,\n",
+     "new": "        \"players\": players,\n        # owner decision 16: the per-player table above counts the side decoder's\n        # assignment; this block counts only committed hitters (canonical_contact/1)\n        \"players_counted_by\": \"side decoder assignment, not hitter attribution\",\n        \"hitter_attribution\": CAS.report_section(\n            result, (analysis or {}).get(\"session_id\")),\n"
+    }
+   ]
+  }
+ ],
+ "expected_behaviour": "The match report JSON gains the same 'hitter_attribution' block the event report has (per player: confirmed and inferred kept apart; uncertain and unknown counted as not attributed), and labels its existing per-player table as the side decoder's assignment.",
+ "tests": [
+  "tests/test_contact_attribution.py",
+  "tests/test_stroke_report_diagnostics.py",
+  "src/tests/test_match_format.py",
+  "src/tests/test_production_dashboard.py"
+ ],
+ "owner_files": [
+  "streamlit_app/services/match_report_service.py"
+ ],
+ "refreeze_required": false,
+ "reversible": true,
+ "risk_if_accepted": "the JSON export gains two keys; a consumer with a strict schema may need it",
+ "risk_if_rejected_or_delayed": "the match report and the event report disagree about who hit what",
+ "notes": "",
+ "schema": "owner_patch/1",
+ "status": "PREPARED_NOT_APPLIED",
+ "apply": "python -X utf8 scripts/owner_patch.py check reports/round005_owner_patches/P06.json, then apply ... --confirm --decision-ref REF",
+ "rollback": "python -X utf8 scripts/owner_patch.py revert reports/round005_owner_patches/P06.json --confirm"
+}

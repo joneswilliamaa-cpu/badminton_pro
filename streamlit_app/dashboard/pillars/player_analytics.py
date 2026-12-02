@@ -28,6 +28,7 @@ from streamlit_app.dashboard.components import quality_badge as QB        # noqa
 from streamlit_app.dashboard.pillars import coach_insights as CI          # noqa: E402
 from streamlit_app.dashboard.pillars import pillar_layout as PLR          # noqa: E402
 from streamlit_app.dashboard.pillars import plain_language as PL          # noqa: E402
+from streamlit_app.services import output_safety as SAFE                # noqa: E402
 
 TITLE = "Player Analytics"
 SUBTITLE = "What was measured for each tracked player."
@@ -47,11 +48,13 @@ def stat_row(bundle: Dict[str, Any]) -> str:
                  else "Not available")
         rows.append(
             f"<div class='bd-stat'>"
-            f"<div class='bd-stat-k'>{icon} {shown['name']}</div>"
-            f"<div class='bd-stat-v{'' if shown['available'] else ' na'}'>{value}</div>"
+            f"<div class='bd-stat-k'>{icon} {SAFE.text(shown['name'])}</div>"
+            f"<div class='bd-stat-v{'' if shown['available'] else ' na'}'>{SAFE.text(value)}</div>"
             f"{QB.html(shown['status'])}"
-            + (f"<div class='bd-stat-why'>{shown['absence']}</div>"
+            + (f"<div class='bd-stat-why'>{SAFE.text(shown['absence'])}</div>"
                if not shown["available"] else "")
+            + (f"<div class='bd-stat-why'>⚠ {SAFE.text(shown['reliability_note'])}</div>"
+               if shown.get("reliability_note") else "")
             + "</div>")
     return "<div class='bd-stats'>" + "".join(rows) + "</div>"
 
@@ -65,9 +68,9 @@ def player_block(ctx, bundle: Dict[str, Any], on_open=None) -> None:
 
     st.markdown(
         f"<div class='bd-card'><div class='bd-player'><div class='top'>"
-        f"<div class='avatar'>{PC.avatar(track, ctx['index'])}</div>"
-        f"<div><div class='who'>👤 {label}</div>"
-        f"<div class='desc'>{PC.descriptor(track, ctx['index'], position)}</div>"
+        f"<div class='avatar'>{SAFE.text(PC.avatar(track, ctx['index']))}</div>"
+        f"<div><div class='who'>👤 {SAFE.text(label)}</div>"
+        f"<div class='desc'>{SAFE.text(PC.descriptor(track, ctx['index'], position))}</div>"
         f"</div></div>"
         + stat_row(bundle) +
         "</div></div>", unsafe_allow_html=True)

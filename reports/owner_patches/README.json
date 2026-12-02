@@ -1,0 +1,50 @@
+{
+ "01_players_title_escape.patch": {
+  "file": "streamlit_app/dashboard/views/players.py",
+  "applies_cleanly": true,
+  "git_apply_check": "Checking patch streamlit_app/dashboard/views/players.py...",
+  "lines_changed": 5,
+  "file_sha256_now": "b2219542ed7fb8c109594536e4221eb53ee7f06578e177cfc02ca7d8f49c60fa",
+  "file_unchanged_by_this_script": true,
+  "outcome_20261115": "APPLIED_BY_STRING_REPLACEMENT",
+  "file_sha256_after_20261115": "381ab2f637ff0e34a386ed6e45fa7a50a2e3c09c666cc5a929e474a03e565138",
+  "file_sha256_when_patch_was_written": "b2219542ed7fb8c109594536e4221eb53ee7f06578e177cfc02ca7d8f49c60fa",
+  "base_hash_matched_before_editing": true,
+  "git_apply_used": false,
+  "git_apply_note": "git apply converted the file's line endings (LF to CRLF); it was undone and the change made by exact string replacement",
+  "backup": "outputs/stroke_classification/rollback/production_readiness_003_20261115/before/streamlit_app/dashboard/views/players.py",
+  "do_not_apply_again": true
+ },
+ "02_app_sidebar_filename_escape.patch": {
+  "file": "streamlit_app/dashboard/app.py",
+  "applies_cleanly": true,
+  "git_apply_check": "Checking patch streamlit_app/dashboard/app.py...",
+  "lines_changed": 5,
+  "file_sha256_now": "1be3c71c2da53c9e48ba0b89d4ee7029f63cb21f1a6309fecc0e25a457f88c0b",
+  "file_unchanged_by_this_script": true,
+  "outcome_20261115": "APPLIED_BY_STRING_REPLACEMENT",
+  "file_sha256_after_20261115": "75ad6cac40292343e90a3b8db318c8b3cff85090dd8fa21ba3a73bc151e3fbe9",
+  "file_sha256_when_patch_was_written": "1be3c71c2da53c9e48ba0b89d4ee7029f63cb21f1a6309fecc0e25a457f88c0b",
+  "base_hash_matched_before_editing": true,
+  "git_apply_used": false,
+  "git_apply_note": "git apply converted the file's line endings (LF to CRLF); it was undone and the change made by exact string replacement",
+  "backup": "outputs/stroke_classification/rollback/production_readiness_003_20261115/before/streamlit_app/dashboard/app.py",
+  "do_not_apply_again": true
+ },
+ "03_pipeline_service_isolated_upload.patch": {
+  "file": "streamlit_app/services/pipeline_service.py",
+  "applies_cleanly": true,
+  "git_apply_check": "Checking patch streamlit_app/services/pipeline_service.py...",
+  "lines_changed": 7,
+  "file_sha256_now": "aac398d6085558f4e3cad65c5e396e743d5c099d33dafc2cb7d03c87b702fe6a",
+  "file_unchanged_by_this_script": true,
+  "outcome_20261115": "NOT_APPLIED_REPLACED_BY_SHARED_UPLOAD_LIFECYCLE",
+  "file_sha256_after_20261115": "f3aa04b4c1022baeeb7e030d784bec71434c064868e490a494d88ee34dc04e84",
+  "file_sha256_when_patch_was_written": "aac398d6085558f4e3cad65c5e396e743d5c099d33dafc2cb7d03c87b702fe6a",
+  "base_hash_matched_before_editing": true,
+  "git_apply_used": false,
+  "git_apply_note": "git apply converted the file's line endings (LF to CRLF); it was undone and the change made by exact string replacement",
+  "backup": "outputs/stroke_classification/rollback/production_readiness_003_20261115/before/streamlit_app/services/pipeline_service.py",
+  "do_not_apply_again": true
+ }
+}

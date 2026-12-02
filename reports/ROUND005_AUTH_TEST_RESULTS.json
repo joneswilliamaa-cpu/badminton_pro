@@ -1,0 +1,92 @@
+{
+ "label": "STAND_IN_AND_CONFIGURATION_REVIEW",
+ "source_run": "outputs/contact_stroke/regression_history/readiness005_RUN_20261118T173756",
+ "run_started_at": "2026-11-18T17:37:56+05:30",
+ "run_verdict": "VALID_PASS",
+ "passed": 74,
+ "failed": 0,
+ "modules": {
+  "tests/test_auth_provider.py": {
+   "passed": 16,
+   "failed": 0,
+   "failing_tests": []
+  },
+  "tests/test_secure_deployment.py": {
+   "passed": 14,
+   "failed": 0,
+   "failing_tests": []
+  },
+  "tests/test_service_boundary.py": {
+   "passed": 17,
+   "failed": 0,
+   "failing_tests": []
+  },
+  "tests/test_security_round005.py": {
+   "passed": 13,
+   "failed": 0,
+   "failing_tests": []
+  },
+  "tests/test_authorization_final.py": {
+   "passed": 14,
+   "failed": 0,
+   "failing_tests": []
+  }
+ },
+ "configuration_check": {
+  "schema": "auth_configuration_check/1",
+  "checked_at": "2026-11-18T21:14:38",
+  "status": "PENDING_CONFIGURATION",
+  "reason_code": "AUTH_PROVIDER_CONFIGURATION_REQUIRED",
+  "mode": null,
+  "items": [
+   {
+    "item": "sign-in mode",
+    "ok": false,
+    "required": true,
+    "detail": "BADMINTON_AUTH_MODE = 'unset' (proxy or oidc is needed for a shared deployment)"
+   },
+   {
+    "item": "proxy shared secret",
+    "ok": false,
+    "required": true,
+    "detail": "absent"
+   },
+   {
+    "item": "role mapping file",
+    "ok": false,
+    "required": true,
+    "detail": "BADMINTON_ACCESS_ROLES_FILE is not set"
+   },
+   {
+    "item": "oauth2-proxy provider settings",
+    "ok": false,
+    "required": true,
+    "detail": "no settings file was given or found (issuer, client id, client secret, cookie secret, redirect URL)"
+   },
+   {
+    "item": "TLS certificate",
+    "ok": false,
+    "required": true,
+    "detail": "no certificate folder was given"
+   }
+  ],
+  "missing": [
+   "sign-in mode",
+   "proxy shared secret",
+   "role mapping file",
+   "oauth2-proxy provider settings",
+   "TLS certificate"
+  ],
+  "provider_probe": {
+   "attempted": false,
+   "result": "NOT_RUN"
+  },
+  "real_sign_in_tested": false,
+  "note": "A real sign-in can only be verified by a person signing in through the running deployment. This check never reports that as done."
+ },
+ "provider_status": "PENDING_CONFIGURATION",
+ "real_provider": "NOT_VALIDATED_WITH_REAL_IDENTITY_PROVIDER",
+ "real_sign_in_performed": false,
+ "note": "No result here comes from a real provider. Identity tests use resolved principals, stand-in proxy headers and hand-built claims; they are labelled STAND_IN.",
+ "generated_at": "2026-11-18T21:14:38"
+}

@@ -1,0 +1,8 @@
+{
+ "_comment": "EXAMPLE ONLY. These are not real accounts. Copy to secrets/access_roles.json and replace every entry. Roles: OWNER, ADMIN, COACH, ANALYST, VIEWER. An account that is not listed cannot sign in.",
+ "users": {
+  "owner@your-club.example": {"role": "OWNER", "tenant": "your-club"},
+  "coach@your-club.example": {"role": "COACH", "tenant": "your-club"},
+  "viewer@your-club.example": {"role": "VIEWER", "tenant": "your-club"}
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "label": "SECURITY_AUTOMATED_NOT_A_PENETRATION_TEST",
+ "source_run": "outputs/contact_stroke/regression_history/readiness005_RUN_20261118T173756",
+ "run_started_at": "2026-11-18T17:37:56+05:30",
+ "run_verdict": "VALID_PASS",
+ "passed": 178,
+ "failed": 0,
+ "modules": {
+  "tests/test_service_boundary.py": {
+   "passed": 17,
+   "failed": 0,
+   "failing_tests": []
+  },
+  "tests/test_access_control.py": {
+   "passed": 25,
+   "failed": 0,
+   "failing_tests": []
+  },
+  "tests/test_authorization_final.py": {
+   "passed": 14,
+   "failed": 0,
+   "failing_tests": []
+  },
+  "tests/test_upload_isolation.py": {
+   "passed": 17,
+   "failed": 0,
+   "failing_tests": []
+  },
+  "tests/test_upload_single_user.py": {
+   "passed": 13,
+   "failed": 0,
+   "failing_tests": []
+  },
+  "tests/test_upload_round004.py": {
+   "passed": 8,
+   "failed": 0,
+   "failing_tests": []
+  },
+  "tests/test_secure_deployment.py": {
+   "passed": 14,
+   "failed": 0,
+   "failing_tests": []
+  },
+  "tests/test_auth_provider.py": {
+   "passed": 16,
+   "failed": 0,
+   "failing_tests": []
+  },
+  "tests/test_final_xss.py": {
+   "passed": 13,
+   "failed": 0,
+   "failing_tests": []
+  },
+  "tests/test_output_safety.py": {
+   "passed": 16,
+   "failed": 0,
+   "failing_tests": []
+  },
+  "tests/test_security_round005.py": {
+   "passed": 13,
+   "failed": 0,
+   "failing_tests": []
+  },
+  "tests/test_production_release_gate.py": {
+   "passed": 12,
+   "failed": 0,
+   "failing_tests": []
+  }
+ },
+ "hostile_value_probe": {
+  "pages": 25,
+  "renders": 182,
+  "injections_in_html_sinks": 0,
+  "pages_with_exceptions": [],
+  "measured_at": "2026-11-18T21:14:27"
+ },
+ "probe_failed": 0,
+ "generated_at": "2026-11-18T21:14:38",
+ "not_covered": [
+  "independent penetration test (PENDING_EXTERNAL_SECURITY_REVIEW)",
+  "real identity provider (PENDING_CONFIGURATION)",
+  "built container (PENDING_DOCKER)"
+ ]
+}

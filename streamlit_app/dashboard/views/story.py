@@ -23,6 +23,7 @@ from streamlit_app.services import match_story as MS                       # noq
 from streamlit_app.dashboard.components import capability_panel as CP      # noqa: E402
 from streamlit_app.dashboard.components import empty_state as ES           # noqa: E402
 from streamlit_app.dashboard.pillars import pillar_layout as PLR           # noqa: E402
+from streamlit_app.services import output_safety as SAFE                # noqa: E402
 
 
 def render(ctx) -> None:
@@ -49,7 +50,7 @@ def render(ctx) -> None:
 
     for section in story["sections"]:
         st.markdown(
-            f"<div class='bd-section'>{section['icon']} {section['title']}</div>",
+            f"<div class='bd-section'>{SAFE.text(section['icon'])} {SAFE.text(section['title'])}</div>",
             unsafe_allow_html=True)
         for line in section["lines"]:
             st.markdown(line)

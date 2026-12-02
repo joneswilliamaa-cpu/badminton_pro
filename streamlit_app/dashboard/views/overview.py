@@ -305,15 +305,19 @@ SUMMARY_KEY = "ov_event_summary"
 
 def _video_facts(ctx) -> None:
     """Video and analysis facts. Cheap: all of it is already in the loaded analysis."""
+    from streamlit_app.services import doubles_slot_service as DSS
     analysis = ctx.get("analysis") or {}
     meta = st.session_state.get("video_metadata") or {}
     name = ST.short_name(analysis.get("video")) or "the loaded analysis"
+    # ONE player count for every page: the canonical slots (four doubles, two singles), not the
+    # identity layer's participants or the raw tracker ids - those are shown under it
+    counts = DSS.player_counts(analysis)
     facts = [
         ("Video", name, "🎬"),
         ("Duration", _num(meta.get("duration_seconds"), "seconds"), "⏱"),
         ("Resolution", meta.get("resolution"), "🖥"),
         ("Frame rate", _num(meta.get("fps"), "fps"), "🎞"),
-        ("Players detected", analysis.get("players") and len(analysis["players"]), "👤"),
+        ("Players detected", counts.get("players") or None, "👤"),
         ("Frames analysed", analysis.get("frames"), "🔢"),
     ]
     columns = st.columns(len(facts))
@@ -322,6 +326,14 @@ def _video_facts(ctx) -> None:
             MC.html(title, str(value) if value is not None else "Not available", icon,
                     available=value is not None),
             unsafe_allow_html=True)
+    if counts.get("source") == "CANONICAL_SLOTS":
+        st.caption(f"Players: {counts['players']} of {counts['expected']} canonical "
+                   f"{counts['mode']} player slots, one person per slot (the Players page "
+                   "shows each slot's tracking confidence).")
+    if counts.get("diagnostic_line"):
+        st.caption(counts["diagnostic_line"])
+    if counts.get("error"):
+        st.caption(f"⚠️ The canonical player slots could not be built: {counts['error']}")
 
 
 def _event_summary(ctx) -> None:

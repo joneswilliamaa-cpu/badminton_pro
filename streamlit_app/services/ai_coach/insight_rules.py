@@ -145,7 +145,34 @@ def comparison_facts(comparison: Dict[str, Any]) -> List[Dict[str, Any]]:
     return facts
 
 
-def court_facts(label: str, position: Optional[Dict[str, Any]]) -> List[Dict[str, Any]]:
+AVAILABLE, PARTIAL, UNAVAILABLE = "AVAILABLE", "PARTIAL", "UNAVAILABLE"
+
+
+def court_availability(position: Optional[Dict[str, Any]],
+                       bundle: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """
+    Court coverage and court-position breakdown are two measurements with separate sources:
+    coverage is a cell of the player's metric bundle; the breakdown comes from the position
+    heat map. Both are derived from tracked positions on a fitted court, so both are
+    EXPERIMENTAL (not validated against ground truth).
+        AVAILABLE    both exist
+        PARTIAL      exactly one exists (stated, never hidden)
+        UNAVAILABLE  neither exists
+    """
+    from streamlit_app.services.report_service import formatters as F
+    coverage = F.measurement(((bundle or {}).get("cells") or {}).get("court_coverage"),
+                             "court_coverage")["available"] if bundle else False
+    breakdown = bool(position)
+    state = (AVAILABLE if coverage and breakdown else
+             PARTIAL if coverage or breakdown else UNAVAILABLE)
+    return {"state": state, "coverage_available": bool(coverage),
+            "breakdown_available": breakdown, "reliability": "EXPERIMENTAL",
+            "coverage_source": "bundle cells.court_coverage",
+            "breakdown_source": "dashboard state position_for (position heat map)"}
+
+
+def court_facts(label: str, position: Optional[Dict[str, Any]],
+                bundle: Optional[Dict[str, Any]] = None) -> List[Dict[str, Any]]:
     """
     Where the recorded movement was, described and never explained.
 
@@ -154,6 +181,9 @@ def court_facts(label: str, position: Optional[Dict[str, Any]]) -> List[Dict[str
     """
     from streamlit_app.services import visual_descriptor as VD
     if not position:
+        if bundle is not None and court_availability(position, bundle)["coverage_available"]:
+            return [_fact(T.COURT_BREAKDOWN_UNAVAILABLE.format(player=label), [],
+                          "COURT_PARTIAL")]
         return [_fact(T.COURT_UNAVAILABLE.format(player=label), [], "COURT_UNAVAILABLE")]
 
     regions = []

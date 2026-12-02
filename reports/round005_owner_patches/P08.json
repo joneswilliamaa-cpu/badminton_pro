@@ -1,0 +1,59 @@
+{
+ "id": "P08",
+ "decision_id": "19",
+ "title": "Give the production container a writable, persistent data volume",
+ "files": [
+  {
+   "path": "deploy/secure/docker-compose.yml",
+   "sha256_before": "673fdf15f08fb5216c798537cc991fff2f596a880b019ee1cd61ae305833ec1b",
+   "sha256_after": "d3f6951394a100300ee24f73765f9a4d17ae2da42a4dbf0ddc1420159456aa6c",
+   "line_endings": "LF",
+   "replacements": [
+    {
+     "old": "      BADMINTON_UPLOAD_STAGING_DIR: /data/uploads/staging\n",
+     "new": "      BADMINTON_UPLOAD_STAGING_DIR: /app/outputs/uploads/staging\n"
+    },
+    {
+     "old": "    volumes:\n      - uploads:/data/uploads\n      - access:/data/access\n",
+     "new": "    volumes:\n      - uploads:/data/uploads\n      - access:/data/access\n      # owner decision 19: the app writes uploads, analyses, names and scoreboards\n      # under /app/outputs; with read_only: true it needs a volume there\n      - appdata:/app/outputs\n"
+    },
+    {
+     "old": "volumes:\n  uploads: {}\n  access: {}\n",
+     "new": "volumes:\n  uploads: {}\n  access: {}\n  appdata: {}\n"
+    }
+   ]
+  },
+  {
+   "path": "Dockerfile",
+   "sha256_before": "b698a28c51382121d6e505c3690f74f87703e1993a74be6d12619290563b60ef",
+   "sha256_after": "dd6e34c3c1fdbd88ec03f5c09e2d18efbb64dcbc6e192c7f29527d80bb749b1a",
+   "line_endings": "LF",
+   "replacements": [
+    {
+     "old": " && mkdir -p /data/uploads \\\n && chown coach:coach /data/uploads\n",
+     "new": " && mkdir -p /data/uploads /app/outputs \\\n && chown coach:coach /data/uploads /app/outputs\n"
+    },
+    {
+     "old": "VOLUME [\"/data/uploads\"]\n",
+     "new": "VOLUME [\"/data/uploads\", \"/app/outputs\"]\n"
+    }
+   ]
+  }
+ ],
+ "expected_behaviour": "In the compose deployment the app's root filesystem is read-only and only /data/uploads and /data/access are writable, but the app writes to /app/outputs (uploads, analyses, the name store, scoreboards). The patch mounts a named volume at /app/outputs, creates it owned by the runtime user, and moves upload staging onto the same volume so the final rename stays atomic.",
+ "tests": [
+  "tests/test_secure_deployment.py",
+  "tests/test_asset_governance.py",
+  "tests/test_release_readiness.py"
+ ],
+ "owner_files": [],
+ "refreeze_required": false,
+ "reversible": true,
+ "risk_if_accepted": "needs a Docker build to confirm; backups must now include the appdata volume",
+ "risk_if_rejected_or_delayed": "as configured, the production container cannot store an upload or an analysis (static finding R5-D1; not run: PENDING_DOCKER)",
+ "notes": "P05 and P08 both edit docker-compose.yml: apply one, then rebuild the other from the new file (each is guarded by the file hash, so the second is refused rather than misapplied).",
+ "schema": "owner_patch/1",
+ "status": "PREPARED_NOT_APPLIED",
+ "apply": "python -X utf8 scripts/owner_patch.py check reports/round005_owner_patches/P08.json, then apply ... --confirm --decision-ref REF",
+ "rollback": "python -X utf8 scripts/owner_patch.py revert reports/round005_owner_patches/P08.json --confirm"
+}

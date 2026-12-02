@@ -1,0 +1,21 @@
+--- a/streamlit_app/dashboard/app.py
++++ b/streamlit_app/dashboard/app.py
+@@ -40,6 +40,7 @@
+ from streamlit_app.dashboard import styles                                # noqa: E402
+ from streamlit_app.dashboard.components import navigation as NAV          # noqa: E402
+ from streamlit_app.services import video_eligibility_service as VE          # noqa: E402
++from streamlit_app.services import output_safety as SAFE                # noqa: E402
+ from streamlit_app.dashboard.views import ai_coach as V_COACH             # noqa: E402
+ from streamlit_app.dashboard.views import analytics as V_ANALYTICS        # noqa: E402
+ from streamlit_app.dashboard.views import comparison as V_COMPARE         # noqa: E402
+@@ -138,8 +139,8 @@
+         name = ST.short_name(analysis.get("video")) or "Loaded"
+         loaded = (f"<div class='bd-pill'>🟢 Analysis ready</div>"
+                   f"<div class='bd-dim' style='margin-top:6px' "
+-                  f"title='{os.path.basename(str(analysis.get('video') or ''))}'>"
+-                  f"{name}</div>")
++                  f"title='{SAFE.attr(os.path.basename(str(analysis.get('video') or '')))}'>"
++                  f"{SAFE.text(name)}</div>")
+     else:
+         loaded = "<div class='bd-pill mute'>⚪ No analysis loaded</div>"
+     return (loaded + f"<div class='bd-pill {'' if ready else 'mute'}' "

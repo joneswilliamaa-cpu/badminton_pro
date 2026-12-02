@@ -1,0 +1,242 @@
+{
+ "gate": "production_release_gate/1",
+ "evaluated_at": "2026-11-18T21:14:38",
+ "overall": "RELEASE_BLOCKED",
+ "fails_closed": true,
+ "passed": [
+  "tenant_enforcement",
+  "security_tests"
+ ],
+ "not_passed": [
+  "authentication",
+  "real_authentication",
+  "external_penetration_test",
+  "deployment",
+  "container_security",
+  "dependencies",
+  "resource_limits",
+  "backup_recovery",
+  "models",
+  "datasets",
+  "rights_and_consent",
+  "real_footage_evaluation",
+  "runtime_packaging"
+ ],
+ "commercial_release": "BLOCKED",
+ "note": "Passing this gate is an engineering condition only; it is not legal, rights, model or dataset approval.",
+ "checks": [
+  {
+   "condition": "authentication",
+   "status": "PENDING_CONFIGURATION",
+   "evidence": {
+    "missing": [
+     "sign-in mode",
+     "proxy shared secret",
+     "role mapping file",
+     "oauth2-proxy provider settings",
+     "TLS certificate"
+    ],
+    "real_sign_in_tested": false
+   },
+   "reasons": [
+    "provider configuration is incomplete: sign-in mode, proxy shared secret, role mapping file, oauth2-proxy provider settings, TLS certificate"
+   ]
+  },
+  {
+   "condition": "real_authentication",
+   "status": "PENDING_CONFIGURATION",
+   "evidence": {
+    "record": null
+   },
+   "reasons": [
+    "no real sign-in validation record (reports/REAL_SIGN_IN_VALIDATION.json); the seven checks must be done by a person through the running production deployment"
+   ]
+  },
+  {
+   "condition": "tenant_enforcement",
+   "status": "PASS",
+   "evidence": {
+    "production_mode": "ENFORCED",
+    "image_runs_gated_entry": true,
+    "image_sets_production_mode": true,
+    "service_boundary_hooks": true
+   },
+   "reasons": []
+  },
+  {
+   "condition": "security_tests",
+   "status": "PASS",
+   "evidence": {
+    "record": "reports/ROUND005_SECURITY_TEST_RESULTS.json",
+    "passed": 178,
+    "failed": 0
+   },
+   "reasons": []
+  },
+  {
+   "condition": "external_penetration_test",
+   "status": "PENDING_EXTERNAL_SECURITY_REVIEW",
+   "evidence": {
+    "record": null
+   },
+   "reasons": [
+    "no independent penetration test result (reports/EXTERNAL_PENTEST_RESULT.json); automated tests never satisfy this condition"
+   ]
+  },
+  {
+   "condition": "deployment",
+   "status": "PENDING_DOCKER",
+   "evidence": {
+    "docker_on_this_machine": false,
+    "validated_image_record": false
+   },
+   "reasons": [
+    "no real container build has been validated"
+   ]
+  },
+  {
+   "condition": "container_security",
+   "status": "PENDING_DOCKER",
+   "evidence": {
+    "record": null
+   },
+   "reasons": [
+    "no container security record: no image has been built and run"
+   ]
+  },
+  {
+   "condition": "dependencies",
+   "status": "PENDING_DOCKER",
+   "evidence": {
+    "runtime_lock_present": true,
+    "in_image_check_record": false
+   },
+   "reasons": [
+    "no dependency check has been run inside a built image"
+   ]
+  },
+  {
+   "condition": "resource_limits",
+   "status": "PENDING_OWNER_ACTION",
+   "evidence": {
+    "compose_sets_limits": false,
+    "owner_approved_limits": false
+   },
+   "reasons": [
+    "deploy/secure/docker-compose.yml sets no CPU and memory limits",
+    "no owner-approved limits (config/production_resource_limits.json)"
+   ]
+  },
+  {
+   "condition": "backup_recovery",
+   "status": "PENDING_OWNER_ACTION",
+   "evidence": {
+    "owner_approved_policy": false,
+    "restore_test": null
+   },
+   "reasons": [
+    "no owner-approved backup policy (config/backup_policy.json with rpo, rto, retention, approved_by, approved_on)",
+    "no recorded restore test (reports/BACKUP_RESTORE_TEST.json)"
+   ]
+  },
+  {
+   "condition": "models",
+   "status": "PENDING_OWNER_ACTION",
+   "evidence": {
+    "models": 15,
+    "approved": 0,
+    "not_approved": [
+     "rt.person-detector",
+     "rt.racket-detector",
+     "rt.shuttle-detector",
+     "rt.court-keypoints",
+     "rt.pose-vitpose-b",
+     "rt.contact-detector",
+     "rt.stroke-classifier",
+     "cond.llm-narration-qwen2.5-1.5b",
+     "cond.ai-coach-qwen2.5-1.5b-instruct-ollama",
+     "cond.jersey-vlm-qwen3-vl-8b-ollama",
+     "cond.jersey-ocr-easyocr",
+     "cond.person-reid",
+     "cond.shuttleset22-tabular-stroke",
+     "cond.nine-class-temporal-stroke",
+     "cond.doubles-hitter-stroke"
+    ]
+   },
+   "reasons": [
+    "15 of 15 runtime models carry no owner + legal approval bound to their checkpoint"
+   ]
+  },
+  {
+   "condition": "datasets",
+   "status": "PENDING_OWNER_ACTION",
+   "evidence": {
+    "files_by_status": {
+     "NEEDS_LEGAL_REVIEW": 131753,
+     "UNKNOWN_PROVENANCE": 3125,
+     "RESTRICTED_BROADCAST": 11435,
+     "RESEARCH_ONLY": 14663,
+     "LICENSED_DATASET": 8314
+    },
+    "unrecognised_statuses": []
+   },
+   "reasons": [
+    "NEEDS_LEGAL_REVIEW: 131753 files",
+    "RESEARCH_ONLY: 14663 files",
+    "RESTRICTED_BROADCAST: 11435 files",
+    "UNKNOWN_PROVENANCE: 3125 files",
+    "LICENSED_DATASET assets still need a dataset approval record; none exists"
+   ]
+  },
+  {
+   "condition": "rights_and_consent",
+   "status": "PENDING_OWNER_ACTION",
+   "evidence": {
+    "consent_declarations": 0,
+    "declaration_status": "EMPTY"
+   },
+   "reasons": [
+    "no participant consent declaration exists; no first-party footage is cleared"
+   ]
+  },
+  {
+   "condition": "real_footage_evaluation",
+   "status": "PENDING_OWNER_ACTION",
+   "evidence": {
+    "videos_cleared_for_evaluation": 0,
+    "records_present": {
+     "Rights declaration": 0,
+     "Consent declaration": 0,
+     "Candidate entry": 0,
+     "Rights reviewer": 0,
+     "Review decision": 0,
+     "Annotators": 0,
+     "Adjudicator": 0,
+     "Annotation contract approval": 0
+    }
+   },
+   "reasons": [
+    "no real video is cleared by the records for evaluation use; real-world accuracy stays NOT_EVALUATED_NO_ELIGIBLE_DATA (synthetic video never counts)"
+   ]
+  },
+  {
+   "condition": "runtime_packaging",
+   "status": "PENDING_OWNER_ACTION",
+   "evidence": {
+    "core_models": 7,
+    "packaging_decisions": {
+     "rt.person-detector": "PENDING_EVIDENCE",
+     "rt.racket-detector": "PENDING_EVIDENCE",
+     "rt.shuttle-detector": "PENDING_EVIDENCE",
+     "rt.court-keypoints": "REPLACEMENT_REQUIRED",
+     "rt.pose-vitpose-b": "PENDING_EVIDENCE",
+     "rt.contact-detector": "REPLACEMENT_REQUIRED",
+     "rt.stroke-classifier": "REPLACEMENT_REQUIRED"
+    }
+   },
+   "reasons": [
+    "7 of 7 core runtime models are not PACKAGE_APPROVED: rt.contact-detector, rt.court-keypoints, rt.person-detector, rt.pose-vitpose-b, rt.racket-detector, rt.shuttle-detector, rt.stroke-classifier"
+   ]
+  }
+ ]
+}

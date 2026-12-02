@@ -20,14 +20,15 @@ if ROOT not in sys.path:
 from streamlit_app.services import evidence_service as EV                 # noqa: E402
 from streamlit_app.ui import status_badges as SB                          # noqa: E402
 from streamlit_app.ui import tables as TB                                 # noqa: E402
+from streamlit_app.services import output_safety as SAFE                # noqa: E402
 
 
 def name_header(bundle: Dict[str, Any]) -> None:
     """The player's resolved name, and where the name came from."""
     name = bundle.get("name") or {}
     st.markdown(
-        f"### {name.get('display')} &nbsp;"
-        f"<span class='muted'>track {name.get('track_id')}</span>",
+        f"### {SAFE.text(SAFE.md(name.get('display')))} &nbsp;"
+        f"<span class='muted'>track {SAFE.text(name.get('track_id'))}</span>",
         unsafe_allow_html=True)
     if name.get("source") == "TRACK_ID":
         st.caption(name.get("why_not_a_player_number")

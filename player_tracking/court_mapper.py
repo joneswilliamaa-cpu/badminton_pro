@@ -94,28 +94,32 @@ class CourtMapper:
         for j in range(len(coords)):
             pts = coords[j] * [W / self.size, H / self.size]
             used = conf[j] > self.cfg["court"]["keypoint_confidence_floor"]
-            res, n = CF.court_fit_residual(pts, used)
+            # PUBLISH THE HOMOGRAPHY THAT WAS VALIDATED. Validity used to come from this
+            # image->court fit while the published homography was a second, independent
+            # court->image RANSAC fit (3 px) that nothing checked: with ~45% of keypoints wrong
+            # a frame could pass at 0.16 m and publish a court misplaced by 0.5-0.6 m
+            # (tests/test_court_published_homography.py; 3 of 840 generated trials). Publishing
+            # the validated fit makes `fit_residual_m` the published homography's own residual;
+            # on clean keypoints its error is the same (0.0130 vs 0.0134 m mean).
+            res, n, Hv = CF.court_fit(pts, used)
             med_conf = float(np.median(conf[j]))
             if res is None:
                 out.append(CourtFrame(False, None, int(n), med_conf, None, None,
                                       "too few confident keypoints"))
                 continue
-            ok = res <= self.cfg["court"]["max_fit_residual_m"]
-            Hi = Hc = None
-            if used.sum() >= 6:
-                Hc, _ = cv2.findHomography(CF.TEMPLATE_M[used], pts[used],
-                                           cv2.RANSAC, 3.0)
-                if Hc is not None:
-                    try:
-                        Hi = np.linalg.inv(Hc)
-                    except np.linalg.LinAlgError:
-                        Hi = None
+            bound = self.cfg["court"]["max_fit_residual_m"]
+            ok = res <= bound
+            Hi, Hc = Hv, None
+            try:
+                Hc = np.linalg.inv(Hi)
+            except np.linalg.LinAlgError:
+                Hi = Hc = None
             if Hi is None:
                 ok = False
-            out.append(CourtFrame(
-                bool(ok), float(res), int(n), med_conf, Hi, Hc,
-                "" if ok else f"fit residual {res * 100:.0f} cm exceeds "
-                              f"{self.cfg['court']['max_fit_residual_m'] * 100:.0f} cm"))
+            reason = ("" if ok else
+                      "homography not invertible" if Hi is None else
+                      f"fit residual {res * 100:.0f} cm exceeds {bound * 100:.0f} cm")
+            out.append(CourtFrame(bool(ok), float(res), int(n), med_conf, Hi, Hc, reason))
         return out
 
 

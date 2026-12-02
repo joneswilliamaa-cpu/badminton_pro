@@ -1,0 +1,727 @@
+{
+ "schema": "benchmark_result/1",
+ "benchmark_id": "scoreboard_ocr-20261112T041008Z-94104d",
+ "benchmark": "scoreboard_ocr",
+ "timestamp_utc": "2026-11-12T04:10:08+00:00",
+ "git": {
+  "commit": "d516b481483891e650677688f77f74cbfb2548a5",
+  "tracked_files_modified": true,
+  "note": "uncommitted changes exist; the commit alone does not reproduce the tree"
+ },
+ "model_id": null,
+ "model_sha256": null,
+ "config_hash": "dfc50f9987dcdf6e18a424b36edaf6d6a40eea96f78558333640a2e5f1da9db0",
+ "config": {
+  "matches": 6,
+  "conditions": [
+   "clear",
+   "low_resolution",
+   "partially_hidden",
+   "camera_shift",
+   "absent",
+   "small_glyphs"
+  ],
+  "styles": {
+   "clear": {},
+   "low_resolution": {
+    "size": [
+     640,
+     360
+    ],
+    "origin": [
+     30,
+     20
+    ],
+    "digit_scale": 0.55,
+    "thickness": 1
+   },
+   "small_glyphs": {
+    "digit_scale": 0.6,
+    "thickness": 1
+   },
+   "alternative_layout_font": {
+    "origin": [
+     900,
+     600
+    ],
+    "font": 0,
+    "digit_scale": 1.2
+   },
+   "noisy_blurred_jpeg": {
+    "noise": 9.0,
+    "blur": 3,
+    "jpeg": 45
+   }
+  }
+ },
+ "dataset_id": "synthetic:scoreboard_matches",
+ "dataset_provenance": "SYNTHETIC_GENERATED (src/scoreboard/synthetic.py)",
+ "data_kind": "SYNTHETIC",
+ "ground_truth_version": "scoreboard_synthetic/1",
+ "environment": {
+  "python": "3.13.14",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+  "logical_cpus": 24,
+  "ram_gb": 63.7,
+  "torch": null,
+  "cuda": null,
+  "gpu": null,
+  "gpu_memory_gb": null
+ },
+ "resolution": "1280x720 except low_resolution 640x360",
+ "frame_count": 2762,
+ "processing_seconds": 147.21,
+ "metrics": {
+  "conditions": {
+   "clear": {
+    "font_templates": {
+     "frames": 302,
+     "read": 284,
+     "uncertain": 8,
+     "unreadable": 10,
+     "read_rate": 0.9403973509933775,
+     "confidently_wrong_reads": 0,
+     "correct_reads": 284,
+     "reads_of_absent_board": 0,
+     "rally_winners_true": 73,
+     "rally_winners_reported": 73,
+     "rally_winners_in_order_correct": 73,
+     "rally_winner_recall": 1.0,
+     "flagged_events": 0,
+     "games_true": [
+      [
+       21,
+       23
+      ],
+      [
+       8,
+       21
+      ]
+     ],
+     "games_reported": [
+      [
+       21,
+       23
+      ],
+      [
+       8,
+       21
+      ]
+     ],
+     "match_winner_reported": "bot",
+     "match_end_correct": true
+    },
+    "harvested_5_labelled_frames": {
+     "frames": 302,
+     "read": 282,
+     "uncertain": 10,
+     "unreadable": 10,
+     "read_rate": 0.9337748344370861,
+     "confidently_wrong_reads": 0,
+     "correct_reads": 282,
+     "reads_of_absent_board": 0,
+     "rally_winners_true": 73,
+     "rally_winners_reported": 73,
+     "rally_winners_in_order_correct": 73,
+     "rally_winner_recall": 1.0,
+     "flagged_events": 0,
+     "games_true": [
+      [
+       21,
+       23
+      ],
+      [
+       8,
+       21
+      ]
+     ],
+     "games_reported": [
+      [
+       21,
+       23
+      ],
+      [
+       8,
+       21
+      ]
+     ],
+     "match_winner_reported": "bot",
+     "match_end_correct": true
+    }
+   },
+   "low_resolution": {
+    "font_templates": {
+     "frames": 298,
+     "read": 247,
+     "uncertain": 6,
+     "unreadable": 45,
+     "read_rate": 0.8288590604026845,
+     "confidently_wrong_reads": 0,
+     "correct_reads": 247,
+     "reads_of_absent_board": 0,
+     "rally_winners_true": 72,
+     "rally_winners_reported": 59,
+     "rally_winners_in_order_correct": 33,
+     "rally_winner_recall": 0.4583333333333333,
+     "flagged_events": 4,
+     "games_true": [
+      [
+       21,
+       12
+      ],
+      [
+       21,
+       18
+      ]
+     ],
+     "games_reported": [
+      [
+       21,
+       12
+      ],
+      [
+       21,
+       18
+      ]
+     ],
+     "match_winner_reported": "top",
+     "match_end_correct": true
+    },
+    "harvested_5_labelled_frames": {
+     "frames": 298,
+     "read": 247,
+     "uncertain": 6,
+     "unreadable": 45,
+     "read_rate": 0.8288590604026845,
+     "confidently_wrong_reads": 0,
+     "correct_reads": 247,
+     "reads_of_absent_board": 0,
+     "rally_winners_true": 72,
+     "rally_winners_reported": 59,
+     "rally_winners_in_order_correct": 33,
+     "rally_winner_recall": 0.4583333333333333,
+     "flagged_events": 4,
+     "games_true": [
+      [
+       21,
+       12
+      ],
+      [
+       21,
+       18
+      ]
+     ],
+     "games_reported": [
+      [
+       21,
+       12
+      ],
+      [
+       21,
+       18
+      ]
+     ],
+     "match_winner_reported": "top",
+     "match_end_correct": true
+    }
+   },
+   "small_glyphs": {
+    "font_templates": {
+     "frames": 270,
+     "read": 244,
+     "uncertain": 5,
+     "unreadable": 21,
+     "read_rate": 0.9037037037037037,
+     "confidently_wrong_reads": 0,
+     "correct_reads": 244,
+     "reads_of_absent_board": 0,
+     "rally_winners_true": 65,
+     "rally_winners_reported": 59,
+     "rally_winners_in_order_correct": 35,
+     "rally_winner_recall": 0.5384615384615384,
+     "flagged_events": 3,
+     "games_true": [
+      [
+       13,
+       21
+      ],
+      [
+       10,
+       21
+      ]
+     ],
+     "games_reported": [
+      [
+       13,
+       21
+      ],
+      [
+       10,
+       21
+      ]
+     ],
+     "match_winner_reported": "bot",
+     "match_end_correct": true
+    },
+    "harvested_5_labelled_frames": {
+     "frames": 270,
+     "read": 244,
+     "uncertain": 5,
+     "unreadable": 21,
+     "read_rate": 0.9037037037037037,
+     "confidently_wrong_reads": 0,
+     "correct_reads": 244,
+     "reads_of_absent_board": 0,
+     "rally_winners_true": 65,
+     "rally_winners_reported": 59,
+     "rally_winners_in_order_correct": 35,
+     "rally_winner_recall": 0.5384615384615384,
+     "flagged_events": 3,
+     "games_true": [
+      [
+       13,
+       21
+      ],
+      [
+       10,
+       21
+      ]
+     ],
+     "games_reported": [
+      [
+       13,
+       21
+      ],
+      [
+       10,
+       21
+      ]
+     ],
+     "match_winner_reported": "bot",
+     "match_end_correct": true
+    }
+   },
+   "alternative_layout_font": {
+    "font_templates": {
+     "frames": 458,
+     "read": 0,
+     "uncertain": 0,
+     "unreadable": 458,
+     "read_rate": 0.0,
+     "confidently_wrong_reads": 0,
+     "correct_reads": 0,
+     "reads_of_absent_board": 0,
+     "rally_winners_true": 112,
+     "rally_winners_reported": 0,
+     "rally_winners_in_order_correct": 0,
+     "rally_winner_recall": 0.0,
+     "flagged_events": 0,
+     "games_true": [
+      [
+       21,
+       16
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       18,
+       21
+      ]
+     ],
+     "games_reported": [],
+     "match_winner_reported": null,
+     "match_end_correct": false
+    },
+    "harvested_5_labelled_frames": {
+     "frames": 458,
+     "read": 0,
+     "uncertain": 0,
+     "unreadable": 458,
+     "read_rate": 0.0,
+     "confidently_wrong_reads": 0,
+     "correct_reads": 0,
+     "reads_of_absent_board": 0,
+     "rally_winners_true": 112,
+     "rally_winners_reported": 0,
+     "rally_winners_in_order_correct": 0,
+     "rally_winner_recall": 0.0,
+     "flagged_events": 0,
+     "games_true": [
+      [
+       21,
+       16
+      ],
+      [
+       15,
+       21
+      ],
+      [
+       18,
+       21
+      ]
+     ],
+     "games_reported": [],
+     "match_winner_reported": null,
+     "match_end_correct": false
+    }
+   },
+   "noisy_blurred_jpeg": {
+    "font_templates": {
+     "frames": 294,
+     "read": 121,
+     "uncertain": 163,
+     "unreadable": 10,
+     "read_rate": 0.41156462585034015,
+     "confidently_wrong_reads": 0,
+     "correct_reads": 121,
+     "reads_of_absent_board": 0,
+     "rally_winners_true": 71,
+     "rally_winners_reported": 28,
+     "rally_winners_in_order_correct": 19,
+     "rally_winner_recall": 0.2676056338028169,
+     "flagged_events": 4,
+     "games_true": [
+      [
+       18,
+       21
+      ],
+      [
+       11,
+       21
+      ]
+     ],
+     "games_reported": [
+      [
+       18,
+       21
+      ]
+     ],
+     "match_winner_reported": null,
+     "match_end_correct": false
+    },
+    "harvested_5_labelled_frames": {
+     "frames": 294,
+     "read": 107,
+     "uncertain": 177,
+     "unreadable": 10,
+     "read_rate": 0.36394557823129253,
+     "confidently_wrong_reads": 0,
+     "correct_reads": 107,
+     "reads_of_absent_board": 0,
+     "rally_winners_true": 71,
+     "rally_winners_reported": 24,
+     "rally_winners_in_order_correct": 19,
+     "rally_winner_recall": 0.2676056338028169,
+     "flagged_events": 4,
+     "games_true": [
+      [
+       18,
+       21
+      ],
+      [
+       11,
+       21
+      ]
+     ],
+     "games_reported": [
+      [
+       18,
+       21
+      ]
+     ],
+     "match_winner_reported": null,
+     "match_end_correct": false
+    }
+   },
+   "partially_hidden": {
+    "font_templates": {
+     "frames": 286,
+     "read": 179,
+     "uncertain": 5,
+     "unreadable": 102,
+     "read_rate": 0.6258741258741258,
+     "confidently_wrong_reads": 0,
+     "correct_reads": 179,
+     "reads_of_absent_board": 0,
+     "rally_winners_true": 69,
+     "rally_winners_reported": 61,
+     "rally_winners_in_order_correct": 35,
+     "rally_winner_recall": 0.5072463768115942,
+     "flagged_events": 4,
+     "games_true": [
+      [
+       14,
+       21
+      ],
+      [
+       13,
+       21
+      ]
+     ],
+     "games_reported": [
+      [
+       14,
+       21
+      ],
+      [
+       13,
+       21
+      ]
+     ],
+     "match_winner_reported": "bot",
+     "match_end_correct": true
+    },
+    "harvested_5_labelled_frames": {
+     "frames": 286,
+     "read": 178,
+     "uncertain": 6,
+     "unreadable": 102,
+     "read_rate": 0.6223776223776224,
+     "confidently_wrong_reads": 0,
+     "correct_reads": 178,
+     "reads_of_absent_board": 0,
+     "rally_winners_true": 69,
+     "rally_winners_reported": 61,
+     "rally_winners_in_order_correct": 35,
+     "rally_winner_recall": 0.5072463768115942,
+     "flagged_events": 4,
+     "games_true": [
+      [
+       14,
+       21
+      ],
+      [
+       13,
+       21
+      ]
+     ],
+     "games_reported": [
+      [
+       14,
+       21
+      ],
+      [
+       13,
+       21
+      ]
+     ],
+     "match_winner_reported": "bot",
+     "match_end_correct": true
+    }
+   },
+   "camera_shift": {
+    "font_templates": {
+     "frames": 454,
+     "read": 322,
+     "uncertain": 21,
+     "unreadable": 111,
+     "read_rate": 0.7092511013215859,
+     "confidently_wrong_reads": 23,
+     "correct_reads": 299,
+     "reads_of_absent_board": 0,
+     "rally_winners_true": 111,
+     "rally_winners_reported": 73,
+     "rally_winners_in_order_correct": 36,
+     "rally_winner_recall": 0.32432432432432434,
+     "flagged_events": 24,
+     "games_true": [
+      [
+       21,
+       15
+      ],
+      [
+       17,
+       21
+      ],
+      [
+       21,
+       16
+      ]
+     ],
+     "games_reported": [
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       21,
+       15
+      ],
+      [
+       17,
+       21
+      ],
+      [
+       21,
+       16
+      ]
+     ],
+     "match_winner_reported": "top",
+     "match_end_correct": false
+    },
+    "harvested_5_labelled_frames": {
+     "frames": 454,
+     "read": 322,
+     "uncertain": 21,
+     "unreadable": 111,
+     "read_rate": 0.7092511013215859,
+     "confidently_wrong_reads": 23,
+     "correct_reads": 299,
+     "reads_of_absent_board": 0,
+     "rally_winners_true": 111,
+     "rally_winners_reported": 73,
+     "rally_winners_in_order_correct": 36,
+     "rally_winner_recall": 0.32432432432432434,
+     "flagged_events": 24,
+     "games_true": [
+      [
+       21,
+       15
+      ],
+      [
+       17,
+       21
+      ],
+      [
+       21,
+       16
+      ]
+     ],
+     "games_reported": [
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       21,
+       15
+      ],
+      [
+       17,
+       21
+      ],
+      [
+       21,
+       16
+      ]
+     ],
+     "match_winner_reported": "top",
+     "match_end_correct": false
+    }
+   },
+   "absent": {
+    "font_templates": {
+     "frames": 400,
+     "read": 0,
+     "uncertain": 0,
+     "unreadable": 400,
+     "read_rate": 0.0,
+     "confidently_wrong_reads": 0,
+     "correct_reads": 0,
+     "reads_of_absent_board": 0,
+     "rally_winners_true": 100,
+     "rally_winners_reported": 0,
+     "rally_winners_in_order_correct": 0,
+     "rally_winner_recall": null,
+     "flagged_events": 0,
+     "games_true": [
+      [
+       21,
+       13
+      ],
+      [
+       7,
+       21
+      ],
+      [
+       17,
+       21
+      ]
+     ],
+     "games_reported": [],
+     "match_winner_reported": null,
+     "match_end_correct": true
+    },
+    "harvested_5_labelled_frames": {
+     "frames": 400,
+     "read": 0,
+     "uncertain": 0,
+     "unreadable": 400,
+     "read_rate": 0.0,
+     "confidently_wrong_reads": 0,
+     "correct_reads": 0,
+     "reads_of_absent_board": 0,
+     "rally_winners_true": 100,
+     "rally_winners_reported": 0,
+     "rally_winners_in_order_correct": 0,
+     "rally_winner_recall": null,
+     "flagged_events": 0,
+     "games_true": [
+      [
+       21,
+       13
+      ],
+      [
+       7,
+       21
+      ],
+      [
+       17,
+       21
+      ]
+     ],
+     "games_reported": [],
+     "match_winner_reported": null,
+     "match_end_correct": true
+    }
+   }
+  },
+  "confidently_wrong_reads_total": 46,
+  "scoreboard_localisation": "NOT_IMPLEMENTED: manual per-video calibration (AI Lab page)",
+  "engine": "template matching (src/scoreboard/ocr.py); no OCR model"
+ },
+ "failure_count": 46,
+ "result": "SYNTHETIC_ONLY",
+ "acceptance": {
+  "component": "scoreboard_ocr",
+  "verdict": "NOT_MET",
+  "rows": [
+   {
+    "metric": "confidently_wrong_reads",
+    "value": 46,
+    "target": 0,
+    "status": "NOT_MET"
+   }
+  ]
+ },
+ "limitations": [
+  "generated boards: real broadcast graphics, fonts, transparency and transitions differ",
+  "scoreboard localisation is manual; an uncalibrated video has no OCR at all",
+  "real scoreboard accuracy: NOT_EVALUATED_NO_ELIGIBLE_DATA",
+  "a rally winner from a score change is the board's attribution; it is not checked against play (no layer observes the point outcome)"
+ ],
+ "evidence": [
+  "src/scoreboard/ocr.py",
+  "src/scoreboard/score_state.py",
+  "src/scoreboard/synthetic.py"
+ ]
+}

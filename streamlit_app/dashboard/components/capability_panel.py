@@ -23,6 +23,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from streamlit_app.services import analysis_capability as CAP              # noqa: E402
+from streamlit_app.services import output_safety as SAFE                # noqa: E402
 
 
 def engine_vs_data(engine_label: str, engine_state: str, data_state: str,
@@ -36,15 +37,15 @@ def engine_vs_data(engine_label: str, engine_state: str, data_state: str,
     columns = st.columns(2)
     columns[0].markdown(
         f"<div class='bd-card' style='padding:14px 15px'>"
-        f"<div class='bd-dim'>{engine_label} engine</div>"
-        f"<div style='font-weight:700;color:var(--ink)'>🟢 {engine_state.title()}</div>"
+        f"<div class='bd-dim'>{SAFE.text(engine_label)} engine</div>"
+        f"<div style='font-weight:700;color:var(--ink)'>🟢 {SAFE.text(engine_state.title())}</div>"
         f"</div>", unsafe_allow_html=True)
     glyph = CAP.GLYPH.get(data_state, "⚪")
     columns[1].markdown(
         f"<div class='bd-card' style='padding:14px 15px'>"
         f"<div class='bd-dim'>Current video</div>"
-        f"<div style='font-weight:700;color:var(--ink)'>{glyph} "
-        f"{data_state.replace('_', ' ').title()}</div>"
+        f"<div style='font-weight:700;color:var(--ink)'>{SAFE.text(glyph)} "
+        f"{SAFE.text(data_state.replace('_', ' ').title())}</div>"
         f"</div>", unsafe_allow_html=True)
     if data_detail:
         st.caption(data_detail)

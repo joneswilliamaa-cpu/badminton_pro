@@ -49,6 +49,10 @@ from streamlit_app.services import event_overlay_service as EOS            # noq
 from streamlit_app.services import event_report_service as ERS             # noqa: E402
 from streamlit_app.services import stroke_display_taxonomy as TAX          # noqa: E402
 from streamlit_app.services import match_format_service as MF          # noqa: E402
+from streamlit_app.services import canonical_rally_service as CRS  # noqa: E402
+from streamlit_app.services import doubles_identity_evidence_service as DIE  # noqa: E402
+from streamlit_app.services import hitter_evidence_service as HES       # noqa: E402
+from streamlit_app.services import contact_attribution_service as CAS   # noqa: E402
 from streamlit_app.dashboard.components import format_notice as FN     # noqa: E402
 from streamlit_app.dashboard import charts as CH                           # noqa: E402
 from streamlit_app.dashboard.components import empty_state as ES           # noqa: E402
@@ -134,10 +138,65 @@ def result_for(ctx):
     there would load the models a second time and could disagree with what this page
     shows; going through this accessor hits the same `@st.cache_data` entry.
     """
-    return _result(ctx)
+    result = with_hitter_evidence(_result(ctx), ctx)
+    # the rallies are published again FROM the result that carries the hitter states, so
+    # the canonical set every page and the coach read names a hitter only where committed
+    try:
+        CRS.publish(ctx.get("frames"), CRS.from_result(result, ctx.get("analysis")))
+    except Exception:                                                     # noqa: BLE001
+        pass
+    return result
 
 
 def _result(ctx):
+    """
+    The cached result, with its rallies published as the canonical set for these frames.
+
+    Every page reaches the result through here, so every page and every service that is
+    handed the same frames reads the same rally records (canonical_rally_service).
+    """
+    result = _compute_result(ctx)
+    try:
+        CRS.publish(ctx.get("frames"), CRS.from_result(result, ctx.get("analysis")))
+    except Exception:                                                     # noqa: BLE001
+        pass
+    return result
+
+
+def with_hitter_evidence(result, ctx):
+    """
+    The result with a hitter state on every contact (hitter_evidence_service), using the
+    doubles slot certainty of this analysis where there is one. Applied in `result_for`, the
+    accessor every page and the coach call, so no page shows a contact without it. `_result`
+    itself stays byte-identical to the legacy result: existing tests freeze that output. If the layer cannot run, the
+    result says NOT_EVALUATED and names no hitter state; it never falls back to a guess.
+    """
+    if not isinstance(result, dict):
+        return result
+    try:
+        checker, _certainty = DIE.checker(ctx.get("analysis"), ctx.get("frames"))
+        return HES.apply(result, checker)
+    except Exception as exc:                                              # noqa: BLE001
+        out = dict(result)
+        out["hitter_attribution"] = {
+            "service_version": HES.SERVICE_VERSION, "available": False,
+            "state": "NOT_EVALUATED", "counts": {s: 0 for s in HES.STATES},
+            "inferred_gaps": [], "evidence_label": HES.EVIDENCE_LABEL,
+            "message": "The hitter evidence layer could not run (%s)." % type(exc).__name__}
+        return out
+
+
+def canonical_rallies(ctx):
+    """The one rally record set for the loaded analysis. Computes the result if needed."""
+    if ctx.get("analysis") is not None:
+        try:
+            result_for(ctx)
+        except Exception:                                                 # noqa: BLE001
+            pass
+    return CRS.for_frames(ctx.get("frames"))
+
+
+def _compute_result(ctx):
     """The cached result for the loaded analysis, or a live call when it has no id."""
     analysis = ctx.get("analysis") or {}
     session_id = analysis.get("session_id")
@@ -581,10 +640,36 @@ def _players(result, events) -> None:
                        % (player["serves"], player["unknown_strokes"],
                           player["mean_contact_confidence"]))
     st.caption(report["identity_note"])
+    _attributed_players(result)
     found = result.get("discipline") or {}
     if found.get("state") == CSS.DOUBLES:
         st.error("⚠️ On doubles footage these are per-HALF totals, not per-person. Two "
                  "people share each half and the models were validated on singles.")
+
+
+def _hitter_evidence(result) -> None:
+    """Which contacts have a hitter the evidence supports, and which do not."""
+    st.markdown("<div class='bd-section'>Hitter evidence</div>", unsafe_allow_html=True)
+    block = result.get("hitter_attribution") or {}
+    if not block.get("available"):
+        st.info(block.get("message") or "Hitter evidence was not evaluated for this analysis.")
+        return
+    counts = block["counts"]
+    columns = st.columns(4)
+    for column, state in zip(columns, HES.STATES):
+        column.metric(HES.STATE_TEXT[state].split(":")[0], counts[state])
+    st.caption(HES.summary_sentence(result))
+    st.caption("Experimental. A hitter is shown only where the evidence supports one; an "
+               "uncertain or unknown contact is never given the previous hitter. Checked on "
+               "generated rallies only: accuracy on real play has not been measured. Other "
+               "tables on this page still show the decoder's own answer for every contact.")
+    rows = HES.rows_for_table(result)
+    if rows:
+        st.dataframe(rows, width="stretch", hide_index=True)
+    for gap in block.get("inferred_gaps") or []:
+        st.caption("A contact was probably missed between frames %s and %s (%.1f s apart). "
+                   "Nothing observed it, so it has no hitter."
+                   % (gap["between_frames"][0], gap["between_frames"][1], gap["gap_seconds"]))
 
 
 def _event_table(result, events, filtered) -> None:
@@ -604,12 +689,27 @@ def _event_table(result, events, filtered) -> None:
         "Contact conf.": row.get("contact_confidence"),
         "Stroke conf.": row.get("stroke_confidence"),
         "Reason": (row.get("classification") or {}).get("reason_short") or "—",
+        "Hitter evidence": HES.STATE_TEXT.get(row.get("hitter_state"), "Not evaluated"),
         "Rally": row.get("rally_id") or "—",
     } for row in events], width="stretch", hide_index=True)
     _reason_key(events)
     st.caption("Sort by clicking a column header. %d of %d event(s) shown; %d hidden by "
                "the display filter." % (filtered["shown"], filtered["total"],
                                         filtered["hidden"]))
+
+
+def _attributed_players(result) -> None:
+    """The same contacts, counted by hitter evidence: confirmed and inferred apart."""
+    split = CAS.player_split(result)
+    st.markdown("**By hitter evidence**")
+    if not split["available"]:
+        st.caption(split["message"])
+        return
+    st.dataframe(CAS.rows_for_table(split), width="stretch", hide_index=True)
+    st.caption("The cards above count every contact on a side, as the side decoder assigned "
+               "it. This table counts a contact for a player only when its hitter is "
+               "confirmed or inferred, in separate columns. " + CAS.NOT_ATTRIBUTED_TEXT
+               + " Validated on synthetic rallies only.")
 
 
 def _exports(ctx, result, events) -> None:
@@ -632,6 +732,18 @@ def _exports(ctx, result, events) -> None:
         columns[0].caption("No event to export.")
 
     payload = CSS.json_payload(result, analysis, events)
+    # The pinned payload builder does not know the hitter evidence layer; the export carries
+    # it beside the events, keyed by frame, so a downloaded file states the same as the page.
+    payload["hitter_evidence"] = {
+        "summary": result.get("hitter_attribution"),
+        "contacts": [{"frame": c.get("frame"), "hitter_state": c.get("hitter_state"),
+                      "hitter_player_id": c.get("hitter_player_id"),
+                      "hitter_reason": c.get("hitter_reason"),
+                      "hitter_candidates": c.get("hitter_candidates"),
+                      "decoder_player_id": c.get("decoder_player_id")}
+                     for c in (result.get("contact") or {}).get("events") or []],
+        "canonical_contacts": CAS.canonical_contacts(result, analysis.get("session_id")),
+        "per_player_by_hitter_state": CAS.player_split(result)}
     columns[1].download_button(
         "Download JSON", json.dumps(payload, indent=1, ensure_ascii=False, default=str),
         file_name=f"{stem}_events.json", mime="application/json", key="cs_dl_json",
@@ -720,7 +832,7 @@ def render(ctx) -> None:
                    "a video on the Shots screen, or load a previous run.")
         return
 
-    result = _result(ctx)
+    result = result_for(ctx)
     filtered = _sidebar(result)
     events = filtered["events"]
 
@@ -735,6 +847,8 @@ def render(ctx) -> None:
     _video(ctx, result, events)
     st.divider()
     _contacts(result, events)
+    st.divider()
+    _hitter_evidence(result)
     st.divider()
     _timeline(result, events)
     st.divider()

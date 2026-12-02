@@ -72,7 +72,9 @@ def available_metrics(bundle: Optional[Dict[str, Any]],
 
 def is_refused(question: str) -> bool:
     """Whether the coach would refuse this question. Asked before it is ever offered."""
-    return CM.classify(question)["mode"] == CM.REFUSED
+    # the same classification and registry step the coach's router applies
+    from streamlit_app.services.ai_coach import capabilities as CAPS
+    return CAPS.apply_registry(question, CM.classify(question))["mode"] == CM.REFUSED
 
 
 def _keep(items: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:

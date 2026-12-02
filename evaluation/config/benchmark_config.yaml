@@ -1,0 +1,45 @@
+# Benchmark configuration (evaluation/runners/*). Changing a value changes the config_hash that
+# every record carries, so a result can always be traced to the settings that produced it.
+schema: benchmark_config/1
+seed: 20261112
+pose:
+  dataset_id: roboflow:badminton-pose-estimation-keypoints
+  split: test
+  leak_policy: exclude cross-split pixel duplicates (outputs/pose_accuracy/leaked_eval_images.json)
+  end_to_end: true               # also run the production person detector (gives detector recall)
+  tag: fullval_20261112          # output name under outputs/pose_accuracy/ (never an existing file)
+court:
+  synthetic_keypoint_trials: 840
+  keypoint_noise_px: [0.5, 1.5, 3.0]
+  outlier_counts: [0, 2, 4, 6, 8, 10, 12]
+  outlier_shift_px: [20, 80]
+  rendered_frames: 60
+  rendered_resolutions: [[1280, 720], [1920, 1080]]
+tracking:
+  fps: 30
+  frames_per_scenario: 240
+  detector_box_noise_px: 2.0
+  scenarios: [singles_clean, singles_crossing, singles_occlusion, singles_leave_reenter,
+              singles_spectators, singles_camera_shake, doubles_clean, doubles_crossing,
+              doubles_overlap, doubles_occlusion, doubles_spectators, doubles_passerby]
+contact:
+  tolerance_frames: 3
+  rallies: 30
+rally:
+  rallies: 20
+  tiou_min: 0.5
+scoreboard:
+  matches: 8
+  frames_per_rally: 8          # board frames per rally (0.1 s apart); the final board is held 10 frames
+  conditions: [clear, low_resolution, small_glyphs, alternative_layout_font, noisy_blurred_jpeg,
+               partially_hidden, camera_shift, absent]
+movement:
+  fps: 30
+  seconds: 20
+coach:
+  repeats: 3
+  timeout_s: 120
+performance:
+  resolutions: [[1280, 720], [1920, 1080]]
+  seconds: [4, 20]
+  repeats: 3

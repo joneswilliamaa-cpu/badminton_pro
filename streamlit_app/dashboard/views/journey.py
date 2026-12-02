@@ -26,6 +26,7 @@ from streamlit_app.dashboard.components import capability_panel as CP      # noq
 from streamlit_app.dashboard.components import empty_state as ES           # noqa: E402
 from streamlit_app.dashboard.components import metric_card as MC           # noqa: E402
 from streamlit_app.dashboard.pillars import pillar_layout as PLR           # noqa: E402
+from streamlit_app.services import output_safety as SAFE                # noqa: E402
 
 # How many per-sample movement rows the timeline lists before it says how many more
 # exist. A landmark event is never capped; only the repeating samples are.
@@ -45,13 +46,13 @@ def render(ctx) -> None:
     track = ctx["tracks"][chosen]
     bundle = ST.bundle_for(ctx, track)
 
-    st.markdown(f"<div class='bd-section'>👤 {chosen}</div>", unsafe_allow_html=True)
+    st.markdown(f"<div class='bd-section'>👤 {SAFE.text(chosen)}</div>", unsafe_allow_html=True)
 
     journey = PJ.build(ctx["frames"], track, chosen, bundle,
                        ctx["positions"].get(track))
 
     for entry in journey["tracks"]:
-        st.markdown(f"<div class='bd-sub-head'>{entry['icon']} {entry['title']}</div>",
+        st.markdown(f"<div class='bd-sub-head'>{SAFE.text(entry['icon'])} {SAFE.text(entry['title'])}</div>",
                     unsafe_allow_html=True)
         if not entry["available"]:
             st.info(entry["unavailable_message"])
@@ -97,7 +98,7 @@ def render(ctx) -> None:
     # a court drawn here would eventually disagree with the heatmap section about what a
     # court looks like, for the same player.
     st.divider()
-    st.markdown(f"<div class='bd-sub-head'>🗺 {chosen}'s court positions</div>",
+    st.markdown(f"<div class='bd-sub-head'>🗺 {SAFE.text(chosen)}'s court positions</div>",
                 unsafe_allow_html=True)
     CT.render(ctx["frames"], [bundle] if bundle else [], CT.VIEWS[0], key="jr_map",
               player_label=chosen)

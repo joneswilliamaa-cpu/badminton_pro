@@ -24,6 +24,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from streamlit_app.services import display_service as DS                  # noqa: E402
+from streamlit_app.services import output_safety as SAFE                # noqa: E402
 from streamlit_app.services import player_reference as PR                 # noqa: E402
 from streamlit_app.services import report_service as RS                   # noqa: E402
 from streamlit_app.services import visual_descriptor as VD                # noqa: E402
@@ -109,17 +110,17 @@ def html(bundle: Dict[str, Any], index: Optional[Dict[str, Any]] = None,
         text, ok = _value(cells, key)
         rows.append(
             f"<div class='sec'><span class='lbl'>{ICONS.get(key, '')} "
-            f"{RS.display_name(key)}</span>"
-            f"<span class='val{'' if ok else ' na'}'>{text}</span></div>")
+            f"{SAFE.text(RS.display_name(key))}</span>"
+            f"<span class='val{'' if ok else ' na'}'>{SAFE.text(text)}</span></div>")
 
     return (
         "<div class='bd-card bd-player'>"
-        f"<div class='top'><div class='avatar'>{avatar(track, index)}</div>"
-        f"<div><div class='who'>{name}</div>"
-        f"<div class='desc'>{descriptor(track, index, position)}</div></div></div>"
+        f"<div class='top'><div class='avatar'>{SAFE.text(avatar(track, index))}</div>"
+        f"<div><div class='who'>{SAFE.text(name)}</div>"
+        f"<div class='desc'>{SAFE.text(descriptor(track, index, position))}</div></div></div>"
         f"<div class='primary-k' style='margin-top:14px'>"
-        f"{RS.display_name(PRIMARY)}</div>"
-        f"<div class='primary{'' if primary_ok else ' na'}'>{primary_text}</div>"
+        f"{SAFE.text(RS.display_name(PRIMARY))}</div>"
+        f"<div class='primary{'' if primary_ok else ' na'}'>{SAFE.text(primary_text)}</div>"
         f"<span class='bd-badge {have['css']}' title='{have['have']} of {have['total']} "
         f"displayed metrics carry a value'>{have['glyph']} {have['label']} "
         f"· {have['have']}/{have['total']}</span>"
@@ -154,10 +155,10 @@ def select_card(bundle: Dict[str, Any], index: Optional[Dict[str, Any]] = None,
     return (
         "<div class='bd-card' style='padding:14px 15px'>"
         f"<div style='font-weight:700;color:var(--ink)'>{avatar(track, index)} "
-        f"{name or PR.chart_label(track, index)}</div>"
+        f"{SAFE.text(name or PR.chart_label(track, index))}</div>"
         f"<div class='bd-dim' style='margin:2px 0 8px'>📍 "
-        f"{descriptor(track, index, position)}</div>"
-        f"<div class='bd-note'>{RS.display_name(PRIMARY)}: "
-        f"<b style=\"color:var(--ink)\">{text}</b></div>"
+        f"{SAFE.text(descriptor(track, index, position))}</div>"
+        f"<div class='bd-note'>{SAFE.text(RS.display_name(PRIMARY))}: "
+        f"<b style=\"color:var(--ink)\">{SAFE.text(text)}</b></div>"
         + (QB.html(status) if not ok else "") +
         "</div>")

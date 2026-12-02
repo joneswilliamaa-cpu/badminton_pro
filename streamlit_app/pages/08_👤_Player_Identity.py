@@ -33,6 +33,7 @@ from streamlit_app.services import visual_descriptor as VD                  # no
 from streamlit_app.ui import dashboard_shell as SHELL                       # noqa: E402
 from streamlit_app.ui import player_selector as SELECT                      # noqa: E402
 from streamlit_app.ui import status_badges as SB                            # noqa: E402
+from streamlit_app.services import output_safety as SAFE                # noqa: E402
 
 analysis = SHELL.setup("Player Identity", "👤")
 if analysis is None:
@@ -104,7 +105,7 @@ for i, player in enumerate(mapped["players"]):
                 row[1].markdown(f"**{attribute['value']}**")
             else:
                 row[1].markdown(
-                    f"<span style='color:#8b949e'>{attribute.get('status')}</span>",
+                    f"<span style='color:#8b949e'>{SAFE.text(attribute.get('status'))}</span>",
                     unsafe_allow_html=True)
             row[1].markdown(SB.badge(attribute.get("status")),
                             unsafe_allow_html=True)
@@ -204,7 +205,7 @@ for track in JS.all_numbers(analysis, records)["tracks"]:
         row[1].markdown(f"🟢 {track['value']}")
         row[2].caption(f"{track.get('observations')} observation(s)")
     else:
-        row[1].markdown(f"<span style='color:#8b949e'>{track['status']}</span>",
+        row[1].markdown(f"<span style='color:#8b949e'>{SAFE.text(track['status'])}</span>",
                         unsafe_allow_html=True)
         row[2].caption(track.get("explanation") or "")
 st.caption(JS.NOT_ZERO)
@@ -229,7 +230,7 @@ for name, label in (("shirt_color", "Shirt Colour"), ("shorts_color", "Shorts Co
         row[1].markdown(str(attribute["value"]))
         row[2].markdown(SB.badge(attribute["status"]), unsafe_allow_html=True)
     else:
-        row[1].markdown(f"<span style='color:#8b949e'>{attribute.get('status')}</span>",
+        row[1].markdown(f"<span style='color:#8b949e'>{SAFE.text(attribute.get('status'))}</span>",
                         unsafe_allow_html=True)
         row[2].caption(attribute.get("explanation") or "")
 

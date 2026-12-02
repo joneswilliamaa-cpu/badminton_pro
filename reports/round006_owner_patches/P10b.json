@@ -1,0 +1,40 @@
+{
+ "schema": "owner_patch/1",
+ "id": "P10b",
+ "decision_id": "21",
+ "title": "Runtime security pins within Streamlit 1.62's constraints: certifi 2026.10.18, urllib3 2.8.0, pillow 12.3.0",
+ "files": [
+  {
+   "path": "requirements/runtime.lock.txt",
+   "sha256_before": "88b5a3ba8f6cab0c3e6270b2f579a9d9d40b05c41277f3cccdc0a3468dfd5f3d",
+   "sha256_after": "b12df87ccb1c3d37aeeb8220309042dd949d039eb346650cb337cc02d7109814",
+   "line_endings": "LF",
+   "replacements": [
+    {
+     "old": "certifi==2026.7.22\n",
+     "new": "certifi==2026.10.18\n"
+    },
+    {
+     "old": "pillow==12.2.0\n",
+     "new": "pillow==12.3.0\n"
+    },
+    {
+     "old": "urllib3==2.7.0\n",
+     "new": "urllib3==2.8.0\n"
+    }
+   ]
+  }
+ ],
+ "expected_behaviour": "The production image installs certifi 2026.10.18 and urllib3 2.8.0 (every OSV advisory for the old pins fixed) and pillow 12.3.0 (13 of 56 pillow advisories fixed; 43 remain because pillow 13 conflicts with streamlit 1.62.0's pillow<13).",
+ "tests": [
+  "compat probe (image formats, EXIF, resize, OpenCV round-trip, reportlab PDF, match-report PDF, HTTPS with certifi)",
+  "12 focused modules under both library sets: no difference",
+  "pip check: no broken requirements"
+ ],
+ "owner_files": [],
+ "refreeze_required": false,
+ "reversible": true,
+ "replaces": "P10 (pillow 13.0.0), which failed its compatibility condition",
+ "status": "PREPARED_NOT_APPLIED",
+ "notes": "development.lock.txt and inference.lock.txt still pin the old versions (the local .venv313 is unchanged); moving them is a separate change."
+}

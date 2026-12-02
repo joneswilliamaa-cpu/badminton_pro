@@ -171,10 +171,17 @@ def glyphs(crop: np.ndarray, polarity: str = "light_on_dark",
     mask = _foreground(crop, polarity)
     n, lab, stats, _ = cv2.connectedComponentsWithStats(mask, connectivity=8)
     out = []
+    width = mask.shape[1]
     for i in range(1, n):
         x, y, w, h, area = stats[i]
         if not (0.40 * ROW_HEIGHT <= h <= 0.98 * ROW_HEIGHT):
             continue                                   # not digit height: plate edge, noise
+        if x == 0 or x + w >= width:
+            # Touching the crop's left or right edge: a digit cut by a shifted calibration, or
+            # a sliver of the name plate the crop caught. Read as a digit it produced confident
+            # phantom cells ("3" read as "1 3"); it is noted, so the reading is UNCERTAIN.
+            notes.append("GLYPH_AT_CROP_EDGE")
+            continue
         m = (lab[y:y + h, x:x + w] == i).astype(np.uint8)
         if w < 2 or area < 12:
             continue                                   # a hairline

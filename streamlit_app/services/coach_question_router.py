@@ -147,8 +147,17 @@ def route(question: str,
         return result
 
     # ---- 1. intent. An unsupported topic stops here, before anything is built.
-    classified = CM.classify(asked)
+    from streamlit_app.services.ai_coach import capabilities as CAPS
+    classified = CAPS.apply_registry(asked, CM.classify(asked))
     result["mode"] = classified["mode"]
+    if classified.get("capability"):
+        # A question family the registry says the coach cannot answer: its stated response,
+        # deterministically, with no model call and no unrelated measurement.
+        result.update(status=REFUSED, stage=INTENT, reaches_model=False,
+                      reason=classified.get("reason"), capability=classified["capability"],
+                      intent=IS.UNSUPPORTED_ABILITY, specificity=IS.classify(asked),
+                      sentences=[classified["refusal"], CINT.DESCRIBES_NOT_JUDGES])
+        return result
     if classified["mode"] == CM.REFUSED:
         # A rally-winner question is refused for the right reason and answered in the
         # reader's own terms. "This pipeline observes no score" is true and general;
@@ -156,8 +165,9 @@ def route(question: str,
         sentences = [refusal_sentence(classified.get("reason"))]
         if _asks_about_a_rally_winner(asked):
             from streamlit_app.services import rally_service as RLY
-            sentences = [RLY.winner(frames)["message"],
-                         RLY.NEVER_INFERRED_FROM]
+            from streamlit_app.services import canonical_rally_service as CRS  # noqa: E402
+            refusal = CRS.winner(frames)
+            sentences = [refusal["message"], refusal["never_inferred_from"]]
         else:
             sentences.append(CINT.DESCRIBES_NOT_JUDGES)
         result.update(status=REFUSED, stage=INTENT, reaches_model=False,
@@ -378,6 +388,7 @@ def event_answer(intent: str,
     """
     from streamlit_app.services import intent_specificity as IS
     from streamlit_app.services import rally_service as RLY
+    from streamlit_app.services import canonical_rally_service as CRS  # noqa: E402
     from streamlit_app.services import stroke_service as STK
     from streamlit_app.services import trajectory_quality_service as TQ
 
@@ -388,10 +399,10 @@ def event_answer(intent: str,
         # A winner question is refused before anything is counted: no layer observes a
         # point outcome, and a rally duration is not evidence of who won it.
         if "won" in text or "winner" in text or "win" in text:
-            refusal = RLY.winner(records)
+            refusal = CRS.winner(records)
             return [refusal["message"], refusal["never_inferred_from"]]
 
-        summary = RLY.summary(records)
+        summary = CRS.summary(records)
         if not summary["available"]:
             return [summary["message"]]
 
@@ -402,7 +413,7 @@ def event_answer(intent: str,
         numbered = re.search(r"\brally\s*(?:number\s*)?(\d+)\b", text)
         if numbered:
             wanted = int(numbered.group(1))
-            detail = RLY.rally_details(records, wanted)
+            detail = CRS.details(records, wanted)
             if not detail["available"]:
                 return [f"Rally {wanted} is not present in this analysis. "
                         f"{summary['total']} rall"
@@ -432,7 +443,7 @@ def event_answer(intent: str,
             lines.append(summary["exclusion_note"])
         longest = summary["longest"]
         if longest and ("longest" in text or "happened" in text):
-            detail = RLY.rally_details(records, longest["number"])
+            detail = CRS.details(records, longest["number"])
             if detail["available"] and detail["contact_count"] is not None:
                 lines.append(
                     f"That rally contained {detail['contact_count']} detected contact "

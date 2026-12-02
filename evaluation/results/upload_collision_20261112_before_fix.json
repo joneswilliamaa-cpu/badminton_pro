@@ -1,0 +1,59 @@
+{
+ "benchmark": "upload_collision",
+ "data_kind": "SYNTHETIC",
+ "measured_at": "2026-11-12T19:44:51",
+ "rows": [
+  {
+   "users": 2,
+   "path": "BEFORE",
+   "correct": 0,
+   "outcomes": {
+    "ERROR:PermissionError": 1,
+    "WRONG_BYTES": 1
+   }
+  },
+  {
+   "users": 2,
+   "path": "AFTER",
+   "correct": 2,
+   "outcomes": {
+    "CORRECT": 2
+   }
+  },
+  {
+   "users": 4,
+   "path": "BEFORE",
+   "correct": 0,
+   "outcomes": {
+    "ERROR:FileNotFoundError": 3,
+    "WRONG_BYTES": 1
+   }
+  },
+  {
+   "users": 4,
+   "path": "AFTER",
+   "correct": 4,
+   "outcomes": {
+    "CORRECT": 4
+   }
+  },
+  {
+   "users": 8,
+   "path": "BEFORE",
+   "correct": 0,
+   "outcomes": {
+    "ERROR:PermissionError": 4,
+    "ERROR:FileNotFoundError": 3,
+    "WRONG_BYTES": 1
+   }
+  },
+  {
+   "users": 8,
+   "path": "AFTER",
+   "correct": 8,
+   "outcomes": {
+    "CORRECT": 8
+   }
+  }
+ ]
+}

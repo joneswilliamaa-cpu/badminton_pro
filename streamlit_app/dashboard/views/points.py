@@ -36,6 +36,8 @@ def row_names(doc) -> dict:
 def data_for(ctx):
     analysis = ctx.get("analysis") or {}
     doc = SB.load(analysis.get("session_id") or "")
+    from streamlit_app.dashboard.views import contact_stroke as _CS
+    _CS.canonical_rallies(ctx)      # one rally record set for every page (O18)
     rallies = MV.rally_inputs(VA.rally_rows(ctx.get("frames") or []))
     return doc, MV.points(doc, rallies)
 

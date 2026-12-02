@@ -1,0 +1,604 @@
+{
+ "schema": "benchmark_result/1",
+ "benchmark_id": "dashboard_views-20261112T053825Z-deab54",
+ "benchmark": "dashboard_views",
+ "timestamp_utc": "2026-11-12T05:38:25+00:00",
+ "git": {
+  "commit": "d516b481483891e650677688f77f74cbfb2548a5",
+  "tracked_files_modified": true,
+  "note": "uncommitted changes exist; the commit alone does not reproduce the tree"
+ },
+ "model_id": null,
+ "model_sha256": null,
+ "config_hash": "6ef3828ca998999f9b5e1965672229ce87685f47da09530be983f7602cf32d09",
+ "config": {
+  "views": [
+   "overview",
+   "shots",
+   "events",
+   "rallies",
+   "players",
+   "performance",
+   "points",
+   "court",
+   "patterns",
+   "film",
+   "lab",
+   "reports",
+   "coach",
+   "compare",
+   "strokes",
+   "story",
+   "journey",
+   "training",
+   "stroke_classification",
+   "stroke_analyst",
+   "analytics",
+   "identity",
+   "whoami",
+   "identity_diagnostics",
+   "about"
+  ],
+  "states": [
+   "no_analysis",
+   "synthetic_singles"
+  ]
+ },
+ "dataset_id": "synthetic:analysis/fullval_synthetic_singles",
+ "dataset_provenance": "SYNTHETIC_GENERATED (evaluation/synthetic/analysis.py)",
+ "data_kind": "SYNTHETIC",
+ "ground_truth_version": "analysis_synthetic/1",
+ "environment": {
+  "python": "3.13.14",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+  "logical_cpus": 24,
+  "ram_gb": 63.7,
+  "torch": "2.13.0+cu126",
+  "cuda": "12.6",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "gpu_memory_gb": 12.0
+ },
+ "resolution": null,
+ "frame_count": null,
+ "processing_seconds": 141.06,
+ "metrics": {
+  "views": 25,
+  "renders": 50,
+  "exceptions": 0,
+  "error_elements": 5,
+  "views_showing_measurements_without_analysis": [],
+  "views_with_empty_state": 25,
+  "expected": {
+   "distance_near": "151.27",
+   "distance_far": "153.17",
+   "true_distance_near_m": 151.275,
+   "true_distance_far_m": 153.169,
+   "rallies": 8
+  },
+  "by_view": {
+   "overview": {
+    "no_analysis": {
+     "seconds": 4.67,
+     "exceptions": [],
+     "errors": [],
+     "shows_empty_state": true,
+     "shows_measurements_without_analysis": false
+    },
+    "synthetic_singles": {
+     "seconds": 8.58,
+     "exceptions": [],
+     "errors": [],
+     "distance_near_shown": true,
+     "distance_far_shown": true,
+     "states_two_players": false,
+     "states_rally_count": false,
+     "mentions_not_validated": true,
+     "text_characters": 37649
+    }
+   },
+   "shots": {
+    "no_analysis": {
+     "seconds": 0.19,
+     "exceptions": [],
+     "errors": [],
+     "shows_empty_state": true,
+     "shows_measurements_without_analysis": false
+    },
+    "synthetic_singles": {
+     "seconds": 4.64,
+     "exceptions": [],
+     "errors": [
+      "DOMAIN DECISION REQUIRED \u2014 the DEFENCE boundary is unresolved. SMASH describes a trajectory and DEFENCE describes a posture and a tactical situation. Leaving them as siblings and letting reviewers dec"
+     ],
+     "distance_near_shown": true,
+     "distance_far_shown": false,
+     "states_two_players": false,
+     "states_rally_count": false,
+     "mentions_not_validated": true,
+     "text_characters": 50622
+    }
+   },
+   "events": {
+    "no_analysis": {
+     "seconds": 0.19,
+     "exceptions": [],
+     "errors": [],
+     "shows_empty_state": true,
+     "shows_measurements_without_analysis": false
+    },
+    "synthetic_singles": {
+     "seconds": 4.52,
+     "exceptions": [],
+     "errors": [],
+     "distance_near_shown": false,
+     "distance_far_shown": false,
+     "states_two_players": false,
+     "states_rally_count": true,
+     "mentions_not_validated": true,
+     "text_characters": 42129
+    }
+   },
+   "rallies": {
+    "no_analysis": {
+     "seconds": 0.19,
+     "exceptions": [],
+     "errors": [],
+     "shows_empty_state": true,
+     "shows_measurements_without_analysis": false
+    },
+    "synthetic_singles": {
+     "seconds": 4.37,
+     "exceptions": [],
+     "errors": [],
+     "distance_near_shown": false,
+     "distance_far_shown": false,
+     "states_two_players": false,
+     "states_rally_count": false,
+     "mentions_not_validated": false,
+     "text_characters": 19426
+    }
+   },
+   "players": {
+    "no_analysis": {
+     "seconds": 0.19,
+     "exceptions": [],
+     "errors": [],
+     "shows_empty_state": true,
+     "shows_measurements_without_analysis": false
+    },
+    "synthetic_singles": {
+     "seconds": 8.48,
+     "exceptions": [],
+     "errors": [],
+     "distance_near_shown": true,
+     "distance_far_shown": true,
+     "states_two_players": false,
+     "states_rally_count": false,
+     "mentions_not_validated": true,
+     "text_characters": 29592
+    }
+   },
+   "performance": {
+    "no_analysis": {
+     "seconds": 0.24,
+     "exceptions": [],
+     "errors": [],
+     "shows_empty_state": true,
+     "shows_measurements_without_analysis": false
+    },
+    "synthetic_singles": {
+     "seconds": 8.59,
+     "exceptions": [],
+     "errors": [],
+     "distance_near_shown": true,
+     "distance_far_shown": false,
+     "states_two_players": false,
+     "states_rally_count": true,
+     "mentions_not_validated": true,
+     "text_characters": 33126
+    }
+   },
+   "points": {
+    "no_analysis": {
+     "seconds": 0.2,
+     "exceptions": [],
+     "errors": [],
+     "shows_empty_state": true,
+     "shows_measurements_without_analysis": false
+    },
+    "synthetic_singles": {
+     "seconds": 4.38,
+     "exceptions": [],
+     "errors": [],
+     "distance_near_shown": false,
+     "distance_far_shown": false,
+     "states_two_players": false,
+     "states_rally_count": false,
+     "mentions_not_validated": false,
+     "text_characters": 18192
+    }
+   },
+   "court": {
+    "no_analysis": {
+     "seconds": 0.18,
+     "exceptions": [],
+     "errors": [],
+     "shows_empty_state": true,
+     "shows_measurements_without_analysis": false
+    },
+    "synthetic_singles": {
+     "seconds": 4.45,
+     "exceptions": [],
+     "errors": [],
+     "distance_near_shown": false,
+     "distance_far_shown": false,
+     "states_two_players": false,
+     "states_rally_count": false,
+     "mentions_not_validated": true,
+     "text_characters": 18606
+    }
+   },
+   "patterns": {
+    "no_analysis": {
+     "seconds": 0.19,
+     "exceptions": [],
+     "errors": [],
+     "shows_empty_state": true,
+     "shows_measurements_without_analysis": false
+    },
+    "synthetic_singles": {
+     "seconds": 4.33,
+     "exceptions": [],
+     "errors": [],
+     "distance_near_shown": false,
+     "distance_far_shown": false,
+     "states_two_players": false,
+     "states_rally_count": false,
+     "mentions_not_validated": false,
+     "text_characters": 18227
+    }
+   },
+   "film": {
+    "no_analysis": {
+     "seconds": 0.19,
+     "exceptions": [],
+     "errors": [],
+     "shows_empty_state": true,
+     "shows_measurements_without_analysis": false
+    },
+    "synthetic_singles": {
+     "seconds": 4.36,
+     "exceptions": [],
+     "errors": [],
+     "distance_near_shown": false,
+     "distance_far_shown": false,
+     "states_two_players": false,
+     "states_rally_count": false,
+     "mentions_not_validated": false,
+     "text_characters": 18152
+    }
+   },
+   "lab": {
+    "no_analysis": {
+     "seconds": 0.19,
+     "exceptions": [],
+     "errors": [],
+     "shows_empty_state": true,
+     "shows_measurements_without_analysis": false
+    },
+    "synthetic_singles": {
+     "seconds": 4.38,
+     "exceptions": [],
+     "errors": [],
+     "distance_near_shown": false,
+     "distance_far_shown": false,
+     "states_two_players": false,
+     "states_rally_count": false,
+     "mentions_not_validated": false,
+     "text_characters": 18551
+    }
+   },
+   "reports": {
+    "no_analysis": {
+     "seconds": 0.24,
+     "exceptions": [],
+     "errors": [],
+     "shows_empty_state": true,
+     "shows_measurements_without_analysis": false
+    },
+    "synthetic_singles": {
+     "seconds": 5.29,
+     "exceptions": [],
+     "errors": [],
+     "distance_near_shown": false,
+     "distance_far_shown": false,
+     "states_two_players": false,
+     "states_rally_count": false,
+     "mentions_not_validated": false,
+     "text_characters": 20406
+    }
+   },
+   "coach": {
+    "no_analysis": {
+     "seconds": 0.2,
+     "exceptions": [],
+     "errors": [],
+     "shows_empty_state": true,
+     "shows_measurements_without_analysis": false
+    },
+    "synthetic_singles": {
+     "seconds": 8.42,
+     "exceptions": [],
+     "errors": [],
+     "distance_near_shown": false,
+     "distance_far_shown": false,
+     "states_two_players": false,
+     "states_rally_count": false,
+     "mentions_not_validated": true,
+     "text_characters": 18759
+    }
+   },
+   "compare": {
+    "no_analysis": {
+     "seconds": 0.2,
+     "exceptions": [],
+     "errors": [],
+     "shows_empty_state": true,
+     "shows_measurements_without_analysis": false
+    },
+    "synthetic_singles": {
+     "seconds": 4.39,
+     "exceptions": [],
+     "errors": [],
+     "distance_near_shown": false,
+     "distance_far_shown": false,
+     "states_two_players": false,
+     "states_rally_count": false,
+     "mentions_not_validated": false,
+     "text_characters": 18324
+    }
+   },
+   "strokes": {
+    "no_analysis": {
+     "seconds": 0.19,
+     "exceptions": [],
+     "errors": [],
+     "shows_empty_state": true,
+     "shows_measurements_without_analysis": false
+    },
+    "synthetic_singles": {
+     "seconds": 4.36,
+     "exceptions": [],
+     "errors": [],
+     "distance_near_shown": false,
+     "distance_far_shown": false,
+     "states_two_players": false,
+     "states_rally_count": false,
+     "mentions_not_validated": false,
+     "text_characters": 23355
+    }
+   },
+   "story": {
+    "no_analysis": {
+     "seconds": 0.19,
+     "exceptions": [],
+     "errors": [],
+     "shows_empty_state": true,
+     "shows_measurements_without_analysis": false
+    },
+    "synthetic_singles": {
+     "seconds": 4.4,
+     "exceptions": [],
+     "errors": [],
+     "distance_near_shown": true,
+     "distance_far_shown": true,
+     "states_two_players": true,
+     "states_rally_count": false,
+     "mentions_not_validated": true,
+     "text_characters": 27160
+    }
+   },
+   "journey": {
+    "no_analysis": {
+     "seconds": 0.19,
+     "exceptions": [],
+     "errors": [],
+     "shows_empty_state": true,
+     "shows_measurements_without_analysis": false
+    },
+    "synthetic_singles": {
+     "seconds": 4.43,
+     "exceptions": [],
+     "errors": [],
+     "distance_near_shown": true,
+     "distance_far_shown": false,
+     "states_two_players": false,
+     "states_rally_count": false,
+     "mentions_not_validated": true,
+     "text_characters": 24357
+    }
+   },
+   "training": {
+    "no_analysis": {
+     "seconds": 0.19,
+     "exceptions": [],
+     "errors": [],
+     "shows_empty_state": true,
+     "shows_measurements_without_analysis": false
+    },
+    "synthetic_singles": {
+     "seconds": 4.36,
+     "exceptions": [],
+     "errors": [],
+     "distance_near_shown": true,
+     "distance_far_shown": false,
+     "states_two_players": false,
+     "states_rally_count": false,
+     "mentions_not_validated": true,
+     "text_characters": 26913
+    }
+   },
+   "stroke_classification": {
+    "no_analysis": {
+     "seconds": 0.21,
+     "exceptions": [],
+     "errors": [
+      "**RESEARCH ONLY \u2014 NOT FOR PRODUCTION USE**\n\n- Research status: `RESEARCH_ONLY`\n- Shippability: `DO_NOT_SHIP`\n- Production ready: `False`"
+     ],
+     "shows_empty_state": true,
+     "shows_measurements_without_analysis": false
+    },
+    "synthetic_singles": {
+     "seconds": 4.37,
+     "exceptions": [],
+     "errors": [
+      "**RESEARCH ONLY \u2014 NOT FOR PRODUCTION USE**\n\n- Research status: `RESEARCH_ONLY`\n- Shippability: `DO_NOT_SHIP`\n- Production ready: `False`"
+     ],
+     "distance_near_shown": false,
+     "distance_far_shown": false,
+     "states_two_players": false,
+     "states_rally_count": false,
+     "mentions_not_validated": false,
+     "text_characters": 19861
+    }
+   },
+   "stroke_analyst": {
+    "no_analysis": {
+     "seconds": 0.19,
+     "exceptions": [],
+     "errors": [
+      "**RESEARCH ONLY \u2014 NOT FOR PRODUCTION USE**\n\n- Research status: `RESEARCH_ONLY`\n- Shippability: `DO_NOT_SHIP`\n- Production ready: `False`"
+     ],
+     "shows_empty_state": true,
+     "shows_measurements_without_analysis": false
+    },
+    "synthetic_singles": {
+     "seconds": 4.38,
+     "exceptions": [],
+     "errors": [
+      "**RESEARCH ONLY \u2014 NOT FOR PRODUCTION USE**\n\n- Research status: `RESEARCH_ONLY`\n- Shippability: `DO_NOT_SHIP`\n- Production ready: `False`"
+     ],
+     "distance_near_shown": false,
+     "distance_far_shown": false,
+     "states_two_players": false,
+     "states_rally_count": false,
+     "mentions_not_validated": false,
+     "text_characters": 18293
+    }
+   },
+   "analytics": {
+    "no_analysis": {
+     "seconds": 0.19,
+     "exceptions": [],
+     "errors": [],
+     "shows_empty_state": true,
+     "shows_measurements_without_analysis": false
+    },
+    "synthetic_singles": {
+     "seconds": 8.44,
+     "exceptions": [],
+     "errors": [],
+     "distance_near_shown": true,
+     "distance_far_shown": false,
+     "states_two_players": false,
+     "states_rally_count": false,
+     "mentions_not_validated": true,
+     "text_characters": 23819
+    }
+   },
+   "identity": {
+    "no_analysis": {
+     "seconds": 0.24,
+     "exceptions": [],
+     "errors": [],
+     "shows_empty_state": true,
+     "shows_measurements_without_analysis": false
+    },
+    "synthetic_singles": {
+     "seconds": 4.36,
+     "exceptions": [],
+     "errors": [],
+     "distance_near_shown": false,
+     "distance_far_shown": false,
+     "states_two_players": false,
+     "states_rally_count": false,
+     "mentions_not_validated": false,
+     "text_characters": 18465
+    }
+   },
+   "whoami": {
+    "no_analysis": {
+     "seconds": 0.19,
+     "exceptions": [],
+     "errors": [],
+     "shows_empty_state": true,
+     "shows_measurements_without_analysis": false
+    },
+    "synthetic_singles": {
+     "seconds": 4.33,
+     "exceptions": [],
+     "errors": [],
+     "distance_near_shown": false,
+     "distance_far_shown": false,
+     "states_two_players": false,
+     "states_rally_count": false,
+     "mentions_not_validated": false,
+     "text_characters": 18129
+    }
+   },
+   "identity_diagnostics": {
+    "no_analysis": {
+     "seconds": 0.24,
+     "exceptions": [],
+     "errors": [],
+     "shows_empty_state": true,
+     "shows_measurements_without_analysis": false
+    },
+    "synthetic_singles": {
+     "seconds": 4.35,
+     "exceptions": [],
+     "errors": [],
+     "distance_near_shown": false,
+     "distance_far_shown": false,
+     "states_two_players": false,
+     "states_rally_count": false,
+     "mentions_not_validated": false,
+     "text_characters": 138810
+    }
+   },
+   "about": {
+    "no_analysis": {
+     "seconds": 0.19,
+     "exceptions": [],
+     "errors": [],
+     "shows_empty_state": true,
+     "shows_measurements_without_analysis": false
+    },
+    "synthetic_singles": {
+     "seconds": 4.4,
+     "exceptions": [],
+     "errors": [],
+     "distance_near_shown": false,
+     "distance_far_shown": false,
+     "states_two_players": false,
+     "states_rally_count": false,
+     "mentions_not_validated": false,
+     "text_characters": 44400
+    }
+   }
+  }
+ },
+ "failure_count": 0,
+ "result": "SYNTHETIC_ONLY",
+ "acceptance": null,
+ "limitations": [
+  "AppTest renders the script server-side; browser rendering, layout and video playback are not exercised",
+  "one synthetic singles analysis (no video): doubles layout and video pages are checked for exceptions only",
+  "a value absent from a page is recorded, not judged: not every page shows every metric"
+ ],
+ "evidence": [
+  "streamlit_app/dashboard/app.py",
+  "evaluation/synthetic/analysis.py"
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "evaluation_ground_truth/1",
+ "description": "The ground truth a real-match evaluation needs, per frame of an ELIGIBLE video (first-party with consent records, or a dataset cleared for evaluation). Two annotators and an adjudicator per item; inter-annotator agreement is reported with the results. No prediction may be copied into this file.",
+ "type": "object",
+ "required": ["video_sha256", "eligibility_record", "annotators", "adjudicator", "fps", "frames"],
+ "properties": {
+  "video_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+  "eligibility_record": {"type": "string", "description": "id of the clearance record that permits evaluation use"},
+  "annotators": {"type": "array", "minItems": 2, "items": {"type": "string"}},
+  "adjudicator": {"type": "string"},
+  "fps": {"type": "number", "exclusiveMinimum": 0},
+  "match_mode": {"enum": ["singles", "doubles"]},
+  "court_keypoints": {"type": "array", "description": "24 keypoints in court_dataset_full.COURT_KEYPOINT_ORDER, per calibration change", "items": {"type": "object", "required": ["frame", "points_px"]}},
+  "frames": {"type": "array", "items": {"type": "object", "required": ["frame_index", "persons"],
+   "properties": {
+    "frame_index": {"type": "integer", "minimum": 0},
+    "persons": {"type": "array", "items": {"type": "object", "required": ["identity", "role", "box"],
+     "properties": {"identity": {"type": "string", "description": "P1/P2 (singles) or D1-D4 (doubles) for players; OTHER-n for non-players"},
+                    "role": {"enum": ["player", "umpire", "line_judge", "spectator", "other"]},
+                    "box": {"type": "array", "minItems": 4, "maxItems": 4},
+                    "visibility": {"type": "number", "minimum": 0, "maximum": 1},
+                    "team": {"enum": ["near", "far", null]},
+                    "keypoints": {"type": "array", "description": "optional COCO-17 [x, y, v]"}}}},
+    "racket_boxes": {"type": "array"},
+    "shuttle": {"type": ["array", "null"], "description": "[x, y] centre, null when not visible"},
+    "scoreboard": {"type": ["object", "null"], "description": "true displayed score, null when not visible"}}}},
+  "contacts": {"type": "array", "items": {"type": "object", "required": ["frame", "hitter"],
+   "properties": {"frame": {"type": "integer"}, "hitter": {"type": "string"}, "stroke": {"type": "string", "description": "label from the approved taxonomy"}}}},
+  "rallies": {"type": "array", "items": {"type": "object", "required": ["start_frame", "end_frame"],
+   "properties": {"start_frame": {"type": "integer"}, "end_frame": {"type": "integer"}, "winner": {"type": ["string", "null"]}}}},
+  "movement_reference": {"type": "object", "description": "independent positional reference (motion capture or measured marks) per player, for distance/speed evaluation"}
+ }
+}

@@ -1,0 +1,735 @@
+{
+ "schema": "owner_patch_validation/1",
+ "round": "BADMINTON-PRODUCTION-READINESS-005",
+ "where": "a scratch copy of the code directories; model checkpoints read through a junction; the live tree is never patched",
+ "guard": "RESTRICTED_VIDEO_GUARD=deny over the live repository and the external-dataset folder",
+ "runs": [
+  {
+   "started_at": "2026-11-18T17:09:34",
+   "ended_at": "2026-11-18T17:15:59",
+   "patches": "P01-P09"
+  },
+  {
+   "started_at": "2026-11-18T17:16:33",
+   "ended_at": "2026-11-18T17:16:53",
+   "patches": "P10"
+  }
+ ],
+ "method": "for each patch: run its tests on the unpatched copy (baseline); apply with scripts/owner_patch.py; run them again; revert; check every file is byte-identical to before; then append a byte to the first file and check apply is REFUSED with HASH MISMATCH and the file untouched",
+ "limitation": "the copy holds the code only (no outputs/ records, no footage) and lives under the temp folder. Tests that already fail on the unpatched copy fail for that reason and say nothing about the patch; only differences between the baseline and the patched run are evidence. A patch whose effect is only visible in such tests is reported as NOT_VALIDATED for that effect.",
+ "live_tree_not_patched": true,
+ "patches": [
+  {
+   "id": "P01",
+   "decision_id": "1d",
+   "title": "N4: experimental label on every distance and speed metric tile",
+   "files": [
+    "streamlit_app/dashboard/components/metric_card.py"
+   ],
+   "patch_file_sha256": "5227fe483f2cdce38e64ca104806d95ef2aafc09fac38a2e9a76b918bebb1803",
+   "applies_to_live_tree_now": true,
+   "live_check": "check P01 (decision 1d): APPLICABLE (1 file(s)); nothing written",
+   "applied_cleanly_on_copy": true,
+   "byte_exact_after_revert": true,
+   "tamper_refused": true,
+   "tests_newly_failing_when_applied": {},
+   "tests_failing_on_unpatched_copy_environment": {
+    "tests/test_output_safety.py": [
+     "test_15_every_reviewed_entry_still_matches_a_real_sink"
+    ]
+   },
+   "tests": {
+    "tests/test_output_safety.py": {
+     "baseline": {
+      "passed": 15,
+      "failed": 1
+     },
+     "patched": {
+      "passed": 15,
+      "failed": 1
+     }
+    },
+    "src/tests/test_dashboard_pillars.py": {
+     "baseline": {
+      "passed": 51,
+      "failed": 0
+     },
+     "patched": {
+      "passed": 51,
+      "failed": 0
+     }
+    },
+    "src/tests/test_coach_dashboard.py": {
+     "baseline": {
+      "passed": 76,
+      "failed": 0
+     },
+     "patched": {
+      "passed": 76,
+      "failed": 0
+     }
+    },
+    "tests/test_movement_smoothing.py": {
+     "baseline": {
+      "passed": 15,
+      "failed": 0
+     },
+     "patched": {
+      "passed": 15,
+      "failed": 0
+     }
+    }
+   },
+   "pins_that_record_the_current_bytes": {},
+   "refreeze_required": false,
+   "status": "PREPARED_NOT_APPLIED"
+  },
+  {
+   "id": "P02",
+   "decision_id": "1e",
+   "title": "N5: enforce the video container signature on the single-user upload path",
+   "files": [
+    "streamlit_app/services/pipeline_service.py"
+   ],
+   "patch_file_sha256": "9e1a584dcf0ec6b4f5f154ae29c89403ec8d778a5e7fb8a056242c8e2d786f3f",
+   "applies_to_live_tree_now": true,
+   "live_check": "check P02 (decision 1e): APPLICABLE (1 file(s)); nothing written",
+   "applied_cleanly_on_copy": true,
+   "byte_exact_after_revert": true,
+   "tamper_refused": true,
+   "tests_newly_failing_when_applied": {
+    "tests/test_upload_single_user.py": [
+     "test_12_the_single_user_path_records_that_the_signature_check_is_not_enforced"
+    ],
+    "src/tests/test_streamlit_dashboard.py": [
+     "test_76_a_streamed_upload_hashes_what_it_writes"
+    ]
+   },
+   "tests_failing_on_unpatched_copy_environment": {
+    "tests/test_security_round005.py": [
+     "test_13_no_live_store_was_touched"
+    ]
+   },
+   "tests": {
+    "tests/test_upload_single_user.py": {
+     "baseline": {
+      "passed": 13,
+      "failed": 0
+     },
+     "patched": {
+      "passed": 12,
+      "failed": 1
+     }
+    },
+    "tests/test_upload_isolation.py": {
+     "baseline": {
+      "passed": 17,
+      "failed": 0
+     },
+     "patched": {
+      "passed": 17,
+      "failed": 0
+     }
+    },
+    "src/tests/test_streamlit_dashboard.py": {
+     "baseline": {
+      "passed": 110,
+      "failed": 0
+     },
+     "patched": {
+      "passed": 109,
+      "failed": 1
+     }
+    },
+    "tests/test_security_round005.py": {
+     "baseline": {
+      "passed": 12,
+      "failed": 1
+     },
+     "patched": {
+      "passed": 12,
+      "failed": 1
+     }
+    }
+   },
+   "pins_that_record_the_current_bytes": {},
+   "refreeze_required": false,
+   "status": "PREPARED_NOT_APPLIED"
+  },
+  {
+   "id": "P03",
+   "decision_id": "2",
+   "title": "Blank the legacy player_id for UNCERTAIN and HITTER_UNKNOWN contacts",
+   "files": [
+    "streamlit_app/services/hitter_evidence_service.py"
+   ],
+   "patch_file_sha256": "9742a0b60b7bd1abfb73f14f67dce62b962e07cdd3e618d1ce4300e7f95abb6c",
+   "applies_to_live_tree_now": true,
+   "live_check": "check P03 (decision 2): APPLICABLE (1 file(s)); nothing written",
+   "applied_cleanly_on_copy": true,
+   "byte_exact_after_revert": true,
+   "tamper_refused": true,
+   "tests_newly_failing_when_applied": {
+    "tests/test_contact_attribution.py": [
+     "test_02_an_incorrect_attribution_is_uncertain_and_counted_for_nobody",
+     "test_04_multiple_possible_hitters_keep_both_candidates_and_name_none"
+    ],
+    "tests/test_hitter_pipeline_integration.py": [
+     "test_02_after_a_missed_contact_the_sequence_alone_names_nobody",
+     "test_10_doubles_partner_overlap_downgrades_a_named_hitter_to_uncertain"
+    ]
+   },
+   "tests_failing_on_unpatched_copy_environment": {
+    "tests/test_contact_attribution.py": [
+     "test_13_the_report_carries_the_split_and_labels_the_legacy_counts",
+     "test_15_the_coach_states_the_split_when_contacts_are_not_attributed",
+     "test_16_the_pages_show_the_split"
+    ],
+    "tests/test_hitter_pipeline_integration.py": [
+     "test_16_the_accessor_every_page_uses_returns_contacts_with_a_hitter_state",
+     "test_17_the_pinned_contact_service_and_decoder_were_not_edited",
+     "test_18_the_canonical_rally_set_carries_the_same_states",
+     "test_19_the_contact_and_stroke_page_shows_the_states_and_the_counts"
+    ],
+    "tests/test_canonical_rally_contract.py": [
+     "test_15_on_the_generated_analysis_every_consumer_reports_the_same_rallies"
+    ]
+   },
+   "tests": {
+    "tests/test_contact_attribution.py": {
+     "baseline": {
+      "passed": 16,
+      "failed": 3
+     },
+     "patched": {
+      "passed": 14,
+      "failed": 5
+     }
+    },
+    "tests/test_hitter_pipeline_integration.py": {
+     "baseline": {
+      "passed": 16,
+      "failed": 4
+     },
+     "patched": {
+      "passed": 14,
+      "failed": 6
+     }
+    },
+    "tests/test_canonical_rally_contract.py": {
+     "baseline": {
+      "passed": 14,
+      "failed": 1
+     },
+     "patched": {
+      "passed": 14,
+      "failed": 1
+     }
+    },
+    "tests/test_dashboard_flagged_integration.py": {
+     "baseline": {
+      "passed": 0,
+      "failed": 1
+     },
+     "patched": {
+      "passed": 0,
+      "failed": 1
+     }
+    }
+   },
+   "pins_that_record_the_current_bytes": {},
+   "refreeze_required": false,
+   "status": "PREPARED_NOT_APPLIED"
+  },
+  {
+   "id": "P04",
+   "decision_id": "5",
+   "title": "Per-run stopwatch and failure counter in src/unified_pipeline.py (O7, O19)",
+   "files": [
+    "src/unified_pipeline.py"
+   ],
+   "patch_file_sha256": "f1cd43d4c587fc24edb444ffa1ffe1025b2976486586521b9f6b98a6d5970b9b",
+   "applies_to_live_tree_now": true,
+   "live_check": "check P04 (decision 5): APPLICABLE (1 file(s)); nothing written",
+   "applied_cleanly_on_copy": true,
+   "byte_exact_after_revert": true,
+   "tamper_refused": true,
+   "tests_newly_failing_when_applied": {},
+   "tests_failing_on_unpatched_copy_environment": {
+    "tests/test_full_validation_pipeline.py": [
+     "test_01_one_record_per_frame_on_the_source_timeline",
+     "test_02_a_25_fps_source_is_timed_at_25_fps",
+     "test_03_stage_contracts_hold_on_every_record",
+     "test_04_records_persist_and_reload_identically",
+     "test_05_annotated_video_has_one_frame_per_record",
+     "test_06_handles_and_gpu_memory_are_released",
+     "test_07_a_corrupt_input_fails_cleanly_and_the_next_run_succeeds",
+     "test_08_the_gate_follows_the_owner_policy_and_refuses_under_records"
+    ]
+   },
+   "tests": {
+    "src/tests/test_unified_pipeline.py": {
+     "baseline": {
+      "passed": 13,
+      "failed": 0
+     },
+     "patched": {
+      "passed": 13,
+      "failed": 0
+     }
+    },
+    "tests/test_full_validation_pipeline.py": {
+     "baseline": {
+      "passed": 0,
+      "failed": 8
+     },
+     "patched": {
+      "passed": 0,
+      "failed": 8
+     }
+    }
+   },
+   "pins_that_record_the_current_bytes": {
+    "src/unified_pipeline.py": [
+     "outputs/contact_stroke/dashboard_wiring/protected_adapt_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_after_court_side_20261023.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_after_evaluation_registration_20261025.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_after_fp_classifier_reuse_20261026.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_after_governance_readiness_20261025.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_after_hitter_box_annotation_20261024.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_after_stroke_research_20261022.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_after_tier1_refreeze_prep_20261025.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_after_upstream_evidence_20261022.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_after_validation_protocol_20261023.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_annotation_readiness_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_badmintonai_audit_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_before.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_before_ablation_analysis_regression_20261026.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_before_court_side_20261023.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_before_evaluation_registration_20261025.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_before_governance_readiness_20261025.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_before_hitter_box_annotation_20261024.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_before_stroke_research_20261022.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_before_tier1_refreeze_prep_20261025.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_before_upstream_evidence_20261022.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_before_validation_protocol_20261023.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_blind_protocol_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_blind_protocol_before.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_bst_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_courtside22_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_datasets4_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_demo_practice_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_demo_practice_before.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_doubles2_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_doubles3_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_doubles_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_es_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_fe_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_fe_after2.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_fourplayer5_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_fourplayer6_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_fourplayer6_before.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_fourplayer7_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_fourplayer7_before.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_fourplayer9_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_fourplayer9_before.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_fp_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_fp_after2.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_fp_before.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_governance_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_governance_before.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_owner_package_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_owner_package_before.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_owner_proposals_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_owner_proposals_before.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_policy_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_policy_before.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_prodready_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_prodready_before.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_r4_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_r4_before.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_readiness_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_readiness_before.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_reference_assist_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_reference_assist_before.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_reference_audit_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_reference_audit_before.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_review_workflow_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_review_workflow_before.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_rights_workflow_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_rights_workflow_before.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_round10_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_round10_before.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_round11_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_round11_before.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_rules_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_sixclass_audit_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_stroke2p_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_stroke2p_before.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_stroke_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_traj2_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_traj_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_video_prep_after.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_video_prep_before.json",
+     "outputs/contact_stroke/dashboard_wiring/protected_wiring_after.json"
+    ]
+   },
+   "refreeze_required": true,
+   "status": "PREPARED_NOT_APPLIED"
+  },
+  {
+   "id": "P05",
+   "decision_id": "15",
+   "title": "Resource limits for the app container as required, owner-set values",
+   "files": [
+    "deploy/secure/docker-compose.yml"
+   ],
+   "patch_file_sha256": "5243dfcd8fe6f07d14c78b5051a4b97261bd20a5fdc669e85c86340f4e9a692e",
+   "applies_to_live_tree_now": true,
+   "live_check": "check P05 (decision 15): APPLICABLE (1 file(s)); nothing written",
+   "applied_cleanly_on_copy": true,
+   "byte_exact_after_revert": true,
+   "tamper_refused": true,
+   "tests_newly_failing_when_applied": {},
+   "tests_failing_on_unpatched_copy_environment": {},
+   "tests": {
+    "tests/test_secure_deployment.py": {
+     "baseline": {
+      "passed": 14,
+      "failed": 0
+     },
+     "patched": {
+      "passed": 14,
+      "failed": 0
+     }
+    },
+    "tests/test_production_release_gate.py": {
+     "baseline": {
+      "passed": 12,
+      "failed": 0
+     },
+     "patched": {
+      "passed": 12,
+      "failed": 0
+     }
+    }
+   },
+   "pins_that_record_the_current_bytes": {},
+   "refreeze_required": false,
+   "status": "PREPARED_NOT_APPLIED"
+  },
+  {
+   "id": "P06",
+   "decision_id": "16",
+   "title": "Match report: per-player counts by hitter state beside the decoder table",
+   "files": [
+    "streamlit_app/services/match_report_service.py"
+   ],
+   "patch_file_sha256": "aff04d97d8bd7e2b244601510bae087c27f3a2b58d236e585da79be77303c243",
+   "applies_to_live_tree_now": true,
+   "live_check": "check P06 (decision 16): APPLICABLE (1 file(s)); nothing written",
+   "applied_cleanly_on_copy": true,
+   "byte_exact_after_revert": true,
+   "tamper_refused": true,
+   "tests_newly_failing_when_applied": {},
+   "tests_failing_on_unpatched_copy_environment": {
+    "tests/test_contact_attribution.py": [
+     "test_13_the_report_carries_the_split_and_labels_the_legacy_counts",
+     "test_15_the_coach_states_the_split_when_contacts_are_not_attributed",
+     "test_16_the_pages_show_the_split"
+    ],
+    "tests/test_stroke_report_diagnostics.py": [
+     "test_01_the_served_classifier_runs_on_every_eligible_two_player_contact",
+     "test_02_the_feature_window_has_the_shape_the_checkpoint_expects",
+     "test_03_class_indices_statuses_and_outcomes_map_without_a_gap",
+     "test_07_a_model_that_did_not_load_is_reported_as_unavailable",
+     "test_08_a_court_that_fails_the_check_is_named_and_no_label_is_forced",
+     "test_09_the_same_rally_on_a_sound_court_passes_and_classifies",
+     "test_10_the_live_report_never_leaves_the_model_field_blank",
+     "test_11_the_diagnostics_change_nothing_and_load_no_model",
+     "test_14_an_inconsistent_cross_check_shows_no_per_contact_verdict"
+    ],
+    "src/tests/test_match_format.py": [
+     "test_01_the_format_is_measured_and_never_defaulted",
+     "test_05_doubles_half_statistics"
+    ],
+    "src/tests/test_production_dashboard.py": [
+     "test_01_the_navigation_is_exactly_the_nine_production_pages",
+     "test_07_no_production_page_can_emit_the_obsolete_classifier_message"
+    ]
+   },
+   "tests": {
+    "tests/test_contact_attribution.py": {
+     "baseline": {
+      "passed": 16,
+      "failed": 3
+     },
+     "patched": {
+      "passed": 16,
+      "failed": 3
+     }
+    },
+    "tests/test_stroke_report_diagnostics.py": {
+     "baseline": {
+      "passed": 5,
+      "failed": 9
+     },
+     "patched": {
+      "passed": 5,
+      "failed": 9
+     }
+    },
+    "src/tests/test_match_format.py": {
+     "baseline": {
+      "passed": 18,
+      "failed": 2
+     },
+     "patched": {
+      "passed": 18,
+      "failed": 2
+     }
+    },
+    "src/tests/test_production_dashboard.py": {
+     "baseline": {
+      "passed": 16,
+      "failed": 2
+     },
+     "patched": {
+      "passed": 16,
+      "failed": 2
+     }
+    }
+   },
+   "pins_that_record_the_current_bytes": {},
+   "refreeze_required": false,
+   "status": "PREPARED_NOT_APPLIED"
+  },
+  {
+   "id": "P07",
+   "decision_id": "18",
+   "title": "Serialise display-name writes inside player_display_service (root fix)",
+   "files": [
+    "streamlit_app/services/player_display_service.py"
+   ],
+   "patch_file_sha256": "ceb7285d4f9e12eecb55a8f25855d27a19ad5f97146ba515746d6060a14e4647",
+   "applies_to_live_tree_now": true,
+   "live_check": "check P07 (decision 18): APPLICABLE (1 file(s)); nothing written",
+   "applied_cleanly_on_copy": true,
+   "byte_exact_after_revert": true,
+   "tamper_refused": true,
+   "tests_newly_failing_when_applied": {},
+   "tests_failing_on_unpatched_copy_environment": {
+    "tests/test_security_round005.py": [
+     "test_13_no_live_store_was_touched"
+    ]
+   },
+   "tests": {
+    "tests/test_security_round005.py": {
+     "baseline": {
+      "passed": 12,
+      "failed": 1
+     },
+     "patched": {
+      "passed": 12,
+      "failed": 1
+     }
+    },
+    "src/tests/test_player_display_names.py": {
+     "baseline": {
+      "passed": 62,
+      "failed": 0
+     },
+     "patched": {
+      "passed": 62,
+      "failed": 0
+     }
+    },
+    "tests/test_player_naming.py": {
+     "baseline": {
+      "passed": 10,
+      "failed": 0
+     },
+     "patched": {
+      "passed": 10,
+      "failed": 0
+     }
+    }
+   },
+   "pins_that_record_the_current_bytes": {},
+   "refreeze_required": false,
+   "status": "PREPARED_NOT_APPLIED"
+  },
+  {
+   "id": "P08",
+   "decision_id": "19",
+   "title": "Give the production container a writable, persistent data volume",
+   "files": [
+    "deploy/secure/docker-compose.yml",
+    "Dockerfile"
+   ],
+   "patch_file_sha256": "60f077ef4c2d2413f927ff8d993dead6df04f53fd8e4f5e0eb0edd347b5620b2",
+   "applies_to_live_tree_now": true,
+   "live_check": "check P08 (decision 19): APPLICABLE (2 file(s)); nothing written",
+   "applied_cleanly_on_copy": true,
+   "byte_exact_after_revert": true,
+   "tamper_refused": true,
+   "tests_newly_failing_when_applied": {},
+   "tests_failing_on_unpatched_copy_environment": {
+    "tests/test_asset_governance.py": [
+     "test_16_the_committed_records_are_consistent_and_the_real_context_passes"
+    ],
+    "tests/test_release_readiness.py": [
+     "test_01_the_real_registry_is_complete_valid_and_approves_nothing",
+     "test_15_the_manifest_equals_the_resolved_context_and_the_closure",
+     "test_19_the_runtime_lock_is_minimal_pinned_and_complete"
+    ]
+   },
+   "tests": {
+    "tests/test_secure_deployment.py": {
+     "baseline": {
+      "passed": 14,
+      "failed": 0
+     },
+     "patched": {
+      "passed": 14,
+      "failed": 0
+     }
+    },
+    "tests/test_asset_governance.py": {
+     "baseline": {
+      "passed": 18,
+      "failed": 1
+     },
+     "patched": {
+      "passed": 18,
+      "failed": 1
+     }
+    },
+    "tests/test_release_readiness.py": {
+     "baseline": {
+      "passed": 18,
+      "failed": 3
+     },
+     "patched": {
+      "passed": 18,
+      "failed": 3
+     }
+    }
+   },
+   "pins_that_record_the_current_bytes": {},
+   "refreeze_required": false,
+   "status": "PREPARED_NOT_APPLIED"
+  },
+  {
+   "id": "P09",
+   "decision_id": "1a/1b/1c",
+   "title": "Reject the round-004 edits to your three files (restore their pre-round-004 bytes)",
+   "files": [
+    "streamlit_app/services/event_report_service.py",
+    "streamlit_app/dashboard/views/players.py",
+    "streamlit_app/dashboard/views/overview.py"
+   ],
+   "patch_file_sha256": "c096bca9b711d2154ae54315a4ed477d7def155ef4a5e22f3b9a14862f0852ed",
+   "applies_to_live_tree_now": true,
+   "live_check": "check P09 (decision 1a/1b/1c): APPLICABLE (3 file(s)); nothing written",
+   "applied_cleanly_on_copy": true,
+   "byte_exact_after_revert": true,
+   "tamper_refused": true,
+   "tests_newly_failing_when_applied": {
+    "tests/test_identity_warnings.py": [
+     "test_13_every_page_that_names_players_draws_the_warning"
+    ]
+   },
+   "tests_failing_on_unpatched_copy_environment": {
+    "tests/test_contact_attribution.py": [
+     "test_13_the_report_carries_the_split_and_labels_the_legacy_counts",
+     "test_15_the_coach_states_the_split_when_contacts_are_not_attributed",
+     "test_16_the_pages_show_the_split"
+    ]
+   },
+   "tests": {
+    "tests/test_contact_attribution.py": {
+     "baseline": {
+      "passed": 16,
+      "failed": 3
+     },
+     "patched": {
+      "passed": 16,
+      "failed": 3
+     }
+    },
+    "tests/test_identity_warnings.py": {
+     "baseline": {
+      "passed": 15,
+      "failed": 0
+     },
+     "patched": {
+      "passed": 14,
+      "failed": 1
+     }
+    },
+    "tests/test_doubles_identity_integration.py": {
+     "baseline": {
+      "passed": 17,
+      "failed": 0
+     },
+     "patched": {
+      "passed": 17,
+      "failed": 0
+     }
+    }
+   },
+   "pins_that_record_the_current_bytes": {},
+   "refreeze_required": false,
+   "status": "PREPARED_NOT_APPLIED"
+  },
+  {
+   "id": "P10",
+   "decision_id": "21",
+   "title": "Upgrade three runtime pins with published security fixes (certifi, pillow, urllib3)",
+   "files": [
+    "requirements/runtime.lock.txt"
+   ],
+   "patch_file_sha256": "8af126be939ace94ac0a73c6aad2ab76dc98083713a8bdb199d81abb54380c05",
+   "applies_to_live_tree_now": true,
+   "live_check": "check P10 (decision 21): APPLICABLE (1 file(s)); nothing written",
+   "applied_cleanly_on_copy": true,
+   "byte_exact_after_revert": true,
+   "tamper_refused": true,
+   "tests_newly_failing_when_applied": {},
+   "tests_failing_on_unpatched_copy_environment": {
+    "tests/test_release_readiness.py": [
+     "test_01_the_real_registry_is_complete_valid_and_approves_nothing",
+     "test_15_the_manifest_equals_the_resolved_context_and_the_closure",
+     "test_19_the_runtime_lock_is_minimal_pinned_and_complete"
+    ]
+   },
+   "tests": {
+    "tests/test_release_readiness.py": {
+     "baseline": {
+      "passed": 18,
+      "failed": 3
+     },
+     "patched": {
+      "passed": 18,
+      "failed": 3
+     }
+    },
+    "tests/test_production_release_gate.py": {
+     "baseline": {
+      "passed": 12,
+      "failed": 0
+     },
+     "patched": {
+      "passed": 12,
+      "failed": 0
+     }
+    }
+   },
+   "pins_that_record_the_current_bytes": {},
+   "refreeze_required": false,
+   "status": "PREPARED_NOT_APPLIED"
+  }
+ ]
+}

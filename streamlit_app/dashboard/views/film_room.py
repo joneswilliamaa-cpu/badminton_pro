@@ -64,6 +64,8 @@ def render(ctx) -> None:
         return
     frames = ctx.get("frames") or []
     fps = MV.fps_of(frames)
+    from streamlit_app.dashboard.views import contact_stroke as _CS
+    _CS.canonical_rallies(ctx)      # one rally record set for every page (O18)
     rallies = MV.rally_inputs(VA.rally_rows(frames))
     points = MV.points(SB.load(analysis.get("session_id") or ""), rallies)
     aligned = points.get("rally_winners") or [] if points.get("available") else []

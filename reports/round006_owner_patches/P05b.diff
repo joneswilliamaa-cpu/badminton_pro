@@ -1,0 +1,17 @@
+--- a/deploy/secure/docker-compose.yml
++++ b/deploy/secure/docker-compose.yml
+@@ -39,6 +39,14 @@
+       - appdata:/app/outputs
+     networks: [backend]
+     expose: ["8502"]          # private network only; this service has no published port
++    # owner decision 15: limits are REQUIRED values, chosen by the owner for the host
++    # (ROUND005_RESOURCE_LIMIT_PROPOSAL.md); compose refuses to start without them
++    deploy:
++      resources:
++        limits:
++          cpus: "${APP_CPU_LIMIT:?set APP_CPU_LIMIT (owner decision 15)}"
++          memory: "${APP_MEMORY_LIMIT:?set APP_MEMORY_LIMIT (owner decision 15)}"
++    stop_grace_period: ${APP_STOP_GRACE:-60s}
+ 
+   oauth2-proxy:
+     image: quay.io/oauth2-proxy/oauth2-proxy:${OAUTH2_PROXY_TAG:?pin an exact oauth2-proxy version and digest}

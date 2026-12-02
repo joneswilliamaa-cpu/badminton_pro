@@ -727,7 +727,9 @@ def test_76_a_streamed_upload_hashes_what_it_writes():
         def seek(self, n):
             self._i = n
 
-    payload = b"streamed-video-bytes" * 5000
+    # a real container header: local uploads are signature-checked (owner decision 1e,
+    # round 006, P02); the test still checks that what is hashed is what is written
+    payload = b"\x00\x00\x00\x18ftypmp42\x00\x00\x00\x00mp42isom" + b"streamed-video-bytes" * 5000
     r = PS.store_upload_stream(_Fake(payload, "clip.mp4"), chunk=1024)
     try:
         assert r["bytes"] == len(payload)

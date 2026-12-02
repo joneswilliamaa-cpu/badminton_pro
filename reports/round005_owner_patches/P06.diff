@@ -1,0 +1,22 @@
+--- a/streamlit_app/services/match_report_service.py
++++ b/streamlit_app/services/match_report_service.py
+@@ -37,6 +37,7 @@
+     sys.path.insert(0, ROOT)
+ 
+ from streamlit_app.services import match_format_service as MF            # noqa: E402
++from streamlit_app.services import contact_attribution_service as CAS    # noqa: E402
+ from streamlit_app.services import stroke_report_diagnostics as SRD      # noqa: E402
+ 
+ 
+@@ -206,6 +207,11 @@
+         "pipeline_stages": (diagnostics or {}).get("stages"),
+         "court_check": (diagnostics or {}).get("court"),
+         "players": players,
++        # owner decision 16: the per-player table above counts the side decoder's
++        # assignment; this block counts only committed hitters (canonical_contact/1)
++        "players_counted_by": "side decoder assignment, not hitter attribution",
++        "hitter_attribution": CAS.report_section(
++            result, (analysis or {}).get("session_id")),
+         # THE FORMAT HEADER. A file read on its own must say what a row is a total over,
+         # because "player_01: 6 contacts" in a doubles export is two people's work and
+         # nothing else in the file would reveal it.

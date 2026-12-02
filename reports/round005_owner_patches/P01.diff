@@ -1,0 +1,16 @@
+--- a/streamlit_app/dashboard/components/metric_card.py
++++ b/streamlit_app/dashboard/components/metric_card.py
+@@ -56,8 +56,12 @@
+ 
+ def metric(card_key: str, bundle: Dict[str, Any], icon: str = "", column=None) -> None:
+     """A card addressed by metric name, using the public display name."""
++    # owner decision 1d (N4): distance and speed carry the experimental label on every tile
++    from streamlit_app.services import movement_reliability as MR
++    caption = ("\u26a0 " + MR.LABEL + ": tracking noise is known to inflate this value."
++               if MR.is_experimental(card_key) else "")
+     cell(RS.display_name(card_key), (bundle.get("cells") or {}).get(card_key),
+-         icon, column)
++         icon, column, caption)
+ 
+ 
+ def fact(label: str, value: Optional[str], icon: str = "", column=None,

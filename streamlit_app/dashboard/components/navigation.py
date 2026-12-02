@@ -117,6 +117,15 @@ SECTIONS = (
     {"key": "identity_diagnostics", "icon": "🔎", "label": "Identity diagnostics",
      "title": "Identity Diagnostics", "sub": "Why identities were linked, or withheld",
      "production": False},
+
+    # ------------------------------------------------- legal footer, not in the bars
+    # About & Legal Information (2026-11-10). Not a research screen: it is reached from the
+    # footer link under every page (`footer_link`) rather than from the sidebar or the
+    # mobile bar, whose production lists are pinned by tests.
+    {"key": "about", "icon": "ℹ️", "label": "About & legal",
+     "title": "About & Legal Information",
+     "sub": "Software ownership, licences and acknowledgements",
+     "production": False, "footer": True},
 )
 
 # What the sidebar and the mobile bar render. Everything else still routes.
@@ -182,6 +191,20 @@ def sidebar(active: str, status=None) -> None:
         if status:
             st.markdown("<div style='margin-top:14px'></div>", unsafe_allow_html=True)
             st.markdown(status, unsafe_allow_html=True)
+
+
+FOOTER_SECTIONS = tuple(s for s in SECTIONS if s.get("footer"))
+
+
+def footer_link(active: str) -> None:
+    """The legal footer link under every page (desktop and mobile alike)."""
+    for section in FOOTER_SECTIONS:
+        if section["key"] == active:
+            continue
+        if st.button(f"{section['icon']} {section['label']}",
+                     key=f"bd_footer_{section['key']}", type="tertiary"):
+            go(section["key"])
+            st.rerun()
 
 
 BOTTOM_KEY = "bd_bottomnav"

@@ -71,6 +71,11 @@ COURT_POSITION = ("Most of the recorded movement occurred in the {region}.")
 COURT_SPREAD = ("Movement measurements show recorded activity across multiple court "
                 "areas.")
 COURT_UNAVAILABLE = ("Court position measurements are not available for {player}.")
+# Coverage (the measured area) and the position breakdown (where in the court the samples lie)
+# are separate measurements; one can exist without the other (finding O20).
+COURT_BREAKDOWN_UNAVAILABLE = ("The breakdown of where {player}'s movement occurred is not "
+                               "available; the court coverage figure below is a separate "
+                               "measurement of the area covered.")
 
 SHORT_TRACK = ("Movement data is limited because {player} was observed for only "
                "{duration}.")

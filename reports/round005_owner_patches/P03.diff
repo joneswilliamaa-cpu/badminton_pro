@@ -1,0 +1,31 @@
+--- a/streamlit_app/services/hitter_evidence_service.py
++++ b/streamlit_app/services/hitter_evidence_service.py
+@@ -163,6 +163,17 @@
+                     step["hitter_player_id"] = None
+                 elif step.get("hitter_player_id") is None:
+                     step["hitter_player_id"] = patch["hitter_player_id"]
++    # owner decision 2 (round 005 patch P03): where no hitter is committed the legacy
++    # player_id is blanked; the decoder's answer stays in decoder_player_id for audit
++    for rows in ((out.get("contact") or {}).get("events") or [],
++                 (out.get("stroke") or {}).get("events") or [], out.get("events") or []):
++        for row in rows:
++            if row.get("hitter_state") in (UNCERTAIN, HITTER_UNKNOWN):
++                row["player_id"] = None
++    for rally in (out.get("rally") or {}).get("rallies") or []:
++        for step in rally.get("sequence") or []:
++            if step.get("hitter_state") in (UNCERTAIN, HITTER_UNKNOWN):
++                step["player_id"] = None
+     counts = outcome["counts"]
+     total = sum(counts.values())
+     out["hitter_attribution"] = {
+@@ -173,8 +184,8 @@
+         "inferred_gaps": outcome["inferred_gaps"],
+         "inferred_missed_contacts": len(outcome["inferred_gaps"]),
+         "evidence_label": EVIDENCE_LABEL,
+-        "player_id_field": "unchanged: the decoder's answer. Read hitter_player_id for the "
+-                           "hitter this layer commits to.",
++        "player_id_field": "blank where no hitter is committed (owner decision 2); the "
++                           "decoder's answer is in decoder_player_id.",
+         "note": ("A hitter is named only where the evidence supports it. Validated on "
+                  "synthetic rallies only; accuracy on real play has not been measured.")}
+     return out

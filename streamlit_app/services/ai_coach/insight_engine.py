@@ -51,8 +51,10 @@ def build(mode: str,
         facts.extend(RULES.comparison_facts(comparison))
 
     elif mode == MODES.COURT_MOVEMENT_COACH:
-        for label in labels:
-            facts.extend(RULES.court_facts(label, (positions or {}).get(label)))
+        for index, label in enumerate(labels):
+            bundle = (bundles or [None] * len(labels))[index] if index < len(bundles or []) \
+                else None
+            facts.extend(RULES.court_facts(label, (positions or {}).get(label), bundle))
         for label, bundle in zip(labels, bundles or []):
             facts.extend(RULES.player_facts(label, bundle,
                                             ("court_coverage", "movement_distance")))

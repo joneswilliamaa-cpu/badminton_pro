@@ -1,0 +1,42 @@
+{
+ "id": "P10",
+ "decision_id": "21",
+ "title": "Upgrade three runtime pins with published security fixes (certifi, pillow, urllib3)",
+ "files": [
+  {
+   "path": "requirements/runtime.lock.txt",
+   "sha256_before": "88b5a3ba8f6cab0c3e6270b2f579a9d9d40b05c41277f3cccdc0a3468dfd5f3d",
+   "sha256_after": "ca1b95b0f6647458a427e8074c56812e3f1f8a98708a1dc7f65b152417dabc34",
+   "line_endings": "LF",
+   "replacements": [
+    {
+     "old": "certifi==2026.7.22\n",
+     "new": "certifi==2026.10.18\n"
+    },
+    {
+     "old": "pillow==12.2.0\n",
+     "new": "pillow==13.0.0\n"
+    },
+    {
+     "old": "urllib3==2.7.0\n",
+     "new": "urllib3==2.8.0\n"
+    }
+   ]
+  }
+ ],
+ "expected_behaviour": "The production image installs certifi 2026.10.18, pillow 13.0.0 and urllib3 2.8.0, the lowest versions that fix every advisory OSV lists for the current pins (60 distinct advisories: certifi 1, pillow 56, urllib3 3; ROUND005_DEPENDENCY_SCAN.json).",
+ "tests": [
+  "tests/test_release_readiness.py",
+  "tests/test_production_release_gate.py"
+ ],
+ "owner_files": [],
+ "refreeze_required": false,
+ "reversible": true,
+ "risk_if_accepted": "pillow 13 is a major version: Streamlit and reportlab compatibility must be confirmed by installing it and running the full regression and an image build (NOT_VALIDATED here); the development and inference locks pin the same versions and should move together",
+ "risk_if_rejected_or_delayed": "the image ships packages with known, fixed vulnerabilities",
+ "notes": "A dependency manifest change: not applied. Validation on the scratch copy checks only that the lock still parses and the packaging tests pass; compatibility needs an install.",
+ "schema": "owner_patch/1",
+ "status": "PREPARED_NOT_APPLIED",
+ "apply": "python -X utf8 scripts/owner_patch.py check reports/round005_owner_patches/P10.json, then apply ... --confirm --decision-ref REF",
+ "rollback": "python -X utf8 scripts/owner_patch.py revert reports/round005_owner_patches/P10.json --confirm"
+}

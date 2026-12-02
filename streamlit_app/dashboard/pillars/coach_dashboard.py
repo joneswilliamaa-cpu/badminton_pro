@@ -23,6 +23,7 @@ THE ORDER, AND WHY IT IS THIS ORDER
 """
 from __future__ import annotations
 
+import html
 import os
 import sys
 from typing import Any, Dict, List, Optional, Sequence
@@ -42,6 +43,7 @@ from streamlit_app.services import coach_suggestions as SUG              # noqa:
 from streamlit_app.services import coach_recommendations as REC          # noqa: E402
 from streamlit_app.services import match_story as MS                     # noqa: E402
 from streamlit_app.services import rally_service as RLY                  # noqa: E402
+from streamlit_app.services import canonical_rally_service as CRS  # noqa: E402
 from streamlit_app.services import stroke_service as STK                 # noqa: E402
 from streamlit_app.services import comparability as CP                    # noqa: E402
 from streamlit_app.services import display_service as DS                  # noqa: E402
@@ -59,6 +61,7 @@ from streamlit_app.dashboard.pillars import coach_insights as CI          # noqa
 from streamlit_app.dashboard.pillars import pillar_layout as PLR          # noqa: E402
 from streamlit_app.dashboard.pillars import plain_language as PL          # noqa: E402
 from streamlit_app.dashboard.pillars import player_analytics as PA        # noqa: E402
+from streamlit_app.services import output_safety as SAFE                # noqa: E402
 
 # The four the brief names, in its order.
 HEADLINE_METRICS = ("movement_distance", "average_speed", "court_coverage",
@@ -110,10 +113,10 @@ def header(ctx) -> None:
         f"<div><span class='k'>👥 Players</span>"
         f"<span class='v'>{len(bundles)}</span></div>"
         f"<div><span class='k'>📊 Measurable metrics</span>"
-        f"<span class='v'>{' · '.join(metrics) if metrics else 'None available'}</span>"
+        f"<span class='v'>{SAFE.text(' · '.join(metrics)) if metrics else 'None available'}</span>"
         f"</div>"
         f"<div><span class='k'>🤖 Model</span>"
-        f"<span class='v'>{AC.DECLARED_MODEL}</span></div>"
+        f"<span class='v'>{SAFE.text(AC.DECLARED_MODEL)}</span></div>"
         f"<div><span class='k'>Status</span>"
         f"<span class='v'>{'READY' if ready else 'MODEL NOT INSTALLED'}</span></div>"
         "</div></div>", unsafe_allow_html=True)
@@ -227,7 +230,7 @@ def movement_insights(ctx) -> None:
         label = ctx["labels"].get(track, "")
         insights = CINT.player_insights(bundle, label, ctx["positions"].get(track))
 
-        st.markdown(f"<div class='bd-sub-head'>👤 {label}</div>",
+        st.markdown(f"<div class='bd-sub-head'>👤 {SAFE.text(label)}</div>",
                     unsafe_allow_html=True)
         row = st.columns(len(insights["movement"]))
         for column, card in zip(row, insights["movement"]):
@@ -252,7 +255,7 @@ def event_summaries(ctx) -> None:
     Every count here is read from a service. This function arranges.
     """
     stroke = STK.summary(ctx["frames"])
-    rally = RLY.summary(ctx["frames"])
+    rally = CRS.summary(ctx["frames"])
 
     st.markdown("<div class='bd-section'>🏸 Stroke summary</div>",
                 unsafe_allow_html=True)
@@ -397,7 +400,8 @@ def limitations() -> None:
     """
     st.markdown("<div class='bd-section'>⚠️ What this system does not measure</div>",
                 unsafe_allow_html=True)
-    for line in CINT.LIMITATIONS:
+    from streamlit_app.services import movement_reliability as MR
+    for line in (MR.LIMITATION,) + tuple(CINT.LIMITATIONS):
         st.markdown(f"- {line}")
     st.caption(CINT.quality_note()["message"])
 
@@ -487,9 +491,9 @@ def selection_cards(ctx, resolution) -> Optional[str]:
             st.markdown(
                 f"<div class='bd-card' style='padding:14px 15px'>"
                 f"<div style='font-weight:700;color:var(--ink)'>👤 "
-                f"{match.get('label') or track}</div>"
+                f"{SAFE.text(match.get('label') or track)}</div>"
                 f"<div class='bd-dim' style='margin:4px 0'>"
-                f"{PC.descriptor(track, ctx['index'], ST_position(ctx, track))}</div>"
+                f"{SAFE.text(PC.descriptor(track, ctx['index'], ST_position(ctx, track)))}</div>"
                 f"</div>", unsafe_allow_html=True)
             if st.button("Select player", key=f"cd_pick_{track}", width="stretch"):
                 chosen = track
@@ -517,11 +521,13 @@ def _chat_history(ctx):
     st.markdown("<div class='bd-sub-head'>💬 Coach conversation</div>",
                 unsafe_allow_html=True)
     for entry in history:
+        # escaped: typed by the user / written by the model, and unsafe_allow_html markdown is
+        # not sanitised by Streamlit (tests/test_chat_html_escaping.py)
         st.markdown(
             f"<div class='bd-msg user'><div class='who'>👤</div>"
-            f"<div class='body'>{entry['question']}</div></div>",
+            f"<div class='body'>{html.escape(str(entry['question']))}</div></div>",
             unsafe_allow_html=True)
-        body = "".join(f"<p style='margin:0 0 8px'>{line}</p>"
+        body = "".join(f"<p style='margin:0 0 8px'>{html.escape(str(line))}</p>"
                        for line in entry.get("sentences") or [])
         st.markdown(
             f"<div class='bd-msg'><div class='who'>🤖</div>"
@@ -630,7 +636,7 @@ def ask(ctx) -> None:
         return
 
     st.markdown(f"<div class='bd-msg user'><div class='who'>👤</div>"
-                f"<div class='body'>{question}</div></div>", unsafe_allow_html=True)
+                f"<div class='body'>{SAFE.text(question)}</div></div>", unsafe_allow_html=True)
 
     # ---- a stored choice is re-checked against THIS analysis on every render.
     #
@@ -868,8 +874,8 @@ def quality_note() -> None:
     thing this page could do.
     """
     policy = MQ.policy_state()
-    mode = policy["mode"].replace("_", " ").title()
-    rule = policy["rule"].replace("'", "&#39;")
+    mode = SAFE.text(policy["mode"].replace("_", " ").title())
+    rule = SAFE.attr(policy["rule"])
     st.markdown(
         f"<span class='bd-badge none' title='{rule}'>"
         f"📊 Measurement quality: {mode}</span>",

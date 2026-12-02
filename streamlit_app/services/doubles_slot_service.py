@@ -1,16 +1,25 @@
 """
-The four-slot view of a DOUBLES analysis, for every dashboard page (`doubles_slot_view/1`).
+The canonical-player view of an analysis, for every dashboard page (`doubles_slot_view/1`):
+FOUR slots for doubles (D1-D4), TWO for singles (S1 near, S2 far).
 
-    is_doubles(analysis)       the identity layer resolved it as a doubles match
-    view(analysis)             a derived copy whose players are the four slots (or the original)
+    canonical_mode(analysis)   "doubles" / "singles" from the identity layer's match mode, or None
+    view(analysis)             a derived copy whose players are the slots (or the original)
+    player_counts(analysis)    THE player count every page shows, with the raw counts beside it
     notice(analysis)           what the Players page must say about the slots, or None
     slot_rows(analysis)        one diagnostic row per slot
+
+ONE COUNT FOR EVERY PAGE
+    "Players detected" was computed in four places from four different things: the stored
+    `players` (identity-layer participants), distinct contact hitters (court halves in doubles),
+    raw tracker ids. `player_counts` is the one answer; the others are diagnostics beside it.
 
 WHY THE LOADER, NOT ONE PAGE
     Cards, frame annotation, rallies, coach answers and contact naming all read the analysis's
     `players` and its `player_identity` resolution. Swapping only the cards would leave one
-    page with four players and the next with five. So `pipeline_service.load_analysis` and
-    `frame_records` pass doubles analyses through `view`, and every page reads the same four.
+    page with four players and the next with five. So every way an analysis reaches a page
+    passes through `view`: `pipeline_service.load_analysis` / `list_analyses` / a finished run's
+    result, `player_identity_service.resolution_for_session` (frame annotation), and the
+    dashboard's own entry (`app.py` and `state.context`), which catches anything else.
 
 WHAT THE VIEW CHANGES (in memory; the stored analysis is never rewritten)
     players                 the four slot records (src/doubles_slots, keys D1-D4)
@@ -39,7 +48,8 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 SCHEMA = "doubles_slot_view/1"
-EXPECTED = 4
+EXPECTED = 4                                    # doubles; per mode in EXPECTED_BY_MODE
+EXPECTED_BY_MODE = {"doubles": 4, "singles": 2}
 _CACHE: Dict[tuple, Dict[str, Any]] = {}
 _CACHE_MAX = 16
 
@@ -52,6 +62,15 @@ def _match_mode(analysis: Optional[dict]) -> Optional[str]:
 
 def is_doubles(analysis: Optional[dict]) -> bool:
     return isinstance(analysis, dict) and _match_mode(analysis) == "doubles"
+
+
+def canonical_mode(analysis: Optional[dict]) -> Optional[str]:
+    """The slot layout this analysis gets: the identity layer's match mode when it is one we
+    have a layout for. An analysis made before that layer has no mode and is left as stored."""
+    if not isinstance(analysis, dict):
+        return None
+    m = _match_mode(analysis)
+    return m if isinstance(m, str) and m in EXPECTED_BY_MODE else None
 
 
 def is_view(analysis: Optional[dict]) -> bool:
@@ -67,14 +86,15 @@ def _analytics_cfg() -> dict:
     return resolve_player_performance_analytics_config(mod.production_config())
 
 
-def slot_document(analysis: dict, out_dir: Optional[str] = None) -> Dict[str, Any]:
+def slot_document(analysis: dict, out_dir: Optional[str] = None,
+                  mode: str = "doubles") -> Dict[str, Any]:
     from src.doubles_slots import run as DR
     jsonl = analysis.get("jsonl")
     st = os.stat(jsonl)
-    key = (os.path.abspath(jsonl), st.st_size, st.st_mtime_ns, out_dir)
+    key = (os.path.abspath(jsonl), st.st_size, st.st_mtime_ns, out_dir, mode)
     doc = _CACHE.get(key)
     if doc is None:
-        doc = DR.load_or_resolve(analysis, _analytics_cfg, out_dir)
+        doc = DR.load_or_resolve(analysis, _analytics_cfg, out_dir, mode=mode)
         while len(_CACHE) >= _CACHE_MAX:          # the analysis list views every doubles match
             _CACHE.pop(next(iter(_CACHE)))
         _CACHE[key] = doc
@@ -83,12 +103,15 @@ def slot_document(analysis: dict, out_dir: Optional[str] = None) -> Dict[str, An
 
 def _resolution(doc: dict, analysis: dict) -> dict:
     """The slots as a player_identity/1 resolution, so every Resolution reader sees them."""
-    from src.doubles_slots import run as DR
+    keys = doc["player_keys"]
+    slot_of_key = {v: k for k, v in keys.items()}
+    mode = doc.get("mode", "doubles")
+    expected = EXPECTED_BY_MODE[mode]
     quality = doc["quality"]["slots"]
     present = {r["identity"]["player_id"]: r for r in doc["player_records"]}
     players = []
     for i, slot in enumerate(doc["slots"], 1):
-        key = DR.PLAYER_KEYS[slot]
+        key = keys[slot]
         if key not in present:
             continue
         q = quality[slot]
@@ -105,7 +128,7 @@ def _resolution(doc: dict, analysis: dict) -> dict:
         })
     track_map = []
     for n, m in enumerate(doc.get("track_segments") or []):
-        slot = DR.SLOT_OF_KEY[m["player_id"]]
+        slot = slot_of_key[m["player_id"]]
         track_map.append({
             "track_id": m["track_id"], "segment_id": f"T{m['track_id']}.S{n}",
             "player_id": m["player_id"], "start_frame": m["start_frame"],
@@ -117,17 +140,17 @@ def _resolution(doc: dict, analysis: dict) -> dict:
             "possible_players": None,
         })
     n = len(players)
-    status = "PLAYER_COUNT_CONSISTENT" if n == EXPECTED else "PLAYER_COUNT_UNCERTAIN"
-    reason = (None if n == EXPECTED else
-              f"only {n} of the 4 doubles slots ever held a player in the usable frames; the "
-              "missing slot is reported, not invented")
+    status = "PLAYER_COUNT_CONSISTENT" if n == expected else "PLAYER_COUNT_UNCERTAIN"
+    reason = (None if n == expected else
+              f"only {n} of the {expected} {mode} slots ever held a player in the usable frames;"
+              " the missing slot is reported, not invented")
     return {
         "schema": "player_identity/1", "schema_version": "player_identity/1",
         "identity_version": doc["schema"], "mode": "doubles_slots",
         "video_id": doc["video_id"], "fps": doc["fps"],
         "config_digest": "doubles_slots:" + doc["records"]["sha256"][:16],
-        "match_mode": "doubles",
-        "player_count": {"status": status, "expected": EXPECTED, "participants": n,
+        "match_mode": mode,
+        "player_count": {"status": status, "expected": expected, "participants": n,
                          "reason": reason},
         "players": players, "track_map": track_map,
         "camera_cuts": [{"frame": f} for f in doc.get("camera_cuts") or []],
@@ -137,11 +160,13 @@ def _resolution(doc: dict, analysis: dict) -> dict:
 
 
 def view(analysis: Optional[dict], out_dir: Optional[str] = None) -> Optional[dict]:
-    """The four-slot view of a doubles analysis; anything else comes back unchanged."""
-    if not is_doubles(analysis) or is_view(analysis):
+    """The canonical-slot view (four for doubles, two for singles); an analysis with no known
+    match mode, or one already viewed, comes back unchanged. Idempotent."""
+    mode = canonical_mode(analysis)
+    if mode is None or is_view(analysis) or analysis.get("doubles_slots_error"):
         return analysis
     try:
-        doc = slot_document(analysis, out_dir)
+        doc = slot_document(analysis, out_dir, mode)
     except Exception as exc:                                              # noqa: BLE001
         out = dict(analysis)
         out["doubles_slots_error"] = f"{type(exc).__name__}: {exc}"
@@ -156,7 +181,8 @@ def view(analysis: Optional[dict], out_dir: Optional[str] = None) -> Optional[di
     pc = res["player_count"]
     out["player_identity_summary"] = {
         "schema": "player_identity/1", "identity_version": doc["schema"],
-        "mode": "doubles_slots", "match_mode": "doubles", "participants": pc["participants"],
+        "mode": "doubles_slots", "match_mode": mode, "participants": pc["participants"],
+        "raw_tracks": ((analysis.get("player_identity_summary") or {}).get("raw_tracks")),
         "player_count_status": pc["status"], "player_count_reason": pc["reason"],
         "persistent_participants": ((analysis.get("player_identity_summary") or {})
                                     .get("participants")),
@@ -164,7 +190,8 @@ def view(analysis: Optional[dict], out_dir: Optional[str] = None) -> Optional[di
                                            .get("player_count_status")),
     }
     out["doubles_slots"] = {
-        "schema": SCHEMA, "source_schema": doc["schema"], "labels": doc["labels"],
+        "schema": SCHEMA, "source_schema": doc["schema"], "mode": mode,
+        "expected_players": EXPECTED_BY_MODE[mode], "labels": doc["labels"],
         "player_keys": doc["player_keys"], "quality": doc["quality"], "roles": doc["roles"],
         "detections": doc["detections"], "events": doc["events"],
         "segments": doc["segments"], "camera_cuts": doc["camera_cuts"],
@@ -246,13 +273,17 @@ def notice(analysis: Optional[dict]) -> Optional[Dict[str, Any]]:
                  if v["identity_status"] == "UNCERTAIN"]
     det = ds["detections"]
     persistent = (analysis.get("player_identity_summary") or {})
-    parts = [f"Doubles: four player slots, at most two per court half. All four players "
-             f"were tracked together on {round(100 * q['all_four_coverage'])}% of the frames "
-             f"with a valid court ({q['blind_frames']} frames had no valid court)."]
+    mode = ds.get("mode", "doubles")
+    head = ("Doubles: four player slots, at most two per court half. All four players"
+            if mode == "doubles" else
+            "Singles: two player slots, one per court half. Both players")
+    share = q.get("all_slots_coverage", q.get("all_four_coverage"))
+    parts = [f"{head} were tracked together on {round(100 * share)}% of the frames with a "
+             f"valid court ({q['blind_frames']} frames had no valid court)."]
     if persistent.get("persistent_player_count_status") == "PLAYER_IDENTITY_ANOMALY":
-        parts.append(f"The identity layer had split the players into "
-                     f"{persistent.get('persistent_participants')} identities; those are "
-                     "kept as diagnostics below, not shown as cards.")
+        parts.append(f"The identity layer reported {persistent.get('persistent_participants')}"
+                     f" participant identities for this {mode} match; they are kept as "
+                     "diagnostics below, not shown as cards.")
     parts.append(f"{det['rejected']} detections were not assigned to any slot "
                  "(reasons listed below).")
     if uncertain:
@@ -260,7 +291,55 @@ def notice(analysis: Optional[dict]) -> Optional[Dict[str, Any]]:
                      "tracker id without a position match, so part of its time may belong "
                      "to another player.")
     return {"status": "DOUBLES_SLOTS", "text": " ".join(parts), "uncertain": uncertain,
-            "rows": slot_rows(analysis)}
+            "rows": slot_rows(analysis), "mode": mode}
+
+
+def player_counts(analysis: Optional[dict]) -> Dict[str, Any]:
+    """
+    THE player count a page shows, from the canonical slots, with every raw count beside it.
+
+        players            canonical players (slots that held a player); for an analysis with
+                           no match mode, the stored `players` - and `source` says which
+        expected           4 doubles / 2 singles / None
+        raw_tracker_ids    distinct ByteTrack ids (the identity layer's raw_tracks)
+        identity_participants / identity_identities   the persistent identity layer's result
+        detections / rejected / rejected_by_reason    from the slot assignment
+    """
+    a = view(analysis) if isinstance(analysis, dict) else analysis
+    if not isinstance(a, dict):
+        return {"players": None, "source": "NO_ANALYSIS", "diagnostic_line": None}
+    ds = a.get("doubles_slots") or {}
+    persistent = (a.get("player_identity_summary_persistent")
+                  or a.get("player_identity_summary") or {})
+    det = ds.get("detections") or {}
+    out = {
+        "players": len(a.get("players") or []) if a.get("players") is not None else None,
+        "mode": ds.get("mode") or canonical_mode(a),
+        "expected": ds.get("expected_players"),
+        "source": "CANONICAL_SLOTS" if ds else "STORED_PLAYERS",
+        "status": (a.get("player_identity_summary") or {}).get("player_count_status"),
+        "raw_tracker_ids": persistent.get("raw_tracks"),
+        "identity_participants": persistent.get("participants"),
+        "identity_identities": persistent.get("identities"),
+        "identity_status": persistent.get("player_count_status") if ds else None,
+        "detections": det.get("total"),
+        "rejected": det.get("rejected"),
+        "rejected_by_reason": det.get("rejected_by_reason"),
+        "error": a.get("doubles_slots_error"),
+    }
+    bits = []
+    if out["raw_tracker_ids"] is not None:
+        bits.append(f"{out['raw_tracker_ids']} raw tracker ids")
+    if ds and out["identity_participants"] is not None:
+        bits.append(f"{out['identity_participants']} identity-layer participants")
+    if ds and out["rejected"] is not None:
+        why = ", ".join(f"{k.lower().replace('_', ' ')} {v}"
+                        for k, v in sorted((out["rejected_by_reason"] or {}).items(),
+                                           key=lambda kv: -kv[1]))
+        bits.append(f"{out['rejected']} detections not assigned to a player"
+                    + (f" ({why})" if why else ""))
+    out["diagnostic_line"] = ("Raw tracking: " + " · ".join(bits)) if bits else None
+    return out
 
 
 def fingerprint(analysis: Optional[dict]) -> Optional[str]:

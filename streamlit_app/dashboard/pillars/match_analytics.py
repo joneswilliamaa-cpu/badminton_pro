@@ -28,6 +28,7 @@ from streamlit_app.dashboard.charts import court_heatmap as CT            # noqa
 from streamlit_app.dashboard.charts import movement_chart as MV           # noqa: E402
 from streamlit_app.dashboard.pillars import coach_insights as CI          # noqa: E402
 from streamlit_app.dashboard.pillars import pillar_layout as PLR          # noqa: E402
+from streamlit_app.services import output_safety as SAFE                # noqa: E402
 
 TITLE = "Match Analytics"
 SUBTITLE = "Movement, court position, and measured player activity."
@@ -61,7 +62,7 @@ def zones(position: Optional[Dict[str, Any]], label: str) -> None:
                 continue
             percent = float(share) * 100.0
             rows.append(
-                f"<div class='bd-zone'><div class='bd-zone-k'>{zone.title()}</div>"
+                f"<div class='bd-zone'><div class='bd-zone-k'>{SAFE.text(zone.title())}</div>"
                 f"<div class='bd-zone-track'><div class='bd-zone-fill' "
                 f"style='width:{percent:.1f}%'></div></div>"
                 f"<div class='bd-zone-v'>{percent:.0f}%</div></div>")

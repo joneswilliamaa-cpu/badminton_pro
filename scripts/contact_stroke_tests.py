@@ -95,7 +95,63 @@ NEW = ["tests/test_contact_stroke_increment.py", "tests/test_contact_evidence_di
        "tests/test_contact_evaluation_scope.py",
        "tests/test_scoreboard_ocr.py",
        # 2026-11-04: four canonical doubles player slots (the five-card fix)
-       "tests/test_doubles_slots.py"]
+       "tests/test_doubles_slots.py",
+       # 2026-11-05: the Streamlit entry point every launcher uses (log fix, module watching)
+       "tests/test_streamlit_entry.py",
+       # 2026-11-10: ownership, licence and attribution records, About page, PDF footer
+       "tests/test_licensing.py",
+       # 2026-11-10: provenance registry, quarantine, model-data dependencies, packaging gate
+       "tests/test_asset_governance.py",
+       # 2026-11-11: runtime model registry, packaging policy + guard, closure-based image context
+       "tests/test_release_readiness.py",
+       # 2026-11-12: full functional validation - benchmark framework metrics (known answers),
+       # regression tests of the three defects fixed (court homography, scoreboard edge glyph,
+       # chat HTML escaping) and the end-to-end pipeline checks on generated video
+       "tests/test_evaluation_framework.py",
+       "tests/test_court_published_homography.py",
+       "tests/test_scoreboard_edge_glyph.py",
+       "tests/test_chat_html_escaping.py",
+       "tests/test_full_validation_pipeline.py",
+       # 2026-11-12: production hardening - output encoding (O10), upload isolation (O9),
+       # authentication boundary / authorisation / tenant isolation, deployment configuration,
+       # canonical rally set (O18), hitter attribution (O1), doubles slot certainty (O2),
+       # movement estimation (O4), player references (O15), coach routing, data readiness
+       "tests/test_output_safety.py",
+       "tests/test_upload_isolation.py",
+       "tests/test_access_control.py",
+       "tests/test_secure_deployment.py",
+       "tests/test_canonical_rallies.py",
+       "tests/test_side_evidence.py",
+       "tests/test_doubles_slot_certainty.py",
+       "tests/test_movement_smoothing.py",
+       "tests/test_player_naming.py",
+       "tests/test_coach_capabilities.py",
+       "tests/test_data_readiness.py",
+       # BADMINTON-PRODUCTION-READINESS-003 (2026-11-15): security completion, analytics
+       # integration, coach contract, annotation workflow
+       "tests/test_final_xss.py",
+       "tests/test_upload_single_user.py",
+       "tests/test_auth_provider.py",
+       "tests/test_authorization_final.py",
+       "tests/test_canonical_rally_contract.py",
+       "tests/test_hitter_pipeline_integration.py",
+       "tests/test_doubles_identity_integration.py",
+       "tests/test_coach_contract.py",
+       "tests/test_annotation_workflow.py",
+       # BADMINTON-PRODUCTION-READINESS-004 (2026-11-17): service-boundary enforcement,
+       # hitter and identity integration, coach contract, release gate, uploads
+       "tests/test_service_boundary.py",
+       "tests/test_contact_attribution.py",
+       "tests/test_identity_warnings.py",
+       "tests/test_coach_o20.py",
+       "tests/test_coach_contract_004.py",
+       "tests/test_production_release_gate.py",
+       "tests/test_upload_round004.py",
+       # BADMINTON-PRODUCTION-READINESS-005
+       "tests/test_security_round005.py",
+       # BADMINTON-PRODUCTION-READINESS-006
+       "tests/test_authorization_round006.py",
+       "tests/test_storage_round006.py"]
 
 
 def _env():

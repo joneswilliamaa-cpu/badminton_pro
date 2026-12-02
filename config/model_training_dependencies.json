@@ -1,0 +1,343 @@
+{
+ "schema": "model_training_dependencies/1",
+ "generated": "2026-11-10",
+ "purpose": "Which data each trained checkpoint depends on, from the training records listed per model. Moving or quarantining training videos does NOT change a model's status: a model trained on restricted footage stays restricted. commercial_use and packaging are read by scripts/check_asset_dependencies.py and scripts/validate_docker_context.py. licence_component points at config/third_party_components.json, which stays the licence record.",
+ "commercial_use_values": [
+  "COMMERCIAL_USE_BLOCKED",
+  "NEEDS_LEGAL_REVIEW",
+  "NOT_APPROVED",
+  "APPROVED"
+ ],
+ "packaging_values": [
+  "NOT_APPROVED",
+  "EXTERNAL_MOUNT_APPROVED",
+  "PACKAGED_APPROVED"
+ ],
+ "models": [
+  {
+   "id": "checkpoint:contact-detector",
+   "role": "contact (hit) detector served by streamlit_app/services/contact_stroke_service.py",
+   "checkpoint_paths": [
+    "outputs/contact_models/contact_offline_h15_tcn_E_full.pt"
+   ],
+   "related_checkpoints": [
+    "outputs/contact_models/"
+   ],
+   "architecture": "temporal convolutional network over 31-frame offline windows, 96 features per frame (contact_temporal_features/1)",
+   "training_data": [
+    "dataset:bfmd"
+   ],
+   "training_collections": [
+    "bfmd-videos",
+    "bfmd-feature-caches"
+   ],
+   "training_cache": [
+    "outputs/contact_windows/"
+   ],
+   "training_config": "outputs/contact_models/contact_offline_h15_E_full_training_report.json",
+   "training_logs": [
+    "outputs/contact_models/contact_offline_h15_E_full_training_report.json"
+   ],
+   "training_evidence": "training report: trainer contact_trainer/1, trained 2026-09-18, 12 videos split by video (BFMD singles)",
+   "licence_component": "checkpoint:contact-detector",
+   "restricted_dependencies": [
+    "BFMD videos: BWF TV broadcast, no licence, research only, do not redistribute"
+   ],
+   "commercial_use": "COMMERCIAL_USE_BLOCKED",
+   "runtime_required": true,
+   "packaging": "NOT_APPROVED",
+   "replacement_plan": "reports/MODEL_DATA_PROVENANCE.md section 4.1",
+   "training_annotations": [
+    "dataset/BFMD_data/annotations (see datasets/MANIFEST.json)"
+   ]
+  },
+  {
+   "id": "checkpoint:stroke-classifier",
+   "role": "stroke classifier served by streamlit_app/services/contact_stroke_service.py",
+   "checkpoint_paths": [
+    "outputs/stroke_models/BFMD_offline_tcn.pt"
+   ],
+   "related_checkpoints": [
+    "outputs/stroke_models/BFMD_online_tcn.pt"
+   ],
+   "architecture": "temporal convolutional network over 31-frame offline windows, 104 features per frame (stroke_temporal_features/1)",
+   "training_data": [
+    "dataset:bfmd"
+   ],
+   "training_collections": [
+    "bfmd-videos",
+    "bfmd-feature-caches"
+   ],
+   "training_cache": [
+    "outputs/stroke_windows/"
+   ],
+   "training_config": "outputs/stroke_models/BFMD_offline_training_report.json",
+   "training_logs": [
+    "outputs/stroke_models/BFMD_offline_training_report.json"
+   ],
+   "training_evidence": "training report: source_dataset 'BFMD', trainer stroke_trainer/1, trained 2026-09-18, 12 videos split by video",
+   "licence_component": "checkpoint:stroke-classifier",
+   "restricted_dependencies": [
+    "BFMD videos: BWF TV broadcast, no licence, research only, do not redistribute"
+   ],
+   "commercial_use": "COMMERCIAL_USE_BLOCKED",
+   "runtime_required": true,
+   "packaging": "NOT_APPROVED",
+   "replacement_plan": "reports/MODEL_DATA_PROVENANCE.md section 4.2",
+   "training_annotations": [
+    "dataset/BFMD_data/annotations (see datasets/MANIFEST.json)"
+   ]
+  },
+  {
+   "id": "checkpoint:court-keypoints",
+   "role": "court keypoint model (production perception pipeline)",
+   "checkpoint_paths": [
+    "outputs/court_full/production_all_clips/model/best.pt"
+   ],
+   "related_checkpoints": [
+    "outputs/court_full/",
+    "outputs/court_benchmark/"
+   ],
+   "architecture": "ResNet-18 (ImageNet backbone) keypoint regressor, input 640",
+   "training_data": [
+    "roboflow:shuttle-a3n01"
+   ],
+   "training_collections": [
+    "roboflow-shuttle-a3n01"
+   ],
+   "training_config": "outputs/court_full/production_all_clips/result.json",
+   "training_logs": [
+    "runs_court_full_production.log",
+    "outputs/court_full/production_all_clips/result.json"
+   ],
+   "training_evidence": "result.json args.data = dataset/shuttle.v1i.coco; trained_on lists four clips, one named '...-BWF-TV-1080p-h264-Trim', the others an all-India ranking tournament, a Kerala state ranking event and a Lin Dan vs Lee Chong Wei highlights video",
+   "licence_component": "checkpoint:court-keypoints",
+   "restricted_dependencies": [
+    "shuttle.v1i frames are broadcast and tournament footage; dataset_attributions.json third_party_content_status BLOCKED"
+   ],
+   "commercial_use": "COMMERCIAL_USE_BLOCKED",
+   "runtime_required": true,
+   "packaging": "NOT_APPROVED",
+   "replacement_plan": "reports/MODEL_DATA_PROVENANCE.md section 4.3"
+  },
+  {
+   "id": "checkpoint:person-detector",
+   "role": "player detector (production perception pipeline)",
+   "checkpoint_paths": [
+    "runs/person_medium_768/checkpoint_best_total.pth"
+   ],
+   "related_checkpoints": [
+    "runs/person_medium_768/"
+   ],
+   "architecture": "RF-DETR Medium fine-tuned at resolution 768 (base weights model:rf-detr-medium-base, Apache-2.0)",
+   "training_data": [
+    "roboflow:badminton-crsqf",
+    "model:rf-detr-medium-base"
+   ],
+   "training_collections": [
+    "rfdetr-person-only",
+    "clean-badminton-crsqf",
+    "roboflow-badminton-crsqf"
+   ],
+   "training_config": "runs/person_medium_768/training_config.json",
+   "training_logs": [
+    "runs/person_medium_768/metrics.csv",
+    "runs_person.log"
+   ],
+   "training_evidence": "train_person.py: DATA = rfdetr_data/person_only; prepare_training.py: SRC = dataset_clean/badminton.v1i.coco",
+   "licence_component": "checkpoint:person-detector",
+   "restricted_dependencies": [],
+   "commercial_use": "NEEDS_LEGAL_REVIEW",
+   "runtime_required": true,
+   "packaging": "NOT_APPROVED",
+   "review_reason": "training images carry a CC BY 4.0 label (licence not confirmed online) and their underlying footage is not recorded (content NEEDS_REVIEW)"
+  },
+  {
+   "id": "checkpoint:racket-detector",
+   "role": "racket detector (production perception pipeline)",
+   "checkpoint_paths": [
+    "runs/racket_medium_1152/checkpoint_best_total.pth"
+   ],
+   "related_checkpoints": [
+    "runs/racket_medium_1152/"
+   ],
+   "architecture": "RF-DETR Medium fine-tuned at resolution 1152",
+   "training_data": [
+    "roboflow:badminton-crsqf",
+    "model:rf-detr-medium-base"
+   ],
+   "training_collections": [
+    "rfdetr-person-only",
+    "clean-badminton-crsqf",
+    "roboflow-badminton-crsqf"
+   ],
+   "training_config": "runs/racket_medium_1152/training_config.json",
+   "training_logs": [
+    "runs/racket_medium_1152/metrics.csv",
+    "runs_racket.log"
+   ],
+   "training_evidence": "train_racket.py: DATA = rfdetr_data/racket_clean (built from dataset_clean/badminton.v1i.coco)",
+   "licence_component": "checkpoint:racket-detector",
+   "restricted_dependencies": [],
+   "commercial_use": "NEEDS_LEGAL_REVIEW",
+   "runtime_required": true,
+   "packaging": "NOT_APPROVED",
+   "review_reason": "as the person detector"
+  },
+  {
+   "id": "checkpoint:shuttle-detector",
+   "role": "shuttle detector (production perception pipeline)",
+   "checkpoint_paths": [
+    "runs/shuttle_medium_1024/checkpoint_best_total.pth"
+   ],
+   "related_checkpoints": [
+    "runs/shuttle_medium_1024/",
+    "runs/shuttle_medium_1024_control/",
+    "runs/shuttle_medium_1024_targeted/"
+   ],
+   "architecture": "RF-DETR Medium fine-tuned at resolution 1024 on 256 px tiles",
+   "training_data": [
+    "roboflow:shuttle-4sodm",
+    "roboflow:badminton-crsqf",
+    "model:rf-detr-medium-base"
+   ],
+   "training_collections": [
+    "rfdetr-shuttle",
+    "roboflow-shuttle-4sodm",
+    "clean-badminton-crsqf"
+   ],
+   "training_config": "runs/shuttle_medium_1024/hparams.yaml",
+   "training_logs": [
+    "runs/shuttle_medium_1024/metrics.csv",
+    "runs_shuttle.log"
+   ],
+   "training_evidence": "train_shuttle.py: DATA = rfdetr_data/shuttle_tiled; build_shuttle.py: SRC_SHUTTLE = dataset/Shuttle.v2i.coco, SRC_BADMINTON = dataset_clean/badminton.v1i.coco",
+   "licence_component": "checkpoint:shuttle-detector",
+   "restricted_dependencies": [],
+   "commercial_use": "NEEDS_LEGAL_REVIEW",
+   "runtime_required": true,
+   "packaging": "NOT_APPROVED",
+   "review_reason": "training images carry CC BY 4.0 labels (neither confirmed online) with unrecorded underlying footage"
+  },
+  {
+   "id": "checkpoint:experimental-stroke-models",
+   "role": "research stroke models (not on the product route)",
+   "checkpoint_paths": [],
+   "related_checkpoints": [
+    "outputs/stroke_training/",
+    "outputs/stroke_alternatives/",
+    "outputs/stroke_multimodal/",
+    "models/stroke_classifier/",
+    "outputs/stroke_models/experimental_"
+   ],
+   "architecture": "MLP, GRU, TCN, transformer, kNN, SVM, random-forest and multimodal research arms",
+   "training_data": [
+    "dataset:bfmd",
+    "dataset:fine-badminton",
+    "dataset:shuttleset",
+    "dataset:finebadminton-20k"
+   ],
+   "training_collections": [
+    "bfmd-videos",
+    "bfmd-feature-caches",
+    "broadcast-downloads",
+    "finebadminton20k-videos"
+   ],
+   "training_config": "per-run training_report/manifest files beside each checkpoint",
+   "training_logs": [],
+   "training_evidence": "third_party_components.json checkpoint:experimental-stroke-models: trained on BFMD and other third-party corpora",
+   "licence_component": "checkpoint:experimental-stroke-models",
+   "restricted_dependencies": [
+    "BFMD and broadcast-derived serve corpora"
+   ],
+   "commercial_use": "COMMERCIAL_USE_BLOCKED",
+   "runtime_required": false,
+   "packaging": "NOT_APPROVED"
+  },
+  {
+   "id": "checkpoint:shuttleset22-tabular-baselines",
+   "role": "research tabular stroke baselines (not on the product route)",
+   "checkpoint_paths": [],
+   "related_checkpoints": [
+    "artifacts/shuttleset22/"
+   ],
+   "architecture": "scikit-learn logistic regression, histogram gradient boosting and random forest on ShuttleSet22 stroke tables",
+   "training_data": [
+    "dataset:shuttleset22"
+   ],
+   "training_collections": [],
+   "training_annotations": [
+    "data/shuttleset22 (tabular, no video)"
+   ],
+   "training_config": "artifacts/shuttleset22/<run>/",
+   "training_logs": [],
+   "training_evidence": "stored under artifacts/shuttleset22/<timestamp>/baseline/checkpoints; ShuttleSet22 ships stroke tables only (badminton_dataset/README.md)",
+   "licence_component": "dataset:shuttleset",
+   "restricted_dependencies": [
+    "ShuttleSet22 annotations describe BWF broadcast matches; upstream licence not restated (NEEDS_REVIEW)"
+   ],
+   "commercial_use": "NEEDS_LEGAL_REVIEW",
+   "runtime_required": false,
+   "packaging": "NOT_APPROVED"
+  },
+  {
+   "id": "model:vitpose-base-simple",
+   "role": "pose estimator (production perception pipeline)",
+   "checkpoint_paths": [],
+   "location": "downloaded by transformers into the Hugging Face cache, not in the repository",
+   "architecture": "ViTPose-B (simple decoder)",
+   "training_data": [
+    "upstream (see model card)"
+   ],
+   "training_collections": [],
+   "training_config": null,
+   "training_logs": [],
+   "training_evidence": "pretrained upstream; not trained by this project",
+   "licence_component": "model:vitpose-base-simple",
+   "restricted_dependencies": [],
+   "commercial_use": "NOT_APPROVED",
+   "runtime_required": true,
+   "packaging": "NOT_APPROVED",
+   "review_reason": "weights licence Apache-2.0 (VERIFIED in the licensing audit); upstream training-data terms not reviewed"
+  },
+  {
+   "id": "model:rf-detr-medium-base",
+   "role": "base weights for the three detectors",
+   "checkpoint_paths": [],
+   "location": "downloaded by the rfdetr package, not in the repository",
+   "architecture": "RF-DETR Medium",
+   "training_data": [
+    "upstream (COCO)"
+   ],
+   "training_collections": [],
+   "training_config": null,
+   "training_logs": [],
+   "training_evidence": "pretrained upstream",
+   "licence_component": "model:rf-detr-medium-base",
+   "restricted_dependencies": [],
+   "commercial_use": "NOT_APPROVED",
+   "runtime_required": false,
+   "packaging": "NOT_APPROVED"
+  },
+  {
+   "id": "model:qwen2.5-1.5b-instruct",
+   "role": "AI coach narration (llm_service)",
+   "checkpoint_paths": [],
+   "location": "Hugging Face cache, not in the repository",
+   "architecture": "Qwen2.5 1.5B instruct",
+   "training_data": [
+    "upstream"
+   ],
+   "training_collections": [],
+   "training_config": null,
+   "training_logs": [],
+   "training_evidence": "pretrained upstream",
+   "licence_component": "model:qwen2.5-1.5b-instruct",
+   "restricted_dependencies": [],
+   "commercial_use": "NOT_APPROVED",
+   "runtime_required": false,
+   "packaging": "NOT_APPROVED"
+  }
+ ],
+ "unmatched_checkpoint_rule": "A checkpoint file that matches no model's checkpoint_paths or related_checkpoints is UNKNOWN_PROVENANCE and may not be packaged."
+}

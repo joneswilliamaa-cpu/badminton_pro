@@ -171,36 +171,21 @@ def store_upload_stream(uploaded, chunk: int = 1 << 22) -> Dict[str, Any]:
         raise PipelineError("VIDEO_TYPE_REFUSED",
                             f"{ext or 'no extension'} is not in {ALLOWED_EXTENSIONS}")
     os.makedirs(UPLOAD_DIR, exist_ok=True)
-    tmp = os.path.join(UPLOAD_DIR, f".incoming_{os.getpid()}{ext}")
-    h = hashlib.sha256()
-    total = 0
+    # One isolated lifecycle PER UPLOAD, shared with the multi-user entry (defect O9). The
+    # old staging name, `.incoming_<pid><ext>`, was shared by every session of the process,
+    # so two uploads at once wrote into each other's file. The content-signature check is
+    # enforced here too (owner decision 1e, N5), as on the multi-user path.
+    from streamlit_app.security import upload_staging as _staging
     try:
-        uploaded.seek(0)
-    except Exception:                                                     # noqa: BLE001
-        pass
-    with open(tmp, "wb") as out:
-        while True:
-            block = uploaded.read(chunk)
-            if not block:
-                break
-            h.update(block)
-            out.write(block)
-            total += len(block)
-            if total > MAX_UPLOAD_BYTES:
-                out.close()
-                os.remove(tmp)
-                raise PipelineError("VIDEO_TOO_LARGE", "stream exceeded the limit")
-    dig = h.hexdigest()[:32]
-    final = os.path.join(UPLOAD_DIR, f"{dig}{ext}")
-    if os.path.commonpath([os.path.abspath(final), UPLOAD_DIR]) != UPLOAD_DIR:
-        os.remove(tmp)
-        raise PipelineError("VIDEO_TYPE_REFUSED", "resolved outside the upload directory")
-    if os.path.exists(final):
-        os.remove(tmp)                       # identical bytes already stored
-    else:
-        os.replace(tmp, final)
-    return {"path": final, "video_id": dig, "display_name": clean,
-            "bytes": total, "extension": ext}
+        stored = _staging.store_isolated(
+            uploaded, clean, size, UPLOAD_DIR, max_bytes=MAX_UPLOAD_BYTES, chunk=chunk,
+            content_check=True,
+            root=os.environ.get(_staging.STAGING_ENV) or os.path.join(UPLOAD_DIR, "staging"))
+    except _staging.UploadRefused as refusal:
+        raise PipelineError(refusal.code if refusal.code in ERROR_MESSAGES else "VIDEO_INVALID",
+                            refusal.detail)
+    return {"path": stored["path"], "video_id": stored["video_id"], "display_name": clean,
+            "bytes": stored["bytes"], "extension": ext, "upload_id": stored["upload_id"]}
 
 
 def store_upload(data: bytes, filename: str) -> Dict[str, Any]:
@@ -476,8 +461,16 @@ class AnalysisRun:
         self.finished = time.time()
         with _LOCK:
             _RUNNING.pop(self.video_id, None)
+        # A finished run's result goes straight into the session, so it gets the same
+        # canonical-player view a loaded analysis gets: without this, the page right after an
+        # analysis showed the identity layer's participants (5 on a doubles match) and a reload
+        # showed the four slots.
+        result = self.result
+        if isinstance(result, dict):
+            from streamlit_app.services import doubles_slot_service as DSS
+            result = DSS.view(result)
         return {"ok": self.result is not None, "analysis_id": self.analysis_id,
-                "result": self.result, "error": self.error,
+                "result": result, "error": self.error,
                 "log_tail": self.log[-25:], "wall_seconds": round(
                     self.finished - self.started, 2)}
 
@@ -624,9 +617,9 @@ def list_analyses():
             continue
         if not doc.get("session_id"):
             continue
-        # a doubles match is listed with the player count its cards will show (four slots)
+        # listed with the player count its cards will show (four doubles / two singles slots)
         from streamlit_app.services import doubles_slot_service as DSS
-        if DSS.is_doubles(doc):
+        if DSS.canonical_mode(doc):
             doc = DSS.view(doc)
         rows.append({
             "session_id": doc["session_id"],
@@ -642,16 +635,15 @@ def list_analyses():
 
 
 def load_analysis(session_id):
-    """One analysis by session id, or None. Reads what the run wrote; computes nothing
-    except, for a doubles match, the four-slot view (doubles_slot_service.view: the stored
-    file is untouched, and the identity layer's players are kept as diagnostics)."""
+    """One analysis by session id, or None. Reads what the run wrote; computes nothing.
+    The canonical-player view (doubles_slot_service.view) is applied by the dashboard's own
+    entry - app.py, state.context, player_performance_service.all_bundles - not here, so a
+    loaded analysis is exactly the stored one (test_64 of the interactive dashboard)."""
     for row in list_analyses():
         if row["session_id"] == session_id:
             try:
                 with open(row["path"], encoding="utf-8") as f:
-                    doc = json.load(f)
+                    return json.load(f)
             except (OSError, ValueError):
                 return None
-            from streamlit_app.services import doubles_slot_service as DSS
-            return DSS.view(doc)
     return None

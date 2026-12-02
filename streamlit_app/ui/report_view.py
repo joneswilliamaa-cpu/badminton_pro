@@ -20,6 +20,7 @@ if ROOT not in sys.path:
 
 from streamlit_app.services import report_service as RS                    # noqa: E402
 from streamlit_app.ui import status_badges as SB                           # noqa: E402
+from streamlit_app.services import output_safety as SAFE                # noqa: E402
 
 REPORT_CSS = """
 <style>
@@ -58,20 +59,20 @@ def player_card(card: Dict[str, Any]) -> None:
     rows = []
     for m in card["metrics"]:
         if m["available"]:
-            body = f"<div class='big'>{m['text']}</div>"
+            body = f"<div class='big'>{SAFE.text(m['text'])}</div>"
         else:
-            body = (f"<div class='na'>{m['text']}</div>"
-                    f"<div class='why'>{m['why']}</div>")
-        rows.append(f"<div class='rmetric'><div class='lbl'>{m['icon']} {m['label']}"
+            body = (f"<div class='na'>{SAFE.text(m['text'])}</div>"
+                    f"<div class='why'>{SAFE.text(m['why'])}</div>")
+        rows.append(f"<div class='rmetric'><div class='lbl'>{SAFE.text(m['icon'])} {SAFE.text(m['label'])}"
                     f"</div>{body}</div>")
     st.markdown(
-        f"<div class='rcard'><h4>{card['name']}</h4>"
-        f"<div class='trk'>{card['track_id']}</div>"
+        f"<div class='rcard'><h4>{SAFE.text(card['name'])}</h4>"
+        f"<div class='trk'>{SAFE.text(card['track_id'])}</div>"
         f"<div class='rmetric'><div class='lbl'>Tracking Quality</div>"
-        f"<span class='qpill' style='background:{colour}'>{q.get('label')}</span></div>"
+        f"<span class='qpill' style='background:{SAFE.attr(colour)}'>{SAFE.text(q.get('label'))}</span></div>"
         + "".join(rows) +
         f"<div class='why' style='margin-top:10px'>"
-        f"{card['measured_count']} of {card['total_count']} metrics measured</div>"
+        f"{SAFE.text(card['measured_count'])} of {SAFE.text(card['total_count'])} metrics measured</div>"
         f"</div>",
         unsafe_allow_html=True)
 
@@ -107,10 +108,10 @@ def comparison_report(report: Dict[str, Any]) -> None:
         c[0].markdown(row["metric"])
         for col, side in ((c[1], row["a"]), (c[2], row["b"])):
             if side["available"]:
-                col.markdown(f"<span class='cell'>{side['text']}</span>",
+                col.markdown(f"<span class='cell'>{SAFE.text(side['text'])}</span>",
                              unsafe_allow_html=True)
             else:
-                col.markdown(f"<span style='color:#8b949e'>{side['text']}</span>",
+                col.markdown(f"<span style='color:#8b949e'>{SAFE.text(side['text'])}</span>",
                              unsafe_allow_html=True)
         # No arrow, no highlight, no "winner" column: an arrow against an absence would
         # invent a comparison, and an arrow between two measurements would invite a
@@ -124,9 +125,9 @@ def comparison_report(report: Dict[str, Any]) -> None:
 # ============================================================ limitations
 def limitations_block(limits: Dict[str, Any]) -> None:
     heading = limits.get("heading", "Notes")
-    items = "".join(f"<li>{n}</li>" for n in limits.get("notes", []))
+    items = "".join(f"<li>{SAFE.text(n)}</li>" for n in limits.get("notes", []))
     st.markdown(
-        f"<div class='limbox'><b>⚠ {heading}</b>"
+        f"<div class='limbox'><b>⚠ {SAFE.text(heading)}</b>"
         f"<ul style='margin:8px 0 0 0;padding-left:20px'>{items}</ul></div>",
         unsafe_allow_html=True)
 
@@ -151,12 +152,12 @@ def overview_tiles(tiles: Sequence[Dict[str, Any]], per_row: int = 4) -> None:
         for col, t in zip(cols, chunk):
             if t.get("available"):
                 col.markdown(
-                    f"<div class='rmetric'><div class='lbl'>{t['label']}</div>"
-                    f"<div class='big'>{t['text']}</div></div>",
+                    f"<div class='rmetric'><div class='lbl'>{SAFE.text(t['label'])}</div>"
+                    f"<div class='big'>{SAFE.text(t['text'])}</div></div>",
                     unsafe_allow_html=True)
             else:
                 col.markdown(
-                    f"<div class='rmetric'><div class='lbl'>{t['label']}</div>"
-                    f"<div class='na'>{t['text']}</div>"
-                    f"<div class='why'>{t.get('why') or ''}</div></div>",
+                    f"<div class='rmetric'><div class='lbl'>{SAFE.text(t['label'])}</div>"
+                    f"<div class='na'>{SAFE.text(t['text'])}</div>"
+                    f"<div class='why'>{SAFE.text(t.get('why') or '')}</div></div>",
                     unsafe_allow_html=True)

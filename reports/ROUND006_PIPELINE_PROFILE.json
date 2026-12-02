@@ -1,0 +1,174 @@
+{
+ "schema": "pipeline_profile/1",
+ "round": "BADMINTON-PRODUCTION-READINESS-006",
+ "measured_at": "2026-11-20T22:31:32",
+ "host": "Windows 11, i7-13700K, 64 GB, RTX 3060 12 GB (the round-005 machine)",
+ "input": "generated 1280x720 30 fps 20 s clips; no people (detectors find nothing, so tracking/pose/contact do little)",
+ "end_to_end_ms_per_frame": 303.9905,
+ "fps_end_to_end": 3.096,
+ "brief_stages": [
+  {
+   "stage": "1 video decoding",
+   "ms_per_frame": 2.552,
+   "share_of_end_to_end": 0.0084,
+   "source": "measured separately: VideoReader alone, 600 frames, best of 3"
+  },
+  {
+   "stage": "2 frame extraction / preprocessing for detection",
+   "ms_per_frame": 1.2157,
+   "share_of_end_to_end": 0.004,
+   "source": "preprocess_detect"
+  },
+  {
+   "stage": "3 person detection",
+   "ms_per_frame": 16.7896,
+   "share_of_end_to_end": 0.0552,
+   "source": "person_inference (RF-DETR)"
+  },
+  {
+   "stage": "4 shuttle detection",
+   "ms_per_frame": 215.3787,
+   "share_of_end_to_end": 0.7085,
+   "source": "shuttle_inference (RF-DETR, tiled)"
+  },
+  {
+   "stage": "5 racket detection",
+   "ms_per_frame": 33.4209,
+   "share_of_end_to_end": 0.1099,
+   "source": "racket_inference (RF-DETR)"
+  },
+  {
+   "stage": "6 tracking",
+   "ms_per_frame": 0.046,
+   "share_of_end_to_end": 0.0002,
+   "source": "tracker_update (+ identity, player_filter)"
+  },
+  {
+   "stage": "7 pose estimation",
+   "ms_per_frame": 0.0097,
+   "share_of_end_to_end": 0.0,
+   "source": "pose: ~0 on synthetic clips because no person is detected; real play adds ViTPose cost (16 ms/frame measured in earlier rounds)"
+  },
+  {
+   "stage": "8 court processing",
+   "ms_per_frame": 34.2621,
+   "share_of_end_to_end": 0.1127,
+   "source": "court_inference + preprocess_court"
+  },
+  {
+   "stage": "9 contact detection",
+   "ms_per_frame": 0.1259,
+   "share_of_end_to_end": 0.0004,
+   "source": "contact_detection (+ segmentation, attribution)"
+  },
+  {
+   "stage": "10 stroke classification",
+   "ms_per_frame": null,
+   "share_of_end_to_end": null,
+   "source": "not a pipeline stage: runs in contact_stroke_service when a page asks; not measured here"
+  },
+  {
+   "stage": "11 analytics",
+   "ms_per_frame": 0.0295,
+   "share_of_end_to_end": 0.0001,
+   "source": "match_analytics + player_performance_analytics"
+  },
+  {
+   "stage": "12 rendering and export",
+   "ms_per_frame": null,
+   "share_of_end_to_end": null,
+   "source": "per report, not per frame: match report build 0.002 s + PDF 0.171 s (11.8 KB) on the synthetic analysis"
+  }
+ ],
+ "all_pipeline_stages_ms_per_frame": {
+  "assemble_validate": 1.306,
+  "contact_detection": 0.1046,
+  "contact_event_attribution": 0.0082,
+  "contact_event_segmentation": 0.0131,
+  "continuity_observe": 0.0035,
+  "court_inference": 20.9697,
+  "end_to_end_frame": 303.9905,
+  "identity": 0.0065,
+  "match_analytics": 0.0181,
+  "person_inference": 16.7896,
+  "player_filter": 0.0023,
+  "player_performance_analytics": 0.0114,
+  "player_racket_attribution": 0.0056,
+  "pose": 0.0097,
+  "pose_quality_gate": 0.0007,
+  "preprocess_court": 13.2924,
+  "preprocess_detect": 1.2157,
+  "racket_inference": 33.4209,
+  "shot_boundary": 1.1198,
+  "shuttle_inference": 215.3787,
+  "shuttle_temporal_filter": 0.0068,
+  "tracker_update": 0.0372
+ },
+ "runs": [
+  {
+   "label": "single_720p_warm_up",
+   "wall_seconds_each": [
+    230.0
+   ],
+   "realtime_factor": 0.087,
+   "frames_per_second": 2.61,
+   "gpu_util_mean_pct": 63.1,
+   "gpu_mem_peak_mb": 3082.0,
+   "gpu_mem_peak_above_idle_mb": 2431.0,
+   "cpu_pct_mean_process_tree": 306.1,
+   "ram_peak_mb_process_tree": 2479.2,
+   "exits": [
+    0
+   ]
+  },
+  {
+   "label": "single_720p",
+   "wall_seconds_each": [
+    200.1
+   ],
+   "realtime_factor": 0.0999,
+   "frames_per_second": 3.0,
+   "gpu_util_mean_pct": 71.5,
+   "gpu_mem_peak_mb": 3072.0,
+   "gpu_mem_peak_above_idle_mb": 2421.0,
+   "cpu_pct_mean_process_tree": 368.7,
+   "ram_peak_mb_process_tree": 2503.6,
+   "exits": [
+    0
+   ]
+  },
+  {
+   "label": "two_concurrent_720p_distinct_clips",
+   "wall_seconds_each": [
+    207.6,
+    389.4
+   ],
+   "realtime_factor": 0.1027,
+   "frames_per_second": 3.08,
+   "gpu_util_mean_pct": 75.5,
+   "gpu_mem_peak_mb": 5483.0,
+   "gpu_mem_peak_above_idle_mb": 4832.0,
+   "cpu_pct_mean_process_tree": 375.3,
+   "ram_peak_mb_process_tree": 4957.1,
+   "exits": [
+    0,
+    0
+   ]
+  }
+ ],
+ "round005_for_comparison": {
+  "single_720p_wall_s": 181.3,
+  "realtime_factor": 0.11,
+  "shuttle_ms_per_frame": 207.1,
+  "end_to_end_ms_per_frame": 281.2,
+  "two_concurrent": [
+   184.8,
+   348.7
+  ]
+ },
+ "report_export": {
+  "match_report_build_s": 0.002,
+  "match_report_pdf_s": 0.171,
+  "pdf_bytes": 11837
+ }
+}

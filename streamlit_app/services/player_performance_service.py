@@ -163,6 +163,11 @@ def player_bundle(analysis: Dict[str, Any], player_id: str,
 def all_bundles(analysis: Dict[str, Any],
                 identity_records: Optional[Sequence[dict]] = None
                 ) -> List[Dict[str, Any]]:
+    # The canonical players (doubles_slot_service.view: four doubles / two singles slots; an
+    # analysis with no match mode is unchanged). Idempotent, so a caller holding the raw stored
+    # analysis and the dashboard holding the viewed one get the same bundles.
+    from streamlit_app.services import doubles_slot_service as DSS
+    analysis = DSS.view(analysis)
     return [player_bundle(analysis, p.get("analytics_player_id"), identity_records)
             for p in (analysis.get("players") or [])
             if p.get("analytics_player_id")]

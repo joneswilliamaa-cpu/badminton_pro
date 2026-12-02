@@ -1,0 +1,52 @@
+{
+ "schema": "auth_configuration_check/1",
+ "checked_at": "2026-11-15T10:26:17",
+ "status": "PENDING_CONFIGURATION",
+ "reason_code": "AUTH_PROVIDER_CONFIGURATION_REQUIRED",
+ "mode": null,
+ "items": [
+  {
+   "item": "sign-in mode",
+   "ok": false,
+   "required": true,
+   "detail": "BADMINTON_AUTH_MODE = 'unset' (proxy or oidc is needed for a shared deployment)"
+  },
+  {
+   "item": "proxy shared secret",
+   "ok": false,
+   "required": true,
+   "detail": "absent"
+  },
+  {
+   "item": "role mapping file",
+   "ok": false,
+   "required": true,
+   "detail": "BADMINTON_ACCESS_ROLES_FILE is not set"
+  },
+  {
+   "item": "oauth2-proxy provider settings",
+   "ok": false,
+   "required": true,
+   "detail": "no settings file was given or found (issuer, client id, client secret, cookie secret, redirect URL)"
+  },
+  {
+   "item": "TLS certificate",
+   "ok": false,
+   "required": true,
+   "detail": "no certificate folder was given"
+  }
+ ],
+ "missing": [
+  "sign-in mode",
+  "proxy shared secret",
+  "role mapping file",
+  "oauth2-proxy provider settings",
+  "TLS certificate"
+ ],
+ "provider_probe": {
+  "attempted": false,
+  "result": "SKIPPED_NO_ISSUER_CONFIGURED"
+ },
+ "real_sign_in_tested": false,
+ "note": "A real sign-in can only be verified by a person signing in through the running deployment. This check never reports that as done."
+}

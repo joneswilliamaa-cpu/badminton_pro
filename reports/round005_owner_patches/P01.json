@@ -1,0 +1,36 @@
+{
+ "id": "P01",
+ "decision_id": "1d",
+ "title": "N4: experimental label on every distance and speed metric tile",
+ "files": [
+  {
+   "path": "streamlit_app/dashboard/components/metric_card.py",
+   "sha256_before": "3c3405eded3d91da8788d8cff7826454af612d68c044048fce8871e8a67adb64",
+   "sha256_after": "3ee4d925b6769de0e07d9f17884355c2d01c6e55153cfeee19b6d66ac3dc19bf",
+   "line_endings": "LF",
+   "replacements": [
+    {
+     "old": "def metric(card_key: str, bundle: Dict[str, Any], icon: str = \"\", column=None) -> None:\n    \"\"\"A card addressed by metric name, using the public display name.\"\"\"\n    cell(RS.display_name(card_key), (bundle.get(\"cells\") or {}).get(card_key),\n         icon, column)\n",
+     "new": "def metric(card_key: str, bundle: Dict[str, Any], icon: str = \"\", column=None) -> None:\n    \"\"\"A card addressed by metric name, using the public display name.\"\"\"\n    # owner decision 1d (N4): distance and speed carry the experimental label on every tile\n    from streamlit_app.services import movement_reliability as MR\n    caption = (\"\\u26a0 \" + MR.LABEL + \": tracking noise is known to inflate this value.\"\n               if MR.is_experimental(card_key) else \"\")\n    cell(RS.display_name(card_key), (bundle.get(\"cells\") or {}).get(card_key),\n         icon, column, caption)\n"
+    }
+   ]
+  }
+ ],
+ "expected_behaviour": "Every metric tile for movement_distance, average_speed or maximum_speed (Overview, Players, Performance, Compare) shows 'Experimental estimate: tracking noise is known to inflate this value.' under the value. Other tiles are unchanged. Measured before the patch: the Overview tiles 'Movement Distance 151.27 m', 'Average Speed 1.65 m/s' and 'Maximum Measured Speed 4.00 m/s' carry no label.",
+ "tests": [
+  "tests/test_output_safety.py",
+  "src/tests/test_dashboard_pillars.py",
+  "src/tests/test_coach_dashboard.py",
+  "tests/test_movement_smoothing.py"
+ ],
+ "owner_files": [],
+ "refreeze_required": false,
+ "reversible": true,
+ "risk_if_accepted": "wording appears on more tiles; a test that freezes tile HTML may need its expected text updated",
+ "risk_if_rejected_or_delayed": "distance and speed tiles keep looking like established physical measurements",
+ "notes": "The coach insight cards ('Movement', 'Speed') are not covered: their text comes from the Coach templates, whose validators are pinned. The page-level limitation bullet already states the limitation on Overview.",
+ "schema": "owner_patch/1",
+ "status": "PREPARED_NOT_APPLIED",
+ "apply": "python -X utf8 scripts/owner_patch.py check reports/round005_owner_patches/P01.json, then apply ... --confirm --decision-ref REF",
+ "rollback": "python -X utf8 scripts/owner_patch.py revert reports/round005_owner_patches/P01.json --confirm"
+}

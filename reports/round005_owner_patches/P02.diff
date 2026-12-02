@@ -1,0 +1,17 @@
+--- a/streamlit_app/services/pipeline_service.py
++++ b/streamlit_app/services/pipeline_service.py
+@@ -174,12 +174,12 @@
+     # One isolated lifecycle PER UPLOAD, shared with the multi-user entry (defect O9). The
+     # old staging name, `.incoming_<pid><ext>`, was shared by every session of the process,
+     # so two uploads at once wrote into each other's file. The content-signature check is
+-    # not enforced on this single-user path: `validate_video` decodes the file afterwards.
++    # enforced here too (owner decision 1e, N5), as on the multi-user path.
+     from streamlit_app.security import upload_staging as _staging
+     try:
+         stored = _staging.store_isolated(
+             uploaded, clean, size, UPLOAD_DIR, max_bytes=MAX_UPLOAD_BYTES, chunk=chunk,
+-            content_check=False,
++            content_check=True,
+             root=os.environ.get(_staging.STAGING_ENV) or os.path.join(UPLOAD_DIR, "staging"))
+     except _staging.UploadRefused as refusal:
+         raise PipelineError(refusal.code if refusal.code in ERROR_MESSAGES else "VIDEO_INVALID",

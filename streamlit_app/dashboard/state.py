@@ -65,6 +65,11 @@ def context(analysis: Optional[Dict[str, Any]]) -> Dict[str, Any]:
                 "index": None, "labels": {}, "tracks": {}, "player_labels": {},
                 "positions": {}, "key": None}
 
+    # The canonical players (four doubles / two singles slots), however the analysis reached the
+    # session: a loaded one is already viewed (idempotent), a run's result or an older session
+    # is viewed here, so no page can count a different set of players.
+    from streamlit_app.services import doubles_slot_service as DSS
+    analysis = DSS.view(analysis)
     key = DSTATE.cache_key(analysis)
     records = IDS.identity_records(None) or []
     frames = _load(key["key"], analysis.get("session_id"))

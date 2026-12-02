@@ -1,0 +1,123 @@
+{
+ "benchmark": "doubles_slot_certainty",
+ "label": "SYNTHETIC_ONLY",
+ "data_kind": "SYNTHETIC",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "scenarios": {
+  "doubles_clean": {
+   "runs": 10,
+   "slot_frames": 9332,
+   "wrong_slot_frames": 0,
+   "silent_wrong_without_layer": 0,
+   "silent_wrong_with_layer": 0,
+   "slot_accuracy_all_frames": 1.0,
+   "slot_accuracy_on_certain_frames": 1.0,
+   "flagged_share": 0.0355,
+   "runs_with_a_wrong_slot": 0,
+   "runs_flagged": 2,
+   "runs_wrong_and_never_flagged": 0,
+   "uncertainty_reasons": {
+    "HIDDEN_BEHIND_PARTNER": 2
+   },
+   "mean_uncertain_seconds": 2.83
+  },
+  "doubles_crossing": {
+   "runs": 10,
+   "slot_frames": 9275,
+   "wrong_slot_frames": 0,
+   "silent_wrong_without_layer": 0,
+   "silent_wrong_with_layer": 0,
+   "slot_accuracy_all_frames": 1.0,
+   "slot_accuracy_on_certain_frames": 1.0,
+   "flagged_share": 0.3255,
+   "runs_with_a_wrong_slot": 0,
+   "runs_flagged": 10,
+   "runs_wrong_and_never_flagged": 0,
+   "uncertainty_reasons": {
+    "HIDDEN_BEHIND_PARTNER": 3,
+    "PARTNER_OVERLAP": 7
+   },
+   "mean_uncertain_seconds": 5.19
+  },
+  "doubles_overlap": {
+   "runs": 10,
+   "slot_frames": 9083,
+   "wrong_slot_frames": 1304,
+   "silent_wrong_without_layer": 1304,
+   "silent_wrong_with_layer": 9,
+   "slot_accuracy_all_frames": 0.8564,
+   "slot_accuracy_on_certain_frames": 0.9984,
+   "flagged_share": 0.3695,
+   "runs_with_a_wrong_slot": 7,
+   "runs_flagged": 10,
+   "runs_wrong_and_never_flagged": 0,
+   "uncertainty_reasons": {
+    "PARTNER_OVERLAP": 9,
+    "HIDDEN_BEHIND_PARTNER": 4
+   },
+   "mean_uncertain_seconds": 5.23
+  },
+  "doubles_occlusion": {
+   "runs": 10,
+   "slot_frames": 9035,
+   "wrong_slot_frames": 0,
+   "silent_wrong_without_layer": 0,
+   "silent_wrong_with_layer": 0,
+   "slot_accuracy_all_frames": 1.0,
+   "slot_accuracy_on_certain_frames": 1.0,
+   "flagged_share": 0.0,
+   "runs_with_a_wrong_slot": 0,
+   "runs_flagged": 0,
+   "runs_wrong_and_never_flagged": 0,
+   "uncertainty_reasons": {},
+   "mean_uncertain_seconds": 0.0
+  },
+  "doubles_spectators": {
+   "runs": 10,
+   "slot_frames": 9319,
+   "wrong_slot_frames": 0,
+   "silent_wrong_without_layer": 0,
+   "silent_wrong_with_layer": 0,
+   "slot_accuracy_all_frames": 1.0,
+   "slot_accuracy_on_certain_frames": 1.0,
+   "flagged_share": 0.0,
+   "runs_with_a_wrong_slot": 0,
+   "runs_flagged": 0,
+   "runs_wrong_and_never_flagged": 0,
+   "uncertainty_reasons": {},
+   "mean_uncertain_seconds": 0.0
+  },
+  "doubles_passerby": {
+   "runs": 10,
+   "slot_frames": 9063,
+   "wrong_slot_frames": 0,
+   "silent_wrong_without_layer": 0,
+   "silent_wrong_with_layer": 0,
+   "slot_accuracy_all_frames": 1.0,
+   "slot_accuracy_on_certain_frames": 1.0,
+   "flagged_share": 0.0501,
+   "runs_with_a_wrong_slot": 0,
+   "runs_flagged": 2,
+   "runs_wrong_and_never_flagged": 0,
+   "uncertainty_reasons": {
+    "HIDDEN_BEHIND_PARTNER": 2
+   },
+   "mean_uncertain_seconds": 4.02
+  }
+ },
+ "identity_recovery": "NOT_IMPLEMENTED: needs independent (appearance or human) evidence; position and motion are not accepted",
+ "thresholds_tuned_on_this_benchmark": false,
+ "seconds": 8.9,
+ "measured_at": "2026-11-12T23:35:14"
+}

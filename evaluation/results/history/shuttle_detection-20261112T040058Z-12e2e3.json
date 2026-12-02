@@ -1,0 +1,116 @@
+{
+ "schema": "benchmark_result/1",
+ "benchmark_id": "shuttle_detection-20261112T040058Z-12e2e3",
+ "benchmark": "shuttle_detection",
+ "timestamp_utc": "2026-11-12T04:00:58+00:00",
+ "git": {
+  "commit": "d516b481483891e650677688f77f74cbfb2548a5",
+  "tracked_files_modified": true,
+  "note": "uncommitted changes exist; the commit alone does not reproduce the tree"
+ },
+ "model_id": "rt.shuttle-detector",
+ "model_sha256": "f26ba4eb87d5a1f44728396a0f324e3c351c8f7f06b58b0287ed7ce5484f92f2",
+ "config_hash": "91ee908c9c7585ce19090de78154a1d95771fbe6da9193402b75e80d16a2ed9e",
+ "config": {
+  "inventory": [
+   "roboflow-badminton-crsqf",
+   "clean-badminton-crsqf",
+   "roboflow-shuttle-4sodm",
+   "rfdetr-person-only",
+   "rfdetr-shuttle",
+   "roboflow-pose",
+   "clean-pose"
+  ]
+ },
+ "dataset_id": null,
+ "dataset_provenance": "NONE ELIGIBLE (see metrics.inventory)",
+ "data_kind": "NONE",
+ "ground_truth_version": null,
+ "environment": {
+  "python": "3.13.14",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+  "logical_cpus": 24,
+  "ram_gb": 63.7,
+  "torch": null,
+  "cuda": null,
+  "gpu": null,
+  "gpu_memory_gb": null
+ },
+ "resolution": null,
+ "frame_count": null,
+ "processing_seconds": null,
+ "metrics": {
+  "inventory": [
+   {
+    "collection": "clean-badminton-crsqf",
+    "labels": "person, racket, shuttle boxes",
+    "statuses": [
+     "NEEDS_LEGAL_REVIEW"
+    ],
+    "eligible_for_racket_or_shuttle_evaluation": false
+   },
+   {
+    "collection": "clean-pose",
+    "labels": "person keypoints only (no racket/shuttle labels)",
+    "statuses": [
+     "LICENSED_DATASET"
+    ],
+    "eligible_for_racket_or_shuttle_evaluation": false
+   },
+   {
+    "collection": "rfdetr-person-only",
+    "labels": "person, racket, shuttle boxes",
+    "statuses": [
+     "NEEDS_LEGAL_REVIEW"
+    ],
+    "eligible_for_racket_or_shuttle_evaluation": false
+   },
+   {
+    "collection": "rfdetr-shuttle",
+    "labels": "shuttle boxes",
+    "statuses": [
+     "NEEDS_LEGAL_REVIEW"
+    ],
+    "eligible_for_racket_or_shuttle_evaluation": false
+   },
+   {
+    "collection": "roboflow-badminton-crsqf",
+    "labels": "person, racket, shuttle boxes",
+    "statuses": [
+     "NEEDS_LEGAL_REVIEW"
+    ],
+    "eligible_for_racket_or_shuttle_evaluation": false
+   },
+   {
+    "collection": "roboflow-pose",
+    "labels": "person keypoints only (no racket/shuttle labels)",
+    "statuses": [
+     "LICENSED_DATASET"
+    ],
+    "eligible_for_racket_or_shuttle_evaluation": false
+   },
+   {
+    "collection": "roboflow-shuttle-4sodm",
+    "labels": "shuttle boxes",
+    "statuses": [
+     "NEEDS_LEGAL_REVIEW"
+    ],
+    "eligible_for_racket_or_shuttle_evaluation": false
+   }
+  ],
+  "eligible_collections": [],
+  "registry_hash_matches_disk": true,
+  "earlier_figures_not_reused": "earlier recall ~0.68 was measured on data now NEEDS_LEGAL_REVIEW"
+ },
+ "failure_count": 0,
+ "result": "NOT_EVALUATED_NO_ELIGIBLE_DATA",
+ "acceptance": null,
+ "limitations": [
+  "precision, recall, F1, mAP@50, mAP@50:95, small-object, blur, occlusion and trajectory-continuity strata all require labelled eligible frames; none exist",
+  "data requirement: >= 5,000 cleared frames from >= 10 sessions with per-frame racket boxes and shuttle centres, two annotators, adjudicated"
+ ],
+ "evidence": [
+  "config/dataset_provenance.json"
+ ]
+}

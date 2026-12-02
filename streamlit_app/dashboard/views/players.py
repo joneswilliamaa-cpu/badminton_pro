@@ -32,6 +32,7 @@ from streamlit_app.dashboard.components import player_card as PC          # noqa
 from streamlit_app.dashboard.pillars import movement_analysis as MO       # noqa: E402
 from streamlit_app.dashboard.pillars import player_analytics as PA        # noqa: E402
 from streamlit_app.services import match_format_service as MF          # noqa: E402
+from streamlit_app.services import output_safety as SAFE                # noqa: E402
 from streamlit_app.dashboard.components import format_notice as FN     # noqa: E402
 
 
@@ -162,9 +163,9 @@ def _detail(ctx, track) -> None:
     top = st.columns([5, 1])
     top[0].markdown(
         f"<div class='bd-head'><div>"
-        f"<h1 class='bd-title'>👤 {label}</h1>"
+        f"<h1 class='bd-title'>👤 {SAFE.text(label)}</h1>"
         f"<p class='bd-sub'>"
-        f"{PC.descriptor(track, ctx['index'], ST.position_for(ctx, track))}</p>"
+        f"{SAFE.text(PC.descriptor(track, ctx['index'], ST.position_for(ctx, track)))}</p>"
         f"</div></div>", unsafe_allow_html=True)
     if top[1].button("← All players", key="pl_back"):
         ST.select(None, ctx)
@@ -237,8 +238,9 @@ def _doubles_slots(ctx) -> None:
         if rejected:
             st.dataframe(rejected, hide_index=True, width="stretch")
         st.caption("court_invalid: no valid court on that frame · out_of_court: outside the "
-                   "court plus 0.7 m · third_in_half: a third person in one half (the two "
-                   "slot holders are kept) · no_free_slot: both slots of the half taken.")
+                   "court plus 0.7 m · third_in_half (doubles) / second_in_half (singles): "
+                   "one person more than the half has slots (the slot holders are kept) · "
+                   "no_free_slot: every slot of the half taken.")
         persistent = DSS.persistent_rows(ctx["analysis"])
         if persistent:
             st.markdown("**The persistent identity layer's own players** (not shown as cards)")

@@ -117,7 +117,8 @@ def ask(question: str,
     `players` and `bundles` are already resolved by the caller - the coach never chooses
     between ambiguous candidates, because that is a decision for a person.
     """
-    classification = MODES.classify(question)
+    from streamlit_app.services.ai_coach import capabilities as CAPS
+    classification = CAPS.classify(question)
     result: Dict[str, Any] = {
         "service_version": SERVICE_VERSION,
         "question": question,
@@ -288,8 +289,9 @@ def _answer(question: str,
     from streamlit_app.services.ai_coach import coach_fallback as FALLBACK
     from streamlit_app.services.ai_coach import insight_engine as ENGINE
     from streamlit_app.services.ai_coach import response_validator as RV
+    from streamlit_app.services.ai_coach import capabilities as CAPS
 
-    classification = MODES.classify(question)
+    classification = CAPS.classify(question)
     labels = [p.get("label") or p.get("track_id") for p in players or []]
     state = model_state()
 

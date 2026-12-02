@@ -1,0 +1,1013 @@
+{
+ "schema": "dataset_manifest/1",
+ "generated_at": "2026-11-10T18:26:46+00:00",
+ "generated_by": "scripts/build_dataset_manifest.py",
+ "location_note": "The data lives in dataset/, dataset_clean/ and rfdetr_data/; this manifest is kept in datasets/ as the dataset-level index.",
+ "rule": "A CC BY 4.0 label on an export is the uploader's statement. It does not clear the underlying images; each entry's third_party_content_status says how far that is known. No source annotation is modified by any governance step.",
+ "layers": [
+  "original_source",
+  "project_modified",
+  "training_ready_export",
+  "derived"
+ ],
+ "derived_note": "Derived media (extracted frames, feature caches) are tracked per file in config/dataset_provenance.json, not here.",
+ "datasets": [
+  {
+   "path": "dataset/badminton.v1i.coco",
+   "layer": "original_source",
+   "source_dataset": "roboflow:badminton-crsqf",
+   "present": true,
+   "identity": {
+    "id": "roboflow:badminton-crsqf",
+    "exact_name": "badminton",
+    "version": "v1 (2024-10-18 4:10pm)",
+    "export_date": "2025-12-15",
+    "creator_or_publisher": "Roboflow Universe workspace 'my-workspace-ix0sm' (\"Provided by a Roboflow user\")",
+    "creator_verified": false,
+    "source_url": "https://universe.roboflow.com/my-workspace-ix0sm/badminton-crsqf",
+    "images": 9900
+   },
+   "licence": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "licence_status": "NEEDS_REVIEW",
+    "third_party_content_status": "NEEDS_REVIEW",
+    "third_party_content_note": "Images are frames of numbered clips (00019_mp4 ... 00054_mp4). Where the clips came from, and who holds their copyright, is not recorded."
+   },
+   "attribution_text": "\"badminton\" (v1, 2024-10-18) by Roboflow Universe workspace my-workspace-ix0sm, https://universe.roboflow.com/my-workspace-ix0sm/badminton-crsqf, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified by this project: annotations cleaned, splits regrouped by clip, racket frames filtered, converted for RF-DETR training.",
+   "modifications": "none: original export as downloaded",
+   "clearance": "NOT CLEARED: the CC BY 4.0 label is the uploader's; whether it covers the underlying frames is NEEDS_REVIEW",
+   "original_metadata": {
+    "README.dataset.txt": {
+     "sha256": "77b175b57a1da0da86b7e673ab6de711747289dc6779e3631cc9c56b487dda9a",
+     "licence_line": "License: CC BY 4.0"
+    },
+    "README.roboflow.txt": {
+     "sha256": "b90e9f590b41d59403f11a1f98c48a59aa1e78865d0ac9c099f9a513ae484c0a",
+     "licence_line": null
+    }
+   },
+   "splits": {
+    "train": {
+     "images_on_disk": 8724,
+     "images_aggregate_sha256": "c428c4a8671ba2fe2061192c3d1522fe3b69dfa840572269449676b1cd3e4b2a",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "338fad5808573e7c733c13c247481f33cd362e5f032182f43adbe2fbfaaaca14",
+     "coco_images": 8724,
+     "coco_annotations": 35102,
+     "categories": [
+      "players",
+      "person",
+      "racket",
+      "shuttle"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    },
+    "valid": {
+     "images_on_disk": 786,
+     "images_aggregate_sha256": "d43be548a0af17fd8a3394b49d73e5b7d02d813e2f51457d57ddcc09aa1036f8",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "275e6ec73e39619c1beb786f3b0189896b19a92b12f89930bb3caa723fc315e5",
+     "coco_images": 786,
+     "coco_annotations": 3036,
+     "categories": [
+      "players",
+      "person",
+      "racket",
+      "shuttle"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    },
+    "test": {
+     "images_on_disk": 390,
+     "images_aggregate_sha256": "bf18f07902a354a55e75aa61785dbb1fe8f9b45d8cbc4b8a45c44b39d7619ca0",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "bd5f3e5baa1cb92bef458fa1c496a9100f65dd797e51d6c7a68d40c16ee1289b",
+     "coco_images": 390,
+     "coco_annotations": 1495,
+     "categories": [
+      "players",
+      "person",
+      "racket",
+      "shuttle"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    }
+   },
+   "relationships_intact": true
+  },
+  {
+   "path": "dataset/Shuttle.v2i.coco",
+   "layer": "original_source",
+   "source_dataset": "roboflow:shuttle-4sodm",
+   "present": true,
+   "identity": {
+    "id": "roboflow:shuttle-4sodm",
+    "exact_name": "Shuttle",
+    "version": "v2 (2023-11-07 3:09pm)",
+    "export_date": "2023-12-04",
+    "creator_or_publisher": "Roboflow Universe workspace 'badminton-rojkf' (\"Provided by a Roboflow user\")",
+    "creator_verified": false,
+    "source_url": "https://universe.roboflow.com/badminton-rojkf/shuttle-4sodm",
+    "images": 10750
+   },
+   "licence": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "licence_status": "NEEDS_REVIEW",
+    "third_party_content_status": "NEEDS_REVIEW",
+    "third_party_content_note": "Images are frames of numbered clips (for example 00269_mp4 ... 00490_mp4). Their origin and copyright holder are not recorded."
+   },
+   "attribution_text": "\"Shuttle\" (v2, 2023-11-07) by Roboflow Universe workspace badminton-rojkf, https://universe.roboflow.com/badminton-rojkf/shuttle-4sodm, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified by this project: de-augmented, merged with another set's shuttle labels, converted for RF-DETR training.",
+   "modifications": "none: original export as downloaded",
+   "clearance": "NOT CLEARED: the CC BY 4.0 label is the uploader's; whether it covers the underlying frames is NEEDS_REVIEW",
+   "original_metadata": {
+    "README.dataset.txt": {
+     "sha256": "f61ed6d22187946674176c572ceecf463f10e44bbea0d1ccc40d0226d41267e1",
+     "licence_line": "License: CC BY 4.0"
+    },
+    "README.roboflow.txt": {
+     "sha256": "04b599c79a6cf67ce760024ddc9e0df347a9eb8e12030ba0e7fc7ca3939809b1",
+     "licence_line": null
+    }
+   },
+   "splits": {
+    "train": {
+     "images_on_disk": 9408,
+     "images_aggregate_sha256": "9c211fb77f912db697c47a4ffeb17063148adb27bbcacd23aaa6cde2e8b1cbaf",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "066774b876d524a41c58d9847799cd28bf5290053dd469eb5a865d054b35f732",
+     "coco_images": 9408,
+     "coco_annotations": 12341,
+     "categories": [
+      "badminton-racket",
+      "shuttle"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    },
+    "valid": {
+     "images_on_disk": 894,
+     "images_aggregate_sha256": "c75bc90a1e33a362f7379b0c5a7ac2606c2d7670d0390e8619758da8149460cc",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "de85cdedab6965b31e9c151d1b9fd87f62c131d03c5d2e231848c77fd4730b9b",
+     "coco_images": 894,
+     "coco_annotations": 659,
+     "categories": [
+      "badminton-racket",
+      "shuttle"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    },
+    "test": {
+     "images_on_disk": 448,
+     "images_aggregate_sha256": "a429bae6d9a32c78948a627e9be31ff62113d58da09fac88a5509af4ce74ebc5",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "f525fe25f68fefdc4dea72109fc5796861da08cc6f2dbb2ba49690878431be58",
+     "coco_images": 448,
+     "coco_annotations": 329,
+     "categories": [
+      "badminton-racket",
+      "shuttle"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    }
+   },
+   "relationships_intact": true
+  },
+  {
+   "path": "dataset/shuttle.v1i.coco",
+   "layer": "original_source",
+   "source_dataset": "roboflow:shuttle-a3n01",
+   "present": true,
+   "identity": {
+    "id": "roboflow:shuttle-a3n01",
+    "exact_name": "shuttle",
+    "version": "v1 (2026-08-20 10:15pm)",
+    "export_date": "2026-08-20",
+    "creator_or_publisher": "Roboflow Universe workspace 'messi-z90nu' (\"Provided by a Roboflow user\")",
+    "creator_verified": false,
+    "source_url": "https://universe.roboflow.com/messi-z90nu/shuttle-a3n01",
+    "images": 2362
+   },
+   "licence": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "licence_status": "NEEDS_REVIEW",
+    "third_party_content_status": "BLOCKED",
+    "third_party_content_note": "Frames come from five named broadcast and tournament clips. Two file names contain 'BWF-TV' (YONEX US Open 2026; KFF Singapore Badminton Open 2026); the others name an all-India ranking tournament, a Kerala state ranking event and a Lin Dan vs Lee Chong Wei highlights video. The uploader's CC BY 4.0 label cannot grant rights in BWF TV broadcast footage that the uploader did not own. Commercial use of this set, and of the court model trained on it, needs a rights decision."
+   },
+   "attribution_text": "\"shuttle\" (v1, 2026-08-20) by Roboflow Universe workspace messi-z90nu, https://universe.roboflow.com/messi-z90nu/shuttle-a3n01, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified by this project: edge-clamped keypoints removed, splits regrouped by source clip.",
+   "modifications": "none: original export as downloaded",
+   "clearance": "NOT CLEARED: the CC BY 4.0 label is the uploader's; whether it covers the underlying frames is BLOCKED",
+   "original_metadata": {
+    "README.dataset.txt": {
+     "sha256": "01dc6da4a8f0fbc7550ba0d2706f71579748e8978e38ea2126bfac2e7420bf60",
+     "licence_line": "License: CC BY 4.0"
+    },
+    "README.roboflow.txt": {
+     "sha256": "72906f282d452e69e4097dc050e53142e5cc16ce845929fca0e9b986b0cf563f",
+     "licence_line": null
+    }
+   },
+   "splits": {
+    "train": {
+     "images_on_disk": 1653,
+     "images_aggregate_sha256": "d046e9a0a547245f1385663e9e740367e37f167bf12f26f324d7e6433f06d300",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "2b0ca9663343193d073b1726c2aa6d02ce175a8ff88dcb6cefa05526f785771d",
+     "coco_images": 1653,
+     "coco_annotations": 1653,
+     "categories": [
+      "shuttle",
+      "court"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    },
+    "valid": {
+     "images_on_disk": 354,
+     "images_aggregate_sha256": "6b0704c4f2eb48f91cb317f5c029aa3e6008b60e754f5ccfa9c0ee19a960438e",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "b936bf0f5127f0ed2da78a0bae1c5368763e03eb0b36ce49a5e41545e1a92fd5",
+     "coco_images": 354,
+     "coco_annotations": 354,
+     "categories": [
+      "shuttle",
+      "court"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    },
+    "test": {
+     "images_on_disk": 355,
+     "images_aggregate_sha256": "a2b7e7e0b7416a7ddf53d9b0ae9996c27fe66f30263202f689157241a38a6e9f",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "c5cd354bc1fa6a06325255936e036038cb6ddd871a54aebc497dfd055a377cc4",
+     "coco_images": 355,
+     "coco_annotations": 355,
+     "categories": [
+      "shuttle",
+      "court"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    }
+   },
+   "relationships_intact": true
+  },
+  {
+   "path": "dataset/Badminton-Pose-Estimation-Keypoints.v1-badminton-pose.coco",
+   "layer": "original_source",
+   "source_dataset": "roboflow:badminton-pose-estimation-keypoints",
+   "present": true,
+   "identity": {
+    "id": "roboflow:badminton-pose-estimation-keypoints",
+    "exact_name": "Badminton-Pose-Estimation-Keypoints",
+    "version": "v1 Badminton-Pose",
+    "export_date": "2026-04-28",
+    "creator_or_publisher": "Roboflow Universe workspace \"Badminton movement and Pose Estimation\" (badminton-movement-and-pose-estimation)",
+    "creator_verified": true,
+    "source_url": "https://universe.roboflow.com/badminton-movement-and-pose-estimation/badminton-pose-estimation-keypoints",
+    "images": 4157
+   },
+   "licence": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "licence_status": "VERIFIED",
+    "third_party_content_status": "NEEDS_REVIEW",
+    "third_party_content_note": "Frames include clips named after professional players (for example Chen-Long-Back-View, LCW-Side-View) and SAIT recordings. Their copyright holders are not recorded. The page lists 4151 images; the local export holds 4157."
+   },
+   "attribution_text": "\"Badminton-Pose-Estimation-Keypoints\" (v1) by Badminton movement and Pose Estimation, Roboflow Universe, https://universe.roboflow.com/badminton-movement-and-pose-estimation/badminton-pose-estimation-keypoints, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified by this project: keypoint order canonicalised, degenerate annotations removed, splits regrouped.",
+   "modifications": "none: original export as downloaded",
+   "clearance": "NOT CLEARED: the CC BY 4.0 label is the uploader's; whether it covers the underlying frames is NEEDS_REVIEW",
+   "original_metadata": {
+    "README.dataset.txt": {
+     "sha256": "abd58e28bd98fd17ec850c5bed04c9618704301c1932053373e4ae3cd11785b7",
+     "licence_line": "License: CC BY 4.0"
+    },
+    "README.roboflow.txt": {
+     "sha256": "3ddf0981d0f0583d2df934bacfc1f881cab60a058a5105f59a3fbda85051c60b",
+     "licence_line": null
+    }
+   },
+   "splits": {
+    "train": {
+     "images_on_disk": 2994,
+     "images_aggregate_sha256": "fb621b6f2d33939d9ecbcba2681a355cc2c588045e3f253d5dd5edd655ff5eb9",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "f5002833cbca02b0254eaa11c2e3d90605c4e14b2b099e0b77ce62228afecf8f",
+     "coco_images": 2994,
+     "coco_annotations": 3426,
+     "categories": [
+      "playing-Forhand",
+      "BackHand",
+      "ForeHand",
+      "Lift",
+      "NetShot",
+      "ReadyPosition",
+      "Service",
+      "Smash"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    },
+    "valid": {
+     "images_on_disk": 761,
+     "images_aggregate_sha256": "1ddd7ef66863fc83fceab4eca832c2baf17742390d7f0c81629b98eddbf4daa1",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "0d20d915257ce3ddbcad28b4514a4315a39bf18fc12b3badf36d10596062da1c",
+     "coco_images": 761,
+     "coco_annotations": 894,
+     "categories": [
+      "playing-Forhand",
+      "BackHand",
+      "ForeHand",
+      "Lift",
+      "NetShot",
+      "ReadyPosition",
+      "Service",
+      "Smash"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    },
+    "test": {
+     "images_on_disk": 402,
+     "images_aggregate_sha256": "169bebd3ec5549f2cc4313eb7b77e3687f7b608f5f2267dc5b92c63487e713eb",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "aec8aaeca38204a006d1bfcde04c79b1d56290af68167a840ea6ba0cf7f7d946",
+     "coco_images": 402,
+     "coco_annotations": 465,
+     "categories": [
+      "playing-Forhand",
+      "BackHand",
+      "ForeHand",
+      "Lift",
+      "NetShot",
+      "ReadyPosition",
+      "Service",
+      "Smash"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    }
+   },
+   "relationships_intact": true
+  },
+  {
+   "path": "dataset_clean/badminton.v1i.coco",
+   "layer": "project_modified",
+   "source_dataset": "roboflow:badminton-crsqf",
+   "present": true,
+   "identity": {
+    "id": "roboflow:badminton-crsqf",
+    "exact_name": "badminton",
+    "version": "v1 (2024-10-18 4:10pm)",
+    "export_date": "2025-12-15",
+    "creator_or_publisher": "Roboflow Universe workspace 'my-workspace-ix0sm' (\"Provided by a Roboflow user\")",
+    "creator_verified": false,
+    "source_url": "https://universe.roboflow.com/my-workspace-ix0sm/badminton-crsqf",
+    "images": 9900
+   },
+   "licence": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "licence_status": "NEEDS_REVIEW",
+    "third_party_content_status": "NEEDS_REVIEW",
+    "third_party_content_note": "Images are frames of numbered clips (00019_mp4 ... 00054_mp4). Where the clips came from, and who holds their copyright, is not recorded."
+   },
+   "attribution_text": "\"badminton\" (v1, 2024-10-18) by Roboflow Universe workspace my-workspace-ix0sm, https://universe.roboflow.com/my-workspace-ix0sm/badminton-crsqf, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified by this project: annotations cleaned, splits regrouped by clip, racket frames filtered, converted for RF-DETR training.",
+   "modifications": [
+    "Annotation schema cleaned: unused placeholder category dropped, category ids re-indexed, degenerate boxes removed (remediate.py, written to dataset_clean/; originals untouched)",
+    "Splits regrouped by source clip so no clip spans train and test",
+    "Racket set filtered at frame level to frames whose rackets were completely labelled (build_racket.py)",
+    "Converted to the RF-DETR training layout (build_rfdetr.py, build_shuttle.py)"
+   ],
+   "clearance": "NOT CLEARED: the CC BY 4.0 label is the uploader's; whether it covers the underlying frames is NEEDS_REVIEW",
+   "original_metadata": {
+    "groups.json": {
+     "sha256": "2320cf1b7c8a66d9cbd6a5c24dc2cdda3f59e635fcdaf80e9cc741dba58da246"
+    }
+   },
+   "splits": {
+    "train": {
+     "images_on_disk": 7010,
+     "images_aggregate_sha256": "c564335b1907ffff086cb61360c6a4b5389ae1e24429637c9e59b6470881c276",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "1c2bf5b9b9f40c159b10e5acdd2c9dbb59239ca559ffc920ae83bc6f447b3716",
+     "coco_images": 7010,
+     "coco_annotations": 27730,
+     "categories": [
+      "person",
+      "racket",
+      "shuttle"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    },
+    "valid": {
+     "images_on_disk": 1484,
+     "images_aggregate_sha256": "ff367ffde4c0f4ffce2e5e7263fc5b7842a88323dcbc8cbd282a5b7cd9092272",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "2c67d27c52954f6d02cf1ea586feabc18b7803641d63f5686f180d8429dd23d5",
+     "coco_images": 1484,
+     "coco_annotations": 5957,
+     "categories": [
+      "person",
+      "racket",
+      "shuttle"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    },
+    "test": {
+     "images_on_disk": 1406,
+     "images_aggregate_sha256": "b728dee7190ec9e12d8947d1f5a3717c1aa6b10d56e59cd32b2ccb8ce3d25adc",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "488ee462baebe7ee0c67cb0802dd2a3805e3e3bed38022b0dee450b39f13dad5",
+     "coco_images": 1406,
+     "coco_annotations": 5946,
+     "categories": [
+      "person",
+      "racket",
+      "shuttle"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    }
+   },
+   "relationships_intact": true
+  },
+  {
+   "path": "dataset_clean/Badminton-Pose-Estimation-Keypoints.v1-badminton-pose.coco",
+   "layer": "project_modified",
+   "source_dataset": "roboflow:badminton-pose-estimation-keypoints",
+   "present": true,
+   "identity": {
+    "id": "roboflow:badminton-pose-estimation-keypoints",
+    "exact_name": "Badminton-Pose-Estimation-Keypoints",
+    "version": "v1 Badminton-Pose",
+    "export_date": "2026-04-28",
+    "creator_or_publisher": "Roboflow Universe workspace \"Badminton movement and Pose Estimation\" (badminton-movement-and-pose-estimation)",
+    "creator_verified": true,
+    "source_url": "https://universe.roboflow.com/badminton-movement-and-pose-estimation/badminton-pose-estimation-keypoints",
+    "images": 4157
+   },
+   "licence": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "licence_status": "VERIFIED",
+    "third_party_content_status": "NEEDS_REVIEW",
+    "third_party_content_note": "Frames include clips named after professional players (for example Chen-Long-Back-View, LCW-Side-View) and SAIT recordings. Their copyright holders are not recorded. The page lists 4151 images; the local export holds 4157."
+   },
+   "attribution_text": "\"Badminton-Pose-Estimation-Keypoints\" (v1) by Badminton movement and Pose Estimation, Roboflow Universe, https://universe.roboflow.com/badminton-movement-and-pose-estimation/badminton-pose-estimation-keypoints, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified by this project: keypoint order canonicalised, degenerate annotations removed, splits regrouped.",
+   "modifications": [
+    "Keypoint categories remapped onto one canonical joint order, num_keypoints added, degenerate annotations removed (remediate.py, written to dataset_clean/)",
+    "Splits regrouped by source group"
+   ],
+   "clearance": "NOT CLEARED: the CC BY 4.0 label is the uploader's; whether it covers the underlying frames is NEEDS_REVIEW",
+   "original_metadata": {
+    "groups.json": {
+     "sha256": "df0b095dddc10c88d5c5c9ef4c975cb719b8cee210b0c038fef5c9ba474c37fe"
+    }
+   },
+   "splits": {
+    "train": {
+     "images_on_disk": 2941,
+     "images_aggregate_sha256": "68d2c2c14970257bf411b6d53412798981437c739a866a03229d867093ff24a7",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "2dc6e9062f8ed116d071d3cd90b69e3b8b57213d3f26e5ecb595584cfe7cafc4",
+     "coco_images": 2941,
+     "coco_annotations": 3346,
+     "categories": [
+      "BackHand",
+      "ForeHand",
+      "Lift",
+      "NetShot",
+      "ReadyPosition",
+      "Service",
+      "Smash"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    },
+    "valid": {
+     "images_on_disk": 627,
+     "images_aggregate_sha256": "c41048235f6bccf6e08b88a405c5dea5e8a72e4fb2d11ab5183970ef81c4211e",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "9fc77434779e099d917f32b163a08883da8b48a13a6b2761be1bb741e12d04d5",
+     "coco_images": 627,
+     "coco_annotations": 719,
+     "categories": [
+      "BackHand",
+      "ForeHand",
+      "Lift",
+      "NetShot",
+      "ReadyPosition",
+      "Service",
+      "Smash"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    },
+    "test": {
+     "images_on_disk": 589,
+     "images_aggregate_sha256": "a9b7bf5ffda48c973caffd2c489e3902bf4421e6a4d486e882a175320149d553",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "a62d1cdb9ede53dd49c4654bd8ed6799bb6053830c5081025f26aff77e716b01",
+     "coco_images": 589,
+     "coco_annotations": 719,
+     "categories": [
+      "BackHand",
+      "ForeHand",
+      "Lift",
+      "NetShot",
+      "ReadyPosition",
+      "Service",
+      "Smash"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    }
+   },
+   "relationships_intact": true
+  },
+  {
+   "path": "dataset_clean/court_corner",
+   "layer": "project_modified",
+   "source_dataset": null,
+   "present": true,
+   "identity": {
+    "id": null,
+    "note": "no source record is kept with this export"
+   },
+   "clearance": "UNKNOWN_PROVENANCE",
+   "original_metadata": {
+    "scenes.json": {
+     "sha256": "3aefd5c03340e3034b4f5e09879e7f767b628823ef35567e8aa579dc54e380c8"
+    }
+   },
+   "splits": {
+    "train": {
+     "images_on_disk": 371,
+     "images_aggregate_sha256": "4282d2a86fd9a999775ebffe55b59906f51039c800fe7cbc63e4a8d6857529af",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "4b71d3b0d33e2808b023d58e06501b1ff8f9e03dc287d859bbe52f0ac11f6451",
+     "coco_images": 371,
+     "coco_annotations": 371,
+     "categories": [
+      "court"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    },
+    "valid": {
+     "images_on_disk": 95,
+     "images_aggregate_sha256": "befea0a902e37318d07c82dd212c692f99bbfb45b5bf024edbb0c3d078c44e44",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "bee95de666e5da93c1c1990687bf2c0d287caedca45b141cdca1df80a22fa17d",
+     "coco_images": 95,
+     "coco_annotations": 95,
+     "categories": [
+      "court"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    },
+    "test": {
+     "images_on_disk": 228,
+     "images_aggregate_sha256": "079a03da1824b67974615687acfae57615eadd62f03c1c82cfe53a5ddb90d7bc",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "37533803d8f8e5f69823a82329ce1e546655083056284f8f0714bccd7fd7ff70",
+     "coco_images": 228,
+     "coco_annotations": 228,
+     "categories": [
+      "court"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    }
+   },
+   "relationships_intact": true
+  },
+  {
+   "path": "rfdetr_data/person_only",
+   "layer": "training_ready_export",
+   "source_dataset": "roboflow:badminton-crsqf",
+   "present": true,
+   "identity": {
+    "id": "roboflow:badminton-crsqf",
+    "exact_name": "badminton",
+    "version": "v1 (2024-10-18 4:10pm)",
+    "export_date": "2025-12-15",
+    "creator_or_publisher": "Roboflow Universe workspace 'my-workspace-ix0sm' (\"Provided by a Roboflow user\")",
+    "creator_verified": false,
+    "source_url": "https://universe.roboflow.com/my-workspace-ix0sm/badminton-crsqf",
+    "images": 9900
+   },
+   "licence": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "licence_status": "NEEDS_REVIEW",
+    "third_party_content_status": "NEEDS_REVIEW",
+    "third_party_content_note": "Images are frames of numbered clips (00019_mp4 ... 00054_mp4). Where the clips came from, and who holds their copyright, is not recorded."
+   },
+   "attribution_text": "\"badminton\" (v1, 2024-10-18) by Roboflow Universe workspace my-workspace-ix0sm, https://universe.roboflow.com/my-workspace-ix0sm/badminton-crsqf, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified by this project: annotations cleaned, splits regrouped by clip, racket frames filtered, converted for RF-DETR training.",
+   "modifications": [
+    "Annotation schema cleaned: unused placeholder category dropped, category ids re-indexed, degenerate boxes removed (remediate.py, written to dataset_clean/; originals untouched)",
+    "Splits regrouped by source clip so no clip spans train and test",
+    "Racket set filtered at frame level to frames whose rackets were completely labelled (build_racket.py)",
+    "Converted to the RF-DETR training layout (build_rfdetr.py, build_shuttle.py)"
+   ],
+   "clearance": "NOT CLEARED: the CC BY 4.0 label is the uploader's; whether it covers the underlying frames is NEEDS_REVIEW",
+   "original_metadata": {},
+   "splits": {
+    "train": {
+     "images_on_disk": 6984,
+     "images_aggregate_sha256": "80c2b3c03f2ab5e3db859b46aaed75637d5bf0840626a20e12921636150c62dd",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "1d0f76161f136baa03f10e1d1377ee98d829cd542cbf66903acefa260ae19fa6",
+     "coco_images": 6984,
+     "coco_annotations": 13928,
+     "categories": [
+      "person"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    },
+    "valid": {
+     "images_on_disk": 1479,
+     "images_aggregate_sha256": "694c32c8e0537fff893ce0104e24212e6c3e8b8e4bbd0677719a37f2c6550940",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "4c4652f906461583db26d37ce462ca7573ca7635ea9ec0d85dfd002c4af7f57b",
+     "coco_images": 1479,
+     "coco_annotations": 2942,
+     "categories": [
+      "person"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    },
+    "test": {
+     "images_on_disk": 1404,
+     "images_aggregate_sha256": "16ecf790a9aac7b8f1a736237d22b75782b54f6cbba98e877aef98995366b691",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "7bee420519bec8d0ee223e7305b3289ae99d152fbb68f718d3561e2e219d3e7a",
+     "coco_images": 1404,
+     "coco_annotations": 2792,
+     "categories": [
+      "person"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    }
+   },
+   "relationships_intact": true
+  },
+  {
+   "path": "rfdetr_data/person_racket",
+   "layer": "training_ready_export",
+   "source_dataset": "roboflow:badminton-crsqf",
+   "present": true,
+   "identity": {
+    "id": "roboflow:badminton-crsqf",
+    "exact_name": "badminton",
+    "version": "v1 (2024-10-18 4:10pm)",
+    "export_date": "2025-12-15",
+    "creator_or_publisher": "Roboflow Universe workspace 'my-workspace-ix0sm' (\"Provided by a Roboflow user\")",
+    "creator_verified": false,
+    "source_url": "https://universe.roboflow.com/my-workspace-ix0sm/badminton-crsqf",
+    "images": 9900
+   },
+   "licence": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "licence_status": "NEEDS_REVIEW",
+    "third_party_content_status": "NEEDS_REVIEW",
+    "third_party_content_note": "Images are frames of numbered clips (00019_mp4 ... 00054_mp4). Where the clips came from, and who holds their copyright, is not recorded."
+   },
+   "attribution_text": "\"badminton\" (v1, 2024-10-18) by Roboflow Universe workspace my-workspace-ix0sm, https://universe.roboflow.com/my-workspace-ix0sm/badminton-crsqf, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified by this project: annotations cleaned, splits regrouped by clip, racket frames filtered, converted for RF-DETR training.",
+   "modifications": [
+    "Annotation schema cleaned: unused placeholder category dropped, category ids re-indexed, degenerate boxes removed (remediate.py, written to dataset_clean/; originals untouched)",
+    "Splits regrouped by source clip so no clip spans train and test",
+    "Racket set filtered at frame level to frames whose rackets were completely labelled (build_racket.py)",
+    "Converted to the RF-DETR training layout (build_rfdetr.py, build_shuttle.py)"
+   ],
+   "clearance": "NOT CLEARED: the CC BY 4.0 label is the uploader's; whether it covers the underlying frames is NEEDS_REVIEW",
+   "original_metadata": {
+    "WARNING.txt": {
+     "sha256": "9a35fe10d09821a18446be4f029601e672755b98e1dd8e3c4029770ce08913d9"
+    }
+   },
+   "splits": {
+    "train": {
+     "images_on_disk": 7002,
+     "images_aggregate_sha256": "121465d554b83a42096427a9cfd01d53de00247b6cb43cda3ed2a746bdcbbfb3",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "51ceb0b5c5ba40d6d5a324573c080b020ad6e71a9aab0fa29e0de9e1232ba578",
+     "coco_images": 7002,
+     "coco_annotations": 22417,
+     "categories": [
+      "person",
+      "racket"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    },
+    "valid": {
+     "images_on_disk": 1483,
+     "images_aggregate_sha256": "f1e8886bcd70448659c1aa2506b0f612e0db4f1196f327720f970f0faa1599b2",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "9a5c81a62094c26fb2eec1759d796c91b4075159785e41b697fd9d79b40b1528",
+     "coco_images": 1483,
+     "coco_annotations": 4789,
+     "categories": [
+      "person",
+      "racket"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    },
+    "test": {
+     "images_on_disk": 1405,
+     "images_aggregate_sha256": "4baa556cb95c2fe62ea30853a5d8ec32e71cf685e555cf8965eafb36f048bcfb",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "95d0332fdafcd5030e2e5c5b9150a50b0875a44984cc37ba0a3939edbe403c46",
+     "coco_images": 1405,
+     "coco_annotations": 4754,
+     "categories": [
+      "person",
+      "racket"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    }
+   },
+   "relationships_intact": true
+  },
+  {
+   "path": "rfdetr_data/racket_clean",
+   "layer": "training_ready_export",
+   "source_dataset": "roboflow:badminton-crsqf",
+   "present": true,
+   "identity": {
+    "id": "roboflow:badminton-crsqf",
+    "exact_name": "badminton",
+    "version": "v1 (2024-10-18 4:10pm)",
+    "export_date": "2025-12-15",
+    "creator_or_publisher": "Roboflow Universe workspace 'my-workspace-ix0sm' (\"Provided by a Roboflow user\")",
+    "creator_verified": false,
+    "source_url": "https://universe.roboflow.com/my-workspace-ix0sm/badminton-crsqf",
+    "images": 9900
+   },
+   "licence": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "licence_status": "NEEDS_REVIEW",
+    "third_party_content_status": "NEEDS_REVIEW",
+    "third_party_content_note": "Images are frames of numbered clips (00019_mp4 ... 00054_mp4). Where the clips came from, and who holds their copyright, is not recorded."
+   },
+   "attribution_text": "\"badminton\" (v1, 2024-10-18) by Roboflow Universe workspace my-workspace-ix0sm, https://universe.roboflow.com/my-workspace-ix0sm/badminton-crsqf, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified by this project: annotations cleaned, splits regrouped by clip, racket frames filtered, converted for RF-DETR training.",
+   "modifications": [
+    "Annotation schema cleaned: unused placeholder category dropped, category ids re-indexed, degenerate boxes removed (remediate.py, written to dataset_clean/; originals untouched)",
+    "Splits regrouped by source clip so no clip spans train and test",
+    "Racket set filtered at frame level to frames whose rackets were completely labelled (build_racket.py)",
+    "Converted to the RF-DETR training layout (build_rfdetr.py, build_shuttle.py)"
+   ],
+   "clearance": "NOT CLEARED: the CC BY 4.0 label is the uploader's; whether it covers the underlying frames is NEEDS_REVIEW",
+   "original_metadata": {
+    "groups.json": {
+     "sha256": "9d9b3dacf4f425293c5ef973401c7839b462431708456c830f6d5929678a3940"
+    }
+   },
+   "splits": {
+    "train": {
+     "images_on_disk": 2964,
+     "images_aggregate_sha256": "54f8aa89b775af8d8e45e308e43415f0622e435b494be53190f2f621141b062d",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "f1118cbfd1504a0aaefdb009c45b7506d16f46e53821196c9d2ce4b23265fbdd",
+     "coco_images": 2964,
+     "coco_annotations": 5930,
+     "categories": [
+      "racket"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    },
+    "valid": {
+     "images_on_disk": 639,
+     "images_aggregate_sha256": "5390a02044177a010bfc2018b66cdb33cbd073a24c20c0cda511149ec97eaa33",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "09c87240b591d8c48888e1375a4946a5c55f9741c21c8817788eb0d66edad148",
+     "coco_images": 639,
+     "coco_annotations": 1277,
+     "categories": [
+      "racket"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    },
+    "test": {
+     "images_on_disk": 637,
+     "images_aggregate_sha256": "5dab74eb4853cf95c77853baf1be100e892be49937a94cbea3781454b3051855",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "a82370fcaeb6d2009ced3f818c09eeafc0709dbf8f00735a07801aa7c21df00b",
+     "coco_images": 637,
+     "coco_annotations": 1274,
+     "categories": [
+      "racket"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    }
+   },
+   "relationships_intact": true
+  },
+  {
+   "path": "rfdetr_data/shuttle_merged",
+   "layer": "training_ready_export",
+   "source_dataset": "roboflow:shuttle-4sodm+roboflow:badminton-crsqf",
+   "present": true,
+   "identity": {
+    "id": "roboflow:shuttle-4sodm+roboflow:badminton-crsqf",
+    "note": "derived from these sources; attribution follows each source's attribution_text"
+   },
+   "clearance": "NOT CLEARED: inherits its sources' status",
+   "original_metadata": {
+    "NOTES.txt": {
+     "sha256": "112eabac2fe47bb954e019849e52a1c08164dcdcb60dbdfa6add5b16f535ff11"
+    },
+    "groups.json": {
+     "sha256": "69882153588d8cdc980ba681e8e8a0c2167985ee2943195bfedad7ddcba77983"
+    }
+   },
+   "splits": {
+    "train": {
+     "images_on_disk": 8945,
+     "images_aggregate_sha256": "08495e4f6eecae3f50fb7a066a46a70ddafdf78ecb04064dec18b0b8771ca5b6",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "a5780867be57f03e1934cf06339322ce95ee97e3b4c2581e3a11756942cf133f",
+     "coco_images": 8945,
+     "coco_annotations": 8966,
+     "categories": [
+      "shuttle"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    },
+    "valid": {
+     "images_on_disk": 1936,
+     "images_aggregate_sha256": "6b039caaceae733547251f2d8e32405a93bc04a4296693989d85a6dd9be6da6b",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "05678be2f9430dfb3dfc2852c3dd0ff13b15959e37cf73b243e680b7d6f6f3f7",
+     "coco_images": 1936,
+     "coco_annotations": 1930,
+     "categories": [
+      "shuttle"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    },
+    "test": {
+     "images_on_disk": 1926,
+     "images_aggregate_sha256": "349fb637e8051e7ea3b298f5e6f009eeef93bb9f87c3dd6b97f1908afdeb40c2",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "6abcc7cc5cff74c08bf5d1f7c2597d913763cbe538a4b32e5eddd0db2ac22f06",
+     "coco_images": 1926,
+     "coco_annotations": 1853,
+     "categories": [
+      "shuttle"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    }
+   },
+   "relationships_intact": true
+  },
+  {
+   "path": "rfdetr_data/shuttle_tiled",
+   "layer": "training_ready_export",
+   "source_dataset": "roboflow:shuttle-4sodm+roboflow:badminton-crsqf",
+   "present": true,
+   "identity": {
+    "id": "roboflow:shuttle-4sodm+roboflow:badminton-crsqf",
+    "note": "derived from these sources; attribution follows each source's attribution_text"
+   },
+   "clearance": "NOT CLEARED: inherits its sources' status",
+   "original_metadata": {},
+   "splits": {
+    "train": {
+     "images_on_disk": 20054,
+     "images_aggregate_sha256": "6f3bbe18607bcec5a8f67dbb93cf5d7c25903c43337df3ac85693d8e75ad27ec",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "5505ecf82cf51638a97e1c1eb263add38d96a4790ffe407763d4354b24a3d3d3",
+     "coco_images": 20054,
+     "coco_annotations": 15066,
+     "categories": [
+      "shuttle"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    },
+    "valid": {
+     "images_on_disk": 4456,
+     "images_aggregate_sha256": "1f00b9197b4ae8d224ee2d62ffd8611c9a8b0054af00b103c891730b2af77e55",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "09da017ec6ee9ff27eccef31c83801c5a98a859365467489f6ca19cce6f321d6",
+     "coco_images": 4456,
+     "coco_annotations": 3340,
+     "categories": [
+      "shuttle"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    },
+    "test": {
+     "images_on_disk": 4430,
+     "images_aggregate_sha256": "acf4d7c5b57a8549a4d89b0d206f5457221aec759856dffd8ad088766a0af730",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "4300de572ff22005382ccbd851fb3604615381a4864ba19580bcc4a64d6dd2b0",
+     "coco_images": 4430,
+     "coco_annotations": 3332,
+     "categories": [
+      "shuttle"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    }
+   },
+   "relationships_intact": true
+  },
+  {
+   "path": "rfdetr_data/shuttle_targeted",
+   "layer": "training_ready_export",
+   "source_dataset": "roboflow:shuttle-4sodm+roboflow:badminton-crsqf",
+   "present": true,
+   "identity": {
+    "id": "roboflow:shuttle-4sodm+roboflow:badminton-crsqf",
+    "note": "derived from these sources; attribution follows each source's attribution_text"
+   },
+   "clearance": "NOT CLEARED: inherits its sources' status",
+   "original_metadata": {},
+   "splits": {
+    "train": {
+     "images_on_disk": 24158,
+     "images_aggregate_sha256": "78e32a8cb0d9a5eea5eb8f5af9847692146022a311d2243892bad357042b7b2e",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "6e786355ea930a13ac9bbe7d2f8624037759a1569f3b170aa573ccd0ea81cd50",
+     "coco_images": 24158,
+     "coco_annotations": 18149,
+     "categories": [
+      "shuttle"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    },
+    "valid": {
+     "images_on_disk": 4456,
+     "images_aggregate_sha256": "1f00b9197b4ae8d224ee2d62ffd8611c9a8b0054af00b103c891730b2af77e55",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "09da017ec6ee9ff27eccef31c83801c5a98a859365467489f6ca19cce6f321d6",
+     "coco_images": 4456,
+     "coco_annotations": 3340,
+     "categories": [
+      "shuttle"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    },
+    "test": {
+     "images_on_disk": 4430,
+     "images_aggregate_sha256": "acf4d7c5b57a8549a4d89b0d206f5457221aec759856dffd8ad088766a0af730",
+     "annotation_file": "_annotations.coco.json",
+     "annotation_sha256": "4300de572ff22005382ccbd851fb3604615381a4864ba19580bcc4a64d6dd2b0",
+     "coco_images": 4430,
+     "coco_annotations": 3332,
+     "categories": [
+      "shuttle"
+     ],
+     "annotated_images_missing_on_disk": 0,
+     "images_without_annotation_entry": 0
+    }
+   },
+   "relationships_intact": true
+  },
+  {
+   "path": "dataset/BFMD_data/annotations",
+   "layer": "original_source",
+   "source_dataset": "dataset:bfmd",
+   "present": true,
+   "note": "BFMD annotations (no licence declared; research only). Kept; only the videos are quarantined.",
+   "files": 117,
+   "bytes": 1825385381,
+   "aggregate_sha256": "f80a2ef8363da75e11b492d3d204619580c9cd586491a0bd9725c62929f9d463",
+   "clearance": "RESEARCH_ONLY"
+  }
+ ]
+}

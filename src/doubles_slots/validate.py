@@ -39,17 +39,18 @@ HIGH, MEDIUM, LOW = "HIGH", "MEDIUM", "LOW"
 
 
 class SlotValidator:
-    def __init__(self):
+    def __init__(self, slots=None):
+        self.slots = tuple(slots or ALL_SLOTS)
         self.frames = 0
         self.blind = 0
         self.all_four = 0
-        self.present = {s: 0 for s in ALL_SLOTS}
-        self.held_blind = {s: 0 for s in ALL_SLOTS}
-        self.steps = {s: [] for s in ALL_SLOTS}
-        self.teleports: Dict[str, List[dict]] = {s: [] for s in ALL_SLOTS}
-        self.position_jumps = {s: 0 for s in ALL_SLOTS}
+        self.present = {s: 0 for s in self.slots}
+        self.held_blind = {s: 0 for s in self.slots}
+        self.steps = {s: [] for s in self.slots}
+        self.teleports: Dict[str, List[dict]] = {s: [] for s in self.slots}
+        self.position_jumps = {s: 0 for s in self.slots}
         self._last: Dict[str, Optional[Tuple[int, float, float, int]]] = {s: None
-                                                                          for s in ALL_SLOTS}
+                                                                          for s in self.slots}
 
     def update(self, frame: int, blind: bool, assigned: Dict[str, Tuple[int, str]],
                positions: Dict[str, Tuple[float, float]]) -> None:
@@ -59,7 +60,7 @@ class SlotValidator:
             for s in assigned:
                 self.held_blind[s] += 1
             return
-        if all(s in positions for s in ALL_SLOTS):
+        if all(s in positions for s in self.slots):
             self.all_four += 1
         for s, (x, y) in positions.items():
             self.present[s] += 1
@@ -83,9 +84,9 @@ class SlotValidator:
     def summary(self, events: List[dict]) -> dict:
         seen = self.frames - self.blind
         hand = {s: [e for e in events if e.get("kind") == "SLOT_HANDOVER" and e["slot"] == s]
-                for s in ALL_SLOTS}
+                for s in self.slots}
         slots = {}
-        for s in ALL_SLOTS:
+        for s in self.slots:
             recall = round(self.present[s] / seen, 3) if seen else 0.0
             cold = [e for e in hand[s] if e["method"] == COLD_FILL]
             reid = [e for e in hand[s] if e["method"] == REID]
@@ -115,6 +116,11 @@ class SlotValidator:
         return {
             "frames": self.frames,
             "blind_frames": self.blind,
+            # every slot positioned at once (four in doubles, two in singles); the all_four_*
+            # names are kept for the documents written before singles existed
+            "slot_count": len(self.slots),
+            "all_slots_frames": self.all_four,
+            "all_slots_coverage": round(self.all_four / seen, 3) if seen else 0.0,
             "all_four_frames": self.all_four,
             "all_four_coverage": round(self.all_four / seen, 3) if seen else 0.0,
             "slots": slots,

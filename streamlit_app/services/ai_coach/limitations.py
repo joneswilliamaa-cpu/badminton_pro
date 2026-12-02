@@ -45,6 +45,13 @@ def collect(bundles: Optional[Sequence[Dict[str, Any]]] = None,
 
     out: List[str] = []
 
+    # Stated first, because it is about the numbers most answers quote: distance and speed
+    # are experimental (movement_reliability), so the coach never presents them as
+    # established facts.
+    from streamlit_app.services import movement_reliability as MR
+    if MR.applies_to(bundles):
+        out.append(MR.LIMITATION)
+
     if comparability:
         status = comparability.get("status")
         if status == "NOT_COMPARABLE":

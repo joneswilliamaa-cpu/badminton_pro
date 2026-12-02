@@ -10,7 +10,8 @@ MECHANISMS (from COURTSIDE's doubles tracker; numbers are its own, in court metr
                   it; the radius widens with the travel the slot's own velocity implies
   3 optimal       re-ID and cold fill are scored together and solved exactly (<= 2 x 2)
   4 sticky halves a track keeps its half unless it shows on the other side HALF_FLIP_FRAMES running
-  + at most two players per half; a third is rejected THIRD_IN_HALF
+  + at most two players per half (doubles; one in singles); the next is rejected THIRD_IN_HALF
+    (SECOND_IN_HALF in singles)
   + one id holds one slot and one slot one id: giving a slot to an id takes it from any other id
 
 CHANGED FROM COURTSIDE, because this project's records have what its tracker never saw
@@ -33,6 +34,14 @@ COURT_W, COURT_L = 6.1, 13.4
 NET_Y = COURT_L / 2.0                       # this project's frame: far half is y < NET_Y
 SLOTS = {"near": ("near", "near2"), "far": ("far", "far2")}
 ALL_SLOTS = ("near", "near2", "far", "far2")
+# Singles: one slot per half. Same mechanisms, capacity one; a second in-court person in a half
+# is rejected SECOND_IN_HALF (an umpire, a line judge, a coach, a duplicate box).
+SINGLES_SLOTS = {"near": ("near",), "far": ("far",)}
+LAYOUTS = {"doubles": SLOTS, "singles": SINGLES_SLOTS}
+
+
+def slots_of(layout: Dict[str, Tuple[str, ...]]) -> Tuple[str, ...]:
+    return tuple(s for half in ("near", "far") for s in layout[half])
 
 REID_RADIUS_M = 1.5
 REID_SLACK = 1.0
@@ -49,6 +58,7 @@ PERSISTENCE, REID, COLD_FILL, HELD_BLIND = "PERSISTENCE", "REID", "COLD_FILL", "
 NOT_A_PLAYER, NO_COURT_POSITION, OUT_OF_COURT = "NOT_A_PLAYER", "NO_COURT_POSITION", "OUT_OF_COURT"
 COURT_INVALID, NO_TRACK_ID, DUPLICATE_TRACK = "COURT_INVALID", "NO_TRACK_ID", "DUPLICATE_TRACK"
 THIRD_IN_HALF, NO_FREE_SLOT = "THIRD_IN_HALF", "NO_FREE_SLOT"
+SECOND_IN_HALF = "SECOND_IN_HALF"
 
 
 def half_of(y: float) -> str:
@@ -183,16 +193,20 @@ def detections(record: Dict[str, Any]) -> Tuple[List[Det], List[Dict[str, Any]]]
 
 @dataclass
 class SlotAssigner:
+    layout: Dict[str, Tuple[str, ...]] = field(default_factory=lambda: SLOTS)
     slot_of_tid: Dict[int, str] = field(default_factory=dict)
     half_of_tid: Dict[int, str] = field(default_factory=dict)
-    state: Dict[str, SlotState] = field(default_factory=lambda: {s: SlotState()
-                                                                 for s in ALL_SLOTS})
+    state: Dict[str, SlotState] = field(default_factory=dict)
     events: List[Dict[str, Any]] = field(default_factory=list)
     rejected: List[Dict[str, Any]] = field(default_factory=list)
     _disagree: Dict[int, int] = field(default_factory=dict)
     _seen: Dict[int, int] = field(default_factory=dict)
     _last_prune: int = 0
     blind_frames: int = 0
+
+    def __post_init__(self):
+        for s in slots_of(self.layout):
+            self.state.setdefault(s, SlotState())
 
     def observe(self, record: Dict[str, Any]) -> Dict[str, Tuple[int, str]]:
         """One stored frame record -> {slot: (tid, method)}; rejections go to `rejected`."""
@@ -274,12 +288,14 @@ class SlotAssigner:
         for d in dets:
             by_half[self._half_for(frame, d)].append(d)
         self._prune(frame)
-        for half, slots in SLOTS.items():
+        for half, slots in self.layout.items():
             ranked = sorted(by_half[half],
                             key=lambda d: (self.slot_of_tid.get(d.tid) not in slots, -d.area))
-            cands = ranked[:2]
-            for d in ranked[2:]:
-                self.rejected.append({"frame": frame, "tid": d.tid, "reason": THIRD_IN_HALF,
+            cap = len(slots)
+            extra = THIRD_IN_HALF if cap == 2 else SECOND_IN_HALF
+            cands = ranked[:cap]
+            for d in ranked[cap:]:
+                self.rejected.append({"frame": frame, "tid": d.tid, "reason": extra,
                                       "half": half})
             taken, leftover = set(), []
             for d in cands:

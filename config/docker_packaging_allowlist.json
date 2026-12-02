@@ -1,0 +1,174 @@
+{
+ "schema": "docker_packaging_allowlist/1",
+ "purpose": "Deny-by-default packaging policy for the production image. .dockerignore excludes everything and re-includes only these patterns; scripts/validate_docker_context.py re-checks the resolved context against this file and fails closed. Patterns use .dockerignore syntax relative to the repository root.",
+ "include": [
+  "scripts/streamlit_entry.py",
+  "scripts/validate_docker_context.py",
+  "src/**/*.py",
+  "src/stroke_bst/LICENSE_BST.txt",
+  "streamlit_app/**/*.py",
+  "streamlit_app/**/*.css",
+  "streamlit_app/config/*.yaml",
+  "player_tracking/**/*.py",
+  "courtside?viz/**/*.py",
+  "courtside?viz/**/*.md",
+  "courtside?viz/**/*.txt",
+  "config/*.json",
+  "config/*.yaml",
+  "schemas/*.json",
+  ".streamlit/config.toml",
+  "LICENSE",
+  "NOTICE",
+  "docs/legal/DATASET_ATTRIBUTION.md",
+  "requirements/runtime.lock.txt",
+  "packaging/PACKAGING_MANIFEST.json",
+  "packaging/runtime_guard/sitecustomize.py",
+  "scripts/resolve_player_identity.py",
+  "scripts/__init__.py"
+ ],
+ "deny": [
+  "**/tests/**",
+  "**/__pycache__/**",
+  "**/*.pyc",
+  "config/dataset_provenance.json",
+  "config/restricted_asset_hashes.json",
+  "config/asset_collections.json",
+  "config/quarantine_manifest_digest.json",
+  "config/footage_rights_declaration.json",
+  "config/stroke_video_rights_registry.json",
+  "config/video_dedup_registry.json",
+  "**/.env",
+  "**/.env.*",
+  "**/*.pem",
+  "**/*.key",
+  "**/*secret*",
+  "**/*credential*",
+  "**/*.log",
+  "src/stroke_doubles/research_*.py",
+  "src/stroke_doubles/court_side_validation.py",
+  "config/*research*.json",
+  "outputs/**",
+  "dataset/**",
+  "dataset_clean/**",
+  "data/**",
+  "badminton_dataset/**",
+  "rfdetr_data/**",
+  "runs/**",
+  "models/**",
+  "artifacts/**",
+  "benchmark/**",
+  "validation_external/**",
+  "reports/**",
+  ".git/**"
+ ],
+ "required_files": [
+  "LICENSE",
+  "NOTICE",
+  "requirements/runtime.lock.txt",
+  "packaging/PACKAGING_MANIFEST.json",
+  "streamlit_app/dashboard/secure_app.py",
+  "streamlit_app/dashboard/app.py",
+  "scripts/streamlit_entry.py",
+  "scripts/validate_docker_context.py"
+ ],
+ "approved_assets": [],
+ "approved_assets_rule": "A media, archive or feature file may enter the image only if listed here by SHA-256 with its provenance status (FIRST_PARTY_RECORDING or SYNTHETIC_DEMO) and an approver. None is listed.",
+ "approved_checkpoints": [],
+ "approved_checkpoints_rule": "A checkpoint may enter the image only if listed here by SHA-256, its model in config/model_training_dependencies.json has packaging PACKAGED_APPROVED, AND its model in config/runtime_model_registry.json is PACKAGE_APPROVED with both approval records (src/asset_governance/model_policy.py). None is listed.",
+ "private_records_rule": "Rights and evidence records that name private local files (operator download paths, video file names) are kept out of the image. The eligibility gate reads them through data_readiness._load, which treats a missing record as no declarations, so the image refuses every video exactly as the repository does today. Declarations for a deployment are supplied on a runtime config mount, not baked in. The contributor and ownership registers (docs/legal) name people and their contact details; they are records for the owner and the legal reviewer, not notices, so only DATASET_ATTRIBUTION.md (the attribution notice the CC BY sources require) is packaged.",
+ "private_records": [
+  "config/footage_rights_declaration.json",
+  "config/stroke_video_rights_registry.json",
+  "config/video_dedup_registry.json",
+  "docs/legal/CONTRIBUTOR_IP_REGISTER.md",
+  "docs/legal/OWNERSHIP_DECISION_REGISTER.md"
+ ],
+ "runtime_source": {
+  "rule": "Packaged Python must equal the import closure (src/asset_governance/source_closure.py) of these entry points. .dockerignore lists every closure file explicitly; regenerate it with scripts/validate_docker_context.py --write-dockerignore after a code change. Unreachable modules stay out; a reachable module missing from the context fails the build.",
+  "entry_points": [
+   {
+    "path": "streamlit_app/dashboard/secure_app.py",
+    "why": "the multi-user entry the Docker CMD runs (through scripts/streamlit_entry.py): it checks who is calling, installs the ownership checks, then runs app.py; added 2026-11-12"
+   },
+   {
+    "path": "streamlit_app/dashboard/app.py",
+    "why": "the coach dashboard, run BY FILE PATH by secure_app.py"
+   },
+   {
+    "path": "scripts/streamlit_entry.py",
+    "why": "the Streamlit launcher in the Docker CMD"
+   },
+   {
+    "path": "scripts/resolve_player_identity.py",
+    "why": "loaded BY FILE PATH by streamlit_app/services/doubles_slot_service.py and identity_review_service.py (production_config); missing from the image before 2026-11-11, which would have broken the doubles-slot and identity-review views"
+   },
+   {
+    "path": "scripts/validate_docker_context.py",
+    "why": "run by the Dockerfile verify stage"
+   },
+   {
+    "path": "packaging/runtime_guard/sitecustomize.py",
+    "why": "the runtime model guard, imported automatically through PYTHONPATH"
+   }
+  ],
+  "dynamic_load_sites": [
+   {
+    "file": "streamlit_app/dashboard/secure_app.py",
+    "count": 1,
+    "target": "streamlit_app/dashboard/app.py",
+    "decision": "PACKAGED (entry point above): runpy.run_path of a fixed path next to the file, no variable part"
+   },
+   {
+    "file": "streamlit_app/services/doubles_slot_service.py",
+    "count": 1,
+    "target": "scripts/resolve_player_identity.py",
+    "decision": "PACKAGED (entry point above)"
+   },
+   {
+    "file": "streamlit_app/services/identity_review_service.py",
+    "count": 1,
+    "target": "scripts/resolve_player_identity.py",
+    "decision": "PACKAGED (entry point above)"
+   },
+   {
+    "file": "streamlit_app/services/pipeline_service.py",
+    "count": 1,
+    "target": "scripts/analyse_video.py (analysis subprocess)",
+    "decision": "NOT_PACKAGED: it runs the perception models, none of which is PACKAGE_APPROVED; the eligibility gate refuses every upload before it would start, so the image reports analysis as unavailable"
+   },
+   {
+    "file": "src/doubles_stroke/training.py",
+    "count": 1,
+    "target": "scripts/four_player_training_readiness.py (subprocess)",
+    "decision": "NOT_PACKAGED: training readiness tooling; in the image the check fails and reports BLOCKED (fail closed)"
+   },
+   {
+    "file": "streamlit_app/services/stroke_model_training_service.py",
+    "count": 2,
+    "target": "__import__ of library names (version report)",
+    "decision": "NO_FILE_LOADED: imports installed libraries by name only"
+   },
+   {
+    "file": "scripts/validate_docker_context.py",
+    "count": 2,
+    "target": "scripts/validate_licensing.py (NOTICE check) and git rev-parse",
+    "decision": "BUILD_TIME_ONLY: the staged verify path loads neither"
+   }
+  ],
+  "research_only_patterns": [
+   "src/stroke_doubles/research_*.py",
+   "src/stroke_doubles/court_side_valid*.py",
+   "config/*research*.json",
+   "src/stroke_alternatives/**",
+   "src/stroke_multimodal/**",
+   "src/stroke_bst/**/*.py",
+   "src/identity_gt/**",
+   "streamlit_app/_retired_pages/**",
+   "streamlit_app/*annotation_app.py",
+   "streamlit_app/serve_review_app.py",
+   "streamlit_app/high_serve_contact_app.py",
+   "src/training/**",
+   "src/benchmarks/**"
+  ]
+ }
+}

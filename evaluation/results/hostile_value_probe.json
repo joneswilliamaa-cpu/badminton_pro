@@ -1,0 +1,1519 @@
+{
+ "probe": "hostile_value_probe",
+ "data_kind": "SYNTHETIC",
+ "measured_at": "2026-11-18T21:14:27",
+ "pages": 25,
+ "payloads": [
+  "script_tag",
+  "attribute_break_double",
+  "attribute_break_single",
+  "javascript_url",
+  "anchor_javascript",
+  "unicode_controls",
+  "long_string",
+  "empty"
+ ],
+ "stored": {
+  "script_tag": {
+   "saved": true,
+   "refused": null,
+   "stored_as": "<script>alert(1)</script>"
+  },
+  "attribute_break_double": {
+   "saved": true,
+   "refused": null,
+   "stored_as": "\"><img src=x onerror=alert(2)>"
+  },
+  "attribute_break_single": {
+   "saved": true,
+   "refused": null,
+   "stored_as": "' onmouseover='alert(3)' x='"
+  },
+  "javascript_url": {
+   "saved": true,
+   "refused": null,
+   "stored_as": "javascript:alert(4)"
+  },
+  "anchor_javascript": {
+   "saved": true,
+   "refused": null,
+   "stored_as": "<a href=\"javascript:alert(5)\">x</a>"
+  },
+  "unicode_controls": {
+   "saved": true,
+   "refused": null,
+   "stored_as": "‮<b>rtl</b>​😀"
+  },
+  "long_string": {
+   "saved": true,
+   "refused": null,
+   "stored_as": "<b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b>"
+  },
+  "empty": {
+   "saved": true,
+   "refused": null,
+   "stored_as": null
+  }
+ },
+ "renders": 182,
+ "injections_in_html_sinks": 0,
+ "pages_with_exceptions": [],
+ "rows": [
+  {
+   "page": "overview",
+   "selected": null,
+   "payload": "script_tag",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 6
+  },
+  {
+   "page": "overview",
+   "selected": null,
+   "payload": "attribute_break_double",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 6
+  },
+  {
+   "page": "shots",
+   "selected": null,
+   "payload": "script_tag",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 3
+  },
+  {
+   "page": "shots",
+   "selected": null,
+   "payload": "attribute_break_double",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 3
+  },
+  {
+   "page": "events",
+   "selected": null,
+   "payload": "script_tag",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "events",
+   "selected": null,
+   "payload": "attribute_break_double",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "rallies",
+   "selected": null,
+   "payload": "script_tag",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 2
+  },
+  {
+   "page": "rallies",
+   "selected": null,
+   "payload": "attribute_break_double",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 2
+  },
+  {
+   "page": "players",
+   "selected": null,
+   "payload": "script_tag",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 2
+  },
+  {
+   "page": "players",
+   "selected": null,
+   "payload": "attribute_break_double",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 2
+  },
+  {
+   "page": "players",
+   "selected": "S1",
+   "payload": "script_tag",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 7
+  },
+  {
+   "page": "players",
+   "selected": "S1",
+   "payload": "attribute_break_double",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "performance",
+   "selected": null,
+   "payload": "script_tag",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 5
+  },
+  {
+   "page": "performance",
+   "selected": null,
+   "payload": "attribute_break_double",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 4
+  },
+  {
+   "page": "points",
+   "selected": null,
+   "payload": "script_tag",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "points",
+   "selected": null,
+   "payload": "attribute_break_double",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "court",
+   "selected": null,
+   "payload": "script_tag",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "court",
+   "selected": null,
+   "payload": "attribute_break_double",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "patterns",
+   "selected": null,
+   "payload": "script_tag",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "patterns",
+   "selected": null,
+   "payload": "attribute_break_double",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "film",
+   "selected": null,
+   "payload": "script_tag",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "film",
+   "selected": null,
+   "payload": "attribute_break_double",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "lab",
+   "selected": null,
+   "payload": "script_tag",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "lab",
+   "selected": null,
+   "payload": "attribute_break_double",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "reports",
+   "selected": null,
+   "payload": "script_tag",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "reports",
+   "selected": null,
+   "payload": "attribute_break_double",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "coach",
+   "selected": null,
+   "payload": "script_tag",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "coach",
+   "selected": null,
+   "payload": "attribute_break_double",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "compare",
+   "selected": null,
+   "payload": "script_tag",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "compare",
+   "selected": null,
+   "payload": "attribute_break_double",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "strokes",
+   "selected": null,
+   "payload": "script_tag",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "strokes",
+   "selected": null,
+   "payload": "attribute_break_double",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "story",
+   "selected": null,
+   "payload": "script_tag",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 3
+  },
+  {
+   "page": "story",
+   "selected": null,
+   "payload": "attribute_break_double",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 4
+  },
+  {
+   "page": "journey",
+   "selected": null,
+   "payload": "script_tag",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 3
+  },
+  {
+   "page": "journey",
+   "selected": null,
+   "payload": "attribute_break_double",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "training",
+   "selected": null,
+   "payload": "script_tag",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 3
+  },
+  {
+   "page": "training",
+   "selected": null,
+   "payload": "attribute_break_double",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 3
+  },
+  {
+   "page": "stroke_classification",
+   "selected": null,
+   "payload": "script_tag",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "stroke_classification",
+   "selected": null,
+   "payload": "attribute_break_double",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "stroke_analyst",
+   "selected": null,
+   "payload": "script_tag",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "stroke_analyst",
+   "selected": null,
+   "payload": "attribute_break_double",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "analytics",
+   "selected": null,
+   "payload": "script_tag",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 4
+  },
+  {
+   "page": "analytics",
+   "selected": null,
+   "payload": "attribute_break_double",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "identity",
+   "selected": null,
+   "payload": "script_tag",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "identity",
+   "selected": null,
+   "payload": "attribute_break_double",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "whoami",
+   "selected": null,
+   "payload": "script_tag",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "whoami",
+   "selected": null,
+   "payload": "attribute_break_double",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "identity_diagnostics",
+   "selected": null,
+   "payload": "script_tag",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "identity_diagnostics",
+   "selected": null,
+   "payload": "attribute_break_double",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "about",
+   "selected": null,
+   "payload": "script_tag",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "about",
+   "selected": null,
+   "payload": "attribute_break_double",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "overview",
+   "selected": null,
+   "payload": "attribute_break_single",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 10
+  },
+  {
+   "page": "overview",
+   "selected": null,
+   "payload": "javascript_url",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "shots",
+   "selected": null,
+   "payload": "attribute_break_single",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 4
+  },
+  {
+   "page": "shots",
+   "selected": null,
+   "payload": "javascript_url",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "events",
+   "selected": null,
+   "payload": "attribute_break_single",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "events",
+   "selected": null,
+   "payload": "javascript_url",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "rallies",
+   "selected": null,
+   "payload": "attribute_break_single",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 2
+  },
+  {
+   "page": "rallies",
+   "selected": null,
+   "payload": "javascript_url",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "players",
+   "selected": null,
+   "payload": "attribute_break_single",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 5
+  },
+  {
+   "page": "players",
+   "selected": null,
+   "payload": "javascript_url",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "players",
+   "selected": "S1",
+   "payload": "attribute_break_single",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 14
+  },
+  {
+   "page": "players",
+   "selected": "S1",
+   "payload": "javascript_url",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "performance",
+   "selected": null,
+   "payload": "attribute_break_single",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 8
+  },
+  {
+   "page": "performance",
+   "selected": null,
+   "payload": "javascript_url",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "points",
+   "selected": null,
+   "payload": "attribute_break_single",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "points",
+   "selected": null,
+   "payload": "javascript_url",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "court",
+   "selected": null,
+   "payload": "attribute_break_single",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "court",
+   "selected": null,
+   "payload": "javascript_url",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "patterns",
+   "selected": null,
+   "payload": "attribute_break_single",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "patterns",
+   "selected": null,
+   "payload": "javascript_url",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "film",
+   "selected": null,
+   "payload": "attribute_break_single",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "film",
+   "selected": null,
+   "payload": "javascript_url",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "lab",
+   "selected": null,
+   "payload": "attribute_break_single",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "lab",
+   "selected": null,
+   "payload": "javascript_url",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "reports",
+   "selected": null,
+   "payload": "attribute_break_single",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "reports",
+   "selected": null,
+   "payload": "javascript_url",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "coach",
+   "selected": null,
+   "payload": "attribute_break_single",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "coach",
+   "selected": null,
+   "payload": "javascript_url",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "compare",
+   "selected": null,
+   "payload": "attribute_break_single",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "compare",
+   "selected": null,
+   "payload": "javascript_url",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "strokes",
+   "selected": null,
+   "payload": "attribute_break_single",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "strokes",
+   "selected": null,
+   "payload": "javascript_url",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "story",
+   "selected": null,
+   "payload": "attribute_break_single",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 3
+  },
+  {
+   "page": "story",
+   "selected": null,
+   "payload": "javascript_url",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "journey",
+   "selected": null,
+   "payload": "attribute_break_single",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 5
+  },
+  {
+   "page": "journey",
+   "selected": null,
+   "payload": "javascript_url",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "training",
+   "selected": null,
+   "payload": "attribute_break_single",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 5
+  },
+  {
+   "page": "training",
+   "selected": null,
+   "payload": "javascript_url",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "stroke_classification",
+   "selected": null,
+   "payload": "attribute_break_single",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "stroke_classification",
+   "selected": null,
+   "payload": "javascript_url",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "stroke_analyst",
+   "selected": null,
+   "payload": "attribute_break_single",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "stroke_analyst",
+   "selected": null,
+   "payload": "javascript_url",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "analytics",
+   "selected": null,
+   "payload": "attribute_break_single",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 8
+  },
+  {
+   "page": "analytics",
+   "selected": null,
+   "payload": "javascript_url",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "identity",
+   "selected": null,
+   "payload": "attribute_break_single",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "identity",
+   "selected": null,
+   "payload": "javascript_url",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "whoami",
+   "selected": null,
+   "payload": "attribute_break_single",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "whoami",
+   "selected": null,
+   "payload": "javascript_url",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "identity_diagnostics",
+   "selected": null,
+   "payload": "attribute_break_single",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "identity_diagnostics",
+   "selected": null,
+   "payload": "javascript_url",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "about",
+   "selected": null,
+   "payload": "attribute_break_single",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "about",
+   "selected": null,
+   "payload": "javascript_url",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "overview",
+   "selected": null,
+   "payload": "anchor_javascript",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 6
+  },
+  {
+   "page": "overview",
+   "selected": null,
+   "payload": "unicode_controls",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 6
+  },
+  {
+   "page": "shots",
+   "selected": null,
+   "payload": "anchor_javascript",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 3
+  },
+  {
+   "page": "shots",
+   "selected": null,
+   "payload": "unicode_controls",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 3
+  },
+  {
+   "page": "events",
+   "selected": null,
+   "payload": "anchor_javascript",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "events",
+   "selected": null,
+   "payload": "unicode_controls",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "rallies",
+   "selected": null,
+   "payload": "anchor_javascript",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 2
+  },
+  {
+   "page": "rallies",
+   "selected": null,
+   "payload": "unicode_controls",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 2
+  },
+  {
+   "page": "players",
+   "selected": null,
+   "payload": "anchor_javascript",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 2
+  },
+  {
+   "page": "players",
+   "selected": null,
+   "payload": "unicode_controls",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 2
+  },
+  {
+   "page": "players",
+   "selected": "S1",
+   "payload": "anchor_javascript",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 7
+  },
+  {
+   "page": "players",
+   "selected": "S1",
+   "payload": "unicode_controls",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "performance",
+   "selected": null,
+   "payload": "anchor_javascript",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 5
+  },
+  {
+   "page": "performance",
+   "selected": null,
+   "payload": "unicode_controls",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 4
+  },
+  {
+   "page": "points",
+   "selected": null,
+   "payload": "anchor_javascript",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "points",
+   "selected": null,
+   "payload": "unicode_controls",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "court",
+   "selected": null,
+   "payload": "anchor_javascript",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "court",
+   "selected": null,
+   "payload": "unicode_controls",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "patterns",
+   "selected": null,
+   "payload": "anchor_javascript",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "patterns",
+   "selected": null,
+   "payload": "unicode_controls",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "film",
+   "selected": null,
+   "payload": "anchor_javascript",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "film",
+   "selected": null,
+   "payload": "unicode_controls",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "lab",
+   "selected": null,
+   "payload": "anchor_javascript",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "lab",
+   "selected": null,
+   "payload": "unicode_controls",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "reports",
+   "selected": null,
+   "payload": "anchor_javascript",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "reports",
+   "selected": null,
+   "payload": "unicode_controls",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "coach",
+   "selected": null,
+   "payload": "anchor_javascript",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "coach",
+   "selected": null,
+   "payload": "unicode_controls",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "compare",
+   "selected": null,
+   "payload": "anchor_javascript",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "compare",
+   "selected": null,
+   "payload": "unicode_controls",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "strokes",
+   "selected": null,
+   "payload": "anchor_javascript",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "strokes",
+   "selected": null,
+   "payload": "unicode_controls",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "story",
+   "selected": null,
+   "payload": "anchor_javascript",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 3
+  },
+  {
+   "page": "story",
+   "selected": null,
+   "payload": "unicode_controls",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 4
+  },
+  {
+   "page": "journey",
+   "selected": null,
+   "payload": "anchor_javascript",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 3
+  },
+  {
+   "page": "journey",
+   "selected": null,
+   "payload": "unicode_controls",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "training",
+   "selected": null,
+   "payload": "anchor_javascript",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 3
+  },
+  {
+   "page": "training",
+   "selected": null,
+   "payload": "unicode_controls",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 3
+  },
+  {
+   "page": "stroke_classification",
+   "selected": null,
+   "payload": "anchor_javascript",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "stroke_classification",
+   "selected": null,
+   "payload": "unicode_controls",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "stroke_analyst",
+   "selected": null,
+   "payload": "anchor_javascript",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "stroke_analyst",
+   "selected": null,
+   "payload": "unicode_controls",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "analytics",
+   "selected": null,
+   "payload": "anchor_javascript",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 4
+  },
+  {
+   "page": "analytics",
+   "selected": null,
+   "payload": "unicode_controls",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "identity",
+   "selected": null,
+   "payload": "anchor_javascript",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "identity",
+   "selected": null,
+   "payload": "unicode_controls",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "whoami",
+   "selected": null,
+   "payload": "anchor_javascript",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "whoami",
+   "selected": null,
+   "payload": "unicode_controls",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "identity_diagnostics",
+   "selected": null,
+   "payload": "anchor_javascript",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "identity_diagnostics",
+   "selected": null,
+   "payload": "unicode_controls",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "about",
+   "selected": null,
+   "payload": "anchor_javascript",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "about",
+   "selected": null,
+   "payload": "unicode_controls",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "overview",
+   "selected": null,
+   "payload": "long_string",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "shots",
+   "selected": null,
+   "payload": "long_string",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "events",
+   "selected": null,
+   "payload": "long_string",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "rallies",
+   "selected": null,
+   "payload": "long_string",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "players",
+   "selected": null,
+   "payload": "long_string",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "players",
+   "selected": "S1",
+   "payload": "long_string",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "performance",
+   "selected": null,
+   "payload": "long_string",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "points",
+   "selected": null,
+   "payload": "long_string",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "court",
+   "selected": null,
+   "payload": "long_string",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "patterns",
+   "selected": null,
+   "payload": "long_string",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "film",
+   "selected": null,
+   "payload": "long_string",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "lab",
+   "selected": null,
+   "payload": "long_string",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "reports",
+   "selected": null,
+   "payload": "long_string",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "coach",
+   "selected": null,
+   "payload": "long_string",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "compare",
+   "selected": null,
+   "payload": "long_string",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "strokes",
+   "selected": null,
+   "payload": "long_string",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "story",
+   "selected": null,
+   "payload": "long_string",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "journey",
+   "selected": null,
+   "payload": "long_string",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "training",
+   "selected": null,
+   "payload": "long_string",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "stroke_classification",
+   "selected": null,
+   "payload": "long_string",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "stroke_analyst",
+   "selected": null,
+   "payload": "long_string",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "analytics",
+   "selected": null,
+   "payload": "long_string",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "identity",
+   "selected": null,
+   "payload": "long_string",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "whoami",
+   "selected": null,
+   "payload": "long_string",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "identity_diagnostics",
+   "selected": null,
+   "payload": "long_string",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  },
+  {
+   "page": "about",
+   "selected": null,
+   "payload": "long_string",
+   "exceptions": 0,
+   "injected_in_html_sink": 0,
+   "raw_in_text_elements": 0
+  }
+ ]
+}

@@ -19,6 +19,7 @@ if ROOT not in sys.path:
 
 from streamlit_app.services import evidence_service as EV                # noqa: E402
 from streamlit_app.ui import status_badges as SB                         # noqa: E402
+from streamlit_app.services import output_safety as SAFE                # noqa: E402
 
 CSS = """
 <style>
@@ -32,8 +33,11 @@ CSS = """
 
 
 def html_table(headers: Sequence[str], rows: Sequence[Sequence[str]]) -> None:
-    h = "".join(f"<th>{x}</th>" for x in headers)
-    b = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
+    # Cells are a mix of this module's own badges and stored values, so each one goes
+    # through the allow-list filter: a badge survives, anything else becomes text.
+    h = "".join(f"<th>{SAFE.fragment(x)}</th>" for x in headers)
+    b = "".join("<tr>" + "".join(f"<td>{SAFE.fragment(c)}</td>" for c in r) + "</tr>"
+                for r in rows)
     st.markdown(f'<table class="ev"><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table>',
                 unsafe_allow_html=True)
 

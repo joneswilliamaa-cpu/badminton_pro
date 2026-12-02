@@ -22,6 +22,7 @@ if ROOT not in sys.path:
 from streamlit_app.services import evidence_service as EV                 # noqa: E402
 from streamlit_app.ui import status_badges as SB                          # noqa: E402
 from streamlit_app.ui import tables as TB                                 # noqa: E402
+from streamlit_app.services import output_safety as SAFE                # noqa: E402
 
 
 def panel(cells: Sequence[Dict[str, Any]], title: str = "Evidence used",
@@ -40,7 +41,7 @@ def panel(cells: Sequence[Dict[str, Any]], title: str = "Evidence used",
         for status, group in sorted(bundle["by_status"].items(),
                                     key=lambda kv: -len(kv[1])):
             st.markdown(f"{SB.badge(status)} &nbsp;"
-                        f"<span class='muted'>{SB.meaning(status)}</span>",
+                        f"<span class='muted'>{SAFE.text(SB.meaning(status))}</span>",
                         unsafe_allow_html=True)
             TB.html_table(
                 ["Evidence ID", "Metric", "Value", "Track", "Status"],

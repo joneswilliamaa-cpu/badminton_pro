@@ -47,6 +47,7 @@ from streamlit_app.ui import components as C                                # no
 from streamlit_app.ui import interactive_charts as IC                       # noqa: E402
 from streamlit_app.ui import report_view as RV                              # noqa: E402
 from streamlit_app.ui import status_badges as SB                            # noqa: E402
+from streamlit_app.services import output_safety as SAFE                # noqa: E402
 
 analysis = SHELL.setup("AI Coach", "🤖")
 if analysis is None:
@@ -63,7 +64,7 @@ def _narration_model():
 coach_model = AC.model_state()
 model = _narration_model()
 head = st.columns([3, 2, 4])
-head[0].markdown(f"**Model**<br>{AC.DECLARED_MODEL}", unsafe_allow_html=True)
+head[0].markdown(f"**Model**<br>{SAFE.text(AC.DECLARED_MODEL)}", unsafe_allow_html=True)
 head[1].markdown("**Status**<br>" + SB.badge(
     "READY" if coach_model["ready"] else coach_model["status"]),
     unsafe_allow_html=True)
@@ -419,7 +420,7 @@ if asked_here:
                     audit[0].markdown(
                         f"**{cell.get('label') or cell.get('metric_name')}**")
                     audit[1].markdown(
-                        f"<span class='cell'>{DS.exact_value(cell)}</span>",
+                        f"<span class='cell'>{SAFE.text(DS.exact_value(cell))}</span>",
                         unsafe_allow_html=True)
                     audit[2].markdown(SB.badge(cell.get("evidence_status")),
                                       unsafe_allow_html=True)

@@ -46,6 +46,7 @@ from streamlit_app.services import match_format_service as MF          # noqa: E
 from streamlit_app.dashboard.components import format_notice as FN     # noqa: E402
 from streamlit_app.dashboard.components import metric_card as MC          # noqa: E402
 from streamlit_app.dashboard.pillars import movement_analysis as MO       # noqa: E402
+from streamlit_app.services import output_safety as SAFE                # noqa: E402
 
 K_PLAYERS = "perf_players"
 K_STROKE_PLAYER = "perf_f_player"
@@ -105,7 +106,7 @@ def _player_performance(result) -> None:
     attribution the models do not support.
     """
     fmt = MF.format_of(result)
-    st.markdown("<div class='bd-section'>%s</div>" % fmt["section_title"],
+    st.markdown("<div class='bd-section'>%s</div>" % SAFE.text(fmt["section_title"]),
                 unsafe_allow_html=True)
     FN.banner(fmt)
     block = PF.player_performance(result)
@@ -141,6 +142,14 @@ def _player_performance(result) -> None:
         st.caption("Per-half totals. Each column is one half of the court, identified by "
                    "%s, and covers everyone who played on that half."
                    % (players[0]["identity_basis"] if players else "the pipeline"))
+    from streamlit_app.services import contact_attribution_service as CAS
+    split = CAS.player_split(result)
+    if split["available"]:
+        st.markdown("*By hitter evidence*")
+        st.dataframe(CAS.rows_for_table(split, lambda pid: MF.label_for(pid, fmt)),
+                     width="stretch", hide_index=True)
+        st.caption("Counted for a player only where the hitter is confirmed or inferred, "
+                   "in separate columns. " + CAS.NOT_ATTRIBUTED_TEXT)
 
 
 # ==================================================================== 3. strokes

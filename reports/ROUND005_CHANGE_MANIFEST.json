@@ -1,0 +1,1404 @@
+{
+ "schema": "round005_change_manifest/1",
+ "round": "BADMINTON-PRODUCTION-READINESS-005",
+ "generated_at": "2026-11-18T21:18:26",
+ "rollback_folder": "outputs/stroke_classification/rollback/production_readiness_005_20261118",
+ "modified": [
+  ".dockerignore",
+  "outputs/contact_stroke/regression_history/CURRENT_RUN",
+  "outputs/contact_stroke/regression_history/INDEX.json",
+  "outputs/contact_stroke/test_results.json",
+  "packaging/PACKAGING_MANIFEST.json",
+  "scripts/contact_stroke_tests.py",
+  "scripts/production_release_gate.py",
+  "streamlit_app/dashboard/views/shots.py",
+  "streamlit_app/security/guard.py",
+  "tests/test_production_release_gate.py"
+ ],
+ "created": [
+  "reports/BADMINTON_PRODUCTION_READINESS_005_FINAL.md",
+  "reports/PRODUCTION_READINESS_005_EXECUTIVE_SUMMARY.md",
+  "reports/ROUND005_ANALYTICS_REGRESSION.md",
+  "reports/ROUND005_ANNOTATION_QUALITY_PROTOCOL.md",
+  "reports/ROUND005_AUTHENTICATION_VALIDATION.md",
+  "reports/ROUND005_AUTH_CONFIGURATION_GUIDE.md",
+  "reports/ROUND005_AUTH_TEST_RESULTS.json",
+  "reports/ROUND005_BACKUP_AND_RECOVERY_PLAN.md",
+  "reports/ROUND005_CHANGE_MANIFEST.json",
+  "reports/ROUND005_COACH_BENCHMARK.json",
+  "reports/ROUND005_COACH_VALIDATION.md",
+  "reports/ROUND005_CONSENT_WORKFLOW_SPEC.md",
+  "reports/ROUND005_CONTAINER_SECURITY_REPORT.md",
+  "reports/ROUND005_DATASET_APPROVAL_MATRIX.csv",
+  "reports/ROUND005_DATASET_PROVENANCE_AUDIT.md",
+  "reports/ROUND005_DEPENDENCY_SCAN.json",
+  "reports/ROUND005_DOCKER_BUILD_REPORT.md",
+  "reports/ROUND005_DOCKER_ENVIRONMENT_AUDIT.md",
+  "reports/ROUND005_EXTERNAL_TEST_RECONCILIATION.md",
+  "reports/ROUND005_FILE_HASH_AUDIT.json",
+  "reports/ROUND005_FIRST_PARTY_RECORDING_PROTOCOL.md",
+  "reports/ROUND005_FULL_TEST_RESULTS.json",
+  "reports/ROUND005_IDENTITY_PROVIDER_COMPARISON.md",
+  "reports/ROUND005_IMAGE_CONTENT_AUDIT.json",
+  "reports/ROUND005_LEGAL_REVIEW_PACK.md",
+  "reports/ROUND005_LICENSING_EVIDENCE_GAPS.md",
+  "reports/ROUND005_MODEL_APPROVAL_MATRIX.csv",
+  "reports/ROUND005_MODEL_PROVENANCE_AUDIT.md",
+  "reports/ROUND005_MULTIUSER_RELIABILITY.md",
+  "reports/ROUND005_OWNER_DECISION_REGISTER.md",
+  "reports/ROUND005_OWNER_DECISION_SUMMARY.md",
+  "reports/ROUND005_OWNER_PATCH_CATALOG.md",
+  "reports/ROUND005_OWNER_PATCH_VALIDATION.json",
+  "reports/ROUND005_PENETRATION_TEST_PLAN.md",
+  "reports/ROUND005_PERFORMANCE_BASELINE.md",
+  "reports/ROUND005_REAL_FOOTAGE_GATE.md",
+  "reports/ROUND005_RELEASE_GATE_AUDIT.md",
+  "reports/ROUND005_RELEASE_GATE_RESULTS.json",
+  "reports/ROUND005_RESOURCE_LIMIT_PROPOSAL.md",
+  "reports/ROUND005_SECURITY_REMEDIATION_REGISTER.json",
+  "reports/ROUND005_SECURITY_REVALIDATION.md",
+  "reports/ROUND005_SECURITY_TEST_RESULTS.json",
+  "reports/ROUND005_THREAT_MODEL.md",
+  "reports/round005_owner_patches/INDEX.json",
+  "reports/round005_owner_patches/P01.diff",
+  "reports/round005_owner_patches/P01.json",
+  "reports/round005_owner_patches/P02.diff",
+  "reports/round005_owner_patches/P02.json",
+  "reports/round005_owner_patches/P03.diff",
+  "reports/round005_owner_patches/P03.json",
+  "reports/round005_owner_patches/P04.diff",
+  "reports/round005_owner_patches/P04.json",
+  "reports/round005_owner_patches/P05.diff",
+  "reports/round005_owner_patches/P05.json",
+  "reports/round005_owner_patches/P06.diff",
+  "reports/round005_owner_patches/P06.json",
+  "reports/round005_owner_patches/P07.diff",
+  "reports/round005_owner_patches/P07.json",
+  "reports/round005_owner_patches/P08.diff",
+  "reports/round005_owner_patches/P08.json",
+  "reports/round005_owner_patches/P09.diff",
+  "reports/round005_owner_patches/P09.json",
+  "reports/round005_owner_patches/P10.diff",
+  "reports/round005_owner_patches/P10.json",
+  "scripts/owner_patch.py",
+  "tests/test_security_round005.py"
+ ],
+ "deleted": [],
+ "files": [
+  {
+   "path": ".dockerignore",
+   "change": "MODIFIED",
+   "sha256_before": "a30d0cf1a6dafaf6d9c850ccd9c5f9064e83eadc416eb6712b672dfa15c51438",
+   "sha256_after": "a30d0cf1a6dafaf6d9c850ccd9c5f9064e83eadc416eb6712b672dfa15c51438",
+   "reasons": [
+    "round 005: regenerated runtime-source block after guard.py/shots.py edits"
+   ],
+   "workstream": "D packaging context (regenerated)",
+   "owner_decision_id": null,
+   "backup": "outputs/stroke_classification/rollback/production_readiness_005_20261118/before/.dockerignore",
+   "rollback_method": "restore.sh step 1 (byte-exact copy, hash verified)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "outputs/contact_stroke/regression_history/CURRENT_RUN",
+   "change": "MODIFIED",
+   "sha256_before": "d338ffb7b6837cd49f4a953f7b5080525c8d3e025d5fa680a99999d7f3e7eaa9",
+   "sha256_after": "1ef39f4aef4fb649f1657367dc43303b1f8d933e57ec56e17a71909939e207be",
+   "reasons": [
+    "set to readiness005_RUN_20261118T173756"
+   ],
+   "workstream": "H regression record",
+   "owner_decision_id": null,
+   "backup": "outputs/stroke_classification/rollback/production_readiness_005_20261118/before/outputs/contact_stroke/regression_history/CURRENT_RUN",
+   "rollback_method": "restore.sh step 1 (byte-exact copy, hash verified)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "outputs/contact_stroke/regression_history/INDEX.json",
+   "change": "MODIFIED",
+   "sha256_before": "2ce2fdc7c7a442ce8da821940c2ca114a18851ce6dc7d9eb74f9925dafb3e09c",
+   "sha256_after": "d1ce3d8df4390a7f9682a4dd3a16119c44404368626e46ae1925704a816a2495",
+   "reasons": [
+    "recorded final run readiness005_RUN_20261118T173756 (VALID_PASS)"
+   ],
+   "workstream": "H regression record",
+   "owner_decision_id": null,
+   "backup": "outputs/stroke_classification/rollback/production_readiness_005_20261118/before/outputs/contact_stroke/regression_history/INDEX.json",
+   "rollback_method": "restore.sh step 1 (byte-exact copy, hash verified)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "outputs/contact_stroke/test_results.json",
+   "change": "MODIFIED",
+   "sha256_before": "0ffff4161437aa5ca3d70052975d7b8cebfb2662191e0b04c648beef5224207e",
+   "sha256_after": "cc83e54a2dcb6737becd4af658bc5d1d32018a45c0ae8bdfdc745ba89953ac5e",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "H live regression record",
+   "owner_decision_id": null,
+   "backup": "outputs/stroke_classification/rollback/production_readiness_005_20261118/before/outputs/contact_stroke/test_results.json",
+   "rollback_method": "restore.sh step 1 (byte-exact copy, hash verified)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "packaging/PACKAGING_MANIFEST.json",
+   "change": "MODIFIED",
+   "sha256_before": "cbcf0beb6662e24594cd30b594d9150cdb71992f259666bcce4265af1729ddfb",
+   "sha256_after": "3f0cf95aa1d370d88b037b85fb68d7467e33e35998d19486ef9ddf51e9297104",
+   "reasons": [
+    "round 005: regenerated (--write-manifest)"
+   ],
+   "workstream": "D packaging manifest (regenerated)",
+   "owner_decision_id": null,
+   "backup": "outputs/stroke_classification/rollback/production_readiness_005_20261118/before/packaging/PACKAGING_MANIFEST.json",
+   "rollback_method": "restore.sh step 1 (byte-exact copy, hash verified)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "scripts/contact_stroke_tests.py",
+   "change": "MODIFIED",
+   "sha256_before": "050af2c7d3b07fc426e60dc4a694c39cc040fd449e153c4c2774a64577427b4e",
+   "sha256_after": "7a3498dcb77da10c915e260dd4643cfe7e28c525f84017f8f068857d69d189da",
+   "reasons": [
+    "round 005: one module appended to the runner list (owner file; nothing of the owner altered)"
+   ],
+   "workstream": "H regression runner list (1 module appended)",
+   "owner_decision_id": null,
+   "backup": "outputs/stroke_classification/rollback/production_readiness_005_20261118/before/scripts/contact_stroke_tests.py",
+   "rollback_method": "restore.sh step 1 (byte-exact copy, hash verified)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": true
+  },
+  {
+   "path": "scripts/production_release_gate.py",
+   "change": "MODIFIED",
+   "sha256_before": "86b8eaa83148905a613d5b423d1a9eca89bdbb9fedfdaf904a014530d86aae26",
+   "sha256_after": "995b4d56ba50eeae58af695612d035a4e66ed3fc5c21ef74380fb5408d7a596b",
+   "reasons": [
+    "round 005 I: 15 independent conditions (7 new: real_authentication, external_penetration_test, container_security, resource_limits, backup_recovery, real_footage_evaluation, runtime_packaging); deployment refuses a development build; dependencies need an in-image vulnerability scan; authentication = configuration only (real sign-in is its own condition); security_tests reads the latest round record"
+   ],
+   "workstream": "I release gate (15 conditions)",
+   "owner_decision_id": null,
+   "backup": "outputs/stroke_classification/rollback/production_readiness_005_20261118/before/scripts/production_release_gate.py",
+   "rollback_method": "restore.sh step 1 (byte-exact copy, hash verified)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "streamlit_app/dashboard/views/shots.py",
+   "change": "MODIFIED",
+   "sha256_before": "73be38f4fe6b3f5767e09f5a6f218063cfbc568453c4e6477ee8081ced649f4d",
+   "sha256_after": "ea7e768971d1d92f29cb9b66f69327da42cc8c4ca7be1f9168013663bf91c468",
+   "reasons": [
+    "round 005 B: in enforced mode a failed analysis shows code + reference; detail and log tail go to the server log",
+    "round 005 B: fixed a newline the heredoc broke in the previous edit"
+   ],
+   "workstream": "B security (R16 failure detail kept server-side)",
+   "owner_decision_id": null,
+   "backup": "outputs/stroke_classification/rollback/production_readiness_005_20261118/before/streamlit_app/dashboard/views/shots.py",
+   "rollback_method": "restore.sh step 1 (byte-exact copy, hash verified)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "streamlit_app/security/guard.py",
+   "change": "MODIFIED",
+   "sha256_before": "9f8f618ed0e947be61a0c824c91658ccc63bc05c8f676915b4a9af590876cb13",
+   "sha256_after": "f1e8d9298622c531eae437ac93905299f909a1ff551d8ad06939945209341bb1",
+   "reasons": [
+    "round 005 B: serialise guarded display-name writes (lost-update race on the shared store)"
+   ],
+   "workstream": "B security (R15 name-store lock)",
+   "owner_decision_id": null,
+   "backup": "outputs/stroke_classification/rollback/production_readiness_005_20261118/before/streamlit_app/security/guard.py",
+   "rollback_method": "restore.sh step 1 (byte-exact copy, hash verified)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "tests/test_production_release_gate.py",
+   "change": "MODIFIED",
+   "sha256_before": "3a7d28fe0615c6e31d4763d1b64fcd1c728b059b1b9b24c350577a25d0a35b32",
+   "sha256_after": "94e19931b722f2eead0ca01a4036287fde5d1e1302159def8dfba84353da160b",
+   "reasons": [
+    "round 005 I: 6 tests appended (07-12); 01-06 unchanged"
+   ],
+   "workstream": "I release gate tests (6 appended)",
+   "owner_decision_id": null,
+   "backup": "outputs/stroke_classification/rollback/production_readiness_005_20261118/before/tests/test_production_release_gate.py",
+   "rollback_method": "restore.sh step 1 (byte-exact copy, hash verified)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/BADMINTON_PRODUCTION_READINESS_005_FINAL.md",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "c5735a390d211ff44aa30a04b18354096792353827b552b8c72018dc85fb576d",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/PRODUCTION_READINESS_005_EXECUTIVE_SUMMARY.md",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "2018e7ddac05de89ae6176c2e6ee437c16c3ae616aab8a65920878ddc479a74e",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_ANALYTICS_REGRESSION.md",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "93be95b360e6aaac452f76e0d5eda2019c96dca7b510e014f6d0d2f07048219f",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_ANNOTATION_QUALITY_PROTOCOL.md",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "835f6e3c4e060602ce8940bba255256547464cd2ed3a1b58ce2433148294ec61",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_AUTHENTICATION_VALIDATION.md",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "601810621acfe6ec24e18925ade443a05201e3503354d1dc31d2bb7771e76be2",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_AUTH_CONFIGURATION_GUIDE.md",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "f1eaf2a15eef74bf8616db5c1bbab68b1af51d721d3bb0c75aaf22ef51dd852e",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_AUTH_TEST_RESULTS.json",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "b88072dd176bcab59ce9f1160571d14e759ded4007ad8c034650637eb8f3f2d8",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_BACKUP_AND_RECOVERY_PLAN.md",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "f54b8f02d7440599107cb01232f109271718e7a3e60d822e62c4d7406f211508",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_CHANGE_MANIFEST.json",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "43d215674ea86742ad0d568781f3672437ef941a8d842e2a7a6c1b4c028faca0",
+   "reasons": [
+    "generated rollback record"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_COACH_BENCHMARK.json",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "e46e3ff98ccea60e10dd8dc99f488ce3458d2827cf52d9462717aa2af6837dc1",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_COACH_VALIDATION.md",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "b7952b33b82df5cddb0e16c1714c2b76d70aa33ce8f9d9371c0cc26245442b8f",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_CONSENT_WORKFLOW_SPEC.md",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "5657bcb69eec99933a3965885f18d6c70eaec43f73877cfbadc25259e1163330",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_CONTAINER_SECURITY_REPORT.md",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "0a20f266471b9045cacad27fbd61c18352064d30618e5b8f465d39dce8167b03",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_DATASET_APPROVAL_MATRIX.csv",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "aac86c5eb54ecb6dd7645414cf593e7930498e8eba72b6c3f668c542f4e4e9b7",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_DATASET_PROVENANCE_AUDIT.md",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "3ae95c6b0cbcb94e72546e86be6943e5acaf23be95f59684094c1f4e3e7eb849",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_DEPENDENCY_SCAN.json",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "b5cf9142f19219e339b107ea45602c2bbf3bbf3783aec85dbb13f3d545acc2bf",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_DOCKER_BUILD_REPORT.md",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "1a3254117300c22849f458e5e0a062cbb6f9cfadf9bfb6df7160fc3cf0df488d",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_DOCKER_ENVIRONMENT_AUDIT.md",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "21ef7e9a3da8a0ef0cb7fcbdd572e1ce35e3776681aa034c878a8037930719d4",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_EXTERNAL_TEST_RECONCILIATION.md",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "0c310e25a61ca5bb78da1287fa485048d6f2670a00664ca541d5063765b9ee7b",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_FILE_HASH_AUDIT.json",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "97d72c6b680e8b4caa9e0af05a2e0fa02a371f332a320f9d287b3736406b09f0",
+   "reasons": [
+    "generated rollback record"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_FIRST_PARTY_RECORDING_PROTOCOL.md",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "7aeb238c6579f93535283a628844c6d5e3e85fd599c796a6f13a173dea7c9cd2",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_FULL_TEST_RESULTS.json",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "081f478fed525d42e4cedef5795580656b29ac582a661c19de44c83197d43495",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_IDENTITY_PROVIDER_COMPARISON.md",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "927548f01f3abd38a3b0e3f9361a15af79178142a38b529f9279cce0644b6abd",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_IMAGE_CONTENT_AUDIT.json",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "197de682fea91cc98e5a38b9f598861b72f8c10481d26db7b5652868bbfb4fd8",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_LEGAL_REVIEW_PACK.md",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "4148e2b454c77f983336c1114be5ad095a76b67c85c86e28d450f66e21ba3e8f",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_LICENSING_EVIDENCE_GAPS.md",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "33bbd7aa9f36657c6ddf40a1bf6820ae9c7f56c531578b2a664b5c7808bc4e86",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_MODEL_APPROVAL_MATRIX.csv",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "09a3029bb92d782eda3f7afc0002b6e3d4b372dc2b510d5a3e0cba9d2ba3a7ce",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_MODEL_PROVENANCE_AUDIT.md",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "bb731aec0a3fd3147170a13a54c4aa3c66006425a4ed42a2f6e2b1936a010fe5",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_MULTIUSER_RELIABILITY.md",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "1b3b71ffe2ed2d1c050ab833582b95ac432651624b44c2f3fd7bb7ae1a7d6e9b",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_OWNER_DECISION_REGISTER.md",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "b33a62f2c5af59a326b0f4ae812c6ba57823ac0d240dfb6ef056e702e6a11414",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_OWNER_DECISION_SUMMARY.md",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "77d6092e6390fe4d0452ae0e8a5b02974a401205896071fbc2a1553847a1153a",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_OWNER_PATCH_CATALOG.md",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "7555d2a1a0bf9ac2153fc7edb2b81260c8726fa3a57d09dbeab6c0c1c06b97d2",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_OWNER_PATCH_VALIDATION.json",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "b2d827fcc4be5d23a05d87b1aac6e6b2e6c35030ff6b653431d8a711e85c1a90",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_PENETRATION_TEST_PLAN.md",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "ce5ddc39f6ea9da52fc1dea440a2527a42a7e33ff491a59483933f044f2135f0",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_PERFORMANCE_BASELINE.md",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "59b1865b41ac879291d36e38ac08e4304a820075ccbd48db038388e85b6c5402",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_REAL_FOOTAGE_GATE.md",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "32fad0afca31a2045b009c9bf5b51a1c373d6101555ca3b3e35da7e2200f93cb",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_RELEASE_GATE_AUDIT.md",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "59cef07216b0f7ad02a7e404938e4fb309a70c4bda5b60067db6bcc5cca0c141",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_RELEASE_GATE_RESULTS.json",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "91e4c217ce8657aa9c0a81182ecfa4293ca37b573e9bd43934abcec518523f1c",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_RESOURCE_LIMIT_PROPOSAL.md",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "8ae500c3a424b9d225dc78d4796653561551062e6a7ac58b6a71e618e301eb4f",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_SECURITY_REMEDIATION_REGISTER.json",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "29ebc64f7b70af341f747ec4de4dee36c6e27f0d35364d4ac7ffb0f6f2de6527",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_SECURITY_REVALIDATION.md",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "14fc66d62e9f719abaf11dceb7af624055f83c08ed22ebf55911c3cfebbb33d2",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_SECURITY_TEST_RESULTS.json",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "9359d8baf512f6cd897432793b41cfeaeb7b0479e763da104f1f23b1ec9e71f5",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/ROUND005_THREAT_MODEL.md",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "342325d4ecaa0d4e8d5866a80a9c49a41a68f5e724fc70ee43f22683b11103c5",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/round005_owner_patches/INDEX.json",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "3615b95e6b5c904be5ce825a9efd2d325b501c0ecc3200c1c8e12b89d27fe318",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/round005_owner_patches/P01.diff",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "5d7e3e564bbdd936359775c1221bb7c08498f51dbc40102d48b59ba4b7cee87f",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/round005_owner_patches/P01.json",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "5227fe483f2cdce38e64ca104806d95ef2aafc09fac38a2e9a76b918bebb1803",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/round005_owner_patches/P02.diff",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "034ab82d22177426416a855755ecf4043ac8c1c1eda8df68709701dca592a74c",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/round005_owner_patches/P02.json",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "9e1a584dcf0ec6b4f5f154ae29c89403ec8d778a5e7fb8a056242c8e2d786f3f",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/round005_owner_patches/P03.diff",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "a4a0bc2b6d805e56433ebdfb069be534a564dcb53763e69d6c97aae1b1c72d51",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/round005_owner_patches/P03.json",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "9742a0b60b7bd1abfb73f14f67dce62b962e07cdd3e618d1ce4300e7f95abb6c",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/round005_owner_patches/P04.diff",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "9e61477715f63df65139e0934938e3c3a0474433e046850b29389eba57bbcd5e",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/round005_owner_patches/P04.json",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "f1cd43d4c587fc24edb444ffa1ffe1025b2976486586521b9f6b98a6d5970b9b",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/round005_owner_patches/P05.diff",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "16db3125577f88fb467de66ac48769a45ca379c145742fa24194cac2f8ef2677",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/round005_owner_patches/P05.json",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "5243dfcd8fe6f07d14c78b5051a4b97261bd20a5fdc669e85c86340f4e9a692e",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/round005_owner_patches/P06.diff",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "e5499df6d72eadf1f27a6b30f9d71f5ff25089f937cb17c237a0e4ae719e994e",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/round005_owner_patches/P06.json",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "aff04d97d8bd7e2b244601510bae087c27f3a2b58d236e585da79be77303c243",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/round005_owner_patches/P07.diff",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "26ab5b95e2863282c1fbe832883dec574dcacfefcac811e8bfe383dca2c27b26",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/round005_owner_patches/P07.json",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "ceb7285d4f9e12eecb55a8f25855d27a19ad5f97146ba515746d6060a14e4647",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/round005_owner_patches/P08.diff",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "341912fa2bc16d3e122b680e0f744c04c3ffcf68e7e6aef529fc8c87a42c8f17",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/round005_owner_patches/P08.json",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "60f077ef4c2d2413f927ff8d993dead6df04f53fd8e4f5e0eb0edd347b5620b2",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/round005_owner_patches/P09.diff",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "0c1edfd2c287198b9eda6b47c82d7da59f8ebbda1a3ac7756ee2e7236544e968",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/round005_owner_patches/P09.json",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "c096bca9b711d2154ae54315a4ed477d7def155ef4a5e22f3b9a14862f0852ed",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/round005_owner_patches/P10.diff",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "832e3d425ec91ee68a3a3f26488803f515b92c0c66a4aa9a94ec0e206b921ca2",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "reports/round005_owner_patches/P10.json",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "8af126be939ace94ac0a73c6aad2ab76dc98083713a8bdb199d81abb54380c05",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "reports",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "scripts/owner_patch.py",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "c53e945a22a3d1273e81cc9f95a2c31863adda2711e7b8069ab36315920c6917",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "A owner patch tool",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  },
+  {
+   "path": "tests/test_security_round005.py",
+   "change": "CREATED",
+   "sha256_before": null,
+   "sha256_after": "56c943e825db4b208f21222dbe899766838b78c56846534969e900b8c25c8216",
+   "reasons": [
+    "created this round (see reports)"
+   ],
+   "workstream": "B security tests",
+   "owner_decision_id": null,
+   "backup": null,
+   "rollback_method": "restore.sh step 2 (removed after the preflight)",
+   "hash_pinned": false,
+   "pinned_by_records": 0,
+   "contains_user_modifications": false
+  }
+ ],
+ "owner_files_edited": [
+  "scripts/contact_stroke_tests.py"
+ ],
+ "owner_patches_prepared_not_applied": [
+  "INDEX.json",
+  "P01.diff",
+  "P01.json",
+  "P02.diff",
+  "P02.json",
+  "P03.diff",
+  "P03.json",
+  "P04.diff",
+  "P04.json",
+  "P05.diff",
+  "P05.json",
+  "P06.diff",
+  "P06.json",
+  "P07.diff",
+  "P07.json",
+  "P08.diff",
+  "P08.json",
+  "P09.diff",
+  "P09.json",
+  "P10.diff",
+  "P10.json"
+ ],
+ "changes": [
+  {
+   "file": "streamlit_app/security/guard.py",
+   "reason": "round 005 B: serialise guarded display-name writes (lost-update race on the shared store)",
+   "tests": "tests/test_security_round005.py",
+   "at": "2026-11-18T17:00:04"
+  },
+  {
+   "file": "streamlit_app/dashboard/views/shots.py",
+   "reason": "round 005 B: in enforced mode a failed analysis shows code + reference; detail and log tail go to the server log",
+   "tests": "tests/test_security_round005.py",
+   "at": "2026-11-18T17:00:55"
+  },
+  {
+   "file": "streamlit_app/dashboard/views/shots.py",
+   "reason": "round 005 B: fixed a newline the heredoc broke in the previous edit",
+   "tests": "tests/test_security_round005.py 07",
+   "at": "2026-11-18T17:02:45"
+  },
+  {
+   "file": "scripts/production_release_gate.py",
+   "reason": "round 005 I: 15 independent conditions (7 new: real_authentication, external_penetration_test, container_security, resource_limits, backup_recovery, real_footage_evaluation, runtime_packaging); deployment refuses a development build; dependencies need an in-image vulnerability scan; authentication = configuration only (real sign-in is its own condition); security_tests reads the latest round record",
+   "tests": "tests/test_production_release_gate.py",
+   "at": "2026-11-18T17:05:24"
+  },
+  {
+   "file": "tests/test_production_release_gate.py",
+   "reason": "round 005 I: 6 tests appended (07-12); 01-06 unchanged",
+   "tests": "",
+   "at": "2026-11-18T17:05:24"
+  },
+  {
+   "file": "scripts/contact_stroke_tests.py",
+   "reason": "round 005: one module appended to the runner list (owner file; nothing of the owner altered)",
+   "tests": "",
+   "at": "2026-11-18T17:05:30"
+  },
+  {
+   "file": ".dockerignore",
+   "reason": "round 005: regenerated runtime-source block after guard.py/shots.py edits",
+   "tests": "test_asset_governance 16",
+   "at": "2026-11-18T17:37:27"
+  },
+  {
+   "file": "packaging/PACKAGING_MANIFEST.json",
+   "reason": "round 005: regenerated (--write-manifest)",
+   "tests": "test_release_readiness 15",
+   "at": "2026-11-18T17:37:27"
+  },
+  {
+   "file": "outputs/contact_stroke/regression_history/INDEX.json",
+   "reason": "recorded final run readiness005_RUN_20261118T173756 (VALID_PASS)",
+   "tests": "",
+   "at": "2026-11-18T19:33:46"
+  },
+  {
+   "file": "outputs/contact_stroke/regression_history/CURRENT_RUN",
+   "reason": "set to readiness005_RUN_20261118T173756",
+   "tests": "",
+   "at": "2026-11-18T19:33:46"
+  },
+  {
+   "file": "evaluation/results/hostile_value_probe.json",
+   "reason": "round 005 B: REGENERATED WITHOUT A PRE-ROUND COPY by rerunning evaluation/security/hostile_value_probe.py after the last UI edit. The file is generated output created by round 004 (untracked); its previous content was round 004 probe output measured 2026-11-18T12:36:12 (25 pages, 182 renders, 0 injections). It cannot be restored byte-exactly; regenerate it with the probe instead.",
+   "tests": "probe",
+   "at": "2026-11-18T21:16:18"
+  }
+ ],
+ "regression_runs": [
+  "outputs/contact_stroke/regression_history/readiness005_RUN_20261118T173756"
+ ],
+ "commit_or_push": false
+}

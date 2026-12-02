@@ -1,0 +1,161 @@
+{
+  "schema": "project_licensing/1",
+  "generated": "2026-11-10",
+  "maintained_by": "the project owner; checked by scripts/validate_licensing.py",
+  "purpose": "What the product may say about its own ownership and licence. The About page and every PDF report read this file. A field that is not verified is shown as not verified, never filled in.",
+  "product_name": "Badminton AI Coach",
+  "software_version": null,
+  "software_version_note": "No release version has been assigned. The source is git revision d516b48 plus uncommitted changes.",
+  "ownership": {
+    "copyright_holder": null,
+    "status": "OWNER_APPROVED",
+    "status_meaning": "OWNER_APPROVED: the project owner has approved the ownership decision and it is no longer an engineering blocker. It is NOT independently verified legal ownership; legal_verification records that separately.",
+    "owner_decision": {
+      "status": "OWNER_APPROVED",
+      "decision": "Proceed with the project's ownership decision. Code ownership (Blocker 3) is not an active engineering blocker.",
+      "approval_text": "I approve proceeding with the project's ownership decision. I do not want Blocker 3 to remain an active engineering blocker.",
+      "approved_by": "The project owner, by written instruction in the project's Claude Code session (account joneswilliam1011@gmail.com, the same address as git identity C1, joneswilliamaa-cpu). Legal name not provided.",
+      "approved_on": "2026-11-10",
+      "subject_to": "The actual supporting ownership evidence. The approval does not create, replace or stand in for any document.",
+      "scope": "Ownership of the original code on main (contribution C1-main).",
+      "not_in_scope": [
+        "C2-sooraj-pipeline: unmerged, not in the product; stays EMPLOYMENT_BASED_PENDING_VERIFICATION",
+        "Third-party code, models, checkpoints and datasets: their own licences, unchanged",
+        "Contributor signatures and IP assignments: none exist, none is created by this approval"
+      ],
+      "named_copyright_holder": null,
+      "named_copyright_holder_note": "The approval does not name a copyright holder. LICENSE, NOTICE, the About page and the PDFs name none until the owner supplies the legal name.",
+      "engineering_blocker": false,
+      "register": "docs/legal/OWNERSHIP_DECISION_REGISTER.md"
+    },
+    "legal_verification": {
+      "status": "NOT_VERIFIED",
+      "meaning": "Independent verification of legal ownership from documents, by legal review. Owner approval does not change it.",
+      "documents_reviewed": [],
+      "reviewed_by": null,
+      "reviewed_on": null
+    },
+    "evidence_available": [
+      "Git history: 6 of 7 commits authored as joneswilliamaa-cpu <joneswilliam1011@gmail.com> (2026-09-14 to 2026-11-04) on main.",
+      "Git history: 1 commit authored as soorajvt <techops@captainx.ai> (a14e1da, 2026-10-07) on the unmerged branch origin/sooraj-pipeline.",
+      "Remote: https://github.com/joneswilliamaa-cpu/badminton_pro.git"
+    ],
+    "why_not_verified": "Legal ownership is not independently verified: a git author name and e-mail, and the owner's approval, do not establish who legally owns the code, and no ownership document has been reviewed. Each contribution is classified separately in ownership.contributions and in docs/legal/CONTRIBUTOR_IP_REGISTER.md.",
+    "contributions": [
+      {
+        "id": "C1-main",
+        "contributor": "C1",
+        "git_identity": "joneswilliamaa-cpu <joneswilliam1011@gmail.com>",
+        "commits": [
+          "e271bb1",
+          "f80e08f",
+          "8a8c99e",
+          "bb4363a",
+          "530a38d",
+          "d516b48"
+        ],
+        "period": "2026-09-14 to 2026-11-04",
+        "scope": "main: every tracked file",
+        "on_main": true,
+        "in_product": true,
+        "status": "OWNER_APPROVED",
+        "ownership_basis": "UNKNOWN",
+        "employment_status": "NOT_DETERMINED",
+        "assumed_employee": false,
+        "employer_legal_entity": null,
+        "copyright_owner": null,
+        "documents_required": [
+          "Written statement from C1 of legal name, and of any employer, client, institution or funder with a claim on work done 2026-09-14 to 2026-11-04"
+        ],
+        "documents_reviewed": [],
+        "assignment": "NOT_REQUIRED_IF_C1_IS_OWNER_OTHERWISE_PENDING",
+        "legal_review": {
+          "required": true,
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        "owner_decision": "Approved by the project owner on 2026-11-10 (ownership.owner_decision). Legal ownership not independently verified; copyright_owner stays null.",
+        "signed_documents": []
+      },
+      {
+        "id": "C2-sooraj-pipeline",
+        "contributor": "C2",
+        "git_identity": "soorajvt <techops@captainx.ai>",
+        "commits": [
+          "a14e1da"
+        ],
+        "period": "2026-10-07",
+        "scope": "origin/sooraj-pipeline only: src/chunk_merge.py, src/tests/test_chunk_merge.py, scripts/merge_chunks.py, src/aggregate_layers.py (new); src/unified_pipeline.py (3 lines added, 191 removed)",
+        "on_main": false,
+        "in_product": false,
+        "excluded_from_contribution": "132 of the 133 distinct lines removed from src/unified_pipeline.py reappear in src/aggregate_layers.py. That code is C1's, moved; it is not C2's work.",
+        "status": "EMPLOYMENT_BASED_PENDING_VERIFICATION",
+        "ownership_basis": "EMPLOYMENT_CANDIDATE",
+        "employment_status": "REPORTED_POSSIBLE_NOT_VERIFIED",
+        "employment_status_source": "Project owner's update of 2026-11-10: C2 'may be an employee of the company'. The company is not named.",
+        "assumed_employee": false,
+        "applicable_provision": "Copyright Act, 1957 (India), s. 17 proviso (c): work made in the course of employment under a contract of service; employer is first owner absent an agreement to the contrary. Applicability subject to legal review.",
+        "conditions": {
+          "author_identified": "NOT_ESTABLISHED",
+          "contract_of_service": "NOT_ESTABLISHED",
+          "employer_legal_entity_identified": "NOT_ESTABLISHED",
+          "employed_on_2026_10_07": "NOT_ESTABLISHED",
+          "in_course_of_employment": "NOT_ESTABLISHED",
+          "no_contrary_agreement": "NOT_ESTABLISHED",
+          "indian_law_applies": "NOT_ESTABLISHED"
+        },
+        "employer_legal_entity": null,
+        "copyright_owner": null,
+        "copyright_owner_rule": "When the documents establish s. 17(c), record the employing legal entity's registered name here. Never the domain captainx.ai.",
+        "documents_required": [
+          "Employment agreement or appointment letter, with its IP clause",
+          "HR confirmation of C2's legal name, role and employment dates",
+          "Employer's registered legal name (and CIN if an Indian company)",
+          "Role description or task record covering the chunk-merge work",
+          "Written confirmation from the employer and from C2 that no contrary agreement exists",
+          "If the employer is not the project owner: the employer-to-owner assignment or licence"
+        ],
+        "documents_reviewed": [],
+        "assignment": "NOT_REQUESTED",
+        "assignment_note": "No assignment is requested from C2. If s. 17(c) applies, the employer already owns the work. One is requested only if review finds a contractor relationship, work outside the course of employment, or a contrary agreement. If the employer is not the project owner, the assignment comes from the employer, not C2.",
+        "merge_policy": "Do not merge origin/sooraj-pipeline until this contribution is VERIFIED.",
+        "legal_review": {
+          "required": true,
+          "reviewed_by": null,
+          "reviewed_on": null
+        },
+        "signed_documents": []
+      }
+    ],
+    "contribution_statuses": [
+      "NOT_VERIFIED",
+      "OWNER_APPROVED",
+      "EMPLOYMENT_BASED_PENDING_VERIFICATION",
+      "ASSIGNMENT_PENDING",
+      "VERIFIED"
+    ],
+    "verification_rule": "OWNER_APPROVED needs the owner_decision (approver, date, verbatim text) and is never legal verification. VERIFIED, for a contribution or the whole, needs documents_reviewed and a legal review (reviewed_by, reviewed_on). copyright_owner stays null until VERIFIED."
+  },
+  "licence": {
+    "model": "PENDING_OWNER_DECISION",
+    "options_considered": [
+      "PROPRIETARY",
+      "OPEN_CORE"
+    ],
+    "decision_report": "reports/LICENSING_MODEL_DECISION.md",
+    "license_file": "LICENSE",
+    "license_file_status": "DRAFT_NOT_APPROVED",
+    "approved_by": null,
+    "approved_on": null
+  },
+  "legal_contact": null,
+  "legal_contact_note": "No legal contact has been provided. The About page shows none until the owner supplies one.",
+  "analysis_output_statement": "Analysis results are produced from footage the user supplies. The software licence does not grant rights in that footage, and no statement about the software's licence applies to analysis results.",
+  "commercial_clearance": "NOT_CLEARED",
+  "commercial_clearance_reasons": [
+    "[Model restriction - BLOCKED] The served contact detector and stroke classifier were trained on BFMD, which has no licence.",
+    "[Dataset restriction - BLOCKED] The court model's training set (shuttle.v1i) consists of broadcast frames, including BWF TV footage.",
+    "[Licence model - PENDING] The licence model has not been chosen or approved; LICENSE is a draft.",
+    "[Ownership - OWNER_APPROVED, not an engineering blocker] The project owner approved the ownership decision on 2026-11-10. Legal ownership is not independently verified, no copyright holder is named, and C2's unmerged contribution is pending employment verification."
+  ]
+}

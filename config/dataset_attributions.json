@@ -1,0 +1,133 @@
+{
+  "schema": "dataset_attributions/1",
+  "generated": "2026-11-10",
+  "maintained_by": "hand edits to this file, checked by scripts/validate_licensing.py",
+  "licence_reference": {
+    "name": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "legal_code": "https://creativecommons.org/licenses/by/4.0/legalcode"
+  },
+  "scope_note": "Each record attributes one Roboflow Universe dataset export held under dataset/. The CC BY 4.0 label is the uploader's declaration on Roboflow. It does not establish that the uploader held the rights to every image or video frame inside the dataset, and nothing here claims that it does.",
+  "how_status_is_set": "licence_status is VERIFIED only when the licence is stated in the export on disk (README.dataset.txt and the COCO 'licenses' block) AND the dataset page still states it. If only the export states it, the status is NEEDS_REVIEW. third_party_content_status is reported separately and is never upgraded by the dataset licence.",
+  "datasets": [
+    {
+      "id": "roboflow:badminton-crsqf",
+      "local_folder": "dataset/badminton.v1i.coco",
+      "exact_name": "badminton",
+      "version": "v1 (2024-10-18 4:10pm)",
+      "export_date": "2025-12-15",
+      "creator_or_publisher": "Roboflow Universe workspace 'my-workspace-ix0sm' (\"Provided by a Roboflow user\")",
+      "creator_verified": false,
+      "source_url": "https://universe.roboflow.com/my-workspace-ix0sm/badminton-crsqf",
+      "images": 9900,
+      "classes": ["person", "players", "racket", "shuttle"],
+      "licence": "CC BY 4.0",
+      "licence_evidence": {
+        "export_readme": "README.dataset.txt: 'License: CC BY 4.0'",
+        "export_coco_licenses_block": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+        "current_page": "NOT_CONFIRMED: not found by a Roboflow Universe search on 2026-11-10; the page itself was not read",
+        "checked": "2026-11-10"
+      },
+      "licence_status": "NEEDS_REVIEW",
+      "still_same_licence": "UNKNOWN",
+      "used_for": ["player detector training", "racket detector training", "shuttle detector training (shuttle labels only)"],
+      "modifications": [
+        "Annotation schema cleaned: unused placeholder category dropped, category ids re-indexed, degenerate boxes removed (remediate.py, written to dataset_clean/; originals untouched)",
+        "Splits regrouped by source clip so no clip spans train and test",
+        "Racket set filtered at frame level to frames whose rackets were completely labelled (build_racket.py)",
+        "Converted to the RF-DETR training layout (build_rfdetr.py, build_shuttle.py)"
+      ],
+      "attribution_text": "\"badminton\" (v1, 2024-10-18) by Roboflow Universe workspace my-workspace-ix0sm, https://universe.roboflow.com/my-workspace-ix0sm/badminton-crsqf, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified by this project: annotations cleaned, splits regrouped by clip, racket frames filtered, converted for RF-DETR training.",
+      "third_party_content_status": "NEEDS_REVIEW",
+      "third_party_content_note": "Images are frames of numbered clips (00019_mp4 ... 00054_mp4). Where the clips came from, and who holds their copyright, is not recorded."
+    },
+    {
+      "id": "roboflow:shuttle-4sodm",
+      "local_folder": "dataset/Shuttle.v2i.coco",
+      "exact_name": "Shuttle",
+      "version": "v2 (2023-11-07 3:09pm)",
+      "export_date": "2023-12-04",
+      "creator_or_publisher": "Roboflow Universe workspace 'badminton-rojkf' (\"Provided by a Roboflow user\")",
+      "creator_verified": false,
+      "source_url": "https://universe.roboflow.com/badminton-rojkf/shuttle-4sodm",
+      "images": 10750,
+      "classes": ["badminton-racket", "shuttle"],
+      "licence": "CC BY 4.0",
+      "licence_evidence": {
+        "export_readme": "README.dataset.txt: 'License: CC BY 4.0'",
+        "export_coco_licenses_block": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+        "current_page": "NOT_CONFIRMED: not found by a Roboflow Universe search on 2026-11-10; the page itself was not read",
+        "checked": "2026-11-10"
+      },
+      "licence_status": "NEEDS_REVIEW",
+      "still_same_licence": "UNKNOWN",
+      "used_for": ["shuttle detector training"],
+      "modifications": [
+        "De-augmented: the export's three baked-in variants per training frame reduced to one source frame (build_shuttle.py)",
+        "Shuttle labels merged with badminton.v1i shuttle labels; negative frames sampled",
+        "Converted to the RF-DETR training layout"
+      ],
+      "attribution_text": "\"Shuttle\" (v2, 2023-11-07) by Roboflow Universe workspace badminton-rojkf, https://universe.roboflow.com/badminton-rojkf/shuttle-4sodm, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified by this project: de-augmented, merged with another set's shuttle labels, converted for RF-DETR training.",
+      "third_party_content_status": "NEEDS_REVIEW",
+      "third_party_content_note": "Images are frames of numbered clips (for example 00269_mp4 ... 00490_mp4). Their origin and copyright holder are not recorded."
+    },
+    {
+      "id": "roboflow:shuttle-a3n01",
+      "local_folder": "dataset/shuttle.v1i.coco",
+      "exact_name": "shuttle",
+      "version": "v1 (2026-08-20 10:15pm)",
+      "export_date": "2026-08-20",
+      "creator_or_publisher": "Roboflow Universe workspace 'messi-z90nu' (\"Provided by a Roboflow user\")",
+      "creator_verified": false,
+      "source_url": "https://universe.roboflow.com/messi-z90nu/shuttle-a3n01",
+      "images": 2362,
+      "classes": ["court", "shuttle"],
+      "licence": "CC BY 4.0",
+      "licence_evidence": {
+        "export_readme": "README.dataset.txt: 'License: CC BY 4.0'",
+        "export_coco_licenses_block": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+        "current_page": "NOT_CONFIRMED: not found by a Roboflow Universe search on 2026-11-10; the page itself was not read",
+        "checked": "2026-11-10"
+      },
+      "licence_status": "NEEDS_REVIEW",
+      "still_same_licence": "UNKNOWN",
+      "used_for": ["court keypoint model training (24 court-line keypoints; the set holds no shuttle boxes despite its name)"],
+      "modifications": [
+        "Out-of-frame corners that had been clamped to the image border are dropped at load time (court_dataset_full.py)",
+        "Shipped random-frame splits replaced by leave-one-source-clip-out folds"
+      ],
+      "attribution_text": "\"shuttle\" (v1, 2026-08-20) by Roboflow Universe workspace messi-z90nu, https://universe.roboflow.com/messi-z90nu/shuttle-a3n01, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified by this project: edge-clamped keypoints removed, splits regrouped by source clip.",
+      "third_party_content_status": "BLOCKED",
+      "third_party_content_note": "Frames come from five named broadcast and tournament clips. Two file names contain 'BWF-TV' (YONEX US Open 2026; KFF Singapore Badminton Open 2026); the others name an all-India ranking tournament, a Kerala state ranking event and a Lin Dan vs Lee Chong Wei highlights video. The uploader's CC BY 4.0 label cannot grant rights in BWF TV broadcast footage that the uploader did not own. Commercial use of this set, and of the court model trained on it, needs a rights decision."
+    },
+    {
+      "id": "roboflow:badminton-pose-estimation-keypoints",
+      "local_folder": "dataset/Badminton-Pose-Estimation-Keypoints.v1-badminton-pose.coco",
+      "exact_name": "Badminton-Pose-Estimation-Keypoints",
+      "version": "v1 Badminton-Pose",
+      "export_date": "2026-04-28",
+      "creator_or_publisher": "Roboflow Universe workspace \"Badminton movement and Pose Estimation\" (badminton-movement-and-pose-estimation)",
+      "creator_verified": true,
+      "source_url": "https://universe.roboflow.com/badminton-movement-and-pose-estimation/badminton-pose-estimation-keypoints",
+      "images": 4157,
+      "classes": ["BackHand", "ForeHand", "Lift", "NetShot", "ReadyPosition", "Service", "Smash"],
+      "licence": "CC BY 4.0",
+      "licence_evidence": {
+        "export_readme": "README.dataset.txt: 'License: CC BY 4.0'",
+        "export_coco_licenses_block": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+        "current_page": "CONFIRMED: Roboflow Universe search API on 2026-11-10 lists this dataset with license 'CC BY 4.0', latest version 1, 4151 images",
+        "checked": "2026-11-10"
+      },
+      "licence_status": "VERIFIED",
+      "still_same_licence": "YES (as listed on 2026-11-10)",
+      "used_for": ["pose ground truth for evaluating ViTPose; pose-feature research"],
+      "modifications": [
+        "Keypoint categories remapped onto one canonical joint order, num_keypoints added, degenerate annotations removed (remediate.py, written to dataset_clean/)",
+        "Splits regrouped by source group"
+      ],
+      "attribution_text": "\"Badminton-Pose-Estimation-Keypoints\" (v1) by Badminton movement and Pose Estimation, Roboflow Universe, https://universe.roboflow.com/badminton-movement-and-pose-estimation/badminton-pose-estimation-keypoints, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified by this project: keypoint order canonicalised, degenerate annotations removed, splits regrouped.",
+      "third_party_content_status": "NEEDS_REVIEW",
+      "third_party_content_note": "Frames include clips named after professional players (for example Chen-Long-Back-View, LCW-Side-View) and SAIT recordings. Their copyright holders are not recorded. The page lists 4151 images; the local export holds 4157."
+    }
+  ]
+}

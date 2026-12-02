@@ -57,8 +57,11 @@ def features_from(text: Optional[str]) -> Dict[str, bool]:
 
 
 def streamlit_command(port: int) -> List[str]:
-    exe = os.path.join(ROOT, ".venv313", "Scripts", "streamlit.exe")
-    head = [exe] if os.path.exists(exe) else [sys.executable, "-m", "streamlit"]
+    # Streamlit through scripts/streamlit_entry.py: the same CLI, plus the fix for the harmless
+    # WinError 10054 "_call_connection_lost" traceback a closed browser tab logs on Windows
+    py = os.path.join(ROOT, ".venv313", "Scripts", "python.exe")
+    head = [py if os.path.exists(py) else sys.executable,
+            os.path.join(ROOT, "scripts", "streamlit_entry.py")]
     return head + ["run", EVAL_APP, "--server.address", "127.0.0.1", "--server.port", str(port),
                    "--browser.gatherUsageStats", "false", "--server.maxUploadSize", "2048",
                    "--server.maxMessageSize", "2048"]

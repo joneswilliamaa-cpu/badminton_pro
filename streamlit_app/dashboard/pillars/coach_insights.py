@@ -46,6 +46,7 @@ from streamlit_app.services import ai_coach as AC                         # noqa
 from streamlit_app.services import display_service as DS                  # noqa: E402
 from streamlit_app.services import measurement_quality as MQ              # noqa: E402
 from streamlit_app.dashboard.pillars import plain_language as PL          # noqa: E402
+from streamlit_app.services import output_safety as SAFE                # noqa: E402
 
 # The five cards Pillar 1 shows, in reading order.
 MOVEMENT = {"key": "movement", "icon": "🏃", "title": "Movement Analysis"}
@@ -59,14 +60,14 @@ REWRITE_LABEL = "✨ Rewrite in plain language"
 
 def card(icon: str, title: str, lines: Sequence[str], footnote: str = "") -> None:
     """One insight. Absent lines are dropped, never rendered as an empty card."""
-    body = "".join(f"<p>{line}</p>" for line in lines if line)
+    body = "".join(f"<p>{SAFE.text(line)}</p>" for line in lines if line)
     if not body:
         return
     st.markdown(
         "<div class='bd-insight bd-insight-card'>"
-        f"<div class='hdr'>{icon} {title}</div>"
+        f"<div class='hdr'>{SAFE.text(icon)} {SAFE.text(title)}</div>"
         f"{body}"
-        + (f"<div class='src'>{footnote}</div>" if footnote else "")
+        + (f"<div class='src'>{SAFE.text(footnote)}</div>" if footnote else "")
         + "</div>", unsafe_allow_html=True)
 
 
@@ -190,7 +191,7 @@ def model_pill() -> None:
     ready = bool(state.get("ready"))
     st.markdown(
         f"<span class='bd-pill{'' if ready else ' mute'}'>"
-        f"{'🟢' if ready else '⚪'} {AC.DECLARED_MODEL}</span>",
+        f"{'🟢' if ready else '⚪'} {SAFE.text(AC.DECLARED_MODEL)}</span>",
         unsafe_allow_html=True)
     if not ready:
         st.caption("The language model is not installed. The measured sentences above "

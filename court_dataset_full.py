@@ -546,20 +546,33 @@ def court_fit_residual(points_px, mask=None, min_points=6):
     metres, or None when under-determined. Compare against the label noise floor
     measured on real clips, 4-6 cm, and reject well above it.
     """
+    res, n, _H = court_fit(points_px, mask, min_points)
+    return res, n
+
+
+def court_fit(points_px, mask=None, min_points=6):
+    """
+    The fit behind `court_fit_residual`, with the homography it measured.
+
+    Returns (residual_m, n_points, H_img_to_court). residual_m and H are None when the point set
+    is under-determined or the fit fails. A caller that PUBLISHES a homography must publish this
+    one: the residual describes exactly this fit and no other (see
+    player_tracking/court_mapper.py:CourtMapper.infer_batch).
+    """
     import cv2
 
     p = np.asarray(points_px, dtype=np.float64)
     m = np.ones(len(p), bool) if mask is None else np.asarray(mask, bool)
     n = int(m.sum())
     if n < min_points:
-        return None, n
+        return None, n, None
     src = p[m]
     dst = TEMPLATE_M[m]
     H, _ = cv2.findHomography(src, dst, cv2.RANSAC, 0.25)
     if H is None:
-        return None, n
+        return None, n, None
     proj = cv2.perspectiveTransform(src.reshape(-1, 1, 2), H).reshape(-1, 2)
-    return float(np.median(np.linalg.norm(proj - dst, axis=1))), n
+    return float(np.median(np.linalg.norm(proj - dst, axis=1))), n, H
 
 
 def verify_semantics(records, source=None, min_frames=50):

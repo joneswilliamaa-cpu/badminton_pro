@@ -531,7 +531,9 @@ def match_summary(analysis: Optional[Dict[str, Any]] = None,
     wrote.
     """
     from streamlit_app.services import match_analytics_service as MAS
-    from streamlit_app.services import rally_service as RLY
+    # The rally OWNER is the canonical rally service (one record set for every page and
+    # every coach service). It returns the shape the pipeline-layer reader returned.
+    from streamlit_app.services import canonical_rally_service as RLY
 
     overview = match_overview(analysis, bundles or [], records)
     timeline = MAS.event_timeline(list(records or [])) if records else {"count": 0}

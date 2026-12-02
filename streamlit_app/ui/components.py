@@ -22,6 +22,7 @@ from streamlit_app.services import evidence_service as EV                # noqa:
 from streamlit_app.services import pipeline_service as PS                # noqa: E402
 from streamlit_app.ui import status_badges as SB                         # noqa: E402
 from streamlit_app.ui import tables as TB                                # noqa: E402
+from streamlit_app.services import output_safety as SAFE                # noqa: E402
 
 CSS = """
 <style>
@@ -61,7 +62,8 @@ def inject_css() -> None:
 
 
 def banner(text: str, kind: str = "") -> None:
-    st.markdown(f'<div class="banner{kind}">{text}</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="banner{SAFE.css(kind)}">{SAFE.fragment(text)}</div>',
+                unsafe_allow_html=True)
 
 
 def not_validated_notice() -> None:
@@ -75,7 +77,7 @@ def not_validated_notice() -> None:
 def error_box(code: str, detail: str = "", log: Optional[Sequence[str]] = None) -> None:
     """A failure a user can read, with the technical detail folded away."""
     message = PS.ERROR_MESSAGES.get(code, "The operation could not be completed.")
-    st.markdown(f'<div class="banner-bad">{SB.badge(code)} &nbsp;{message}</div>',
+    st.markdown(f'<div class="banner-bad">{SB.badge(code)} &nbsp;{SAFE.text(message)}</div>',
                 unsafe_allow_html=True)
     if detail or log:
         with st.expander("Technical diagnostics"):
@@ -129,10 +131,10 @@ def stage_flow(stages: Dict[str, Any], upload_detail: str = "",
                     'footage. That is an outcome, not a failure.</div>')
         colour, glyph = _MARKS.get(state, _MARKS["waiting"])
         html += (f'<div class="flow-row"><div class="flow-rail">'
-                 f'<span class="flow-dot" style="background:{colour}">{glyph}</span>'
+                 f'<span class="flow-dot" style="background:{SAFE.attr(colour)}">{SAFE.text(glyph)}</span>'
                  f'</div><div class="flow-body">'
-                 f'<div><b>{i}. {label}</b> &nbsp;{SB.badge(evidence)}</div>'
-                 f'{f"<div class=flow-detail>{detail}</div>" if detail else ""}'
+                 f'<div><b>{i}. {SAFE.text(label)}</b> &nbsp;{SB.badge(evidence)}</div>'
+                 f'{f"<div class=flow-detail>{SAFE.fragment(detail)}</div>" if detail else ""}'
                  f'</div></div>')
     st.markdown(html, unsafe_allow_html=True)
 
@@ -155,7 +157,7 @@ def evidence_panel(cells: Sequence[Dict[str, Any]], title: str = "Evidence",
         for status, group in sorted(bundle["by_status"].items(),
                                     key=lambda kv: -len(kv[1])):
             st.markdown(f"{SB.badge(status)} &nbsp;<span class='muted'>"
-                        f"{SB.meaning(status)}</span>", unsafe_allow_html=True)
+                        f"{SAFE.text(SB.meaning(status))}</span>", unsafe_allow_html=True)
             TB.evidence_table(group)
         st.caption(bundle["sections_never_flattened"])
 

@@ -1,0 +1,87 @@
+{
+ "schema": "benchmark_result/1",
+ "benchmark_id": "stroke_classification-20261112T040058Z-e003f0",
+ "benchmark": "stroke_classification",
+ "timestamp_utc": "2026-11-12T04:00:58+00:00",
+ "git": {
+  "commit": "d516b481483891e650677688f77f74cbfb2548a5",
+  "tracked_files_modified": true,
+  "note": "uncommitted changes exist; the commit alone does not reproduce the tree"
+ },
+ "model_id": "rt.stroke-classifier",
+ "model_sha256": "cb4b12b225660c1cff0b21132426340717aaa1fbb189284d1db025317d5317d9",
+ "config_hash": "9c74abe61c8afc5a4fc4a86d14537269fd70076420ef0d38b4d185d2a7f4a08e",
+ "config": {
+  "checkpoint": "outputs/stroke_models/BFMD_offline_tcn.pt"
+ },
+ "dataset_id": null,
+ "dataset_provenance": "NONE ELIGIBLE: labelled stroke data is broadcast-derived or research-only; first-party labels: 0",
+ "data_kind": "NONE",
+ "ground_truth_version": null,
+ "environment": {
+  "python": "3.13.14",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+  "logical_cpus": 24,
+  "ram_gb": 63.7,
+  "torch": "2.13.0+cu126",
+  "cuda": "12.6",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "gpu_memory_gb": 12.0
+ },
+ "resolution": null,
+ "frame_count": null,
+ "processing_seconds": null,
+ "metrics": {
+  "taxonomy_source_labels": [
+   "block",
+   "clear",
+   "drive",
+   "drop",
+   "flick_serve",
+   "lift",
+   "net_kill",
+   "net_shot",
+   "press",
+   "push",
+   "serve",
+   "smash"
+  ],
+  "classes": 12,
+  "confidence_threshold": 0.5,
+  "confidence_calibrated": false,
+  "window_mode": "offline",
+  "window_frames": 31,
+  "causal_safe": false,
+  "online_causal_checkpoint": "StrokeInferenceError: outputs/stroke_models/BFMD_online_tcn.pt was fitted with pre_frames=30 but this build uses 15. The temporal window is part of the feature domain.",
+  "uses_future_frames": true,
+  "emits_unified_label": false,
+  "attribution_supported": {
+   "singles_hitter": "court half of the contact (PLAYER_01 far/top, PLAYER_02 near/bottom)",
+   "doubles_hitter": "NOT SUPPORTED: a half, never which partner",
+   "player_specific_classification": "NOT SUPPORTED"
+  },
+  "per_class_precision_recall_f1": "NOT_EVALUATED_NO_ELIGIBLE_DATA",
+  "macro_f1": null,
+  "weighted_f1": null,
+  "balanced_accuracy": null,
+  "calibration": null,
+  "registry_hash_matches_disk": true,
+  "registry_packaging_decision": "REPLACEMENT_REQUIRED"
+ },
+ "failure_count": 0,
+ "result": "NOT_EVALUATED_NO_ELIGIBLE_DATA",
+ "acceptance": null,
+ "limitations": [
+  "no accuracy figure: no eligible labelled stroke data exists",
+  "the online (causal) checkpoint is incompatible with this build (pre_frames 30 vs 15), so only offline inference exists: it reads ~15 frames after each contact; fine for post-match analysis, unusable for live use",
+  "confidence is uncalibrated; the 0.5 display threshold is a dashboard constant",
+  "on generated rallies the model labels mid-rally contacts 'flick_serve' (see the contact_detection record): no rally-position constraint exists",
+  "REPLACEMENT_REQUIRED for commercial use (BFMD provenance)"
+ ],
+ "evidence": [
+  "src/stroke/stroke_inference.py",
+  "outputs/stroke_models/BFMD_offline_tcn.pt",
+  "src/tests/test_stroke_inference.py::test_the_online_checkpoint_is_causal_safe"
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "schema": "benchmark_result/1",
+ "benchmark_id": "player_tracking-20261112T035659Z-66d72b",
+ "benchmark": "player_tracking",
+ "timestamp_utc": "2026-11-12T03:56:59+00:00",
+ "git": {
+  "commit": "d516b481483891e650677688f77f74cbfb2548a5",
+  "tracked_files_modified": true,
+  "note": "uncommitted changes exist; the commit alone does not reproduce the tree"
+ },
+ "model_id": null,
+ "model_sha256": null,
+ "config_hash": "66c8f07da1ba3c2682bbedabce947e2878589d334e4754c9daec8eb2526fec42",
+ "config": {
+  "fps": 30,
+  "frames_per_scenario": 240,
+  "detector_box_noise_px": 2.0,
+  "scenarios": [
+   "singles_clean",
+   "singles_crossing",
+   "singles_occlusion",
+   "singles_leave_reenter",
+   "singles_spectators",
+   "singles_camera_shake",
+   "doubles_clean",
+   "doubles_crossing",
+   "doubles_overlap",
+   "doubles_occlusion",
+   "doubles_spectators",
+   "doubles_passerby"
+  ],
+  "scenario": "doubles_passerby"
+ },
+ "dataset_id": "synthetic:players/doubles_passerby",
+ "dataset_provenance": "SYNTHETIC_GENERATED (evaluation/synthetic/players.py)",
+ "data_kind": "SYNTHETIC",
+ "ground_truth_version": "players/1",
+ "environment": {
+  "python": "3.13.14",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+  "logical_cpus": 24,
+  "ram_gb": 63.7,
+  "torch": null,
+  "cuda": null,
+  "gpu": null,
+  "gpu_memory_gb": null
+ },
+ "resolution": [
+  1280,
+  720
+ ],
+ "frame_count": 240,
+ "processing_seconds": 0.145,
+ "metrics": {
+  "scenario": "doubles_passerby",
+  "mode": "doubles",
+  "frames": 240,
+  "seconds": 0.145,
+  "ms_per_frame": 0.606,
+  "people": {
+   "umpire": 1,
+   "passerby": 1,
+   "spectator": 2,
+   "player": 4
+  },
+  "detector": {
+   "recall_visible_players": 0.9839228295819936,
+   "missed_boxes": 15
+  },
+  "raw_tracker_observed": {
+   "MOTA": 0.7031,
+   "IDF1": 0.8674,
+   "HOTA": 0.8171,
+   "DetA": 0.7245,
+   "AssA": 0.9216,
+   "id_switches": 0,
+   "fragmentations": 15,
+   "fp": 250,
+   "fn": 27,
+   "coverage": 0.9711,
+   "gt_identities": 4,
+   "pred_identities": 6
+  },
+  "raw_tracker_reported_incl_predictions": {
+   "MOTA": 0.6409,
+   "IDF1": 0.8461,
+   "HOTA": 0.7944,
+   "DetA": 0.6936,
+   "AssA": 0.9099,
+   "id_switches": 0,
+   "fragmentations": 0,
+   "fp": 323,
+   "fn": 12,
+   "coverage": 0.9871,
+   "gt_identities": 4,
+   "pred_identities": 6
+  },
+  "kalman_predicted_records": 88,
+  "observed_records": 1156,
+  "canonical_slots": {
+   "MOTA": 0.9582,
+   "IDF1": 0.9793,
+   "HOTA": 0.9075,
+   "DetA": 0.9053,
+   "AssA": 0.9099,
+   "id_switches": 0,
+   "fragmentations": 0,
+   "fp": 27,
+   "fn": 12,
+   "coverage": 0.9871,
+   "gt_identities": 4,
+   "pred_identities": 4,
+   "slots_held_per_player": {
+    "4": {
+     "D1": 231
+    },
+    "2": {
+     "D3": 231
+    },
+    "1": {
+     "D4": 231
+    },
+    "3": {
+     "D2": 228
+    }
+   },
+   "players_with_more_than_one_slot": 0,
+   "players_never_slotted": 0,
+   "duplicate_slot_frames": 0,
+   "nonplayer_slot_frames": 0
+  },
+  "team_half_accuracy_slots": 1.0,
+  "tracker_court_half_accuracy": 1.0,
+  "slot_rejections": {
+   "OUT_OF_COURT": 296
+  }
+ },
+ "failure_count": 0,
+ "result": "SYNTHETIC_ONLY",
+ "acceptance": {
+  "component": "player_tracking",
+  "verdict": "TARGET_PENDING_OWNER_APPROVAL",
+  "rows": [
+   {
+    "metric": "idf1_real",
+    "value": null,
+    "target": "TARGET_PENDING_OWNER_APPROVAL",
+    "status": "TARGET_PENDING_OWNER_APPROVAL"
+   },
+   {
+    "metric": "duplicate_slot_frames",
+    "value": 0,
+    "target": 0,
+    "status": "MET"
+   }
+  ]
+ },
+ "limitations": [
+  "synthetic detector output (no appearance, no real detector errors); measures the tracker, player filter and slot logic, not the person detector",
+  "court calibration is supplied exact (court model not in the loop)",
+  "real singles/doubles footage: NOT_EVALUATED_NO_ELIGIBLE_DATA",
+  "identity-mode layers (V4-V6, persistent, jersey) are not in this chain; the slot layer is what every dashboard page uses"
+ ],
+ "evidence": [
+  "src/components/player_tracker.py",
+  "src/doubles_slots/assign.py"
+ ]
+}

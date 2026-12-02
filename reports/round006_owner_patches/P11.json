@@ -1,0 +1,33 @@
+{
+ "id": "P11",
+ "decision_id": "20",
+ "title": "ADMIN without manage_users (least privilege)",
+ "files": [
+  {
+   "path": "streamlit_app/security/policy.py",
+   "sha256_before": "7dfdbda74206a74c447694447c4172b3a1c8f8322066578a3aa2e20811a15ce5",
+   "sha256_after": "9be78e08a649e5e594ff649786ef6ffe3a2459ed4993a07e506bdb2b9ce614b6",
+   "line_endings": "LF",
+   "replacements": [
+    {
+     "old": "    ADMIN: frozenset(PERMISSIONS) - {MANAGE_USERS} | {MANAGE_USERS},\n",
+     "new": "    # owner decision 20 (round 006): ADMIN administers everything except users; only\n    # OWNER manages users (and so assigns ownership of unowned records)\n    ADMIN: frozenset(PERMISSIONS) - {MANAGE_USERS},\n"
+    }
+   ]
+  }
+ ],
+ "expected_behaviour": "ADMIN keeps every permission except manage_users. Today manage_users is checked by one action: assigning an owner to an unowned record (ownership.assign). After the patch only OWNER can do that.",
+ "tests": [
+  "tests/test_access_control.py",
+  "tests/test_authorization_final.py",
+  "tests/test_service_boundary.py",
+  "tests/test_authorization_round006.py"
+ ],
+ "owner_files": [],
+ "refreeze_required": false,
+ "reversible": true,
+ "risk_if_accepted": "an ADMIN who used to assign unowned legacy records can no longer do so",
+ "risk_if_rejected_or_delayed": "ADMIN keeps owner-level user management",
+ "schema": "owner_patch/1",
+ "status": "PREPARED_NOT_APPLIED"
+}

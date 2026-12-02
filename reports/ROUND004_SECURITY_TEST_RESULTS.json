@@ -1,0 +1,101 @@
+{
+ "label": "SECURITY",
+ "source_run": "outputs/contact_stroke/regression_history/readiness004c_RUN_20261118T045228",
+ "run_started_at": "2026-11-18T04:52:28+05:30",
+ "run_verdict": "VALID_PASS",
+ "passed": 159,
+ "failed": 0,
+ "modules": {
+  "tests/test_service_boundary.py": {
+   "passed": 17,
+   "failed": 0,
+   "failing_tests": [],
+   "exit": 0
+  },
+  "tests/test_access_control.py": {
+   "passed": 25,
+   "failed": 0,
+   "failing_tests": [],
+   "exit": 0
+  },
+  "tests/test_authorization_final.py": {
+   "passed": 14,
+   "failed": 0,
+   "failing_tests": [],
+   "exit": 0
+  },
+  "tests/test_upload_isolation.py": {
+   "passed": 17,
+   "failed": 0,
+   "failing_tests": [],
+   "exit": 0
+  },
+  "tests/test_upload_single_user.py": {
+   "passed": 13,
+   "failed": 0,
+   "failing_tests": [],
+   "exit": 0
+  },
+  "tests/test_upload_round004.py": {
+   "passed": 8,
+   "failed": 0,
+   "failing_tests": [],
+   "exit": 0
+  },
+  "tests/test_secure_deployment.py": {
+   "passed": 14,
+   "failed": 0,
+   "failing_tests": [],
+   "exit": 0
+  },
+  "tests/test_auth_provider.py": {
+   "passed": 16,
+   "failed": 0,
+   "failing_tests": [],
+   "exit": 0
+  },
+  "tests/test_final_xss.py": {
+   "passed": 13,
+   "failed": 0,
+   "failing_tests": [],
+   "exit": 0
+  },
+  "tests/test_output_safety.py": {
+   "passed": 16,
+   "failed": 0,
+   "failing_tests": [],
+   "exit": 0
+  },
+  "tests/test_production_release_gate.py": {
+   "passed": 6,
+   "failed": 0,
+   "failing_tests": [],
+   "exit": 0
+  }
+ },
+ "hostile_value_probe": {
+  "pages": 25,
+  "payloads": [
+   "script_tag",
+   "attribute_break_double",
+   "attribute_break_single",
+   "javascript_url",
+   "anchor_javascript",
+   "unicode_controls",
+   "long_string",
+   "empty"
+  ],
+  "renders": 182,
+  "injections_in_html_sinks": 0,
+  "pages_with_exceptions": [],
+  "measured_at": "2026-11-18T12:36:12"
+ },
+ "probe_failed": 0,
+ "not_covered": [
+  "real identity provider (PENDING_CONFIGURATION)",
+  "built container (PENDING_DOCKER)",
+  "in-image dependency vulnerability scan (PENDING_DOCKER)",
+  "independent penetration test"
+ ],
+ "generated_at": "2026-11-18T12:36:21"
+}

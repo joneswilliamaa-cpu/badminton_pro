@@ -95,14 +95,20 @@ def match_summary(result: Optional[Dict[str, Any]],
     seconds = [_num(e.get("timestamp_seconds")) for e in events]
     seconds = [s for s in seconds if s is not None]
     named = [e for e in events if _named(e)]
+    # the canonical player count (four doubles / two singles slots) when the analysis has
+    # them; distinct attributed hitters - court halves in doubles - stay under their own name
+    from streamlit_app.services import doubles_slot_service as DSS
+    hitters = len({e.get("player_id") for e in events if e.get("player_id")}) or None
+    counts = DSS.player_counts(analysis) if analysis else {}
+    canonical = counts.get("players") if counts.get("source") == "CANONICAL_SLOTS" else None
     return {
         "available": True,
         "video_duration_seconds": _num(video.get("duration_seconds")),
         "analysed_seconds": _num(video.get("analysed_seconds"))
         or _num(analysis.get("wall_seconds")),
         "frames_analysed": video.get("frames") or analysis.get("frames"),
-        "players_detected": len({e.get("player_id") for e in events
-                                 if e.get("player_id")}) or None,
+        "players_detected": canonical if canonical is not None else hitters,
+        "players_with_attributed_contacts": hitters,
         "contacts": len(events),
         "strokes_named": len(named),
         "strokes_unknown": len(events) - len(named),

@@ -1,0 +1,63 @@
+{
+ "reviewed": {
+  "streamlit_app/dashboard/components/metric_card.py": {
+   "item": "row() receives fragments built by this module's own html(), which encodes every argument"
+  },
+  "streamlit_app/dashboard/pillars/coach_dashboard.py": {
+   "rule": "assigned from SAFE.attr(policy['rule']) two lines above",
+   "mode": "assigned from SAFE.text(...) two lines above",
+   "body": "joined from <p> elements whose content is html.escape()d (D3)"
+  },
+  "streamlit_app/dashboard/pillars/coach_insights.py": {
+   "body": "joined from <p> elements whose content is SAFE.text()"
+  },
+  "streamlit_app/dashboard/pillars/match_analytics.py": {
+   "ZONE_TITLE[axis]": "module constant indexed by the literals 'side' and 'depth'",
+   "''.join(rows)": "rows are built in the loop above from SAFE.text(zone) and numeric formats"
+  },
+  "streamlit_app/dashboard/styles/__init__.py": {
+   "read_all()": "the repository's own stylesheet files; no stored or typed value"
+  },
+  "streamlit_app/dashboard/views/ai_coach.py": {
+   "body": "joined from <p> elements whose content is html.escape()d (D3)"
+  },
+  "streamlit_app/dashboard/views/ai_lab.py": {
+   "item['timestamp']": "formatted with %.1f, which raises on a non-number"
+  },
+  "streamlit_app/pages/10_🔬_Advanced_Evidence.py": {
+   "badge": "SB.legend_rows() output, built by SB.badge() which encodes"
+  },
+  "streamlit_app/ui/components.py": {
+   "SB.CSS": "module constant stylesheet",
+   "TB.CSS": "module constant stylesheet",
+   "CSS": "module constant stylesheet",
+   "i": "enumerate() index"
+  },
+  "streamlit_app/ui/player_view.py": {
+   "SB.CSS": "module constant stylesheet",
+   "CARD_CSS": "module constant stylesheet",
+   "''.join(tiles)": "tiles are built above from SAFE.text() values"
+  },
+  "streamlit_app/ui/report_view.py": {
+   "''.join(rows)": "rows are built above from SAFE.text() values",
+   "items": "joined from <li> elements whose content is SAFE.text()"
+  },
+  "streamlit_app/ui/tables.py": {
+   "h": "joined from <th> cells passed through SAFE.fragment()",
+   "b": "joined from <td> cells passed through SAFE.fragment()"
+  },
+  "identity_gt_app/app.py": {
+   "''.join(cells)": "cells are built above from html.escape()d labels, int() frame numbers and a computed hex colour"
+  }
+ },
+ "owner_held": {
+  "streamlit_app/dashboard/components/navigation.py": {
+   "section['icon']": "SECTIONS is a module constant: not exploitable",
+   "section['title']": "SECTIONS is a module constant: not exploitable",
+   "section['sub']": "SECTIONS is a module constant: not exploitable",
+   "section['label']": "SECTIONS is a module constant: not exploitable",
+   "right_html": "caller-built fragment; app.py passes constant pills: not exploitable today",
+   "status": "caller-built fragment; app.py:_sidebar_status() encodes the loaded video's file name with SAFE.attr (title attribute) and SAFE.text (content) since owner patch 02 was applied (2026-11-15): not exploitable"
+  }
+ }
+}

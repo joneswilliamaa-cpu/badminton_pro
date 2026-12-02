@@ -18,6 +18,7 @@ THE MODEL IS ONE MODEL
 """
 from __future__ import annotations
 
+import html
 import os
 import sys
 
@@ -38,6 +39,7 @@ from streamlit_app.dashboard.charts import comparison_chart as CC         # noqa
 from streamlit_app.dashboard.charts import court_heatmap as CT            # noqa: E402
 from streamlit_app.dashboard.components import empty_state as ES          # noqa: E402
 from streamlit_app.dashboard.components import insight_card as IN         # noqa: E402
+from streamlit_app.services import output_safety as SAFE                # noqa: E402
 
 MAX_TURNS = 12
 
@@ -90,10 +92,14 @@ def _answer(ctx, question, track_a, track_b):
         if comparison is not None:
             comparison["card_key"] = metric
 
+    # One position per player in the answer. Before round 004 only the first player's was
+    # looked up, so a two-player court question said "not available" for the second player
+    # beside that player's measured coverage (finding O20).
     positions = {}
-    position = ST.position_for(ctx, track_a)
-    if position:
-        positions[label_a] = position
+    for player in players:
+        position = ST.position_for(ctx, player["track_id"])
+        if position:
+            positions[player["label"]] = position
 
     # The SAME cached contact/stroke/rally result the other production pages render,
     # via the shared accessor rather than a second `CSS.analyse` call. A question about
@@ -105,11 +111,14 @@ def _answer(ctx, question, track_a, track_b):
 
 
 def _render_turn(ctx, turn) -> None:
+    # The question is typed by the user and the sentences may carry model text: both are
+    # ESCAPED, because st.markdown(unsafe_allow_html=True) is not sanitised by Streamlit
+    # (tests/test_chat_html_escaping.py).
     st.markdown(
         f"<div class='bd-msg user'><div class='who'>👤</div>"
-        f"<div class='body'>{turn['question']}</div></div>",
+        f"<div class='body'>{html.escape(str(turn['question']))}</div></div>",
         unsafe_allow_html=True)
-    body = "".join(f"<p style='margin:0 0 8px'>{s}</p>"
+    body = "".join(f"<p style='margin:0 0 8px'>{html.escape(str(s))}</p>"
                    for s in turn.get("sentences") or [])
     st.markdown(
         f"<div class='bd-msg'><div class='who'>🤖</div>"
@@ -141,7 +150,7 @@ def render(ctx) -> None:
     model = AC.model_state()
     st.markdown(
         f"<span class='bd-pill{'' if model['ready'] else ' mute'}'>"
-        f"{'🟢' if model['ready'] else '⚪'} {AC.DECLARED_MODEL}</span> "
+        f"{'🟢' if model['ready'] else '⚪'} {SAFE.text(AC.DECLARED_MODEL)}</span> "
         f"<span class='bd-note'>Answers are computed from the measurements in this "
         f"video. The model only rephrases them.</span>", unsafe_allow_html=True)
     IN.limitations(IN.standard_limitations())

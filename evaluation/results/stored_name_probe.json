@@ -1,0 +1,190 @@
+{
+ "benchmark": "stored_name_probe",
+ "data_kind": "SYNTHETIC",
+ "payload": "<img src=x onerror=alert(1)>",
+ "measured_at": "2026-11-15T10:26:16",
+ "pages": 25,
+ "pages_with_raw_payload_in_html_sink": 0,
+ "rows": {
+  "overview": {
+   "exceptions": 0,
+   "raw_in_html_sink": 0,
+   "raw_in_text_elements": 5,
+   "text_elements": [
+    "caption",
+    "markdown"
+   ]
+  },
+  "shots": {
+   "exceptions": 0,
+   "raw_in_html_sink": 0,
+   "raw_in_text_elements": 3,
+   "text_elements": [
+    "caption",
+    "markdown"
+   ]
+  },
+  "events": {
+   "exceptions": 0,
+   "raw_in_html_sink": 0,
+   "raw_in_text_elements": 0,
+   "text_elements": []
+  },
+  "rallies": {
+   "exceptions": 0,
+   "raw_in_html_sink": 0,
+   "raw_in_text_elements": 2,
+   "text_elements": [
+    "caption",
+    "markdown"
+   ]
+  },
+  "players": {
+   "exceptions": 0,
+   "raw_in_html_sink": 0,
+   "raw_in_text_elements": 7,
+   "text_elements": [
+    "caption",
+    "info",
+    "markdown"
+   ]
+  },
+  "performance": {
+   "exceptions": 0,
+   "raw_in_html_sink": 0,
+   "raw_in_text_elements": 5,
+   "text_elements": [
+    "caption",
+    "info",
+    "markdown"
+   ]
+  },
+  "points": {
+   "exceptions": 0,
+   "raw_in_html_sink": 0,
+   "raw_in_text_elements": 0,
+   "text_elements": []
+  },
+  "court": {
+   "exceptions": 0,
+   "raw_in_html_sink": 0,
+   "raw_in_text_elements": 0,
+   "text_elements": []
+  },
+  "patterns": {
+   "exceptions": 0,
+   "raw_in_html_sink": 0,
+   "raw_in_text_elements": 0,
+   "text_elements": []
+  },
+  "film": {
+   "exceptions": 0,
+   "raw_in_html_sink": 0,
+   "raw_in_text_elements": 0,
+   "text_elements": []
+  },
+  "lab": {
+   "exceptions": 0,
+   "raw_in_html_sink": 0,
+   "raw_in_text_elements": 0,
+   "text_elements": []
+  },
+  "reports": {
+   "exceptions": 0,
+   "raw_in_html_sink": 0,
+   "raw_in_text_elements": 0,
+   "text_elements": []
+  },
+  "coach": {
+   "exceptions": 0,
+   "raw_in_html_sink": 0,
+   "raw_in_text_elements": 0,
+   "text_elements": []
+  },
+  "compare": {
+   "exceptions": 0,
+   "raw_in_html_sink": 0,
+   "raw_in_text_elements": 0,
+   "text_elements": []
+  },
+  "strokes": {
+   "exceptions": 0,
+   "raw_in_html_sink": 0,
+   "raw_in_text_elements": 0,
+   "text_elements": []
+  },
+  "story": {
+   "exceptions": 0,
+   "raw_in_html_sink": 0,
+   "raw_in_text_elements": 3,
+   "text_elements": [
+    "caption",
+    "markdown"
+   ]
+  },
+  "journey": {
+   "exceptions": 0,
+   "raw_in_html_sink": 0,
+   "raw_in_text_elements": 3,
+   "text_elements": [
+    "caption",
+    "markdown"
+   ]
+  },
+  "training": {
+   "exceptions": 0,
+   "raw_in_html_sink": 0,
+   "raw_in_text_elements": 3,
+   "text_elements": [
+    "caption",
+    "markdown"
+   ]
+  },
+  "stroke_classification": {
+   "exceptions": 0,
+   "raw_in_html_sink": 0,
+   "raw_in_text_elements": 0,
+   "text_elements": []
+  },
+  "stroke_analyst": {
+   "exceptions": 0,
+   "raw_in_html_sink": 0,
+   "raw_in_text_elements": 0,
+   "text_elements": []
+  },
+  "analytics": {
+   "exceptions": 0,
+   "raw_in_html_sink": 0,
+   "raw_in_text_elements": 4,
+   "text_elements": [
+    "caption",
+    "info",
+    "markdown"
+   ]
+  },
+  "identity": {
+   "exceptions": 0,
+   "raw_in_html_sink": 0,
+   "raw_in_text_elements": 0,
+   "text_elements": []
+  },
+  "whoami": {
+   "exceptions": 0,
+   "raw_in_html_sink": 0,
+   "raw_in_text_elements": 0,
+   "text_elements": []
+  },
+  "identity_diagnostics": {
+   "exceptions": 0,
+   "raw_in_html_sink": 0,
+   "raw_in_text_elements": 0,
+   "text_elements": []
+  },
+  "about": {
+   "exceptions": 0,
+   "raw_in_html_sink": 0,
+   "raw_in_text_elements": 0,
+   "text_elements": []
+  }
+ }
+}

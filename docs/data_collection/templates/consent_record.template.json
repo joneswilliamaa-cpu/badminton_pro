@@ -1,0 +1,86 @@
+{
+ "is_template": true,
+ "record_status": "TEMPLATE_NOT_A_RECORD",
+ "template_version": "consent_record_template/1",
+ "how_to_use": "Copy this file OUT of the templates folder, one copy per participant per recording session, and fill it in from the signed consent document. Only the person who ran the session and holds the signed document may do that. A copy that still says is_template: true, or that has any granted value left as null, is refused by the software. This template grants nothing.",
+ "legal_review": "REQUIRED_BEFORE_FIRST_USE: the wording of the participant form and the fields below have not been reviewed by a qualified lawyer.",
+ "participant": {
+  "participant_id": null,
+  "participant_id_note": "a pseudonymous id; the name stays on the signed document, not here",
+  "is_minor": null,
+  "guardian_consent_reference": null
+ },
+ "recording": {
+  "session_id": null,
+  "recording_ids": [],
+  "recording_date": null,
+  "venue_city_country": null,
+  "recording_owner": null,
+  "sha256_of_each_file": []
+ },
+ "purpose": {
+  "stated_to_participant": null,
+  "purpose_note": "the purpose in the words shown to the participant"
+ },
+ "authorized_uses": {
+  "recording": {
+   "granted": null,
+   "scope_or_conditions": null,
+   "expires_on": null
+  },
+  "storage": {
+   "granted": null,
+   "scope_or_conditions": null,
+   "expires_on": null
+  },
+  "annotation": {
+   "granted": null,
+   "scope_or_conditions": null,
+   "expires_on": null
+  },
+  "evaluation": {
+   "granted": null,
+   "scope_or_conditions": null,
+   "expires_on": null
+  },
+  "training": {
+   "granted": null,
+   "scope_or_conditions": null,
+   "expires_on": null
+  },
+  "commercial_use": {
+   "granted": null,
+   "scope_or_conditions": null,
+   "expires_on": null
+  },
+  "distribution": {
+   "granted": null,
+   "scope_or_conditions": null,
+   "expires_on": null
+  }
+ },
+ "authorized_uses_note": "Each use is granted or refused on its own. true means the participant agreed to exactly that use. Recording does not include training; evaluation does not include commercial use; nothing implies distribution.",
+ "retention": {
+  "delete_raw_footage_by": null,
+  "delete_derived_data_by": null,
+  "conditions": null
+ },
+ "withdrawal": {
+  "how_the_participant_withdraws": null,
+  "contact": null,
+  "effect_on_trained_models_explained": null,
+  "withdrawn_on": null,
+  "withdrawal_reference": null
+ },
+ "reviewer": {
+  "reviewed_by": null,
+  "reviewed_on": null,
+  "decision": null,
+  "decision_note": "the reviewer checks the signed document against this record; the reviewer is not the person who filled it in"
+ },
+ "approval_evidence": {
+  "signed_document_reference": null,
+  "signed_document_sha256": null,
+  "witness_or_method": null
+ }
+}

@@ -1,0 +1,3018 @@
+{
+  "schema": "third_party_components/1",
+  "generated": "2026-11-10",
+  "maintained_by": "hand edits to this file, checked by scripts/validate_licensing.py",
+  "status_vocabulary": [
+    "VERIFIED",
+    "PENDING",
+    "NEEDS_REVIEW",
+    "BLOCKED",
+    "NOT_APPLICABLE"
+  ],
+  "what_verified_means": "The licence was read from an artefact on 2026-11-10 (installed licence text plus metadata, a local licence file, or the upstream page). It does NOT mean legal review, and it does not cover the training data behind a model.",
+  "not_legal_advice": "Licence-term summaries are general descriptions, not legal advice.",
+  "datasets": "The four Roboflow training datasets are in config/dataset_attributions.json.",
+  "components": [
+    {
+      "id": "pkg:streamlit",
+      "name": "streamlit",
+      "category": "python_package",
+      "role": "Dashboard framework",
+      "used_in": "both dashboards",
+      "version": "1.62.0",
+      "author_or_organisation": "Snowflake Inc <hello@streamlit.io>",
+      "copyright_notice": null,
+      "copyright_evidence": "no copyright line found in the installed licence files",
+      "source_url": "https://streamlit.io",
+      "licence": "Apache-2.0",
+      "licence_family": "Apache-2.0",
+      "licence_evidence": {
+        "kind": "INSTALLED_DISTRIBUTION_METADATA",
+        "environment": ".venv313",
+        "licence_files": [],
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "Reproduce the licence text and copyright notice in distributions.",
+      "redistribution": "Permitted, with a copy of the licence, retained notices and any NOTICE file.",
+      "commercial_use": "Permitted.",
+      "modification": "Permitted; modified files must carry prominent change notices.",
+      "source_disclosure": "Not required.",
+      "patents": "Express patent licence from contributors; terminates on patent litigation.",
+      "modified_by_project": false,
+      "licence_status": "NEEDS_REVIEW",
+      "review_reasons": [
+        "the installed distribution ships no licence text; only its metadata declares the licence"
+      ],
+      "in_product_path": true
+    },
+    {
+      "id": "pkg:torch",
+      "name": "torch",
+      "category": "python_package",
+      "role": "Deep learning runtime",
+      "used_in": "all models",
+      "version": "2.13.0+cu126",
+      "author_or_organisation": "PyTorch Team <packages@pytorch.org>",
+      "copyright_notice": "Copyright (c) 2016-     Facebook, Inc            (Adam Paszke)",
+      "copyright_evidence": "first copyright line of the installed licence file",
+      "source_url": "https://pytorch.org",
+      "licence": "Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND MIT",
+      "licence_family": "Apache-2.0",
+      "licence_evidence": {
+        "kind": "INSTALLED_DISTRIBUTION_METADATA",
+        "environment": ".venv313",
+        "licence_files": [
+          "torch-2.13.0+cu126.dist-info/licenses/LICENSE",
+          "torch-2.13.0+cu126.dist-info/licenses/third_party/FP16/LICENSE",
+          "torch-2.13.0+cu126.dist-info/licenses/third_party/FXdiv/LICENSE",
+          "torch-2.13.0+cu126.dist-info/licenses/third_party/NNPACK/LICENSE",
+          "torch-2.13.0+cu126.dist-info/licenses/third_party/NVTX/LICENSE.txt",
+          "torch-2.13.0+cu126.dist-info/licenses/third_party/NVTX/docs/LICENSE.txt",
+          "torch-2.13.0+cu126.dist-info/licenses/third_party/NVTX/python/LICENSE.txt",
+          "torch-2.13.0+cu126.dist-info/licenses/third_party/NVTX/tools/docs/github-markdown-css/LICENSE",
+          "torch-2.13.0+cu126.dist-info/licenses/third_party/VulkanMemoryAllocator/LICENSE.txt",
+          "torch-2.13.0+cu126.dist-info/licenses/third_party/XNNPACK/LICENSE"
+        ],
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "Reproduce the licence text and copyright notice in distributions.",
+      "redistribution": "Permitted, with a copy of the licence, retained notices and any NOTICE file.",
+      "commercial_use": "Permitted.",
+      "modification": "Permitted; modified files must carry prominent change notices.",
+      "source_disclosure": "Not required.",
+      "patents": "Express patent licence from contributors; terminates on patent litigation.",
+      "modified_by_project": false,
+      "licence_status": "VERIFIED",
+      "review_reasons": [],
+      "in_product_path": true
+    },
+    {
+      "id": "pkg:torchvision",
+      "name": "torchvision",
+      "category": "python_package",
+      "role": "Model backbones (court ResNet-18) and ops",
+      "used_in": "court model, perception",
+      "version": "0.28.0+cu126",
+      "author_or_organisation": "PyTorch Core Team",
+      "copyright_notice": null,
+      "copyright_evidence": "no copyright line found in the installed licence files",
+      "source_url": "https://github.com/pytorch/vision",
+      "licence": "BSD",
+      "licence_family": "BSD",
+      "licence_evidence": {
+        "kind": "INSTALLED_DISTRIBUTION_METADATA",
+        "environment": ".venv313",
+        "licence_files": [],
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "Reproduce the licence text and copyright notice in distributions.",
+      "redistribution": "Permitted, with the copyright notice, conditions and disclaimer.",
+      "commercial_use": "Permitted.",
+      "modification": "Permitted.",
+      "source_disclosure": "Not required.",
+      "patents": "No express patent grant.",
+      "modified_by_project": false,
+      "licence_status": "NEEDS_REVIEW",
+      "review_reasons": [
+        "the installed distribution ships no licence text; only its metadata declares the licence"
+      ],
+      "in_product_path": true
+    },
+    {
+      "id": "pkg:rfdetr",
+      "name": "rfdetr",
+      "category": "python_package",
+      "role": "RF-DETR detector code",
+      "used_in": "person, racket and shuttle detectors",
+      "version": "1.9.1",
+      "author_or_organisation": "\"Roboflow, Inc\" <develop@roboflow.com>",
+      "copyright_notice": "Copyright 2025 Roboflow, Inc.",
+      "copyright_evidence": "first copyright line of the installed licence file",
+      "source_url": "https://github.com/roboflow/rf-detr",
+      "licence": "Apache License 2.0",
+      "licence_family": "Apache-2.0",
+      "licence_evidence": {
+        "kind": "INSTALLED_DISTRIBUTION_METADATA",
+        "environment": ".venv313",
+        "licence_files": [
+          "rfdetr-1.9.1.dist-info/licenses/LICENSE"
+        ],
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "Reproduce the licence text and copyright notice in distributions.",
+      "redistribution": "Permitted, with a copy of the licence, retained notices and any NOTICE file.",
+      "commercial_use": "Permitted.",
+      "modification": "Permitted; modified files must carry prominent change notices.",
+      "source_disclosure": "Not required.",
+      "patents": "Express patent licence from contributors; terminates on patent litigation.",
+      "modified_by_project": false,
+      "licence_status": "VERIFIED",
+      "review_reasons": [],
+      "in_product_path": true
+    },
+    {
+      "id": "pkg:transformers",
+      "name": "transformers",
+      "category": "python_package",
+      "role": "ViTPose and Qwen loading",
+      "used_in": "pose estimation, AI coach",
+      "version": "5.14.1",
+      "author_or_organisation": "The Hugging Face team (past and future) with the help of all our contributors (https://github.com/huggingface/transformers/graphs/contributors)",
+      "copyright_notice": "Copyright 2018- The Hugging Face team. All rights reserved.",
+      "copyright_evidence": "first copyright line of the installed licence file",
+      "source_url": "https://github.com/huggingface/transformers",
+      "licence": "Apache 2.0 License",
+      "licence_family": "Apache-2.0",
+      "licence_evidence": {
+        "kind": "INSTALLED_DISTRIBUTION_METADATA",
+        "environment": ".venv313",
+        "licence_files": [
+          "transformers-5.14.1.dist-info/licenses/LICENSE"
+        ],
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "Reproduce the licence text and copyright notice in distributions.",
+      "redistribution": "Permitted, with a copy of the licence, retained notices and any NOTICE file.",
+      "commercial_use": "Permitted.",
+      "modification": "Permitted; modified files must carry prominent change notices.",
+      "source_disclosure": "Not required.",
+      "patents": "Express patent licence from contributors; terminates on patent litigation.",
+      "modified_by_project": false,
+      "licence_status": "VERIFIED",
+      "review_reasons": [],
+      "in_product_path": true
+    },
+    {
+      "id": "pkg:safetensors",
+      "name": "safetensors",
+      "category": "python_package",
+      "role": "Weight file format",
+      "used_in": "pose and LLM weights",
+      "version": "0.8.0",
+      "author_or_organisation": "Nicolas Patry <patry.nicolas@protonmail.com>, Luc Georges <luc@huggingface.co>, Daniël De Kok <daniel.dekok@huggingface.co>",
+      "copyright_notice": null,
+      "copyright_evidence": "no copyright line found in the installed licence files",
+      "source_url": "https://github.com/huggingface/safetensors",
+      "licence": "Apache Software License",
+      "licence_family": "Apache-2.0",
+      "licence_evidence": {
+        "kind": "INSTALLED_DISTRIBUTION_METADATA",
+        "environment": ".venv313",
+        "licence_files": [
+          "safetensors-0.8.0.dist-info/licenses/LICENSE"
+        ],
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "Reproduce the licence text and copyright notice in distributions.",
+      "redistribution": "Permitted, with a copy of the licence, retained notices and any NOTICE file.",
+      "commercial_use": "Permitted.",
+      "modification": "Permitted; modified files must carry prominent change notices.",
+      "source_disclosure": "Not required.",
+      "patents": "Express patent licence from contributors; terminates on patent litigation.",
+      "modified_by_project": false,
+      "licence_status": "VERIFIED",
+      "review_reasons": [],
+      "in_product_path": true
+    },
+    {
+      "id": "pkg:opencv-python-headless",
+      "name": "opencv-python-headless",
+      "category": "python_package",
+      "role": "Video decoding and image processing",
+      "used_in": "perception, rendering",
+      "version": "4.10.0.84",
+      "author_or_organisation": "OpenCV Team",
+      "copyright_notice": "Copyright (c) Olli-Pekka Heinisuo",
+      "copyright_evidence": "cv2/LICENSE.txt (MIT, the opencv-python packaging); OpenCV itself is Apache-2.0 and the wheel's bundled libraries are listed in cv2/LICENSE-3RD-PARTY.txt",
+      "source_url": "https://github.com/opencv/opencv-python",
+      "licence": "MIT (packaging) + Apache-2.0 (OpenCV) + bundled third-party licences",
+      "licence_family": "Apache-2.0",
+      "licence_evidence": {
+        "kind": "INSTALLED_DISTRIBUTION_METADATA",
+        "environment": ".venv313",
+        "licence_files": [
+          "cv2/LICENSE-3RD-PARTY.txt",
+          "cv2/LICENSE.txt",
+          "opencv_python_headless-4.10.0.84.dist-info/LICENSE-3RD-PARTY.txt",
+          "opencv_python_headless-4.10.0.84.dist-info/LICENSE.txt"
+        ],
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "Reproduce the licence text and copyright notice in distributions.",
+      "redistribution": "Permitted, with a copy of the licence, retained notices and any NOTICE file.",
+      "commercial_use": "Permitted.",
+      "modification": "Permitted; modified files must carry prominent change notices.",
+      "source_disclosure": "Not required.",
+      "patents": "Express patent licence from contributors; terminates on patent litigation.",
+      "modified_by_project": false,
+      "licence_status": "NEEDS_REVIEW",
+      "review_reasons": [
+        "Wheel bundles third-party native libraries, including FFmpeg (LGPL); see cv2/LICENSE-3RD-PARTY.txt in the installed package."
+      ],
+      "in_product_path": true
+    },
+    {
+      "id": "pkg:av",
+      "name": "av",
+      "category": "python_package",
+      "role": "Video decoding (PyAV)",
+      "used_in": "annotation app, readers",
+      "version": "18.0.0",
+      "author_or_organisation": "WyattBlue <wyattblue@auto-editor.com>, Jeremy Lainé <jeremy.laine@m4x.org>",
+      "copyright_notice": null,
+      "copyright_evidence": "no copyright line found in the installed licence files",
+      "source_url": "https://github.com/PyAV-Org/PyAV/issues",
+      "licence": "BSD-3-Clause",
+      "licence_family": "BSD",
+      "licence_evidence": {
+        "kind": "INSTALLED_DISTRIBUTION_METADATA",
+        "environment": ".venv313",
+        "licence_files": [
+          "av-18.0.0.dist-info/licenses/AUTHORS.py",
+          "av-18.0.0.dist-info/licenses/AUTHORS.rst",
+          "av-18.0.0.dist-info/licenses/LICENSE.txt"
+        ],
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "Reproduce the licence text and copyright notice in distributions.",
+      "redistribution": "Permitted, with the copyright notice, conditions and disclaimer.",
+      "commercial_use": "Permitted.",
+      "modification": "Permitted.",
+      "source_disclosure": "Not required.",
+      "patents": "No express patent grant.",
+      "modified_by_project": false,
+      "licence_status": "NEEDS_REVIEW",
+      "review_reasons": [
+        "Binary wheels bundle FFmpeg libraries; their licence (LGPL or GPL build) was not verified."
+      ],
+      "in_product_path": true
+    },
+    {
+      "id": "pkg:imageio-ffmpeg",
+      "name": "imageio-ffmpeg",
+      "category": "python_package",
+      "role": "FFmpeg executable wrapper",
+      "used_in": "video writing",
+      "version": "0.6.0",
+      "author_or_organisation": "imageio contributors",
+      "copyright_notice": "Copyright (c) 2019-2025, imageio",
+      "copyright_evidence": "first copyright line of the installed licence file",
+      "source_url": "https://github.com/imageio/imageio-ffmpeg",
+      "licence": "BSD-2-Clause",
+      "licence_family": "BSD",
+      "licence_evidence": {
+        "kind": "INSTALLED_DISTRIBUTION_METADATA",
+        "environment": ".venv313",
+        "licence_files": [
+          "imageio_ffmpeg-0.6.0.dist-info/LICENSE"
+        ],
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "Reproduce the licence text and copyright notice in distributions.",
+      "redistribution": "Permitted, with the copyright notice, conditions and disclaimer.",
+      "commercial_use": "Permitted.",
+      "modification": "Permitted.",
+      "source_disclosure": "Not required.",
+      "patents": "No express patent grant.",
+      "modified_by_project": false,
+      "licence_status": "NEEDS_REVIEW",
+      "review_reasons": [
+        "Ships or downloads an FFmpeg executable whose build licence (LGPL or GPL) was not verified."
+      ],
+      "in_product_path": false
+    },
+    {
+      "id": "pkg:numpy",
+      "name": "numpy",
+      "category": "python_package",
+      "role": "Numerical arrays",
+      "used_in": "everywhere",
+      "version": "2.4.4",
+      "author_or_organisation": "Travis E. Oliphant et al.",
+      "copyright_notice": "Copyright (c) 2005-2025, NumPy Developers.",
+      "copyright_evidence": "first copyright line of the installed licence file",
+      "source_url": "https://numpy.org",
+      "licence": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "licence_family": "BSD",
+      "licence_evidence": {
+        "kind": "INSTALLED_DISTRIBUTION_METADATA",
+        "environment": ".venv313",
+        "licence_files": [
+          "numpy-2.4.4.dist-info/licenses/LICENSE.txt",
+          "numpy-2.4.4.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt",
+          "numpy-2.4.4.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING",
+          "numpy-2.4.4.dist-info/licenses/numpy/_core/src/highway/LICENSE",
+          "numpy-2.4.4.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt",
+          "numpy-2.4.4.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+          "numpy-2.4.4.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE",
+          "numpy-2.4.4.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
+          "numpy-2.4.4.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt",
+          "numpy-2.4.4.dist-info/licenses/numpy/ma/LICENSE"
+        ],
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "Reproduce the licence text and copyright notice in distributions.",
+      "redistribution": "Permitted, with the copyright notice, conditions and disclaimer.",
+      "commercial_use": "Permitted.",
+      "modification": "Permitted.",
+      "source_disclosure": "Not required.",
+      "patents": "No express patent grant.",
+      "modified_by_project": false,
+      "licence_status": "VERIFIED",
+      "review_reasons": [],
+      "in_product_path": true
+    },
+    {
+      "id": "pkg:scipy",
+      "name": "scipy",
+      "category": "python_package",
+      "role": "Scientific routines (assignment, filters)",
+      "used_in": "tracking, analytics",
+      "version": "1.18.0",
+      "author_or_organisation": null,
+      "copyright_notice": "Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers.",
+      "copyright_evidence": "first copyright line of the installed licence file",
+      "source_url": "https://scipy.org/",
+      "licence": "Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers.",
+      "licence_family": "BSD",
+      "licence_evidence": {
+        "kind": "INSTALLED_DISTRIBUTION_METADATA",
+        "environment": ".venv313",
+        "licence_files": [
+          "scipy-1.18.0.dist-info/LICENSE.txt",
+          "scipy/_lib/_uarray/LICENSE",
+          "scipy/fft/_duccfft/LICENSE.md",
+          "scipy/integrate/LICENSE_DOP",
+          "scipy/spatial/qhull_src/COPYING_QHULL.txt"
+        ],
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "Reproduce the licence text and copyright notice in distributions.",
+      "redistribution": "Permitted, with the copyright notice, conditions and disclaimer.",
+      "commercial_use": "Permitted.",
+      "modification": "Permitted.",
+      "source_disclosure": "Not required.",
+      "patents": "No express patent grant.",
+      "modified_by_project": false,
+      "licence_status": "VERIFIED",
+      "review_reasons": [],
+      "in_product_path": true
+    },
+    {
+      "id": "pkg:scikit-learn",
+      "name": "scikit-learn",
+      "category": "python_package",
+      "role": "Classical ML utilities",
+      "used_in": "stroke research, analytics",
+      "version": "1.9.0",
+      "author_or_organisation": null,
+      "copyright_notice": "Copyright (c) 2007-2026 The scikit-learn developers.",
+      "copyright_evidence": "first copyright line of the installed licence file",
+      "source_url": "https://scikit-learn.org",
+      "licence": "BSD-3-Clause",
+      "licence_family": "BSD",
+      "licence_evidence": {
+        "kind": "INSTALLED_DISTRIBUTION_METADATA",
+        "environment": ".venv313",
+        "licence_files": [
+          "scikit_learn-1.9.0.dist-info/licenses/COPYING",
+          "sklearn/externals/array_api_compat/LICENSE",
+          "sklearn/externals/array_api_extra/LICENSE"
+        ],
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "Reproduce the licence text and copyright notice in distributions.",
+      "redistribution": "Permitted, with the copyright notice, conditions and disclaimer.",
+      "commercial_use": "Permitted.",
+      "modification": "Permitted.",
+      "source_disclosure": "Not required.",
+      "patents": "No express patent grant.",
+      "modified_by_project": false,
+      "licence_status": "VERIFIED",
+      "review_reasons": [],
+      "in_product_path": true
+    },
+    {
+      "id": "pkg:pandas",
+      "name": "pandas",
+      "category": "python_package",
+      "role": "Tables",
+      "used_in": "dashboards",
+      "version": "2.3.3",
+      "author_or_organisation": "The Pandas Development Team <pandas-dev@python.org>",
+      "copyright_notice": "Copyright (c) 2008-2011, AQR Capital Management, LLC, Lambda Foundry, Inc. and PyData Development Team",
+      "copyright_evidence": "first copyright line of the installed licence file",
+      "source_url": "https://pandas.pydata.org",
+      "licence": "BSD 3-Clause License",
+      "licence_family": "BSD",
+      "licence_evidence": {
+        "kind": "INSTALLED_DISTRIBUTION_METADATA",
+        "environment": ".venv313",
+        "licence_files": [
+          "pandas-2.3.3.dist-info/LICENSE"
+        ],
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "Reproduce the licence text and copyright notice in distributions.",
+      "redistribution": "Permitted, with the copyright notice, conditions and disclaimer.",
+      "commercial_use": "Permitted.",
+      "modification": "Permitted.",
+      "source_disclosure": "Not required.",
+      "patents": "No express patent grant.",
+      "modified_by_project": false,
+      "licence_status": "VERIFIED",
+      "review_reasons": [],
+      "in_product_path": false
+    },
+    {
+      "id": "pkg:plotly",
+      "name": "plotly",
+      "category": "python_package",
+      "role": "Charts",
+      "used_in": "dashboards",
+      "version": "7.0.0",
+      "author_or_organisation": "Chris P <chris@plot.ly>",
+      "copyright_notice": "Copyright (c) 2016-2024 Plotly Technologies Inc.",
+      "copyright_evidence": "first copyright line of the installed licence file",
+      "source_url": "https://plotly.com/python/",
+      "licence": "MIT",
+      "licence_family": "MIT",
+      "licence_evidence": {
+        "kind": "INSTALLED_DISTRIBUTION_METADATA",
+        "environment": ".venv313",
+        "licence_files": [
+          "plotly-7.0.0.dist-info/licenses/LICENSE.txt"
+        ],
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "Reproduce the licence text and copyright notice in distributions.",
+      "redistribution": "Permitted, with the copyright notice and permission notice.",
+      "commercial_use": "Permitted.",
+      "modification": "Permitted.",
+      "source_disclosure": "Not required.",
+      "patents": "No express patent grant.",
+      "modified_by_project": false,
+      "licence_status": "VERIFIED",
+      "review_reasons": [],
+      "in_product_path": true
+    },
+    {
+      "id": "pkg:matplotlib",
+      "name": "matplotlib",
+      "category": "python_package",
+      "role": "Plots",
+      "used_in": "reports, research scripts",
+      "version": "3.11.1",
+      "author_or_organisation": "John D. Hunter, Michael Droettboom",
+      "copyright_notice": "Copyright (c) 2012- Matplotlib Development Team; All Rights Reserved",
+      "copyright_evidence": "the notice the matplotlib licence agreement requires to be retained",
+      "source_url": "https://matplotlib.org",
+      "licence": "Matplotlib License (PSF-based)",
+      "licence_family": "PSF-matplotlib",
+      "licence_evidence": {
+        "kind": "INSTALLED_DISTRIBUTION_METADATA",
+        "environment": ".venv313",
+        "licence_files": [
+          "matplotlib-3.11.1.dist-info/LICENSE",
+          "matplotlib/mpl-data/fonts/ttf/LICENSE_DEJAVU",
+          "matplotlib/mpl-data/fonts/ttf/LICENSE_STIX"
+        ],
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "Reproduce the licence text and copyright notice in distributions.",
+      "redistribution": "Permitted, with the matplotlib licence agreement and copyright notice.",
+      "commercial_use": "Permitted.",
+      "modification": "Permitted; a summary of changes is required when distributing a derivative.",
+      "source_disclosure": "Not required.",
+      "patents": "No express patent grant.",
+      "modified_by_project": false,
+      "licence_status": "VERIFIED",
+      "review_reasons": [
+        "Bundles DejaVu and STIX fonts under their own licences (LICENSE_DEJAVU, LICENSE_STIX)."
+      ],
+      "in_product_path": false
+    },
+    {
+      "id": "pkg:pillow",
+      "name": "pillow",
+      "category": "python_package",
+      "role": "Image I/O",
+      "used_in": "dashboards, annotation app",
+      "version": "12.2.0",
+      "author_or_organisation": "Jeffrey 'Alex' Clark <aclark@aclark.net>",
+      "copyright_notice": "Copyright © 1997-2011 by Secret Labs AB",
+      "copyright_evidence": "first copyright line of the installed licence file",
+      "source_url": "https://github.com/python-pillow/Pillow/releases",
+      "licence": "MIT-CMU",
+      "licence_family": "MIT",
+      "licence_evidence": {
+        "kind": "INSTALLED_DISTRIBUTION_METADATA",
+        "environment": ".venv313",
+        "licence_files": [
+          "pillow-12.2.0.dist-info/licenses/LICENSE"
+        ],
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "Reproduce the licence text and copyright notice in distributions.",
+      "redistribution": "Permitted, with the copyright notice and permission notice.",
+      "commercial_use": "Permitted.",
+      "modification": "Permitted.",
+      "source_disclosure": "Not required.",
+      "patents": "No express patent grant.",
+      "modified_by_project": false,
+      "licence_status": "VERIFIED",
+      "review_reasons": [],
+      "in_product_path": false
+    },
+    {
+      "id": "pkg:reportlab",
+      "name": "reportlab",
+      "category": "python_package",
+      "role": "PDF generation",
+      "used_in": "PDF reports",
+      "version": "5.0.1",
+      "author_or_organisation": "Andy Robinson, Robin Becker, the ReportLab team and the community",
+      "copyright_notice": "Copyright (c) 2000-2024, ReportLab Inc.",
+      "copyright_evidence": "first line of the installed LICENSE",
+      "source_url": "https://www.reportlab.com/",
+      "licence": "BSD license (see license.txt for details), Copyright (c) 2000-2025, ReportLab Inc.",
+      "licence_family": "BSD",
+      "licence_evidence": {
+        "kind": "INSTALLED_DISTRIBUTION_METADATA",
+        "environment": ".venv313",
+        "licence_files": [
+          "reportlab-5.0.1.dist-info/licenses/LICENSE"
+        ],
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "Reproduce the licence text and copyright notice in distributions.",
+      "redistribution": "Permitted, with the copyright notice, conditions and disclaimer.",
+      "commercial_use": "Permitted.",
+      "modification": "Permitted.",
+      "source_disclosure": "Not required.",
+      "patents": "No express patent grant.",
+      "modified_by_project": false,
+      "licence_status": "VERIFIED",
+      "review_reasons": [],
+      "in_product_path": true
+    },
+    {
+      "id": "pkg:markdown",
+      "name": "Markdown",
+      "category": "python_package",
+      "role": "Markdown rendering",
+      "used_in": "dashboard reports",
+      "version": "3.10.3",
+      "author_or_organisation": "Manfred Stienstra, Yuri Takhteyev",
+      "copyright_notice": "Copyright 2007, 2008 The Python Markdown Project (v. 1.7 and later)",
+      "copyright_evidence": "first copyright line of the installed licence file",
+      "source_url": "https://Python-Markdown.github.io/",
+      "licence": "BSD-3-Clause",
+      "licence_family": "BSD",
+      "licence_evidence": {
+        "kind": "INSTALLED_DISTRIBUTION_METADATA",
+        "environment": ".venv313",
+        "licence_files": [
+          "markdown-3.10.3.dist-info/licenses/LICENSE.md"
+        ],
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "Reproduce the licence text and copyright notice in distributions.",
+      "redistribution": "Permitted, with the copyright notice, conditions and disclaimer.",
+      "commercial_use": "Permitted.",
+      "modification": "Permitted.",
+      "source_disclosure": "Not required.",
+      "patents": "No express patent grant.",
+      "modified_by_project": false,
+      "licence_status": "VERIFIED",
+      "review_reasons": [],
+      "in_product_path": true
+    },
+    {
+      "id": "pkg:pyyaml",
+      "name": "PyYAML",
+      "category": "python_package",
+      "role": "Configuration files",
+      "used_in": "everywhere",
+      "version": "6.0.3",
+      "author_or_organisation": "Kirill Simonov",
+      "copyright_notice": "Copyright (c) 2017-2021 Ingy döt Net",
+      "copyright_evidence": "first copyright line of the installed licence file",
+      "source_url": "https://pyyaml.org/",
+      "licence": "MIT",
+      "licence_family": "MIT",
+      "licence_evidence": {
+        "kind": "INSTALLED_DISTRIBUTION_METADATA",
+        "environment": ".venv313",
+        "licence_files": [
+          "pyyaml-6.0.3.dist-info/licenses/LICENSE"
+        ],
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "Reproduce the licence text and copyright notice in distributions.",
+      "redistribution": "Permitted, with the copyright notice and permission notice.",
+      "commercial_use": "Permitted.",
+      "modification": "Permitted.",
+      "source_disclosure": "Not required.",
+      "patents": "No express patent grant.",
+      "modified_by_project": false,
+      "licence_status": "VERIFIED",
+      "review_reasons": [],
+      "in_product_path": true
+    },
+    {
+      "id": "pkg:joblib",
+      "name": "joblib",
+      "category": "python_package",
+      "role": "Model persistence",
+      "used_in": "stroke research",
+      "version": "1.5.3",
+      "author_or_organisation": "Gael Varoquaux <gael.varoquaux@normalesup.org>",
+      "copyright_notice": "Copyright (c) 2008-2021, The joblib developers.",
+      "copyright_evidence": "first copyright line of the installed licence file",
+      "source_url": "https://joblib.readthedocs.io",
+      "licence": "BSD-3-Clause",
+      "licence_family": "BSD",
+      "licence_evidence": {
+        "kind": "INSTALLED_DISTRIBUTION_METADATA",
+        "environment": ".venv313",
+        "licence_files": [
+          "joblib-1.5.3.dist-info/licenses/LICENSE.txt"
+        ],
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "Reproduce the licence text and copyright notice in distributions.",
+      "redistribution": "Permitted, with the copyright notice, conditions and disclaimer.",
+      "commercial_use": "Permitted.",
+      "modification": "Permitted.",
+      "source_disclosure": "Not required.",
+      "patents": "No express patent grant.",
+      "modified_by_project": false,
+      "licence_status": "VERIFIED",
+      "review_reasons": [],
+      "in_product_path": true
+    },
+    {
+      "id": "pkg:psutil",
+      "name": "psutil",
+      "category": "python_package",
+      "role": "Process and memory metrics",
+      "used_in": "benchmarks, guards",
+      "version": "7.2.2",
+      "author_or_organisation": "Giampaolo Rodola",
+      "copyright_notice": "Copyright (c) 2009, Jay Loden, Dave Daeschler, Giampaolo Rodola",
+      "copyright_evidence": "first copyright line of the installed licence file",
+      "source_url": "https://github.com/giampaolo/psutil",
+      "licence": "BSD-3-Clause",
+      "licence_family": "BSD",
+      "licence_evidence": {
+        "kind": "INSTALLED_DISTRIBUTION_METADATA",
+        "environment": ".venv313",
+        "licence_files": [
+          "psutil-7.2.2.dist-info/LICENSE"
+        ],
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "Reproduce the licence text and copyright notice in distributions.",
+      "redistribution": "Permitted, with the copyright notice, conditions and disclaimer.",
+      "commercial_use": "Permitted.",
+      "modification": "Permitted.",
+      "source_disclosure": "Not required.",
+      "patents": "No express patent grant.",
+      "modified_by_project": false,
+      "licence_status": "VERIFIED",
+      "review_reasons": [],
+      "in_product_path": false
+    },
+    {
+      "id": "pkg:pycocotools",
+      "name": "pycocotools",
+      "category": "python_package",
+      "role": "COCO evaluation",
+      "used_in": "detector and pose evaluation",
+      "version": "2.0.11",
+      "author_or_organisation": null,
+      "copyright_notice": null,
+      "copyright_evidence": "no copyright line found in the installed licence files",
+      "source_url": "https://github.com/ppwwyyxx/cocoapi",
+      "licence": "FreeBSD",
+      "licence_family": "BSD",
+      "licence_evidence": {
+        "kind": "INSTALLED_DISTRIBUTION_METADATA",
+        "environment": ".venv313",
+        "licence_files": [],
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "Reproduce the licence text and copyright notice in distributions.",
+      "redistribution": "Permitted, with the copyright notice, conditions and disclaimer.",
+      "commercial_use": "Permitted.",
+      "modification": "Permitted.",
+      "source_disclosure": "Not required.",
+      "patents": "No express patent grant.",
+      "modified_by_project": false,
+      "licence_status": "NEEDS_REVIEW",
+      "review_reasons": [
+        "the installed distribution ships no licence text; only its metadata declares the licence"
+      ],
+      "in_product_path": false
+    },
+    {
+      "id": "pkg:easyocr",
+      "name": "easyocr",
+      "category": "python_package",
+      "role": "OCR (jersey numbers)",
+      "used_in": "identity research (jersey cue)",
+      "version": "1.7.2",
+      "author_or_organisation": "Rakpong Kittinaradorn",
+      "copyright_notice": null,
+      "copyright_evidence": "no copyright line found in the installed licence files",
+      "source_url": "https://github.com/jaidedai/easyocr",
+      "licence": "Apache License 2.0",
+      "licence_family": "Apache-2.0",
+      "licence_evidence": {
+        "kind": "INSTALLED_DISTRIBUTION_METADATA",
+        "environment": ".venv313",
+        "licence_files": [
+          "easyocr-1.7.2.dist-info/LICENSE"
+        ],
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "Reproduce the licence text and copyright notice in distributions.",
+      "redistribution": "Permitted, with a copy of the licence, retained notices and any NOTICE file.",
+      "commercial_use": "Permitted.",
+      "modification": "Permitted; modified files must carry prominent change notices.",
+      "source_disclosure": "Not required.",
+      "patents": "Express patent licence from contributors; terminates on patent litigation.",
+      "modified_by_project": false,
+      "licence_status": "VERIFIED",
+      "review_reasons": [],
+      "in_product_path": true
+    },
+    {
+      "id": "pkg:roboflow",
+      "name": "roboflow",
+      "category": "python_package",
+      "role": "Dataset download client",
+      "used_in": "dataset scripts",
+      "version": "1.3.13",
+      "author_or_organisation": "Roboflow",
+      "copyright_notice": "Copyright 2020, Roboflow",
+      "copyright_evidence": "first copyright line of the installed licence file",
+      "source_url": "https://github.com/roboflow-ai/roboflow-python",
+      "licence": "Apache Software License",
+      "licence_family": "Apache-2.0",
+      "licence_evidence": {
+        "kind": "INSTALLED_DISTRIBUTION_METADATA",
+        "environment": ".venv313",
+        "licence_files": [
+          "roboflow-1.3.13.dist-info/licenses/LICENSE"
+        ],
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "Reproduce the licence text and copyright notice in distributions.",
+      "redistribution": "Permitted, with a copy of the licence, retained notices and any NOTICE file.",
+      "commercial_use": "Permitted.",
+      "modification": "Permitted; modified files must carry prominent change notices.",
+      "source_disclosure": "Not required.",
+      "patents": "Express patent licence from contributors; terminates on patent litigation.",
+      "modified_by_project": false,
+      "licence_status": "VERIFIED",
+      "review_reasons": [],
+      "in_product_path": false
+    },
+    {
+      "id": "pkg:pytest",
+      "name": "pytest",
+      "category": "python_package",
+      "role": "Test runner",
+      "used_in": "tests and regression",
+      "version": "8.4.2",
+      "author_or_organisation": "Holger Krekel, Bruno Oliveira, Ronny Pfannschmidt, Floris Bruynooghe, Brianna Laugher, Florian Bruhin, Others (See AUTHORS)",
+      "copyright_notice": "Copyright (c) 2004 Holger Krekel and others",
+      "copyright_evidence": "first copyright line of the installed licence file",
+      "source_url": "https://docs.pytest.org/en/latest/",
+      "licence": "MIT",
+      "licence_family": "MIT",
+      "licence_evidence": {
+        "kind": "INSTALLED_DISTRIBUTION_METADATA",
+        "environment": ".venv313",
+        "licence_files": [
+          "pytest-8.4.2.dist-info/licenses/AUTHORS",
+          "pytest-8.4.2.dist-info/licenses/LICENSE"
+        ],
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "Reproduce the licence text and copyright notice in distributions.",
+      "redistribution": "Permitted, with the copyright notice and permission notice.",
+      "commercial_use": "Permitted.",
+      "modification": "Permitted.",
+      "source_disclosure": "Not required.",
+      "patents": "No express patent grant.",
+      "modified_by_project": false,
+      "licence_status": "VERIFIED",
+      "review_reasons": [],
+      "in_product_path": false
+    },
+    {
+      "id": "pkg:onnxruntime",
+      "name": "onnxruntime",
+      "category": "python_package",
+      "role": "Optional backend",
+      "used_in": "imported by src/ as an optional backend",
+      "version": null,
+      "author_or_organisation": null,
+      "copyright_notice": null,
+      "copyright_evidence": "not installed in .venv313, so nothing could be read",
+      "source_url": null,
+      "licence": null,
+      "licence_family": "UNKNOWN",
+      "licence_evidence": {
+        "kind": "NOT_INSTALLED",
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "UNKNOWN",
+      "redistribution": "UNKNOWN",
+      "commercial_use": "UNKNOWN",
+      "modification": "UNKNOWN",
+      "source_disclosure": "UNKNOWN",
+      "patents": "UNKNOWN",
+      "modified_by_project": false,
+      "licence_status": "NEEDS_REVIEW",
+      "review_reasons": [
+        "imported but not installed; licence not read"
+      ],
+      "in_product_path": false
+    },
+    {
+      "id": "pkg:xgboost",
+      "name": "xgboost",
+      "category": "python_package",
+      "role": "Optional backend",
+      "used_in": "imported by one streamlit_app service as an optional backend",
+      "version": null,
+      "author_or_organisation": null,
+      "copyright_notice": null,
+      "copyright_evidence": "not installed in .venv313, so nothing could be read",
+      "source_url": null,
+      "licence": null,
+      "licence_family": "UNKNOWN",
+      "licence_evidence": {
+        "kind": "NOT_INSTALLED",
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "UNKNOWN",
+      "redistribution": "UNKNOWN",
+      "commercial_use": "UNKNOWN",
+      "modification": "UNKNOWN",
+      "source_disclosure": "UNKNOWN",
+      "patents": "UNKNOWN",
+      "modified_by_project": false,
+      "licence_status": "NEEDS_REVIEW",
+      "review_reasons": [
+        "imported but not installed; licence not read"
+      ],
+      "in_product_path": true
+    },
+    {
+      "modified_by_project": false,
+      "review_reasons": [
+        "RF-DETR builds on DINOv2 and LW-DETR; the licence of the DINOv2 backbone weights bundled in the base checkpoint was not separately read"
+      ],
+      "copyright_notice": null,
+      "id": "model:rf-detr-medium-base",
+      "name": "RF-DETR Medium (pretrained base weights)",
+      "category": "ai_model",
+      "role": "Detector architecture and COCO-pretrained starting weights",
+      "used_in": "fine-tuned into the person, racket and shuttle detectors",
+      "version": "rfdetr 1.9.1",
+      "author_or_organisation": "Roboflow (repository roboflow/rf-detr)",
+      "copyright_evidence": "the packaged Apache-2.0 LICENSE carries no copyright line",
+      "source_url": "https://github.com/roboflow/rf-detr",
+      "licence": "Apache-2.0",
+      "licence_family": "Apache-2.0",
+      "licence_evidence": {
+        "kind": "INSTALLED_PACKAGE_README_AND_LICENCE",
+        "detail": "rfdetr-1.9.1 metadata licence table: RF-DETR-M = Apache 2.0; XL and 2XL = PML 1.0 (not used). Confirmed on the GitHub README on 2026-11-10.",
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "Apache-2.0 licence text with distributions of the weights or code.",
+      "licence_status": "VERIFIED",
+      "redistribution": "Permitted, with a copy of the licence, retained notices and any NOTICE file.",
+      "commercial_use": "Permitted.",
+      "modification": "Permitted; modified files must carry prominent change notices.",
+      "source_disclosure": "Not required.",
+      "patents": "Express patent licence from contributors; terminates on patent litigation.",
+      "in_product_path": true
+    },
+    {
+      "modified_by_project": false,
+      "review_reasons": [
+        "whether CC BY 4.0 attribution extends to trained weights is a legal question",
+        "dataset images were uploaded by Roboflow users; the image copyright behind the CC BY 4.0 label is not established"
+      ],
+      "copyright_notice": null,
+      "id": "checkpoint:person-detector",
+      "name": "Player detector (fine-tuned RF-DETR Medium)",
+      "category": "model_checkpoint",
+      "role": "Player detector",
+      "used_in": "production perception pipeline",
+      "version": "runs/person_medium_768/checkpoint_best_total.pth",
+      "author_or_organisation": "Fine-tuned in this project (ownership: see config/project_licensing.json)",
+      "copyright_evidence": "first-party training run",
+      "source_url": null,
+      "licence": "UNRESOLVED (first-party weights; inputs Apache-2.0 + CC BY 4.0)",
+      "licence_family": "UNKNOWN",
+      "licence_evidence": {
+        "kind": "PROJECT_TRAINING_RECORD",
+        "training_data": "badminton.v1i (Roboflow, CC BY 4.0), cleaned",
+        "base_weights": "model:rf-detr-medium-base",
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "Attribute the base model (Apache-2.0) and the training datasets (CC BY 4.0) whenever the weights are distributed.",
+      "redistribution": "Depends on the ownership decision and on whether the dataset images were licensable by their uploaders.",
+      "commercial_use": "NEEDS_REVIEW",
+      "modification": "First-party.",
+      "source_disclosure": "Not required by the input licences.",
+      "patents": "See Apache-2.0.",
+      "licence_status": "NEEDS_REVIEW",
+      "in_product_path": true
+    },
+    {
+      "modified_by_project": false,
+      "review_reasons": [
+        "whether CC BY 4.0 attribution extends to trained weights is a legal question",
+        "dataset images were uploaded by Roboflow users; the image copyright behind the CC BY 4.0 label is not established"
+      ],
+      "copyright_notice": null,
+      "id": "checkpoint:racket-detector",
+      "name": "Racket detector (fine-tuned RF-DETR Medium)",
+      "category": "model_checkpoint",
+      "role": "Racket detector",
+      "used_in": "production perception pipeline",
+      "version": "runs/racket_medium_1152/checkpoint_best_total.pth",
+      "author_or_organisation": "Fine-tuned in this project (ownership: see config/project_licensing.json)",
+      "copyright_evidence": "first-party training run",
+      "source_url": null,
+      "licence": "UNRESOLVED (first-party weights; inputs Apache-2.0 + CC BY 4.0)",
+      "licence_family": "UNKNOWN",
+      "licence_evidence": {
+        "kind": "PROJECT_TRAINING_RECORD",
+        "training_data": "badminton.v1i (Roboflow, CC BY 4.0), cleaned and frame-filtered",
+        "base_weights": "model:rf-detr-medium-base",
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "Attribute the base model (Apache-2.0) and the training datasets (CC BY 4.0) whenever the weights are distributed.",
+      "redistribution": "Depends on the ownership decision and on whether the dataset images were licensable by their uploaders.",
+      "commercial_use": "NEEDS_REVIEW",
+      "modification": "First-party.",
+      "source_disclosure": "Not required by the input licences.",
+      "patents": "See Apache-2.0.",
+      "licence_status": "NEEDS_REVIEW",
+      "in_product_path": true
+    },
+    {
+      "modified_by_project": false,
+      "review_reasons": [
+        "whether CC BY 4.0 attribution extends to trained weights is a legal question",
+        "dataset images were uploaded by Roboflow users; the image copyright behind the CC BY 4.0 label is not established"
+      ],
+      "copyright_notice": null,
+      "id": "checkpoint:shuttle-detector",
+      "name": "Shuttle detector (fine-tuned RF-DETR Medium)",
+      "category": "model_checkpoint",
+      "role": "Shuttle detector",
+      "used_in": "production perception pipeline",
+      "version": "runs/shuttle_medium_1024/checkpoint_best_total.pth",
+      "author_or_organisation": "Fine-tuned in this project (ownership: see config/project_licensing.json)",
+      "copyright_evidence": "first-party training run",
+      "source_url": null,
+      "licence": "UNRESOLVED (first-party weights; inputs Apache-2.0 + CC BY 4.0)",
+      "licence_family": "UNKNOWN",
+      "licence_evidence": {
+        "kind": "PROJECT_TRAINING_RECORD",
+        "training_data": "Shuttle.v2i and badminton.v1i (Roboflow, CC BY 4.0), de-augmented and merged",
+        "base_weights": "model:rf-detr-medium-base",
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "Attribute the base model (Apache-2.0) and the training datasets (CC BY 4.0) whenever the weights are distributed.",
+      "redistribution": "Depends on the ownership decision and on whether the dataset images were licensable by their uploaders.",
+      "commercial_use": "NEEDS_REVIEW",
+      "modification": "First-party.",
+      "source_disclosure": "Not required by the input licences.",
+      "patents": "See Apache-2.0.",
+      "licence_status": "NEEDS_REVIEW",
+      "in_product_path": true
+    },
+    {
+      "modified_by_project": false,
+      "review_reasons": [
+        "training frames appear to come from tournament broadcasts (file names include 'BWF-TV'); the uploader may not have held rights to licence them",
+        "ImageNet-pretrained backbone: ImageNet's own terms of access were not reviewed"
+      ],
+      "copyright_notice": null,
+      "id": "checkpoint:court-keypoints",
+      "name": "Court keypoint model (ResNet-18 + FPN, 24 points)",
+      "category": "model_checkpoint",
+      "role": "Court line detection and homography",
+      "used_in": "production perception pipeline",
+      "version": "outputs/court_full/production_all_clips/model/best.pt",
+      "author_or_organisation": "Trained in this project",
+      "copyright_evidence": "first-party training run",
+      "source_url": null,
+      "licence": "UNRESOLVED (first-party weights)",
+      "licence_family": "UNKNOWN",
+      "licence_evidence": {
+        "kind": "PROJECT_TRAINING_RECORD",
+        "training_data": "shuttle.v1i (Roboflow, CC BY 4.0); its frames are named after broadcast clips, including two marked 'BWF-TV'",
+        "base_weights": "torchvision ResNet-18 IMAGENET1K_V1",
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "Attribute shuttle.v1i (CC BY 4.0) and torchvision.",
+      "redistribution": "NEEDS_REVIEW",
+      "commercial_use": "NEEDS_REVIEW",
+      "modification": "First-party.",
+      "source_disclosure": "Not required by the input licences.",
+      "patents": "UNKNOWN",
+      "licence_status": "NEEDS_REVIEW",
+      "in_product_path": true
+    },
+    {
+      "modified_by_project": false,
+      "review_reasons": [
+        "training data (MS COCO, AI Challenger, MPII, CrowdPose) carries its own terms, not reviewed here"
+      ],
+      "copyright_notice": null,
+      "id": "model:vitpose-base-simple",
+      "name": "ViTPose-Base (usyd-community/vitpose-base-simple)",
+      "category": "ai_model",
+      "role": "Human pose estimation (COCO-17 keypoints)",
+      "used_in": "production perception pipeline",
+      "version": "hub revision a93ac0c67e0b7e2c55287d21d4c460c8f3c54d45",
+      "author_or_organisation": "Yufei Xu, Jing Zhang, Qiming Zhang, Dacheng Tao (ViTAE-Transformer); Transformers port by Sangbum Choi and Niels Rogge",
+      "copyright_evidence": "the model card shows no copyright line",
+      "source_url": "https://huggingface.co/usyd-community/vitpose-base-simple",
+      "licence": "Apache-2.0",
+      "licence_family": "Apache-2.0",
+      "licence_evidence": {
+        "kind": "ONLINE_MODEL_CARD",
+        "detail": "card metadata 'license: apache-2.0'; the local cache holds no model card",
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "Apache-2.0 licence text; cite ViTPose (Xu et al., NeurIPS 2022).",
+      "licence_status": "VERIFIED",
+      "redistribution": "Permitted, with a copy of the licence, retained notices and any NOTICE file.",
+      "commercial_use": "Permitted.",
+      "modification": "Permitted; modified files must carry prominent change notices.",
+      "source_disclosure": "Not required.",
+      "patents": "Express patent licence from contributors; terminates on patent litigation.",
+      "in_product_path": true
+    },
+    {
+      "modified_by_project": false,
+      "review_reasons": [],
+      "copyright_notice": null,
+      "id": "model:vitpose-plus-small",
+      "name": "ViTPose++ Small (usyd-community/vitpose-plus-small)",
+      "category": "ai_model",
+      "role": "Pose research comparisons",
+      "used_in": "research only",
+      "version": "hub revision 0c30b6534bb621af0162b481176742577264e36e",
+      "author_or_organisation": "ViTAE-Transformer team (usyd-community)",
+      "copyright_evidence": "the model card shows no copyright line",
+      "source_url": "https://huggingface.co/usyd-community/vitpose-plus-small",
+      "licence": "Apache-2.0",
+      "licence_family": "Apache-2.0",
+      "licence_evidence": {
+        "kind": "ONLINE_MODEL_CARD",
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "Apache-2.0 licence text.",
+      "licence_status": "VERIFIED",
+      "redistribution": "Permitted, with a copy of the licence, retained notices and any NOTICE file.",
+      "commercial_use": "Permitted.",
+      "modification": "Permitted; modified files must carry prominent change notices.",
+      "source_disclosure": "Not required.",
+      "patents": "Express patent licence from contributors; terminates on patent litigation.",
+      "in_product_path": false
+    },
+    {
+      "modified_by_project": false,
+      "review_reasons": [],
+      "copyright_notice": null,
+      "id": "model:qwen2.5-1.5b",
+      "name": "Qwen2.5-1.5B (base)",
+      "category": "ai_model",
+      "role": "Declared language model for grounded narration",
+      "used_in": "AI coach (llm_service)",
+      "version": "hub revision 8faed761d45a263340a0528343f099c05c9a4323",
+      "author_or_organisation": "Qwen Team (Alibaba Cloud)",
+      "copyright_evidence": "the model card shows no copyright line",
+      "source_url": "https://huggingface.co/Qwen/Qwen2.5-1.5B",
+      "licence": "Apache-2.0",
+      "licence_family": "Apache-2.0",
+      "licence_evidence": {
+        "kind": "ONLINE_MODEL_CARD",
+        "detail": "card metadata 'license: apache-2.0'; the local cache holds no model card",
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "Apache-2.0 licence text.",
+      "licence_status": "VERIFIED",
+      "redistribution": "Permitted, with a copy of the licence, retained notices and any NOTICE file.",
+      "commercial_use": "Permitted.",
+      "modification": "Permitted; modified files must carry prominent change notices.",
+      "source_disclosure": "Not required.",
+      "patents": "Express patent licence from contributors; terminates on patent litigation.",
+      "in_product_path": true
+    },
+    {
+      "modified_by_project": false,
+      "review_reasons": [
+        "the exact Ollama digest in use is not recorded; the 3B and 72B sizes are under a different Qwen licence"
+      ],
+      "copyright_notice": null,
+      "id": "model:qwen2.5-1.5b-instruct",
+      "name": "Qwen2.5-1.5B-Instruct",
+      "category": "ai_model",
+      "role": "Coach question answering (via Ollama, Q4_K_M)",
+      "used_in": "AI coach",
+      "version": "Ollama library qwen2.5:1.5b (digest not recorded here)",
+      "author_or_organisation": "Qwen Team (Alibaba Cloud)",
+      "copyright_evidence": "no copyright line shown on the model pages",
+      "source_url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct",
+      "licence": "Apache-2.0",
+      "licence_family": "Apache-2.0",
+      "licence_evidence": {
+        "kind": "ONLINE_MODEL_CARD",
+        "detail": "HF card 'license: apache-2.0'; Ollama states all Qwen2.5 sizes except 3B and 72B are Apache 2.0",
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "Apache-2.0 licence text.",
+      "licence_status": "VERIFIED",
+      "redistribution": "Permitted, with a copy of the licence, retained notices and any NOTICE file.",
+      "commercial_use": "Permitted.",
+      "modification": "Permitted; modified files must carry prominent change notices.",
+      "source_disclosure": "Not required.",
+      "patents": "Express patent licence from contributors; terminates on patent litigation.",
+      "in_product_path": true
+    },
+    {
+      "modified_by_project": false,
+      "review_reasons": [],
+      "copyright_notice": null,
+      "id": "model:qwen3-vl-8b-instruct",
+      "name": "Qwen3-VL-8B-Instruct",
+      "category": "ai_model",
+      "role": "Jersey-reading experiments",
+      "used_in": "research only (identity V6)",
+      "version": "hub revision 0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "author_or_organisation": "Qwen Team (Alibaba Cloud)",
+      "copyright_evidence": "the cached model card shows no copyright line",
+      "source_url": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct",
+      "licence": "Apache-2.0",
+      "licence_family": "Apache-2.0",
+      "licence_evidence": {
+        "kind": "CACHED_MODEL_CARD",
+        "detail": "README.md front matter 'license: apache-2.0' in the local Hugging Face cache",
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "Apache-2.0 licence text.",
+      "licence_status": "VERIFIED",
+      "redistribution": "Permitted, with a copy of the licence, retained notices and any NOTICE file.",
+      "commercial_use": "Permitted.",
+      "modification": "Permitted; modified files must carry prominent change notices.",
+      "source_disclosure": "Not required.",
+      "patents": "Express patent licence from contributors; terminates on patent litigation.",
+      "in_product_path": false
+    },
+    {
+      "modified_by_project": false,
+      "review_reasons": [
+        "the easyocr package is Apache-2.0, but the licence of the downloaded weights was not read"
+      ],
+      "copyright_notice": null,
+      "id": "model:easyocr-weights",
+      "name": "EasyOCR detection and recognition weights",
+      "category": "ai_model",
+      "role": "Text detection/recognition for jersey numbers",
+      "used_in": "identity research (jersey cue); not on the default product route",
+      "version": "downloaded by easyocr 1.7.2 at first use",
+      "author_or_organisation": "JaidedAI; the CRAFT detector originates from Clova AI",
+      "copyright_evidence": "not read",
+      "source_url": "https://github.com/JaidedAI/EasyOCR",
+      "licence": null,
+      "licence_family": "UNKNOWN",
+      "licence_evidence": {
+        "kind": "NOT_VERIFIED",
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "UNKNOWN",
+      "licence_status": "NEEDS_REVIEW",
+      "redistribution": "UNKNOWN",
+      "commercial_use": "UNKNOWN",
+      "modification": "UNKNOWN",
+      "source_disclosure": "UNKNOWN",
+      "patents": "UNKNOWN",
+      "in_product_path": true
+    },
+    {
+      "modified_by_project": false,
+      "review_reasons": [
+        "training data has no licence; commercial distribution of these weights is not cleared"
+      ],
+      "copyright_notice": null,
+      "id": "checkpoint:contact-detector",
+      "name": "Contact detector (TCN)",
+      "category": "model_checkpoint",
+      "role": "Contact detector (TCN)",
+      "used_in": "served by streamlit_app/services/contact_stroke_service.py",
+      "version": "outputs/contact_models/contact_offline_h15_tcn_E_full.pt",
+      "author_or_organisation": "Trained in this project",
+      "copyright_evidence": "first-party training run",
+      "source_url": null,
+      "licence": "BLOCKED (trained on BFMD)",
+      "licence_family": "UNKNOWN",
+      "licence_evidence": {
+        "kind": "PROJECT_TRAINING_RECORD",
+        "detail": "trained on BFMD (github.com/Ning-D/BFMD): no licence file; videos are BWF TV broadcasts marked do-not-redistribute. See reports/production_data_provenance.md section 3.",
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "UNKNOWN",
+      "redistribution": "NOT PERMITTED until the BFMD rights question is resolved",
+      "commercial_use": "NOT ESTABLISHED",
+      "modification": "First-party.",
+      "source_disclosure": "UNKNOWN",
+      "patents": "UNKNOWN",
+      "licence_status": "BLOCKED",
+      "in_product_path": true
+    },
+    {
+      "modified_by_project": false,
+      "review_reasons": [
+        "training data has no licence; commercial distribution of these weights is not cleared"
+      ],
+      "copyright_notice": null,
+      "id": "checkpoint:stroke-classifier",
+      "name": "Stroke classifier (TCN)",
+      "category": "model_checkpoint",
+      "role": "Stroke classifier (TCN)",
+      "used_in": "served by streamlit_app/services/contact_stroke_service.py",
+      "version": "outputs/stroke_models/BFMD_offline_tcn.pt",
+      "author_or_organisation": "Trained in this project",
+      "copyright_evidence": "first-party training run",
+      "source_url": null,
+      "licence": "BLOCKED (trained on BFMD)",
+      "licence_family": "UNKNOWN",
+      "licence_evidence": {
+        "kind": "PROJECT_TRAINING_RECORD",
+        "detail": "trained on BFMD (github.com/Ning-D/BFMD): no licence file; videos are BWF TV broadcasts marked do-not-redistribute. See reports/production_data_provenance.md section 3.",
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "UNKNOWN",
+      "redistribution": "NOT PERMITTED until the BFMD rights question is resolved",
+      "commercial_use": "NOT ESTABLISHED",
+      "modification": "First-party.",
+      "source_disclosure": "UNKNOWN",
+      "patents": "UNKNOWN",
+      "licence_status": "BLOCKED",
+      "in_product_path": true
+    },
+    {
+      "modified_by_project": false,
+      "review_reasons": [
+        "training data licences unresolved"
+      ],
+      "copyright_notice": null,
+      "id": "checkpoint:experimental-stroke-models",
+      "name": "Experimental stroke classifiers",
+      "category": "model_checkpoint",
+      "role": "Research arms",
+      "used_in": "research only",
+      "version": "models/stroke_classifier/experimental/, outputs/stroke_training/, outputs/stroke_multimodal/",
+      "author_or_organisation": "Trained in this project",
+      "copyright_evidence": "first-party training runs",
+      "source_url": null,
+      "licence": "BLOCKED (trained on BFMD and other third-party corpora)",
+      "licence_family": "UNKNOWN",
+      "licence_evidence": {
+        "kind": "PROJECT_TRAINING_RECORD",
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "UNKNOWN",
+      "redistribution": "NOT PERMITTED",
+      "commercial_use": "NOT ESTABLISHED",
+      "modification": "First-party.",
+      "source_disclosure": "UNKNOWN",
+      "patents": "UNKNOWN",
+      "licence_status": "BLOCKED",
+      "in_product_path": false
+    },
+    {
+      "modified_by_project": true,
+      "review_reasons": [
+        "src/doubles_slots has no licence file beside it; its notice lives in NOTICE and in the other package's LICENSE_COURTSIDE.txt"
+      ],
+      "copyright_notice": "Copyright (c) 2026 Jayden Lim",
+      "id": "code:courtside",
+      "name": "COURTSIDE (jayclim/BadmintonAI)",
+      "category": "adapted_code",
+      "role": "Adapted drawing code and doubles slot tracking",
+      "used_in": "the COURTSIDE visualization package (court.py, render.py) and src/doubles_slots (assign/roles/validate), which the coach dashboard reaches through doubles_slot_service",
+      "version": "commit 5c356f05cde0ed90c75316c133e0aba495e5232b",
+      "author_or_organisation": "Jayden Lim",
+      "copyright_evidence": "LICENSE_COURTSIDE.txt in the repository; upstream LICENSE read online on 2026-11-10",
+      "source_url": "https://github.com/jayclim/BadmintonAI",
+      "licence": "MIT",
+      "licence_family": "MIT",
+      "licence_evidence": {
+        "kind": "LOCAL_LICENCE_FILE_AND_UPSTREAM",
+        "local_licence_file_name": "LICENSE_COURTSIDE.txt",
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "The MIT copyright and permission notice must accompany every copy, including src/doubles_slots. NOTICE reproduces it in full.",
+      "modifications": "Rewritten to read this project's stored records and court frame (origin far-left); YOLO pose input replaced by stored RF-DETR/ByteTrack records. No COURTSIDE data, clips, weights or its third-party code (Ultralytics YOLO, TrackNetV3, BST) were copied.",
+      "licence_status": "VERIFIED",
+      "redistribution": "Permitted, with the copyright notice and permission notice.",
+      "commercial_use": "Permitted.",
+      "modification": "Permitted.",
+      "source_disclosure": "Not required.",
+      "patents": "No express patent grant.",
+      "in_product_path": true
+    },
+    {
+      "modified_by_project": true,
+      "review_reasons": [
+        "the TemPose blocks inside it are covered by BST's MIT grant as distributed, but the original TemPose repository's licence was not verified"
+      ],
+      "copyright_notice": "Copyright (c) 2025 Jing-Yuan Chang",
+      "id": "code:bst",
+      "name": "BST: Badminton Stroke-type Transformer",
+      "category": "adapted_code",
+      "role": "Vendored network definition (src/stroke_bst/model.py)",
+      "used_in": "research only (BLOCKED classifier; no weights present)",
+      "version": "commit fb9b310bf4c8a8e3d89c75e61bc06a7ac3de62df",
+      "author_or_organisation": "Jing-Yuan Chang",
+      "copyright_evidence": "src/stroke_bst/LICENSE_BST.txt; upstream LICENSE read online on 2026-11-10",
+      "source_url": "https://github.com/Va6lue/BST-Badminton-Stroke-type-Transformer",
+      "licence": "MIT",
+      "licence_family": "MIT",
+      "licence_evidence": {
+        "kind": "LOCAL_LICENCE_FILE_AND_UPSTREAM",
+        "local_licence_file_name": "LICENSE_BST.txt",
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "MIT copyright and permission notice (LICENSE_BST.txt; NOTICE).",
+      "modifications": "Unused imports (PositionalEncoding1D, torchinfo) removed; see the file header.",
+      "licence_status": "VERIFIED",
+      "redistribution": "Permitted, with the copyright notice and permission notice.",
+      "commercial_use": "Permitted.",
+      "modification": "Permitted.",
+      "source_disclosure": "Not required.",
+      "patents": "No express patent grant.",
+      "in_product_path": false
+    },
+    {
+      "modified_by_project": false,
+      "review_reasons": [
+        "original TemPose licence not verified"
+      ],
+      "copyright_notice": null,
+      "id": "code:tempose-blocks",
+      "name": "TemPose transformer blocks (inside the BST code)",
+      "category": "adapted_code",
+      "role": "Transformer/TCN building blocks",
+      "used_in": "research only",
+      "version": "as distributed in BST @ fb9b310",
+      "author_or_organisation": "Ibh, Grasshof, Witzner, Madeleine (2023), modified by Jing-Yuan Chang",
+      "copyright_evidence": "not read",
+      "source_url": null,
+      "licence": null,
+      "licence_family": "UNKNOWN",
+      "licence_evidence": {
+        "kind": "NOT_VERIFIED",
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "UNKNOWN",
+      "licence_status": "NEEDS_REVIEW",
+      "redistribution": "UNKNOWN",
+      "commercial_use": "UNKNOWN",
+      "modification": "UNKNOWN",
+      "source_disclosure": "UNKNOWN",
+      "patents": "UNKNOWN",
+      "in_product_path": false
+    },
+    {
+      "modified_by_project": false,
+      "review_reasons": [
+        "only a marker search was done, not a code-similarity review"
+      ],
+      "copyright_notice": null,
+      "id": "algorithm:bytetrack",
+      "name": "ByteTrack (algorithm)",
+      "category": "algorithm_reference",
+      "role": "Tracking algorithm reimplemented in player_tracking/tracker.py ('ByteTrack-style')",
+      "used_in": "production tracking",
+      "version": null,
+      "author_or_organisation": "Yifu Zhang et al. (ByteTrack paper)",
+      "copyright_evidence": "no upstream code identified",
+      "source_url": "https://github.com/ifzhang/ByteTrack",
+      "licence": "NOT_APPLICABLE (no code copied as far as the marker search shows)",
+      "licence_family": "NOT_APPLICABLE",
+      "licence_evidence": {
+        "kind": "SOURCE_MARKER_SEARCH",
+        "detail": "player_tracking/*.py searched for upstream markers (copyright lines, 'adapted from', deep_sort Kalman constants chi2inv95 and _std_weight_*): none found. A line-by-line comparison with upstream was not performed.",
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "None for an algorithm; citing the paper is good practice.",
+      "redistribution": "NOT_APPLICABLE",
+      "commercial_use": "NOT_APPLICABLE",
+      "modification": "NOT_APPLICABLE",
+      "source_disclosure": "NOT_APPLICABLE",
+      "patents": "Not reviewed.",
+      "licence_status": "NOT_APPLICABLE",
+      "in_product_path": true
+    },
+    {
+      "modified_by_project": false,
+      "review_reasons": [],
+      "copyright_notice": null,
+      "id": "not-used:rtmpose",
+      "name": "RTMPose / MMPose",
+      "category": "not_used",
+      "role": "Named in the licensing brief or audits",
+      "used_in": "not used: the pose model is ViTPose (src/components/pose_estimator.py); no mmpose import exists",
+      "version": null,
+      "author_or_organisation": null,
+      "copyright_evidence": "not applicable",
+      "source_url": null,
+      "licence": "NOT_APPLICABLE",
+      "licence_family": "NOT_APPLICABLE",
+      "licence_evidence": {
+        "kind": "IMPORT_SCAN",
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "None (not used).",
+      "redistribution": "NOT_APPLICABLE",
+      "commercial_use": "NOT_APPLICABLE",
+      "modification": "NOT_APPLICABLE",
+      "source_disclosure": "NOT_APPLICABLE",
+      "patents": "NOT_APPLICABLE",
+      "licence_status": "NOT_APPLICABLE",
+      "in_product_path": false
+    },
+    {
+      "modified_by_project": false,
+      "review_reasons": [],
+      "copyright_notice": null,
+      "id": "not-used:ultralytics-yolo",
+      "name": "Ultralytics YOLO (any version)",
+      "category": "not_used",
+      "role": "Named in the licensing brief or audits",
+      "used_in": "not installed and not imported; COURTSIDE's YOLO pose and bundled ByteTrack (AGPL-3.0) were deliberately not copied",
+      "version": null,
+      "author_or_organisation": null,
+      "copyright_evidence": "not applicable",
+      "source_url": null,
+      "licence": "NOT_APPLICABLE",
+      "licence_family": "NOT_APPLICABLE",
+      "licence_evidence": {
+        "kind": "IMPORT_SCAN",
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "None (not used).",
+      "redistribution": "NOT_APPLICABLE",
+      "commercial_use": "NOT_APPLICABLE",
+      "modification": "NOT_APPLICABLE",
+      "source_disclosure": "NOT_APPLICABLE",
+      "patents": "NOT_APPLICABLE",
+      "licence_status": "NOT_APPLICABLE",
+      "in_product_path": false
+    },
+    {
+      "modified_by_project": false,
+      "review_reasons": [],
+      "copyright_notice": null,
+      "id": "not-used:badmintonai-end2end",
+      "name": "BadmintonAI-End2End (Ryo8713)",
+      "category": "not_used",
+      "role": "Named in the licensing brief or audits",
+      "used_in": "audited read-only (reports/BADMINTONAI_REUSE_AUDIT.md); nothing copied",
+      "version": null,
+      "author_or_organisation": null,
+      "copyright_evidence": "not applicable",
+      "source_url": null,
+      "licence": "NOT_APPLICABLE",
+      "licence_family": "NOT_APPLICABLE",
+      "licence_evidence": {
+        "kind": "IMPORT_SCAN",
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "None (not used).",
+      "redistribution": "NOT_APPLICABLE",
+      "commercial_use": "NOT_APPLICABLE",
+      "modification": "NOT_APPLICABLE",
+      "source_disclosure": "NOT_APPLICABLE",
+      "patents": "NOT_APPLICABLE",
+      "licence_status": "NOT_APPLICABLE",
+      "in_product_path": false
+    },
+    {
+      "modified_by_project": false,
+      "review_reasons": [
+        "no licence file; broadcast video is BWF TV copyright; trains the served contact and stroke models"
+      ],
+      "copyright_notice": null,
+      "id": "dataset:bfmd",
+      "name": "BFMD (badminton match dataset)",
+      "category": "dataset_other",
+      "role": "Research or training data",
+      "used_in": "see reason",
+      "version": null,
+      "author_or_organisation": null,
+      "copyright_evidence": "see the cited repository or record",
+      "source_url": "https://github.com/Ning-D/BFMD",
+      "licence": "NONE DECLARED (videos: BWF TV, do not redistribute)",
+      "licence_family": "UNKNOWN",
+      "licence_evidence": {
+        "kind": "EXISTING_PROJECT_AUDITS",
+        "detail": "reports/production_data_provenance.md, badminton_dataset/reports/license_and_usage_report.md, the package files",
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "See source.",
+      "licence_status": "BLOCKED",
+      "redistribution": "UNKNOWN",
+      "commercial_use": "UNKNOWN",
+      "modification": "UNKNOWN",
+      "source_disclosure": "UNKNOWN",
+      "patents": "UNKNOWN",
+      "in_product_path": false
+    },
+    {
+      "modified_by_project": false,
+      "review_reasons": [
+        "annotations only, research use; the MIT grant covers the repository, the footage it annotates is broadcast video"
+      ],
+      "copyright_notice": null,
+      "id": "dataset:shuttleset",
+      "name": "ShuttleSet / ShuttleSet22 annotations",
+      "category": "dataset_other",
+      "role": "Research or training data",
+      "used_in": "see reason",
+      "version": null,
+      "author_or_organisation": null,
+      "copyright_evidence": "see the cited repository or record",
+      "source_url": "https://github.com/wywyWang/CoachAI-Projects",
+      "licence": "MIT (repository root, Copyright (c) 2022 Wei-Yao Wang)",
+      "licence_family": "UNKNOWN",
+      "licence_evidence": {
+        "kind": "EXISTING_PROJECT_AUDITS",
+        "detail": "reports/production_data_provenance.md, badminton_dataset/reports/license_and_usage_report.md, the package files",
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "See source.",
+      "licence_status": "NEEDS_REVIEW",
+      "redistribution": "UNKNOWN",
+      "commercial_use": "UNKNOWN",
+      "modification": "UNKNOWN",
+      "source_disclosure": "UNKNOWN",
+      "patents": "UNKNOWN",
+      "in_product_path": false
+    },
+    {
+      "modified_by_project": false,
+      "review_reasons": [
+        "no licence file: no reuse right"
+      ],
+      "copyright_notice": null,
+      "id": "dataset:s2-doubles",
+      "name": "S2 Doubles Dataset",
+      "category": "dataset_other",
+      "role": "Research or training data",
+      "used_in": "see reason",
+      "version": null,
+      "author_or_organisation": null,
+      "copyright_evidence": "see the cited repository or record",
+      "source_url": "https://github.com/HuangYuHsien/S2DoublesDataset",
+      "licence": "NONE DECLARED",
+      "licence_family": "UNKNOWN",
+      "licence_evidence": {
+        "kind": "EXISTING_PROJECT_AUDITS",
+        "detail": "reports/production_data_provenance.md, badminton_dataset/reports/license_and_usage_report.md, the package files",
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "See source.",
+      "licence_status": "BLOCKED",
+      "redistribution": "UNKNOWN",
+      "commercial_use": "UNKNOWN",
+      "modification": "UNKNOWN",
+      "source_disclosure": "UNKNOWN",
+      "patents": "UNKNOWN",
+      "in_product_path": false
+    },
+    {
+      "modified_by_project": false,
+      "review_reasons": [
+        "the licence file in the package forbids commercial use; until the conflict is resolved treat it as non-commercial"
+      ],
+      "copyright_notice": null,
+      "id": "dataset:fine-badminton",
+      "name": "Fine-Badminton (Zenodo 10.5281/zenodo.20292976)",
+      "category": "dataset_other",
+      "role": "Research or training data",
+      "used_in": "see reason",
+      "version": null,
+      "author_or_organisation": null,
+      "copyright_evidence": "see the cited repository or record",
+      "source_url": "https://doi.org/10.5281/zenodo.20292976",
+      "licence": "CONFLICT: Zenodo record says CC BY 4.0; the shipped LICENSE file says CC BY-NC 4.0",
+      "licence_family": "UNKNOWN",
+      "licence_evidence": {
+        "kind": "EXISTING_PROJECT_AUDITS",
+        "detail": "reports/production_data_provenance.md, badminton_dataset/reports/license_and_usage_report.md, the package files",
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "See source.",
+      "licence_status": "BLOCKED",
+      "redistribution": "UNKNOWN",
+      "commercial_use": "UNKNOWN",
+      "modification": "UNKNOWN",
+      "source_disclosure": "UNKNOWN",
+      "patents": "UNKNOWN",
+      "in_product_path": false
+    },
+    {
+      "modified_by_project": false,
+      "review_reasons": [
+        "most clips are YouTube-derived; see reports/drill_corpus_provenance_assessment.md"
+      ],
+      "copyright_notice": null,
+      "id": "dataset:drill-corpus",
+      "name": "Badminton player movements frame-level dataset (Mendeley 10.17632/3sp4xntp34.1)",
+      "category": "dataset_other",
+      "role": "Research or training data",
+      "used_in": "see reason",
+      "version": null,
+      "author_or_organisation": null,
+      "copyright_evidence": "see the cited repository or record",
+      "source_url": "https://doi.org/10.17632/3sp4xntp34.1",
+      "licence": "CC BY 4.0 (record)",
+      "licence_family": "UNKNOWN",
+      "licence_evidence": {
+        "kind": "EXISTING_PROJECT_AUDITS",
+        "detail": "reports/production_data_provenance.md, badminton_dataset/reports/license_and_usage_report.md, the package files",
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "See source.",
+      "licence_status": "NEEDS_REVIEW",
+      "redistribution": "UNKNOWN",
+      "commercial_use": "UNKNOWN",
+      "modification": "UNKNOWN",
+      "source_disclosure": "UNKNOWN",
+      "patents": "UNKNOWN",
+      "in_product_path": false
+    },
+    {
+      "modified_by_project": false,
+      "review_reasons": [],
+      "copyright_notice": null,
+      "id": "asset:fonts",
+      "name": "Fonts",
+      "category": "asset",
+      "role": "Text in PDFs, plots and OCR templates",
+      "used_in": "PDF reports use ReportLab's built-in Helvetica (a PDF standard font, not embedded); OCR templates use OpenCV's Hershey fonts; matplotlib bundles DejaVu/STIX",
+      "version": null,
+      "author_or_organisation": null,
+      "copyright_evidence": "no font files exist in first-party folders (searched for .ttf/.otf/.woff)",
+      "source_url": null,
+      "licence": "Covered by the packages that ship them",
+      "licence_family": "NOT_APPLICABLE",
+      "licence_evidence": {
+        "kind": "FILE_SEARCH",
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "Via the package notices.",
+      "redistribution": "NOT_APPLICABLE",
+      "commercial_use": "NOT_APPLICABLE",
+      "modification": "NOT_APPLICABLE",
+      "source_disclosure": "NOT_APPLICABLE",
+      "patents": "NOT_APPLICABLE",
+      "licence_status": "NOT_APPLICABLE",
+      "in_product_path": true
+    },
+    {
+      "modified_by_project": false,
+      "review_reasons": [],
+      "copyright_notice": null,
+      "id": "asset:icons",
+      "name": "Icons",
+      "category": "asset",
+      "role": "Navigation icons",
+      "used_in": "Unicode emoji characters, drawn by the viewer's operating system font; no icon files ship",
+      "version": null,
+      "author_or_organisation": null,
+      "copyright_evidence": "no image icon files in the dashboards",
+      "source_url": null,
+      "licence": "NOT_APPLICABLE",
+      "licence_family": "NOT_APPLICABLE",
+      "licence_evidence": {
+        "kind": "FILE_SEARCH",
+        "checked": "2026-11-10"
+      },
+      "required_attribution": "None.",
+      "redistribution": "NOT_APPLICABLE",
+      "commercial_use": "NOT_APPLICABLE",
+      "modification": "NOT_APPLICABLE",
+      "source_disclosure": "NOT_APPLICABLE",
+      "patents": "NOT_APPLICABLE",
+      "licence_status": "NOT_APPLICABLE",
+      "in_product_path": false
+    }
+  ],
+  "installed_environment": {
+    "environment": ".venv313",
+    "python": "3.13.14",
+    "scanned": "2026-11-10",
+    "note": "Every distribution installed in the runtime environment, as its metadata declares. Installed is not the same as distributed: there is no packaging mechanism in this repository.",
+    "distributions": [
+      {
+        "distribution": "absl-py",
+        "version": "2.5.0",
+        "declared_licence": "Apache-2.0",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "accelerate",
+        "version": "1.14.0",
+        "declared_licence": "Apache",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "aiohappyeyeballs",
+        "version": "2.7.1",
+        "declared_licence": "PSF-2.0",
+        "licence_family": "PSF-matplotlib",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "aiohttp",
+        "version": "3.14.3",
+        "declared_licence": "Apache-2.0 AND MIT",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "aiosignal",
+        "version": "1.4.0",
+        "declared_licence": "Apache 2.0",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "alembic",
+        "version": "1.19.0",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "altair",
+        "version": "6.2.2",
+        "declared_licence": "Copyright (c) 2015-2025, Vega-Altair Developers",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "annotated-doc",
+        "version": "0.0.5",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "annotated-types",
+        "version": "0.8.0",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "anyio",
+        "version": "4.14.2",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "attrs",
+        "version": "26.1.0",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "av",
+        "version": "18.0.0",
+        "declared_licence": "BSD-3-Clause",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "blinker",
+        "version": "1.9.0",
+        "declared_licence": "MIT License",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "cachetools",
+        "version": "7.1.7",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "certifi",
+        "version": "2026.7.22",
+        "declared_licence": "MPL-2.0",
+        "licence_family": "MPL-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "cffi",
+        "version": "2.1.1",
+        "declared_licence": "MIT-0",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "charset-normalizer",
+        "version": "3.4.9",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "clearml",
+        "version": "2.1.10",
+        "declared_licence": "Apache License 2.0",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "click",
+        "version": "8.4.2",
+        "declared_licence": "BSD-3-Clause",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "cloudpickle",
+        "version": "3.1.2",
+        "declared_licence": "BSD-3-Clause",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "colorama",
+        "version": "0.4.6",
+        "declared_licence": "BSD License",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "contourpy",
+        "version": "1.3.3",
+        "declared_licence": "BSD 3-Clause License",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "cryptography",
+        "version": "49.0.0",
+        "declared_licence": "Apache-2.0 OR BSD-3-Clause",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "cycler",
+        "version": "0.12.1",
+        "declared_licence": "Copyright (c) 2015, matplotlib project",
+        "licence_family": "PSF-matplotlib",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "databricks-sdk",
+        "version": "0.67.0",
+        "declared_licence": "Apache Software License",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "defusedxml",
+        "version": "0.7.1",
+        "declared_licence": "PSFL",
+        "licence_family": "PSF-matplotlib",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "docker",
+        "version": "7.2.0",
+        "declared_licence": "Apache-2.0",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "easyocr",
+        "version": "1.7.2",
+        "declared_licence": "Apache License 2.0",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "fastapi",
+        "version": "0.141.1",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "faster-coco-eval",
+        "version": "1.7.2",
+        "declared_licence": null,
+        "licence_family": "UNKNOWN",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "filelock",
+        "version": "3.29.0",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "filetype",
+        "version": "1.2.0",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "Flask",
+        "version": "3.1.3",
+        "declared_licence": "BSD-3-Clause",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "flask-cors",
+        "version": "6.0.5",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": false
+      },
+      {
+        "distribution": "fonttools",
+        "version": "4.63.0",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "frozenlist",
+        "version": "1.8.0",
+        "declared_licence": "Apache-2.0",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "fsspec",
+        "version": "2026.4.0",
+        "declared_licence": "BSD-3-Clause",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "furl",
+        "version": "2.1.4",
+        "declared_licence": "Unlicense",
+        "licence_family": "UNKNOWN",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "gitdb",
+        "version": "4.0.12",
+        "declared_licence": "BSD License",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "GitPython",
+        "version": "3.1.58",
+        "declared_licence": "BSD-3-Clause",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "google-auth",
+        "version": "2.56.3",
+        "declared_licence": "Apache 2.0",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "graphene",
+        "version": "3.4.3",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "graphql-core",
+        "version": "3.2.11",
+        "declared_licence": "MIT license",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "graphql-relay",
+        "version": "3.2.0",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "greenlet",
+        "version": "3.5.4",
+        "declared_licence": "MIT AND PSF-2.0",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "grpcio",
+        "version": "1.83.0",
+        "declared_licence": "Apache-2.0",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "h11",
+        "version": "0.16.0",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "hf-xet",
+        "version": "1.6.0",
+        "declared_licence": "Apache-2.0",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "httpcore",
+        "version": "1.0.9",
+        "declared_licence": "BSD-3-Clause",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "httptools",
+        "version": "0.8.0",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "httpx",
+        "version": "0.28.1",
+        "declared_licence": "BSD-3-Clause",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "huey",
+        "version": "3.3.4",
+        "declared_licence": null,
+        "licence_family": "UNKNOWN",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "huggingface_hub",
+        "version": "1.26.1",
+        "declared_licence": "Apache-2.0",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "idna",
+        "version": "3.18",
+        "declared_licence": "BSD-3-Clause",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "ImageIO",
+        "version": "2.37.4",
+        "declared_licence": "BSD-2-Clause",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "imageio-ffmpeg",
+        "version": "0.6.0",
+        "declared_licence": "BSD-2-Clause",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "importlib_metadata",
+        "version": "9.0.0",
+        "declared_licence": "Apache-2.0",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "iniconfig",
+        "version": "2.3.0",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "itsdangerous",
+        "version": "2.2.0",
+        "declared_licence": "BSD License",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "Jinja2",
+        "version": "3.1.6",
+        "declared_licence": "BSD License",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "joblib",
+        "version": "1.5.3",
+        "declared_licence": "BSD-3-Clause",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "jsonschema",
+        "version": "4.26.0",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "jsonschema-specifications",
+        "version": "2025.9.1",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "kiwisolver",
+        "version": "1.5.0",
+        "declared_licence": "=========================",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "lazy-loader",
+        "version": "0.5",
+        "declared_licence": "BSD-3-Clause",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "lightning-utilities",
+        "version": "0.15.3",
+        "declared_licence": "Apache-2.0",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "Mako",
+        "version": "1.4.1",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "Markdown",
+        "version": "3.10.3",
+        "declared_licence": "BSD-3-Clause",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "markdown-it-py",
+        "version": "4.2.0",
+        "declared_licence": "MIT License",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "MarkupSafe",
+        "version": "3.0.3",
+        "declared_licence": "BSD-3-Clause",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "matplotlib",
+        "version": "3.11.1",
+        "declared_licence": "License agreement for matplotlib versions 1.3.0 and later",
+        "licence_family": "PSF-matplotlib",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "mdurl",
+        "version": "0.1.2",
+        "declared_licence": "MIT License",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "mlflow",
+        "version": "3.15.1",
+        "declared_licence": "Copyright 2018 Databricks, Inc.  All rights reserved.",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "mlflow-skinny",
+        "version": "3.15.1",
+        "declared_licence": "Copyright 2018 Databricks, Inc.  All rights reserved.",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "mlflow-tracing",
+        "version": "3.15.1",
+        "declared_licence": "Copyright 2018 Databricks, Inc.  All rights reserved.",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "mpmath",
+        "version": "1.3.0",
+        "declared_licence": "BSD",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "multidict",
+        "version": "6.7.1",
+        "declared_licence": "Apache License 2.0",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "narwhals",
+        "version": "2.24.0",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "networkx",
+        "version": "3.6.1",
+        "declared_licence": "BSD-3-Clause",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "ninja",
+        "version": "1.13.0",
+        "declared_licence": "Apache Software License/BSD License",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "numpy",
+        "version": "2.4.4",
+        "declared_licence": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "opencv-python-headless",
+        "version": "4.10.0.84",
+        "declared_licence": "Apache 2.0",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "opentelemetry-api",
+        "version": "1.44.0",
+        "declared_licence": "Apache-2.0",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "opentelemetry-proto",
+        "version": "1.44.0",
+        "declared_licence": "Apache-2.0",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "opentelemetry-sdk",
+        "version": "1.44.0",
+        "declared_licence": "Apache-2.0",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "opentelemetry-semantic-conventions",
+        "version": "0.65b0",
+        "declared_licence": "Apache-2.0",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "orderedmultidict",
+        "version": "1.0.2",
+        "declared_licence": "Unlicense",
+        "licence_family": "UNKNOWN",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "packaging",
+        "version": "26.3",
+        "declared_licence": "Apache-2.0 OR BSD-2-Clause",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "pandas",
+        "version": "2.3.3",
+        "declared_licence": "BSD 3-Clause License",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "pathlib2",
+        "version": "2.3.7.post1",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "peft",
+        "version": "0.20.0",
+        "declared_licence": "Apache",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "pi_heif",
+        "version": "1.4.0",
+        "declared_licence": "BSD-3-Clause",
+        "licence_family": "LGPL",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "pillow",
+        "version": "12.2.0",
+        "declared_licence": "MIT-CMU",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "pillow-avif-plugin",
+        "version": "1.6.0",
+        "declared_licence": "MIT License",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "pip",
+        "version": "26.1.2",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "platformdirs",
+        "version": "4.11.0",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "plotly",
+        "version": "7.0.0",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "pluggy",
+        "version": "1.6.0",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "prettytable",
+        "version": "3.18.0",
+        "declared_licence": "BSD-3-Clause",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "propcache",
+        "version": "0.5.2",
+        "declared_licence": "Apache-2.0",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "protobuf",
+        "version": "7.35.1",
+        "declared_licence": "3-Clause BSD License",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "psutil",
+        "version": "7.2.2",
+        "declared_licence": "BSD-3-Clause",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "pyarrow",
+        "version": "25.0.1",
+        "declared_licence": "Apache-2.0",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "pyasn1",
+        "version": "0.6.4",
+        "declared_licence": "BSD-2-Clause",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "pyasn1_modules",
+        "version": "0.4.2",
+        "declared_licence": "BSD",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "pyclipper",
+        "version": "1.4.0",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "pycocotools",
+        "version": "2.0.11",
+        "declared_licence": "FreeBSD",
+        "licence_family": "BSD",
+        "licence_text_present": false
+      },
+      {
+        "distribution": "pycparser",
+        "version": "3.0",
+        "declared_licence": "BSD-3-Clause",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "pydantic",
+        "version": "2.13.4",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "pydantic_core",
+        "version": "2.46.4",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "pydeck",
+        "version": "0.9.3",
+        "declared_licence": "Apache License 2.0",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "pyDeprecate",
+        "version": "0.9.0",
+        "declared_licence": "Apache-2.0",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "Pygments",
+        "version": "2.20.0",
+        "declared_licence": "BSD-2-Clause",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "PyJWT",
+        "version": "2.13.0",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "pyparsing",
+        "version": "3.3.2",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "pytest",
+        "version": "8.4.2",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "python-bidi",
+        "version": "0.6.11",
+        "declared_licence": "GNU Library or Lesser General Public License (LGPL)",
+        "licence_family": "LGPL",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "python-dateutil",
+        "version": "2.9.0.post0",
+        "declared_licence": "Dual License",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "python-dotenv",
+        "version": "1.2.2",
+        "declared_licence": "BSD-3-Clause",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "python-multipart",
+        "version": "0.0.32",
+        "declared_licence": "Apache-2.0",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "pytorch-lightning",
+        "version": "2.6.5",
+        "declared_licence": "Apache-2.0",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "pytz",
+        "version": "2026.3.post1",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "pywin32",
+        "version": "312",
+        "declared_licence": "PSF",
+        "licence_family": "PSF-matplotlib",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "PyYAML",
+        "version": "6.0.3",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "referencing",
+        "version": "0.37.0",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "regex",
+        "version": "2026.7.19",
+        "declared_licence": "Apache-2.0 AND CNRI-Python",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "reportlab",
+        "version": "5.0.1",
+        "declared_licence": "BSD license (see license.txt for details), Copyright (c) 2000-2025, ReportLab Inc.",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "requests",
+        "version": "2.34.2",
+        "declared_licence": "Apache-2.0",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "requests-toolbelt",
+        "version": "1.0.0",
+        "declared_licence": "Apache 2.0",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "rf100vl",
+        "version": "1.1.2",
+        "declared_licence": "MIT License",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "rfdetr",
+        "version": "1.9.1",
+        "declared_licence": "Apache License 2.0",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "rich",
+        "version": "15.0.0",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "roboflow",
+        "version": "1.3.13",
+        "declared_licence": "Apache Software License",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "rpds-py",
+        "version": "2026.6.3",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "safetensors",
+        "version": "0.8.0",
+        "declared_licence": "Apache Software License",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "scikit-image",
+        "version": "0.26.0",
+        "declared_licence": "Files: *",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "scikit-learn",
+        "version": "1.9.0",
+        "declared_licence": "BSD-3-Clause",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "scipy",
+        "version": "1.18.0",
+        "declared_licence": "Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers.",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "sentry-sdk",
+        "version": "2.66.1",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "setuptools",
+        "version": "78.1.0",
+        "declared_licence": "MIT License",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "shapely",
+        "version": "2.1.2",
+        "declared_licence": "BSD 3-Clause",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "shellingham",
+        "version": "1.5.4",
+        "declared_licence": "ISC License",
+        "licence_family": "UNKNOWN",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "six",
+        "version": "1.17.0",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "skops",
+        "version": "0.14.0",
+        "declared_licence": "OSI Approved",
+        "licence_family": "UNKNOWN",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "smmap",
+        "version": "5.0.3",
+        "declared_licence": "BSD-3-Clause",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "SQLAlchemy",
+        "version": "2.0.51",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "sqlparse",
+        "version": "0.5.5",
+        "declared_licence": "BSD License",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "starlette",
+        "version": "1.4.1",
+        "declared_licence": "BSD-3-Clause",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "streamlit",
+        "version": "1.62.0",
+        "declared_licence": "Apache-2.0",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": false
+      },
+      {
+        "distribution": "supervision",
+        "version": "0.30.0",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "sympy",
+        "version": "1.14.0",
+        "declared_licence": "BSD",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "tensorboard",
+        "version": "2.21.0",
+        "declared_licence": "Apache 2.0",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "tensorboard-data-server",
+        "version": "0.7.2",
+        "declared_licence": "Apache 2.0",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": false
+      },
+      {
+        "distribution": "threadpoolctl",
+        "version": "3.6.0",
+        "declared_licence": "BSD-3-Clause",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "tifffile",
+        "version": "2026.8.23",
+        "declared_licence": "BSD-3-Clause",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "tokenizers",
+        "version": "0.22.2",
+        "declared_licence": "Apache Software License",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": false
+      },
+      {
+        "distribution": "toml",
+        "version": "0.10.2",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "torch",
+        "version": "2.13.0+cu126",
+        "declared_licence": "Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND MIT",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "torchmetrics",
+        "version": "1.9.0",
+        "declared_licence": "Apache-2.0",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "torchvision",
+        "version": "0.28.0+cu126",
+        "declared_licence": "BSD",
+        "licence_family": "BSD",
+        "licence_text_present": false
+      },
+      {
+        "distribution": "tqdm",
+        "version": "4.70.0",
+        "declared_licence": "MPL-2.0 AND MIT",
+        "licence_family": "MPL-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "transformers",
+        "version": "5.14.1",
+        "declared_licence": "Apache 2.0 License",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "typer",
+        "version": "0.25.1",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "typing-inspection",
+        "version": "0.4.2",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "typing_extensions",
+        "version": "4.15.0",
+        "declared_licence": "PSF-2.0",
+        "licence_family": "UNKNOWN",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "tzdata",
+        "version": "2026.3",
+        "declared_licence": "Apache-2.0",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "urllib3",
+        "version": "2.7.0",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "uvicorn",
+        "version": "0.52.1",
+        "declared_licence": "BSD-3-Clause",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "waitress",
+        "version": "3.0.2",
+        "declared_licence": "ZPL 2.1",
+        "licence_family": "UNKNOWN",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "wandb",
+        "version": "0.28.1",
+        "declared_licence": "MIT License",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "watchdog",
+        "version": "6.0.0",
+        "declared_licence": "Apache-2.0",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "wcwidth",
+        "version": "0.8.2",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "websockets",
+        "version": "16.1.1",
+        "declared_licence": "BSD-3-Clause",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "Werkzeug",
+        "version": "3.1.8",
+        "declared_licence": "BSD-3-Clause",
+        "licence_family": "BSD",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "yarl",
+        "version": "1.24.5",
+        "declared_licence": "Apache-2.0",
+        "licence_family": "Apache-2.0",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "yt-dlp",
+        "version": "2026.8.19",
+        "declared_licence": "Unlicense",
+        "licence_family": "UNKNOWN",
+        "licence_text_present": true
+      },
+      {
+        "distribution": "zipp",
+        "version": "4.1.0",
+        "declared_licence": "MIT",
+        "licence_family": "MIT",
+        "licence_text_present": true
+      }
+    ]
+  },
+  "in_product_path_rule": "True when the component is statically imported from streamlit_app/dashboard/app.py or scripts/analyse_video.py (an AST walk over 381 first-party modules on 2026-11-10), or is a model those paths load. Packages a reachable library pulls in at runtime (for example pandas under streamlit) are not marked; they appear in installed_environment."
+}

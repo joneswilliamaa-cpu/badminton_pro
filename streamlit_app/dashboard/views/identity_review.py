@@ -56,6 +56,29 @@ def _show_frames(video, frames, cols=4):
                 st.image(img, caption=cap, width="stretch")
 
 
+def _doubles_certainty(ctx) -> None:
+    """Doubles only: which of the four players are still known to be the same person."""
+    from streamlit_app.services import doubles_identity_evidence_service as DIE
+    evaluation = DIE.evaluate(ctx.get("analysis"), ctx.get("frames"))
+    if evaluation["state"] == DIE.NOT_APPLICABLE:
+        return
+    st.subheader("Doubles identity certainty")
+    if not evaluation["available"]:
+        st.info(evaluation["message"])
+        return
+    if evaluation["any_uncertain"]:
+        st.warning("The identity of %d of the four players is uncertain for part of this "
+                   "video: partners overlapped or one hid the other, and nothing measured "
+                   "says which is which afterwards. Their identities were not swapped or "
+                   "re-guessed." % len(evaluation["uncertain_players"]))
+    else:
+        st.success("No partner overlap or hand-over put any of the four identities in doubt.")
+    st.dataframe(DIE.rows_for_table(evaluation), width="stretch", hide_index=True)
+    st.caption("Experimental. A flag means the two partners could have been confused from "
+               "that frame, not that they were. %s Checked on generated scenes only."
+               % evaluation["recovery_rule"])
+
+
 def render(ctx) -> None:
     analysis = ctx.get("analysis")
     st.caption("When the AI cannot tell who a player is, it asks instead of guessing. Your "
@@ -64,6 +87,9 @@ def render(ctx) -> None:
     if not analysis:
         st.info("No analysis is loaded. Load or run an analysis first.")
         return
+    _doubles_certainty(ctx)
+    from streamlit_app.dashboard.components import identity_warnings as IW
+    IW.show(ctx, detail=True)
     doc = IRS.review_resolution(analysis)
     if doc is None:
         st.info("Assisted identity has not been run for this video yet. It resolves the "

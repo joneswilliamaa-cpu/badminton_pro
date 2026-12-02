@@ -140,6 +140,11 @@ def _player_key(p: Dict[str, Any]) -> Optional[str]:
     pid = p.get("player_id")
     if pid:
         return str(pid)
+    if "player_id" in p:
+        # the loader annotated this frame with the canonical players and this detection is
+        # none of them (a rejected detection: a line judge, a passer-by, a third in a half) -
+        # it is not a player on this page either; the Players page lists it as a diagnostic
+        return None
     tid = p.get("local_track_id")
     return None if tid is None else "track_%s" % tid
 
